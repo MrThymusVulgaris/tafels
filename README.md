@@ -32,7 +32,7 @@ De app is één enkel HTML-bestand (geen framework, geen build-stap) en is een i
 
 **Boosterkaarten**
 - **Packs verdienen:** voor elke tafelster krijg je een booster-pack met 3 kaarten. Sterren die je al had, tellen mee, dus bestaande spelers beginnen niet met lege handen. Je ziet het aantal ongeopende packs op de 📦-knop in het startscherm.
-- **Vaste samenstelling:** elk pack bevat 2 gewone kaarten (elk 3e pack 1 zeldzame) en 1 zeldzame kaart. Elk 5e pack bevat een Epische kaart en elk 10e een Legendarische. Zo weet je altijd wat je kunt verwachten. Binnen een zeldzaamheid krijg je eerst de kaarten die je het minst hebt.
+- **Willekeurige inhoud:** de drie kaarten in een pack worden bij het openen bepaald. De kans per kaart is vast en staat in de app: Gewoon 60%, Zeldzaam 28%, Episch 9% en Legendarisch 3%. Binnen een pack zitten, waar mogelijk, drie verschillende kaarten. Een geopend pack kun je niet opnieuw laten trekken: de kaarten worden direct bewaard.
 - **Uitpakken:** een pack openen heeft een eigen scherm met animatie, geluid en muziek. Je tikt het pack open en draait de kaarten één voor één om; hoe zeldzamer de kaart, hoe groter de onthulling. De knop Overslaan toont meteen alles.
 - **Kaarten inzetten:** voor elke ronde vraagt een venster of je kaarten wilt inzetten: geen, een of meer, tot maximaal 3. Een ingezette kaart is op zodra je de ronde afmaakt. Stop je eerder, dan houd je je kaarten.
 - **Bonussen:** er zijn 24 kaarten in 4 zeldzaamheden (Gewoon, Zeldzaam, Episch, Legendarisch). Ze geven bijvoorbeeld extra XP op goede antwoorden (+10% tot +100%), een hogere snelheidsbonus (tot +400%), meer XP op moeilijke sommen (tot +300%), schatkisten ×2 tot ×5, een extra bonus bij een perfecte ronde, een hogere tijdbonus of sterbonus, of een reeksschild dat je eerste fout opvangt. Tijdens de ronde zie je de ingezette kaarten bovenin.
@@ -76,7 +76,7 @@ Open de link in Safari, tik op *Delen* en kies *Zet op beginscherm*. (Dit is nie
 
 ### Een update uitrollen
 
-1. Pas in `sw.js` de regel `const CACHE = 'tafels-v12';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v13'`).
+1. Pas in `sw.js` de regel `const CACHE = 'tafels-v13';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v14'`).
 2. Zet de bestanden online.
 3. Op een geïnstalleerd apparaat verschijnt de nieuwe versie nadat je de app **één keer helemaal sluit en weer opent**.
 
@@ -127,7 +127,7 @@ The app is a single HTML file (no framework, no build step) and an installable w
 
 **Booster cards**
 - **Earning packs:** every table star earns a booster pack with 3 cards. Stars you already had count too, so existing players do not start empty-handed. The number of unopened packs shows on the 📦 button on the start screen.
-- **Fixed contents:** each pack holds 2 common cards (every 3rd pack has 1 rare one) and 1 rare card. Every 5th pack contains an Epic card and every 10th a Legendary one, so you always know what to expect. Within a rarity you get the cards you have the fewest of first.
+- **Random contents:** the three cards in a pack are determined when you open it. The chance per card is fixed and shown in the app: Common 60%, Rare 28%, Epic 9% and Legendary 3%. Where possible, a pack holds three different cards. An opened pack cannot be re-rolled: the cards are saved immediately.
 - **Opening:** opening a pack has its own screen with animation, sound and music. You tap the pack open and flip the cards one at a time; the rarer the card, the bigger the reveal. The Skip button shows everything at once.
 - **Playing cards:** before every round a window asks whether you want to play cards: none, one or more, up to 3. A card you play is used up once you finish the round. If you quit early you keep your cards.
 - **Bonuses:** there are 24 cards in 4 rarities (Common, Rare, Epic, Legendary). They give things like extra XP on correct answers (+10% up to +100%), a bigger speed bonus (up to +400%), more XP on hard sums (up to +300%), chests ×2 up to ×5, an extra bonus for a perfect round, a bigger time or star bonus, or a streak shield that absorbs your first mistake. During the round the cards in play are shown at the top.
@@ -171,7 +171,7 @@ Open the link in Safari, tap *Share* and choose *Add to Home Screen*. (This has 
 
 ### Rolling out an update
 
-1. In `sw.js`, change the line `const CACHE = 'tafels-v12';` to the next number (for example `'tafels-v13'`).
+1. In `sw.js`, change the line `const CACHE = 'tafels-v13';` to the next number (for example `'tafels-v14'`).
 2. Put the files online.
 3. On an installed device the new version appears after you **fully close and reopen the app once**.
 
