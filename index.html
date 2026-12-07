@@ -2611,6 +2611,39 @@
         @media (max-width: 400px) { #btn-open-heatmap span:last-child { display: none; } }
         @media (max-height: 680px) { .bxo:not(.done) .bxo-slots .bx-text { display: none; } .bxo-slot { min-height: 70px; } .bxo-top { padding-top: 14px; } }
 
+
+        /* ============================================================================
+           15. GEHEIM KAMPIOENSSCHERM
+           ============================================================================ */
+        #screen-champ { position: relative; background: radial-gradient(circle at 50% 30%, #7c4a03 0%, #3b1d6e 45%, #0b0830 100%); }
+        .ch-rays { position: absolute; left: 50%; top: 32%; width: 180vmax; height: 180vmax; margin: -90vmax 0 0 -90vmax; background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.13) 0 7deg, transparent 7deg 18deg); animation: bxSpin 40s linear infinite; pointer-events: none; }
+        .ch-wrap { position: relative; z-index: 2; flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 6px 10px; text-align: center; overscroll-behavior: contain; }
+        .ch-wrap > :first-child { margin-top: auto; }
+        .ch-wrap > :last-child { margin-bottom: auto; }
+        .ch-kicker { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: #fde68a; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); }
+        .ch-title { font-size: clamp(1.7rem, 8vw, 2.4rem); font-weight: 900; letter-spacing: 0.02em; background-image: linear-gradient(100deg, #b45309 0%, #fbbf24 22%, #fff7c2 38%, #fbbf24 54%, #b45309 75%, #fbbf24 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.45)); opacity: 0; transform: scale(0.5); animation: nmFlow 3.2s linear infinite; }
+        .ch-title.show { opacity: 1; transform: none; transition: opacity 0.5s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .ch-tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 380px; }
+        .ch-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 0 4px; border-radius: 12px; background: rgba(15, 12, 58, 0.6); border: 2px solid rgba(124, 117, 240, 0.35); opacity: 0.4; filter: grayscale(0.8); }
+        .ch-tile b { font-size: 1.1rem; font-weight: 900; color: #fff; line-height: 1; }
+        .ch-tile span { font-size: 0.55rem; letter-spacing: 1px; color: #fbbf24; }
+        .ch-tile.lit { opacity: 1; filter: none; border-color: #fbbf24; background: linear-gradient(180deg, rgba(251, 191, 36, 0.4), rgba(180, 83, 9, 0.35)); box-shadow: 0 0 14px rgba(251, 191, 36, 0.8); animation: chPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes chPop { 0% { transform: scale(0.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+        .ch-trophy { font-size: 5rem; line-height: 1; transform: scale(0); filter: drop-shadow(0 6px 14px rgba(251, 191, 36, 0.8)); }
+        .ch-trophy.show { transform: scale(1); transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1); animation: chFloat 2.6s ease-in-out 0.9s infinite; }
+        @keyframes chFloat { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+        .ch-msg { max-width: 340px; font-size: 0.92rem; font-weight: 800; line-height: 1.35; color: #fff7ed; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); opacity: 0; transition: opacity 0.6s; }
+        .ch-msg.show { opacity: 1; }
+        .ch-actions { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 8px; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.5s; }
+        .ch-actions.show { opacity: 1; pointer-events: auto; }
+        .ch-actions .bx-btn { width: 100%; }
+        .ch-row { display: flex; gap: 8px; width: 100%; }
+        .ch-row .bx-btn { flex: 1; min-width: 0; white-space: nowrap; font-size: 0.9rem; padding: 0 8px; }
+        .ch-tip { font-size: 0.7rem; font-weight: 700; color: #c7d2fe; }
+        .mastery-total.champ-on { color: #422006 !important; background: linear-gradient(180deg, #fde047, #f59e0b); border-radius: 999px; padding: 1px 8px; cursor: pointer; box-shadow: 0 0 10px rgba(251, 191, 36, 0.8); animation: bxBadge 1.8s ease-in-out infinite; }
+        body.no-motion .ch-rays, body.no-motion .ch-title, body.no-motion .ch-trophy.show, body.no-motion .mastery-total.champ-on { animation: none !important; }
+        @media (max-height: 680px) { .ch-trophy { font-size: 3.6rem; } .ch-wrap { gap: 7px; padding-top: 8px; } }
+
         @media (max-width: 380px) {
             #screen-start .brand { gap: 7px; }
             #screen-start .brand-title { font-size: 1.12rem; }
@@ -2692,6 +2725,28 @@
                 </div>
 
                 <button type="button" id="pf-manage" class="pf-manage">✏️ Profielen beheren</button>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+             SCHERM: GEHEIM KAMPIOENSSCHERM (#screen-champ), alleen met alle 36 sterren
+             ==================================================================== -->
+        <section id="screen-champ" class="screen hidden">
+            <div class="ch-rays" aria-hidden="true"></div>
+            <div class="ch-wrap">
+                <div class="ch-kicker">🏆 Geheim bonusscherm 🏆</div>
+                <h2 id="ch-title" class="ch-title">TAFELKAMPIOEN!</h2>
+                <div id="ch-tiles" class="ch-tiles" aria-hidden="true"></div>
+                <div id="ch-trophy" class="ch-trophy" aria-hidden="true">🏆</div>
+                <p id="ch-msg" class="ch-msg">Alle 12 tafels op 3 sterren: 36 van de 36! Jij kent de tafels van 1 tot en met 12 door en door. Hartelijk gefeliciteerd!</p>
+                <div id="ch-actions" class="ch-actions">
+                    <button type="button" id="ch-claim" class="bx-btn go">🎁 Pak je bonus (+5.000 XP)</button>
+                    <div class="ch-row">
+                        <button type="button" id="ch-replay" class="bx-btn ghost">✨ Nog een keer</button>
+                        <button type="button" id="ch-back" class="bx-btn ghost">Terug</button>
+                    </div>
+                    <p class="ch-tip">Dit scherm vind je altijd terug door op je 🏆 36/36 te tikken.</p>
+                </div>
             </div>
         </section>
 
@@ -3493,7 +3548,8 @@
                 const t = this.ctx.currentTime;
                 g.cancelScheduledValues(t);
                 g.setValueAtTime(g.value, t);
-                g.linearRampToValueAtTime(0.2, t + 0.06);
+                // Terugzakken is relatief aan het ingestelde niveau; een vaste waarde zou bij zacht ingestelde muziek juist harder klinken
+                g.linearRampToValueAtTime(this.musicLevel() * 0.36, t + 0.06);
                 g.linearRampToValueAtTime(this.musicLevel(), t + durationSec);
             }
 
@@ -3585,6 +3641,30 @@
                     this.tone(60, now + 0.46, 0.6, 'sine', 0.34, 32);
                     this.noise(now + 0.46, 0.8, 5000, 'highpass', 0.12);
                 }
+            }
+
+            // Kampioensscherm: elk tafeltegel licht op met een stijgend toontje
+            playChampPing(i = 0) {
+                if (!this.ready()) return;
+                const now = this.ctx.currentTime;
+                const semis = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26];
+                const f = 523.25 * Math.pow(2, semis[Math.min(i, 11)] / 12);
+                this.bell(f, now, 0.6, 0.13);
+                this.tone(f * 2, now, 0.15, 'triangle', 0.04);
+            }
+
+            // Kampioensscherm: volle fanfare als de trofee verschijnt
+            playChampFanfare() {
+                if (!this.ready()) return;
+                const now = this.ctx.currentTime;
+                [[60, 64, 67, 72], [62, 67, 71, 74], [64, 67, 72, 76]].forEach((chord, k) => {
+                    chord.forEach((m) => this.brass(m, now + k * 0.28, k === 2 ? 1.6 : 0.26, 0.85));
+                });
+                [[67, 72, 76, 79]].forEach((chord) => chord.forEach((m) => this.brass(m, now + 0.84, 1.8, 0.9)));
+                [2093, 2637, 3136, 4186, 3136, 2637].forEach((f, i) => this.bell(f, now + 0.84 + i * 0.1, 1.5, 0.09));
+                this.sweep(now, 0.8, 300, 9000, 0.12);
+                this.tone(60, now + 0.84, 0.7, 'sine', 0.34, 32);
+                this.noise(now + 0.84, 0.9, 5000, 'highpass', 0.1);
             }
 
             // Kaartreeks klaar
@@ -5633,7 +5713,8 @@
                 profiles: document.getElementById('screen-profiles'),
                 market: document.getElementById('screen-market'),
                 settings: document.getElementById('screen-settings'),
-                boost: document.getElementById('screen-boost')
+                boost: document.getElementById('screen-boost'),
+                champ: document.getElementById('screen-champ')
             };
 
             const els = {
@@ -5725,14 +5806,14 @@
             /**
              * Directe tap-registratie via pointerdown zonder scroll- of klikvertraging
              */
-            function bindFastTap(element, callback) {
+            function bindFastTap(element, callback, minGap = 200) {
                 if (!element) return;
                 let lastTap = 0;
                 const trigger = (e) => {
                     if (element.disabled) return;
                     if (e.type === 'pointerdown' && e.pointerType === 'mouse' && e.button !== 0) return;
                     const now = performance.now();
-                    if (now - lastTap < 200) return;
+                    if (minGap && now - lastTap < minGap) return;
                     lastTap = now;
                     if (e.type === 'pointerdown') e.preventDefault();
                     callback(e);
@@ -5849,7 +5930,7 @@
                 } catch (e) { wakeLock = null; }
             }
 
-            const musicKeyFor = (name) => (name === 'market' ? 'market' : (['profiles', 'settings', 'start', 'summary', 'boost'].includes(name) ? 'menu' : null));
+            const musicKeyFor = (name) => (name === 'market' ? 'market' : (['profiles', 'settings', 'start', 'summary', 'boost'].includes(name) ? 'menu' : (name === 'champ' ? 'booster' : null)));
 
             function showScreen(name) {
                 currentScreen = name;
@@ -5859,7 +5940,8 @@
                 // Menumuziek loopt door over profielen, instellingen, tafelkeuze en statistieken; de markt heeft een eigen nummer
                 audio.setScreenMusic(musicKeyFor(name));
                 if (name === 'settings') syncSettingsUI();
-                if (name === 'start' || name === 'boost') { bxRefreshBadge(); if (name === 'boost') bxRenderScreen(); setTimeout(bxMaybeIntro, 400); }
+                if (name === 'start' || name === 'boost') { bxRefreshBadge(); if (name === 'boost') bxRenderScreen(); setTimeout(() => { if (!(name === 'start' && champAutoCheck())) bxMaybeIntro(); }, 400); }
+                if (name === 'champ') champPlay(); else champStop();
                 Object.entries(screens).forEach(([key, sec]) => {
                     sec.classList.toggle('hidden', key !== name);
                 });
@@ -5931,7 +6013,12 @@
                     document.getElementById('hp-xp').textContent = `${state.xp} / ${need} XP`;
                 }
                 const m = document.getElementById('mastery-total');
-                if (m) m.textContent = `⭐ ${total}/36` + (ds > 0 ? ` · 🔥 ${ds} ${ds === 1 ? 'dag' : 'dagen'}` : '');
+                if (m) {
+                    const full = total >= 36;
+                    m.textContent = `${full ? '🏆' : '⭐'} ${total}/36` + (ds > 0 ? ` · 🔥 ${ds} ${ds === 1 ? 'dag' : 'dagen'}` : '');
+                    m.classList.toggle('champ-on', full);
+                    if (full) m.setAttribute('role', 'button'); else m.removeAttribute('role');
+                }
             }
 
             function celebrateMastery(startDelay) {
@@ -6418,9 +6505,10 @@
             }
 
             els.numKeys.forEach((btn) => {
-                bindFastTap(btn, () => appendDigit(btn.dataset.digit));
+                // Geen vertraging: twee keer snel achter elkaar hetzelfde cijfer moet kunnen
+                bindFastTap(btn, () => appendDigit(btn.dataset.digit), 0);
             });
-            bindFastTap(els.btnNumBackspace, backspaceDigit);
+            bindFastTap(els.btnNumBackspace, backspaceDigit, 0);
             bindFastTap(els.btnNumSubmit, submitNumeric);
 
             /**
@@ -7133,7 +7221,7 @@
             window.addEventListener('popstate', () => {
                 if (bxCloseTopLayer()) {
                     history.pushState({ tafels: 1 }, '');
-                } else if (currentScreen === 'boost') {
+                } else if (currentScreen === 'boost' || currentScreen === 'champ') {
                     showScreen('start');
                     history.pushState({ tafels: 1 }, '');
                 } else if (!els.modalHeatmap.classList.contains('hidden')) {
@@ -7360,7 +7448,7 @@
             }
 
             function deleteProfile(id) {
-                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
+                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
                 profilesData.list = profilesData.list.filter((p) => p.id !== id);
                 if (profilesData.last === id) profilesData.last = null;
                 saveProfiles();
@@ -8059,6 +8147,94 @@
             document.getElementById('bxs-back').addEventListener('click', () => { audio.playTick(); showScreen('start'); });
             document.getElementById('bxs-open').addEventListener('click', () => { audio.unlock(); bxoOpen(); });
             document.getElementById('victory-packs').addEventListener('click', () => { clearVictoryTimers(); fx.clear(); showScreen('boost'); });
+
+
+            // ================================================================
+            // GEHEIM KAMPIOENSSCHERM: alle 36 sterren
+            // ================================================================
+            const CHAMP_XP = 5000;
+            const champLoad = () => { const d = readJSON(pk('champ'), null) || {}; return { seen: !!d.seen, claimed: !!d.claimed }; };
+            const champSave = (d) => { try { if (state.profileId) safeStorage.set(pk('champ'), JSON.stringify(d)); } catch (e) {} };
+            const chTimers = [];
+            let chPhase = 'idle';
+            const chLater = (ms, fn) => { chTimers.push(setTimeout(fn, ms)); };
+            const chEl = (id) => document.getElementById(id);
+            function champStop() { chTimers.forEach(clearTimeout); chTimers.length = 0; chPhase = 'idle'; }
+            function champAutoCheck() {
+                if (!state.profileId || currentScreen !== 'start' || !bxOverlaysClosed()) return false;
+                if (bxStarTotal() < 36 || champLoad().seen) return false;
+                showScreen('champ');
+                return true;
+            }
+            function champSyncButtons() {
+                const claim = chEl('ch-claim');
+                const done = champLoad().claimed;
+                claim.disabled = done;
+                claim.textContent = done ? '✅ Kampioensbonus opgehaald' : `🎁 Pak je bonus (+${CHAMP_XP.toLocaleString('nl-NL')} XP)`;
+            }
+            function champReset() {
+                chEl('ch-tiles').innerHTML = Array.from({ length: 12 }, (_, i) => `<div class="ch-tile"><b>${i + 1}</b><span>★★★</span></div>`).join('');
+                ['ch-title', 'ch-trophy', 'ch-msg', 'ch-actions'].forEach((id) => chEl(id).classList.remove('show'));
+                champSyncButtons();
+            }
+            function champFinalState() {
+                chEl('ch-tiles').querySelectorAll('.ch-tile').forEach((t) => t.classList.add('lit'));
+                ['ch-title', 'ch-trophy', 'ch-msg', 'ch-actions'].forEach((id) => chEl(id).classList.add('show'));
+                champSyncButtons();
+                chPhase = 'done';
+            }
+            function champFirework() {
+                if (currentScreen !== 'champ' || !vfx.particles) return;
+                fx.spawnFirework(fx.width * (0.15 + Math.random() * 0.7), fx.height * (0.12 + Math.random() * 0.3));
+            }
+            function champPlay() {
+                champStop();
+                champReset();
+                const d = champLoad();
+                if (!d.seen) { d.seen = true; champSave(d); }
+                chPhase = 'playing';
+                const tiles = chEl('ch-tiles').querySelectorAll('.ch-tile');
+                tiles.forEach((tile, i) => chLater(600 + i * 180, () => {
+                    tile.classList.add('lit');
+                    audio.playChampPing(i);
+                    if (vfx.particles) { const r = tile.getBoundingClientRect(); fx.spawnShockwave(r.left + r.width / 2, r.top + r.height / 2, '#fbbf24', 55); }
+                }));
+                const t1 = 600 + 12 * 180 + 350;
+                chLater(t1, () => {
+                    chEl('ch-trophy').classList.add('show');
+                    audio.playChampFanfare();
+                    triggerFlash(); triggerMicroShake(); buzz([40, 40, 40, 40, 200]);
+                    if (vfx.particles) { fx.spawnConfetti(fx.width * 0.5, fx.height * 0.4, 90); fx.spawnCoinFountain(fx.width * 0.5, fx.height * 0.55, 30, 1); }
+                });
+                for (let k = 0; k < 7; k++) chLater(t1 + 200 + k * 800, champFirework);
+                chLater(t1 + 350, () => chEl('ch-title').classList.add('show'));
+                chLater(t1 + 1000, () => chEl('ch-msg').classList.add('show'));
+                chLater(t1 + 1700, () => { chEl('ch-actions').classList.add('show'); chPhase = 'done'; });
+            }
+            function champClaim() {
+                const d = champLoad();
+                if (d.claimed) return;
+                d.claimed = true;
+                champSave(d);
+                state.xp += CHAMP_XP;
+                while (state.xp >= xpNeededForLevel(state.level)) { state.xp -= xpNeededForLevel(state.level); state.level += 1; }
+                state.shownLevel = state.level;
+                saveXP();
+                renderMastery();
+                champSyncButtons();
+                audio.playBuy(3);
+                if (vfx.particles) { fx.spawnCoinFountain(fx.width * 0.5, fx.height * 0.7, 40, 1.2); fx.spawnFirework(); }
+                fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.6, `+${CHAMP_XP.toLocaleString('nl-NL')} XP`, '#fde047', 1.4);
+            }
+            chEl('screen-champ').addEventListener('click', (e) => {
+                if (chPhase === 'playing' && !e.target.closest('button')) { chTimers.forEach(clearTimeout); chTimers.length = 0; champFinalState(); }
+            });
+            chEl('ch-claim').addEventListener('click', champClaim);
+            chEl('ch-replay').addEventListener('click', () => { audio.playTick(); champPlay(); });
+            chEl('ch-back').addEventListener('click', () => { audio.playTick(); showScreen('start'); });
+            document.getElementById('mastery-total').addEventListener('click', (e) => {
+                if (e.currentTarget.classList.contains('champ-on')) { audio.playTick(); showScreen('champ'); }
+            });
 
             // ================================================================
             // INSTELLINGEN: muziek, geluidseffecten en visuele effecten

@@ -39,6 +39,10 @@ De app is één enkel HTML-bestand (geen framework, geen build-stap) en is een i
 - **Eindscore:** wat de kaarten opleveren staat als aparte regel "Booster-bonus" in het overwinningsscherm, met een eigen geluidje. De kaarten geven alleen sneller XP; ze veranderen niets aan de vragen.
 - **Eerste pack:** zodra je je eerste pack krijgt, verschijnt een korte uitleg. Alle kaarten vind je terug in de verzameling op het Boosters-scherm.
 
+**Geheim kampioensscherm**
+- Heb je alle 12 tafels op 3 sterren (36 van de 36), dan opent er één keer vanzelf een geheim bonusscherm met een felicitatie en een animatie: de tegels 1 t/m 12 lichten één voor één op, daarna verschijnt de trofee met fanfare, confetti en vuurwerk.
+- Op dat scherm kun je één keer een kampioensbonus van 5.000 XP ophalen. Je vindt het scherm altijd terug door op je gouden 🏆 36/36 in het startscherm te tikken. Het scherm toont alleen de tafels, geen namen of spullen, en volgt de kalme modus.
+
 **Muziek**
 - Zes eigen, in de app gegenereerde tracks in verschillende stijlen (arcade, synthwave, crypte, metal, lo-fi jazz en dance/EDM). De muziek wordt intensiever naarmate je reeks langer wordt.
 - Kies een vaste track of "Mix" in het instellingenmenu (⚙️ op het profielscherm). Muziek en geluidseffecten hebben elk een aan/uit-schakelaar en een volumeschuif.
@@ -76,7 +80,7 @@ Open de link in Safari, tik op *Delen* en kies *Zet op beginscherm*. (Dit is nie
 
 ### Een update uitrollen
 
-1. Pas in `sw.js` de regel `const CACHE = 'tafels-v13';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v14'`).
+1. Pas in `sw.js` de regel `const CACHE = 'tafels-v14';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v15'`).
 2. Zet de bestanden online.
 3. Op een geïnstalleerd apparaat verschijnt de nieuwe versie nadat je de app **één keer helemaal sluit en weer opent**.
 
@@ -134,6 +138,10 @@ The app is a single HTML file (no framework, no build step) and an installable w
 - **Final score:** what the cards earn is a separate "Booster-bonus" line on the victory screen, with its own sound. The cards only speed up your XP; they change nothing about the questions.
 - **First pack:** the moment you receive your first pack, a short explanation appears. All cards are kept in the collection on the Boosters screen.
 
+**Secret champion screen**
+- Once you have all 12 tables at 3 stars (36 out of 36), a secret bonus screen opens by itself one time, with congratulations and an animation: the tiles 1 to 12 light up one by one, then the trophy appears with a fanfare, confetti and fireworks.
+- On that screen you can claim a one-time champion bonus of 5,000 XP. You can always find the screen again by tapping the golden 🏆 36/36 on the start screen. It only shows the tables, no names or items, and it follows calm mode.
+
 **Music**
 - Six original tracks generated inside the app, in different styles (arcade, synthwave, crypt, metal, lo-fi jazz and dance/EDM). The music gets more intense as your streak grows.
 - Pick a fixed track or "Mix" in the settings menu (⚙️ on the profile screen). Music and sound effects each have an on/off switch and a volume slider.
@@ -171,7 +179,7 @@ Open the link in Safari, tap *Share* and choose *Add to Home Screen*. (This has 
 
 ### Rolling out an update
 
-1. In `sw.js`, change the line `const CACHE = 'tafels-v13';` to the next number (for example `'tafels-v14'`).
+1. In `sw.js`, change the line `const CACHE = 'tafels-v14';` to the next number (for example `'tafels-v15'`).
 2. Put the files online.
 3. On an installed device the new version appears after you **fully close and reopen the app once**.
 
