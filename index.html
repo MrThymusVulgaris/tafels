@@ -2479,6 +2479,137 @@
         /* Startknop: alleen het woord Start */
         .start-actions .bs-main { font-size: clamp(1.5rem, 7vw, 2rem); letter-spacing: 0.06em; }
 
+
+        /* ============================================================================
+           14. BOOSTERKAARTEN
+           ============================================================================ */
+        .btn-boost { position: relative; font-size: 1.05rem; }
+        .boost-badge { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: #f43f5e; color: #fff; font-size: 0.68rem; font-weight: 900; display: flex; align-items: center; justify-content: center; border: 2px solid #1e1b4b; animation: bxBadge 1.6s ease-in-out infinite; }
+        @keyframes bxBadge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+        .boost-hud { display: inline-flex; gap: 3px; font-size: 0.85rem; line-height: 1; }
+        .boost-hud:empty { display: none; }
+        .boost-hud i { font-style: normal; padding: 1px 3px; border-radius: 7px; background: rgba(255, 255, 255, 0.14); border: 1px solid var(--rc, #c084fc); }
+        .boost-hud i.hit { animation: bxHit 0.5s ease-out; }
+        @keyframes bxHit { 0% { transform: scale(1); } 40% { transform: scale(1.5); box-shadow: 0 0 10px var(--rc, #c084fc); } 100% { transform: scale(1); } }
+        .victory-packs { margin-top: 2px; padding: 6px 14px; border-radius: 999px; font-weight: 900; font-size: 0.82rem; color: #f5f3ff; background: linear-gradient(90deg, #7c3aed, #db2777); border: 2px solid #f0abfc; box-shadow: 0 0 16px rgba(217, 70, 239, 0.6); display: inline-flex; gap: 6px; align-items: center; animation: bxBadge 1.6s ease-in-out infinite; }
+        .victory-packs.hidden { display: none; }
+        .loot-row.boost { background: linear-gradient(90deg, rgba(124, 58, 237, 0.4), rgba(217, 70, 239, 0.16)); border: 1px solid rgba(240, 171, 252, 0.7); }
+        .loot-row.boost .loot-val { color: #f0abfc; }
+
+        .r-common { --rc: #94a3b8; --rg: rgba(148, 163, 184, 0.45); }
+        .r-rare { --rc: #38bdf8; --rg: rgba(56, 189, 248, 0.55); }
+        .r-epic { --rc: #c084fc; --rg: rgba(192, 132, 252, 0.65); }
+        .r-legend { --rc: #fbbf24; --rg: rgba(251, 191, 36, 0.75); }
+        .bx-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 6px 7px; min-width: 0; text-align: center; border-radius: 14px; background: linear-gradient(165deg, rgba(40, 30, 110, 0.95), rgba(15, 12, 58, 0.95)); border: 2px solid var(--rc); box-shadow: 0 0 12px -3px var(--rg); color: #fff; overflow: hidden; }
+        .bx-ico { font-size: 1.9rem; line-height: 1.1; }
+        .bx-name { font-size: 0.8rem; font-weight: 900; line-height: 1.1; }
+        .bx-text { font-size: 0.64rem; font-weight: 700; color: #c7d2fe; line-height: 1.2; }
+        .bx-rar { margin-top: 2px; font-size: 0.56rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rc); }
+        .bx-count { position: absolute; top: 4px; right: 5px; font-size: 0.7rem; font-weight: 900; color: #fde047; }
+        .bx-card.lock { opacity: 0.45; filter: grayscale(0.7); }
+        .bx-card.pickable { cursor: pointer; }
+        .bx-card.sel { transform: translateY(-2px); box-shadow: 0 0 0 3px #4ade80, 0 0 16px rgba(74, 222, 128, 0.6); }
+        .bx-card.sel::before { content: '✓'; position: absolute; top: 3px; left: 5px; font-size: 0.8rem; font-weight: 900; color: #4ade80; }
+        .bx-card.dim { opacity: 0.4; }
+        .r-legend.bx-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%); background-size: 250% 100%; animation: bxShine 3s linear infinite; pointer-events: none; }
+        @keyframes bxShine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+        .bx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .bx-scroll { overflow-y: auto; min-height: 0; flex: 1; padding: 4px 2px; overscroll-behavior: contain; align-content: start; grid-auto-rows: max-content; }
+        .bx-scroll .bx-card { flex-shrink: 0; }
+
+        .bx-pack { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 120px; height: 168px; border-radius: 14px; border: 3px solid #fde68a; background: linear-gradient(145deg, #7c3aed, #2563eb 55%, #db2777); box-shadow: 0 0 26px rgba(168, 85, 247, 0.7), inset 0 0 20px rgba(255, 255, 255, 0.25); color: #fff; overflow: hidden; flex-shrink: 0; }
+        .bx-pack::before, .bx-pack::after { content: ''; position: absolute; left: 0; right: 0; height: 12px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0 4px, rgba(255, 255, 255, 0.12) 4px 8px); }
+        .bx-pack::before { top: 0; }
+        .bx-pack::after { bottom: 0; }
+        .bx-pack .bxp-ico { font-size: 3rem; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.4)); }
+        .bx-pack .bxp-txt { font-size: 0.8rem; font-weight: 900; letter-spacing: 0.18em; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4); }
+        .bx-pack .bxp-num { font-size: 0.68rem; font-weight: 800; color: #fde68a; }
+        .bx-pack.sm { width: 74px; height: 104px; border-width: 2px; }
+        .bx-pack.sm .bxp-ico { font-size: 2rem; }
+        .bx-pack.sm .bxp-txt { font-size: 0.5rem; }
+        .bx-pack.big { width: min(46vw, 170px); height: min(64vw, 238px); max-height: 100%; }
+        .bx-pack.big .bxp-ico { font-size: 4.2rem; }
+        .bx-pack.big .bxp-txt { font-size: 1rem; }
+        .bx-pack.big:not(.tearing) { animation: bxFloat 2.4s ease-in-out infinite; }
+        @keyframes bxFloat { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-8px) rotate(1.5deg); } }
+        .bx-pack.tearing { animation: bxTear 0.85s ease-in forwards; }
+        @keyframes bxTear { 0% { transform: translate(0, 0) scale(1); } 10% { transform: translate(-4px, 2px) rotate(-3deg); } 20% { transform: translate(5px, -2px) rotate(3deg); } 30% { transform: translate(-6px, 3px) rotate(-4deg) scale(1.04); } 40% { transform: translate(6px, -3px) rotate(4deg) scale(1.06); } 55% { transform: translate(-7px, 3px) rotate(-5deg) scale(1.1); } 70% { transform: translate(7px, -3px) rotate(5deg) scale(1.14); filter: brightness(1.5); } 85% { transform: scale(1.22); filter: brightness(2.2); } 100% { transform: scale(1.4); filter: brightness(4); opacity: 0; } }
+
+        .bx-btn { min-height: 46px; padding: 0 18px; border-radius: 999px; font-weight: 900; font-size: 1rem; }
+        .bx-btn.go { color: #052e16; background: linear-gradient(180deg, #86efac, #22c55e); border: 2px solid #dcfce7; box-shadow: 0 4px 0 #15803d; }
+        .bx-btn.go:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #15803d; }
+        .bx-btn.go:disabled { filter: grayscale(0.8); opacity: 0.55; }
+        .bx-btn.ghost { color: #c7d2fe; background: rgba(15, 12, 58, 0.7); border: 2px solid rgba(124, 117, 240, 0.5); }
+        .bx-link { align-self: center; font-weight: 800; font-size: 0.8rem; color: #f0abfc; padding: 6px 10px; }
+        .bx-modal { position: fixed; inset: 0; z-index: 52; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(8, 5, 40, 0.82); }
+        .bx-modal.hidden, .bxo.hidden { display: none; }
+        .bx-sheet { width: 100%; max-width: 440px; max-height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 22px; background: linear-gradient(180deg, #2a1f78, #130f45); border: 2px solid rgba(167, 139, 250, 0.6); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); min-height: 0; }
+        .bx-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .bx-h { font-size: 1.15rem; font-weight: 900; color: #fff; text-align: center; }
+        .bx-sheet-head .bx-h { text-align: left; }
+        .bx-x { width: 34px; height: 34px; border-radius: 50%; color: #c7d2fe; font-weight: 900; background: rgba(0, 0, 0, 0.3); }
+        .bx-p { font-size: 0.8rem; font-weight: 700; color: #c7d2fe; line-height: 1.3; }
+        .bx-intro { align-items: center; text-align: center; }
+        .bx-list { list-style: none; display: flex; flex-direction: column; gap: 8px; text-align: left; font-size: 0.84rem; font-weight: 700; color: #e0e7ff; line-height: 1.25; }
+        .bx-list li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: start; }
+        .bx-intro .bx-btn { width: 100%; }
+        #bxp-go { width: 100%; flex-shrink: 0; }
+
+        .bxs-hero { flex-direction: row; align-items: center; gap: 14px; }
+        .bxs-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+        .bxs-count { font-size: 1.25rem; font-weight: 900; color: #fde047; }
+        .bxs-hint { font-size: 0.74rem; font-weight: 700; color: #c7d2fe; line-height: 1.25; }
+        .bxs-found { font-size: 0.75rem; color: #c7d2fe; font-weight: 800; }
+
+        .bxo { position: fixed; inset: 0; z-index: 55; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom)); background: radial-gradient(circle at 50% 38%, #4c1d95 0%, #1e1065 45%, #08052b 100%); overflow: hidden; }
+        .bxo-rays { position: absolute; left: 50%; top: 40%; width: 180vmax; height: 180vmax; margin: -90vmax 0 0 -90vmax; background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.07) 0 8deg, transparent 8deg 20deg); animation: bxSpin 30s linear infinite; pointer-events: none; }
+        @keyframes bxSpin { to { transform: rotate(360deg); } }
+        .bxo-skip { position: absolute; top: calc(8px + env(safe-area-inset-top)); right: 10px; z-index: 3; font-size: 0.74rem; font-weight: 800; color: #c7d2fe; padding: 6px 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.35); }
+        .bxo-top { position: relative; z-index: 2; text-align: center; padding-top: 22px; }
+        .bxo-title { font-size: 1.3rem; font-weight: 900; color: #fff; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.4); }
+        .bxo-hint { font-size: 0.82rem; font-weight: 800; color: #f0abfc; min-height: 1.2em; }
+        .bxo-stage { position: relative; z-index: 2; flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+        .bxo-stage .hidden { display: none; }
+        .bxo-big { position: relative; height: 100%; max-height: 330px; aspect-ratio: 5 / 7; max-width: 62vw; perspective: 1000px; cursor: pointer; }
+        .bxo-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.34, 1.2, 0.64, 1); }
+        .bxo-big.flipped .bxo-inner { transform: rotateY(180deg); }
+        .bxo-big.enter { animation: bxEnter 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes bxEnter { from { transform: translateY(40px) scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+        .bxo-big.leaving { animation: bxLeave 0.3s ease-in forwards; }
+        @keyframes bxLeave { to { transform: translateY(80px) scale(0.3); opacity: 0; } }
+        .bxo-face { position: absolute; inset: 0; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; align-items: center; justify-content: center; }
+        .bxo-back { background: linear-gradient(145deg, #7c3aed, #2563eb 55%, #db2777); border: 4px solid #fde68a; font-size: 4.5rem; box-shadow: 0 0 30px rgba(168, 85, 247, 0.8); }
+        .bxo-front { transform: rotateY(180deg); }
+        .bxo-front .bx-card { width: 100%; height: 100%; justify-content: center; gap: 8px; border-width: 4px; border-radius: 18px; padding: 14px 10px; box-shadow: 0 0 36px 4px var(--rg); }
+        .bxo-front .bx-ico { font-size: 4.2rem; }
+        .bxo-front .bx-name { font-size: 1.25rem; }
+        .bxo-front .bx-text { font-size: 0.9rem; }
+        .bxo-front .bx-rar { font-size: 0.78rem; }
+        .bxo-burst { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(circle, #fff 0%, var(--rc, #f0abfc) 35%, transparent 70%); }
+        .bxo-burst.go { animation: bxBurst 0.9s ease-out forwards; }
+        @keyframes bxBurst { 0% { transform: scale(0.3); opacity: 1; } 100% { transform: scale(14); opacity: 0; } }
+        .bxo-slots { position: relative; z-index: 2; width: 100%; max-width: 440px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        .bxo-slot { min-height: 96px; border-radius: 14px; border: 2px dashed rgba(167, 139, 250, 0.4); }
+        .bxo-slots .bx-card { padding: 6px 4px 5px; animation: bxEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .bxo-slots .bx-ico { font-size: 1.5rem; }
+        .bxo-slots .bx-name { font-size: 0.7rem; }
+        .bxo-slots .bx-text { font-size: 0.58rem; }
+        .bxo-actions { position: relative; z-index: 2; display: flex; gap: 10px; min-height: 46px; width: 100%; max-width: 440px; justify-content: center; }
+        .bxo-actions .bx-btn { flex: 1; font-size: 0.92rem; padding: 0 10px; white-space: nowrap; }
+        .bxo-actions .hidden { display: none; }
+
+        .bxo.done .bxo-stage { display: none; }
+        .bxo.done .bxo-top { padding-top: 22px; }
+        .bxo.done .bxo-slots { flex: 1; grid-template-columns: 1fr; align-content: center; max-width: 340px; gap: 10px; }
+        .bxo.done .bxo-slots .bx-card { display: grid; grid-template-columns: 52px 1fr; grid-template-areas: 'ico name' 'ico text' 'ico rar'; column-gap: 12px; row-gap: 1px; align-items: center; text-align: left; padding: 10px 14px; }
+        .bxo.done .bxo-slots .bx-ico { grid-area: ico; font-size: 2.2rem; text-align: center; }
+        .bxo.done .bxo-slots .bx-name { grid-area: name; font-size: 0.95rem; }
+        .bxo.done .bxo-slots .bx-text { grid-area: text; display: block; font-size: 0.72rem; }
+        .bxo.done .bxo-slots .bx-rar { grid-area: rar; }
+        body.no-motion .boost-badge, body.no-motion .victory-packs, body.no-motion .r-legend.bx-card::after, body.no-motion .bx-pack.big, body.no-motion .bxo-rays { animation: none !important; }
+        @media (max-width: 400px) { #btn-open-heatmap span:last-child { display: none; } }
+        @media (max-height: 680px) { .bxo:not(.done) .bxo-slots .bx-text { display: none; } .bxo-slot { min-height: 70px; } .bxo-top { padding-top: 14px; } }
+
         @media (max-width: 380px) {
             #screen-start .brand { gap: 7px; }
             #screen-start .brand-title { font-size: 1.12rem; }
@@ -2560,6 +2691,33 @@
                 </div>
 
                 <button type="button" id="pf-manage" class="pf-manage">✏️ Profielen beheren</button>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+             SCHERM: BOOSTERS (#screen-boost): packs openen en kaartenverzameling
+             ==================================================================== -->
+        <section id="screen-boost" class="screen hidden">
+            <div class="st-wrap">
+                <header class="st-head">
+                    <button type="button" id="bxs-back" class="st-back">← Terug</button>
+                    <h2 class="st-title">📦 Boosters</h2>
+                    <span class="st-spacer" aria-hidden="true"></span>
+                </header>
+                <div class="st-scroll">
+                    <div class="st-card bxs-hero">
+                        <div class="bx-pack sm" aria-hidden="true"><span class="bxp-ico">✨</span><span class="bxp-txt">BOOSTER</span></div>
+                        <div class="bxs-info">
+                            <div id="bxs-count" class="bxs-count">0 packs</div>
+                            <div id="bxs-hint" class="bxs-hint"></div>
+                            <button type="button" id="bxs-open" class="bx-btn go">Open pack</button>
+                        </div>
+                    </div>
+                    <div class="st-card">
+                        <h3 class="st-h">📚 Verzameling <span id="bxs-found" class="bxs-found"></span></h3>
+                        <div id="bxs-grid" class="bx-grid"></div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -2654,6 +2812,10 @@
                     <h1 class="brand-title">Tafels Oefenen</h1>
                 </div>
                 <div class="header-actions">
+                    <button type="button" id="btn-open-boost" class="btn-header btn-icon-only btn-boost" aria-label="Boosterkaarten">
+                        <span aria-hidden="true">📦</span>
+                        <span id="boost-badge" class="boost-badge hidden">0</span>
+                    </button>
                     <button type="button" id="btn-open-heatmap" class="btn-header" aria-label="Heatmap bekijken">
                         <span aria-hidden="true">🔥</span>
                         <span>Heatmap</span>
@@ -2767,6 +2929,7 @@
                 </div>
                 <div id="fever-strip" class="fever-strip">
                     <span id="fever-status">🎁 ○○○○○</span>
+                    <span id="boost-hud" class="boost-hud" aria-label="Ingezette kaarten"></span>
                     <span id="fever-goal"></span>
                 </div>
             </div>
@@ -2893,6 +3056,7 @@
                 <div class="victory-extras">
                     <div id="victory-stars" class="victory-stars" aria-label="Sterren voor deze ronde"><span class="vstar">★</span><span class="vstar">★</span><span class="vstar">★</span></div>
                     <div id="level-line" class="level-line"><span id="level-text" class="level-text">LVL 1</span><div class="level-track"><div id="level-fill" class="level-fill"></div></div></div>
+                    <button type="button" id="victory-packs" class="victory-packs hidden"><span aria-hidden="true">📦</span><span id="vp-txt"></span></button>
                 </div>
 
                 <div class="victory-footer">
@@ -2989,6 +3153,61 @@
     <!-- ========================================================================
          LOSSE HEATMAP MODAL (#screen-heatmap — VANAF STARTSCHERM)
          ======================================================================== -->
+
+    <!-- Booster: kaarten inzetten voor een ronde -->
+    <div id="bx-pick" class="bx-modal hidden" role="dialog" aria-modal="true" aria-label="Boosterkaarten inzetten">
+        <div class="bx-sheet">
+            <div class="bx-sheet-head">
+                <h3 class="bx-h">📦 Kaarten inzetten?</h3>
+                <button type="button" id="bxp-cancel" class="bx-x" aria-label="Annuleren">✕</button>
+            </div>
+            <p class="bx-p">Kies maximaal 3 kaarten voor deze ronde. Ingezette kaarten zijn op zodra je de ronde afmaakt.</p>
+            <div id="bxp-grid" class="bx-grid bx-scroll"></div>
+            <button type="button" id="bxp-go" class="bx-btn go">Start zonder kaarten</button>
+            <button type="button" id="bxp-packs" class="bx-link hidden"></button>
+        </div>
+    </div>
+
+    <!-- Booster: korte uitleg bij het eerste pack -->
+    <div id="bx-intro" class="bx-modal hidden" role="dialog" aria-modal="true" aria-label="Uitleg boosterpacks">
+        <div class="bx-sheet bx-intro">
+            <div class="bx-pack sm" aria-hidden="true"><span class="bxp-ico">✨</span><span class="bxp-txt">BOOSTER</span></div>
+            <h3 class="bx-h">Je eerste booster-pack!</h3>
+            <ul class="bx-list">
+                <li><span aria-hidden="true">⭐</span><span>Voor elke tafelster die je verdient krijg je een pack met 3 kaarten.</span></li>
+                <li><span aria-hidden="true">📦</span><span>Zet vóór een ronde maximaal 3 kaarten in voor extra XP en bonussen.</span></li>
+                <li><span aria-hidden="true">✨</span><span>Een ingezette kaart is op na een voltooide ronde. Zeldzamere kaarten geven grotere bonussen.</span></li>
+                <li><span aria-hidden="true">🔔</span><span>Elk 5e pack bevat een Epische kaart, elk 10e een Legendarische.</span></li>
+            </ul>
+            <button type="button" id="bxi-go" class="bx-btn go">Naar mijn pack</button>
+        </div>
+    </div>
+
+    <!-- Booster: pack uitpakken -->
+    <div id="bx-open" class="bxo hidden" role="dialog" aria-modal="true" aria-label="Booster-pack openen">
+        <div class="bxo-rays" aria-hidden="true"></div>
+        <button type="button" id="bxo-skip" class="bxo-skip">Overslaan</button>
+        <div class="bxo-top">
+            <div id="bxo-title" class="bxo-title">Booster-pack</div>
+            <div id="bxo-hint" class="bxo-hint">Tik op het pack om het te openen</div>
+        </div>
+        <div id="bxo-stage" class="bxo-stage">
+            <button type="button" id="bxo-pack" class="bx-pack big" aria-label="Pack openen"><span class="bxp-ico">✨</span><span class="bxp-txt">BOOSTER</span><span id="bxo-num" class="bxp-num"></span></button>
+            <div id="bxo-big" class="bxo-big hidden">
+                <div class="bxo-inner">
+                    <div class="bxo-face bxo-back"><span>⭐</span></div>
+                    <div id="bxo-front" class="bxo-face bxo-front"></div>
+                </div>
+            </div>
+            <div id="bxo-burst" class="bxo-burst" aria-hidden="true"></div>
+        </div>
+        <div id="bxo-slots" class="bxo-slots"></div>
+        <div class="bxo-actions">
+            <button type="button" id="bxo-again" class="bx-btn go hidden">Nog een pack</button>
+            <button type="button" id="bxo-close" class="bx-btn ghost hidden">Klaar</button>
+        </div>
+    </div>
+
     <div id="screen-heatmap" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-hm-title">
         <div class="modal-card">
             <div class="heatmap-panel">
@@ -3329,6 +3548,66 @@
                 for (let i = 0; i < n; i++) this.bell(scale[i], now + i * 0.09, 0.8, 0.12);
                 if (tier >= 2) this.bell(261.63, now, 1.4, 0.12);
                 if (tier >= 3) { this.bell(2349.32, now + n * 0.09, 1.2, 0.1); this.bell(3135.96, now + n * 0.09 + 0.12, 1.4, 0.08); }
+            }
+
+            // Booster-pack scheurt open: oplopende spanning, dan een knal met belletjes
+            playPackTear() {
+                if (!this.ready()) return;
+                const now = this.ctx.currentTime;
+                this.sweep(now, 0.82, 300, 5200, 0.16);
+                this.tone(110, now, 0.82, 'sawtooth', 0.05, 420);
+                for (let i = 0; i < 8; i++) this.tone(420 + i * 140, now + i * 0.1, 0.12, 'triangle', 0.05 + i * 0.01);
+                this.noise(now + 0.82, 0.3, 3000, 'highpass', 0.2);
+                this.tone(90, now + 0.82, 0.35, 'sine', 0.3, 40);
+                [1046.5, 1568, 2093].forEach((f, i) => this.bell(f, now + 0.84 + i * 0.05, 0.9, 0.1));
+            }
+
+            // Kaart omgedraaid: hoe zeldzamer, hoe groter de onthulling
+            playCardReveal(rank = 0) {
+                if (!this.ready()) return;
+                const now = this.ctx.currentTime;
+                if (rank <= 0) {
+                    this.bell(784, now, 0.7, 0.16);
+                    this.bell(1175, now + 0.09, 0.8, 0.12);
+                } else if (rank === 1) {
+                    [880, 1109, 1319, 1760].forEach((f, i) => this.bell(f, now + i * 0.08, 0.9, 0.13));
+                    this.noise(now, 0.5, 6000, 'highpass', 0.06);
+                } else if (rank === 2) {
+                    [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568, 2093].forEach((f, i) => this.tone(f, now + i * 0.07, 0.5, 'triangle', 0.1));
+                    [1046.5, 1568, 2093].forEach((f) => this.bell(f, now + 0.5, 1.2, 0.12));
+                    this.sweep(now, 0.6, 400, 7000, 0.1);
+                    this.tone(70, now + 0.45, 0.4, 'sine', 0.28, 38);
+                } else {
+                    [60, 64, 67, 72].forEach((m, i) => this.brass(m, now + i * 0.12, i === 3 ? 1.3 : 0.28, 0.9));
+                    [2093, 2637, 3136, 4186].forEach((f, i) => this.bell(f, now + 0.5 + i * 0.09, 1.4, 0.1));
+                    this.sweep(now, 0.7, 300, 9000, 0.14);
+                    this.tone(60, now + 0.46, 0.6, 'sine', 0.34, 32);
+                    this.noise(now + 0.46, 0.8, 5000, 'highpass', 0.12);
+                }
+            }
+
+            // Kaartreeks klaar
+            playPackDone() {
+                if (!this.ready()) return;
+                const now = this.ctx.currentTime;
+                [784, 988, 1175, 1568].forEach((f, i) => this.bell(f, now + i * 0.1, 1.0, 0.1));
+            }
+
+            // Booster-bonus in de eindscore: een eigen, glinsterend geluidje dat nergens anders voorkomt
+            playBoostRow() {
+                if (!this.ready()) return;
+                const now = this.ctx.currentTime;
+                [1318.5, 1568, 1975.5, 2349.3, 2637, 3136].forEach((f, i) => this.tone(f, now + i * 0.045, 0.22, 'triangle', 0.08));
+                this.bell(3136, now + 0.3, 0.8, 0.09);
+                this.noise(now, 0.4, 8000, 'highpass', 0.05);
+            }
+
+            // Zacht pingetje als een kaart in de ronde iets oplevert
+            playBoostPing() {
+                if (!this.ready()) return;
+                const now = this.ctx.currentTime;
+                this.bell(1568, now, 0.35, 0.07);
+                this.bell(2093, now + 0.07, 0.4, 0.06);
             }
 
             playCombo() {
@@ -3997,6 +4276,33 @@
                     [[0,82,2],[2,86,2],[4,89,4],[8,86,2],[10,82,2],[12,77,4]],
                     [[0,79,2],[2,76,2],[4,72,4],[8,74,2],[10,76,2],[12,79,4]]
                 ]
+            },
+            booster: {
+                // Pakjesfeest: spannende opbouw voor het uitpakken van boosterpacks
+                name: 'Pakjesfeest', vol: 0.8, bpm: 118, swing: 0, pump: 0.85, fixedLevel: 3, filter: 9000,
+                noFill: true, noHatFill: true,
+                leadType: 'super', arpType: 'bell', bassType: 'saw', padType: 'soft', stab: [],
+                prog: [
+                    { r: 45, t: [57, 60, 64] }, { r: 41, t: [57, 60, 65] }, { r: 48, t: [55, 60, 64] }, { r: 43, t: [55, 59, 62] },
+                    { r: 45, t: [57, 60, 64] }, { r: 41, t: [57, 60, 65] }, { r: 43, t: [55, 59, 62] }, { r: 40, t: [56, 59, 64] }
+                ],
+                kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,1],
+                snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+                clap: true,
+                hat:   [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,1],
+                open:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+                bass:  [0,N,0,N, 7,N,0,N, 0,N,0,N, 12,N,7,N],
+                arp:   [0,1,2,1, 0,1,2,4, 0,1,2,1, 0,1,2,4],
+                lead: [
+                    [[0,81,2],[2,84,2],[4,88,4],[8,86,2],[10,84,2],[12,81,4]],
+                    [[0,81,2],[2,84,2],[4,89,4],[8,88,2],[10,84,2],[12,81,4]],
+                    [[0,79,2],[2,84,2],[4,88,4],[8,91,4],[12,88,4]],
+                    [[0,79,2],[2,83,2],[4,86,4],[8,83,2],[10,86,2],[12,91,4]],
+                    [[0,88,2],[2,84,2],[4,81,2],[6,84,2],[8,88,4],[12,93,4]],
+                    [[0,89,2],[2,84,2],[4,81,2],[6,84,2],[8,89,4],[12,93,4]],
+                    [[0,91,2],[2,86,2],[4,83,2],[6,86,2],[8,91,4],[12,95,4]],
+                    [[0,88,2],[2,83,2],[4,80,2],[6,83,2],[8,88,2],[10,92,2],[12,88,4]]
+                ]
             }
         };
 
@@ -4550,7 +4856,7 @@
             pickTrack(theme) {
                 let key = theme;
                 if (!MUSIC_TRACKS[key]) {
-                    const keys = Object.keys(MUSIC_TRACKS).filter((k) => k !== this.lastMixKey && k !== 'market' && k !== 'menu');
+                    const keys = Object.keys(MUSIC_TRACKS).filter((k) => k !== this.lastMixKey && k !== 'market' && k !== 'menu' && k !== 'booster');
                     key = keys[Math.floor(Math.random() * keys.length)];
                 }
                 this.lastMixKey = key;
@@ -5233,6 +5539,43 @@
             };
             // Bonus-XP voor een nieuwe tafelster (ster 1, 2, 3)
             const STAR_XP = [0, 300, 500, 800];
+
+            // ===== BOOSTERKAARTEN: kaartenset en vaste pack-samenstelling =====
+            const BX_RARITY = {
+                common: { name: 'Gewoon', rank: 0 },
+                rare:   { name: 'Zeldzaam', rank: 1 },
+                epic:   { name: 'Episch', rank: 2 },
+                legend: { name: 'Legendarisch', rank: 3 }
+            };
+            const BX_CARDS = [
+                { id: 'xp10',      r: 'common', icon: '🌟', name: 'Sterrenstof',     text: '+10% XP op elk goed antwoord', k: 'xp', v: 0.1 },
+                { id: 'speed50',   r: 'common', icon: '👟', name: 'Vlotte vingers',  text: 'Snelheidsbonus +50%', k: 'speed', v: 0.5 },
+                { id: 'hard50',    r: 'common', icon: '🌶️', name: 'Pittige hap',     text: '+50% XP op moeilijke sommen', k: 'hard', v: 0.5 },
+                { id: 'streak100', r: 'common', icon: '🔥', name: 'Vonkje',          text: 'Reeksbonus +100%', k: 'streak', v: 1 },
+                { id: 'warm5',     r: 'common', icon: '🏁', name: 'Vliegende start', text: 'Eerste 5 goede antwoorden: dubbele XP', k: 'warm', v: 5 },
+                { id: 'sprint50',  r: 'common', icon: '🏃', name: 'Eindsprint',      text: 'Vraag 16 t/m 20: +50% XP', k: 'sprint', v: 0.5 },
+                { id: 'xp25',      r: 'rare',   icon: '💫', name: 'Sterrenregen',    text: '+25% XP op elk goed antwoord', k: 'xp', v: 0.25 },
+                { id: 'speed100',  r: 'rare',   icon: '🏎️', name: 'Turbovingers',    text: 'Snelheidsbonus +100%', k: 'speed', v: 1 },
+                { id: 'hard100',   r: 'rare',   icon: '🌋', name: 'Vuurproef',       text: '+100% XP op moeilijke sommen', k: 'hard', v: 1 },
+                { id: 'chest2',    r: 'rare',   icon: '🎁', name: 'Dubbele schat',   text: 'Schatkisten leveren ×2 op', k: 'chest', v: 2 },
+                { id: 'comeback',  r: 'rare',   icon: '💪', name: 'Tweede kans',     text: 'Na een foutje: volgend goed antwoord +40 XP', k: 'comeback', v: 40 },
+                { id: 'shield',    r: 'rare',   icon: '🛡️', name: 'Reeksschild',     text: 'Je eerste fout verbreekt je reeks niet', k: 'shield', v: 1 },
+                { id: 'star50',    r: 'rare',   icon: '🎓', name: 'Slimme leerling', text: 'Nieuwe tafelster: +50% sterbonus', k: 'star', v: 0.5 },
+                { id: 'xp50',      r: 'epic',   icon: '🌈', name: 'Regenboogkracht', text: '+50% XP op elk goed antwoord', k: 'xp', v: 0.5 },
+                { id: 'speed200',  r: 'epic',   icon: '🌩️', name: 'Bliksemschicht',  text: 'Snelheidsbonus +200%', k: 'speed', v: 2 },
+                { id: 'hard200',   r: 'epic',   icon: '🐲', name: 'Drakentemmer',    text: '+200% XP op moeilijke sommen', k: 'hard', v: 2 },
+                { id: 'chest3',    r: 'epic',   icon: '💰', name: 'Schatkamer',      text: 'Schatkisten leveren ×3 op', k: 'chest', v: 3 },
+                { id: 'perfect2',  r: 'epic',   icon: '👑', name: 'Kroonbonus',      text: 'Perfecte ronde: +500 XP extra', k: 'perfect', v: 1 },
+                { id: 'time100',   r: 'epic',   icon: '⏱️', name: 'Tijdmeester',     text: 'Tijdbonus +100%', k: 'time', v: 1 },
+                { id: 'star100',   r: 'epic',   icon: '🏅', name: 'Meesterbrein',    text: 'Nieuwe tafelster: +100% sterbonus', k: 'star', v: 1 },
+                { id: 'xp100',     r: 'legend', icon: '☀️', name: 'Gouden ronde',    text: '+100% XP op elk goed antwoord', k: 'xp', v: 1 },
+                { id: 'hard300',   r: 'legend', icon: '🗡️', name: 'Eindbazenjager',  text: '+300% XP op moeilijke sommen', k: 'hard', v: 3 },
+                { id: 'chest5',    r: 'legend', icon: '🏰', name: 'Drakenschat',     text: 'Schatkisten leveren ×5 op', k: 'chest', v: 5 },
+                { id: 'speed400',  r: 'legend', icon: '🌠', name: 'Komeetvingers',   text: 'Snelheidsbonus +400%', k: 'speed', v: 4 }
+            ];
+            const BX_BY_ID = {};
+            BX_CARDS.forEach((c) => { BX_BY_ID[c.id] = c; });
+            const BX_MAX = 3;
             const newTally = () => ({ correct: 0, base: 0, streakXP: 0, speedXP: 0, fastCount: 0, chests: 0, chestXP: 0, diff: { known: { n: 0, xp: 0 }, hard: { n: 0, xp: 0 }, boss: { n: 0, xp: 0 } } });
             // Tijdbonus (seconden voor de hele ronde van 20 vragen); makkelijk aan te passen
             const TIME_TIERS = [
@@ -5277,7 +5620,8 @@
                 tallyDone: false,
                 tallyToken: 0,
                 shownLevel: 1,
-                tally: newTally()
+                tally: newTally(),
+                boost: { cards: [], total: 0, log: {} }
             };
 
             const screens = {
@@ -5287,7 +5631,8 @@
                 summary: document.getElementById('screen-summary'),
                 profiles: document.getElementById('screen-profiles'),
                 market: document.getElementById('screen-market'),
-                settings: document.getElementById('screen-settings')
+                settings: document.getElementById('screen-settings'),
+                boost: document.getElementById('screen-boost')
             };
 
             const els = {
@@ -5503,14 +5848,17 @@
                 } catch (e) { wakeLock = null; }
             }
 
+            const musicKeyFor = (name) => (name === 'market' ? 'market' : (['profiles', 'settings', 'start', 'summary', 'boost'].includes(name) ? 'menu' : null));
+
             function showScreen(name) {
                 currentScreen = name;
                 holdScreen(name === 'quiz' || name === 'victory');
                 if (name === 'start') renderMastery();
                 if (name === 'profiles') renderProfiles();
                 // Menumuziek loopt door over profielen, instellingen, tafelkeuze en statistieken; de markt heeft een eigen nummer
-                audio.setScreenMusic(name === 'market' ? 'market' : (['profiles', 'settings', 'start', 'summary'].includes(name) ? 'menu' : null));
+                audio.setScreenMusic(musicKeyFor(name));
                 if (name === 'settings') syncSettingsUI();
+                if (name === 'start' || name === 'boost') { bxRefreshBadge(); if (name === 'boost') bxRenderScreen(); setTimeout(bxMaybeIntro, 400); }
                 Object.entries(screens).forEach(([key, sec]) => {
                     sec.classList.toggle('hidden', key !== name);
                 });
@@ -5619,18 +5967,35 @@
                 });
 
                 // Tijdbonus: vermenigvuldigt álles wat de ronde heeft opgeleverd
-                const subtotal = state.roundXP + bonus + starXP;
+                // Boosterkaarten: extra's die pas aan het einde van de ronde bekend zijn
+                let bxEnd = 0;
+                if (perfect && bxHas('perfect2')) { bxAdd('perfect2', bonus); bxEnd += bonus; }
+                BX_CARDS.forEach((c) => {
+                    if (c.k === 'star' && bxHas(c.id) && starXP > 0) { const x = Math.round(starXP * c.v); bxAdd(c.id, x); bxEnd += x; }
+                });
+                const subtotal = state.roundXP + bonus + starXP + bxEnd;
                 const secs = Math.round(state.roundElapsedSec);
                 const tier = TIME_TIERS.find((x) => state.roundElapsedSec < x.max) || null;
                 const timeExtra = tier ? Math.round(subtotal * (tier.mult - 1)) : 0;
-                const total = subtotal + timeExtra;
+                let timeBoost = 0;
+                BX_CARDS.forEach((c) => {
+                    if (c.k === 'time' && bxHas(c.id) && timeExtra > 0) { const x = Math.round(timeExtra * c.v); bxAdd(c.id, x); timeBoost += x; }
+                });
+                const total = subtotal + timeExtra + timeBoost;
 
-                state.xp += bonus + starXP + timeExtra;
+                state.xp += bonus + starXP + bxEnd + timeExtra + timeBoost;
                 while (state.xp >= xpNeededForLevel(state.level)) {
                     state.xp -= xpNeededForLevel(state.level);
                     state.level += 1;
                 }
                 saveXP();
+
+                // Ingezette kaarten zijn nu op; nieuwe sterren geven nieuwe packs
+                const bxD = bxSync(now);
+                const usedCards = state.boost.cards.slice();
+                usedCards.forEach((id) => { if ((bxD.have[id] || 0) > 0) bxD.have[id] -= 1; });
+                bxSave(bxD);
+                const newPacks = Math.max(0, bxD.earned - (state.boost.earnedBefore || bxD.earned));
 
                 const best = readJSON(pk('best'), { xp: 0 });
                 const last = readJSON(pk('last'), null);
@@ -5662,6 +6027,9 @@
                     const rest = newStars.slice(3);
                     rows.push({ icon: '⭐', label: `Nog ${rest.length} tafelsterren`, sub: 'Je tafels worden steeds sterker', value: rest.reduce((a, x) => a + x.xp, 0), big: true });
                 }
+                if (usedCards.length && state.boost.total > 0) {
+                    rows.push({ icon: '📦', label: 'Booster-bonus', sub: usedCards.map((id) => BX_BY_ID[id].name).join(', '), value: state.boost.total, boost: true });
+                }
                 if (tier && timeExtra > 0) {
                     const mTxt = String(tier.mult).replace('.', ',');
                     rows.push({ icon: tier.icon, label: `${tier.name} ×${mTxt}`, sub: `Ronde in ${secs} s · ×${mTxt} op alles`, value: timeExtra, big: tier.mult >= 1.5 });
@@ -5669,7 +6037,7 @@
 
                 state.roundSummary = {
                     rows,
-                    perfect, total, stars, newRecord, faster, newStars,
+                    perfect, total, stars, newRecord, faster, newStars, newPacks,
                     levelBefore: state.levelBefore || state.level,
                     levelAfter: state.level,
                     dayStreak: readDayStreak()
@@ -6057,7 +6425,7 @@
             /**
              * Ronde verloop (20 vragen met bulletproof overgang)
              */
-            function startRound(kind) {
+            function beginRound(kind, boostIds) {
                 // bindFastTap geeft een event mee; alleen de string 'smart' telt
                 state.roundKind = kind === 'smart' ? 'smart' : (kind === 'replay' ? (state.roundKind || 'normal') : 'normal');
                 if (state.roundKind !== 'smart' && state.selectedTables.size === 0) return;
@@ -6079,6 +6447,9 @@
                 state.levelBefore = state.level;
                 state.shownLevel = state.level;
                 state.tally = newTally();
+                state.boost = bxNewRound(boostIds || []);
+                state.boost.earnedBefore = bxSync().earned;
+                bxRenderHud();
 
                 setFill(els.xpBarFill, (state.xp / xpNeededForLevel(state.level)) * 100);
                 els.lvlBadge.textContent = `LVL ${state.level}`;
@@ -6206,14 +6577,18 @@
                             fx.spawnFloatingText(ox, oy - 12, label, '#34d399', 1.0);
                         }
 
+                        const bx = bxOnCorrect({ earnedXP, streakXP, speedPart: speedXP + multiXP, diffCat, idx: state.currentIndex });
                         const gemCount = isJackpot ? 14 : (isCrit ? 10 : Math.min(5 + Math.floor(state.streak / 2), 11));
                         fx.spawnMagneticGems(ox, oy, els.xpHud, gemCount, state.streak >= 10);
-                        addXP(earnedXP);
+                        addXP(earnedXP + bx);
+                        if (bx > 0) bxShowGain(bx, ox, oy);
                         updateStreakVisuals(prevStreak);
                         if (state.score % 5 === 0 && state.score < TOTAL_QUESTIONS) {
                             state.tally.chests += 1;
                             state.tally.chestXP += CHEST_XP;
                             grantXP(CHEST_XP);
+                            const cbx = bxChestExtra();
+                            if (cbx > 0) { grantXP(cbx); setTimeout(() => { if (currentScreen === 'quiz') { fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.4, `📦 +${cbx}`, '#c084fc', 1.1); audio.playBoostPing(); } }, 1100); }
                             setTimeout(() => { if (currentScreen === 'quiz') triggerBonusChest(); }, 900);
                         }
 
@@ -6226,7 +6601,8 @@
                         nextDelay = 400;
                     } else {
                         const prevStreak = state.streak;
-                        state.streak = 0;
+                        state.boost.afterWrong = true;
+                        if (!bxShieldSave(prevStreak, ox, oy)) state.streak = 0;
                         updateStreakVisuals(prevStreak);
                         audio.playWrong();
                         buzz(30);
@@ -6292,6 +6668,7 @@
             const BEAT_MS = 60000 / 144;
             const fmtN = (n) => Number(n).toLocaleString('nl-NL');
             const GOLD_GEMS = ['#fde047', '#fbbf24', '#f59e0b', '#fef08a'];
+            const PURPLE_GEMS = ['#e879f9', '#c084fc', '#a855f7', '#f5d0fe'];
 
             function countUp(el, from, to, ms, token) {
                 const start = performance.now();
@@ -6316,7 +6693,7 @@
                 host.innerHTML = '';
                 rs.rows.forEach((r) => {
                     const row = document.createElement('div');
-                    row.className = `loot-row${r.big ? ' big' : ''}${r.value < 0 ? ' neg' : ''}`;
+                    row.className = `loot-row${r.big ? ' big' : ''}${r.value < 0 ? ' neg' : ''}${r.boost ? ' boost' : ''}`;
                     row.innerHTML = `<div class="loot-ico" aria-hidden="true">${r.icon}</div>`
                         + `<div class="loot-txt"><div class="loot-label">${r.label}</div><div class="loot-sub">${r.sub}</div></div>`
                         + `<div class="loot-val"><span class="sg">${r.value < 0 ? '−' : '+'}</span><span class="n">0</span></div>`;
@@ -6365,6 +6742,7 @@
                 levelFill.style.transition = 'none';
                 levelFill.style.width = '0%';
                 els.victoryKicker.textContent = '✨ SCHATKIST GEVONDEN! ✨';
+                document.getElementById('victory-packs').classList.add('hidden');
                 els.victoryHeading.textContent = isPerfect ? 'ONVERSLAANBAAR!' : (state.score >= 16 ? 'Geweldige ronde!' : 'Ronde voltooid!');
                 els.victoryHint.textContent = 'Tik op het scherm om te versnellen';
 
@@ -6396,6 +6774,7 @@
                     }
                     els.victoryHint.textContent = '';
                     state.tallyDone = true;
+                    showVictoryPacks();
                     audio.playCombo();
                 };
 
@@ -6478,10 +6857,11 @@
                             popEl(totalBox, 'bump');
                             buzz(12);
                             const vr = valEl.getBoundingClientRect();
+                            if (r.boost) audio.playBoostRow();
                             if (r.value > 0) {
                                 fx.spawnMagneticGems(vr.left + vr.width / 2, vr.top + vr.height / 2, totalEl,
                                     Math.max(4, Math.min(12, Math.round(r.value / 40) + 3)), false, null,
-                                    { silent: true, palette: GOLD_GEMS });
+                                    { silent: true, palette: r.boost ? PURPLE_GEMS : GOLD_GEMS });
                             }
                             if (r.big) {
                                 triggerFlash();
@@ -6578,6 +6958,7 @@
                     scheduleVictory(tNext + rs.newStars.length * 900 + 500, () => {
                         els.victoryHint.textContent = '';
                         state.tallyDone = true;
+                        showVictoryPacks();
                     });
                 };
 
@@ -6750,7 +7131,12 @@
             let lastBackAt = 0;
             history.pushState({ tafels: 1 }, '');
             window.addEventListener('popstate', () => {
-                if (!els.modalHeatmap.classList.contains('hidden')) {
+                if (bxCloseTopLayer()) {
+                    history.pushState({ tafels: 1 }, '');
+                } else if (currentScreen === 'boost') {
+                    showScreen('start');
+                    history.pushState({ tafels: 1 }, '');
+                } else if (!els.modalHeatmap.classList.contains('hidden')) {
                     els.modalHeatmap.classList.add('hidden');
                     history.pushState({ tafels: 1 }, '');
                 } else if (currentScreen === 'settings') {
@@ -6974,7 +7360,7 @@
             }
 
             function deleteProfile(id) {
-                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
+                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
                 profilesData.list = profilesData.list.filter((p) => p.id !== id);
                 if (profilesData.last === id) profilesData.last = null;
                 saveProfiles();
@@ -6995,6 +7381,7 @@
                 state.shownLevel = state.level;
                 state.roundXP = 0;
                 state.roundSummary = null;
+                state.boost = bxNewRound([]);
                 profilesData.last = id;
                 saveProfiles();
                 const pr = profilesData.list.find((x) => x.id === id);
@@ -7291,6 +7678,391 @@
             });
             document.getElementById('mk-back').addEventListener('click', () => { audio.playTick(); closeSheet(); showScreen('profiles'); });
 
+
+
+            // ================================================================
+            // BOOSTERKAARTEN: packs, verzameling, inzetten en effecten
+            // ================================================================
+            const bxLoad = () => {
+                const d = readJSON(pk('boost'), null) || {};
+                return { earned: d.earned || 0, opened: d.opened || 0, have: d.have || {}, got: d.got || {}, intro: !!d.intro };
+            };
+            const bxSave = (d) => { try { if (state.profileId) safeStorage.set(pk('boost'), JSON.stringify(d)); } catch (e) {} };
+            const bxStarTotal = (snap) => Object.values(snap || starSnapshot()).reduce((a, b) => a + b, 0);
+            // Verdiende packs onthouden we als hoogste sterrenaantal ooit; opnieuw verdienen geeft niets dubbel
+            function bxSync(snap) {
+                const d = bxLoad();
+                const st = bxStarTotal(snap);
+                if (st > d.earned) { d.earned = st; bxSave(d); }
+                return d;
+            }
+            const bxUnopened = (d) => Math.max(0, d.earned - d.opened);
+            const bxHaveCount = (d) => Object.values(d.have).reduce((a, b) => a + (b > 0 ? b : 0), 0);
+            const bxHash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+
+            // Vaste samenstelling per pack: 1 gewone kaart, 1 gewone (elk 3e pack zeldzaam) en 1 zeldzame
+            // (elk 5e pack episch, elk 10e legendarisch)
+            function bxPackPlan(n) {
+                return ['common', n % 3 === 0 ? 'rare' : 'common', n % 10 === 0 ? 'legend' : (n % 5 === 0 ? 'epic' : 'rare')];
+            }
+            // Binnen een zeldzaamheid kiezen we de kaart die je het minst hebt gekregen (gelijkspel: vaste volgorde per profiel)
+            function bxPickCard(rarity, d, n, slot, taken) {
+                const pool = BX_CARDS.filter((c) => c.r === rarity);
+                const cnt = (c) => (d.got[c.id] || 0) + taken.filter((t) => t === c.id).length;
+                pool.sort((a, b) => (cnt(a) - cnt(b)) || (bxHash(`${state.profileId}|${n}|${slot}|${a.id}`) - bxHash(`${state.profileId}|${n}|${slot}|${b.id}`)));
+                return pool[0].id;
+            }
+            function bxOpenPack() {
+                const d = bxSync();
+                if (bxUnopened(d) < 1) return null;
+                const n = d.opened + 1;
+                const taken = [];
+                bxPackPlan(n).forEach((rar, slot) => taken.push(bxPickCard(rar, d, n, slot, taken)));
+                taken.forEach((id) => { d.have[id] = (d.have[id] || 0) + 1; d.got[id] = (d.got[id] || 0) + 1; });
+                d.opened = n;
+                bxSave(d);
+                return { n, cards: taken };
+            }
+            function bxNextSpecial(d) {
+                let m = d.opened + 1;
+                while (m % 5 !== 0) m += 1;
+                return { n: m, r: m % 10 === 0 ? 'legend' : 'epic' };
+            }
+
+            // ----- kaarten in een ronde -----
+            const bxNewRound = (ids) => ({ cards: ids.slice(), total: 0, log: {}, shieldUsed: false, afterWrong: false, lastHits: [] });
+            const bxHas = (id) => state.boost.cards.includes(id);
+            function bxAdd(id, xp) {
+                if (xp <= 0) return;
+                state.boost.log[id] = (state.boost.log[id] || 0) + xp;
+                state.boost.total += xp;
+            }
+            function bxOnCorrect(a) {
+                const b = state.boost;
+                if (!b.cards.length) return 0;
+                let total = 0;
+                b.lastHits = [];
+                const hard = a.diffCat === 'hard' || a.diffCat === 'boss';
+                const add = (id, x) => { x = Math.round(x); if (x > 0) { bxAdd(id, x); total += x; b.lastHits.push(id); } };
+                b.cards.forEach((id) => {
+                    const c = BX_BY_ID[id];
+                    if (c.k === 'xp') add(id, a.earnedXP * c.v);
+                    else if (c.k === 'speed') { if (a.speedPart > 0) add(id, a.speedPart * c.v); }
+                    else if (c.k === 'hard') { if (hard) add(id, a.earnedXP * c.v); }
+                    else if (c.k === 'streak') add(id, a.streakXP * c.v);
+                    else if (c.k === 'warm') { if (state.score <= c.v) add(id, a.earnedXP); }
+                    else if (c.k === 'sprint') { if (a.idx >= 15) add(id, a.earnedXP * c.v); }
+                    else if (c.k === 'comeback') { if (b.afterWrong) add(id, c.v); }
+                });
+                b.afterWrong = false;
+                return total;
+            }
+            function bxChestExtra() {
+                let t = 0;
+                state.boost.cards.forEach((id) => {
+                    const c = BX_BY_ID[id];
+                    if (c.k === 'chest') { const x = Math.round(CHEST_XP * (c.v - 1)); bxAdd(id, x); t += x; bxPulse(id); }
+                });
+                return t;
+            }
+            function bxShieldSave(prevStreak, ox, oy) {
+                const b = state.boost;
+                if (!bxHas('shield') || b.shieldUsed || prevStreak < 1) return false;
+                b.shieldUsed = true;
+                bxPulse('shield');
+                const hud = document.getElementById('boost-hud').querySelector('[data-id="shield"]');
+                if (hud) hud.style.opacity = '0.35';
+                audio.playBoostPing();
+                fx.spawnFloatingText(ox, oy - 40, '🛡️ Reeks gered!', '#7dd3fc', 1.1);
+                return true;
+            }
+            function bxShowGain(bx, ox, oy) {
+                state.boost.lastHits.forEach(bxPulse);
+                audio.playBoostPing();
+                fx.spawnFloatingText(ox, oy - 44, `📦 +${bx}`, '#d8b4fe', 1.0);
+            }
+            function bxPulse(id) {
+                const el = document.getElementById('boost-hud').querySelector(`[data-id="${id}"]`);
+                if (!el) return;
+                el.classList.remove('hit');
+                void el.offsetWidth;
+                el.classList.add('hit');
+            }
+            function bxRenderHud() {
+                document.getElementById('boost-hud').innerHTML = state.boost.cards.map((id) => `<i class="r-${BX_BY_ID[id].r}" data-id="${id}" title="${BX_BY_ID[id].name}">${BX_BY_ID[id].icon}</i>`).join('');
+            }
+            function showVictoryPacks() {
+                const rs = state.roundSummary;
+                const btn = document.getElementById('victory-packs');
+                if (!rs || !rs.newPacks) return;
+                document.getElementById('vp-txt').textContent = rs.newPacks === 1 ? '1 nieuw pack! Openen' : `${rs.newPacks} nieuwe packs! Openen`;
+                btn.classList.remove('hidden');
+                audio.playBoostPing();
+            }
+
+            // ----- weergave -----
+            const bxCardHTML = (c, o = {}) => {
+                const tag = o.tag || 'div';
+                const lock = !!o.lock;
+                return `<${tag}${tag === 'button' ? ' type="button"' : ''} class="bx-card r-${c.r}${o.cls ? ' ' + o.cls : ''}" data-id="${c.id}">`
+                    + `<span class="bx-ico" aria-hidden="true">${lock ? '❔' : c.icon}</span>`
+                    + `<span class="bx-name">${lock ? '???' : c.name}</span>`
+                    + `<span class="bx-text">${lock ? 'Nog niet gevonden' : c.text}</span>`
+                    + `<span class="bx-rar">${BX_RARITY[c.r].name}</span>`
+                    + `${o.count > 1 ? `<span class="bx-count">×${o.count}</span>` : ''}</${tag}>`;
+            };
+            function bxRefreshBadge() {
+                const badge = document.getElementById('boost-badge');
+                if (!state.profileId) { badge.classList.add('hidden'); return; }
+                const n = bxUnopened(bxSync());
+                badge.textContent = String(n);
+                badge.classList.toggle('hidden', n < 1);
+            }
+            function bxRenderScreen() {
+                const d = bxSync();
+                const un = bxUnopened(d);
+                document.getElementById('bxs-count').textContent = un === 1 ? '1 pack klaar' : `${un} packs klaar`;
+                const sp = bxNextSpecial(d);
+                document.getElementById('bxs-hint').innerHTML = `⭐ Elke nieuwe tafelster = 1 pack.<br>Pack #${sp.n} bevat een ${sp.r === 'legend' ? 'Legendarische' : 'Epische'} kaart.`;
+                const open = document.getElementById('bxs-open');
+                open.disabled = un < 1;
+                open.textContent = un < 1 ? 'Verdien een ster' : 'Open pack';
+                const found = BX_CARDS.filter((c) => (d.got[c.id] || 0) > 0).length;
+                document.getElementById('bxs-found').textContent = `${found}/${BX_CARDS.length}`;
+                document.getElementById('bxs-grid').innerHTML = BX_CARDS.map((c) => bxCardHTML(c, { lock: !(d.got[c.id] > 0), count: d.have[c.id] || 0, cls: (d.have[c.id] || 0) < 1 && d.got[c.id] > 0 ? 'dim' : '' })).join('');
+            }
+
+            // ----- uitleg bij het eerste pack -----
+            const bxIntroEl = document.getElementById('bx-intro');
+            function bxMaybeIntro() {
+                if (!state.profileId || (currentScreen !== 'start' && currentScreen !== 'boost')) return;
+                if (!bxOverlaysClosed()) return;
+                const d = bxSync();
+                if (d.intro || bxUnopened(d) < 1) return;
+                d.intro = true;
+                bxSave(d);
+                document.getElementById('bxi-go').textContent = currentScreen === 'boost' ? 'Begrepen!' : 'Naar mijn pack';
+                bxIntroEl.classList.remove('hidden');
+                audio.playBoostPing();
+            }
+            function bxIntroClose() { bxIntroEl.classList.add('hidden'); }
+            document.getElementById('bxi-go').addEventListener('click', () => {
+                bxIntroClose();
+                audio.playTick();
+                if (currentScreen !== 'boost') showScreen('boost');
+            });
+
+            // ----- kaarten inzetten voor een ronde -----
+            const bxPickEl = document.getElementById('bx-pick');
+            const bxPick = { kind: 'normal', sel: [] };
+            function startRound(kind) {
+                const k = kind === 'smart' ? 'smart' : (kind === 'replay' ? (state.roundKind || 'normal') : 'normal');
+                if (k !== 'smart' && state.selectedTables.size === 0) return;
+                const d = bxSync();
+                if (bxHaveCount(d) > 0) { audio.unlock(); bxOpenPick(kind === 'smart' ? 'smart' : (kind === 'replay' ? 'replay' : 'normal')); return; }
+                beginRound(kind, []);
+            }
+            function bxOpenPick(kind) {
+                bxPick.kind = kind;
+                bxPick.sel = [];
+                bxRenderPick();
+                bxPickEl.classList.remove('hidden');
+            }
+            function bxRenderPick() {
+                const d = bxLoad();
+                const full = bxPick.sel.length >= BX_MAX;
+                const owned = BX_CARDS.filter((c) => (d.have[c.id] || 0) > 0).sort((a, b) => BX_RARITY[b.r].rank - BX_RARITY[a.r].rank);
+                document.getElementById('bxp-grid').innerHTML = owned.map((c) => {
+                    const on = bxPick.sel.includes(c.id);
+                    return bxCardHTML(c, { tag: 'button', count: d.have[c.id], cls: `pickable${on ? ' sel' : ''}${full && !on ? ' dim' : ''}` });
+                }).join('');
+                const n = bxPick.sel.length;
+                document.getElementById('bxp-go').textContent = n === 0 ? 'Start zonder kaarten' : (n === 1 ? 'Start met 1 kaart' : `Start met ${n} kaarten`);
+                const un = bxUnopened(d);
+                const link = document.getElementById('bxp-packs');
+                link.classList.toggle('hidden', un < 1);
+                link.textContent = un === 1 ? '📦 Je hebt nog 1 pack om te openen' : `📦 Je hebt nog ${un} packs om te openen`;
+            }
+            function bxPickClose() { bxPickEl.classList.add('hidden'); }
+            document.getElementById('bxp-grid').addEventListener('click', (e) => {
+                const card = e.target.closest('.bx-card');
+                if (!card) return;
+                const id = card.dataset.id;
+                const i = bxPick.sel.indexOf(id);
+                if (i >= 0) bxPick.sel.splice(i, 1);
+                else if (bxPick.sel.length < BX_MAX) bxPick.sel.push(id);
+                else return;
+                audio.playTick();
+                bxRenderPick();
+            });
+            document.getElementById('bxp-go').addEventListener('click', () => {
+                const ids = bxPick.sel.slice();
+                bxPickClose();
+                beginRound(bxPick.kind, ids);
+            });
+            document.getElementById('bxp-cancel').addEventListener('click', () => { audio.playTick(); bxPickClose(); });
+            document.getElementById('bxp-packs').addEventListener('click', () => { bxPickClose(); showScreen('boost'); });
+
+            // ----- pack uitpakken (met animatie en eigen muziek) -----
+            const bxoEl = document.getElementById('bx-open');
+            const bxoPack = document.getElementById('bxo-pack');
+            const bxoBig = document.getElementById('bxo-big');
+            const bxoFront = document.getElementById('bxo-front');
+            const bxoBurst = document.getElementById('bxo-burst');
+            const bxoSlots = document.getElementById('bxo-slots');
+            const bxoHint = document.getElementById('bxo-hint');
+            const bxo = { res: null, i: 0, phase: 'idle', timers: [] };
+            const bxoLater = (ms, fn) => { bxo.timers.push(setTimeout(fn, ms)); };
+            function bxoClearTimers() { bxo.timers.forEach(clearTimeout); bxo.timers = []; }
+            function bxoSlotsInit() {
+                bxoSlots.innerHTML = '<div class="bxo-slot"></div><div class="bxo-slot"></div><div class="bxo-slot"></div>';
+            }
+            function bxoFillSlot(i) {
+                const c = BX_BY_ID[bxo.res.cards[i]];
+                const slot = bxoSlots.children[i];
+                const tmp = document.createElement('div');
+                tmp.innerHTML = bxCardHTML(c);
+                slot.replaceWith(tmp.firstChild);
+            }
+            function bxoOpen() {
+                const res = bxOpenPack();
+                if (!res) return;
+                bxoClearTimers();
+                bxo.res = res;
+                bxo.i = 0;
+                bxo.phase = 'pack';
+                document.getElementById('bxo-title').textContent = 'Booster-pack';
+                document.getElementById('bxo-num').textContent = `#${res.n}`;
+                bxoHint.textContent = 'Tik op het pack om het te openen';
+                bxoEl.classList.remove('done');
+                bxoPack.classList.remove('tearing', 'hidden');
+                bxoBig.className = 'bxo-big hidden';
+                bxoBurst.classList.remove('go');
+                bxoSlotsInit();
+                document.getElementById('bxo-again').classList.add('hidden');
+                document.getElementById('bxo-close').classList.add('hidden');
+                document.getElementById('bxo-skip').classList.remove('hidden');
+                bxoEl.classList.remove('hidden');
+                audio.setScreenMusic('booster');
+            }
+            function bxoBurstAt(rank, rar) {
+                const r = bxoBurst.getBoundingClientRect();
+                const cx = r.left + r.width / 2;
+                const cy = r.top + r.height / 2;
+                if (vfx.particles) {
+                    bxoBurst.classList.remove('go');
+                    void bxoBurst.offsetWidth;
+                    bxoBurst.classList.add('go');
+                    fx.spawnShockwave(cx, cy, rank >= 3 ? '#fbbf24' : (rank === 2 ? '#c084fc' : '#38bdf8'), 120 + rank * 40);
+                    if (rank >= 1) fx.spawnConfetti(cx, cy, 20 + rank * 16);
+                    if (rank >= 2) fx.spawnFirework(cx, cy - 70);
+                    if (rank >= 3) { fx.spawnCoinFountain(cx, cy, 30, 1); fx.spawnFirework(fx.width * 0.2, fx.height * 0.25); fx.spawnFirework(fx.width * 0.8, fx.height * 0.25); }
+                }
+                if (rank >= 2) { triggerFlash(); triggerMicroShake(); buzz(rank >= 3 ? [30, 40, 30, 40, 120] : [30, 40, 60]); }
+            }
+            function bxoTear() {
+                if (bxo.phase !== 'pack') return;
+                bxo.phase = 'tearing';
+                bxoHint.textContent = '';
+                audio.playPackTear();
+                buzz([10, 30, 10, 30, 10, 30, 40]);
+                bxoPack.classList.add('tearing');
+                bxoLater(880, () => {
+                    bxoBurstAt(1, 'rare');
+                    bxoPack.classList.add('hidden');
+                    document.getElementById('bxo-title').textContent = 'Je kaarten!';
+                    bxoShowBack();
+                });
+            }
+            function bxoShowBack() {
+                const c = BX_BY_ID[bxo.res.cards[bxo.i]];
+                bxoFront.innerHTML = bxCardHTML(c);
+                bxoBig.className = `bxo-big enter r-${c.r}`;
+                bxo.phase = 'back';
+                bxoHint.textContent = `Tik op de kaart om hem om te draaien (${bxo.i + 1}/3)`;
+            }
+            function bxoFlip() {
+                if (bxo.phase !== 'back') return;
+                bxo.phase = 'flipping';
+                const c = BX_BY_ID[bxo.res.cards[bxo.i]];
+                const rank = BX_RARITY[c.r].rank;
+                bxoBig.classList.add('flipped');
+                audio.playCardReveal(rank);
+                bxoHint.textContent = '';
+                bxoLater(380, () => bxoBurstAt(rank, c.r));
+                bxoLater(900, () => {
+                    bxo.phase = 'shown';
+                    bxoHint.textContent = `${BX_RARITY[c.r].name}! Tik om verder te gaan`;
+                });
+            }
+            function bxoNext() {
+                if (bxo.phase !== 'shown') return;
+                bxo.phase = 'moving';
+                bxoFillSlot(bxo.i);
+                bxoBig.classList.add('leaving');
+                audio.playTick();
+                bxo.i += 1;
+                if (bxo.i < 3) bxoLater(330, bxoShowBack);
+                else bxoLater(330, bxoFinish);
+            }
+            function bxoFinish() {
+                bxo.phase = 'done';
+                bxoEl.classList.add('done');
+                bxoBig.className = 'bxo-big hidden';
+                document.getElementById('bxo-title').textContent = 'Nieuwe kaarten!';
+                bxoHint.textContent = 'Ze staan klaar in je verzameling';
+                bxoActionsShow();
+                audio.playPackDone();
+            }
+            function bxoActionsShow() {
+                const left = bxUnopened(bxLoad());
+                const again = document.getElementById('bxo-again');
+                again.classList.toggle('hidden', left < 1);
+                again.textContent = `Nog een pack (${left})`;
+                const close = document.getElementById('bxo-close');
+                close.classList.remove('hidden');
+                close.textContent = 'Klaar';
+                document.getElementById('bxo-skip').classList.add('hidden');
+            }
+            function bxoSkip() {
+                if (bxo.phase === 'done' || bxo.phase === 'idle') return;
+                bxoClearTimers();
+                bxoPack.classList.add('hidden');
+                for (let i = 0; i < 3; i++) if (bxoSlots.children[i] && bxoSlots.children[i].classList.contains('bxo-slot')) bxoFillSlot(i);
+                bxo.i = 3;
+                bxoFinish();
+            }
+            function bxoClose() {
+                bxoClearTimers();
+                bxo.phase = 'idle';
+                bxoEl.classList.add('hidden');
+                audio.setScreenMusic(musicKeyFor(currentScreen));
+                bxRefreshBadge();
+                if (currentScreen === 'boost') bxRenderScreen();
+            }
+            document.getElementById('bxo-stage').addEventListener('click', () => {
+                if (bxo.phase === 'pack') bxoTear();
+                else if (bxo.phase === 'back') bxoFlip();
+                else if (bxo.phase === 'shown') bxoNext();
+            });
+            document.getElementById('bxo-skip').addEventListener('click', bxoSkip);
+            document.getElementById('bxo-close').addEventListener('click', () => { audio.playTick(); bxoClose(); });
+            document.getElementById('bxo-again').addEventListener('click', () => { bxoOpen(); bxRenderScreen(); });
+            function bxOverlaysClosed() {
+                return bxoEl.classList.contains('hidden') && bxPickEl.classList.contains('hidden') && bxIntroEl.classList.contains('hidden');
+            }
+            function bxCloseTopLayer() {
+                if (!bxoEl.classList.contains('hidden')) { bxoClose(); return true; }
+                if (!bxPickEl.classList.contains('hidden')) { bxPickClose(); return true; }
+                if (!bxIntroEl.classList.contains('hidden')) { bxIntroClose(); return true; }
+                return false;
+            }
+
+            // ----- schermen en knoppen -----
+            document.getElementById('btn-open-boost').addEventListener('click', () => { audio.playTick(); showScreen('boost'); });
+            document.getElementById('bxs-back').addEventListener('click', () => { audio.playTick(); showScreen('start'); });
+            document.getElementById('bxs-open').addEventListener('click', () => { audio.unlock(); bxoOpen(); });
+            document.getElementById('victory-packs').addEventListener('click', () => { clearVictoryTimers(); fx.clear(); showScreen('boost'); });
 
             // ================================================================
             // INSTELLINGEN: muziek, geluidseffecten en visuele effecten

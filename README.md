@@ -30,10 +30,19 @@ De app is één enkel HTML-bestand (geen framework, geen build-stap) en is een i
 - **Effecten en geluid:** deeltjes, vuurwerk, een kist en een geluidsontwerp dat meegroeit met je reeks.
 - **Rustige modus:** in de instellingen zet je visuele effecten uit: deeltjes en vuurwerk, flitsen/schudden/trillen en bewegende animaties. Handig voor wie snel overprikkeld raakt. Je kunt ze ook los van elkaar uitzetten.
 
+**Boosterkaarten**
+- **Packs verdienen:** voor elke tafelster krijg je een booster-pack met 3 kaarten. Sterren die je al had, tellen mee, dus bestaande spelers beginnen niet met lege handen. Je ziet het aantal ongeopende packs op de 📦-knop in het startscherm.
+- **Vaste samenstelling:** elk pack bevat 2 gewone kaarten (elk 3e pack 1 zeldzame) en 1 zeldzame kaart. Elk 5e pack bevat een Epische kaart en elk 10e een Legendarische. Zo weet je altijd wat je kunt verwachten. Binnen een zeldzaamheid krijg je eerst de kaarten die je het minst hebt.
+- **Uitpakken:** een pack openen heeft een eigen scherm met animatie, geluid en muziek. Je tikt het pack open en draait de kaarten één voor één om; hoe zeldzamer de kaart, hoe groter de onthulling. De knop Overslaan toont meteen alles.
+- **Kaarten inzetten:** voor elke ronde vraagt een venster of je kaarten wilt inzetten: geen, een of meer, tot maximaal 3. Een ingezette kaart is op zodra je de ronde afmaakt. Stop je eerder, dan houd je je kaarten.
+- **Bonussen:** er zijn 24 kaarten in 4 zeldzaamheden (Gewoon, Zeldzaam, Episch, Legendarisch). Ze geven bijvoorbeeld extra XP op goede antwoorden (+10% tot +100%), een hogere snelheidsbonus (tot +400%), meer XP op moeilijke sommen (tot +300%), schatkisten ×2 tot ×5, een extra bonus bij een perfecte ronde, een hogere tijdbonus of sterbonus, of een reeksschild dat je eerste fout opvangt. Tijdens de ronde zie je de ingezette kaarten bovenin.
+- **Eindscore:** wat de kaarten opleveren staat als aparte regel "Booster-bonus" in het overwinningsscherm, met een eigen geluidje. De kaarten geven alleen sneller XP; ze veranderen niets aan de vragen.
+- **Eerste pack:** zodra je je eerste pack krijgt, verschijnt een korte uitleg. Alle kaarten vind je terug in de verzameling op het Boosters-scherm.
+
 **Muziek**
 - Zes eigen, in de app gegenereerde tracks in verschillende stijlen (arcade, synthwave, crypte, metal, lo-fi jazz en dance/EDM). De muziek wordt intensiever naarmate je reeks langer wordt.
 - Kies een vaste track of "Mix" in het instellingenmenu (⚙️ op het profielscherm). Muziek en geluidseffecten hebben elk een aan/uit-schakelaar en een volumeschuif.
-- Ook de menu's zijn niet meer stil: het profielscherm, de instellingen, de tafelkeuze en de statistieken delen één rustige menutrack die gewoon doorloopt als je tussen die schermen wisselt. De markt houdt zijn eigen soundtrack.
+- Ook de menu's zijn niet meer stil: het profielscherm, de instellingen, de boosters, de tafelkeuze en de statistieken delen één rustige menutrack die gewoon doorloopt als je tussen die schermen wisselt. De markt en het uitpakken van een pack hebben elk hun eigen soundtrack.
 
 **Profielen en de markt**
 - **Maximaal 3 profielen**, elk met eigen statistieken, XP en voorkeuren.
@@ -67,7 +76,7 @@ Open de link in Safari, tik op *Delen* en kies *Zet op beginscherm*. (Dit is nie
 
 ### Een update uitrollen
 
-1. Pas in `sw.js` de regel `const CACHE = 'tafels-v10';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v11'`).
+1. Pas in `sw.js` de regel `const CACHE = 'tafels-v11';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v12'`).
 2. Zet de bestanden online.
 3. Op een geïnstalleerd apparaat verschijnt de nieuwe versie nadat je de app **één keer helemaal sluit en weer opent**.
 
@@ -82,7 +91,7 @@ Open de link in Safari, tik op *Delen* en kies *Zet op beginscherm*. (Dit is nie
 
 ### Opslag en privacy
 
-Alles wordt lokaal in de browser (`localStorage`) bewaard: profielen, statistieken, XP en gekochte spullen. Wis je de browsergegevens of verwijder je de app, dan is die voortgang weg. Het wissen van statistieken kan ook binnen de app in het heatmap-scherm.
+Alles wordt lokaal in de browser (`localStorage`) bewaard: profielen, statistieken, XP, gekochte spullen en boosterkaarten. Wis je de browsergegevens of verwijder je de app, dan is die voortgang weg. Het wissen van statistieken kan ook binnen de app in het heatmap-scherm.
 
 ### Optioneel: Play Store
 
@@ -116,10 +125,19 @@ The app is a single HTML file (no framework, no build step) and an installable w
 - **Effects and sound:** particles, fireworks, a treasure chest and sound design that grows with your streak.
 - **Calm mode:** in the settings you can turn off visual effects: particles and fireworks, flashes/shaking/vibration and moving animations. Useful for anyone who is easily overstimulated. You can also switch them off one by one.
 
+**Booster cards**
+- **Earning packs:** every table star earns a booster pack with 3 cards. Stars you already had count too, so existing players do not start empty-handed. The number of unopened packs shows on the 📦 button on the start screen.
+- **Fixed contents:** each pack holds 2 common cards (every 3rd pack has 1 rare one) and 1 rare card. Every 5th pack contains an Epic card and every 10th a Legendary one, so you always know what to expect. Within a rarity you get the cards you have the fewest of first.
+- **Opening:** opening a pack has its own screen with animation, sound and music. You tap the pack open and flip the cards one at a time; the rarer the card, the bigger the reveal. The Skip button shows everything at once.
+- **Playing cards:** before every round a window asks whether you want to play cards: none, one or more, up to 3. A card you play is used up once you finish the round. If you quit early you keep your cards.
+- **Bonuses:** there are 24 cards in 4 rarities (Common, Rare, Epic, Legendary). They give things like extra XP on correct answers (+10% up to +100%), a bigger speed bonus (up to +400%), more XP on hard sums (up to +300%), chests ×2 up to ×5, an extra bonus for a perfect round, a bigger time or star bonus, or a streak shield that absorbs your first mistake. During the round the cards in play are shown at the top.
+- **Final score:** what the cards earn is a separate "Booster-bonus" line on the victory screen, with its own sound. The cards only speed up your XP; they change nothing about the questions.
+- **First pack:** the moment you receive your first pack, a short explanation appears. All cards are kept in the collection on the Boosters screen.
+
 **Music**
 - Six original tracks generated inside the app, in different styles (arcade, synthwave, crypt, metal, lo-fi jazz and dance/EDM). The music gets more intense as your streak grows.
 - Pick a fixed track or "Mix" in the settings menu (⚙️ on the profile screen). Music and sound effects each have an on/off switch and a volume slider.
-- The menus are no longer silent either: the profile screen, settings, table selection and statistics share one calm menu track that keeps playing when you move between those screens. The market keeps its own soundtrack.
+- The menus are no longer silent either: the profile screen, settings, boosters, table selection and statistics share one calm menu track that keeps playing when you move between those screens. The market and pack opening each have their own soundtrack.
 
 **Profiles and the market**
 - **Up to 3 profiles**, each with its own statistics, XP and settings.
@@ -153,7 +171,7 @@ Open the link in Safari, tap *Share* and choose *Add to Home Screen*. (This has 
 
 ### Rolling out an update
 
-1. In `sw.js`, change the line `const CACHE = 'tafels-v10';` to the next number (for example `'tafels-v11'`).
+1. In `sw.js`, change the line `const CACHE = 'tafels-v11';` to the next number (for example `'tafels-v12'`).
 2. Put the files online.
 3. On an installed device the new version appears after you **fully close and reopen the app once**.
 
@@ -168,7 +186,7 @@ Open the link in Safari, tap *Share* and choose *Add to Home Screen*. (This has 
 
 ### Storage and privacy
 
-Everything is stored locally in the browser (`localStorage`): profiles, statistics, XP and purchased items. If you clear the browser data or uninstall the app, that progress is gone. Statistics can also be cleared inside the app, on the heatmap screen.
+Everything is stored locally in the browser (`localStorage`): profiles, statistics, XP, purchased items and booster cards. If you clear the browser data or uninstall the app, that progress is gone. Statistics can also be cleared inside the app, on the heatmap screen.
 
 ### Optional: Play Store
 
