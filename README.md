@@ -23,8 +23,8 @@ De app is één enkel HTML-bestand (geen framework, geen build-stap) en is een i
 
 **Spelelementen**
 - **XP en levels:** elk goed antwoord levert XP op, met bonussen voor een reeks goede antwoorden en voor snelle antwoorden. Elke 5 goede antwoorden levert een kist met extra XP op. Een perfecte ronde geeft een grote bonus. Elk level vraagt iets meer XP dan het vorige.
-- **Tijdbonus:** een snelle ronde vermenigvuldigt de XP: Lichtsnelheid (< 60 s, ×2), Turbostand (< 90 s, ×1,5), Sprinter (< 180 s, ×1,2) en Doorzetter (< 300 s, ×1,1).
-- **Moeilijkheidsweging:** sommen die je al blindelings kent leveren minder XP op (×0,5), lastige sommen meer (×1,5) en sommen die je vaak fout had het meest (×2). Zo loont het niet om alleen makkelijke sommen te herhalen.
+- **Tijdbonus:** een snelle ronde geeft extra XP over alles wat je verdiende: Lichtsnelheid (< 60 s, +25%), Turbostand (< 90 s, +12,5%), Sprinter (< 180 s, +5%) en Doorzetter (< 300 s, +2,5%).
+- **Moeilijkheidsweging:** sommen die je al blindelings kent leveren minder XP op (×0,5), lastige sommen meer (×2) en sommen die je vaak fout had het meest (×3). Zo loont het niet om alleen makkelijke sommen te herhalen.
 - **Sterren:** per ronde verdien je 1 tot 3 sterren. Per tafel verdien je ook 1 tot 3 sterren als je genoeg sommen goed en vlot beheerst. Een nieuwe tafelster geeft bonus-XP.
 - **Overwinningsscherm:** na elke ronde worden alle beloningen één voor één opgeteld, met animatie en geluid. Tik om te versnellen of over te slaan.
 - **Effecten en geluid:** deeltjes, vuurwerk, een kist en een geluidsontwerp dat meegroeit met je reeks.
@@ -76,7 +76,7 @@ Open de link in Safari, tik op *Delen* en kies *Zet op beginscherm*. (Dit is nie
 
 ### Een update uitrollen
 
-1. Pas in `sw.js` de regel `const CACHE = 'tafels-v11';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v12'`).
+1. Pas in `sw.js` de regel `const CACHE = 'tafels-v12';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v13'`).
 2. Zet de bestanden online.
 3. Op een geïnstalleerd apparaat verschijnt de nieuwe versie nadat je de app **één keer helemaal sluit en weer opent**.
 
@@ -118,8 +118,8 @@ The app is a single HTML file (no framework, no build step) and an installable w
 
 **Game mechanics**
 - **XP and levels:** every correct answer earns XP, with bonuses for streaks and fast answers. Every 5 correct answers drops a chest with extra XP. A perfect round gives a big bonus. Each level needs a little more XP than the last.
-- **Time bonus:** a fast round multiplies the XP: Lichtsnelheid (under 60 s, ×2), Turbostand (under 90 s, ×1.5), Sprinter (under 180 s, ×1.2) and Doorzetter (under 300 s, ×1.1).
-- **Difficulty weighting:** sums you already know by heart give less XP (×0.5), hard sums more (×1.5) and sums you often got wrong the most (×2). Repeating only easy sums does not pay off.
+- **Time bonus:** a fast round gives extra XP on everything you earned: Lichtsnelheid (under 60 s, +25%), Turbostand (under 90 s, +12.5%), Sprinter (under 180 s, +5%) and Doorzetter (under 300 s, +2.5%).
+- **Difficulty weighting:** sums you already know by heart give less XP (×0.5), hard sums more (×2) and sums you often got wrong the most (×3). Repeating only easy sums does not pay off.
 - **Stars:** each round earns 1 to 3 stars. Each table also earns 1 to 3 stars once enough of its sums are mastered accurately and quickly. A new table star gives bonus XP.
 - **Victory screen:** after each round every reward is tallied one by one, with animation and sound. Tap to speed up or skip.
 - **Effects and sound:** particles, fireworks, a treasure chest and sound design that grows with your streak.
@@ -171,7 +171,7 @@ Open the link in Safari, tap *Share* and choose *Add to Home Screen*. (This has 
 
 ### Rolling out an update
 
-1. In `sw.js`, change the line `const CACHE = 'tafels-v11';` to the next number (for example `'tafels-v12'`).
+1. In `sw.js`, change the line `const CACHE = 'tafels-v12';` to the next number (for example `'tafels-v13'`).
 2. Put the files online.
 3. On an installed device the new version appears after you **fully close and reopen the app once**.
 

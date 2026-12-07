@@ -1100,6 +1100,7 @@
             flex-shrink: 0;
         }
 
+        .victory-kicker:empty { display: none; }
         .victory-kicker {
             font-size: 0.75rem;
             font-weight: 900;
@@ -2991,7 +2992,7 @@
                 </div>
 
                 <div class="victory-top">
-                    <div id="victory-kicker" class="victory-kicker">✨ SCHATKIST GEVONDEN! ✨</div>
+                    <div id="victory-kicker" class="victory-kicker"></div>
                     <h2 id="victory-heading" class="victory-heading">Fantastisch gedaan!</h2>
                     <div id="master-bonus-banner" class="master-bonus-banner">🏆 ULTIEME MEESTERBONUS: +500 XP!</div>
                 </div>
@@ -5526,8 +5527,8 @@
             // Moeilijkheid per som, op basis van eerdere antwoorden (zelfde kleuren als de heatmap)
             const DIFF_TIERS = {
                 known: { mult: 0.5, icon: '🧸', name: 'Oude bekenden', text: 'die je al blindelings kent' },
-                hard:  { mult: 1.5, icon: '🌶️', name: 'Pittige sommen', text: 'die eerder lastig waren' },
-                boss:  { mult: 2,   icon: '🐉', name: 'Eindbaas verslagen', text: 'die je vaak fout had' }
+                hard:  { mult: 2,   icon: '🌶️', name: 'Pittige sommen', text: 'die eerder lastig waren' },
+                boss:  { mult: 3,   icon: '🐉', name: 'Eindbaas verslagen', text: 'die je vaak fout had' }
             };
             const DIFF_ORDER = ['boss', 'hard', 'known'];
             const classifySum = (st) => {
@@ -5579,10 +5580,10 @@
             const newTally = () => ({ correct: 0, base: 0, streakXP: 0, speedXP: 0, fastCount: 0, chests: 0, chestXP: 0, diff: { known: { n: 0, xp: 0 }, hard: { n: 0, xp: 0 }, boss: { n: 0, xp: 0 } } });
             // Tijdbonus (seconden voor de hele ronde van 20 vragen); makkelijk aan te passen
             const TIME_TIERS = [
-                { max: 60,  mult: 2,   icon: '🚀', name: 'Lichtsnelheid' },
-                { max: 90,  mult: 1.5, icon: '🏎️', name: 'Turbostand' },
-                { max: 180, mult: 1.2, icon: '👟', name: 'Sprinter' },
-                { max: 300, mult: 1.1, icon: '🐢', name: 'Doorzetter' }
+                { max: 60,  mult: 1.25,  icon: '🚀', name: 'Lichtsnelheid' },
+                { max: 90,  mult: 1.125, icon: '🏎️', name: 'Turbostand' },
+                { max: 180, mult: 1.05,  icon: '👟', name: 'Sprinter' },
+                { max: 300, mult: 1.025, icon: '🐢', name: 'Doorzetter' }
             ];
             const store = new StatsStore();
             const ALL_TABLES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
@@ -6008,7 +6009,7 @@
 
                 const t = state.tally;
                 const rows = [{ icon: '🎯', label: 'Goede antwoorden', sub: `${t.correct} van ${TOTAL_QUESTIONS} goed × 20 XP`, value: t.base }];
-                if (t.speedXP > 0) rows.push({ icon: '⚡', label: 'Bliksemsnel', sub: `${t.fastCount}× snel beantwoord · dubbele XP`, value: t.speedXP });
+                if (t.speedXP > 0) rows.push({ icon: '⚡', label: 'Bliksemsnel', sub: `${t.fastCount}× snel beantwoord · 2,5× XP`, value: t.speedXP });
                 if (t.streakXP > 0) rows.push({ icon: '🔥', label: 'Reeksbonus', sub: `Beste reeks: ${state.bestStreak} op een rij`, value: t.streakXP });
                 if (t.chests > 0) rows.push({ icon: '🎁', label: t.chests === 1 ? 'Schatkist' : 'Schatkisten', sub: `${t.chests} × ${CHEST_XP} XP`, value: t.chestXP });
                 DIFF_ORDER.forEach((k) => {
@@ -6031,8 +6032,8 @@
                     rows.push({ icon: '📦', label: 'Booster-bonus', sub: usedCards.map((id) => BX_BY_ID[id].name).join(', '), value: state.boost.total, boost: true });
                 }
                 if (tier && timeExtra > 0) {
-                    const mTxt = String(tier.mult).replace('.', ',');
-                    rows.push({ icon: tier.icon, label: `${tier.name} ×${mTxt}`, sub: `Ronde in ${secs} s · ×${mTxt} op alles`, value: timeExtra, big: tier.mult >= 1.5 });
+                    const pTxt = `+${String(Math.round((tier.mult - 1) * 1000) / 10).replace('.', ',')}%`;
+                    rows.push({ icon: tier.icon, label: `${tier.name} ${pTxt}`, sub: `Ronde in ${secs} s · ${pTxt} op alles`, value: timeExtra, big: tier.mult >= 1.25 });
                 }
 
                 state.roundSummary = {
@@ -6534,16 +6535,16 @@
                         if (state.streak > state.bestStreak) state.bestStreak = state.streak;
 
                         // Lucky Crit / Jackpot kans op basis van snelheid & reeks
-                        // Geen kans meer: een snel antwoord (< 2 sec) geeft altijd dubbele XP
+                        // Geen kans meer: een snel antwoord (< 2 sec) geeft altijd 2,5× XP
                         const isJackpot = false;
                         const isCrit = durationSec < 2.0;
 
                         const streakXP = Math.min(state.streak * 2, 30);
-                        const speedXP = durationSec < 2.2 ? 10 : 0;
+                        const speedXP = durationSec < 2.2 ? 20 : 0;
                         let earnedXP = 20 + streakXP + speedXP;
                         let multiXP = 0;
                         if (isJackpot) { multiXP = earnedXP * 2; earnedXP *= 3; }
-                        else if (isCrit) { multiXP = earnedXP; earnedXP *= 2; }
+                        else if (isCrit) { multiXP = Math.round(earnedXP * 1.5); earnedXP += multiXP; }
                         // Moeilijkheid: ingeslepen sommen leveren minder op, lastige sommen meer
                         const dt = DIFF_TIERS[diffCat];
                         if (dt) {
@@ -6741,7 +6742,7 @@
                 levelLine.classList.remove('show');
                 levelFill.style.transition = 'none';
                 levelFill.style.width = '0%';
-                els.victoryKicker.textContent = '✨ SCHATKIST GEVONDEN! ✨';
+                els.victoryKicker.textContent = '';
                 document.getElementById('victory-packs').classList.add('hidden');
                 els.victoryHeading.textContent = isPerfect ? 'ONVERSLAANBAAR!' : (state.score >= 16 ? 'Geweldige ronde!' : 'Ronde voltooid!');
                 els.victoryHint.textContent = 'Tik op het scherm om te versnellen';
@@ -6808,7 +6809,6 @@
                         audio.playBeamEscalate(5);
                         triggerFlash();
                         triggerMicroShake();
-                        els.victoryKicker.textContent = '🌈 PENTA-SCHATKIST ONTGRENDELD! 🌈';
                     });
                 }
 
