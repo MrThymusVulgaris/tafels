@@ -1,0 +1,171 @@
+# Tafels Oefenen
+
+🇳🇱 [Nederlands](#nederlands) · 🇬🇧 [English](#english)
+
+---
+
+## Nederlands
+
+### Wat is dit?
+
+**Tafels Oefenen** is een app waarmee kinderen de tafels van 1 t/m 12 oefenen, verpakt als een spel. Elke ronde bestaat uit 20 vragen. Goede antwoorden leveren XP, edelstenen, kisten en een overwinningsscherm op, zoals je dat kent van roguelites en games als Vampire Survivors. Het doel is dat oefenen aanvoelt als spelen, zonder dat het kind gedwongen wordt om te gokken: **alle beloningen zijn voorspelbaar en verdiend**. Er zijn geen willekeurige jackpots, loot boxes of loterijen.
+
+De app is één enkel HTML-bestand (geen framework, geen build-stap) en is een installeerbare webapp (PWA): na de eerste keer werkt hij **volledig offline**. Alle gegevens blijven op het apparaat. Er is geen account, geen server en geen tracking.
+
+### Functies
+
+**Oefenen**
+- **Tafels kiezen:** kies één, meerdere of alle tafels (1 t/m 12) per ronde.
+- **Twee invoermodi:** meerkeuze (4 antwoorden) of numeriek (eigen cijfertoetsenbord of het toetsenbord van het apparaat).
+- **Slimme ronde:** start een ronde met sommen die eerder fout of traag beantwoord zijn, aangevuld met nieuwe sommen die nog niet gevraagd zijn. De knop staat naast "Start ronde".
+- **Zelfde ronde nogmaals:** speel direct opnieuw, in dezelfde soort ronde (gewoon of slim).
+- **Heatmap en statistieken:** een 12×12-overzicht van alle sommen. Tik op een vakje voor het aantal pogingen, de nauwkeurigheid en de gemiddelde tijd.
+
+**Spelelementen**
+- **XP en levels:** elk goed antwoord levert XP op, met bonussen voor een reeks goede antwoorden en voor snelle antwoorden. Elke 5 goede antwoorden levert een kist met extra XP op. Een perfecte ronde geeft een grote bonus. Elk level vraagt iets meer XP dan het vorige.
+- **Tijdbonus:** een snelle ronde vermenigvuldigt de XP: Lichtsnelheid (< 60 s, ×2), Turbostand (< 90 s, ×1,5), Sprinter (< 180 s, ×1,2) en Doorzetter (< 300 s, ×1,1).
+- **Moeilijkheidsweging:** sommen die je al blindelings kent leveren minder XP op (×0,5), lastige sommen meer (×1,5) en sommen die je vaak fout had het meest (×2). Zo loont het niet om alleen makkelijke sommen te herhalen.
+- **Sterren:** per ronde verdien je 1 tot 3 sterren. Per tafel verdien je ook 1 tot 3 sterren als je genoeg sommen goed en vlot beheerst. Een nieuwe tafelster geeft bonus-XP.
+- **Overwinningsscherm:** na elke ronde worden alle beloningen één voor één opgeteld, met animatie en geluid. Tik om te versnellen of over te slaan.
+- **Effecten en geluid:** deeltjes, vuurwerk, een kist en een geluidsontwerp dat meegroeit met je reeks.
+
+**Muziek**
+- Zes eigen, in de app gegenereerde tracks in verschillende stijlen (arcade, synthwave, crypte, metal, lo-fi jazz en rhythm-game-EDM). De muziek wordt intensiever naarmate je reeks langer wordt.
+- Kies een vaste track of "Mix" met de muziekknop op het startscherm. Geluid en muziek kun je los uitzetten.
+
+**Profielen en de markt**
+- **Maximaal 3 profielen**, elk met eigen statistieken, XP en voorkeuren.
+- **De markt** (de 🏮-knop op elke profielkaart): geef XP uit aan vaste prijzen. Je koopt hier speciale avatars, geanimeerde avatarranden, geanimeerde naamkleuren en knopthema's. De prijzen zijn hoog, vooral voor zeldzame, epische en legendarische spullen. Je level blijft altijd staan; alleen je te besteden XP gaat eraf.
+- Wat je koopt, zie je alleen terug waar je avatar en naam al getoond werden (profielkeuze en de balk op het startscherm). Knopthema's kleuren de startknop en de tafeltegels.
+- De markt heeft een eigen rustige sfeer en een eigen soundtrack.
+
+**Als app**
+- Werkt offline, start in volledig scherm en houdt het scherm aan tijdens een ronde.
+- De Android-terugknop navigeert stap voor stap terug in de app.
+
+### Installeren
+
+De app moet via **https** worden aangeboden, anders installeert Android hem niet.
+
+**Optie 1: gewoon gebruiken (GitHub Pages)**
+1. Open in deze repository *Settings → Pages*.
+2. Kies bij *Source* "Deploy from a branch", branch `main` en map `/ (root)`, en sla op.
+3. Na een minuut staat de app op `https://<gebruikersnaam>.github.io/tafels/`.
+
+**Optie 2: elke andere statische host**
+Zet de map op Netlify (sleep de map naar <https://app.netlify.com/drop>), Cloudflare Pages of Vercel.
+
+**Installeren op Android (Chrome)**
+1. Open de link in Chrome.
+2. Tik op het menu (drie puntjes) en kies **App installeren** (of **Toevoegen aan startscherm**). Ook de knop "Installeer app" op het startscherm kan verschijnen.
+3. Tafels Oefenen staat nu op je beginscherm, start in volledig scherm en werkt zonder internet.
+
+**Installeren op iPhone/iPad (Safari)**
+Open de link in Safari, tik op *Delen* en kies *Zet op beginscherm*. (Dit is niet uitgebreid getest.)
+
+### Een update uitrollen
+
+1. Pas in `sw.js` de regel `const CACHE = 'tafels-v9';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v10'`).
+2. Zet de bestanden online.
+3. Op een geïnstalleerd apparaat verschijnt de nieuwe versie nadat je de app **één keer helemaal sluit en weer opent**.
+
+### Bestanden
+
+| Bestand | Doel |
+| --- | --- |
+| `index.html` | de hele app (HTML, CSS en JavaScript) |
+| `manifest.webmanifest` | naam, kleuren en iconen van de app |
+| `sw.js` | service worker: zorgt dat de app offline werkt |
+| `icons/` | app-iconen (192, 512 en maskable 512) |
+
+### Opslag en privacy
+
+Alles wordt lokaal in de browser (`localStorage`) bewaard: profielen, statistieken, XP en gekochte spullen. Wis je de browsergegevens of verwijder je de app, dan is die voortgang weg. Het wissen van statistieken kan ook binnen de app in het heatmap-scherm.
+
+### Optioneel: Play Store
+
+Met <https://www.pwabuilder.com> kun je van de online link een Android-pakket (TWA) maken.
+
+---
+
+## English
+
+### What is this?
+
+**Tafels Oefenen** ("Practice the Tables") is an app that helps kids practise the multiplication tables from 1 to 12, wrapped in a game. Each round has 20 questions. Correct answers earn XP, gems, chests and a victory screen, in the style of roguelites and games like Vampire Survivors. The goal is that practising feels like playing, without pushing a child toward gambling: **all rewards are predictable and earned**. There are no random jackpots, loot boxes or lotteries.
+
+The app is a single HTML file (no framework, no build step) and an installable web app (PWA): after the first visit it works **fully offline**. All data stays on the device. There is no account, no server and no tracking.
+
+### Features
+
+**Practice**
+- **Table selection:** pick one, several or all tables (1 to 12) per round.
+- **Two input modes:** multiple choice (4 answers) or numeric (a built-in keypad or the device keyboard).
+- **Smart round:** starts a round with sums that were answered wrongly or slowly in the past, topped up with new sums that have not been asked yet. The button sits next to "Start ronde".
+- **Replay:** play again straight away, with the same kind of round (normal or smart).
+- **Heatmap and statistics:** a 12×12 overview of all sums. Tap a cell for the number of attempts, accuracy and average time.
+
+**Game mechanics**
+- **XP and levels:** every correct answer earns XP, with bonuses for streaks and fast answers. Every 5 correct answers drops a chest with extra XP. A perfect round gives a big bonus. Each level needs a little more XP than the last.
+- **Time bonus:** a fast round multiplies the XP: Lichtsnelheid (under 60 s, ×2), Turbostand (under 90 s, ×1.5), Sprinter (under 180 s, ×1.2) and Doorzetter (under 300 s, ×1.1).
+- **Difficulty weighting:** sums you already know by heart give less XP (×0.5), hard sums more (×1.5) and sums you often got wrong the most (×2). Repeating only easy sums does not pay off.
+- **Stars:** each round earns 1 to 3 stars. Each table also earns 1 to 3 stars once enough of its sums are mastered accurately and quickly. A new table star gives bonus XP.
+- **Victory screen:** after each round every reward is tallied one by one, with animation and sound. Tap to speed up or skip.
+- **Effects and sound:** particles, fireworks, a treasure chest and sound design that grows with your streak.
+
+**Music**
+- Six original tracks generated inside the app, in different styles (arcade, synthwave, crypt, metal, lo-fi jazz and rhythm-game EDM). The music gets more intense as your streak grows.
+- Pick a fixed track or "Mix" with the music button on the start screen. Sound and music can be switched off separately.
+
+**Profiles and the market**
+- **Up to 3 profiles**, each with its own statistics, XP and settings.
+- **The market** (the 🏮 button on each profile card): spend XP at fixed prices. You can buy special avatars, animated avatar borders, animated name colours and button themes. Prices are high, especially for rare, epic and legendary items. Your level never drops; only your spendable XP goes down.
+- What you buy only appears where your avatar and name were already shown (the profile picker and the bar on the start screen). Button themes recolour the start button and the table tiles.
+- The market has its own calm look and its own soundtrack.
+
+**As an app**
+- Works offline, starts full screen and keeps the screen awake during a round.
+- The Android back button steps back through the app.
+
+### Installation
+
+The app must be served over **https**, otherwise Android will not install it.
+
+**Option 1: just use it (GitHub Pages)**
+1. In this repository, open *Settings → Pages*.
+2. Under *Source* choose "Deploy from a branch", branch `main` and folder `/ (root)`, and save.
+3. After a minute the app is live at `https://<username>.github.io/tafels/`.
+
+**Option 2: any other static host**
+Upload the folder to Netlify (drag it onto <https://app.netlify.com/drop>), Cloudflare Pages or Vercel.
+
+**Installing on Android (Chrome)**
+1. Open the link in Chrome.
+2. Tap the menu (three dots) and choose **Install app** (or **Add to Home screen**). An "Installeer app" button may also appear on the start screen.
+3. Tafels Oefenen is now on your home screen, starts full screen and works without internet.
+
+**Installing on iPhone/iPad (Safari)**
+Open the link in Safari, tap *Share* and choose *Add to Home Screen*. (This has not been tested extensively.)
+
+### Rolling out an update
+
+1. In `sw.js`, change the line `const CACHE = 'tafels-v9';` to the next number (for example `'tafels-v10'`).
+2. Put the files online.
+3. On an installed device the new version appears after you **fully close and reopen the app once**.
+
+### Files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | the whole app (HTML, CSS and JavaScript) |
+| `manifest.webmanifest` | the app's name, colours and icons |
+| `sw.js` | service worker: makes the app work offline |
+| `icons/` | app icons (192, 512 and maskable 512) |
+
+### Storage and privacy
+
+Everything is stored locally in the browser (`localStorage`): profiles, statistics, XP and purchased items. If you clear the browser data or uninstall the app, that progress is gone. Statistics can also be cleared inside the app, on the heatmap screen.
+
+### Optional: Play Store
+
+With <https://www.pwabuilder.com> you can turn the online link into an Android package (TWA).
