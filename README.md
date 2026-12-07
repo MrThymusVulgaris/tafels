@@ -8,7 +8,7 @@
 
 ### Wat is dit?
 
-**Tafels Oefenen** is een app waarmee kinderen de tafels van 1 t/m 12 oefenen, verpakt als een spel. Elke ronde bestaat uit 20 vragen. Goede antwoorden leveren XP, edelstenen, kisten en een overwinningsscherm op, zoals je dat kent van roguelites en games als Vampire Survivors. Het doel is dat oefenen aanvoelt als spelen, zonder dat het kind gedwongen wordt om te gokken: **alle beloningen zijn voorspelbaar en verdiend**. Er zijn geen willekeurige jackpots, loot boxes of loterijen.
+**Tafels Oefenen** is een app waarmee kinderen de tafels van 1 t/m 12 oefenen, verpakt als een spel. Elke ronde bestaat uit 20 vragen. Goede antwoorden leveren XP, edelstenen, kisten en een overwinningsscherm op. Het doel is dat oefenen aanvoelt als spelen: **alle beloningen zijn voorspelbaar en verdiend**.
 
 De app is één enkel HTML-bestand (geen framework, geen build-stap) en is een installeerbare webapp (PWA): na de eerste keer werkt hij **volledig offline**. Alle gegevens blijven op het apparaat. Er is geen account, geen server en geen tracking.
 
@@ -30,7 +30,7 @@ De app is één enkel HTML-bestand (geen framework, geen build-stap) en is een i
 - **Effecten en geluid:** deeltjes, vuurwerk, een kist en een geluidsontwerp dat meegroeit met je reeks.
 
 **Muziek**
-- Zes eigen, in de app gegenereerde tracks in verschillende stijlen (arcade, synthwave, crypte, metal, lo-fi jazz en rhythm-game-EDM). De muziek wordt intensiever naarmate je reeks langer wordt.
+- Zes eigen, in de app gegenereerde tracks in verschillende stijlen (arcade, synthwave, crypte, metal, lo-fi jazz en dance/EDM). De muziek wordt intensiever naarmate je reeks langer wordt.
 - Kies een vaste track of "Mix" met de muziekknop op het startscherm. Geluid en muziek kun je los uitzetten.
 
 **Profielen en de markt**
@@ -92,7 +92,7 @@ Met <https://www.pwabuilder.com> kun je van de online link een Android-pakket (T
 
 ### What is this?
 
-**Tafels Oefenen** ("Practice the Tables") is an app that helps kids practise the multiplication tables from 1 to 12, wrapped in a game. Each round has 20 questions. Correct answers earn XP, gems, chests and a victory screen, in the style of roguelites and games like Vampire Survivors. The goal is that practising feels like playing, without pushing a child toward gambling: **all rewards are predictable and earned**. There are no random jackpots, loot boxes or lotteries.
+**Tafels Oefenen** ("Practice the Tables") is an app that helps kids practise the multiplication tables from 1 to 12, wrapped in a game. Each round has 20 questions. Correct answers earn XP, gems, chests and a victory screen. The goal is that practising feels like playing: **all rewards are predictable and earned**.
 
 The app is a single HTML file (no framework, no build step) and an installable web app (PWA): after the first visit it works **fully offline**. All data stays on the device. There is no account, no server and no tracking.
 
@@ -114,7 +114,7 @@ The app is a single HTML file (no framework, no build step) and an installable w
 - **Effects and sound:** particles, fireworks, a treasure chest and sound design that grows with your streak.
 
 **Music**
-- Six original tracks generated inside the app, in different styles (arcade, synthwave, crypt, metal, lo-fi jazz and rhythm-game EDM). The music gets more intense as your streak grows.
+- Six original tracks generated inside the app, in different styles (arcade, synthwave, crypt, metal, lo-fi jazz and dance/EDM). The music gets more intense as your streak grows.
 - Pick a fixed track or "Mix" with the music button on the start screen. Sound and music can be switched off separately.
 
 **Profiles and the market**
