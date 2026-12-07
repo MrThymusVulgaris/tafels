@@ -2294,6 +2294,26 @@
             .hero-profile { height: 28px; }
             .btn-start { height: 52px; }
         }
+
+        .btn-smart {
+            flex-shrink: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: clamp(40px, 6vh, 48px);
+            border-radius: 16px;
+            background: rgba(124, 117, 240, 0.18);
+            border: 1.5px solid rgba(165, 163, 230, 0.55);
+            color: #fff;
+            gap: 8px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+        .btn-smart:active:not(:disabled) { transform: translateY(2px); background: rgba(124, 117, 240, 0.3); }
+        .sm-main { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.02em; }
+        .sm-sub { font-size: 0.7rem; font-weight: 700; color: #c4c2f5; }
+        @media (max-width: 380px) { .sm-sub { display: none; } }
         @media (prefers-reduced-motion: reduce) {
             body::before, .btn-start { animation: none !important; }
         }
@@ -2421,6 +2441,12 @@
                     Kies minimaal 1 tafel om de ronde te starten.
                 </div>
 
+                <button type="button" id="btn-smart" class="btn-smart">
+                    <span class="sm-icon" aria-hidden="true">🎯</span>
+                    <span class="sm-main">Slimme ronde</span>
+                    <span class="sm-sub">oefen je zwakke plekken</span>
+                </button>
+
                 <button type="button" id="btn-start" class="btn-start">
                     <span class="bs-main">Start ronde</span>
                     <span class="bs-sub">20 vragen</span>
@@ -2498,17 +2524,17 @@
                     </div>
 
                     <div class="numpad-grid">
-                        <button type="button" class="num-key" data-digit="1">1</button>
-                        <button type="button" class="num-key" data-digit="2">2</button>
-                        <button type="button" class="num-key" data-digit="3">3</button>
-                        <button type="button" class="num-key" data-digit="4">4</button>
-                        <button type="button" class="num-key" data-digit="5">5</button>
-                        <button type="button" class="num-key" data-digit="6">6</button>
                         <button type="button" class="num-key" data-digit="7">7</button>
                         <button type="button" class="num-key" data-digit="8">8</button>
                         <button type="button" class="num-key" data-digit="9">9</button>
-                        <button type="button" id="btn-num-backspace" class="num-key num-key-back" aria-label="Wissen">⌫</button>
+                        <button type="button" class="num-key" data-digit="4">4</button>
+                        <button type="button" class="num-key" data-digit="5">5</button>
+                        <button type="button" class="num-key" data-digit="6">6</button>
+                        <button type="button" class="num-key" data-digit="1">1</button>
+                        <button type="button" class="num-key" data-digit="2">2</button>
+                        <button type="button" class="num-key" data-digit="3">3</button>
                         <button type="button" class="num-key" data-digit="0">0</button>
+                        <button type="button" id="btn-num-backspace" class="num-key num-key-back" aria-label="Wissen">⌫</button>
                         <button type="button" id="btn-num-submit" class="num-key num-key-ok" disabled aria-label="Bevestigen">✓ OK</button>
                     </div>
                 </div>
@@ -2790,7 +2816,7 @@
             constructor(initialEnabled, initialMusic = 'mix') {
                 this.ctx = null;
                 this.enabled = initialEnabled;
-                const themes = ['mix', 'arcade', 'neon', 'crypt', 'off'];
+                const themes = ['mix', 'arcade', 'neon', 'crypt', 'jungle', 'space', 'candy', 'off'];
                 this.musicTheme = initialMusic === true ? 'mix' : (initialMusic === false ? 'off' : (themes.indexOf(initialMusic) !== -1 ? initialMusic : 'mix'));
                 this.musicEnabled = this.musicTheme !== 'off';
                 this.engine = null;
@@ -2874,7 +2900,7 @@
             }
 
             cycleMusic() {
-                const order = ['mix', 'arcade', 'neon', 'crypt', 'off'];
+                const order = ['mix', 'arcade', 'neon', 'crypt', 'jungle', 'space', 'candy', 'off'];
                 this.musicTheme = order[(order.indexOf(this.musicTheme) + 1) % order.length];
                 this.musicEnabled = this.musicTheme !== 'off';
                 if (!this.musicEnabled) this.stopMusic(0.3);
@@ -3473,6 +3499,78 @@
                     [[0,84,4],[4,83,4],[8,79,4],[12,76,4]],
                     [[0,81,4],[4,78,4],[8,74,4],[12,78,4]],
                     [[0,75,4],[4,78,4],[8,83,6],[14,82,2]]
+                ]
+            },
+            jungle: {
+                name: 'Jungle Run', bpm: 136, swing: 0.08, leadType: 'pulse', arpType: 'harpsi', stab: [0, 3, 6, 10],
+                prog: [
+                    { r: 36, t: [60, 64, 67] }, { r: 33, t: [57, 60, 64] }, { r: 41, t: [60, 65, 69] }, { r: 43, t: [62, 67, 71] },
+                    { r: 36, t: [60, 64, 67] }, { r: 40, t: [59, 64, 67] }, { r: 41, t: [60, 65, 69] }, { r: 43, t: [62, 67, 71] }
+                ],
+                kick:  [1,0,0,0, 1,0,0,1, 0,0,1,0, 1,0,0,0],
+                snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+                hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+                open:  [0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0],
+                clap: false,
+                bass:  [0,N,12,N, 0,N,7,N, 0,N,12,N, 0,7,N,12],
+                arp:   [0,1,2,1, 3,2,1,2, 0,1,2,4, 3,2,1,0],
+                lead: [
+                    [[0,76,2],[2,79,2],[4,84,4],[8,79,2],[10,76,2],[12,79,4]],
+                    [[0,81,2],[2,79,2],[4,76,4],[8,72,2],[10,76,2],[12,81,4]],
+                    [[0,77,2],[2,81,2],[4,84,4],[8,81,2],[10,77,2],[12,81,4]],
+                    [[0,79,2],[2,83,2],[4,86,4],[8,83,2],[10,79,2],[12,74,4]],
+                    [[0,84,2],[2,79,2],[4,76,2],[6,79,2],[8,84,4],[12,88,4]],
+                    [[0,83,2],[2,79,2],[4,76,2],[6,79,2],[8,83,4],[12,86,4]],
+                    [[0,84,2],[2,81,2],[4,77,2],[6,81,2],[8,84,4],[12,89,2],[14,88,2]],
+                    [[0,86,2],[2,83,2],[4,79,2],[6,83,2],[8,86,4],[12,83,2],[14,79,2]]
+                ]
+            },
+            space: {
+                name: 'Space Cruiser', bpm: 108, swing: 0, leadType: 'saw', arpType: 'sawpluck', stab: [0, 6, 12],
+                prog: [
+                    { r: 36, t: [60, 63, 67] }, { r: 32, t: [60, 63, 68] }, { r: 39, t: [58, 63, 67] }, { r: 34, t: [58, 62, 65] },
+                    { r: 36, t: [60, 63, 67] }, { r: 32, t: [60, 63, 68] }, { r: 41, t: [60, 65, 68] }, { r: 43, t: [62, 67, 71] }
+                ],
+                kick:  [1,0,0,0, 0,0,0,0, 1,0,0,1, 0,0,0,0],
+                snare: [0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+                hat:   [1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,0],
+                open:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0],
+                clap: true,
+                bass:  [0,N,N,0, N,N,N,N, 0,N,N,N, 7,N,12,N],
+                arp:   [0,2,4,2, 1,3,5,3, 0,2,4,2, 1,3,5,3],
+                lead: [
+                    [[0,79,6],[6,77,2],[8,75,8]],
+                    [[0,80,6],[6,79,2],[8,75,4],[12,72,4]],
+                    [[0,82,4],[4,79,4],[8,82,6],[14,84,2]],
+                    [[0,86,6],[6,84,2],[8,82,4],[12,79,4]],
+                    [[0,84,6],[6,82,2],[8,79,8]],
+                    [[0,87,4],[4,84,4],[8,80,6],[14,79,2]],
+                    [[0,84,4],[4,80,4],[8,77,4],[12,80,4]],
+                    [[0,83,4],[4,86,4],[8,89,4],[12,86,2],[14,83,2]]
+                ]
+            },
+            candy: {
+                name: 'Candy Pop', bpm: 124, swing: 0.2, leadType: 'organ', arpType: 'square', stab: [2, 6, 10, 14],
+                prog: [
+                    { r: 38, t: [62, 66, 69] }, { r: 35, t: [59, 62, 66] }, { r: 31, t: [59, 62, 67] }, { r: 33, t: [61, 64, 69] },
+                    { r: 38, t: [62, 66, 69] }, { r: 30, t: [61, 66, 69] }, { r: 31, t: [59, 62, 67] }, { r: 33, t: [61, 64, 69] }
+                ],
+                kick:  [1,0,0,1, 0,0,1,0, 0,1,0,0, 1,0,0,0],
+                snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+                hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+                open:  [0,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,1],
+                clap: true,
+                bass:  [0,N,N,0, N,0,N,12, N,N,0,N, 7,N,N,12],
+                arp:   [0,1,2,1, 0,1,2,3, 0,1,2,1, 0,1,2,4],
+                lead: [
+                    [[0,81,2],[2,78,2],[4,74,2],[6,78,2],[8,81,4],[12,86,4]],
+                    [[0,83,2],[2,78,2],[4,74,2],[6,78,2],[8,83,4],[12,81,4]],
+                    [[0,79,2],[2,83,2],[4,86,2],[6,83,2],[8,79,4],[12,83,4]],
+                    [[0,81,2],[2,85,2],[4,88,2],[6,85,2],[8,81,4],[12,76,4]],
+                    [[0,86,4],[4,85,2],[6,86,2],[8,90,4],[12,86,4]],
+                    [[0,85,4],[4,81,2],[6,85,2],[8,88,4],[12,85,4]],
+                    [[0,86,4],[4,83,2],[6,79,2],[8,83,2],[10,86,2],[12,91,4]],
+                    [[0,88,2],[2,85,2],[4,81,2],[6,85,2],[8,88,4],[12,85,2],[14,81,2]]
                 ]
             }
         };
@@ -4534,6 +4632,7 @@
             const saveXP = () => { try { if (state.profileId) safeStorage.set(pk('xp'), JSON.stringify({ xp: state.xp, level: state.level })); } catch (e) {} };
 
             const state = {
+                roundKind: 'normal',
                 profileId: null,
                 selectedTables: new Set(ALL_TABLES),
                 inputMode: 'mc',
@@ -4587,6 +4686,7 @@
                 tableButtons: Array.from(document.querySelectorAll('.table-btn')),
                 validationMsg: document.getElementById('validation-msg'),
                 btnStart: document.getElementById('btn-start'),
+                btnSmart: document.getElementById('btn-smart'),
                 btnToggleSound: document.getElementById('btn-toggle-sound'),
                 soundIcon: document.getElementById('sound-icon'),
                 soundLabel: document.getElementById('sound-label'),
@@ -5203,7 +5303,55 @@
                 return shuffle([answer, ...set]);
             }
 
+            // Slimme ronde: eerst eerder foute/trage sommen, dan nieuwe (nog nooit gevraagde), dan de rest
+            function pickSmartSums() {
+                const all = [];
+                for (let table = 1; table <= 12; table++) {
+                    for (let factor = 1; factor <= 12; factor++) {
+                        const st = store.get(factor, table);
+                        all.push({ factor, table, answer: factor * table, st, cat: classifySum(st) });
+                    }
+                }
+                const used = new Set();
+                const chosen = [];
+                const take = (list, max) => {
+                    for (const it of list) {
+                        if (chosen.length >= max) break;
+                        const k = `${it.factor}x${it.table}`;
+                        if (used.has(k)) continue;
+                        used.add(k);
+                        chosen.push(it);
+                    }
+                };
+                const wrongness = (it) => (1 - it.st.accuracy) * 10 + Math.min(it.st.avgTime, 10) / 10 + Math.random() * 0.01;
+                // 1. echte fouten uit het verleden, ergste eerst (max 14 zodat er ruimte is voor nieuwe sommen)
+                const weak = all.filter((it) => it.st && it.st.accuracy < 0.9)
+                    .sort((a, b) => wrongness(b) - wrongness(a));
+                take(weak, 14);
+                // 2. nieuwe sommen, bij voorkeur uit de gekozen tafels
+                const fresh = shuffle(all.filter((it) => !it.st));
+                const sel = state.selectedTables;
+                take(fresh.filter((it) => sel.has(it.table) || sel.has(it.factor)), TOTAL_QUESTIONS);
+                take(fresh, TOTAL_QUESTIONS);
+                // 3. trage sommen
+                take(all.filter((it) => it.st && it.st.avgTime > 5.5).sort((a, b) => b.st.avgTime - a.st.avgTime), TOTAL_QUESTIONS);
+                // 4. nog te weinig: willekeurig uit de gekozen tafels, daarna alles
+                take(shuffle(all.filter((it) => sel.has(it.table) || sel.has(it.factor))), TOTAL_QUESTIONS);
+                take(shuffle(all), TOTAL_QUESTIONS);
+                return shuffle(chosen.slice(0, TOTAL_QUESTIONS));
+            }
+
+            function generateSmartQuestions() {
+                return pickSmartSums().map((it) => ({
+                    factor: it.factor,
+                    table: it.table,
+                    answer: it.answer,
+                    options: createDistractors(it.factor, it.table, it.answer)
+                }));
+            }
+
             function generateQuestions() {
+                if (state.roundKind === 'smart') return generateSmartQuestions();
                 const tables = [...state.selectedTables];
                 const pool = [];
                 for (const table of tables) {
@@ -5293,8 +5441,10 @@
             /**
              * Ronde verloop (20 vragen met bulletproof overgang)
              */
-            function startRound() {
-                if (state.selectedTables.size === 0) return;
+            function startRound(kind) {
+                // bindFastTap geeft een event mee; alleen de string 'smart' telt
+                state.roundKind = kind === 'smart' ? 'smart' : (kind === 'replay' ? (state.roundKind || 'normal') : 'normal');
+                if (state.roundKind !== 'smart' && state.selectedTables.size === 0) return;
                 requestFullscreenSafe();
                 audio.unlock();
                 audio.resetGemPitch();
@@ -5964,8 +6114,9 @@
             }
 
             // Navigatie- en actieknoppen
-            bindFastTap(els.btnStart, startRound);
-            bindFastTap(els.btnReplay, startRound);
+            bindFastTap(els.btnStart, () => startRound('normal'));
+            bindFastTap(els.btnSmart, () => startRound('smart'));
+            bindFastTap(els.btnReplay, () => startRound('replay'));
             bindFastTap(els.btnMenu, () => {
                 clearVictoryTimers();
                 fx.clear();
