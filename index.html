@@ -2430,6 +2430,55 @@
             .av[data-frame], .av[data-frame]::before, .av[data-frame]::after, .nm-fx, .mk-fireflies i, .mk-card::after, .mk-lights i { animation: none !important; }
         }
 
+
+        /* ============================================================================
+           13. INSTELLINGEN, RUSTIGE MODUS & STARTKNOP
+           ============================================================================ */
+        #screen-profiles, #screen-settings { position: relative; }
+        .pf-gear { position: absolute; top: 6px; right: 4px; z-index: 3; width: 40px; height: 40px; border-radius: 50%; font-size: 1.25rem; display: flex; align-items: center; justify-content: center; background: rgba(15, 12, 58, 0.55); border: 1.5px solid rgba(124, 117, 240, 0.5); }
+        .pf-gear:active:not(:disabled) { transform: scale(0.92); }
+        .st-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+        .st-head { flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
+        .st-back { height: 36px; padding: 0 12px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; white-space: nowrap; color: #c7d2fe; background: rgba(15, 12, 58, 0.55); border: 1.5px solid rgba(124, 117, 240, 0.4); }
+        .st-title { flex: 1; text-align: center; font-size: 1.1rem; font-weight: 900; color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
+        .st-spacer { width: 76px; }
+        .st-scroll { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 10px; overscroll-behavior: contain; }
+        .st-card { flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 20px; background: rgba(15, 12, 58, 0.5); border: 1.5px solid var(--panel-line); }
+        .st-h { font-size: 0.95rem; font-weight: 900; color: #fcd34d; }
+        .st-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; }
+        .st-label { font-weight: 800; font-size: 0.92rem; color: #fff; display: flex; flex-direction: column; line-height: 1.15; }
+        .st-label small { font-size: 0.68rem; font-weight: 600; color: #a5a3e6; margin-top: 2px; }
+        .st-sub { font-size: 0.74rem; font-weight: 700; color: #a5a3e6; }
+        .st-sw { flex-shrink: 0; width: 52px; height: 30px; border-radius: 999px; position: relative; background: rgba(0, 0, 0, 0.4); border: 2px solid #4c47a8; transition: background 0.15s; }
+        .st-sw i { position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #a5a3e6; transition: transform 0.15s, background 0.15s; }
+        .st-sw.on { background: #16a34a; border-color: #86efac; }
+        .st-sw.on i { transform: translateX(22px); background: #fff; }
+        .st-slider-row { gap: 8px; }
+        .st-slider-row .st-ico { font-size: 1.05rem; }
+        .st-slider-row .st-val { min-width: 42px; text-align: right; font-weight: 900; font-size: 0.82rem; color: #fde68a; }
+        .st-range { flex: 1; min-width: 0; height: 28px; -webkit-appearance: none; appearance: none; background: transparent; }
+        .st-range::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: linear-gradient(90deg, #fbbf24 var(--p, 100%), rgba(0, 0, 0, 0.45) var(--p, 100%)); }
+        .st-range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; background: #fff; border: 3px solid #f59e0b; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4); }
+        .st-range::-moz-range-track { height: 8px; border-radius: 999px; background: rgba(0, 0, 0, 0.45); }
+        .st-range::-moz-range-progress { height: 8px; border-radius: 999px; background: #fbbf24; }
+        .st-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid #f59e0b; }
+        .st-card.off .st-slider-row, .st-card.off .st-chips { opacity: 0.4; pointer-events: none; }
+        .st-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .st-chip { height: 34px; padding: 0 12px; border-radius: 999px; font-weight: 800; font-size: 0.8rem; color: #c7d2fe; background: rgba(15, 12, 58, 0.6); border: 1.5px solid rgba(124, 117, 240, 0.45); }
+        .st-chip.on { color: #422006; background: linear-gradient(180deg, #fde047, #f59e0b); border-color: #fff3b0; }
+
+        /* Rustige modus: decoratieve, eindeloze animaties uit */
+        body.no-motion::before,
+        body.no-motion .btn-start, body.no-motion .table-btn.selected,
+        body.no-motion .av, body.no-motion .av::before, body.no-motion .av::after, body.no-motion .nm-fx,
+        body.no-motion .mk-fireflies i, body.no-motion .mk-lights i, body.no-motion .mk-card::after,
+        body.no-motion .fever-strip.near-miss, body.no-motion [class*="streak-t"],
+        body.no-motion .input-zone, body.no-motion .input-zone-bg, body.no-motion .victory-sunburst { animation: none !important; }
+        body.no-motion .mk-fireflies { display: none; }
+
+        /* Startknop: alleen het woord Start */
+        .start-actions .bs-main { font-size: clamp(1.5rem, 7vw, 2rem); letter-spacing: 0.06em; }
+
         @media (max-width: 380px) {
             #screen-start .brand { gap: 7px; }
             #screen-start .brand-title { font-size: 1.12rem; }
@@ -2489,6 +2538,7 @@
              SCHERM 0: PROFIELEN (wie speelt er?)
              ==================================================================== -->
         <section id="screen-profiles" class="screen">
+            <button type="button" id="pf-settings" class="pf-gear" aria-label="Instellingen">⚙️</button>
             <div class="pf-wrap">
                 <div class="pf-brand">
                     <div class="brand-icon" aria-hidden="true">×</div>
@@ -2510,6 +2560,66 @@
                 </div>
 
                 <button type="button" id="pf-manage" class="pf-manage">✏️ Profielen beheren</button>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+             SCHERM: INSTELLINGEN (#screen-settings), bereikbaar via het profielscherm
+             ==================================================================== -->
+        <section id="screen-settings" class="screen hidden">
+            <div class="st-wrap">
+                <header class="st-head">
+                    <button type="button" id="st-back" class="st-back">← Terug</button>
+                    <h2 class="st-title">⚙️ Instellingen</h2>
+                    <span class="st-spacer" aria-hidden="true"></span>
+                </header>
+                <div class="st-scroll">
+                    <div class="st-card">
+                        <h3 class="st-h">🎵 Muziek</h3>
+                        <div class="st-row">
+                            <span class="st-label">Muziek aan</span>
+                            <button type="button" id="st-music-on" class="st-sw" role="switch" aria-checked="true" data-st="music-on" aria-label="Muziek aan of uit"><i></i></button>
+                        </div>
+                        <div class="st-row st-slider-row">
+                            <span class="st-ico" aria-hidden="true">🔈</span>
+                            <input id="st-music-vol" class="st-range" type="range" min="0" max="100" step="5" value="100" aria-label="Muziekvolume">
+                            <span id="st-music-val" class="st-val">100%</span>
+                        </div>
+                        <div class="st-sub">Muziek tijdens een ronde (tik om te luisteren)</div>
+                        <div id="st-tracks" class="st-chips"></div>
+                    </div>
+                    <div class="st-card">
+                        <h3 class="st-h">🔔 Geluidseffecten</h3>
+                        <div class="st-row">
+                            <span class="st-label">Geluidseffecten aan</span>
+                            <button type="button" id="st-sfx-on" class="st-sw" role="switch" aria-checked="true" data-st="sfx-on" aria-label="Geluidseffecten aan of uit"><i></i></button>
+                        </div>
+                        <div class="st-row st-slider-row">
+                            <span class="st-ico" aria-hidden="true">🔈</span>
+                            <input id="st-sfx-vol" class="st-range" type="range" min="0" max="100" step="5" value="100" aria-label="Volume geluidseffecten">
+                            <span id="st-sfx-val" class="st-val">100%</span>
+                        </div>
+                    </div>
+                    <div class="st-card">
+                        <h3 class="st-h">✨ Effecten</h3>
+                        <div class="st-row">
+                            <span class="st-label">🌿 Rustige modus<small>Alles hieronder uit</small></span>
+                            <button type="button" id="st-calm" class="st-sw" role="switch" aria-checked="false" data-st="calm" aria-label="Rustige modus"><i></i></button>
+                        </div>
+                        <div class="st-row">
+                            <span class="st-label">Deeltjes en vuurwerk<small>Confetti, munten, edelstenen, vuur</small></span>
+                            <button type="button" id="st-vfx-particles" class="st-sw" role="switch" aria-checked="true" data-st="particles" aria-label="Deeltjes en vuurwerk"><i></i></button>
+                        </div>
+                        <div class="st-row">
+                            <span class="st-label">Flitsen, schudden en trillen<small>Schermflits, schudden, telefoon trilt</small></span>
+                            <button type="button" id="st-vfx-shake" class="st-sw" role="switch" aria-checked="true" data-st="shake" aria-label="Flitsen, schudden en trillen"><i></i></button>
+                        </div>
+                        <div class="st-row">
+                            <span class="st-label">Bewegende animaties<small>Pulserende knoppen, sterren, randen, namen</small></span>
+                            <button type="button" id="st-vfx-motion" class="st-sw" role="switch" aria-checked="true" data-st="motion" aria-label="Bewegende animaties"><i></i></button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -2617,20 +2727,11 @@
                         <span class="sm-main">Slimme ronde</span>
                     </button>
                     <button type="button" id="btn-start" class="btn-start">
-                        <span class="bs-main">Start ronde</span>
-                        <span class="bs-sub">20 vragen</span>
+                        <span class="bs-main">Start</span>
                     </button>
                 </div>
 
                 <div class="start-footer">
-                    <button type="button" id="btn-toggle-sound" class="btn-sound-footer">
-                        <span id="sound-icon" aria-hidden="true">🔊</span>
-                        <span id="sound-label">Geluid aan</span>
-                    </button>
-                    <button type="button" id="btn-toggle-music" class="btn-sound-footer">
-                        <span id="music-icon" aria-hidden="true">🎵</span>
-                        <span id="music-label">Muziek: Mix</span>
-                    </button>
                     <button type="button" id="btn-install" class="btn-sound-footer hidden">
                         <span aria-hidden="true">📲</span>
                         <span>Installeer app</span>
@@ -2988,6 +3089,9 @@
                 const themes = ['mix', 'arcade', 'neon', 'crypt', 'inferno', 'lounge', 'pulse', 'off'];
                 this.musicTheme = initialMusic === true ? 'mix' : (initialMusic === false ? 'off' : (themes.indexOf(initialMusic) !== -1 ? initialMusic : 'mix'));
                 this.musicEnabled = this.musicTheme !== 'off';
+                this.musicVol = 1;
+                this.sfxVol = 1;
+                this.screenTarget = null;
                 this.engine = null;
                 this.gemPitchStep = 0;
                 this.lastGemAt = -1;
@@ -3026,6 +3130,7 @@
                 comp.connect(c.destination);
 
                 this.sfxBus = c.createGain();
+                this.sfxBus.gain.value = this.sfxVol;
                 this.sfxBus.connect(this.master);
 
                 this.musicBus = c.createGain();
@@ -3062,8 +3167,6 @@
                 if (this.enabled) {
                     this.unlock();
                     this.playPling(1);
-                } else {
-                    this.stopMusic(0.1);
                 }
                 return this.enabled;
             }
@@ -3087,7 +3190,7 @@
             }
 
             resumeIfNeeded() {
-                try { if (this.ctx && this.enabled && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); } catch (e) {}
+                try { if (this.ctx && (this.enabled || this.musicEnabled) && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); } catch (e) {}
             }
 
             stopAllScheduled() {
@@ -3107,7 +3210,7 @@
 
             /* ---------- Bouwstenen ---------- */
             tone(freq, startTime, duration, type = 'sine', gainPeak = 0.2, freqEnd = null, opts = {}) {
-                if (!this.enabled || !this.ctx || !this.master) return;
+                if ((!this.enabled && !this.musicEnabled) || !this.ctx || !this.master) return;
                 try {
                     const osc = this.ctx.createOscillator();
                     const gain = this.ctx.createGain();
@@ -3136,7 +3239,7 @@
             }
 
             noise(startTime, duration, filterFreq = 1200, filterType = 'bandpass', gainPeak = 0.18, opts = {}) {
-                if (!this.enabled || !this.ctx || !this.noiseBuf) return;
+                if ((!this.enabled && !this.musicEnabled) || !this.ctx || !this.noiseBuf) return;
                 try {
                     const src = this.ctx.createBufferSource();
                     src.buffer = this.noiseBuf;
@@ -3171,7 +3274,7 @@
                 g.cancelScheduledValues(t);
                 g.setValueAtTime(g.value, t);
                 g.linearRampToValueAtTime(0.2, t + 0.06);
-                g.linearRampToValueAtTime(0.55, t + durationSec);
+                g.linearRampToValueAtTime(this.musicLevel(), t + durationSec);
             }
 
             ready() {
@@ -3373,7 +3476,7 @@
             /* ---------- Overwinning: fanfare, buit-bed, tel-ticks en slotstoot ---------- */
             // Koperachtige stem: ontstemde zaagtanden, filter dat opengaat, vibrato op lange noten
             brass(midi, t, dur, vel = 1) {
-                if (!this.enabled || !this.ctx || !this.master) return;
+                if ((!this.enabled && !this.musicEnabled) || !this.ctx || !this.master) return;
                 try {
                     const c = this.ctx;
                     const f = 440 * Math.pow(2, (midi - 69) / 12);
@@ -3438,7 +3541,7 @@
             }
 
             sweep(t, dur, f0, f1, peak) {
-                if (!this.enabled || !this.ctx || !this.noiseBuf) return;
+                if ((!this.enabled && !this.musicEnabled) || !this.ctx || !this.noiseBuf) return;
                 try {
                     const c = this.ctx;
                     const src = c.createBufferSource();
@@ -3579,18 +3682,90 @@
             }
 
             startMusic(themeOverride) {
-                if (!this.enabled || !this.musicEnabled) return;
+                if (!this.musicEnabled) return;
                 this.unlock();
                 if (!this.ctx || !this.master) return;
                 if (!this.engine) this.engine = new MusicEngine(this);
                 if (this.engine.playing) return;
                 this.engine.streak = 0;
                 this.engine.start(themeOverride || this.musicTheme);
+                this.rampMusic(0.8);
+            }
+
+            musicLevel() { return 0.55 * this.musicVol; }
+
+            rampMusic(sec) {
+                if (!this.musicBus) return;
                 const g = this.musicBus.gain;
                 const t = this.ctx.currentTime;
                 g.cancelScheduledValues(t);
                 g.setValueAtTime(g.value, t);
-                g.linearRampToValueAtTime(0.55, t + 0.8);
+                g.linearRampToValueAtTime(this.musicLevel(), t + sec);
+            }
+
+            prefs() {
+                return { sound: this.enabled, musicOn: this.musicEnabled, music: this.musicTheme, musicVol: this.musicVol, sfxVol: this.sfxVol };
+            }
+
+            applyPrefs(p) {
+                const num = (v) => (typeof v === 'number' && v >= 0 && v <= 1 ? v : 1);
+                this.musicVol = num(p.musicVol);
+                this.sfxVol = num(p.sfxVol);
+                if (this.musicTheme === 'off') { this.musicTheme = 'mix'; this.musicEnabled = false; }
+                else this.musicEnabled = p.musicOn !== false;
+            }
+
+            setMusicVol(v) {
+                this.musicVol = v;
+                if (this.engine && this.engine.playing) this.rampMusic(0.05);
+            }
+
+            setSfxVol(v) {
+                this.sfxVol = v;
+                if (this.sfxBus) this.sfxBus.gain.setTargetAtTime(v, this.ctx.currentTime, 0.02);
+            }
+
+            setMusicTheme(k) {
+                this.musicTheme = k;
+            }
+
+            setMusicEnabled(on) {
+                this.musicEnabled = on;
+                if (!on) { clearTimeout(this._smTimer); clearTimeout(this._pvTimer); this.stopMusic(0.3); }
+                else this.setScreenMusic(this.screenTarget);
+            }
+
+            // Menumuziek, marktmuziek of niets: blijft doorlopen zolang het nummer gelijk blijft
+            setScreenMusic(key) {
+                this.screenTarget = key;
+                clearTimeout(this._smTimer);
+                clearTimeout(this._pvTimer);
+                if (!key) { this.stopMusic(0.4); return; }
+                if (!this.musicEnabled) return;
+                const eng = this.engine;
+                if (eng && eng.playing && eng.trackKey === key) return;
+                if (eng && eng.playing) {
+                    this.stopMusic(0.25);
+                    this._smTimer = setTimeout(() => this.startMusic(key), 280);
+                } else this.startMusic(key);
+            }
+
+            // Korte proef van een spelnummer in het instellingenmenu
+            previewTrack(key) {
+                if (!this.musicEnabled) return;
+                this.unlock();
+                if (!this.ctx || !this.master) return;
+                clearTimeout(this._smTimer);
+                clearTimeout(this._pvTimer);
+                if (!this.engine) this.engine = new MusicEngine(this);
+                const begin = () => {
+                    if (this.engine.playing) this.engine.stop();
+                    this.engine.streak = 6;
+                    this.engine.start(key);
+                    this.rampMusic(0.3);
+                    this._pvTimer = setTimeout(() => { this.engine.streak = 0; this.setScreenMusic(this.screenTarget); }, 7000);
+                };
+                if (this.engine.playing) { this.stopMusic(0.15); this._smTimer = setTimeout(begin, 170); } else begin();
             }
 
             stopMusic(fadeSec = 0.5) {
@@ -3717,7 +3892,7 @@
             },
             lounge: {
                 // Balatro / lo-fi jazz: shuffle-groove, elektrische piano, zachte contrabas, rim-klik
-                name: 'Lucky Lounge', vol: 1.45, bpm: 88, swing: 0.33, pump: 0.7, leadType: 'ep', arpType: 'ep', bassType: 'walk', padType: 'soft',
+                name: 'Mellow Lounge', vol: 1.45, bpm: 88, swing: 0.33, pump: 0.7, leadType: 'ep', arpType: 'ep', bassType: 'walk', padType: 'soft',
                 rimSnare: true, noHatFill: true, stab: [],
                 prog: [
                     { r: 43, t: [58, 62, 65] }, { r: 36, t: [64, 67, 70] }, { r: 41, t: [57, 60, 64] }, { r: 38, t: [57, 60, 65] },
@@ -3793,6 +3968,34 @@
                     [[0,78,2],[2,81,2],[4,86,6],[10,81,2],[12,78,4]],
                     [[0,76,2],[2,79,2],[4,83,6],[10,79,2],[12,76,4]],
                     [[0,81,4],[4,78,4],[8,74,4],[12,71,4]]
+                ]
+            }
+,
+            menu: {
+                // Menumuziek (profielen, instellingen, tafelkeuze, statistieken): rustig avontuurlijk, met orgel en klavecimbel
+                name: 'Schatkaart', vol: 1.15, bpm: 96, swing: 0, pump: 0.75, fixedLevel: 2, filter: 4800,
+                noCrash: true, noFill: true, noHatFill: true, rimSnare: true,
+                leadType: 'organ', arpType: 'harpsi', bassType: 'walk', padType: 'soft', stab: [],
+                prog: [
+                    { r: 41, t: [57, 60, 65] }, { r: 38, t: [57, 62, 65] }, { r: 46, t: [58, 62, 65] }, { r: 48, t: [55, 60, 64] },
+                    { r: 41, t: [57, 60, 65] }, { r: 45, t: [57, 60, 64] }, { r: 46, t: [58, 62, 65] }, { r: 48, t: [55, 60, 64] }
+                ],
+                kick:  [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0],
+                snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+                hat:   [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
+                open:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+                clap: false,
+                bass:  [0,N,N,N, 7,N,N,N, 0,N,N,N, 7,N,5,N],
+                arp:   [0,N,1,N, 2,N,1,N, 0,N,1,N, 2,N,4,N],
+                lead: [
+                    [[0,72,2],[2,77,2],[4,81,4],[8,79,2],[10,77,2],[12,72,4]],
+                    [[0,74,2],[2,77,2],[4,81,4],[8,81,2],[10,79,2],[12,77,4]],
+                    [[0,74,2],[2,77,2],[4,82,4],[8,81,2],[10,79,2],[12,77,4]],
+                    [[0,76,2],[2,79,2],[4,84,6],[10,79,2],[12,76,4]],
+                    [[0,77,2],[2,81,2],[4,84,4],[8,81,2],[10,84,2],[12,86,4]],
+                    [[0,81,2],[2,84,2],[4,88,4],[8,84,2],[10,81,2],[12,76,4]],
+                    [[0,82,2],[2,86,2],[4,89,4],[8,86,2],[10,82,2],[12,77,4]],
+                    [[0,79,2],[2,76,2],[4,72,4],[8,74,2],[10,76,2],[12,79,4]]
                 ]
             }
         };
@@ -4347,7 +4550,7 @@
             pickTrack(theme) {
                 let key = theme;
                 if (!MUSIC_TRACKS[key]) {
-                    const keys = Object.keys(MUSIC_TRACKS).filter((k) => k !== this.lastMixKey && k !== 'market');
+                    const keys = Object.keys(MUSIC_TRACKS).filter((k) => k !== this.lastMixKey && k !== 'market' && k !== 'menu');
                     key = keys[Math.floor(Math.random() * keys.length)];
                 }
                 this.lastMixKey = key;
@@ -4469,6 +4672,7 @@
                 this.ribbons = [];
                 this.fireEmitterEl = null;
                 this.sparkRainActive = false;
+                this.particlesOn = true;
                 this.lastFrame = performance.now();
 
                 this.resize();
@@ -4495,6 +4699,7 @@
             }
 
             spawnShockwave(x, y, color = '#38bdf8', maxRadius = 110) {
+                if (!this.particlesOn) return;
                 this.shockwaves.push({
                     x, y,
                     radius: 10,
@@ -4528,6 +4733,7 @@
              * Magnetische XP-edelstenen die eerst uitspatten en daarna in de XP-balk vliegen
              */
             spawnMagneticGems(originX, originY, targetEl, count = 8, rainbow = false, onArrive = null, opts = null) {
+                if (!this.particlesOn) { if (onArrive) setTimeout(onArrive, 300); return; }
                 const rect = targetEl ? targetEl.getBoundingClientRect() : { left: this.width * 0.5, top: 24, width: 60, height: 20 };
                 const tx = rect.left + rect.width * 0.5;
                 const ty = rect.top + rect.height * 0.5;
@@ -4561,6 +4767,7 @@
              * Gouden muntenfontein (bij Lucky Crit, Jackpot & Schatkist opening)
              */
             spawnCoinFountain(originX, originY, count = 24, spreadPower = 1) {
+                if (!this.particlesOn) return;
                 for (let i = 0; i < count; i++) {
                     const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.45;
                     const speed = (240 + Math.random() * 340) * spreadPower;
@@ -4584,6 +4791,7 @@
              * Confetti-kanon
              */
             spawnConfetti(originX, originY, count = 45) {
+                if (!this.particlesOn) return;
                 const colors = ['#f43f5e', '#f59e0b', '#10b981', '#3b82f6', '#a855f7', '#fde047'];
                 for (let i = 0; i < count; i++) {
                     const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.8;
@@ -4611,6 +4819,7 @@
              * Vuurwerk-explosie op willekeurige of opgegeven positie
              */
             spawnFirework(x = null, y = null) {
+                if (!this.particlesOn) return;
                 const fx = x !== null ? x : this.width * (0.2 + Math.random() * 0.6);
                 const fy = y !== null ? y : this.height * (0.16 + Math.random() * 0.34);
                 const palettes = [
@@ -4647,6 +4856,7 @@
              * Spiraalvormige energielinten rond de schatkist
              */
             spawnSpiralRibbons(cx, cy, count = 6) {
+                if (!this.particlesOn) return;
                 const colors = ['#fde047', '#38bdf8', '#f43f5e', '#a855f7', '#34d399', '#fb923c'];
                 for (let i = 0; i < count; i++) {
                     this.ribbons.push({
@@ -4664,7 +4874,7 @@
             }
 
             emitCardEdgeFlames(dt) {
-                if (!this.fireEmitterEl) return;
+                if (!this.fireEmitterEl || !this.particlesOn) return;
                 const rect = this.fireEmitterEl.getBoundingClientRect();
                 if (rect.width === 0 || rect.height === 0) return;
 
@@ -4695,7 +4905,7 @@
             }
 
             emitSparkRain(dt) {
-                if (!this.sparkRainActive) return;
+                if (!this.sparkRainActive || !this.particlesOn) return;
                 const count = Math.ceil(dt * 26);
                 for (let i = 0; i < count; i++) {
                     this.particles.push({
@@ -5036,6 +5246,7 @@
             // Geluid/muziek zijn apparaat-instellingen (niet per profiel)
             const audioPrefs = store.loadJSON('tafels_audio_v1', null) || store.loadJSON('tafels_1_12_prefs_v4', {});
             const audio = new DopamineAudio(audioPrefs.sound !== false, audioPrefs.music === undefined ? 'mix' : audioPrefs.music);
+            audio.applyPrefs(audioPrefs);
             const fx = new DopamineFXEngine(document.getElementById('fx-canvas'), audio);
 
             const readJSON = (k, fb) => { try { return JSON.parse(safeStorage.get(k) || 'null') || fb; } catch (e) { return fb; } };
@@ -5075,7 +5286,8 @@
                 victory: document.getElementById('screen-victory'),
                 summary: document.getElementById('screen-summary'),
                 profiles: document.getElementById('screen-profiles'),
-                market: document.getElementById('screen-market')
+                market: document.getElementById('screen-market'),
+                settings: document.getElementById('screen-settings')
             };
 
             const els = {
@@ -5099,9 +5311,6 @@
                 validationMsg: document.getElementById('validation-msg'),
                 btnStart: document.getElementById('btn-start'),
                 btnSmart: document.getElementById('btn-smart'),
-                btnToggleSound: document.getElementById('btn-toggle-sound'),
-                soundIcon: document.getElementById('sound-icon'),
-                soundLabel: document.getElementById('sound-label'),
 
                 btnQuit: document.getElementById('btn-quit'),
                 xpHud: document.getElementById('xp-hud'),
@@ -5189,14 +5398,24 @@
             }
 
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            // Visuele effecten (apparaatinstelling): rustige modus = alles uit
+            const vfx = (() => {
+                const d = store.loadJSON('tafels_vfx_v1', null) || {};
+                return { particles: d.particles !== false, shake: d.shake !== false, motion: d.motion !== false };
+            })();
+            function applyVfx() {
+                fx.particlesOn = vfx.particles;
+                if (!vfx.particles) fx.clear();
+                document.body.classList.toggle('no-motion', !vfx.motion);
+            }
             let lastFlashAt = 0;
             function buzz(pattern) {
-                try { if (!reduceMotion && navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+                try { if (!reduceMotion && vfx.shake && navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
             }
 
             function triggerFlash() {
                 const nowTs = performance.now();
-                if (reduceMotion || nowTs - lastFlashAt < 700) return;
+                if (reduceMotion || !vfx.shake || nowTs - lastFlashAt < 700) return;
                 lastFlashAt = nowTs;
                 els.screenFlash.classList.add('active');
                 requestAnimationFrame(() => {
@@ -5207,7 +5426,7 @@
             }
 
             function triggerMicroShake() {
-                if (reduceMotion) return;
+                if (reduceMotion || !vfx.shake) return;
                 els.appShell.classList.remove('micro-shake');
                 void els.appShell.offsetWidth;
                 els.appShell.classList.add('micro-shake');
@@ -5218,7 +5437,10 @@
                     tables: Array.from(state.selectedTables),
                     mode: state.inputMode
                 });
-                try { safeStorage.set('tafels_audio_v1', JSON.stringify({ sound: audio.enabled, music: audio.musicTheme })); } catch (e) {}
+                persistAudio();
+            }
+            function persistAudio() {
+                try { safeStorage.set('tafels_audio_v1', JSON.stringify(audio.prefs())); } catch (e) {}
             }
 
             /**
@@ -5286,8 +5508,9 @@
                 holdScreen(name === 'quiz' || name === 'victory');
                 if (name === 'start') renderMastery();
                 if (name === 'profiles') renderProfiles();
-                if (name !== 'quiz') audio.stopMusic(0.4);
-                if (name === 'market') audio.startMusic('market');
+                // Menumuziek loopt door over profielen, instellingen, tafelkeuze en statistieken; de markt heeft een eigen nummer
+                audio.setScreenMusic(name === 'market' ? 'market' : (['profiles', 'settings', 'start', 'summary'].includes(name) ? 'menu' : null));
+                if (name === 'settings') syncSettingsUI();
                 Object.entries(screens).forEach(([key, sec]) => {
                     sec.classList.toggle('hidden', key !== name);
                 });
@@ -5469,15 +5692,8 @@
             }
 
             function syncSoundUI() {
-                els.soundIcon.textContent = audio.enabled ? '🔊' : '🔇';
-                els.soundLabel.textContent = audio.enabled ? 'Geluid aan' : 'Geluid uit';
-                persistPrefs();
-                const ml = document.getElementById('music-label');
-                const mi = document.getElementById('music-icon');
-                const mb = document.getElementById('btn-toggle-music');
-                if (ml) ml.textContent = `Muziek: ${audio.musicLabel()}`;
-                if (mi) mi.textContent = audio.musicEnabled ? '🎵' : '🔇';
-                if (mb) mb.disabled = !audio.enabled;
+                persistAudio();
+                syncSettingsUI();
             }
 
             bindFastTap(els.btnModeMc, () => setInputMode('mc'));
@@ -5503,19 +5719,6 @@
                 state.selectedTables.clear();
                 audio.playTick();
                 syncTablesUI();
-            });
-
-            bindFastTap(els.btnToggleSound, () => {
-                audio.toggle();
-                syncSoundUI();
-                persistPrefs();
-            });
-
-            bindFastTap(document.getElementById('btn-toggle-music'), () => {
-                audio.cycleMusic();
-                if (audio.musicEnabled) audio.playStart();
-                syncSoundUI();
-                persistPrefs();
             });
 
             document.addEventListener('visibilitychange', () => {
@@ -6550,6 +6753,9 @@
                 if (!els.modalHeatmap.classList.contains('hidden')) {
                     els.modalHeatmap.classList.add('hidden');
                     history.pushState({ tafels: 1 }, '');
+                } else if (currentScreen === 'settings') {
+                    showScreen('profiles');
+                    history.pushState({ tafels: 1 }, '');
                 } else if (currentScreen === 'market') {
                     if (!mkSheetEl.classList.contains('hidden')) closeSheet(); else showScreen('profiles');
                     history.pushState({ tafels: 1 }, '');
@@ -7085,6 +7291,77 @@
             });
             document.getElementById('mk-back').addEventListener('click', () => { audio.playTick(); closeSheet(); showScreen('profiles'); });
 
+
+            // ================================================================
+            // INSTELLINGEN: muziek, geluidseffecten en visuele effecten
+            // ================================================================
+            const stRoot = document.getElementById('screen-settings');
+            const TRACK_CHIPS = ['mix', 'arcade', 'neon', 'crypt', 'inferno', 'lounge', 'pulse'];
+            const saveVfx = () => { try { safeStorage.set('tafels_vfx_v1', JSON.stringify(vfx)); } catch (e) {} };
+            function setSw(id, on) {
+                const b = document.getElementById(id);
+                b.classList.toggle('on', on);
+                b.setAttribute('aria-checked', String(on));
+            }
+            function setRange(id, valId, v) {
+                const r = document.getElementById(id);
+                r.value = Math.round(v * 100);
+                r.style.setProperty('--p', `${r.value}%`);
+                document.getElementById(valId).textContent = `${r.value}%`;
+            }
+            function syncSettingsUI() {
+                setSw('st-music-on', audio.musicEnabled);
+                setSw('st-sfx-on', audio.enabled);
+                setRange('st-music-vol', 'st-music-val', audio.musicVol);
+                setRange('st-sfx-vol', 'st-sfx-val', audio.sfxVol);
+                document.getElementById('st-music-vol').closest('.st-card').classList.toggle('off', !audio.musicEnabled);
+                document.getElementById('st-sfx-vol').closest('.st-card').classList.toggle('off', !audio.enabled);
+                document.getElementById('st-tracks').innerHTML = TRACK_CHIPS.map((k) => `<button type="button" class="st-chip${k === audio.musicTheme ? ' on' : ''}" data-track="${k}">${k === 'mix' ? 'Mix' : MUSIC_TRACKS[k].name.split(' ')[0]}</button>`).join('');
+                setSw('st-vfx-particles', vfx.particles);
+                setSw('st-vfx-shake', vfx.shake);
+                setSw('st-vfx-motion', vfx.motion);
+                setSw('st-calm', !vfx.particles && !vfx.shake && !vfx.motion);
+            }
+            stRoot.addEventListener('click', (e) => {
+                const chip = e.target.closest('[data-track]');
+                if (chip) {
+                    audio.setMusicTheme(chip.dataset.track);
+                    audio.previewTrack(chip.dataset.track);
+                    syncSoundUI();
+                    return;
+                }
+                const b = e.target.closest('[data-st]');
+                if (!b) return;
+                const a = b.dataset.st;
+                if (a === 'music-on') audio.setMusicEnabled(!audio.musicEnabled);
+                else if (a === 'sfx-on') audio.toggle();
+                else if (a === 'calm') {
+                    const calm = !vfx.particles && !vfx.shake && !vfx.motion;
+                    vfx.particles = vfx.shake = vfx.motion = calm;
+                    applyVfx(); saveVfx();
+                } else if (a === 'particles' || a === 'shake' || a === 'motion') {
+                    vfx[a] = !vfx[a];
+                    applyVfx(); saveVfx();
+                }
+                audio.playTick();
+                syncSoundUI();
+            });
+            document.getElementById('st-music-vol').addEventListener('input', (e) => {
+                audio.setMusicVol(Number(e.target.value) / 100);
+                setRange('st-music-vol', 'st-music-val', audio.musicVol);
+            });
+            document.getElementById('st-music-vol').addEventListener('change', persistAudio);
+            document.getElementById('st-sfx-vol').addEventListener('input', (e) => {
+                audio.setSfxVol(Number(e.target.value) / 100);
+                setRange('st-sfx-vol', 'st-sfx-val', audio.sfxVol);
+            });
+            document.getElementById('st-sfx-vol').addEventListener('change', () => { persistAudio(); audio.playPling(3); });
+            document.getElementById('st-back').addEventListener('click', () => { audio.playTick(); showScreen('profiles'); });
+            document.getElementById('pf-settings').addEventListener('click', () => { audio.playTick(); showScreen('settings'); });
+            // Eerste aanraking: audio ontgrendelen zodat de menumuziek kan starten
+            document.addEventListener('pointerdown', () => { if (!document.hidden) audio.unlock(); }, true);
+
+            applyVfx();
             // Initiële staat toepassen: eerst kiezen wie er speelt
             syncSoundUI();
             openProfiles();

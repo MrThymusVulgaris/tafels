@@ -17,7 +17,7 @@ De app is één enkel HTML-bestand (geen framework, geen build-stap) en is een i
 **Oefenen**
 - **Tafels kiezen:** kies één, meerdere of alle tafels (1 t/m 12) per ronde.
 - **Twee invoermodi:** meerkeuze (4 antwoorden) of numeriek (eigen cijfertoetsenbord of het toetsenbord van het apparaat).
-- **Slimme ronde:** start een ronde met sommen die eerder fout of traag beantwoord zijn, aangevuld met nieuwe sommen die nog niet gevraagd zijn. De knop staat naast "Start ronde".
+- **Slimme ronde:** start een ronde met sommen die eerder fout of traag beantwoord zijn, aangevuld met nieuwe sommen die nog niet gevraagd zijn. De knop staat naast de groene "Start"-knop.
 - **Zelfde ronde nogmaals:** speel direct opnieuw, in dezelfde soort ronde (gewoon of slim).
 - **Heatmap en statistieken:** een 12×12-overzicht van alle sommen. Tik op een vakje voor het aantal pogingen, de nauwkeurigheid en de gemiddelde tijd.
 
@@ -28,10 +28,12 @@ De app is één enkel HTML-bestand (geen framework, geen build-stap) en is een i
 - **Sterren:** per ronde verdien je 1 tot 3 sterren. Per tafel verdien je ook 1 tot 3 sterren als je genoeg sommen goed en vlot beheerst. Een nieuwe tafelster geeft bonus-XP.
 - **Overwinningsscherm:** na elke ronde worden alle beloningen één voor één opgeteld, met animatie en geluid. Tik om te versnellen of over te slaan.
 - **Effecten en geluid:** deeltjes, vuurwerk, een kist en een geluidsontwerp dat meegroeit met je reeks.
+- **Rustige modus:** in de instellingen zet je visuele effecten uit: deeltjes en vuurwerk, flitsen/schudden/trillen en bewegende animaties. Handig voor wie snel overprikkeld raakt. Je kunt ze ook los van elkaar uitzetten.
 
 **Muziek**
 - Zes eigen, in de app gegenereerde tracks in verschillende stijlen (arcade, synthwave, crypte, metal, lo-fi jazz en dance/EDM). De muziek wordt intensiever naarmate je reeks langer wordt.
-- Kies een vaste track of "Mix" met de muziekknop op het startscherm. Geluid en muziek kun je los uitzetten.
+- Kies een vaste track of "Mix" in het instellingenmenu (⚙️ op het profielscherm). Muziek en geluidseffecten hebben elk een aan/uit-schakelaar en een volumeschuif.
+- Ook de menu's zijn niet meer stil: het profielscherm, de instellingen, de tafelkeuze en de statistieken delen één rustige menutrack die gewoon doorloopt als je tussen die schermen wisselt. De markt houdt zijn eigen soundtrack.
 
 **Profielen en de markt**
 - **Maximaal 3 profielen**, elk met eigen statistieken, XP en voorkeuren.
@@ -65,7 +67,7 @@ Open de link in Safari, tik op *Delen* en kies *Zet op beginscherm*. (Dit is nie
 
 ### Een update uitrollen
 
-1. Pas in `sw.js` de regel `const CACHE = 'tafels-v9';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v10'`).
+1. Pas in `sw.js` de regel `const CACHE = 'tafels-v10';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v11'`).
 2. Zet de bestanden online.
 3. Op een geïnstalleerd apparaat verschijnt de nieuwe versie nadat je de app **één keer helemaal sluit en weer opent**.
 
@@ -101,7 +103,7 @@ The app is a single HTML file (no framework, no build step) and an installable w
 **Practice**
 - **Table selection:** pick one, several or all tables (1 to 12) per round.
 - **Two input modes:** multiple choice (4 answers) or numeric (a built-in keypad or the device keyboard).
-- **Smart round:** starts a round with sums that were answered wrongly or slowly in the past, topped up with new sums that have not been asked yet. The button sits next to "Start ronde".
+- **Smart round:** starts a round with sums that were answered wrongly or slowly in the past, topped up with new sums that have not been asked yet. The button sits next to the green "Start" button.
 - **Replay:** play again straight away, with the same kind of round (normal or smart).
 - **Heatmap and statistics:** a 12×12 overview of all sums. Tap a cell for the number of attempts, accuracy and average time.
 
@@ -112,10 +114,12 @@ The app is a single HTML file (no framework, no build step) and an installable w
 - **Stars:** each round earns 1 to 3 stars. Each table also earns 1 to 3 stars once enough of its sums are mastered accurately and quickly. A new table star gives bonus XP.
 - **Victory screen:** after each round every reward is tallied one by one, with animation and sound. Tap to speed up or skip.
 - **Effects and sound:** particles, fireworks, a treasure chest and sound design that grows with your streak.
+- **Calm mode:** in the settings you can turn off visual effects: particles and fireworks, flashes/shaking/vibration and moving animations. Useful for anyone who is easily overstimulated. You can also switch them off one by one.
 
 **Music**
 - Six original tracks generated inside the app, in different styles (arcade, synthwave, crypt, metal, lo-fi jazz and dance/EDM). The music gets more intense as your streak grows.
-- Pick a fixed track or "Mix" with the music button on the start screen. Sound and music can be switched off separately.
+- Pick a fixed track or "Mix" in the settings menu (⚙️ on the profile screen). Music and sound effects each have an on/off switch and a volume slider.
+- The menus are no longer silent either: the profile screen, settings, table selection and statistics share one calm menu track that keeps playing when you move between those screens. The market keeps its own soundtrack.
 
 **Profiles and the market**
 - **Up to 3 profiles**, each with its own statistics, XP and settings.
@@ -149,7 +153,7 @@ Open the link in Safari, tap *Share* and choose *Add to Home Screen*. (This has 
 
 ### Rolling out an update
 
-1. In `sw.js`, change the line `const CACHE = 'tafels-v9';` to the next number (for example `'tafels-v10'`).
+1. In `sw.js`, change the line `const CACHE = 'tafels-v10';` to the next number (for example `'tafels-v11'`).
 2. Put the files online.
 3. On an installed device the new version appears after you **fully close and reopen the app once**.
 
