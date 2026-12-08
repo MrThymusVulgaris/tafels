@@ -16,7 +16,7 @@ De app is één enkel HTML-bestand (geen framework, geen build-stap) en is een i
 
 **Oefenen**
 - Kies één, meerdere of alle tafels (1 t/m 12) en antwoord met meerkeuze of via een cijfertoetsenbord (standaard).
-- Een slimme ronde oefent vooral de sommen die nog lastig zijn.
+- Een slimme ronde oefent vooral de sommen die nog lastig zijn, en gebruikt alleen sommen die je al eerder hebt geoefend.
 - Een heatmap en statistieken laten per som zien hoe het gaat.
 
 **Spelelementen**
@@ -61,7 +61,7 @@ Open de link in Safari, tik op *Delen* en kies *Zet op beginscherm*. (Dit is nie
 
 ### Een update uitrollen
 
-1. Pas in `sw.js` de regel `const CACHE = 'tafels-v24';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v25'`), en zet in `index.html` `APP_VERSION` op hetzelfde nummer (bijvoorbeeld `'25'`). Dat nummer staat klein onderaan het profielscherm, zodat je op een geïnstalleerd apparaat kunt zien welke versie draait.
+1. Pas in `sw.js` de regel `const CACHE = 'tafels-v25';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v26'`), en zet in `index.html` `APP_VERSION` op hetzelfde nummer (bijvoorbeeld `'26'`). Dat nummer staat klein onderaan het profielscherm, zodat je op een geïnstalleerd apparaat kunt zien welke versie draait.
 2. Zet de bestanden online.
 3. Op een geïnstalleerd apparaat verschijnt de nieuwe versie nadat je de app **één keer helemaal sluit en weer opent**.
 
@@ -96,7 +96,7 @@ The app is a single HTML file (no framework, no build step) and an installable w
 
 **Practice**
 - Pick one, several or all tables (1 to 12) and answer with multiple choice or a number keypad (the default).
-- A smart round mainly practises the sums that are still difficult.
+- A smart round mainly practises the sums that are still difficult, and only uses sums you have practised before.
 - A heatmap and statistics show how each sum is going.
 
 **Game mechanics**
@@ -141,7 +141,7 @@ Open the link in Safari, tap *Share* and choose *Add to Home Screen*. (This has 
 
 ### Rolling out an update
 
-1. In `sw.js`, change the line `const CACHE = 'tafels-v24';` to the next number (for example `'tafels-v25'`), and set `APP_VERSION` in `index.html` to the same number (for example `'25'`). That number is shown in small letters at the bottom of the profile screen, so you can see which version an installed device is running.
+1. In `sw.js`, change the line `const CACHE = 'tafels-v25';` to the next number (for example `'tafels-v26'`), and set `APP_VERSION` in `index.html` to the same number (for example `'26'`). That number is shown in small letters at the bottom of the profile screen, so you can see which version an installed device is running.
 2. Put the files online.
 3. On an installed device the new version appears after you **fully close and reopen the app once**.
 

@@ -2716,6 +2716,60 @@
         @media (prefers-reduced-motion: reduce) {
             body::before, .btn-start { animation: none !important; }
         }
+
+        /* ====================================================================
+           Heatmap en rondesamenvatting in het nachtthema (zelfde stijl als instellingen, boosters en tafelkeuze)
+           ==================================================================== */
+        #screen-summary .card, #screen-heatmap .modal-card {
+            background: linear-gradient(180deg, rgba(34, 29, 96, 0.92), rgba(15, 12, 58, 0.94));
+            border: 1.5px solid var(--panel-line);
+            box-shadow: 0 0 26px rgba(124, 117, 240, 0.22), 0 14px 34px rgba(5, 3, 30, 0.5);
+        }
+        #screen-heatmap.modal-backdrop { background: rgba(8, 5, 40, 0.72); }
+        #screen-heatmap .modal-card { background: linear-gradient(180deg, #221d60, #0f0c3a); }
+        #screen-summary .end-title { color: #ffffff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
+        #screen-summary .end-badge { background: linear-gradient(180deg, #fde047, #f59e0b); border: 2px solid #fff3b0; box-shadow: 0 3px 0 #b45309; }
+        #screen-summary .stat-box { background: rgba(15, 12, 58, 0.6); border: 1.5px solid var(--panel-line); }
+        #screen-summary .stat-label { color: #a5a3e6; }
+        #screen-summary .stat-val-score { color: #86efac; }
+        #screen-summary .stat-val-score span { color: #a5a3e6; }
+        #screen-summary .stat-val-time { color: #fde68a; }
+        #screen-summary .extra-chip { background: rgba(253, 224, 71, 0.12); border: 1.5px solid rgba(252, 211, 77, 0.65); color: #fde68a; }
+        #screen-summary .mistakes-box { background: rgba(244, 63, 94, 0.13); border: 1.5px solid rgba(251, 113, 133, 0.5); }
+        #screen-summary .mistakes-title { color: #fda4af; }
+        #screen-summary .mistake-chip { background: rgba(15, 12, 58, 0.7); border: 1px solid rgba(251, 113, 133, 0.45); color: #e0e7ff; }
+        #screen-summary .mistake-chip .bad { color: #fda4af; }
+        #screen-summary .mistake-chip .good { color: #86efac; }
+
+        .heatmap-panel { background: rgba(8, 6, 36, 0.5); border: 1.5px solid var(--panel-line); }
+        .heatmap-heading { color: #fcd34d; font-weight: 900; font-size: 0.9rem; }
+        .btn-reset-stats { background: rgba(15, 12, 58, 0.6); border: 1.5px solid rgba(124, 117, 240, 0.45); color: #c7d2fe; font-weight: 800; }
+        .btn-reset-stats:hover { background: rgba(244, 63, 94, 0.2); border-color: rgba(251, 113, 133, 0.7); color: #fecdd3; }
+        .reset-confirm { background: rgba(244, 63, 94, 0.16); border: 1.5px solid rgba(251, 113, 133, 0.55); color: #fecdd3; }
+        .btn-confirm-yes { background: linear-gradient(180deg, #fb7185, #e11d48); color: #fff; }
+        .btn-confirm-no { background: rgba(15, 12, 58, 0.7); border: 1px solid rgba(124, 117, 240, 0.5); color: #c7d2fe; }
+        .heatmap-legend { color: #c7d2fe; }
+        .legend-dot { box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.28); }
+        .legend-dot.ld-new { background: #34307a; border: 1px solid #5a55b8; }
+        .legend-dot.ld-fast { background: linear-gradient(180deg, #34d399, #059669); }
+        .legend-dot.ld-slow { background: linear-gradient(180deg, #fcd34d, #f59e0b); }
+        .legend-dot.ld-hard { background: linear-gradient(180deg, #fb7185, #e11d48); }
+        .hm-head { color: #8d8ad6; }
+        .hm-head.col { color: #c7d2fe; }
+        .hm-cell { background: var(--panel); border: 0; border-bottom: 3px solid var(--panel-edge); border-radius: 6px; color: #a5a3e6; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+        .hm-cell.fast { background: linear-gradient(180deg, #34d399, #059669); border-bottom-color: #065f46; color: #ffffff; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
+        .hm-cell.slow { background: linear-gradient(180deg, #fcd34d, #f59e0b); border-bottom-color: #b45309; color: #422006; }
+        .hm-cell.hard { background: linear-gradient(180deg, #fb7185, #e11d48); border-bottom-color: #9f1239; color: #ffffff; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
+        .hm-cell.active-cell { outline: 2.5px solid #ffffff; outline-offset: -1px; box-shadow: 0 0 10px rgba(255, 255, 255, 0.55); }
+        .heatmap-detail { background: rgba(15, 12, 58, 0.7); border: 1.5px solid var(--panel-line); color: #c7d2fe; }
+        .heatmap-detail strong { color: #ffffff; }
+        .heatmap-detail .hd-count { color: #fcd34d; }
+        .heatmap-detail .hd-time { color: #86efac; }
+        .btn-end-primary { background: linear-gradient(180deg, #86efac, #22c55e); color: #052e16; border: 2px solid #dcfce7; box-shadow: 0 4px 0 #15803d; }
+        .btn-end-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 #15803d; }
+        .btn-end-secondary { background: rgba(15, 12, 58, 0.7); border: 2px solid rgba(124, 117, 240, 0.5); color: #c7d2fe; }
+        .btn-modal-close { background: linear-gradient(180deg, #8b84ff, #5b52e8); border: 2px solid #c7d2fe; box-shadow: 0 4px 0 #3730a3; }
+        .btn-modal-close:active { transform: translateY(3px); box-shadow: 0 1px 0 #3730a3; }
     </style>
 </head>
 <body>
@@ -3246,10 +3300,10 @@
                     </div>
 
                     <div class="heatmap-legend">
-                        <span class="legend-item"><span class="legend-dot" style="background:#cbd5e1;"></span>Nieuw</span>
-                        <span class="legend-item"><span class="legend-dot" style="background:#10b981;"></span>Snel &amp; goed</span>
-                        <span class="legend-item"><span class="legend-dot" style="background:#fbbf24;"></span>Traag</span>
-                        <span class="legend-item"><span class="legend-dot" style="background:#f43f5e;"></span>Oefenen</span>
+                        <span class="legend-item"><span class="legend-dot ld-new"></span>Nieuw</span>
+                        <span class="legend-item"><span class="legend-dot ld-fast"></span>Snel &amp; goed</span>
+                        <span class="legend-item"><span class="legend-dot ld-slow"></span>Traag</span>
+                        <span class="legend-item"><span class="legend-dot ld-hard"></span>Oefenen</span>
                     </div>
 
                     <div class="heatmap-matrix-wrap">
@@ -3357,10 +3411,10 @@
                 </div>
 
                 <div class="heatmap-legend">
-                    <span class="legend-item"><span class="legend-dot" style="background:#cbd5e1;"></span>Nieuw</span>
-                    <span class="legend-item"><span class="legend-dot" style="background:#10b981;"></span>Snel &amp; goed</span>
-                    <span class="legend-item"><span class="legend-dot" style="background:#fbbf24;"></span>Traag</span>
-                    <span class="legend-item"><span class="legend-dot" style="background:#f43f5e;"></span>Oefenen</span>
+                    <span class="legend-item"><span class="legend-dot ld-new"></span>Nieuw</span>
+                    <span class="legend-item"><span class="legend-dot ld-fast"></span>Snel &amp; goed</span>
+                    <span class="legend-item"><span class="legend-dot ld-slow"></span>Traag</span>
+                    <span class="legend-item"><span class="legend-dot ld-hard"></span>Oefenen</span>
                 </div>
 
                 <div class="heatmap-matrix-wrap">
@@ -5885,8 +5939,11 @@
             const newTally = () => ({ correct: 0, base: 0, streakXP: 0, speedXP: 0, fastCount: 0, chests: 0, chestXP: 0, diff: { known: { n: 0, xp: 0 }, hard: { n: 0, xp: 0 }, boss: { n: 0, xp: 0 } } });
             // Tijdbonus (seconden voor de hele ronde van 20 vragen); makkelijk aan te passen
             const TIME_TIERS = [
-                { max: 60,  mult: 1.25,  icon: '🚀', name: 'Lichtsnelheid' },
-                { max: 90,  mult: 1.125, icon: '🏎️', name: 'Turbostand' },
+                { max: 40,  mult: 1.75,  icon: '⚡', name: 'Bliksemsnel' },
+                { max: 50,  mult: 1.5,   icon: '☄️', name: 'Komeetvaart' },
+                { max: 60,  mult: 1.3,   icon: '🚀', name: 'Lichtsnelheid' },
+                { max: 75,  mult: 1.2,   icon: '🏎️', name: 'Turbostand' },
+                { max: 90,  mult: 1.125, icon: '🚴', name: 'Vlotte vaart' },
                 { max: 180, mult: 1.05,  icon: '👟', name: 'Sprinter' },
                 { max: 300, mult: 1.025, icon: '🐢', name: 'Doorzetter' }
             ];
@@ -6322,7 +6379,8 @@
                     const px = Math.floor(bxD.xpAcc / BX_ENDGAME_XP);
                     bxD.xpAcc -= px * BX_ENDGAME_XP;
                     extraGain += px;
-                    if (state.roundElapsedSec < BX_FAST_SECS && state.score >= BX_FAST_MIN && (state.roundKind === 'smart' || state.selectedTables.size >= BX_FAST_TABLES)) { extraGain += 1; fastPack = true; }
+                    const fp = bxFastPacks(state.roundElapsedSec);
+                    if (fp > 0 && state.score >= BX_FAST_MIN && (state.roundKind === 'smart' || state.selectedTables.size >= BX_FAST_TABLES)) { extraGain += fp; fastPack = true; }
                     bxD.extra = (bxD.extra || 0) + extraGain;
                 }
                 bxSave(bxD);
@@ -6618,7 +6676,8 @@
                 return shuffle([answer, ...set]);
             }
 
-            // Slimme ronde: eerst eerder foute/trage sommen, dan nieuwe (nog nooit gevraagde), dan de rest
+            // Slimme ronde: alleen sommen die al eerder gevraagd zijn. Eerst de foute/trage, dan de sommen die daar
+            // dichtbij liggen (zelfde tafel of omgedraaid), dan de rest van wat je al kent. Nooit een nieuwe som.
             function pickSmartSums() {
                 const all = [];
                 for (let table = 1; table <= 12; table++) {
@@ -6627,33 +6686,48 @@
                         all.push({ factor, table, answer: factor * table, st, cat: classifySum(st) });
                     }
                 }
+                const sel = state.selectedTables;
+                const asked = all.filter((it) => it.st);
                 const used = new Set();
-                const chosen = [];
-                const take = (list, max) => {
+                const order = [];
+                const take = (list) => {
                     for (const it of list) {
-                        if (chosen.length >= max) break;
                         const k = `${it.factor}x${it.table}`;
                         if (used.has(k)) continue;
                         used.add(k);
-                        chosen.push(it);
+                        order.push(it);
                     }
                 };
                 const wrongness = (it) => (1 - it.st.accuracy) * 10 + Math.min(it.st.avgTime, 10) / 10 + Math.random() * 0.01;
-                // 1. echte fouten uit het verleden, ergste eerst (max 14 zodat er ruimte is voor nieuwe sommen)
-                const weak = all.filter((it) => it.st && it.st.accuracy < 0.9)
+                // 1. echte fouten uit het verleden en trage sommen, ergste eerst
+                const weak = asked.filter((it) => it.st.accuracy < 0.9 || it.st.avgTime > 5.5)
                     .sort((a, b) => wrongness(b) - wrongness(a));
-                take(weak, 14);
-                // 2. nieuwe sommen, bij voorkeur uit de gekozen tafels
-                const fresh = shuffle(all.filter((it) => !it.st));
-                const sel = state.selectedTables;
-                take(fresh.filter((it) => sel.has(it.table) || sel.has(it.factor)), TOTAL_QUESTIONS);
-                take(fresh, TOTAL_QUESTIONS);
-                // 3. trage sommen
-                take(all.filter((it) => it.st && it.st.avgTime > 5.5).sort((a, b) => b.st.avgTime - a.st.avgTime), TOTAL_QUESTIONS);
-                // 4. nog te weinig: willekeurig uit de gekozen tafels, daarna alles
-                take(shuffle(all.filter((it) => sel.has(it.table) || sel.has(it.factor))), TOTAL_QUESTIONS);
-                take(shuffle(all), TOTAL_QUESTIONS);
-                return shuffle(chosen.slice(0, TOTAL_QUESTIONS));
+                take(weak.slice(0, 14));
+                // 2. verwante, al eerder gevraagde sommen: zelfde tafel of zelfde getal als een zwakke som, of de omgedraaide som
+                const core = order.slice();
+                const rel = (it) => core.reduce((n, w) => n + ((it.table === w.table || it.factor === w.factor || (it.factor === w.table && it.table === w.factor)) ? 1 : 0), 0);
+                take(asked.filter((it) => !used.has(`${it.factor}x${it.table}`) && rel(it) > 0)
+                    .sort((a, b) => (rel(b) - rel(a)) || (b.st.avgTime - a.st.avgTime) || (Math.random() - 0.5)));
+                // 3. de rest van wat al gevraagd is, bij voorkeur uit de gekozen tafels, minst geoefend eerst
+                const rest = asked.filter((it) => !used.has(`${it.factor}x${it.table}`))
+                    .sort((a, b) => ((sel.has(b.table) || sel.has(b.factor)) - (sel.has(a.table) || sel.has(a.factor))) || (a.st.attempts - b.st.attempts) || (Math.random() - 0.5));
+                take(rest);
+                // 4. nog nooit iets geoefend: dan is er niets om op terug te vallen en komen er sommen uit de gekozen tafels
+                if (order.length === 0) {
+                    const fresh = shuffle(all);
+                    take(fresh.filter((it) => sel.has(it.table) || sel.has(it.factor)));
+                    take(fresh);
+                }
+                // Te weinig gevraagde sommen voor 20 vragen? Dan komen dezelfde sommen opnieuw (liever herhalen dan iets nieuws)
+                const pool = order.slice(0, TOTAL_QUESTIONS);
+                const res = [];
+                while (res.length < TOTAL_QUESTIONS) {
+                    // elke ronde door de pool is een nieuwe volgorde; dezelfde som nooit twee keer direct achter elkaar
+                    let pass = shuffle(pool);
+                    if (pool.length > 1 && res.length && pass[0] === res[res.length - 1]) pass.push(pass.shift());
+                    for (const it of pass) { if (res.length < TOTAL_QUESTIONS) res.push(it); }
+                }
+                return res;
             }
 
             function generateSmartQuestions() {
@@ -8034,6 +8108,8 @@
             const BX_STARS_MAX = 36;
             const BX_ENDGAME_XP = 10000;   // XP uit rondes per extra pack
             const BX_FAST_SECS = 60;       // snelle ronde: sneller dan dit (zelfde grens als Lichtsnelheid)
+            const BX_FAST_PACKS = [[40, 3], [50, 2], [60, 1]];   // [sneller dan (s), aantal packs]
+            const bxFastPacks = (secs) => { const t = BX_FAST_PACKS.find((x) => secs < x[0]); return t ? t[1] : 0; };
             const BX_FAST_MIN = 18;        // en minstens zoveel goed
             const BX_FAST_TABLES = 6;      // en minstens zoveel tafels gekozen (of een slimme ronde)
             const bxHaveCount = (d) => Object.values(d.have).reduce((a, b) => a + (b > 0 ? b : 0), 0);
@@ -8188,7 +8264,7 @@
                 document.getElementById('bxs-end').classList.toggle('hidden', !endgame);
                 if (endgame) {
                     document.getElementById('bxs-bar-fill').style.width = `${Math.min(100, (d.xpAcc / BX_ENDGAME_XP) * 100)}%`;
-                    document.getElementById('bxs-end-txt').innerHTML = `Volgend pack: ${d.xpAcc.toLocaleString('nl-NL')} / ${BX_ENDGAME_XP.toLocaleString('nl-NL')} XP<br>⚡ Ronde onder ${BX_FAST_SECS} s = ook een pack`;
+                    document.getElementById('bxs-end-txt').innerHTML = `Volgend pack: ${d.xpAcc.toLocaleString('nl-NL')} / ${BX_ENDGAME_XP.toLocaleString('nl-NL')} XP<br>⚡ Snelle ronde (onder ${BX_FAST_SECS} s) = ook packs`;
                 }
                 const open = document.getElementById('bxs-open');
                 open.disabled = un < 1;
@@ -8565,7 +8641,7 @@
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '24';
+            const APP_VERSION = '25';
             document.getElementById('pf-ver').textContent = `v${APP_VERSION}`;
             function syncSettingsUI() {
                 setSw('st-music-on', audio.musicEnabled);
