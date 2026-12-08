@@ -29,6 +29,7 @@ De app is één enkel HTML-bestand (geen framework, geen build-stap) en is een i
 - Tafelsterren leveren boosterpacks op met kaarten van verschillende zeldzaamheid en met uiteenlopende effecten.
 - Pakjes uitpakken gebeurt met animatie en muziek. De verzameling staat op een eigen scherm; tik op een kaart voor een grote weergave.
 - Voor een ronde zet je zelf kaarten in die extra XP opleveren. Wat ze opleveren zie je terug op het overwinningsscherm.
+- Heb je alle sterren al, dan blijf je packs verdienen door te blijven spelen, en een snelle, goede ronde kan ook een pack opleveren.
 
 **Meer**
 - Een geheim bonusscherm wacht op wie alle tafels volledig onder de knie heeft.
@@ -60,7 +61,7 @@ Open de link in Safari, tik op *Delen* en kies *Zet op beginscherm*. (Dit is nie
 
 ### Een update uitrollen
 
-1. Pas in `sw.js` de regel `const CACHE = 'tafels-v16';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v17'`).
+1. Pas in `sw.js` de regel `const CACHE = 'tafels-v17';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v18'`).
 2. Zet de bestanden online.
 3. Op een geïnstalleerd apparaat verschijnt de nieuwe versie nadat je de app **één keer helemaal sluit en weer opent**.
 
@@ -108,6 +109,7 @@ The app is a single HTML file (no framework, no build step) and an installable w
 - Table stars earn booster packs with cards of different rarity and a variety of effects.
 - Opening a pack comes with animation and music. The collection has its own screen; tap a card for a large view.
 - Before a round you choose cards to play for extra XP. What they earned shows up on the victory screen.
+- Once you have all the stars, you keep earning packs by playing on, and a fast, accurate round can earn a pack too.
 
 **More**
 - A secret bonus screen awaits anyone who has fully mastered all tables.
@@ -139,7 +141,7 @@ Open the link in Safari, tap *Share* and choose *Add to Home Screen*. (This has 
 
 ### Rolling out an update
 
-1. In `sw.js`, change the line `const CACHE = 'tafels-v16';` to the next number (for example `'tafels-v17'`).
+1. In `sw.js`, change the line `const CACHE = 'tafels-v17';` to the next number (for example `'tafels-v18'`).
 2. Put the files online.
 3. On an installed device the new version appears after you **fully close and reopen the app once**.
 

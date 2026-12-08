@@ -2607,6 +2607,11 @@
         .bxs-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
         .bxs-count { font-size: 1.25rem; font-weight: 900; color: #fde047; }
         .bxs-hint { font-size: 0.74rem; font-weight: 700; color: #c7d2fe; line-height: 1.25; }
+        .bxs-end { display: flex; flex-direction: column; gap: 4px; }
+        .bxs-end.hidden { display: none; }
+        .bxs-bar { height: 9px; border-radius: 999px; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(167, 139, 250, 0.5); overflow: hidden; }
+        .bxs-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #fde047); transition: width 0.6s ease-out; }
+        .bxs-endtxt { font-size: 0.68rem; font-weight: 800; color: #e0e7ff; line-height: 1.3; }
         .bxs-found { font-size: 0.75rem; color: #c7d2fe; font-weight: 800; }
 
         .bxo { position: fixed; inset: 0; z-index: 55; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom)); background: radial-gradient(circle at 50% 38%, #4c1d95 0%, #1e1065 45%, #08052b 100%); overflow: hidden; }
@@ -2813,6 +2818,7 @@
                         <div class="bxs-info">
                             <div id="bxs-count" class="bxs-count">0 packs</div>
                             <div id="bxs-hint" class="bxs-hint"></div>
+                            <div id="bxs-end" class="bxs-end hidden"><div class="bxs-bar"><i id="bxs-bar-fill"></i></div><div id="bxs-end-txt" class="bxs-endtxt"></div></div>
                             <button type="button" id="bxs-open" class="bx-btn go">Open pack</button>
                         </div>
                     </div>
@@ -6167,7 +6173,18 @@
                 const usedCards = state.boost.cards.slice();
                 usedCards.forEach((id) => { if ((bxD.have[id] || 0) > 0) bxD.have[id] -= 1; });
                 bxSave(bxD);
-                const newPacks = Math.max(0, bxD.earned - (state.boost.earnedBefore || bxD.earned));
+                let extraGain = 0;
+                let fastPack = false;
+                if (bxStarTotal(before) >= BX_STARS_MAX) {
+                    bxD.xpAcc = (bxD.xpAcc || 0) + total;
+                    const px = Math.floor(bxD.xpAcc / BX_ENDGAME_XP);
+                    bxD.xpAcc -= px * BX_ENDGAME_XP;
+                    extraGain += px;
+                    if (state.roundElapsedSec < BX_FAST_SECS && state.score >= BX_FAST_MIN && (state.roundKind === 'smart' || state.selectedTables.size >= BX_FAST_TABLES)) { extraGain += 1; fastPack = true; }
+                    bxD.extra = (bxD.extra || 0) + extraGain;
+                }
+                bxSave(bxD);
+                const newPacks = Math.max(0, bxD.earned - (state.boost.earnedBefore || bxD.earned)) + extraGain;
 
                 const best = readJSON(pk('best'), { xp: 0 });
                 const last = readJSON(pk('last'), null);
@@ -6209,7 +6226,7 @@
 
                 state.roundSummary = {
                     rows,
-                    perfect, total, stars, newRecord, faster, newStars, newPacks,
+                    perfect, total, stars, newRecord, faster, newStars, newPacks, fastPack,
                     levelBefore: state.levelBefore || state.level,
                     levelAfter: state.level,
                     dayStreak: readDayStreak()
@@ -7859,7 +7876,7 @@
             // ================================================================
             const bxLoad = () => {
                 const d = readJSON(pk('boost'), null) || {};
-                return { earned: d.earned || 0, opened: d.opened || 0, have: d.have || {}, got: d.got || {}, intro: !!d.intro };
+                return { earned: d.earned || 0, opened: d.opened || 0, extra: d.extra || 0, xpAcc: d.xpAcc || 0, have: d.have || {}, got: d.got || {}, intro: !!d.intro };
             };
             const bxSave = (d) => { try { if (state.profileId) safeStorage.set(pk('boost'), JSON.stringify(d)); } catch (e) {} };
             const bxStarTotal = (snap) => Object.values(snap || starSnapshot()).reduce((a, b) => a + b, 0);
@@ -7870,7 +7887,13 @@
                 if (st > d.earned) { d.earned = st; bxSave(d); }
                 return d;
             }
-            const bxUnopened = (d) => Math.max(0, d.earned - d.opened);
+            const bxUnopened = (d) => Math.max(0, d.earned + (d.extra || 0) - d.opened);
+            // Endgame (alle 36 sterren): packs via gespeelde XP en via snelle, goede rondes
+            const BX_STARS_MAX = 36;
+            const BX_ENDGAME_XP = 10000;   // XP uit rondes per extra pack
+            const BX_FAST_SECS = 60;       // snelle ronde: sneller dan dit (zelfde grens als Lichtsnelheid)
+            const BX_FAST_MIN = 18;        // en minstens zoveel goed
+            const BX_FAST_TABLES = 6;      // en minstens zoveel tafels gekozen (of een slimme ronde)
             const bxHaveCount = (d) => Object.values(d.have).reduce((a, b) => a + (b > 0 ? b : 0), 0);
             // Willekeurige packs: elke kaart krijgt zijn eigen zeldzaamheid volgens vaste kansen (in %)
             const BX_ODDS = [['common', 60], ['rare', 28], ['epic', 9], ['legend', 3]];
@@ -7982,7 +8005,9 @@
                 const rs = state.roundSummary;
                 const btn = document.getElementById('victory-packs');
                 if (!rs || !rs.newPacks) return;
-                document.getElementById('vp-txt').textContent = rs.newPacks === 1 ? '1 nieuw pack! Openen' : `${rs.newPacks} nieuwe packs! Openen`;
+                document.getElementById('vp-txt').textContent = rs.fastPack
+                    ? (rs.newPacks === 1 ? '⚡ Snelle ronde! Pack openen' : `⚡ Snelle ronde! ${rs.newPacks} packs`)
+                    : (rs.newPacks === 1 ? '1 nieuw pack! Openen' : `${rs.newPacks} nieuwe packs! Openen`);
                 btn.classList.remove('hidden');
                 audio.playBoostPing();
             }
@@ -8017,9 +8042,15 @@
                 const un = bxUnopened(d);
                 document.getElementById('bxs-count').textContent = un === 1 ? '1 pack klaar' : `${un} packs klaar`;
                 document.getElementById('bxs-hint').textContent = '⭐ = 1 pakje';
+                const endgame = bxStarTotal() >= BX_STARS_MAX;
+                document.getElementById('bxs-end').classList.toggle('hidden', !endgame);
+                if (endgame) {
+                    document.getElementById('bxs-bar-fill').style.width = `${Math.min(100, (d.xpAcc / BX_ENDGAME_XP) * 100)}%`;
+                    document.getElementById('bxs-end-txt').innerHTML = `Volgend pack: ${d.xpAcc.toLocaleString('nl-NL')} / ${BX_ENDGAME_XP.toLocaleString('nl-NL')} XP<br>⚡ Ronde onder ${BX_FAST_SECS} s = ook een pack`;
+                }
                 const open = document.getElementById('bxs-open');
                 open.disabled = un < 1;
-                open.textContent = un < 1 ? 'Verdien een ster' : 'Open pack';
+                open.textContent = un < 1 ? (endgame ? 'Speel voor packs' : 'Verdien een ster') : 'Open pack';
                 const found = BX_CARDS.filter((c) => (d.got[c.id] || 0) > 0).length;
                 document.getElementById('bxs-found').textContent = `${found}/${BX_CARDS.length}`;
                 document.getElementById('bxs-grid').innerHTML = BX_CARDS.map((c) => bxCardHTML(c, { tag: 'button', mini: true, lock: !(d.got[c.id] > 0), count: d.have[c.id] || 0, cls: (d.have[c.id] || 0) < 1 && d.got[c.id] > 0 ? 'dim' : '' })).join('');
