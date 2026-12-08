@@ -3433,13 +3433,13 @@
         /* SFX-NIVEAUS */
         // Niveau per spelgeluid (1 = zoals geschreven); gemeten op piek zodat alles even hard aanvoelt
         const SFX_LEVEL = {
-            playTick: 1.887, playStart: 0.644, playPling: 0.889, playMarketChime: 0.467,
-            playBuy: 0.464, playPackTear: 0.409, playCardReveal: 0.583, playChampPing: 1.209,
-            playChampFanfare: 0.415, playPackDone: 0.467, playBoostRow: 0.819, playBoostPing: 0.828,
-            playCombo: 0.627, playGemPickup: 1.268, playCritJackpot: 0.483, playBonusChest: 0.565,
-            playStar: 0.986, playRecord: 0.527, playCountRoll: 0.412, playLevelUp: 0.469,
-            playFireIgnite: 0.708, playFirework: 0.422, playWrong: 0.757, playChestAnticipation: 0.487,
-            playBeamEscalate: 0.689, playVictoryScore: 0.263
+            playTick: 1.887, playTap: 0.916, playStart: 0.637, playPling: 0.881,
+            playMarketChime: 0.476, playBuy: 0.466, playPackTear: 0.439, playCardReveal: 0.567,
+            playChampPing: 1.174, playChampFanfare: 0.418, playPackDone: 0.458, playBoostRow: 0.812,
+            playBoostPing: 0.834, playCombo: 0.628, playGemPickup: 1.425, playCritJackpot: 0.473,
+            playBonusChest: 0.593, playStar: 0.969, playRecord: 0.523, playCountRoll: 0.418,
+            playLevelUp: 0.467, playFireIgnite: 0.715, playFirework: 0.419, playWrong: 0.747,
+            playChestAnticipation: 0.49, playBeamEscalate: 0.688, playVictoryScore: 0.272
         };
         // Hoe de muziek wegzakt tijdens een geluid: [seconden, diepte]
         const SFX_DUCK = {
@@ -3484,13 +3484,6 @@
                     };
                 });
             }
-
-            // Semitoonverschuiving (-6..+5) waarmee melodische effecten in de toonsoort van de lopende muziek vallen
-            keyShift() {
-                const e = this.engine;
-                return (e && e.playing && e.track && e.track.keyShift) || 0;
-            }
-            kf(f) { const k = this.keyShift(); return k ? f * Math.pow(2, k / 12) : f; }
 
             // Effecten die bij een goed antwoord horen, vallen op het ritme van de muziek (hoogstens 70 ms later)
             beatTime(t) {
@@ -3722,6 +3715,14 @@
             }
 
             /* ---------- Spelgeluiden ---------- */
+            // Zacht, dof tikje voor navigatie en gewone knoppen (tactiel, niet scherp)
+            playTap() {
+                if (!this.ready()) return;
+                const now = this.ctx.currentTime;
+                this.tone(240, now, 0.05, 'sine', 0.12, 150);
+                this.tone(120, now, 0.035, 'triangle', 0.06);
+            }
+
             playTick() {
                 if (!this.ready()) return;
                 const now = this.ctx.currentTime;
@@ -3745,7 +3746,7 @@
                 const now = this.ctx.currentTime;
                 const ladder = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
                 const idx = Math.min(Math.max(streak, 1) - 1, ladder.length - 1);
-                const f = this.kf(523.25 * Math.pow(2, ladder[idx] / 12));
+                const f = (523.25 * Math.pow(2, ladder[idx] / 12));
                 const t0 = this.beatTime(now);
                 // Hogere streaks leggen extra lagen bij; de hoofdtoon wordt dan iets zachter zodat elk pling even hard blijft
                 const lead = streak >= 10 ? 0.78 : (streak >= 5 ? 0.85 : 1.15);
@@ -3758,7 +3759,7 @@
             playMarketChime() {
                 if (!this.ready()) return;
                 const now = this.ctx.currentTime;
-                [[783.99, 0], [1174.66, 0.16], [1567.98, 0.34]].forEach(([f, d]) => this.bell(this.kf(f), now + d, 0.9, 0.1));
+                [[783.99, 0], [1174.66, 0.16], [1567.98, 0.34]].forEach(([f, d]) => this.bell((f), now + d, 0.9, 0.1));
             }
 
             // Zachte marimba-achtige aankoopklank; hoe zeldzamer, hoe langer en rijker
@@ -3767,9 +3768,9 @@
                 const now = this.ctx.currentTime;
                 const scale = [523.25, 659.25, 783.99, 987.77, 1174.66, 1318.51, 1567.98, 1975.53];
                 const n = 3 + tier * 2;
-                for (let i = 0; i < n; i++) this.bell(this.kf(scale[i]), now + i * 0.09, 0.8, 0.12);
-                if (tier >= 2) this.bell(this.kf(261.63), now, 1.4, 0.12);
-                if (tier >= 3) { this.bell(this.kf(2349.32), now + n * 0.09, 1.2, 0.1); this.bell(this.kf(3135.96), now + n * 0.09 + 0.12, 1.4, 0.08); }
+                for (let i = 0; i < n; i++) this.bell((scale[i]), now + i * 0.09, 0.8, 0.12);
+                if (tier >= 2) this.bell((261.63), now, 1.4, 0.12);
+                if (tier >= 3) { this.bell((2349.32), now + n * 0.09, 1.2, 0.1); this.bell((3135.96), now + n * 0.09 + 0.12, 1.4, 0.08); }
             }
 
             // Booster-pack scheurt open: oplopende spanning, dan een knal met belletjes
@@ -3814,7 +3815,7 @@
                 if (!this.ready()) return;
                 const now = this.ctx.currentTime;
                 const semis = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26];
-                const f = this.kf(523.25 * Math.pow(2, semis[Math.min(i, 11)] / 12));
+                const f = (523.25 * Math.pow(2, semis[Math.min(i, 11)] / 12));
                 this.bell(f, now, 0.6, 0.13);
                 this.tone(f * 2, now, 0.15, 'triangle', 0.04);
             }
@@ -3837,7 +3838,7 @@
             playPackDone() {
                 if (!this.ready()) return;
                 const now = this.ctx.currentTime;
-                [784, 988, 1175, 1568].forEach((f, i) => this.bell(this.kf(f), now + i * 0.1, 1.0, 0.1));
+                [784, 988, 1175, 1568].forEach((f, i) => this.bell((f), now + i * 0.1, 1.0, 0.1));
             }
 
             // Booster-bonus in de eindscore: een eigen, glinsterend geluidje dat nergens anders voorkomt
@@ -3861,8 +3862,8 @@
                 if (!this.ready()) return;
                 const now = this.ctx.currentTime;
                 const t0 = this.beatTime(now);
-                this.bell(this.kf(1318.5), t0, 0.3, 0.16, -0.3);
-                this.bell(this.kf(1760.0), t0 + 0.08, 0.4, 0.16, 0.3);
+                this.bell((1318.5), t0, 0.3, 0.16, -0.3);
+                this.bell((1760.0), t0 + 0.08, 0.4, 0.16, 0.3);
             }
 
             resetGemPitch() {
@@ -3875,7 +3876,7 @@
                 if (now - this.lastGemAt < 0.035) return;
                 this.lastGemAt = now;
                 const scale = [1046.5, 1174.7, 1318.5, 1568.0, 1760.0, 2093.0, 2349.3, 2637.0];
-                const f = this.kf(scale[this.gemPitchStep % scale.length]);
+                const f = (scale[this.gemPitchStep % scale.length]);
                 this.gemPitchStep++;
                 this.tone(f, now, 0.12, 'sine', 0.09, null, { pan: (Math.random() - 0.5) * 0.8 });
                 this.tone(f * 2, now, 0.07, 'sine', 0.03);
@@ -4278,30 +4279,36 @@
                 else this.startMusic(key);
             }
 
-            // Nummerwissel zonder stilte: het nieuwe nummer start op de eerstvolgende tel van het oude en gaat er overheen
+            // Nummerwissel: het oude nummer sluit af op een tel (laatste 0,3 s uitfaden), daarna begint het nieuwe nummer
+            // schoon op diezelfde tel. De twee nummers klinken dus nooit tegelijk (anders botsen tempo en toonsoort).
             crossfadeTo(key) {
                 const old = this.engine;
                 if (!old || !old.playing || old.endAt) { this.stopMusic(0.25); this._smTimer = setTimeout(() => this.startMusic(key), 280); return; }
                 const c = this.ctx;
+                const now = c.currentTime;
                 const sd = 60 / old.bpm / 4;
-                const toBeat = (4 - (old.step % 4)) % 4;
-                const T = Math.max(c.currentTime + 0.1, Math.min(old.nextTime + toBeat * sd, c.currentTime + 0.5));
+                // Eerstvolgende tel op of na now + 0,32 s (de uitfade heeft zo tijd), maximaal één tel verder
+                let T = old.nextTime + ((4 - (old.step % 4)) % 4) * sd;
+                while (T < now + 0.32) T += sd * 4;
+                const fadeFrom = Math.max(now, T - 0.3);
                 old.endAt = T;
-                old.levelBus.gain.cancelScheduledValues(c.currentTime);
-                old.levelBus.gain.setValueAtTime(old.levelBus.gain.value, c.currentTime);
-                old.levelBus.gain.setValueAtTime(old.levelBus.gain.value, T);
-                old.levelBus.gain.linearRampToValueAtTime(0, T + 0.6);
+                const og = old.levelBus.gain;
+                og.cancelScheduledValues(now);
+                og.setValueAtTime(og.value, now);
+                og.setValueAtTime(og.value, fadeFrom);
+                og.linearRampToValueAtTime(0, T);
                 const ne = new MusicEngine(this);
                 this.engine = ne;
                 ne.streak = 0;
                 ne.start(key, T);
                 const tgt = LEVEL_GAIN[ne.intensity] * (ne.track.vol || 1);
-                ne.levelBus.gain.cancelScheduledValues(c.currentTime);
-                ne.levelBus.gain.setValueAtTime(0, c.currentTime);
-                ne.levelBus.gain.setValueAtTime(0, T);
-                ne.levelBus.gain.linearRampToValueAtTime(Math.max(tgt, 0.0001), T + 0.5);
+                const ng = ne.levelBus.gain;
+                ng.cancelScheduledValues(now);
+                ng.setValueAtTime(0, now);
+                ng.setValueAtTime(0, T);
+                ng.linearRampToValueAtTime(Math.max(tgt, 0.0001), T + 0.25);
                 this.rampMusic(0.1);
-                setTimeout(() => { try { old.levelBus.disconnect(); } catch (e) {} }, 4000);
+                setTimeout(() => { try { old.levelBus.disconnect(); } catch (e) {} }, Math.max(1500, (T - now) * 1000 + 1500));
             }
 
             // Korte proef van een spelnummer in het instellingenmenu
@@ -4580,9 +4587,6 @@
                 ]
             }
         };
-        // Toonsoort van elk nummer (als semitonen t.o.v. C-majeur/A-mineur, -6..+5): melodische effecten stemmen zich hierop af
-        Object.entries({ arcade: 0, neon: 5, crypt: -5, inferno: -2, lounge: -2, pulse: -3, market: -5, menu: 5, booster: 0 })
-            .forEach(([k, v]) => { if (MUSIC_TRACKS[k]) MUSIC_TRACKS[k].keyShift = v; });
 
         class MusicEngine {
             constructor(audio) {
@@ -6171,7 +6175,7 @@
 
             function setInputMode(mode) {
                 state.inputMode = mode;
-                audio.playTick();
+                audio.playTap();
                 const isMc = mode === 'mc';
                 els.btnModeMc.classList.toggle('active', isMc);
                 els.btnModeMc.setAttribute('aria-pressed', String(isMc));
@@ -7682,7 +7686,7 @@
                 profilesData.legacyDone = true;
                 profilesData.list.push({ id, name, avatar: pfAvatar });
                 saveProfiles();
-                audio.playTick();
+                audio.playTap();
                 hideProfileCreate();
                 selectProfile(id);
             }
@@ -7741,7 +7745,7 @@
                 const b = e.target.closest('[data-act]');
                 if (!b) return;
                 const act = b.dataset.act;
-                if (act === 'new') { audio.playTick(); showProfileCreate(); }
+                if (act === 'new') { audio.playTap(); showProfileCreate(); }
                 else if (act === 'pick') selectProfile(b.dataset.id);
                 else if (act === 'market') openMarket(b.dataset.id);
                 else if (act === 'del') { pfPendingDelete = b.dataset.id; renderProfiles(); }
@@ -7752,7 +7756,7 @@
                 const b = e.target.closest('[data-av]');
                 if (!b) return;
                 pfAvatar = b.dataset.av;
-                audio.playTick();
+                audio.playTap();
                 renderAvatarPicker();
             });
             pfEl.manage.addEventListener('click', () => { pfManaging = !pfManaging; pfPendingDelete = null; renderProfiles(); });
@@ -7893,7 +7897,7 @@
                 mk.id = id; mk.tab = 'avatar'; mk.sel = null; mk.confirm = false;
                 closeSheet();
                 mkRender();
-                audio.playTick();
+                audio.playTap();
                 showScreen('market');
                 audio.playMarketChime();
             }
@@ -7955,7 +7959,7 @@
                     if (walletFor(mk.id) < it.price) { openSheet(it.id); return; }
                     if (!mk.confirm) {
                         mk.confirm = true;
-                        audio.playTick();
+                        audio.playTap();
                         openSheet(it.id);
                         mk.timer = setTimeout(() => { mk.confirm = false; if (mk.sel === it.id) openSheet(it.id); }, 4000);
                         return;
@@ -7973,12 +7977,12 @@
                     if (!cos.owned.includes(it.id)) return;
                     cos.eq[it.cat] = it.id;
                     saveCos(mk.id, cos);
-                    audio.playTick();
+                    audio.playTap();
                     openSheet(it.id);
                 } else if (act === 'unequip') {
                     cos.eq[it.cat] = null;
                     saveCos(mk.id, cos);
-                    audio.playTick();
+                    audio.playTap();
                     openSheet(it.id);
                 }
                 mkRender();
@@ -7989,14 +7993,14 @@
                 const b = e.target.closest('[data-tab]');
                 if (!b || b.dataset.tab === mk.tab) return;
                 mk.tab = b.dataset.tab;
-                audio.playTick();
+                audio.playTap();
                 mkRender();
                 document.querySelector('.mk-scroll').scrollTop = 0;
             });
             mkGrid.addEventListener('click', (e) => {
                 const b = e.target.closest('[data-id]');
                 if (!b) return;
-                audio.playTick();
+                audio.playTap();
                 mk.confirm = false;
                 openSheet(b.dataset.id);
             });
@@ -8005,7 +8009,7 @@
                 if (b) { mkDo(b.dataset.do); return; }
                 if (e.target === mkSheetEl) closeSheet();
             });
-            document.getElementById('mk-back').addEventListener('click', () => { audio.playTick(); closeSheet(); showScreen('profiles'); });
+            document.getElementById('mk-back').addEventListener('click', () => { audio.playTap(); closeSheet(); showScreen('profiles'); });
 
 
 
@@ -8206,14 +8210,14 @@
                 document.getElementById('bxv-own').textContent = lock ? 'Vind deze kaart in een pack' : (have > 0 ? `Je hebt ${have === 1 ? '1 kaart' : have + ' kaarten'}` : 'Al eens gevonden, nu niet in bezit');
                 bxViewEl.classList.remove('hidden');
                 const rank = BX_RARITY[c.r].rank;
-                if (!lock && rank >= 2) audio.playBoostPing(); else audio.playTick();
+                if (!lock && rank >= 2) audio.playBoostPing(); else audio.playTap();
             }
             function bxViewClose() { bxViewEl.classList.add('hidden'); }
             document.getElementById('bxs-grid').addEventListener('click', (e) => {
                 const card = e.target.closest('.bx-card');
                 if (card) bxViewOpen(card.dataset.id);
             });
-            bxViewEl.addEventListener('click', (e) => { if (!e.target.closest('.bx-card') && !e.target.closest('#bxv-own')) { audio.playTick(); bxViewClose(); } });
+            bxViewEl.addEventListener('click', (e) => { if (!e.target.closest('.bx-card') && !e.target.closest('#bxv-own')) { audio.playTap(); bxViewClose(); } });
 
             // ----- uitleg bij het eerste pack -----
             const bxIntroEl = document.getElementById('bx-intro');
@@ -8231,7 +8235,7 @@
             function bxIntroClose() { bxIntroEl.classList.add('hidden'); }
             document.getElementById('bxi-go').addEventListener('click', () => {
                 bxIntroClose();
-                audio.playTick();
+                audio.playTap();
                 if (currentScreen !== 'boost') showScreen('boost');
             });
 
@@ -8275,7 +8279,7 @@
                 if (i >= 0) bxPick.sel.splice(i, 1);
                 else if (bxPick.sel.length < BX_MAX) bxPick.sel.push(id);
                 else return;
-                audio.playTick();
+                audio.playTap();
                 bxRenderPick();
             });
             document.getElementById('bxp-go').addEventListener('click', () => {
@@ -8283,7 +8287,7 @@
                 bxPickClose();
                 beginRound(bxPick.kind, ids);
             });
-            document.getElementById('bxp-cancel').addEventListener('click', () => { audio.playTick(); bxPickClose(); });
+            document.getElementById('bxp-cancel').addEventListener('click', () => { audio.playTap(); bxPickClose(); });
             document.getElementById('bxp-packs').addEventListener('click', () => { bxPickClose(); showScreen('boost'); });
 
             // ----- pack uitpakken (met animatie en eigen muziek) -----
@@ -8389,7 +8393,7 @@
                 bxo.phase = 'moving';
                 bxoFillSlot(bxo.i);
                 bxoBig.classList.add('leaving');
-                audio.playTick();
+                audio.playTap();
                 bxo.i += 1;
                 if (bxo.i < 3) bxoLater(330, bxoShowBack);
                 else bxoLater(330, bxoFinish);
@@ -8435,8 +8439,8 @@
                 else if (bxo.phase === 'shown') bxoNext();
             });
             document.getElementById('bxo-skip').addEventListener('click', bxoSkip);
-            document.getElementById('bxv-close').addEventListener('click', () => { audio.playTick(); bxViewClose(); });
-            document.getElementById('bxo-close').addEventListener('click', () => { audio.playTick(); bxoClose(); });
+            document.getElementById('bxv-close').addEventListener('click', () => { audio.playTap(); bxViewClose(); });
+            document.getElementById('bxo-close').addEventListener('click', () => { audio.playTap(); bxoClose(); });
             document.getElementById('bxo-again').addEventListener('click', () => { bxoOpen(); bxRenderScreen(); });
             function bxOverlaysClosed() {
                 return bxoEl.classList.contains('hidden') && bxPickEl.classList.contains('hidden') && bxIntroEl.classList.contains('hidden') && bxViewEl.classList.contains('hidden');
@@ -8450,8 +8454,8 @@
             }
 
             // ----- schermen en knoppen -----
-            document.getElementById('btn-open-boost').addEventListener('click', () => { audio.playTick(); showScreen('boost'); });
-            document.getElementById('bxs-back').addEventListener('click', () => { audio.playTick(); showScreen('start'); });
+            document.getElementById('btn-open-boost').addEventListener('click', () => { audio.playTap(); showScreen('boost'); });
+            document.getElementById('bxs-back').addEventListener('click', () => { audio.playTap(); showScreen('start'); });
             document.getElementById('bxs-open').addEventListener('click', () => { audio.unlock(); bxoOpen(); });
             document.getElementById('victory-packs').addEventListener('click', () => { clearVictoryTimers(); fx.clear(); showScreen('boost'); });
 
@@ -8537,10 +8541,10 @@
                 if (chPhase === 'playing' && !e.target.closest('button')) { chTimers.forEach(clearTimeout); chTimers.length = 0; champFinalState(); }
             });
             chEl('ch-claim').addEventListener('click', champClaim);
-            chEl('ch-replay').addEventListener('click', () => { audio.playTick(); champPlay(); });
-            chEl('ch-back').addEventListener('click', () => { audio.playTick(); showScreen('start'); });
+            chEl('ch-replay').addEventListener('click', () => { audio.playTap(); champPlay(); });
+            chEl('ch-back').addEventListener('click', () => { audio.playTap(); showScreen('start'); });
             document.getElementById('mastery-total').addEventListener('click', (e) => {
-                if (e.currentTarget.classList.contains('champ-on')) { audio.playTick(); showScreen('champ'); }
+                if (e.currentTarget.classList.contains('champ-on')) { audio.playTap(); showScreen('champ'); }
             });
 
             // ================================================================
@@ -8561,7 +8565,7 @@
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '23';
+            const APP_VERSION = '24';
             document.getElementById('pf-ver').textContent = `v${APP_VERSION}`;
             function syncSettingsUI() {
                 setSw('st-music-on', audio.musicEnabled);
@@ -8597,7 +8601,7 @@
                     vfx[a] = !vfx[a];
                     applyVfx(); saveVfx();
                 }
-                audio.playTick();
+                audio.playTap();
                 syncSoundUI();
             });
             document.getElementById('st-music-vol').addEventListener('input', (e) => {
@@ -8610,8 +8614,8 @@
                 setRange('st-sfx-vol', 'st-sfx-val', audio.sfxVol);
             });
             document.getElementById('st-sfx-vol').addEventListener('change', () => { persistAudio(); audio.playPling(3); });
-            document.getElementById('st-back').addEventListener('click', () => { audio.playTick(); showScreen('profiles'); });
-            document.getElementById('pf-settings').addEventListener('click', () => { audio.playTick(); showScreen('settings'); });
+            document.getElementById('st-back').addEventListener('click', () => { audio.playTap(); showScreen('profiles'); });
+            document.getElementById('pf-settings').addEventListener('click', () => { audio.playTap(); showScreen('settings'); });
 
             // Alle bedienbare onderdelen krijgen een tikje, tenzij de actie zelf al een geluid maakte (dan zou het dubbel klinken)
             let pressAt = 0;
@@ -8627,7 +8631,7 @@
                     if (el.hasAttribute('data-nosound') || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
                     if (el.matches('button, a[href], [role="button"], [role="switch"], [role="tab"], label, summary, input[type="checkbox"], input[type="radio"]') || getComputedStyle(el).cursor === 'pointer') { hit = el; break; }
                 }
-                if (hit) audio.playTick();
+                if (hit) audio.playTap();
             });
             // Eerste aanraking: audio ontgrendelen zodat de menumuziek kan starten
             document.addEventListener('pointerdown', () => { if (!document.hidden) audio.unlock(); }, true);
