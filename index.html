@@ -2483,8 +2483,7 @@
         /* ----- kaartontwerp: kader en glans per zeldzaamheid, achtergrond en patroon per effect ----- */
         .bx-card { --t1: #2b2a7a; --t2: #10124a; position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 6px 7px; min-width: 0; text-align: center; border-radius: 14px; background: linear-gradient(180deg, rgba(6, 4, 32, 0) 30%, rgba(6, 4, 32, 0.62) 100%), linear-gradient(165deg, var(--t1), var(--t2)); border: 2px solid var(--rc); box-shadow: 0 0 12px -3px var(--rg); color: #fff; overflow: hidden; font: inherit; }
         .bx-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--pat, none); background-size: var(--pat-size, auto); -webkit-mask-image: linear-gradient(180deg, #000 0, #000 22%, rgba(0, 0, 0, 0.16) 58%, rgba(0, 0, 0, 0.1) 100%); mask-image: linear-gradient(180deg, #000 0, #000 22%, rgba(0, 0, 0, 0.16) 58%, rgba(0, 0, 0, 0.1) 100%); }
-        .bx-card::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-        .bx-ico, .bx-name, .bx-type, .bx-text, .bx-rar { position: relative; z-index: 1; }
+        .bx-card::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
         .t-xp { --t1: #2b2a7a; --t2: #10124a; --pat: radial-gradient(circle, rgba(255, 255, 255, 0.3) 1.2px, transparent 1.8px); --pat-size: 14px 14px; }
         .t-speed { --t1: #0e6377; --t2: #082f49; --pat: repeating-linear-gradient(115deg, rgba(125, 211, 252, 0.28) 0 2px, transparent 2px 13px); }
         .t-hard { --t1: #8a1c1c; --t2: #3b0a0a; --pat: repeating-linear-gradient(45deg, rgba(251, 146, 60, 0.24) 0 3px, transparent 3px 12px), repeating-linear-gradient(-45deg, rgba(251, 146, 60, 0.14) 0 2px, transparent 2px 12px); }
