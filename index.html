@@ -1900,12 +1900,12 @@
         }
         @keyframes starTwinkle { from { opacity: 0.45; } to { opacity: 0.95; } }
         @keyframes startPulse {
-            0%, 100% { transform: scale(1); box-shadow: 0 6px 0 hsl(var(--sb-h, 143) 64% 24%), 0 10px 22px hsl(var(--sb-h, 142) 71% 45% / 0.35); }
-            50% { transform: scale(1.012); box-shadow: 0 6px 0 hsl(var(--sb-h, 143) 64% 24%), 0 10px 34px hsl(var(--sb-h, 142) 80% 58% / 0.7); }
+            0%, 100% { transform: scale(1); box-shadow: 0 6px 0 hsl(var(--sb-h, 143) 64% 24%), 0 2px 16px hsl(var(--sb-h, 142) 71% 45% / 0.3); }
+            50% { transform: scale(1.012); box-shadow: 0 6px 0 hsl(var(--sb-h, 143) 64% 24%), 0 2px 24px hsl(var(--sb-h, 142) 80% 58% / 0.55); }
         }
 
         /* ---------- Startscherm ---------- */
-        #screen-start { gap: clamp(6px, 1.2vh, 12px); }
+        #screen-start { gap: clamp(6px, 1.2vh, 12px); overflow: visible; }
         #screen-start .brand-title {
             font-size: clamp(1rem, 4.6vw, 1.62rem);
             letter-spacing: -0.01em;
@@ -2017,7 +2017,7 @@
             border-bottom: 6px solid hsl(var(--sb-h, 143) 64% 24%);
             color: #ffffff;
             gap: 10px;
-            box-shadow: 0 6px 0 hsl(var(--sb-h, 143) 64% 24%), 0 10px 22px hsl(var(--sb-h, 142) 71% 45% / 0.35);
+            box-shadow: 0 6px 0 hsl(var(--sb-h, 143) 64% 24%), 0 2px 16px hsl(var(--sb-h, 142) 71% 45% / 0.3);
             text-shadow: 0 3px 0 hsl(var(--sb-h, 143) 64% 20% / 0.7);
             animation: startPulse 2.2s ease-in-out infinite;
             position: relative;
@@ -2266,7 +2266,7 @@
 
 
         /* ============================================================================
-           12. MARKT & COSMETICA
+           12. PUNTENWINKEL & COSMETICA
            ============================================================================ */
         /* --- avatar + animated rand --- */
         .av { position: relative; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; --ring: 3px; --ring-in: 0px; }
@@ -2297,7 +2297,8 @@
         @keyframes frSpin { to { transform: rotate(360deg); } }
         @keyframes frGlow { 0%, 100% { box-shadow: 0 0 4px 0 rgba(var(--glow), 0.35); } 50% { box-shadow: 0 0 12px 2px rgba(var(--glow), 0.8); } }
         @keyframes frGlowHue { 0% { box-shadow: 0 0 10px 1px rgba(248, 113, 113, 0.7); } 33% { box-shadow: 0 0 10px 1px rgba(163, 230, 53, 0.7); } 66% { box-shadow: 0 0 10px 1px rgba(129, 140, 248, 0.7); } 100% { box-shadow: 0 0 10px 1px rgba(248, 113, 113, 0.7); } }
-        .hp-avatar.av { width: 24px; height: 24px; margin-left: 2px; font-size: 0.95rem; --ring: 2px; --ring-in: 0px; }
+        .hp-avatar.av { width: 1.3em; height: 1.3em; margin-left: 2px; font-size: 1.2rem; --ring: 2px; --ring-in: 0px; }
+        @media (max-height: 700px) { .hp-avatar.av { font-size: 1.1rem; } }
         .pf-avatar.av { --ring: 3px; --ring-in: -2px; }
         .pf-avatar.av[data-frame] { border-color: transparent; }
 
@@ -2311,9 +2312,68 @@
         .nm_neon { -webkit-text-fill-color: #e0fbff; color: #e0fbff; background: none; animation: nmNeon 1.8s ease-in-out infinite alternate; }
         .nm_rainbow { background-image: linear-gradient(90deg, #f87171, #fbbf24, #a3e635, #22d3ee, #818cf8, #e879f9, #f87171); animation: nmFlow 3.5s linear infinite; filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.35)); }
         .nm_galaxy { background-image: linear-gradient(90deg, #818cf8, #c084fc, #f0abfc, #67e8f9, #818cf8); animation: nmFlow 4s linear infinite, nmTwinkle 2.4s ease-in-out infinite alternate; }
-        @keyframes nmFlow { from { background-position: 0% 0; } to { background-position: 260% 0; } }
+        @keyframes nmFlow { from { background-position: 0% 0; } to { background-position: 162.5% 0; } }
         @keyframes nmNeon { from { text-shadow: 0 0 4px #22d3ee, 0 0 10px #22d3ee; } to { text-shadow: 0 0 8px #67e8f9, 0 0 20px #22d3ee, 0 0 30px #0ea5e9; } }
         @keyframes nmTwinkle { from { filter: drop-shadow(0 0 2px rgba(192, 132, 252, 0.5)); } to { filter: drop-shadow(0 0 7px rgba(240, 171, 252, 0.95)); } }
+
+        /* --- nieuwe randen, namen en knopthema's --- */
+        .av[data-frame="fr_berry"]::before { background: linear-gradient(135deg, #fbcfe8, #e879f9 55%, #a855f7); }
+        .av[data-frame="fr_ember"]::before { background: conic-gradient(#fde047, #fb923c, #ef4444, #fb923c, #fde047); animation: frSpin 6s linear infinite; }
+        .av[data-frame="fr_ember"] { animation: frGlow 1.6s ease-in-out infinite; --glow: 251, 120, 60; }
+        .av[data-frame="fr_crystal"]::before { background: conic-gradient(#e0f2fe, #7dd3fc, #ffffff, #a5b4fc, #e0f2fe); animation: frSpin 7s linear infinite; }
+        .av[data-frame="fr_crystal"]::after { background: radial-gradient(circle at 50% 3px, #fff 0 2px, rgba(255, 255, 255, 0) 4px), radial-gradient(circle at 50% calc(100% - 3px), #bae6fd 0 1.5px, rgba(186, 230, 253, 0) 3.5px); animation: frSpin 3.4s linear infinite reverse; }
+        .av[data-frame="fr_crystal"] { animation: frGlow 2.8s ease-in-out infinite; --glow: 125, 211, 252; }
+        .av[data-frame="fr_royal"]::before { background: conic-gradient(#fde68a, #7c3aed, #f59e0b, #c084fc, #fde68a); animation: frSpin 6s linear infinite; }
+        .av[data-frame="fr_royal"]::after { background: radial-gradient(circle at 50% 3px, #fff 0 2px, rgba(255, 255, 255, 0) 4px), radial-gradient(circle at 50% calc(100% - 3px), #fff7c2 0 2px, rgba(255, 247, 194, 0) 4px); animation: frSpin 2.8s linear infinite; }
+        .av[data-frame="fr_royal"] { animation: frGlow 2.2s ease-in-out infinite; --glow: 192, 132, 252; }
+        .av[data-frame="fr_ember"], .av[data-frame="fr_crystal"], .av[data-frame="fr_royal"] { --ring: 4px; }
+        .nm_candy { background-image: linear-gradient(90deg, #f9a8d4, #c4b5fd 50%, #93c5fd); background-size: 100% 100%; }
+        .nm_frost { background-image: linear-gradient(100deg, #bae6fd 0%, #7dd3fc 25%, #ffffff 40%, #7dd3fc 55%, #bae6fd 100%); animation: nmFlow 4.5s linear infinite; filter: drop-shadow(0 0 4px rgba(125, 211, 252, 0.65)); }
+        .nm_fire { background-image: linear-gradient(90deg, #dc2626, #f97316, #fde047, #f97316, #dc2626); animation: nmFlow 2.4s linear infinite, nmFlicker 0.9s ease-in-out infinite alternate; }
+        .nm_royal { background-image: linear-gradient(100deg, #7c3aed 0%, #c084fc 18%, #fff7c2 34%, #fbbf24 48%, #c084fc 66%, #7c3aed 100%); animation: nmFlow 3s linear infinite; filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.55)); }
+        @keyframes nmFlicker { from { filter: drop-shadow(0 0 3px rgba(249, 115, 22, 0.6)); } to { filter: drop-shadow(0 0 9px rgba(253, 224, 71, 0.9)); } }
+
+        /* --- aura (achtergrond van de held) en accessoires --- */
+        .av-e { position: relative; z-index: 1; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.28)); }
+        .av-bg { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; z-index: 0; pointer-events: none; }
+        .av-bg::before, .av-bg::after { content: ''; position: absolute; inset: 0; border-radius: 50%; }
+        .av[data-aura="au_sunrise"] .av-bg { background: radial-gradient(circle at 50% 112%, #fff7c2 0, rgba(255, 247, 194, 0) 62%), linear-gradient(170deg, #fde68a, #fdba74 50%, #f472b6); }
+        .av[data-aura="au_sea"] .av-bg { background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 46%), linear-gradient(170deg, #a5f3fc, #38bdf8 55%, #6366f1); }
+        .av[data-aura="au_meadow"] .av-bg { background: radial-gradient(circle at 70% 18%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 42%), linear-gradient(170deg, #d9f99d, #4ade80 55%, #0d9488); }
+        .av[data-aura="au_dusk"] .av-bg { background: radial-gradient(circle at 50% 108%, #fdba74 0, rgba(253, 186, 116, 0) 58%), linear-gradient(180deg, #312e81, #be185d 72%); }
+        .av[data-aura="au_night"] .av-bg { background: linear-gradient(180deg, #0f172a, #312e81); }
+        .av[data-aura="au_night"] .av-bg::before { background-image: radial-gradient(circle at 22% 26%, #fff 0 0.03em, rgba(255, 255, 255, 0) 0.07em), radial-gradient(circle at 76% 20%, #fff 0 0.04em, rgba(255, 255, 255, 0) 0.08em), radial-gradient(circle at 62% 74%, #e0e7ff 0 0.03em, rgba(224, 231, 255, 0) 0.07em), radial-gradient(circle at 28% 80%, #fff 0 0.03em, rgba(255, 255, 255, 0) 0.07em), radial-gradient(circle at 86% 58%, #fff 0 0.025em, rgba(255, 255, 255, 0) 0.06em); animation: auTwinkle 2.4s ease-in-out infinite alternate; }
+        .av[data-aura="au_night"] .av-bg::after { background-image: radial-gradient(circle at 44% 14%, #fef9c3 0 0.04em, rgba(254, 249, 195, 0) 0.09em), radial-gradient(circle at 12% 62%, #fff 0 0.03em, rgba(255, 255, 255, 0) 0.07em), radial-gradient(circle at 90% 84%, #e0e7ff 0 0.03em, rgba(224, 231, 255, 0) 0.07em); animation: auTwinkle 3.1s ease-in-out -1.2s infinite alternate; }
+        .av[data-aura="au_candy"] .av-bg { background: linear-gradient(150deg, #fbcfe8, #c4b5fd 60%, #93c5fd); }
+        .av[data-aura="au_candy"] .av-bg::before { background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 42%), radial-gradient(circle at 72% 72%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 36%); animation: auDrift 6s ease-in-out infinite alternate; }
+        .av[data-aura="au_lava"] .av-bg { background: linear-gradient(180deg, #450a0a, #b91c1c 20%, #f97316 45%, #fde047 60%, #f97316 75%, #b91c1c 90%, #450a0a); background-size: 100% 300%; animation: auFlowY 4.5s linear infinite; }
+        .av[data-aura="au_lava"] .av-bg::before { background: radial-gradient(circle, rgba(0, 0, 0, 0) 48%, rgba(60, 0, 0, 0.5)); }
+        .av[data-aura="au_crystal"] .av-bg { background: #1e1b4b; }
+        .av[data-aura="au_crystal"] .av-bg::before { inset: -40%; border-radius: 0; background: conic-gradient(from 0deg, #a5f3fc, #6366f1, #e0f2fe, #38bdf8, #a78bfa, #f0f9ff, #67e8f9, #a5f3fc); animation: auSpin 14s linear infinite; }
+        .av[data-aura="au_crystal"] .av-bg::after { background: radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 46%); }
+        .av[data-aura="au_nebula"] .av-bg { background: #0f0a2e; }
+        .av[data-aura="au_nebula"] .av-bg::before { inset: -25%; border-radius: 0; background: radial-gradient(circle at 30% 35%, rgba(244, 114, 182, 0.9), rgba(244, 114, 182, 0) 52%), radial-gradient(circle at 72% 66%, rgba(99, 102, 241, 0.95), rgba(99, 102, 241, 0) 55%), radial-gradient(circle at 64% 24%, rgba(34, 211, 238, 0.7), rgba(34, 211, 238, 0) 48%); animation: auSpin 18s linear infinite; }
+        .av[data-aura="au_nebula"] .av-bg::after { background-image: radial-gradient(circle at 20% 28%, #fff 0 0.03em, rgba(255, 255, 255, 0) 0.07em), radial-gradient(circle at 80% 24%, #fff 0 0.04em, rgba(255, 255, 255, 0) 0.08em), radial-gradient(circle at 58% 82%, #fff 0 0.03em, rgba(255, 255, 255, 0) 0.07em), radial-gradient(circle at 12% 70%, #e0e7ff 0 0.025em, rgba(224, 231, 255, 0) 0.06em); animation: auTwinkle 2s ease-in-out infinite alternate; }
+        .av[data-aura="au_sunburst"] .av-bg { background: #f59e0b; }
+        .av[data-aura="au_sunburst"] .av-bg::before { inset: -50%; border-radius: 0; background: repeating-conic-gradient(from 0deg, rgba(255, 247, 194, 0.95) 0 9deg, rgba(251, 191, 36, 0.9) 9deg 18deg); animation: auSpin 16s linear infinite; }
+        .av[data-aura="au_sunburst"] .av-bg::after { background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0, rgba(255, 255, 255, 0) 46%), radial-gradient(circle, rgba(180, 83, 9, 0) 56%, rgba(180, 83, 9, 0.5)); }
+        @keyframes auTwinkle { from { opacity: 0.3; } to { opacity: 1; } }
+        @keyframes auDrift { from { transform: translate(-9%, -6%); } to { transform: translate(9%, 6%); } }
+        @keyframes auSpin { to { transform: rotate(360deg); } }
+        @keyframes auFlowY { from { background-position: 0 0; } to { background-position: 0 150%; } }
+        .av.still .av-bg, .av.still .av-bg::before, .av.still .av-bg::after { animation: none !important; }
+        .av-acc { position: absolute; z-index: 3; font-style: normal; line-height: 1; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45)); }
+        .av-acc.top { left: 50%; top: -0.4em; font-size: 0.68em; transform: translateX(-50%) rotate(-5deg); }
+        .av-acc.tr { right: -0.08em; top: -0.28em; font-size: 0.56em; transform: rotate(16deg); }
+        .av-acc.tl { left: -0.08em; top: -0.28em; font-size: 0.56em; transform: rotate(-16deg); }
+        .av-acc.co { right: -0.18em; bottom: -0.14em; font-size: 0.52em; }
+        .av-acc.halo { left: 50%; top: -0.38em; width: 1.1em; height: 0.32em; margin-left: -0.55em; border-radius: 50%; border: 0.06em solid #fde68a; box-shadow: 0 0 0.22em 0.02em rgba(253, 224, 71, 0.95), inset 0 0 0.16em rgba(253, 224, 71, 0.9); filter: none; animation: accHalo 2.6s ease-in-out infinite; }
+        .av-acc.crown { filter: drop-shadow(0 0 0.14em rgba(251, 191, 36, 0.95)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4)); animation: accBob 3s ease-in-out infinite; }
+        .av-acc.gem { animation: accGem 2.2s ease-in-out infinite; }
+        @keyframes accHalo { 0%, 100% { transform: translateY(0); opacity: 0.92; } 50% { transform: translateY(-0.05em); opacity: 1; box-shadow: 0 0 0.34em 0.04em rgba(253, 224, 71, 1), inset 0 0 0.2em rgba(253, 224, 71, 1); } }
+        @keyframes accBob { 0%, 100% { transform: translateX(-50%) rotate(-5deg); } 50% { transform: translateX(-50%) translateY(-0.05em) rotate(-2deg); } }
+        @keyframes accGem { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0.08em rgba(125, 211, 252, 0.6)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45)); } 50% { transform: scale(1.14) rotate(6deg); filter: drop-shadow(0 0 0.2em rgba(186, 230, 253, 1)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45)); } }
+        .av.still .av-acc { animation: none; }
 
         /* --- knopthema's (tegels + startknop) --- */
         [data-btn^="bt_"] .table-btn { --h: var(--th); }
@@ -2325,6 +2385,10 @@
         [data-btn="bt_ember"] { --th: 8; --sb-h: 8; }
         [data-btn="bt_aurora"] { --th: 170; --sb-h: 170; }
         [data-btn="bt_rainbow"] { --th: 0; --sb-h: 0; }
+        [data-btn="bt_grape"] { --th: 275; --sb-h: 275; }
+        [data-btn="bt_lime"] { --th: 88; --sb-h: 88; }
+        [data-btn="bt_cherry"] { --th: 350; --sb-h: 350; }
+        [data-btn="bt_neon"] { --th: 295; --sb-h: 295; }
         [data-btn="bt_gold"] .btn-start { animation: startPulse 2.2s ease-in-out infinite, btShine 3s ease-in-out infinite; }
         [data-btn="bt_gold"] .table-btn.selected { animation: btShine 3s ease-in-out infinite; }
         [data-btn="bt_ember"] .btn-start { animation: startPulse 2.2s ease-in-out infinite, btEmber 2.2s ease-in-out infinite; }
@@ -2333,77 +2397,229 @@
         [data-btn="bt_aurora"] .table-btn.selected { animation: btSway 8s ease-in-out infinite alternate; }
         [data-btn="bt_rainbow"] .btn-start { animation: startPulse 2.2s ease-in-out infinite, btSpin 7s linear infinite; }
         [data-btn="bt_rainbow"] .table-btn.selected { animation: btSpin 7s linear infinite; }
+        [data-btn="bt_neon"] .btn-start { animation: startPulse 2.2s ease-in-out infinite, btNeon 1.8s ease-in-out infinite alternate; }
+        [data-btn="bt_neon"] .table-btn.selected { animation: btNeon 1.8s ease-in-out infinite alternate; }
         .btn-start:active:not(:disabled) { animation: none !important; }
         @keyframes btShine { 0%, 100% { filter: brightness(1) saturate(1); } 50% { filter: brightness(1.14) saturate(1.15); } }
         @keyframes btEmber { 0%, 100% { filter: brightness(1); } 35% { filter: brightness(1.18) saturate(1.2); } 60% { filter: brightness(0.96); } }
         @keyframes btSway { from { filter: hue-rotate(-35deg); } to { filter: hue-rotate(75deg); } }
         @keyframes btSpin { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+        @keyframes btNeon { from { filter: brightness(1) saturate(1.1); } to { filter: brightness(1.2) saturate(1.5) drop-shadow(0 0 6px hsl(295 90% 62% / 0.8)); } }
 
-        /* --- de markt zelf: zacht, warm, schemerig --- */
-        #screen-market { background: linear-gradient(180deg, #2a2150 0%, #4a306e 32%, #9b5c80 66%, #e8a07f 100%); position: relative; }
-        .mk-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 1; color: #fff1e0; }
-        .mk-awning { flex-shrink: 0; height: 16px; margin: 0 -2px; border-radius: 0 0 14px 14px; background: repeating-linear-gradient(90deg, #f8c8b8 0 24px, #fff3e4 24px 48px); box-shadow: 0 6px 14px rgba(20, 10, 40, 0.35); }
-        .mk-lights { flex-shrink: 0; display: flex; justify-content: space-between; padding: 0 8px; margin-top: -4px; height: 12px; }
-        .mk-lights i { width: 7px; height: 7px; border-radius: 50%; background: #ffd89b; box-shadow: 0 0 8px 2px rgba(255, 200, 120, 0.8); animation: mkTwinkle 3s ease-in-out infinite; }
-        .mk-lights i:nth-child(2n) { animation-delay: -1.2s; }
-        .mk-lights i:nth-child(3n) { animation-delay: -2.1s; }
-        @keyframes mkTwinkle { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+        /* --- de puntenwinkel zelf: diepe avondlucht, glazen kaarten, goud en gloed --- */
+        #screen-market { background: linear-gradient(180deg, #1a1346 0%, #31206b 36%, #5e2c82 68%, #b24f80 100%); position: relative; }
+        .mk-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+        .mk-blob { position: absolute; width: 90%; aspect-ratio: 1; border-radius: 50%; will-change: transform; }
+        .mk-blob.b1 { right: -35%; top: -12%; background: radial-gradient(circle, rgba(236, 72, 153, 0.32), transparent 65%); animation: mkBlob 15s ease-in-out infinite alternate; }
+        .mk-blob.b2 { left: -40%; bottom: -8%; background: radial-gradient(circle, rgba(56, 189, 248, 0.26), transparent 65%); animation: mkBlob 18s ease-in-out -6s infinite alternate-reverse; }
+        .mk-blob.b3 { left: 10%; top: 38%; width: 70%; background: radial-gradient(circle, rgba(251, 191, 36, 0.16), transparent 65%); animation: mkBlob 21s ease-in-out -3s infinite alternate; }
+        @keyframes mkBlob { from { transform: translate(-6%, -4%) scale(0.94); } to { transform: translate(8%, 6%) scale(1.08); } }
+        .mk-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; position: relative; z-index: 1; color: #fff1e0; }
+        .mk-awning { flex-shrink: 0; position: relative; height: 14px; margin: 0 -2px; border-radius: 8px 8px 0 0; background: repeating-linear-gradient(90deg, #ff8fab 0 22px, #fff3e4 22px 44px); filter: drop-shadow(0 6px 8px rgba(10, 4, 30, 0.4)); }
+        .mk-awning::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 11px; background: repeating-linear-gradient(90deg, #ff8fab 0 22px, #fff3e4 22px 44px); -webkit-mask: radial-gradient(circle at 11px 0, #000 10.5px, transparent 11px) 0 0 / 22px 100% repeat-x; mask: radial-gradient(circle at 11px 0, #000 10.5px, transparent 11px) 0 0 / 22px 100% repeat-x; }
+        .mk-lights { flex-shrink: 0; display: flex; justify-content: space-between; padding: 0 10px; margin-top: 8px; height: 8px; }
+        .mk-lights i { width: 7px; height: 7px; border-radius: 50%; background: #ffd89b; box-shadow: 0 0 8px 2px rgba(255, 200, 120, 0.8); animation: mkTwinkle 2.4s ease-in-out infinite; }
+        .mk-lights i:nth-child(3n + 1) { animation-delay: -0.8s; }
+        .mk-lights i:nth-child(3n + 2) { animation-delay: -1.6s; }
+        @keyframes mkTwinkle { 0%, 100% { opacity: 0.45; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.1); } }
         .mk-head { flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
-        .mk-back { white-space: nowrap; height: 36px; padding: 0 12px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; color: #fff1e0; background: rgba(255, 241, 224, 0.14); border: 1.5px solid rgba(255, 224, 190, 0.35); }
-        .mk-title { flex: 1; text-align: center; font-size: 1.1rem; font-weight: 900; color: #ffe9cf; text-shadow: 0 2px 8px rgba(40, 10, 50, 0.5); letter-spacing: 0.01em; }
-        .mk-wallet { min-width: 36px; height: 36px; padding: 0 12px; border-radius: 999px; display: flex; align-items: center; gap: 5px; font-weight: 900; font-size: 0.85rem; color: #ffe2a8; background: rgba(40, 20, 60, 0.45); border: 1.5px solid rgba(255, 216, 155, 0.5); white-space: nowrap; }
-        .mk-tabs { flex-shrink: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-        .mk-tab { height: 44px; border-radius: 16px; font-weight: 800; font-size: 0.72rem; line-height: 1.1; color: #f6dcc6; background: rgba(255, 241, 224, 0.1); border: 1.5px solid rgba(255, 224, 190, 0.2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
-        .mk-tab .mk-ti { font-size: 1.05rem; }
-        .mk-tab.on { color: #4a2540; background: linear-gradient(180deg, #ffe7c7, #ffc9a3); border-color: #fff1d8; box-shadow: 0 0 14px rgba(255, 200, 150, 0.5); }
-        .mk-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px 2px 10px; -webkit-overflow-scrolling: touch; }
+        .mk-back { white-space: nowrap; height: 36px; padding: 0 12px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; color: #fff1e0; background: rgba(255, 255, 255, 0.12); border: 1.5px solid rgba(255, 255, 255, 0.28); transition: transform 0.15s var(--spring); }
+        .mk-back:active { transform: scale(0.93); }
+        .mk-title { flex: 1; text-align: center; font-size: 1.12rem; font-weight: 900; letter-spacing: 0.01em; color: #fff; background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.95) 50%, rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #fffbeb 0%, #fde047 50%, #f59e0b 100%); background-size: 260% 100%, 100% 100%; background-position: 150% 0, 0 0; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; filter: drop-shadow(0 2px 6px rgba(40, 10, 50, 0.55)); animation: bxShine 4.6s linear 1s infinite; }
+        .mk-wallet { min-width: 36px; height: 36px; padding: 0 12px 0 9px; border-radius: 999px; display: flex; align-items: center; gap: 6px; font-weight: 900; font-size: 0.9rem; color: #ffe2a8; background: rgba(20, 10, 45, 0.55); border: 1.5px solid rgba(255, 216, 155, 0.5); white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 14px rgba(251, 191, 36, 0.14); }
+        .mk-wallet small { font-size: 0.62rem; font-weight: 900; color: #e7c98f; margin-left: -2px; }
+        .mk-wallet.spend { animation: mkSpend 0.8s var(--spring); }
+        .mk-wallet.spend .mk-coin { animation: mkCoinHop 0.7s var(--spring); }
+        @keyframes mkSpend { 0% { transform: scale(1); } 22% { transform: scale(1.12); box-shadow: 0 0 22px rgba(251, 191, 36, 0.8); } 100% { transform: scale(1); } }
+        @keyframes mkCoinHop { 0% { transform: translateY(0) rotateY(0); } 40% { transform: translateY(-7px) rotateY(180deg); } 100% { transform: translateY(0) rotateY(360deg); } }
+        .mk-coin { position: relative; display: inline-block; flex-shrink: 0; width: 17px; height: 17px; border-radius: 50%; vertical-align: -3px; background: radial-gradient(circle at 34% 30%, #fff7c2 0 16%, #fbbf24 46%, #d97706 100%); border: 1.5px solid #b45309; box-shadow: inset 0 0 0 2px rgba(255, 247, 194, 0.45), 0 1px 3px rgba(0, 0, 0, 0.4); }
+        .mk-coin::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; border: 1.5px solid rgba(180, 83, 9, 0.55); }
+        .mk-coin.sm { width: 14px; height: 14px; vertical-align: -2px; }
+        .mk-coin.sm::after { inset: 2.5px; border-width: 1px; }
+        .mk-wallet .mk-coin { animation: mkCoinSpin 5s ease-in-out infinite; }
+        @keyframes mkCoinSpin { 0%, 84%, 100% { transform: rotateY(0); } 92% { transform: rotateY(180deg); } }
+
+        .mk-tabs { flex-shrink: 0; display: flex; gap: 7px; overflow-x: auto; padding: 4px 2px 7px; margin: 0 -2px; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+        .mk-tabs::-webkit-scrollbar { display: none; }
+        .mk-tab { flex: 0 0 auto; scroll-snap-align: center; min-width: 68px; height: 52px; padding: 0 10px; border-radius: 17px; font-weight: 800; font-size: 0.68rem; line-height: 1.1; color: #e9d8ff; background: rgba(255, 255, 255, 0.1); border: 1.5px solid rgba(255, 255, 255, 0.18); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: transform 0.18s var(--spring), background 0.2s, box-shadow 0.2s; }
+        .mk-tab .mk-ti { font-size: 1.2rem; line-height: 1; }
+        .mk-tab:active { transform: scale(0.93); }
+        .mk-tab.on { color: #3b1d54; background: linear-gradient(180deg, #fff3c4, #fcd34d 60%, #f59e0b); border-color: #fff7d6; box-shadow: 0 3px 0 #b45309, 0 0 16px rgba(253, 224, 71, 0.4); transform: translateY(-1px); }
+        .mk-tab.on .mk-ti { animation: mkTabIco 0.5s var(--spring); }
+        @keyframes mkTabIco { from { transform: scale(0.5) rotate(-20deg); } to { transform: none; } }
+        .mk-prog-row { flex-shrink: 0; display: flex; align-items: center; gap: 8px; font-size: 0.72rem; font-weight: 800; color: #e9d8ff; }
+        .mk-prog-row b { color: #fff; font-weight: 900; }
+        .mk-pbar { flex: 1; height: 7px; border-radius: 999px; background: rgba(0, 0, 0, 0.35); overflow: hidden; }
+        .mk-pbar i { display: block; height: 100%; width: var(--p, 0%); border-radius: inherit; background: linear-gradient(90deg, #a78bfa, #f0abfc, #fde047); box-shadow: 0 0 8px rgba(240, 171, 252, 0.7); transition: width 0.6s var(--ease-out); }
+        .mk-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 2px 12px; -webkit-overflow-scrolling: touch; }
         .mk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-        .mk-card { --rc: #b9d9c3; position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 20px 8px 10px; border-radius: 20px; background: linear-gradient(180deg, rgba(255, 244, 230, 0.15), rgba(255, 244, 230, 0.07)); border: 1.5px solid color-mix(in srgb, var(--rc) 55%, transparent); color: #fff1e0; text-align: center; overflow: hidden; }
-        .mk-card:active { transform: scale(0.98); }
-        .mk-card.r-rare { --rc: #9fd0ff; }
-        .mk-card.r-epic { --rc: #d3b2ff; }
-        .mk-card.r-legendary { --rc: #ffd27a; background: linear-gradient(180deg, rgba(255, 220, 140, 0.2), rgba(255, 220, 140, 0.07)); box-shadow: 0 0 16px rgba(255, 210, 120, 0.25); }
-        .mk-card.r-epic::after, .mk-card.r-legendary::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.13) 50%, transparent 62%); background-size: 260% 100%; animation: mkSheen 5s ease-in-out infinite; }
+        .mk-grid.in .mk-card { animation: riseIn 0.5s var(--spring) backwards; animation-delay: calc(var(--i, 0) * 40ms); }
+
+        .mk-card { --rc: #b9d9c3; position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 24px 8px 10px; border-radius: 22px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05)); border: 1.5px solid color-mix(in srgb, var(--rc) 50%, transparent); color: #fff1e0; text-align: center; overflow: hidden; box-shadow: 0 8px 18px rgba(10, 5, 30, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18); transition: transform 0.16s var(--spring), box-shadow 0.2s; -webkit-tap-highlight-color: transparent; }
+        .mk-card:active { transform: scale(0.96); }
+        .mk-card.r-rare { --rc: #8fc8ff; }
+        .mk-card.r-epic { --rc: #d3a8ff; box-shadow: 0 8px 18px rgba(10, 5, 30, 0.35), 0 0 16px rgba(190, 140, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+        .mk-card.r-legendary { --rc: #ffd24d; border-color: transparent; background: linear-gradient(180deg, #4e3270, #35224f) padding-box, conic-gradient(from var(--ang, 0deg), #fde047, #f59e0b, #fff7c2, #f472b6, #fde047) border-box; box-shadow: 0 8px 18px rgba(10, 5, 30, 0.4), 0 0 20px rgba(253, 210, 77, 0.3); animation: mkAng 5s linear infinite; }
+        @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+        @keyframes mkAng { to { --ang: 360deg; } }
+        .mk-grid.in .mk-card.r-legendary { animation: riseIn 0.5s var(--spring) backwards, mkAng 5s linear infinite; animation-delay: calc(var(--i, 0) * 40ms), 0s; }
+        .mk-card.r-epic::after, .mk-card.r-legendary::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.15) 50%, transparent 62%); background-size: 260% 100%; animation: mkSheen 5s ease-in-out infinite; }
         @keyframes mkSheen { 0% { background-position: 130% 0; } 55%, 100% { background-position: -130% 0; } }
-        .mk-rar { position: absolute; top: 6px; left: 0; right: 0; font-size: 0.6rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rc); }
-        .mk-prev { height: 58px; display: flex; align-items: center; justify-content: center; max-width: 100%; }
+        .mk-rar { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 0.6rem; font-weight: 900; letter-spacing: 0.09em; text-transform: uppercase; color: var(--rc); }
+        .mk-gem { width: 7px; height: 7px; border-radius: 1.5px; transform: rotate(45deg); background: var(--rc); box-shadow: 0 0 7px var(--rc); flex-shrink: 0; }
+        .mk-card.r-legendary .mk-gem, .mk-panel.r-legendary .mk-gem { animation: mkGem 1.8s ease-in-out infinite; }
+        @keyframes mkGem { 0%, 100% { transform: rotate(45deg) scale(1); } 50% { transform: rotate(225deg) scale(1.25); } }
+        .mk-stage { position: relative; width: 100%; height: 80px; display: flex; align-items: center; justify-content: center; }
+        .mk-stage::before { content: ''; position: absolute; inset: 2px 6%; border-radius: 50%; background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--rc) 42%, transparent), transparent 70%); }
+        .mk-stage::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: 3px; height: 9px; border-radius: 50%; background: radial-gradient(ellipse, rgba(10, 4, 30, 0.5), transparent 70%); }
+        .mk-card.r-legendary .mk-stage::before { inset: -14px 2%; border-radius: 0; background: repeating-conic-gradient(rgba(253, 224, 71, 0.3) 0 7deg, transparent 7deg 22deg); -webkit-mask: radial-gradient(circle, #000 12%, transparent 66%); mask: radial-gradient(circle, #000 12%, transparent 66%); animation: bxSpin 22s linear infinite; }
+        .mk-prev { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; max-width: 100%; }
+        .mk-card.r-rare .mk-prev, .mk-card.r-epic .mk-prev, .mk-card.r-legendary .mk-prev { animation: bxFloatSm 3.8s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.43s); }
         .mk-av { width: 52px; height: 52px; font-size: 1.9rem; background: rgba(30, 15, 50, 0.45); --ring: 3px; }
         .mk-nm { font-size: 1.2rem; font-weight: 900; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff1e0; padding: 0 2px; }
         .mk-btnprev { display: flex; align-items: center; gap: 8px; }
         .mk-btnprev .btn-start { width: 76px; height: 38px; border-radius: 14px; font-size: 0.7rem; border-bottom-width: 4px; flex-direction: row; padding: 0; }
         .mk-btnprev .btn-start .bs-main { font-size: 0.72rem; }
         .mk-tile { width: 34px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 1rem; border-bottom-width: 4px; border-radius: 12px; padding: 0; }
-        .mk-card-name { font-size: 0.82rem; font-weight: 800; line-height: 1.15; }
-        .mk-card-foot { font-size: 0.78rem; font-weight: 900; color: #ffe2a8; padding: 3px 10px; border-radius: 999px; background: rgba(30, 15, 50, 0.4); }
-        .mk-card.owned .mk-card-foot { color: #bff0d0; }
-        .mk-card.equipped .mk-card-foot { color: #4a2540; background: linear-gradient(180deg, #ffe7c7, #ffc9a3); }
-        .mk-card.poor .mk-card-foot { color: #f0b9b0; }
-        .mk-hint { flex-shrink: 0; text-align: center; font-size: 0.7rem; color: rgba(255, 233, 207, 0.75); font-weight: 700; }
+        .mk-card-name { font-size: 0.84rem; font-weight: 800; line-height: 1.15; min-height: 1.15em; }
+        .mk-card-foot { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 5px; font-size: 0.78rem; font-weight: 900; color: #ffe2a8; padding: 4px 11px; border-radius: 999px; background: rgba(20, 10, 45, 0.55); border: 1px solid rgba(255, 216, 155, 0.22); }
+        .mk-ok { font-style: normal; font-weight: 900; }
+        .mk-card.owned .mk-card-foot { color: #b8f5cd; border-color: rgba(134, 239, 172, 0.35); }
+        .mk-card.equipped .mk-card-foot { color: #3b1d54; background: linear-gradient(180deg, #fff3c4, #fcd34d); border-color: #fff7d6; }
+        .mk-card.equipped .mk-ok { display: inline-block; animation: mkStar 2.4s ease-in-out infinite; }
+        @keyframes mkStar { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.25) rotate(20deg); } }
+        .mk-card.equipped { box-shadow: 0 8px 18px rgba(10, 5, 30, 0.35), 0 0 0 2px rgba(253, 224, 71, 0.55), 0 0 18px rgba(253, 224, 71, 0.3); }
+        .mk-card.poor .mk-card-foot { color: #f3c4bb; }
+        .mk-prog { position: absolute; left: 0; bottom: 0; height: 3px; width: var(--p, 0%); background: linear-gradient(90deg, #fbbf24, #fde047); box-shadow: 0 0 6px rgba(253, 224, 71, 0.8); }
+        .mk-hint { flex-shrink: 0; text-align: center; font-size: 0.7rem; color: rgba(255, 233, 255, 0.75); font-weight: 700; }
         .mk-fireflies { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
         .mk-fireflies i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #ffe2a8; box-shadow: 0 0 10px 3px rgba(255, 220, 150, 0.7); opacity: 0; animation: mkFloat 11s ease-in-out infinite; }
         @keyframes mkFloat { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 0.9; } 50% { transform: translate(18px, -60px); opacity: 0.6; } 85% { opacity: 0.9; } 100% { transform: translate(-10px, -130px); opacity: 0; } }
 
-        .mk-sheet { position: absolute; inset: 0; z-index: 5; display: flex; align-items: flex-end; background: rgba(20, 8, 35, 0.55); }
+        .mk-sheet { position: absolute; inset: 0; z-index: 5; display: flex; align-items: flex-end; background: rgba(14, 6, 32, 0.62); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: mkFade 0.22s ease-out; }
         .mk-sheet.hidden { display: none; }
-        .mk-panel { --rc: #b9d9c3; position: relative; width: 100%; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; background: linear-gradient(180deg, #5b3a78, #3a2457); border: 1.5px solid color-mix(in srgb, var(--rc) 60%, transparent); border-bottom: none; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; animation: mkRise 0.28s ease-out; }
-        .mk-panel.r-rare { --rc: #9fd0ff; } .mk-panel.r-epic { --rc: #d3b2ff; } .mk-panel.r-legendary { --rc: #ffd27a; }
-        @keyframes mkRise { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
-        .mk-panel .mk-prev { height: 92px; transform: scale(1.5); transform-origin: center; margin: 6px 0 4px; }
-        .mk-panel .mk-btnprev { transform: scale(0.85); }
-        .mk-p-rar { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rc); }
-        .mk-p-name { font-size: 1.2rem; font-weight: 900; color: #ffe9cf; }
-        .mk-p-desc { font-size: 0.82rem; color: #f0d6c2; font-weight: 600; line-height: 1.3; max-width: 28em; }
-        .mk-p-btns { display: flex; gap: 8px; width: 100%; margin-top: 4px; }
-        .mk-b { flex: 1; height: 48px; border-radius: 16px; font-weight: 900; font-size: 0.95rem; color: #4a2540; background: linear-gradient(180deg, #ffe7c7, #ffc9a3); border-bottom: 4px solid #c98a6b; }
-        .mk-b:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
-        .mk-b:disabled { opacity: 0.5; }
-        .mk-b.ghost { flex: 0 0 auto; padding: 0 18px; color: #f6dcc6; background: rgba(255, 241, 224, 0.12); border: 1.5px solid rgba(255, 224, 190, 0.3); border-bottom-width: 1.5px; }
-        .mk-b.sure { background: linear-gradient(180deg, #ffd1c2, #ff9d8a); border-bottom-color: #b8574a; }
-        .mk-spark { position: absolute; font-style: normal; font-size: 1rem; color: var(--rc); pointer-events: none; animation: mkSpark 1.4s ease-out forwards; }
-        @keyframes mkSpark { from { transform: translate(0, 0) scale(0.4); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(1.2); opacity: 0; } }
-        @media (max-height: 700px) { .mk-prev { height: 50px; } .mk-card { padding-top: 18px; } .mk-panel .mk-prev { height: 78px; } }
+        @keyframes mkFade { from { opacity: 0; } to { opacity: 1; } }
+        .mk-panel { --rc: #b9d9c3; position: relative; width: 100%; max-height: 94%; overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; background: radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--rc) 26%, transparent), transparent 62%), linear-gradient(180deg, #4b2c78, #2c1a4f); border: 1.5px solid color-mix(in srgb, var(--rc) 60%, transparent); border-bottom: none; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.45); animation: mkRise 0.42s var(--spring); }
+        .mk-panel.still { animation: none; }
+        .mk-panel.r-rare { --rc: #8fc8ff; } .mk-panel.r-epic { --rc: #d3a8ff; } .mk-panel.r-legendary { --rc: #ffd24d; }
+        @keyframes mkRise { from { transform: translateY(60px); opacity: 0; } to { transform: none; opacity: 1; } }
+        .mk-x { position: absolute; top: 10px; right: 12px; width: 32px; height: 32px; border-radius: 50%; font-size: 0.9rem; font-weight: 900; color: #e9d8ff; background: rgba(255, 255, 255, 0.12); border: 1.5px solid rgba(255, 255, 255, 0.22); }
+        .mk-x:active { transform: scale(0.9); }
+        .mk-p-rar { display: inline-flex; align-items: center; gap: 6px; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rc); }
+        .mk-p-stage { position: relative; width: 100%; height: 128px; display: flex; align-items: center; justify-content: center; }
+        .mk-p-stage::before { content: ''; position: absolute; left: 50%; top: 50%; width: 230px; height: 230px; margin: -115px 0 0 -115px; border-radius: 50%; background: repeating-conic-gradient(color-mix(in srgb, var(--rc) 38%, transparent) 0 6deg, transparent 6deg 20deg); -webkit-mask: radial-gradient(circle, #000 14%, transparent 66%); mask: radial-gradient(circle, #000 14%, transparent 66%); animation: bxSpin 24s linear infinite; pointer-events: none; }
+        .mk-p-stage::after { content: ''; position: absolute; left: 24%; right: 24%; bottom: 6px; height: 12px; border-radius: 50%; background: radial-gradient(ellipse, rgba(10, 4, 30, 0.55), transparent 70%); }
+        .mk-p-stage .mk-prev { animation: bxFloatSm 3.8s ease-in-out infinite; }
+        .mk-panel .mk-av { width: 90px; height: 90px; font-size: 3.3rem; --ring: 5px; }
+        .mk-panel .mk-nm { font-size: 2rem; }
+        .mk-panel .mk-btnprev { gap: 10px; }
+        .mk-panel .mk-btnprev .btn-start { width: 116px; height: 54px; border-radius: 18px; border-bottom-width: 5px; }
+        .mk-panel .mk-btnprev .btn-start .bs-main { font-size: 1rem; }
+        .mk-panel .mk-tile { width: 48px; height: 52px; font-size: 1.4rem; border-radius: 15px; }
+        .mk-p-stage.bought .mk-prev { animation: mkBuyPop 0.75s var(--spring); }
+        .mk-p-stage.bought { z-index: 2; }
+        .mk-p-stage.bought .mk-flash { position: absolute; left: 50%; top: 50%; width: 180px; height: 180px; margin: -90px 0 0 -90px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 62%); animation: mkFlash 0.7s ease-out forwards; pointer-events: none; }
+        .mk-p-stage.eq-pop .mk-prev { animation: mkEquipPop 0.5s var(--spring); }
+        @keyframes mkBuyPop { 0% { transform: scale(0.55) rotate(-10deg); } 55% { transform: scale(1.24) rotate(4deg); } 100% { transform: none; } }
+        @keyframes mkEquipPop { 0% { transform: scale(0.9); } 55% { transform: scale(1.18); } 100% { transform: none; } }
+        @keyframes mkFlash { from { opacity: 1; transform: scale(0.4); } to { opacity: 0; transform: scale(1.5); } }
+        .mk-ring { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 3px solid var(--rc); box-shadow: 0 0 14px var(--rc), inset 0 0 10px var(--rc); animation: mkRing 1.05s ease-out backwards forwards; pointer-events: none; }
+        @keyframes mkRing { from { transform: scale(0.45); opacity: 0.95; } to { transform: scale(3.8); opacity: 0; } }
+        .mk-p-name { font-size: 1.3rem; font-weight: 900; color: #fff; text-shadow: 0 2px 8px rgba(20, 5, 40, 0.5); }
+        .mk-p-desc { font-size: 0.84rem; color: #eadaf7; font-weight: 600; line-height: 1.32; max-width: 28em; }
+        .mk-p-info { width: 100%; min-height: 66px; display: flex; align-items: center; justify-content: center; }
+        .mk-p-money { width: 100%; display: flex; flex-direction: column; gap: 6px; padding: 9px 12px; border-radius: 16px; background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .mk-p-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.8rem; font-weight: 800; color: #d9c7ee; }
+        .mk-p-price { display: inline-flex; align-items: center; gap: 6px; font-size: 1.1rem; font-weight: 900; color: #ffe2a8; }
+        .mk-p-line b { color: #fff; font-weight: 900; }
+        .mk-p-bar { width: 100%; height: 8px; border-radius: 999px; background: rgba(0, 0, 0, 0.4); overflow: hidden; }
+        .mk-p-bar i { display: block; height: 100%; width: var(--p, 0%); border-radius: inherit; background: linear-gradient(90deg, #fbbf24, #fde047); box-shadow: 0 0 8px rgba(253, 224, 71, 0.7); }
+        .mk-p-state { display: inline-flex; align-items: center; gap: 7px; padding: 7px 16px; border-radius: 999px; font-size: 0.9rem; font-weight: 900; color: #b8f5cd; background: rgba(34, 197, 94, 0.18); border: 1.5px solid rgba(134, 239, 172, 0.45); }
+        .mk-p-state.eq { color: #3b1d54; background: linear-gradient(180deg, #fff3c4, #fcd34d); border-color: #fff7d6; }
+        .mk-p-state.fresh { animation: mkStatePop 0.6s var(--spring) 0.25s backwards; }
+        @keyframes mkStatePop { from { transform: scale(0.3); opacity: 0; } to { transform: none; opacity: 1; } }
+        .mk-p-btns { display: flex; gap: 8px; width: 100%; margin-top: 2px; }
+        .mk-b { position: relative; overflow: hidden; flex: 1; height: 52px; border-radius: 18px; font-weight: 900; font-size: 1rem; color: #3b1d54; background: linear-gradient(180deg, #fff3c4, #fcd34d 55%, #f59e0b); border-bottom: 5px solid #b45309; box-shadow: 0 6px 16px rgba(245, 158, 11, 0.28); transition: transform 0.12s; }
+        .mk-b::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 32%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: bxNewShine 3.4s ease-in-out 1s infinite; pointer-events: none; }
+        .mk-b:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 2px; }
+        .mk-b:disabled { color: #cdbbea; background: rgba(255, 255, 255, 0.12); border-bottom-color: rgba(0, 0, 0, 0.3); box-shadow: none; }
+        .mk-b:disabled::after, .mk-b:active::after { display: none; }
+        .mk-b.sure { color: #5a1230; background: linear-gradient(180deg, #ffd1c2, #ff8f7a 60%, #f4604f); border-bottom-color: #a73a32; animation: mkSure 0.9s ease-in-out infinite; }
+        @keyframes mkSure { 0%, 100% { box-shadow: 0 6px 16px rgba(244, 96, 79, 0.28); } 50% { box-shadow: 0 6px 22px rgba(244, 96, 79, 0.65); } }
+        .mk-b.use { color: #052e16; background: linear-gradient(180deg, #bbf7d0, #4ade80 55%, #16a34a); border-bottom-color: #166534; box-shadow: 0 6px 16px rgba(34, 197, 94, 0.28); }
+        .mk-b.ghost { color: #e9d8ff; background: rgba(255, 255, 255, 0.12); border: 1.5px solid rgba(255, 255, 255, 0.28); border-bottom-width: 1.5px; box-shadow: none; }
+        @media (max-height: 700px) { .mk-stage { height: 70px; } .mk-card { padding-top: 22px; } .mk-p-stage { height: 108px; } .mk-panel .mk-av { width: 76px; height: 76px; font-size: 2.8rem; } .mk-panel { gap: 6px; } }
+        body.no-motion .av-bg,
+        body.no-motion .av-bg::before,
+        body.no-motion .av-bg::after,
+        body.no-motion .av-acc,
+        body.no-motion .mk-blob,
+        body.no-motion .mk-lights i,
+        body.no-motion .mk-title,
+        body.no-motion .mk-wallet.spend,
+        body.no-motion .mk-wallet.spend .mk-coin,
+        body.no-motion .mk-wallet .mk-coin,
+        body.no-motion .mk-tab.on .mk-ti,
+        body.no-motion .mk-grid.in .mk-card,
+        body.no-motion .mk-card,
+        body.no-motion .mk-card::after,
+        body.no-motion .mk-card.r-legendary .mk-stage::before,
+        body.no-motion .mk-card .mk-prev,
+        body.no-motion .mk-gem,
+        body.no-motion .mk-card.equipped .mk-ok,
+        body.no-motion .mk-fireflies i,
+        body.no-motion .mk-sheet,
+        body.no-motion .mk-panel,
+        body.no-motion .mk-p-stage::before,
+        body.no-motion .mk-p-stage .mk-prev,
+        body.no-motion .mk-p-stage.bought .mk-prev,
+        body.no-motion .mk-p-stage.eq-pop .mk-prev,
+        body.no-motion .mk-flash,
+        body.no-motion .mk-ring,
+        body.no-motion .mk-p-state.fresh,
+        body.no-motion .mk-b,
+        body.no-motion .mk-b.sure,
+        body.no-motion .pp-market::after,
+        body.no-motion .pp-m-ico { animation: none !important; }
+        body.no-motion .mk-fireflies, body.no-motion .mk-b::after, body.no-motion .pp-market::after { display: none; }
         @media (prefers-reduced-motion: reduce) {
-            .av[data-frame], .av[data-frame]::before, .av[data-frame]::after, .nm-fx, .mk-fireflies i, .mk-card::after, .mk-lights i { animation: none !important; }
+            .av[data-frame],
+            .av[data-frame]::before,
+            .av[data-frame]::after,
+            .nm-fx,
+            .av-bg,
+            .av-bg::before,
+            .av-bg::after,
+            .av-acc,
+            .mk-blob,
+            .mk-lights i,
+            .mk-title,
+            .mk-wallet.spend,
+            .mk-wallet.spend .mk-coin,
+            .mk-wallet .mk-coin,
+            .mk-tab.on .mk-ti,
+            .mk-grid.in .mk-card,
+            .mk-card,
+            .mk-card::after,
+            .mk-card.r-legendary .mk-stage::before,
+            .mk-card .mk-prev,
+            .mk-gem,
+            .mk-card.equipped .mk-ok,
+            .mk-fireflies i,
+            .mk-sheet,
+            .mk-panel,
+            .mk-p-stage::before,
+            .mk-p-stage .mk-prev,
+            .mk-p-stage.bought .mk-prev,
+            .mk-p-stage.eq-pop .mk-prev,
+            .mk-flash,
+            .mk-ring,
+            .mk-p-state.fresh,
+            .mk-b,
+            .mk-b.sure,
+            .pp-market::after,
+            .pp-m-ico { animation: none !important; }
+            .mk-fireflies, .mk-b::after, .pp-market::after { display: none; }
         }
 
 
@@ -2458,13 +2674,15 @@
         .pp-bar { width: 100%; max-width: 280px; height: 12px; border-radius: 999px; background: rgba(0, 0, 0, 0.45); overflow: hidden; }
         .pp-fill { height: 100%; width: 100%; border-radius: 999px; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, #06b6d4, #38bdf8, #a78bfa); box-shadow: 0 0 8px rgba(56, 189, 248, 0.8); transition: transform 0.5s ease-out; }
 
-        .pp-market { flex-shrink: 0; display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; border-radius: 18px; text-align: left; color: #4a2540; background: linear-gradient(180deg, #ffe7c7, #ffc9a3); border-bottom: 5px solid #c98a6b; box-shadow: 0 0 14px rgba(255, 200, 150, 0.25); }
+        .pp-market { position: relative; overflow: hidden; flex-shrink: 0; display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 20px; text-align: left; color: #3b1d54; background: linear-gradient(180deg, #fff3c4, #fcd34d 58%, #f59e0b); border-bottom: 5px solid #b45309; box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+        .pp-market::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 28%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: bxNewShine 4s ease-in-out 1.4s infinite; pointer-events: none; }
         .pp-market:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 2px; }
-        .pp-m-ico { font-size: 1.7rem; line-height: 1; }
+        .pp-market:active::after { display: none; }
+        .pp-m-ico { font-size: 1.8rem; line-height: 1; display: inline-block; filter: drop-shadow(0 2px 2px rgba(120, 53, 15, 0.35)); animation: bxFloatSm 3.4s ease-in-out infinite; }
         .pp-m-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
         .pp-m-txt b { font-size: 1rem; font-weight: 900; }
-        .pp-m-txt small { font-size: 0.7rem; font-weight: 700; color: #7a4a60; }
-        .pp-m-wallet { flex-shrink: 0; padding: 5px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 900; white-space: nowrap; color: #5a2d12; background: rgba(255, 255, 255, 0.55); border: 1.5px solid rgba(160, 90, 60, 0.35); }
+        .pp-m-txt small { font-size: 0.72rem; font-weight: 800; color: #7c4a14; }
+        .pp-m-wallet { flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px 5px 7px; border-radius: 999px; font-size: 0.8rem; font-weight: 900; white-space: nowrap; color: #ffe2a8; background: rgba(40, 18, 70, 0.78); border: 1.5px solid rgba(255, 224, 160, 0.45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12); }
         .pp-m-wallet i { font-style: normal; }
 
         .pp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
@@ -2870,7 +3088,7 @@
 
         /* startknop: glanssprong; voortgangsbalken: stromende glans */
         .btn-start { overflow: hidden; }
-        .btn-start::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 32%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: bxNewShine 3.6s ease-in-out 1.2s infinite; pointer-events: none; }
+        .btn-start::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 32%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0)); -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%); transform: skewX(-18deg); animation: bxNewShine 3.6s ease-in-out 1.2s infinite; pointer-events: none; }
         .btn-start:disabled::after, .btn-start:active::after { display: none; }
         .progress-fill, .hp-fill, .pp-fill, .level-fill, #xp-bar-fill { position: relative; overflow: hidden; }
         .progress-fill::after, .hp-fill::after, .pp-fill::after, .level-fill::after, #xp-bar-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%) 150% 0 / 260% 100% no-repeat; animation: bxShine 2.8s linear infinite; pointer-events: none; }
@@ -3340,7 +3558,7 @@
         </section>
 
         <!-- ====================================================================
-             SCHERM: PROFIELPAGINA (#screen-profile): held, statistieken, markt
+             SCHERM: PROFIELPAGINA (#screen-profile): held, statistieken, puntenwinkel
              ==================================================================== -->
         <section id="screen-profile" class="screen hidden">
             <div class="st-wrap">
@@ -3361,9 +3579,9 @@
                         <div id="pp-stats" class="pp-stats"></div>
                     </div>
                     <button type="button" id="pp-market" class="pp-market">
-                        <span class="pp-m-ico" aria-hidden="true">🏮</span>
-                        <span class="pp-m-txt"><b>Naar de markt</b><small>Koop upgrades</small></span>
-                        <span class="pp-m-wallet" title="XP die je kunt besteden">💰 <i id="pp-wallet">0</i> XP</span>
+                        <span class="pp-m-ico" aria-hidden="true">🛍️</span>
+                        <span class="pp-m-txt"><b>Naar de puntenwinkel</b><small>Koop upgrades</small></span>
+                        <span class="pp-m-wallet" title="XP die je kunt besteden"><span class="mk-coin sm" aria-hidden="true"></span><i id="pp-wallet">0</i> XP</span>
                     </button>
                     <div class="st-card pp-menu">
                         <button type="button" id="pp-settings" class="pp-link"><span class="pp-l-ico" aria-hidden="true">⚙️</span><span>Instellingen</span><span class="pp-l-go" aria-hidden="true">›</span></button>
@@ -3374,9 +3592,10 @@
         </section>
 
         <!-- ====================================================================
-             SCHERM: MARKT (#screen-market), bereikbaar via de profielpagina
+             SCHERM: PUNTENWINKEL (#screen-market), bereikbaar via de profielpagina
              ==================================================================== -->
-        <section id="screen-market" class="screen hidden">
+        <section id="screen-market" class="screen hidden" aria-label="Puntenwinkel">
+            <div class="mk-bg" aria-hidden="true"><i class="mk-blob b1"></i><i class="mk-blob b2"></i><i class="mk-blob b3"></i></div>
             <div class="mk-fireflies" aria-hidden="true">
                 <i style="left:8%;top:78%;animation-delay:0s"></i><i style="left:22%;top:88%;animation-delay:-3s"></i><i style="left:38%;top:70%;animation-delay:-6s"></i>
                 <i style="left:54%;top:92%;animation-delay:-1.5s"></i><i style="left:68%;top:80%;animation-delay:-8s"></i><i style="left:82%;top:90%;animation-delay:-4.5s"></i>
@@ -3384,17 +3603,18 @@
             </div>
             <div class="mk-wrap">
                 <div class="mk-awning" aria-hidden="true"></div>
-                <div class="mk-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="mk-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
                 <div class="mk-head">
                     <button type="button" id="mk-back" class="mk-back">← Terug</button>
-                    <h2 class="mk-title">🏮 Markt</h2>
-                    <div class="mk-wallet" title="XP die je kunt besteden">💰 <span id="mk-xp">0</span> XP</div>
+                    <h2 class="mk-title">Puntenwinkel</h2>
+                    <div id="mk-wallet" class="mk-wallet" title="XP die je kunt besteden"><span class="mk-coin" aria-hidden="true"></span><span id="mk-xp">0</span><small>XP</small></div>
                 </div>
-                <div id="mk-tabs" class="mk-tabs" role="tablist"></div>
-                <div class="mk-scroll"><div id="mk-grid" class="mk-grid"></div></div>
+                <div id="mk-tabs" class="mk-tabs" role="tablist" aria-label="Soorten upgrades"></div>
+                <div class="mk-prog-row"><span><b id="mk-cat-name">Helden</b> van jou</span><i class="mk-pbar" aria-hidden="true"><i id="mk-cat-bar"></i></i><b id="mk-cat-count">0/0</b></div>
+                <div class="mk-scroll" id="mk-scroll"><div id="mk-grid" class="mk-grid"></div></div>
                 <div class="mk-hint">Je level blijft altijd staan. Alleen je te besteden XP gaat eraf.</div>
             </div>
-            <div id="mk-sheet" class="mk-sheet hidden"></div>
+            <div id="mk-sheet" class="mk-sheet hidden" role="dialog" aria-modal="true"></div>
         </section>
 
         <section id="screen-start" class="screen hidden">
@@ -3424,7 +3644,7 @@
             </header>
 
             <button type="button" class="hero-profile" id="hero-profile" aria-label="Mijn profiel">
-                <span class="hp-avatar" id="hp-avatar" aria-hidden="true">🦊</span>
+                <span class="hp-avatar av" id="hp-avatar" aria-hidden="true">🦊</span>
                 <span class="hp-name" id="hp-name">Speler</span>
                 <span class="hp-lvl" id="hp-lvl">LVL 1</span>
                 <div class="hp-bar"><div class="hp-fill" id="hp-fill"></div></div>
@@ -4223,7 +4443,7 @@
                 if (streak >= 10) this.bell(f * 1.5, t0 + 0.11, 0.45, 0.09);
             }
 
-            // Winkeldeurbelletje bij het betreden van de markt: drie zachte noten omhoog
+            // Winkeldeurbelletje bij het betreden van de puntenwinkel: drie zachte noten omhoog
             playMarketChime() {
                 if (!this.ready()) return;
                 const now = this.ctx.currentTime;
@@ -4734,7 +4954,7 @@
                 else this.setScreenMusic(this.screenTarget);
             }
 
-            // Menumuziek, marktmuziek of niets: blijft doorlopen zolang het nummer gelijk blijft
+            // Menumuziek, winkelmuziek of niets: blijft doorlopen zolang het nummer gelijk blijft
             setScreenMusic(key) {
                 this.screenTarget = key;
                 clearTimeout(this._smTimer);
@@ -4973,8 +5193,8 @@
             }
 ,
             market: {
-                // Alleen voor de markt (niet in Mix of de muziekknop): zacht, warm, met een herkenbaar belmotief
-                name: 'Lantaarnmarkt', vol: 1.35, bpm: 76, swing: 0.25, pump: 0.8, fixedLevel: 2, filter: 4500,
+                // Alleen voor de puntenwinkel (niet in Mix of de muziekknop): zacht, warm, met een herkenbaar belmotief
+                name: 'Lantaarnwinkel', vol: 1.35, bpm: 76, swing: 0.25, pump: 0.8, fixedLevel: 2, filter: 4500,
                 noCrash: true, noFill: true, noHatFill: true, rimSnare: true,
                 leadType: 'ep', arpType: 'bell', bassType: 'walk', padType: 'soft', stab: [],
                 prog: [
@@ -6740,7 +6960,7 @@
                 if (name === 'start') renderMastery();
                 if (name === 'profiles') renderProfiles();
                 if (name === 'profile') renderProfilePage();
-                // Menumuziek loopt door over profielen, instellingen, tafelkeuze en statistieken; de markt heeft een eigen nummer
+                // Menumuziek loopt door over profielen, instellingen, tafelkeuze en statistieken; de puntenwinkel heeft een eigen nummer
                 audio.setScreenMusic(musicKeyFor(name));
                 if (name === 'settings') syncSettingsUI();
                 if (name === 'boost') bxMarkBtnSeen();
@@ -8258,7 +8478,7 @@
                     } else {
                         const sm = profileSummary(pr.id);
                         const cv = cosView(pr);
-                        html += `<div class="pf-card${pfManaging ? ' managing' : ''}"><button type="button" class="pf-main" data-act="pick" data-id="${pr.id}"><span class="pf-avatar av"${cv.frame ? ` data-frame="${cv.frame}"` : ''}><i class="av-e">${cv.emoji}</i></span><span class="pf-info"><span class="pf-name ${cv.nameCls}">${escapeHtml(pr.name)}</span><span class="pf-meta">LVL ${sm.level} · ⭐ ${sm.stars}/36</span></span><span class="pf-go">▶</span></button>${pfManaging ? `<button type="button" class="pf-trash" aria-label="Verwijder ${escapeHtml(pr.name)}" data-act="del" data-id="${pr.id}">🗑</button>` : ''}</div>`;
+                        html += `<div class="pf-card${pfManaging ? ' managing' : ''}"><button type="button" class="pf-main" data-act="pick" data-id="${pr.id}"><span class="pf-avatar av"${avAttrs(cv.frame, cv.aura)}>${avInner(cv.emoji, cv.aura, cv.acc)}</span><span class="pf-info"><span class="pf-name ${cv.nameCls}">${escapeHtml(pr.name)}</span><span class="pf-meta">LVL ${sm.level} · ⭐ ${sm.stars}/36</span></span><span class="pf-go">▶</span></button>${pfManaging ? `<button type="button" class="pf-trash" aria-label="Verwijder ${escapeHtml(pr.name)}" data-act="del" data-id="${pr.id}">🗑</button>` : ''}</div>`;
                     }
                 }
                 pfEl.list.innerHTML = html;
@@ -8392,54 +8612,96 @@
 
 
             // ================================================================
-            // MARKT: cosmetica kopen met XP (vaste prijzen, niets willekeurigs)
+            // PUNTENWINKEL: cosmetica kopen met XP (vaste prijzen, niets willekeurigs)
             // ================================================================
             const RARITIES = { common: 'Gewoon', rare: 'Zeldzaam', epic: 'Episch', legendary: 'Legendarisch' };
             const TIER = { common: 0, rare: 1, epic: 2, legendary: 3 };
             const SHOP = {
-                avatar: { label: 'Helden', icon: '🙂', items: [
+                avatar: { label: 'Helden', icon: '🦊', items: [
                     { id: 'av_frog', name: 'Kikker', r: 'common', price: 2000, emoji: '🐸', desc: 'Kwaakt vrolijk mee bij elk goed antwoord.' },
+                    { id: 'av_bee', name: 'Bijtje', r: 'common', price: 2200, emoji: '🐝', desc: 'Zoemt van tafel naar tafel.' },
                     { id: 'av_penguin', name: 'Pinguïn', r: 'common', price: 2400, emoji: '🐧', desc: 'Houdt het hoofd koel, ook bij de 12-tafel.' },
                     { id: 'av_tiger', name: 'Tijger', r: 'common', price: 2800, emoji: '🐯', desc: 'Snel en scherp, zonder haast.' },
                     { id: 'av_lion', name: 'Leeuw', r: 'common', price: 3000, emoji: '🦁', desc: 'Koning van de tafels.' },
                     { id: 'av_owl', name: 'Wijze Uil', r: 'rare', price: 7000, emoji: '🦉', desc: 'Ziet elk antwoord al van verre.' },
+                    { id: 'av_eagle', name: 'Adelaar', r: 'rare', price: 7500, emoji: '🦅', desc: 'Scherpe ogen en razendsnelle antwoorden.' },
                     { id: 'av_wolf', name: 'Maanwolf', r: 'rare', price: 8000, emoji: '🐺', desc: 'Huilt naar de maan en rekent in het donker.' },
                     { id: 'av_shark', name: 'Rekenhaai', r: 'rare', price: 9000, emoji: '🦈', desc: 'Ruikt een lastige som op kilometers afstand.' },
-                    { id: 'av_vampire', name: 'Graaf Tafel', r: 'epic', price: 18000, emoji: '🧛', desc: 'Overleeft elke ronde, ook de lange.' },
-                    { id: 'av_ninja', name: 'Schaduwninja', r: 'epic', price: 21000, emoji: '🥷', desc: 'Antwoordt voordat je hem ziet bewegen.' },
-                    { id: 'av_genie', name: 'Lampgeest', r: 'epic', price: 24000, emoji: '🧞', desc: 'Je eerste wens: een perfecte ronde.' },
-                    { id: 'av_peacock', name: 'Gouden Pauw', r: 'legendary', price: 50000, emoji: '🦚', desc: 'Een verzamelaarsstuk met een prachtige staart.' },
-                    { id: 'av_dragon', name: 'Tafeldraak', r: 'legendary', price: 75000, emoji: '🐉', desc: 'De zeldzaamste held van de hele markt.' }
+                    { id: 'av_vampire', name: 'Graaf Tafel', r: 'epic', price: 15000, emoji: '🧛', desc: 'Overleeft elke ronde, ook de lange.' },
+                    { id: 'av_robot', name: 'Rekenrobot', r: 'epic', price: 16000, emoji: '🤖', desc: 'Piept blij bij elk goed antwoord.' },
+                    { id: 'av_ninja', name: 'Schaduwninja', r: 'epic', price: 17500, emoji: '🥷', desc: 'Antwoordt voordat je hem ziet bewegen.' },
+                    { id: 'av_genie', name: 'Lampgeest', r: 'epic', price: 19500, emoji: '🧞', desc: 'Je eerste wens: een perfecte ronde.' },
+                    { id: 'av_peacock', name: 'Gouden Pauw', r: 'legendary', price: 36000, emoji: '🦚', desc: 'Een verzamelaarsstuk met een prachtige staart.' },
+                    { id: 'av_hero', name: 'Rekenheld', r: 'legendary', price: 42000, emoji: '🦸', desc: 'Vliegt met een supersnel antwoord door elke ronde.' },
+                    { id: 'av_dragon', name: 'Tafeldraak', r: 'legendary', price: 52000, emoji: '🐉', desc: 'De zeldzaamste held van de hele puntenwinkel.' }
                 ] },
                 frame: { label: 'Randen', icon: '💫', items: [
                     { id: 'fr_mint', name: 'Muntrand', r: 'common', price: 2200, desc: 'Een frisse, rustige ring.' },
+                    { id: 'fr_berry', name: 'Bessenrand', r: 'common', price: 2400, desc: 'Zoet roze en paars, rond je held.' },
                     { id: 'fr_peach', name: 'Perzikrand', r: 'common', price: 2600, desc: 'Zacht als een zomeravond.' },
                     { id: 'fr_glow', name: 'Zachte Gloed', r: 'rare', price: 7500, desc: 'Een ring die langzaam ademt.' },
+                    { id: 'fr_ember', name: 'Vuurkring', r: 'rare', price: 8200, desc: 'Een gloeiende ring van smeulend vuur.' },
                     { id: 'fr_dusk', name: 'Schemering', r: 'rare', price: 9000, desc: 'Kleuren die rustig om je heen draaien.' },
-                    { id: 'fr_orbit', name: 'Sterrenbaan', r: 'epic', price: 18000, desc: 'Een kleine ster cirkelt om je held.' },
-                    { id: 'fr_aurora', name: 'Aurora', r: 'epic', price: 22000, desc: 'Noorderlicht als lijst.' },
-                    { id: 'fr_sun', name: 'Gouden Zon', r: 'legendary', price: 55000, desc: 'Stralend goud met twee dwarrelende sterren.' },
-                    { id: 'fr_rainbow', name: 'Regenboogkrans', r: 'legendary', price: 70000, desc: 'Alle kleuren, altijd in beweging.' }
+                    { id: 'fr_orbit', name: 'Sterrenbaan', r: 'epic', price: 15000, desc: 'Een kleine ster cirkelt om je held.' },
+                    { id: 'fr_crystal', name: 'Kristalrand', r: 'epic', price: 16500, desc: 'Ijskristallen die flonkeren en tegen elkaar in draaien.' },
+                    { id: 'fr_aurora', name: 'Aurora', r: 'epic', price: 18000, desc: 'Noorderlicht als lijst.' },
+                    { id: 'fr_sun', name: 'Gouden Zon', r: 'legendary', price: 38000, desc: 'Stralend goud met twee dwarrelende sterren.' },
+                    { id: 'fr_royal', name: 'Koningskrans', r: 'legendary', price: 44000, desc: 'Goud en paars met twee sterren die elkaar achterna zitten.' },
+                    { id: 'fr_rainbow', name: 'Regenboogkrans', r: 'legendary', price: 48000, desc: 'Alle kleuren, altijd in beweging.' }
+                ] },
+                aura: { label: 'Auras', icon: '🌈', items: [
+                    { id: 'au_sunrise', name: 'Zonsopgang', r: 'common', price: 2200, desc: 'Een warme gloed van geel naar roze achter je held.' },
+                    { id: 'au_meadow', name: 'Weide', r: 'common', price: 2400, desc: 'Fris groen, als een zonnig grasveld.' },
+                    { id: 'au_sea', name: 'Zeebries', r: 'common', price: 2600, desc: 'Koel blauw van een rustige zee.' },
+                    { id: 'au_dusk', name: 'Avondrood', r: 'rare', price: 7200, desc: 'De lucht vlak nadat de zon is ondergegaan.' },
+                    { id: 'au_candy', name: 'Snoepwolk', r: 'rare', price: 7800, desc: 'Roze en lila wolkjes die langzaam voorbijdrijven.' },
+                    { id: 'au_night', name: 'Sterrennacht', r: 'rare', price: 8500, desc: 'Een donkere hemel vol twinkelende sterren.' },
+                    { id: 'au_lava', name: 'Lavastroom', r: 'epic', price: 16000, desc: 'Gloeiende lava die langzaam langs je held stroomt.' },
+                    { id: 'au_crystal', name: 'Kristalgrot', r: 'epic', price: 18000, desc: 'Schitterende kristallen die zachtjes ronddraaien.' },
+                    { id: 'au_sunburst', name: 'Zonnestralen', r: 'legendary', price: 36000, desc: 'Gouden stralen die als een zon om je held draaien.' },
+                    { id: 'au_nebula', name: 'Sterrennevel', r: 'legendary', price: 40000, desc: 'Een kleurige nevel vol sterren, midden in de ruimte.' }
+                ] },
+                acc: { label: 'Accessoires', icon: '🎩', items: [
+                    { id: 'ac_star', name: 'Ster', r: 'common', price: 1800, emoji: '⭐', pos: 'co', desc: 'Een stralende ster voor je held.' },
+                    { id: 'ac_bow', name: 'Strik', r: 'common', price: 1900, emoji: '🎀', pos: 'tr', desc: 'Een vrolijke strik, schuin op het hoofd.' },
+                    { id: 'ac_cap', name: 'Pet', r: 'common', price: 2300, emoji: '🧢', pos: 'top', desc: 'Stoer en sportief, met de klep vooruit.' },
+                    { id: 'ac_flower', name: 'Bloem', r: 'rare', price: 6500, emoji: '🌸', pos: 'tl', desc: 'Een bloesem achter het oor.' },
+                    { id: 'ac_straw', name: 'Strohoed', r: 'rare', price: 7500, emoji: '👒', pos: 'top', desc: 'Perfect voor een zonnige dag vol sommen.' },
+                    { id: 'ac_hat', name: 'Hoge Hoed', r: 'rare', price: 8200, emoji: '🎩', pos: 'top', desc: 'Voor wie sommen uit zijn hoed tovert.' },
+                    { id: 'ac_medal', name: 'Gouden Medaille', r: 'epic', price: 14500, emoji: '🥇', pos: 'co', desc: 'Voor de winnaar van elke ronde.' },
+                    { id: 'ac_grad', name: 'Geleerdenhoed', r: 'epic', price: 15000, emoji: '🎓', pos: 'top', desc: 'Je bent officieel een tafelprofessor.' },
+                    { id: 'ac_orb', name: 'Kristallen Bol', r: 'epic', price: 17500, emoji: '🔮', pos: 'co', desc: 'Voorspelt je volgende goede antwoord.' },
+                    { id: 'ac_halo', name: 'Stralenkrans', r: 'legendary', price: 34000, pos: 'halo', desc: 'Een zachte gouden gloed boven je held.' },
+                    { id: 'ac_crown', name: 'Gouden Kroon', r: 'legendary', price: 38000, emoji: '👑', pos: 'top', cls: 'crown', desc: 'Alleen voor de koning of koningin van de tafels.' },
+                    { id: 'ac_gem', name: 'Diamant', r: 'legendary', price: 42000, emoji: '💎', pos: 'co', cls: 'gem', desc: 'Een flonkerende steen die het licht vangt.' }
                 ] },
                 name: { label: 'Namen', icon: '✨', items: [
                     { id: 'nm_coral', name: 'Koraal', r: 'common', price: 1800, desc: 'Je naam in warm koraalroze.' },
+                    { id: 'nm_candy', name: 'Snoep', r: 'common', price: 2000, desc: 'Pastelkleuren van roze naar blauw.' },
                     { id: 'nm_mint', name: 'Munt', r: 'common', price: 2200, desc: 'Je naam in koel muntgroen.' },
                     { id: 'nm_sunset', name: 'Zonsondergang', r: 'rare', price: 7000, desc: 'Kleuren die langzaam door je naam stromen.' },
+                    { id: 'nm_frost', name: 'IJskristal', r: 'rare', price: 7800, desc: 'Koud blauw met een glinsterende glans.' },
                     { id: 'nm_ocean', name: 'Oceaan', r: 'rare', price: 8500, desc: 'Een zachte golfbeweging in blauw.' },
-                    { id: 'nm_gold', name: 'Goudglans', r: 'epic', price: 19000, desc: 'Gepolijst goud met een glinstering.' },
-                    { id: 'nm_neon', name: 'Neonlicht', r: 'epic', price: 21000, desc: 'Een gloeiende, ademende neonletter.' },
-                    { id: 'nm_rainbow', name: 'Regenboog', r: 'legendary', price: 60000, desc: 'Een stromende regenboog met gloed.' },
-                    { id: 'nm_galaxy', name: 'Sterrenstelsel', r: 'legendary', price: 80000, desc: 'Je naam als een twinkelend sterrenstelsel.' }
+                    { id: 'nm_gold', name: 'Goudglans', r: 'epic', price: 15500, desc: 'Gepolijst goud met een glinstering.' },
+                    { id: 'nm_fire', name: 'Vuurletters', r: 'epic', price: 16500, desc: 'Vlammende letters die flikkeren.' },
+                    { id: 'nm_neon', name: 'Neonlicht', r: 'epic', price: 17000, desc: 'Een gloeiende, ademende neonletter.' },
+                    { id: 'nm_rainbow', name: 'Regenboog', r: 'legendary', price: 42000, desc: 'Een stromende regenboog met gloed.' },
+                    { id: 'nm_royal', name: 'Koninklijk', r: 'legendary', price: 46000, desc: 'Paars en goud, met een glans die langs je naam glijdt.' },
+                    { id: 'nm_galaxy', name: 'Sterrenstelsel', r: 'legendary', price: 56000, desc: 'Je naam als een twinkelend sterrenstelsel.' }
                 ] },
                 btn: { label: 'Knoppen', icon: '🎨', items: [
+                    { id: 'bt_lime', name: 'Limoen', r: 'common', price: 2000, desc: 'Startknop en tafeltegels in frisse limoengroen.' },
                     { id: 'bt_peach', name: 'Perzik', r: 'common', price: 2400, desc: 'Startknop en tafeltegels in zachte perzik.' },
+                    { id: 'bt_grape', name: 'Druif', r: 'common', price: 2600, desc: 'Diep, zacht paars voor je knoppen.' },
                     { id: 'bt_sea', name: 'Zeeglas', r: 'common', price: 2800, desc: 'Rustig blauwgroen, zoals zeeglas.' },
                     { id: 'bt_rose', name: 'Roze Wolk', r: 'rare', price: 7500, desc: 'Donzig roze voor je knoppen.' },
+                    { id: 'bt_cherry', name: 'Kersenrood', r: 'rare', price: 8000, desc: 'Sappig rood, als een rijpe kers.' },
                     { id: 'bt_mint', name: 'IJsmunt', r: 'rare', price: 9000, desc: 'Koel en fris muntgroen.' },
-                    { id: 'bt_gold', name: 'Gouden Uur', r: 'epic', price: 20000, desc: 'Goud dat zacht glanst.' },
-                    { id: 'bt_ember', name: 'Gloeiend Vuur', r: 'epic', price: 23000, desc: 'Knoppen als smeulende kolen.' },
-                    { id: 'bt_aurora', name: 'Aurora', r: 'legendary', price: 58000, desc: 'Kleuren die langzaam heen en weer zweven.' },
-                    { id: 'bt_rainbow', name: 'Regenboog', r: 'legendary', price: 75000, desc: 'Knoppen die door alle kleuren draaien.' }
+                    { id: 'bt_gold', name: 'Gouden Uur', r: 'epic', price: 16000, desc: 'Goud dat zacht glanst.' },
+                    { id: 'bt_neon', name: 'Neonpaars', r: 'epic', price: 17500, desc: 'Gloeiend paars dat zachtjes pulseert.' },
+                    { id: 'bt_ember', name: 'Gloeiend Vuur', r: 'epic', price: 18500, desc: 'Knoppen als smeulende kolen.' },
+                    { id: 'bt_aurora', name: 'Aurora', r: 'legendary', price: 40000, desc: 'Kleuren die langzaam heen en weer zweven.' },
+                    { id: 'bt_rainbow', name: 'Regenboog', r: 'legendary', price: 52000, desc: 'Knoppen die door alle kleuren draaien.' }
                 ] }
             };
             const ITEM = {};
@@ -8449,7 +8711,7 @@
             function loadCos(id) {
                 const d = readJSON(`tafels_${id}_cos`, null) || {};
                 const owned = Array.isArray(d.owned) ? d.owned.filter((x) => ITEM[x]) : [];
-                const eq = { avatar: null, frame: null, name: null, btn: null };
+                const eq = { avatar: null, frame: null, aura: null, acc: null, name: null, btn: null };
                 Object.keys(eq).forEach((k) => { if (d.eq && owned.includes(d.eq[k]) && ITEM[d.eq[k]].cat === k) eq[k] = d.eq[k]; });
                 return { owned, eq, spent: Math.max(0, Number(d.spent) || 0) };
             }
@@ -8463,11 +8725,31 @@
             }
             const walletFor = (id) => Math.max(0, lifetimeXP(id) - loadCos(id).spent);
 
+            // De held (avatar) wordt overal hetzelfde opgebouwd: aura erachter, het dier, en het accessoire erbovenop
+            function accHTML(id) {
+                const a = id && ITEM[id];
+                if (!a) return '';
+                if (a.pos === 'halo') return '<i class="av-acc halo"></i>';
+                return `<i class="av-acc ${a.pos}${a.cls ? ` ${a.cls}` : ''}">${a.emoji}</i>`;
+            }
+            function avInner(emoji, aura, acc) {
+                return `${aura ? '<b class="av-bg"></b>' : ''}<i class="av-e">${emoji}</i>${accHTML(acc)}`;
+            }
+            function avAttrs(frame, aura) {
+                return `${frame ? ` data-frame="${frame}"` : ''}${aura ? ` data-aura="${aura}"` : ''}`;
+            }
+            function setAv(el, v) {
+                el.innerHTML = avInner(v.emoji, v.aura, v.acc);
+                [['data-frame', v.frame], ['data-aura', v.aura]].forEach(([k, val]) => { if (val) el.setAttribute(k, val); else el.removeAttribute(k); });
+            }
+
             function cosView(pr) {
                 const c = loadCos(pr.id);
                 return {
                     emoji: c.eq.avatar ? ITEM[c.eq.avatar].emoji : pr.avatar,
                     frame: c.eq.frame,
+                    aura: c.eq.aura,
+                    acc: c.eq.acc,
                     nameCls: c.eq.name ? `nm-fx ${c.eq.name}` : '',
                     btn: c.eq.btn
                 };
@@ -8476,54 +8758,97 @@
             function applyHeroCosmetics(pr) {
                 const av = document.getElementById('hp-avatar');
                 const nm = document.getElementById('hp-name');
-                const v = pr ? cosView(pr) : { emoji: '🦊', frame: null, nameCls: '', btn: null };
-                av.innerHTML = `<i class="av-e">${v.emoji}</i>`;
-                if (v.frame) av.setAttribute('data-frame', v.frame); else av.removeAttribute('data-frame');
+                const v = pr ? cosView(pr) : { emoji: '🦊', frame: null, aura: null, acc: null, nameCls: '', btn: null };
+                setAv(av, v);
                 nm.className = `hp-name ${v.nameCls}`.trim();
                 nm.textContent = pr ? pr.name : 'Speler';
                 if (v.btn) document.body.setAttribute('data-btn', v.btn); else document.body.removeAttribute('data-btn');
             }
 
-            const mk = { id: null, tab: 'avatar', sel: null, confirm: false, timer: null };
+            const mk = { id: null, tab: 'avatar', sel: null, confirm: false, timer: null, shown: null, tok: 0 };
             const mkSheetEl = document.getElementById('mk-sheet');
             const mkGrid = document.getElementById('mk-grid');
             const mkTabs = document.getElementById('mk-tabs');
+            const mkScroll = document.getElementById('mk-scroll');
+            mkTabs.innerHTML = Object.entries(SHOP).map(([k, c]) => `<button type="button" class="mk-tab" role="tab" data-tab="${k}"><span class="mk-ti" aria-hidden="true">${c.icon}</span>${c.label}</button>`).join('');
 
             function mkProfile() { return profilesData.list.find((p) => p.id === mk.id) || { id: mk.id, name: 'Speler', avatar: '🦊' }; }
 
-            function previewHTML(it, pr, cos) {
-                const eqEmoji = cos.eq.avatar ? ITEM[cos.eq.avatar].emoji : pr.avatar;
-                if (it.cat === 'avatar') {
-                    const fr = cos.eq.frame ? ` data-frame="${cos.eq.frame}"` : '';
-                    return `<span class="av mk-av"${fr}><i class="av-e">${it.emoji}</i></span>`;
-                }
-                if (it.cat === 'frame') return `<span class="av mk-av" data-frame="${it.id}"><i class="av-e">${eqEmoji}</i></span>`;
+            // Het saldo telt rustig af of op, zodat je ziet wat een aankoop kost
+            function mkSetWallet(v, animate) {
+                const el = document.getElementById('mk-xp');
+                const from = mk.shown === null ? v : mk.shown;
+                mk.shown = v;
+                const tok = ++mk.tok;
+                if (!animate || from === v) { el.textContent = fmtXP(v); return; }
+                const start = performance.now();
+                const ms = 850;
+                const step = (now) => {
+                    if (tok !== mk.tok) return;
+                    const p = Math.min(1, (now - start) / ms);
+                    const e = 1 - Math.pow(1 - p, 3);
+                    el.textContent = fmtXP(Math.round(from + (v - from) * e));
+                    if (p < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+                if (v < from) flashEl(document.getElementById('mk-wallet'), 'spend', 900);
+            }
+
+            function previewHTML(it, pr, cos, still) {
+                const eq = cos.eq;
+                const emoji = eq.avatar ? ITEM[eq.avatar].emoji : pr.avatar;
+                const av = (o) => `<span class="av mk-av${still ? ' still' : ''}"${avAttrs(o.frame, o.aura)}>${avInner(o.emoji, o.aura, o.acc)}</span>`;
+                if (it.cat === 'avatar') return av({ emoji: it.emoji, frame: eq.frame, aura: eq.aura, acc: eq.acc });
+                if (it.cat === 'frame') return av({ emoji, frame: it.id, aura: eq.aura, acc: eq.acc });
+                if (it.cat === 'aura') return av({ emoji, frame: eq.frame, aura: it.id, acc: eq.acc });
+                if (it.cat === 'acc') return av({ emoji, frame: eq.frame, aura: eq.aura, acc: it.id });
                 if (it.cat === 'name') return `<span class="mk-nm nm-fx ${it.id}">${escapeHtml(pr.name)}</span>`;
                 return `<span class="mk-btnprev" data-btn="${it.id}"><span class="btn-start mk-sample"><span class="bs-main">Start</span></span><span class="table-btn selected mk-tile">7</span></span>`;
             }
 
-            function mkRender() {
+            function mkRender(animWallet) {
                 const pr = mkProfile();
                 const cos = loadCos(mk.id);
                 const wallet = walletFor(mk.id);
-                document.getElementById('mk-xp').textContent = fmtXP(wallet);
-                mkTabs.innerHTML = Object.entries(SHOP).map(([k, c]) => `<button type="button" class="mk-tab${k === mk.tab ? ' on' : ''}" role="tab" aria-selected="${k === mk.tab}" data-tab="${k}"><span class="mk-ti" aria-hidden="true">${c.icon}</span>${c.label}</button>`).join('');
-                const items = SHOP[mk.tab].items.slice().sort((a, b) => TIER[a.r] - TIER[b.r] || a.price - b.price);
-                mkGrid.innerHTML = items.map((it) => {
+                mkSetWallet(wallet, !!animWallet);
+                mkTabs.querySelectorAll('.mk-tab').forEach((b) => {
+                    const on = b.dataset.tab === mk.tab;
+                    b.classList.toggle('on', on);
+                    b.setAttribute('aria-selected', on ? 'true' : 'false');
+                });
+                const cat = SHOP[mk.tab];
+                const items = cat.items.slice().sort((a, b) => TIER[a.r] - TIER[b.r] || a.price - b.price);
+                const have = items.filter((it) => cos.owned.includes(it.id)).length;
+                document.getElementById('mk-cat-name').textContent = cat.label;
+                document.getElementById('mk-cat-count').textContent = `${have}/${items.length}`;
+                document.getElementById('mk-cat-bar').style.setProperty('--p', `${Math.round((have / items.length) * 100)}%`);
+                mkGrid.innerHTML = items.map((it, i) => {
                     const owned = cos.owned.includes(it.id);
                     const eq = cos.eq[it.cat] === it.id;
                     const poor = !owned && wallet < it.price;
-                    const foot = eq ? '★ In gebruik' : (owned ? '✓ Van jou' : `🪙 ${fmtXP(it.price)}`);
-                    return `<button type="button" class="mk-card r-${it.r}${owned ? ' owned' : ''}${eq ? ' equipped' : ''}${poor ? ' poor' : ''}" data-id="${it.id}"><span class="mk-rar">${RARITIES[it.r]}</span><span class="mk-prev">${previewHTML(it, pr, cos)}</span><span class="mk-card-name">${it.name}</span><span class="mk-card-foot">${foot}</span></button>`;
+                    const pct = Math.max(4, Math.min(100, Math.round((wallet / it.price) * 100)));
+                    const foot = eq ? '<i class="mk-ok">★</i>In gebruik' : (owned ? '<i class="mk-ok">✓</i>Van jou' : `<i class="mk-coin sm" aria-hidden="true"></i>${fmtXP(it.price)}`);
+                    const label = `${it.name}, ${RARITIES[it.r]}, ${eq ? 'in gebruik' : (owned ? 'van jou' : `${fmtXP(it.price)} XP`)}`;
+                    return `<button type="button" class="mk-card r-${it.r}${owned ? ' owned' : ''}${eq ? ' equipped' : ''}${poor ? ' poor' : ''}" data-id="${it.id}" style="--i:${i}" aria-label="${label}"><span class="mk-rar"><i class="mk-gem"></i>${RARITIES[it.r]}</span><span class="mk-stage"><span class="mk-prev">${previewHTML(it, pr, cos, it.cat === 'avatar')}</span></span><span class="mk-card-name">${it.name}</span><span class="mk-card-foot">${foot}${poor ? `<b class="mk-prog" style="--p:${pct}%"></b>` : ''}</span></button>`;
                 }).join('');
             }
 
+            function mkScrollTabIntoView() {
+                const on = mkTabs.querySelector('.mk-tab.on');
+                if (!on) return;
+                const left = on.offsetLeft - (mkTabs.clientWidth - on.offsetWidth) / 2;
+                mkTabs.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+            }
+
             function openMarket(id, tab) {
-                mk.id = id; mk.tab = SHOP[tab] ? tab : 'avatar'; mk.sel = null; mk.confirm = false;
+                mk.id = id; mk.tab = SHOP[tab] ? tab : 'avatar'; mk.sel = null; mk.confirm = false; mk.shown = null;
                 closeSheet();
-                mkRender();
+                mkRender(false);
+                mkScroll.scrollTop = 0;
+                mkTabs.scrollLeft = 0;
                 audio.playTap();
                 showScreen('market');
+                flashEl(mkGrid, 'in', 1200);
                 audio.playMarketChime();
             }
 
@@ -8535,10 +8860,11 @@
                 mk.sel = null;
             }
 
-            function openSheet(id) {
+            function openSheet(id, fresh) {
                 const it = ITEM[id];
                 if (!it) return;
                 clearTimeout(mk.timer);
+                const again = !mkSheetEl.classList.contains('hidden') && mk.sel === id;
                 mk.sel = id;
                 const pr = mkProfile();
                 const cos = loadCos(mk.id);
@@ -8546,32 +8872,61 @@
                 const owned = cos.owned.includes(id);
                 const eq = cos.eq[it.cat] === id;
                 let btns;
+                let info;
                 if (!owned) {
                     const short = it.price - wallet;
+                    const pct = Math.max(3, Math.min(100, Math.round((wallet / it.price) * 100)));
+                    info = `<div class="mk-p-money"><div class="mk-p-line"><span class="mk-p-price"><i class="mk-coin" aria-hidden="true"></i>${fmtXP(it.price)}</span><span>Jouw saldo <b>${fmtXP(wallet)}</b></span></div>${short > 0
+                        ? `<div class="mk-p-bar"><i style="--p:${pct}%"></i></div><div class="mk-p-line"><span>Nog <b>${fmtXP(short)} XP</b> te gaan</span><span>${pct}%</span></div>`
+                        : `<div class="mk-p-line"><span>Saldo na aankoop</span><b>${fmtXP(wallet - it.price)} XP</b></div>`}</div>`;
                     if (short > 0) btns = `<button type="button" class="mk-b" disabled>Nog ${fmtXP(short)} XP nodig</button>`;
                     else if (mk.confirm) btns = `<button type="button" class="mk-b sure" data-do="buy">Zeker weten? Koop voor ${fmtXP(it.price)} XP</button>`;
                     else btns = `<button type="button" class="mk-b" data-do="buy">Koop voor ${fmtXP(it.price)} XP</button>`;
                 } else {
-                    btns = eq ? `<button type="button" class="mk-b" data-do="unequip">Uitdoen</button>` : `<button type="button" class="mk-b" data-do="equip">Gebruiken</button>`;
+                    info = eq ? `<span class="mk-p-state eq${fresh ? ' fresh' : ''}">★ In gebruik</span>` : `<span class="mk-p-state${fresh ? ' fresh' : ''}">✓ Van jou</span>`;
+                    btns = eq ? '<button type="button" class="mk-b ghost" data-do="unequip">Uitdoen</button>' : '<button type="button" class="mk-b use" data-do="equip">Gebruiken</button>';
                 }
-                mkSheetEl.innerHTML = `<div class="mk-panel r-${it.r}"><span class="mk-p-rar">${RARITIES[it.r]} · ${SHOP[it.cat].label}</span><span class="mk-prev">${previewHTML(it, pr, cos)}</span><span class="mk-p-name">${it.name}</span><span class="mk-p-desc">${it.desc}</span><div class="mk-p-btns">${btns}<button type="button" class="mk-b ghost" data-do="close">Sluiten</button></div></div>`;
+                mkSheetEl.setAttribute('aria-label', it.name);
+                mkSheetEl.innerHTML = `<div class="mk-panel r-${it.r}${again || fresh ? ' still' : ''}"><button type="button" class="mk-x" data-do="close" aria-label="Sluiten">✕</button><span class="mk-p-rar"><i class="mk-gem"></i>${RARITIES[it.r]} · ${SHOP[it.cat].label}</span><span class="mk-p-stage"><span class="mk-prev">${previewHTML(it, pr, cos, false)}</span></span><span class="mk-p-name">${it.name}</span><span class="mk-p-desc">${it.desc}</span><div class="mk-p-info">${info}</div><div class="mk-p-btns">${btns}</div></div>`;
                 mkSheetEl.classList.remove('hidden');
             }
 
-            function sparkle(r) {
-                const panel = mkSheetEl.querySelector('.mk-panel');
-                if (!panel) return;
-                const n = 8 + TIER[r] * 6;
-                for (let i = 0; i < n; i++) {
-                    const sp = document.createElement('i');
-                    sp.className = 'mk-spark';
-                    sp.textContent = ['✦', '✧', '·'][i % 3];
-                    const a = Math.random() * Math.PI * 2;
-                    const d = 50 + Math.random() * 90;
-                    sp.style.cssText = `left:50%;top:70px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 20}px;animation-delay:${Math.random() * 0.15}s`;
-                    panel.appendChild(sp);
-                    setTimeout(() => sp.remove(), 1700);
+            // Feestje op het podium van het detailvenster: ringen, flits, gouden munten en confetti (meer naarmate het zeldzamer is)
+            function mkCelebrate(it, bought) {
+                const stage = mkSheetEl.querySelector('.mk-p-stage');
+                if (!stage) return;
+                const t = TIER[it.r];
+                const col = ['#86efac', '#7dd3fc', '#d8b4fe', '#fde047'][t];
+                if (!bought) {
+                    flashEl(stage, 'eq-pop', 520);
+                } else {
+                    flashEl(stage, 'bought', 1100);
+                    const flash = document.createElement('i');
+                    flash.className = 'mk-flash';
+                    stage.appendChild(flash);
+                    setTimeout(() => flash.remove(), 800);
+                    for (let k = 0; k < 1 + Math.min(2, t); k++) {
+                        const ring = document.createElement('i');
+                        ring.className = 'mk-ring';
+                        ring.style.animationDelay = `${k * 0.16}s`;
+                        stage.appendChild(ring);
+                        setTimeout(() => ring.remove(), 1400 + k * 160);
+                    }
                 }
+                const r = stage.getBoundingClientRect();
+                const x = r.left + r.width / 2;
+                const y = r.top + r.height / 2;
+                if (!bought) { fx.spawnSparkles(x, y, 8, null, 0.8); return; }
+                fx.spawnShockwave(x, y, col, 120 + t * 35);
+                fx.spawnSparkles(x, y, 10 + t * 6, null, 1);
+                fx.spawnCoinFountain(x, y, 8 + t * 6, 0.8);
+                if (t >= 2) fx.spawnConfetti(x, y - 10, 22 + t * 10);
+                if (t >= 3) {
+                    fx.spawnFirework(x, y - 90);
+                    setTimeout(() => fx.spawnFirework(x - 100, y - 40), 240);
+                    setTimeout(() => fx.spawnFirework(x + 100, y - 55), 420);
+                }
+                fx.spawnFloatingText(x, y - 74, t >= 3 ? '✨ Legendarisch!' : 'Gekocht!', col, 1.2);
             }
 
             function mkDo(act) {
@@ -8596,21 +8951,24 @@
                     cos.eq[it.cat] = it.id;
                     saveCos(mk.id, cos);
                     audio.playBuy(TIER[it.r]);
-                    openSheet(it.id);
-                    sparkle(it.r);
+                    openSheet(it.id, true);
+                    mkRender(true);
+                    mkCelebrate(it, true);
                 } else if (act === 'equip') {
                     if (!cos.owned.includes(it.id)) return;
                     cos.eq[it.cat] = it.id;
                     saveCos(mk.id, cos);
                     audio.playTap();
                     openSheet(it.id);
+                    mkRender(false);
+                    mkCelebrate(it, false);
                 } else if (act === 'unequip') {
                     cos.eq[it.cat] = null;
                     saveCos(mk.id, cos);
                     audio.playTap();
                     openSheet(it.id);
+                    mkRender(false);
                 }
-                mkRender();
                 if (mk.id === state.profileId) applyHeroCosmetics(mkProfile());
             }
 
@@ -8619,8 +8977,10 @@
                 if (!b || b.dataset.tab === mk.tab) return;
                 mk.tab = b.dataset.tab;
                 audio.playTap();
-                mkRender();
-                document.querySelector('.mk-scroll').scrollTop = 0;
+                mkRender(false);
+                mkScroll.scrollTop = 0;
+                flashEl(mkGrid, 'in', 1200);
+                mkScrollTabIntoView();
             });
             mkGrid.addEventListener('click', (e) => {
                 const b = e.target.closest('[data-id]');
@@ -8636,8 +8996,9 @@
             });
             document.getElementById('mk-back').addEventListener('click', () => { audio.playTap(); closeSheet(); showScreen('profile'); });
 
+
             // ================================================================
-            // PROFIELPAGINA: grote held, upgrades, statistieken en de weg naar de markt
+            // PROFIELPAGINA: grote held, upgrades, statistieken en de weg naar de puntenwinkel
             // ================================================================
             const ppEl = {
                 av: document.getElementById('pp-av'),
@@ -8677,8 +9038,7 @@
                 const pr = profilesData.list.find((p) => p.id === state.profileId);
                 if (!pr) return;
                 const v = cosView(pr);
-                ppEl.av.innerHTML = `<i class="av-e">${v.emoji}</i>`;
-                if (v.frame) ppEl.av.setAttribute('data-frame', v.frame); else ppEl.av.removeAttribute('data-frame');
+                setAv(ppEl.av, v);
                 ppEl.name.className = `pp-name ${v.nameCls}`.trim();
                 ppEl.name.textContent = pr.name;
                 const need = xpNeededForLevel(state.level);
@@ -9339,7 +9699,7 @@
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '31';
+            const APP_VERSION = '32';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
