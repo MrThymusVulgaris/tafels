@@ -8107,8 +8107,8 @@
             // Endgame (alle 36 sterren): packs via gespeelde XP en via snelle, goede rondes
             const BX_STARS_MAX = 36;
             const BX_ENDGAME_XP = 10000;   // XP uit rondes per extra pack
-            const BX_FAST_SECS = 60;       // snelle ronde: sneller dan dit (zelfde grens als Lichtsnelheid)
-            const BX_FAST_PACKS = [[40, 3], [50, 2], [60, 1]];   // [sneller dan (s), aantal packs]
+            const BX_FAST_SECS = 50;       // snelle ronde: sneller dan dit (zelfde grens als Komeetvaart)
+            const BX_FAST_PACKS = [[40, 2], [50, 1]];   // [sneller dan (s), aantal packs]
             const bxFastPacks = (secs) => { const t = BX_FAST_PACKS.find((x) => secs < x[0]); return t ? t[1] : 0; };
             const BX_FAST_MIN = 18;        // en minstens zoveel goed
             const BX_FAST_TABLES = 6;      // en minstens zoveel tafels gekozen (of een slimme ronde)
@@ -8641,7 +8641,7 @@
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '25';
+            const APP_VERSION = '26';
             document.getElementById('pf-ver').textContent = `v${APP_VERSION}`;
             function syncSettingsUI() {
                 setSw('st-music-on', audio.musicEnabled);
