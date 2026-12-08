@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Tafels Oefenen</title>
-    <meta name="description" content="Oefen de tafels van 1 t/m 12 met XP, streaks, sterren en een schatkist.">
+    <meta name="description" content="Oefen de tafels van 1 t/m 12 met XP, reeksen, sterren en een schatkist.">
     <meta name="theme-color" content="#1e1b4b">
     <meta name="color-scheme" content="light">
     <link rel="manifest" href="manifest.webmanifest">
@@ -2612,35 +2612,41 @@
         }
         @keyframes bxNewShine { 0% { left: -60%; } 55%, 100% { left: 130%; } }
         .bxo-slots .bx-card.is-new { animation: bxEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), bxNewGlow 1.7s ease-in-out 0.4s infinite; }
-        /* gouden stralen achter de grote kaart bij het onthullen */
-        .bxo-big::before { content: ''; position: absolute; inset: -42% -85%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.5s ease; background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.5) 0 7deg, rgba(253, 224, 71, 0) 7deg 18deg); -webkit-mask-image: radial-gradient(circle, #000 12%, transparent 62%); mask-image: radial-gradient(circle, #000 12%, transparent 62%); animation: bxRays 12s linear infinite; }
-        .bxo-big.new::before { opacity: 0.85; }
+        /* stralen achter de grote kaart: kleur van de zeldzaamheid (::before) en goud voor NIEUW (::after, draait tegengesteld) */
+        .bxo-big::before, .bxo-big::after, .bxv-card::before { content: ''; position: absolute; inset: -42% -85%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.5s ease; -webkit-mask-image: radial-gradient(circle, #000 12%, transparent 62%); mask-image: radial-gradient(circle, #000 12%, transparent 62%); }
+        .bxo-big::before, .bxv-card::before { background: repeating-conic-gradient(from 0deg, var(--rc) 0 6deg, transparent 6deg 16deg); animation: bxRays 16s linear infinite; }
+        .bxo-big::after { background: repeating-conic-gradient(from 8deg, rgba(253, 224, 71, 0.5) 0 7deg, rgba(253, 224, 71, 0) 7deg 18deg); animation: bxRaysRev 12s linear infinite; }
+        .bxo-big.flipped.r-rare::before, .bxv-card.r-rare::before { opacity: 0.3; }
+        .bxo-big.flipped.r-epic::before, .bxv-card.r-epic::before { opacity: 0.5; animation-duration: 10s; }
+        .bxo-big.flipped.r-legend::before, .bxv-card.r-legend::before { opacity: 0.75; animation-duration: 6s; }
+        .bxo-big.new::after { opacity: 0.85; }
         @keyframes bxRays { to { transform: rotate(360deg); } }
+        @keyframes bxRaysRev { to { transform: rotate(-360deg); } }
         body.no-motion .bx-card.is-new, body.no-motion .bxo-front .bx-card.is-new, body.no-motion .bxo-slots .bx-card.is-new { animation: none !important; box-shadow: 0 0 0 2px #fde047, 0 0 14px 2px rgba(253, 224, 71, 0.8) !important; }
-        body.no-motion .bx-new, body.no-motion .bx-new::after, body.no-motion .bxo-big::before { animation: none !important; }
+        body.no-motion .bx-new, body.no-motion .bx-new::after, body.no-motion .bxo-big::before, body.no-motion .bxo-big::after, body.no-motion .bxv-card::before { animation: none !important; }
         body.no-motion .bxo-front .bx-new, body.no-motion .bx-card.big .bx-new { opacity: 1; transform: translateX(-50%) rotate(-4deg); }
         @keyframes bxShine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
         .bx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
         .bx-scroll { overflow-y: auto; min-height: 0; flex: 1; padding: 4px 2px; overscroll-behavior: contain; align-content: start; grid-auto-rows: max-content; }
         .bx-scroll .bx-card { flex-shrink: 0; }
 
-        .bx-pack { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 120px; height: 168px; border-radius: 14px; border: 3px solid #fde68a; background: linear-gradient(145deg, #7c3aed, #2563eb 55%, #db2777); box-shadow: 0 0 26px rgba(168, 85, 247, 0.7), inset 0 0 20px rgba(255, 255, 255, 0.25); color: #fff; overflow: hidden; flex-shrink: 0; }
+        .bx-pack { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 120px; height: 168px; border-radius: 14px; border: 3px solid #fde68a; background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, 0.5) 50%, transparent 64%) 150% 0 / 280% 100% no-repeat, linear-gradient(145deg, #7c3aed, #2563eb 55%, #db2777); box-shadow: 0 0 26px rgba(168, 85, 247, 0.7), inset 0 0 20px rgba(255, 255, 255, 0.25); color: #fff; overflow: hidden; flex-shrink: 0; animation: bxShine 3.4s linear infinite; }
         .bx-pack::before, .bx-pack::after { content: ''; position: absolute; left: 0; right: 0; height: 12px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0 4px, rgba(255, 255, 255, 0.12) 4px 8px); }
         .bx-pack::before { top: 0; }
         .bx-pack::after { bottom: 0; }
-        .bx-pack .bxp-ico { font-size: 3rem; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.4)); }
+        .bx-pack .bxp-ico { font-size: 3rem; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.4)); animation: bxTwinkle 1.8s ease-in-out infinite; }
         .bx-pack .bxp-txt { font-size: 0.8rem; font-weight: 900; letter-spacing: 0.18em; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4); }
         .bx-pack .bxp-num { font-size: 0.68rem; font-weight: 800; color: #fde68a; }
-        .bx-pack.sm { width: 74px; height: 104px; border-width: 2px; }
+        .bx-pack.sm { width: 74px; height: 104px; border-width: 2px; animation: bxFloatSm 3s ease-in-out infinite, bxShine 3.6s linear infinite; }
         .bx-pack.sm .bxp-ico { font-size: 2rem; }
         .bx-pack.sm .bxp-txt { font-size: 0.5rem; }
         .bx-pack.big { width: min(46vw, 170px); height: min(64vw, 238px); max-height: 100%; }
         .bx-pack.big .bxp-ico { font-size: 4.2rem; }
         .bx-pack.big .bxp-txt { font-size: 1rem; }
-        .bx-pack.big:not(.tearing) { animation: bxFloat 2.4s ease-in-out infinite; }
+        .bx-pack.big:not(.tearing) { animation: bxFloat 2.4s ease-in-out infinite, bxShine 3.2s linear infinite, bxPackGlow 2s ease-in-out infinite; }
         @keyframes bxFloat { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-8px) rotate(1.5deg); } }
-        .bx-pack.tearing { animation: bxTear 0.85s ease-in forwards; }
-        @keyframes bxTear { 0% { transform: translate(0, 0) scale(1); } 10% { transform: translate(-4px, 2px) rotate(-3deg); } 20% { transform: translate(5px, -2px) rotate(3deg); } 30% { transform: translate(-6px, 3px) rotate(-4deg) scale(1.04); } 40% { transform: translate(6px, -3px) rotate(4deg) scale(1.06); } 55% { transform: translate(-7px, 3px) rotate(-5deg) scale(1.1); } 70% { transform: translate(7px, -3px) rotate(5deg) scale(1.14); filter: brightness(1.5); } 85% { transform: scale(1.22); filter: brightness(2.2); } 100% { transform: scale(1.4); filter: brightness(4); opacity: 0; } }
+        .bx-pack.tearing { animation: bxTear 0.85s ease-in forwards, bxShine 0.55s linear infinite; }
+        @keyframes bxTear { 0% { transform: translate(0, 0) scale(1); } 10% { transform: translate(-4px, 2px) rotate(-3deg); } 20% { transform: translate(5px, -2px) rotate(3deg); } 30% { transform: translate(-6px, 3px) rotate(-4deg) scale(1.04); } 40% { transform: translate(6px, -3px) rotate(4deg) scale(1.06); } 55% { transform: translate(-7px, 3px) rotate(-5deg) scale(1.1); } 70% { transform: translate(7px, -3px) rotate(5deg) scale(1.14); filter: brightness(1.5); box-shadow: 0 0 44px 8px rgba(253, 224, 71, 0.8), inset 0 0 20px rgba(255, 255, 255, 0.4); } 85% { transform: scale(1.22); filter: brightness(2.2); box-shadow: 0 0 70px 18px rgba(255, 247, 194, 0.95), inset 0 0 30px rgba(255, 255, 255, 0.7); } 100% { transform: scale(1.4); filter: brightness(4); opacity: 0; box-shadow: 0 0 100px 36px #fff; } }
 
         .bx-btn { min-height: 46px; padding: 0 18px; border-radius: 999px; font-weight: 900; font-size: 1rem; }
         .bx-btn.go { color: #052e16; background: linear-gradient(180deg, #86efac, #22c55e); border: 2px solid #dcfce7; box-shadow: 0 4px 0 #15803d; }
@@ -2717,7 +2723,106 @@
         .bxo.done .bxo-slots .bx-ico { grid-area: ico; font-size: 2.2rem; text-align: center; }
         .bxo.done .bxo-slots .bx-name { grid-area: name; font-size: 0.95rem; }
         .bxo.done .bxo-slots .bx-text { grid-area: text; display: block; font-size: 0.72rem; }
-        .bxo.done .bxo-slots .bx-rar { grid-area: rar; }
+        .bxo.done .bxo-slots .bx-rar { grid-area: rar; justify-self: start; }
+
+        /* ----- BOOSTER-ANIMATIES: pakje, onthulling per zeldzaamheid, lijst en verzameling ----- */
+        @keyframes bxTwinkle { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.16) rotate(9deg); } }
+        @keyframes bxFloatSm { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-4px) rotate(1.5deg); } }
+        @keyframes bxPackGlow {
+            0%, 100% { box-shadow: 0 0 26px rgba(168, 85, 247, 0.7), inset 0 0 20px rgba(255, 255, 255, 0.25); }
+            50% { box-shadow: 0 0 48px 8px rgba(244, 114, 182, 0.85), inset 0 0 28px rgba(255, 255, 255, 0.4); }
+        }
+        /* gloed en draaiende stralen achter het pakje; bij het openscheuren schiet alles op */
+        .bxo-aura { --aw: min(125vw, 560px); position: absolute; left: 50%; top: 50%; width: var(--aw); height: var(--aw); margin: calc(var(--aw) / -2) 0 0 calc(var(--aw) / -2); pointer-events: none; }
+        .bxo-aura::before { content: ''; position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.42) 0 6deg, transparent 6deg 18deg); -webkit-mask-image: radial-gradient(circle, #000 8%, transparent 64%); mask-image: radial-gradient(circle, #000 8%, transparent 64%); animation: bxSpin 14s linear infinite; }
+        .bxo-aura::after { content: ''; position: absolute; inset: 18%; border-radius: 50%; background: radial-gradient(circle, rgba(244, 114, 182, 0.55), rgba(124, 58, 237, 0.3) 45%, transparent 70%); animation: bxAuraPulse 2.2s ease-in-out infinite; }
+        .bxo-aura.tearing::before { animation-duration: 1.2s; }
+        .bxo-aura.tearing::after { animation: bxAuraBlast 0.85s ease-in forwards; }
+        @keyframes bxAuraPulse { 0%, 100% { transform: scale(0.9); opacity: 0.7; } 50% { transform: scale(1.1); opacity: 1; } }
+        @keyframes bxAuraBlast { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(2.2); opacity: 1; filter: brightness(2.2); } }
+        .bxo-hint:not(:empty) { animation: bxHintPulse 1.6s ease-in-out infinite; }
+        @keyframes bxHintPulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+        /* kaartachterkant: glans, draaiende ster en bij epic/legendarisch een gloed die het spannend maakt */
+        .bxo-big { --bk: rgba(168, 85, 247, 0.8); }
+        .bxo-big.r-epic { --bk: rgba(192, 132, 252, 0.95); }
+        .bxo-big.r-legend { --bk: rgba(251, 191, 36, 0.95); }
+        .bxo-back { overflow: hidden; }
+        .bxo-back::before { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, 0.5) 50%, transparent 64%) 150% 0 / 280% 100% no-repeat; animation: bxShine 2.4s linear infinite; }
+        .bxo-back span { position: relative; display: inline-block; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.4)); animation: bxTwinkle 1.5s ease-in-out infinite; }
+        .bxo-big:not(.flipped) .bxo-back { animation: bxBackPulse 1.6s ease-in-out infinite; }
+        @keyframes bxBackPulse { 0%, 100% { box-shadow: 0 0 24px 0 var(--bk); } 50% { box-shadow: 0 0 48px 10px var(--bk); } }
+
+        /* onthulling: landing, pulserende gloed per zeldzaamheid, label met pop en glans, sprankels */
+        .bxo-big.flipped .bxo-front { animation: bxLand 0.5s ease-out 0.42s; }
+        .bxo-big.flipped.r-common .bxo-front { animation-name: bxLandSm; }
+        @keyframes bxLand { 0%, 100% { transform: rotateY(180deg) scale(1); } 40% { transform: rotateY(180deg) scale(1.1); } }
+        @keyframes bxLandSm { 0%, 100% { transform: rotateY(180deg) scale(1); } 40% { transform: rotateY(180deg) scale(1.04); } }
+        .bxo-big.flipped.r-rare .bxo-front .bx-card:not(.is-new) { animation: bxGlowRev 2.2s ease-in-out 0.9s infinite; }
+        .bxo-big.flipped.r-epic .bxo-front .bx-card:not(.is-new) { animation: bxGlowRev 1.8s ease-in-out 0.9s infinite; }
+        .bxo-big.flipped.r-legend .bxo-front .bx-card:not(.is-new) { animation: bxGlowRev 1.4s ease-in-out 0.9s infinite; }
+        @keyframes bxGlowRev { 0%, 100% { box-shadow: 0 0 36px 4px var(--rg); } 50% { box-shadow: 0 0 62px 12px var(--rg); } }
+        .bxo-big.flipped .bxo-front .bx-rar { animation: bxRarPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s backwards; }
+        @keyframes bxRarPop { from { transform: scale(0) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+        .r-rare .bx-rar, .r-epic .bx-rar, .r-legend .bx-rar { position: relative; overflow: hidden; }
+        .bxo-front .bx-rar::after, .bx-card.big .bx-rar::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: bxNewShine 2.4s ease-in-out 1.2s infinite; }
+        .r-common .bx-rar::after { display: none; }
+        .bx-spark { position: absolute; left: 50%; top: 50%; z-index: 6; width: var(--s, 12px); height: var(--s, 12px); margin: calc(var(--s, 12px) / -2) 0 0 calc(var(--s, 12px) / -2); background: var(--c, #fff); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); pointer-events: none; opacity: 0; animation: bxSpark var(--t, 1.1s) ease-out var(--w, 0s) forwards; }
+        @keyframes bxSpark {
+            0% { transform: translate(0, 0) scale(0) rotate(0deg); opacity: 0; }
+            15% { transform: translate(calc(var(--x) * 0.25), calc(var(--y) * 0.25)) scale(1.1) rotate(40deg); opacity: 1; }
+            100% { transform: translate(var(--x), calc(var(--y) + 34px)) scale(0.15) rotate(200deg); opacity: 0; }
+        }
+
+        /* eindlijst: titel met pop, kaarten schuiven na elkaar binnen, zeldzame kaarten gloeien, knoppen komen omhoog */
+        .bxo.done .bxo-title { animation: bxTitlePop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes bxTitlePop { from { transform: scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
+        .bxo.done .bxo-slots .bx-card { animation: bxListIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards; }
+        .bxo.done .bxo-slots .bx-card:nth-child(2) { --d: 0.16s; }
+        .bxo.done .bxo-slots .bx-card:nth-child(3) { --d: 0.32s; }
+        .bxo.done .bxo-slots .bx-card.is-new { animation: bxListIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards, bxNewGlow 1.7s ease-in-out calc(var(--d, 0s) + 0.5s) infinite; }
+        .bxo.done .bxo-slots .bx-card.r-rare:not(.is-new), .bxo.done .bxo-slots .bx-card.r-epic:not(.is-new), .bxo.done .bxo-slots .bx-card.r-legend:not(.is-new) { animation: bxListIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards, bxGlowRow 2.2s ease-in-out calc(var(--d, 0s) + 0.6s) infinite; }
+        @keyframes bxListIn { from { transform: translateX(-60px) scale(0.85); opacity: 0; } to { transform: none; opacity: 1; } }
+        @keyframes bxGlowRow { 0%, 100% { box-shadow: 0 0 8px -1px var(--rg); } 50% { box-shadow: 0 0 22px 3px var(--rg); } }
+        .bxo.done .bxo-actions .bx-btn:not(.hidden) { animation: bxBtnIn 0.45s ease-out 0.6s backwards; }
+        @keyframes bxBtnIn { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+        /* kaart bekijken: draait naar voren, met stralen en gloed per zeldzaamheid */
+        .bxv-wrap { perspective: 900px; }
+        #bx-view { overflow: hidden; }
+        .bxv-card { position: relative; }
+        .bxv-card .bx-card.big { animation: bxViewIn 0.65s cubic-bezier(0.3, 1.35, 0.5, 1); }
+        .bxv-card .bx-card.big.is-new { animation: bxViewIn 0.65s cubic-bezier(0.3, 1.35, 0.5, 1), bxNewGlowBig 1.7s ease-in-out 0.65s infinite; }
+        .bxv-card .bx-card.big.r-rare:not(.is-new):not(.lock), .bxv-card .bx-card.big.r-epic:not(.is-new):not(.lock) { animation: bxViewIn 0.65s cubic-bezier(0.3, 1.35, 0.5, 1), bxGlowView 2.2s ease-in-out 0.65s infinite; }
+        .bxv-card .bx-card.big.r-legend:not(.is-new):not(.lock) { animation: bxViewIn 0.65s cubic-bezier(0.3, 1.35, 0.5, 1), bxGlowView 1.5s ease-in-out 0.65s infinite; }
+        @keyframes bxViewIn { from { transform: rotateY(-100deg) scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+        @keyframes bxGlowView { 0%, 100% { box-shadow: 0 0 14px 0 var(--rg); } 50% { box-shadow: 0 0 40px 8px var(--rg); } }
+
+        /* verzameling en kaartkeuze: epic en legendarisch gloeien rustig, tikken voelt als indrukken */
+        #bxs-grid .bx-card.mini { transition: transform 0.12s ease; }
+        #bxs-grid .bx-card.mini:active, .bx-card.pickable:active { transform: scale(0.94); }
+        #bxs-grid .bx-card.mini.r-epic:not(.lock):not(.dim):not(.is-new) { animation: bxGlowRow 3s ease-in-out infinite; }
+        #bxs-grid .bx-card.mini.r-legend:not(.lock):not(.dim):not(.is-new) { animation: bxGlowRow 2.4s ease-in-out infinite; }
+        #bxs-grid .bx-card.mini:nth-child(3n + 2) { animation-delay: -0.9s; }
+        #bxs-grid .bx-card.mini:nth-child(3n) { animation-delay: -1.7s; }
+        .bx-card.sel.pop { animation: bxSelPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .bx-card.sel.pop .bx-tick { animation: bxTickPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes bxSelPop { 0% { transform: scale(0.9); } 55% { transform: translateY(-4px) scale(1.07); } 100% { transform: translateY(-2px); } }
+        @keyframes bxTickPop { from { transform: scale(0); } to { transform: scale(1); } }
+
+        /* knoppen: pakje-icoon wiebelt af en toe, 'Open pakje' pulseert zolang er iets te openen is, melding na een ronde */
+        .btn-boost.has-packs > span:first-child { display: inline-block; transform-origin: 50% 80%; animation: bxBoxWiggle 3.4s ease-in-out infinite; }
+        @keyframes bxBoxWiggle { 0%, 70%, 100% { transform: none; } 74% { transform: rotate(-14deg) scale(1.15); } 78% { transform: rotate(12deg) scale(1.15); } 82% { transform: rotate(-8deg); } 86% { transform: rotate(4deg); } 90% { transform: none; } }
+        #bxs-open:not(:disabled) { animation: bxBtnPulse 1.8s ease-in-out infinite; }
+        #bxs-open:not(:disabled):active { animation: none; }
+        @keyframes bxBtnPulse { 0%, 100% { box-shadow: 0 4px 0 #15803d, 0 0 0 0 rgba(134, 239, 172, 0); } 50% { box-shadow: 0 4px 0 #15803d, 0 0 20px 4px rgba(134, 239, 172, 0.7); } }
+        @keyframes bxBadge { 0%, 100% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(1.06); filter: brightness(1.18); } }
+        .victory-packs { position: relative; overflow: hidden; }
+        .victory-packs:not(.hidden) { animation: bxPopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards, bxBadge 1.6s ease-in-out 0.6s infinite; }
+        .victory-packs::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 35%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: bxNewShine 2.6s ease-in-out 1s infinite; pointer-events: none; }
+        @keyframes bxPopIn { from { transform: scale(0.3); opacity: 0; } to { transform: none; opacity: 1; } }
+        body.no-motion .bx-pack, body.no-motion .bx-pack .bxp-ico, body.no-motion .bxo-aura::before, body.no-motion .bxo-aura::after, body.no-motion .bxo-hint, body.no-motion .bxo-back, body.no-motion .bxo-back::before, body.no-motion .bxo-back span, body.no-motion .bxo-big.flipped .bxo-front, body.no-motion .bxo-big .bxo-front .bx-card, body.no-motion .bxo-big .bxo-front .bx-rar, body.no-motion .bx-rar::after, body.no-motion .bxo.done .bxo-title, body.no-motion .bxo.done .bxo-slots .bx-card, body.no-motion .bxo.done .bxo-actions .bx-btn, body.no-motion #bxs-grid .bx-card, body.no-motion .bxv-card .bx-card.big, body.no-motion .bx-card.sel.pop, body.no-motion .bx-card.sel.pop .bx-tick, body.no-motion .btn-boost.has-packs > span:first-child, body.no-motion #bxs-open, body.no-motion .victory-packs, body.no-motion .victory-packs::after, body.no-motion .bxo-big::before, body.no-motion .bxo-big::after { animation: none !important; }
+        body.no-motion .bx-spark { display: none; }
         body.no-motion .boost-badge, body.no-motion .boost-badge::after, body.no-motion .victory-packs, body.no-motion .r-legend.bx-card::after, body.no-motion .bx-pack.big, body.no-motion .bxo-rays { animation: none !important; }
         @media (max-width: 400px) { #btn-open-heatmap span:last-child { display: none; } }
         @media (max-height: 680px) { .bxo:not(.done) .bxo-slots .bx-text { display: none; } .bxo-slot { min-height: 70px; } .bxo-top { padding-top: 14px; } }
@@ -2953,7 +3058,7 @@
                     <div class="st-card bxs-hero">
                         <div class="bx-pack sm" aria-hidden="true"><span class="bxp-ico">✨</span><span class="bxp-txt">BOOSTER</span></div>
                         <div class="bxs-info">
-                            <div id="bxs-count" class="bxs-count">0 pakjes</div>
+                            <div id="bxs-count" class="bxs-count">Geen pakjes klaar</div>
                             <div id="bxs-hint" class="bxs-hint"></div>
                             <div id="bxs-end" class="bxs-end hidden"><div class="bxs-bar"><i id="bxs-bar-fill"></i></div><div id="bxs-end-txt" class="bxs-endtxt"></div></div>
                             <button type="button" id="bxs-open" class="bx-btn go">Open pakje</button>
@@ -3133,7 +3238,7 @@
                     <div class="mode-switch" role="group" aria-label="Invoermethode">
                         <button type="button" id="btn-mode-mc" class="mode-btn active" aria-pressed="true">
                             <span aria-hidden="true">🔘</span>
-                            <span>Multiple choice</span>
+                            <span>Meerkeuze</span>
                         </button>
                         <button type="button" id="btn-mode-num" class="mode-btn" aria-pressed="false">
                             <span aria-hidden="true">🔢</span>
@@ -3451,7 +3556,7 @@
     </div>
 
     <!-- Booster: korte uitleg bij het eerste pakje -->
-    <div id="bx-intro" class="bx-modal hidden" role="dialog" aria-modal="true" aria-label="Uitleg boosterpacks">
+    <div id="bx-intro" class="bx-modal hidden" role="dialog" aria-modal="true" aria-label="Uitleg boosterpakjes">
         <div class="bx-sheet bx-intro">
             <div class="bx-pack sm" aria-hidden="true"><span class="bxp-ico">✨</span><span class="bxp-txt">BOOSTER</span></div>
             <h3 class="bx-h">Je eerste boosterpakje!</h3>
@@ -3468,7 +3573,7 @@
     <!-- Booster: kaart groot bekijken -->
     <div id="bx-view" class="bx-modal hidden" role="dialog" aria-modal="true" aria-label="Kaart bekijken">
         <div class="bxv-wrap">
-            <div id="bxv-card"></div>
+            <div id="bxv-card" class="bxv-card"></div>
             <div id="bxv-own" class="bxv-own"></div>
             <button type="button" id="bxv-close" class="bx-btn ghost">Sluiten</button>
         </div>
@@ -3483,6 +3588,7 @@
             <div id="bxo-hint" class="bxo-hint">Tik op het pakje om het te openen</div>
         </div>
         <div id="bxo-stage" class="bxo-stage">
+            <div id="bxo-aura" class="bxo-aura" aria-hidden="true"></div>
             <button type="button" id="bxo-pack" class="bx-pack big" aria-label="Pakje openen"><span class="bxp-ico">✨</span><span class="bxp-txt">BOOSTER</span><span id="bxo-num" class="bxp-num"></span></button>
             <div id="bxo-big" class="bxo-big hidden">
                 <div class="bxo-inner">
@@ -6528,10 +6634,10 @@
                 });
                 if (newStars.length > 3) {
                     const rest = newStars.slice(3);
-                    rows.push({ icon: '⭐', label: `Nog ${rest.length} tafelsterren`, sub: 'Je tafels worden steeds sterker', value: rest.reduce((a, x) => a + x.xp, 0), big: true });
+                    rows.push({ icon: '⭐', label: rest.length === 1 ? 'Nog 1 tafelster' : `Nog ${rest.length} tafelsterren`, sub: 'Je tafels worden steeds sterker', value: rest.reduce((a, x) => a + x.xp, 0), big: true });
                 }
                 if (usedCards.length && state.boost.total > 0) {
-                    rows.push({ icon: '📦', label: 'Booster-bonus', sub: usedCards.map((id) => BX_BY_ID[id].name).join(', '), value: state.boost.total, boost: true });
+                    rows.push({ icon: '📦', label: 'Boosterbonus', sub: usedCards.map((id) => BX_BY_ID[id].name).join(', '), value: state.boost.total, boost: true });
                 }
                 if (tier && timeExtra > 0) {
                     const pTxt = `+${String(Math.round((tier.mult - 1) * 1000) / 10).replace('.', ',')}%`;
@@ -7984,7 +8090,7 @@
                 ] },
                 name: { label: 'Namen', icon: '✨', items: [
                     { id: 'nm_coral', name: 'Koraal', r: 'common', price: 1800, desc: 'Je naam in warm koraalroze.' },
-                    { id: 'nm_mint', name: 'Munt', r: 'common', price: 2200, desc: 'Je naam in koele muntgroen.' },
+                    { id: 'nm_mint', name: 'Munt', r: 'common', price: 2200, desc: 'Je naam in koel muntgroen.' },
                     { id: 'nm_sunset', name: 'Zonsondergang', r: 'rare', price: 7000, desc: 'Kleuren die langzaam door je naam stromen.' },
                     { id: 'nm_ocean', name: 'Oceaan', r: 'rare', price: 8500, desc: 'Een zachte golfbeweging in blauw.' },
                     { id: 'nm_gold', name: 'Goudglans', r: 'epic', price: 19000, desc: 'Gepolijst goud met een glinstering.' },
@@ -8452,7 +8558,7 @@
             function bxRenderScreen() {
                 const d = bxSync();
                 const un = bxUnopened(d);
-                document.getElementById('bxs-count').textContent = un === 1 ? '1 pakje klaar' : `${un} pakjes klaar`;
+                document.getElementById('bxs-count').textContent = un < 1 ? 'Geen pakjes klaar' : (un === 1 ? '1 pakje klaar' : `${un} pakjes klaar`);
                 document.getElementById('bxs-hint').textContent = '⭐ = 1 pakje';
                 const endgame = bxStarTotal() >= BX_STARS_MAX;
                 document.getElementById('bxs-end').classList.toggle('hidden', !endgame);
@@ -8477,12 +8583,15 @@
                 const lock = !(d.got[id] > 0);
                 const have = d.have[id] || 0;
                 const fresh = !lock && bxIsNew(d, id);
-                document.getElementById('bxv-card').innerHTML = bxCardHTML(c, { big: true, lock, fresh });
+                const vcard = document.getElementById('bxv-card');
+                vcard.className = `bxv-card${lock ? ' lock' : ` r-${c.r}`}`;
+                vcard.innerHTML = bxCardHTML(c, { big: true, lock, fresh });
                 if (fresh) { d.seen[id] = 1; bxSave(d); }
                 document.getElementById('bxv-own').textContent = lock ? 'Vind deze kaart in een pakje' : (have > 0 ? `Je hebt ${have === 1 ? '1 kaart' : have + ' kaarten'}` : 'Al eens gevonden, nu niet in bezit');
                 bxViewEl.classList.remove('hidden');
                 const rank = BX_RARITY[c.r].rank;
                 if (!lock && rank >= 2) audio.playBoostPing(); else audio.playTap();
+                if (!lock) setTimeout(() => { if (!bxViewEl.classList.contains('hidden')) bxSparkles(vcard, rank, c.r, fresh); }, 380);
             }
             function bxViewClose() { bxViewEl.classList.add('hidden'); if (currentScreen === 'boost') bxRenderScreen(); }
             document.getElementById('bxs-grid').addEventListener('click', (e) => {
@@ -8513,7 +8622,7 @@
 
             // ----- kaarten inzetten voor een ronde -----
             const bxPickEl = document.getElementById('bx-pick');
-            const bxPick = { kind: 'normal', sel: [] };
+            const bxPick = { kind: 'normal', sel: [], pop: '' };
             function startRound(kind) {
                 const k = kind === 'smart' ? 'smart' : (kind === 'replay' ? (state.roundKind || 'normal') : 'normal');
                 if (k !== 'smart' && state.selectedTables.size === 0) return;
@@ -8533,7 +8642,7 @@
                 const owned = BX_CARDS.filter((c) => (d.have[c.id] || 0) > 0).sort((a, b) => BX_RARITY[b.r].rank - BX_RARITY[a.r].rank);
                 document.getElementById('bxp-grid').innerHTML = owned.map((c) => {
                     const on = bxPick.sel.includes(c.id);
-                    return bxCardHTML(c, { tag: 'button', count: d.have[c.id], cls: `pickable${on ? ' sel' : ''}${full && !on ? ' dim' : ''}` });
+                    return bxCardHTML(c, { tag: 'button', count: d.have[c.id], cls: `pickable${on ? ' sel' : ''}${on && bxPick.pop === c.id ? ' pop' : ''}${full && !on ? ' dim' : ''}` });
                 }).join('');
                 const n = bxPick.sel.length;
                 document.getElementById('bxp-go').textContent = n === 0 ? 'Start zonder kaarten' : (n === 1 ? 'Start met 1 kaart' : `Start met ${n} kaarten`);
@@ -8548,11 +8657,12 @@
                 if (!card) return;
                 const id = card.dataset.id;
                 const i = bxPick.sel.indexOf(id);
-                if (i >= 0) bxPick.sel.splice(i, 1);
-                else if (bxPick.sel.length < BX_MAX) bxPick.sel.push(id);
+                if (i >= 0) { bxPick.sel.splice(i, 1); bxPick.pop = ''; }
+                else if (bxPick.sel.length < BX_MAX) { bxPick.sel.push(id); bxPick.pop = id; }
                 else return;
                 audio.playTap();
                 bxRenderPick();
+                bxPick.pop = '';
             });
             document.getElementById('bxp-go').addEventListener('click', () => {
                 const ids = bxPick.sel.slice();
@@ -8568,9 +8678,30 @@
             const bxoBig = document.getElementById('bxo-big');
             const bxoFront = document.getElementById('bxo-front');
             const bxoBurst = document.getElementById('bxo-burst');
+            const bxoAura = document.getElementById('bxo-aura');
+            const bxoStage = document.getElementById('bxo-stage');
             const bxoSlots = document.getElementById('bxo-slots');
             const bxoHint = document.getElementById('bxo-hint');
             const bxo = { res: null, i: 0, phase: 'idle', timers: [] };
+            // Sprankelende sterretjes rond het midden van `host` (alleen met deeltjes aan); kleur en aantal volgen de zeldzaamheid
+            function bxSparkles(host, rank, rar, gold) {
+                if (!vfx.particles || !host) return;
+                const n = [0, 8, 16, 26][rank] + (gold ? 10 : 0);
+                if (n < 1) return;
+                const pal = (gold || rar === 'legend') ? ['#fde047', '#fff7c2', '#ffffff', '#f59e0b'] : (rar === 'epic' ? ['#e9b3ff', '#f9a8d4', '#ffffff', '#93c5fd'] : ['#7dd3fc', '#ffffff', '#bae6fd']);
+                const made = [];
+                for (let i = 0; i < n; i++) {
+                    const a = Math.random() * Math.PI * 2;
+                    const dist = 70 + Math.random() * 110;
+                    const el = document.createElement('i');
+                    el.className = 'bx-spark';
+                    el.style.cssText = `--x:${Math.round(Math.cos(a) * dist)}px;--y:${Math.round(Math.sin(a) * dist * 1.15)}px;--s:${8 + Math.round(Math.random() * 12)}px;--c:${pal[i % pal.length]};--t:${(0.9 + Math.random() * 0.7).toFixed(2)}s;--w:${(Math.random() * 0.15).toFixed(2)}s`;
+                    host.appendChild(el);
+                    made.push(el);
+                }
+                setTimeout(() => made.forEach((el) => el.remove()), 1900);
+            }
+            function bxoClearSparks() { bxoStage.querySelectorAll('.bx-spark').forEach((el) => el.remove()); }
             const bxoLater = (ms, fn) => { bxo.timers.push(setTimeout(fn, ms)); };
             function bxoClearTimers() { bxo.timers.forEach(clearTimeout); bxo.timers = []; }
             function bxoSlotsInit() {
@@ -8595,6 +8726,8 @@
                 bxoHint.textContent = 'Tik op het pakje om het te openen';
                 bxoEl.classList.remove('done');
                 bxoPack.classList.remove('tearing', 'hidden');
+                bxoAura.classList.remove('tearing', 'hidden');
+                bxoClearSparks();
                 bxoBig.className = 'bxo-big hidden';
                 bxoBurst.classList.remove('go');
                 bxoSlotsInit();
@@ -8619,6 +8752,13 @@
                 }
                 if (rank >= 2) { triggerFlash(); triggerMicroShake(); buzz(rank >= 3 ? [30, 40, 30, 40, 120] : [30, 40, 60]); }
             }
+            // Het pakje knalt open: goudglans, schokgolf en sprankels
+            function bxoPackBurst() {
+                bxSparkles(bxoStage, 2, 'legend', true);
+                if (!vfx.particles) return;
+                const r = bxoBurst.getBoundingClientRect();
+                fx.spawnShockwave(r.left + r.width / 2, r.top + r.height / 2, '#fde68a', 200);
+            }
             function bxoTear() {
                 if (bxo.phase !== 'pack') return;
                 bxo.phase = 'tearing';
@@ -8626,9 +8766,12 @@
                 audio.playPackTear();
                 buzz([10, 30, 10, 30, 10, 30, 40]);
                 bxoPack.classList.add('tearing');
+                bxoAura.classList.add('tearing');
                 bxoLater(880, () => {
                     bxoBurstAt(1, 'rare');
+                    bxoPackBurst();
                     bxoPack.classList.add('hidden');
+                    bxoAura.classList.add('hidden');
                     document.getElementById('bxo-title').textContent = 'Je kaarten!';
                     bxoShowBack();
                 });
@@ -8654,8 +8797,8 @@
                 bxoBig.classList.add('flipped');
                 audio.playCardReveal(rank);
                 bxoHint.textContent = '';
-                bxoLater(380, () => bxoBurstAt(rank, c.r));
                 const isNew = !!(bxo.res.fresh && bxo.res.fresh[bxo.i]);
+                bxoLater(380, () => { bxoBurstAt(rank, c.r); bxSparkles(bxoStage, rank, c.r, isNew); });
                 if (isNew) {
                     bxoBig.classList.add('new');
                     bxoLater(560, bxoNewFx);
@@ -8690,6 +8833,17 @@
                 bxoHint.textContent = 'Ze staan klaar in je verzameling';
                 bxoActionsShow();
                 audio.playPackDone();
+                bxoFinale();
+            }
+            // Afsluiter: confetti uit het midden, groter naarmate de beste kaart zeldzamer is
+            function bxoFinale() {
+                if (!vfx.particles || !bxo.res) return;
+                const top = Math.max(...bxo.res.cards.map((id) => BX_RARITY[BX_BY_ID[id].r].rank));
+                const cx = window.innerWidth / 2;
+                const cy = window.innerHeight * 0.3;
+                fx.spawnConfetti(cx, cy, 22 + top * 12);
+                if (top >= 2) fx.spawnFirework(cx, cy - 10);
+                if (top >= 3) fx.spawnCoinFountain(cx, window.innerHeight * 0.5, 24, 1);
             }
             function bxoActionsShow() {
                 const left = bxUnopened(bxLoad());
@@ -8705,12 +8859,15 @@
                 if (bxo.phase === 'done' || bxo.phase === 'idle') return;
                 bxoClearTimers();
                 bxoPack.classList.add('hidden');
+                bxoAura.classList.add('hidden');
+                bxoClearSparks();
                 for (let i = 0; i < 3; i++) if (bxoSlots.children[i] && bxoSlots.children[i].classList.contains('bxo-slot')) bxoFillSlot(i);
                 bxo.i = 3;
                 bxoFinish();
             }
             function bxoClose() {
                 bxoClearTimers();
+                bxoClearSparks();
                 bxo.phase = 'idle';
                 bxoEl.classList.add('hidden');
                 audio.setScreenMusic(musicKeyFor(currentScreen));
@@ -8849,7 +9006,7 @@
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '29';
+            const APP_VERSION = '30';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
