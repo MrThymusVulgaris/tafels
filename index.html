@@ -2501,18 +2501,65 @@
         .r-rare { --rc: #38bdf8; --rg: rgba(56, 189, 248, 0.55); }
         .r-epic { --rc: #c084fc; --rg: rgba(192, 132, 252, 0.65); }
         .r-legend { --rc: #fbbf24; --rg: rgba(251, 191, 36, 0.75); }
-        .bx-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 6px 7px; min-width: 0; text-align: center; border-radius: 14px; background: linear-gradient(165deg, rgba(40, 30, 110, 0.95), rgba(15, 12, 58, 0.95)); border: 2px solid var(--rc); box-shadow: 0 0 12px -3px var(--rg); color: #fff; overflow: hidden; }
-        .bx-ico { font-size: 1.9rem; line-height: 1.1; }
+        /* ----- kaartontwerp: kader en glans per zeldzaamheid, achtergrond en patroon per effect ----- */
+        .bx-card { --t1: #2b2a7a; --t2: #10124a; position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 6px 7px; min-width: 0; text-align: center; border-radius: 14px; background: linear-gradient(165deg, var(--t1), var(--t2)); border: 2px solid var(--rc); box-shadow: 0 0 12px -3px var(--rg); color: #fff; overflow: hidden; font: inherit; }
+        .bx-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--pat, none); background-size: var(--pat-size, auto); }
+        .bx-card::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+        .t-xp { --t1: #2b2a7a; --t2: #10124a; --pat: radial-gradient(circle, rgba(255, 255, 255, 0.3) 1.2px, transparent 1.8px); --pat-size: 14px 14px; }
+        .t-speed { --t1: #0e6377; --t2: #082f49; --pat: repeating-linear-gradient(115deg, rgba(125, 211, 252, 0.28) 0 2px, transparent 2px 13px); }
+        .t-hard { --t1: #8a1c1c; --t2: #3b0a0a; --pat: repeating-linear-gradient(45deg, rgba(251, 146, 60, 0.24) 0 3px, transparent 3px 12px), repeating-linear-gradient(-45deg, rgba(251, 146, 60, 0.14) 0 2px, transparent 2px 12px); }
+        .t-streak { --t1: #a3410f; --t2: #450a0a; --pat: radial-gradient(ellipse at 50% 118%, rgba(253, 224, 71, 0.65), transparent 62%), radial-gradient(circle at 18% 92%, rgba(251, 146, 60, 0.45), transparent 40%); }
+        .t-timing { --t1: #166534; --t2: #052e16; --pat: linear-gradient(rgba(134, 239, 172, 0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(134, 239, 172, 0.22) 1px, transparent 1px); --pat-size: 15px 15px; }
+        .t-treasure { --t1: #854d0e; --t2: #2d1503; --pat: repeating-conic-gradient(rgba(251, 191, 36, 0.22) 0 25%, transparent 0 50%); --pat-size: 18px 18px; }
+        .t-guard { --t1: #1e4a7a; --t2: #0b1b34; --pat: radial-gradient(circle, transparent 5px, rgba(147, 197, 253, 0.3) 5.5px, rgba(147, 197, 253, 0.3) 7px, transparent 7.5px); --pat-size: 20px 20px; }
+        .t-star { --t1: #7e22ce; --t2: #2e0a4f; --pat: radial-gradient(circle, rgba(244, 114, 182, 0.45) 2px, transparent 2.6px); --pat-size: 17px 17px; }
+        .t-combo { --t1: #9d174d; --t2: #2a0a4a; --pat: repeating-conic-gradient(from 0deg at 50% 38%, rgba(255, 255, 255, 0.14) 0 9deg, transparent 9deg 18deg); }
+        .r-common.bx-card { border-color: #64748b; }
+        .r-rare.bx-card::after { background: linear-gradient(115deg, transparent 40%, rgba(186, 230, 253, 0.3) 50%, transparent 60%); background-size: 260% 100%; background-position: 115% 0; }
+        .r-epic.bx-card { box-shadow: 0 0 14px -2px var(--rg), inset 0 0 12px rgba(192, 132, 252, 0.35); }
+        .r-epic.bx-card::after { background: linear-gradient(115deg, transparent 15%, rgba(244, 114, 182, 0.2) 30%, rgba(103, 232, 249, 0.2) 45%, rgba(253, 224, 71, 0.18) 60%, transparent 75%); background-size: 300% 100%; background-position: 40% 0; mix-blend-mode: screen; }
+        .r-legend.bx-card { border: 3px solid transparent; background: linear-gradient(165deg, var(--t1), var(--t2)) padding-box, linear-gradient(140deg, #fff3b0, #f59e0b 30%, #b45309 55%, #fde68a 80%, #f59e0b) border-box; box-shadow: 0 0 18px -1px var(--rg), inset 0 0 14px rgba(251, 191, 36, 0.3); }
+        .r-legend.bx-card::after { background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.42) 50%, transparent 65%); background-size: 250% 100%; animation: bxShine 3s linear infinite; }
+        .bx-card.big.r-rare::after, .bx-card.big.r-epic::after, .bxo-front .r-rare.bx-card::after, .bxo-front .r-epic.bx-card::after { animation: bxShine 3.6s linear infinite; }
+        .bx-ico { display: grid; place-items: center; width: 1.45em; height: 1.45em; font-size: 1.9rem; line-height: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.24), transparent 70%); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45)); }
+        .r-rare .bx-ico { background: radial-gradient(circle, rgba(125, 211, 252, 0.4), transparent 70%); }
+        .r-epic .bx-ico { background: radial-gradient(circle, rgba(240, 171, 252, 0.5), transparent 70%); }
+        .r-legend .bx-ico { background: radial-gradient(circle, rgba(255, 240, 170, 0.6), rgba(251, 191, 36, 0.2) 55%, transparent 72%); }
         .bx-name { font-size: 0.8rem; font-weight: 900; line-height: 1.1; }
-        .bx-text { font-size: 0.64rem; font-weight: 700; color: #c7d2fe; line-height: 1.2; }
-        .bx-rar { margin-top: 2px; font-size: 0.56rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rc); }
-        .bx-count { position: absolute; top: 4px; right: 5px; font-size: 0.7rem; font-weight: 900; color: #fde047; }
-        .bx-card.lock { opacity: 0.45; filter: grayscale(0.7); }
+        .r-rare .bx-name { color: #bae6fd; }
+        .r-epic .bx-name { background-image: linear-gradient(90deg, #f0abfc, #93c5fd, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+        .r-legend .bx-name { background-image: linear-gradient(100deg, #fde68a, #fff7c2 40%, #f59e0b 60%, #fde68a); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: nmFlow 3s linear infinite; }
+        .bx-type { display: none; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #c7d2fe; opacity: 0.9; }
+        .bx-text { font-size: 0.64rem; font-weight: 700; color: #dbe4ff; line-height: 1.2; }
+        .bx-rar { margin-top: 3px; padding: 1px 7px; border-radius: 999px; font-size: 0.56rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #0b1020; background: var(--rc); }
+        .bx-rar::before { content: '●'; margin-right: 3px; }
+        .r-rare .bx-rar::before { content: '◆'; }
+        .r-epic .bx-rar::before { content: '✦'; }
+        .r-legend .bx-rar { background: linear-gradient(90deg, #fde68a, #f59e0b); }
+        .r-legend .bx-rar::before { content: '★'; }
+        .bx-count { position: absolute; top: 4px; right: 6px; z-index: 2; font-size: 0.7rem; font-weight: 900; color: #fde047; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
+        .bx-tick { display: none; position: absolute; top: 3px; left: 6px; z-index: 2; font-size: 0.8rem; font-weight: 900; color: #4ade80; }
+        .bx-card.sel .bx-tick { display: block; }
+        .bx-card.lock { opacity: 0.5; filter: grayscale(0.75); }
         .bx-card.pickable { cursor: pointer; }
         .bx-card.sel { transform: translateY(-2px); box-shadow: 0 0 0 3px #4ade80, 0 0 16px rgba(74, 222, 128, 0.6); }
-        .bx-card.sel::before { content: '✓'; position: absolute; top: 3px; left: 5px; font-size: 0.8rem; font-weight: 900; color: #4ade80; }
         .bx-card.dim { opacity: 0.4; }
-        .r-legend.bx-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%); background-size: 250% 100%; animation: bxShine 3s linear infinite; pointer-events: none; }
+        button.bx-card { cursor: pointer; }
+        .bx-card.mini { min-height: 116px; justify-content: center; gap: 3px; padding: 8px 3px 6px; }
+        .bx-card.mini .bx-text { display: none; }
+        .bx-card.mini .bx-name { font-size: 0.7rem; }
+        .bx-grid.mini { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+        .bx-card.big { width: min(72vw, 290px); aspect-ratio: 5 / 7; max-height: 62vh; justify-content: center; gap: 9px; padding: 16px 12px; border-radius: 20px; border-width: 4px; animation: bxEnter 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .bx-card.big .bx-ico { font-size: 4.4rem; }
+        .bx-card.big .bx-name { font-size: 1.4rem; }
+        .bx-card.big .bx-type { display: block; }
+        .bx-card.big .bx-text { font-size: 1rem; line-height: 1.3; }
+        .bx-card.big .bx-rar { font-size: 0.78rem; padding: 3px 12px; }
+        .bxv-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-height: 100%; }
+        #bx-view { background: rgba(8, 5, 40, 0.94); }
+        .bxv-own { font-size: 0.85rem; font-weight: 800; color: #e0e7ff; text-align: center; }
+        .bxv-wrap .bx-btn { min-width: 160px; }
+        body.no-motion .bx-card::after, body.no-motion .bx-card .bx-name { animation: none !important; }
         @keyframes bxShine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
         .bx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
         .bx-scroll { overflow-y: auto; min-height: 0; flex: 1; padding: 4px 2px; overscroll-behavior: contain; align-content: start; grid-auto-rows: max-content; }
@@ -2771,7 +2818,7 @@
                     </div>
                     <div class="st-card">
                         <h3 class="st-h">📚 Verzameling <span id="bxs-found" class="bxs-found"></span></h3>
-                        <div id="bxs-grid" class="bx-grid"></div>
+                        <div id="bxs-grid" class="bx-grid mini"></div>
                     </div>
                 </div>
             </div>
@@ -3236,6 +3283,15 @@
                 <li><span aria-hidden="true">🔔</span><span>Welke kaarten je krijgt, ligt niet vast. Kans per kaart: Gewoon 60%, Zeldzaam 28%, Episch 9%, Legendarisch 3%.</span></li>
             </ul>
             <button type="button" id="bxi-go" class="bx-btn go">Naar mijn pack</button>
+        </div>
+    </div>
+
+    <!-- Booster: kaart groot bekijken -->
+    <div id="bx-view" class="bx-modal hidden" role="dialog" aria-modal="true" aria-label="Kaart bekijken">
+        <div class="bxv-wrap">
+            <div id="bxv-card"></div>
+            <div id="bxv-own" class="bxv-own"></div>
+            <button type="button" id="bxv-close" class="bx-btn ghost">Sluiten</button>
         </div>
     </div>
 
@@ -5555,7 +5611,7 @@
             loadPrefs() {
                 return this.loadJSON(this.prefsKey, {
                     tables: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-                    mode: 'mc'
+                    mode: 'num'
                 });
             }
 
@@ -5628,32 +5684,53 @@
                 epic:   { name: 'Episch', rank: 2 },
                 legend: { name: 'Legendarisch', rank: 3 }
             };
+            // Let op: de id's blijven gelijk (ze staan in opgeslagen verzamelingen); alleen namen, teksten en waarden zijn aangepast
             const BX_CARDS = [
-                { id: 'xp10',      r: 'common', icon: '🌟', name: 'Sterrenstof',     text: '+10% XP op elk goed antwoord', k: 'xp', v: 0.1 },
-                { id: 'speed50',   r: 'common', icon: '👟', name: 'Vlotte vingers',  text: 'Snelheidsbonus +50%', k: 'speed', v: 0.5 },
-                { id: 'hard50',    r: 'common', icon: '🌶️', name: 'Pittige hap',     text: '+50% XP op moeilijke sommen', k: 'hard', v: 0.5 },
-                { id: 'streak100', r: 'common', icon: '🔥', name: 'Vonkje',          text: 'Reeksbonus +100%', k: 'streak', v: 1 },
-                { id: 'warm5',     r: 'common', icon: '🏁', name: 'Vliegende start', text: 'Eerste 5 goede antwoorden: dubbele XP', k: 'warm', v: 5 },
-                { id: 'sprint50',  r: 'common', icon: '🏃', name: 'Eindsprint',      text: 'Vraag 16 t/m 20: +50% XP', k: 'sprint', v: 0.5 },
-                { id: 'xp25',      r: 'rare',   icon: '💫', name: 'Sterrenregen',    text: '+25% XP op elk goed antwoord', k: 'xp', v: 0.25 },
-                { id: 'speed100',  r: 'rare',   icon: '🏎️', name: 'Turbovingers',    text: 'Snelheidsbonus +100%', k: 'speed', v: 1 },
-                { id: 'hard100',   r: 'rare',   icon: '🌋', name: 'Vuurproef',       text: '+100% XP op moeilijke sommen', k: 'hard', v: 1 },
-                { id: 'chest2',    r: 'rare',   icon: '🎁', name: 'Dubbele schat',   text: 'Schatkisten leveren ×2 op', k: 'chest', v: 2 },
-                { id: 'comeback',  r: 'rare',   icon: '💪', name: 'Tweede kans',     text: 'Na een foutje: volgend goed antwoord +40 XP', k: 'comeback', v: 40 },
+                // gewoon
+                { id: 'xp10',      r: 'common', icon: '🌟', name: 'Sterrenstof',     text: '+15% XP op elk goed antwoord', k: 'xp', v: 0.15 },
+                { id: 'speed50',   r: 'common', icon: '👟', name: 'Vlotte vingers',  text: 'Snelheidsbonus +100%', k: 'speed', v: 1 },
+                { id: 'hard50',    r: 'common', icon: '🌶️', name: 'Pittige hap',     text: '+75% XP op moeilijke sommen', k: 'hard', v: 0.75 },
+                { id: 'streak100', r: 'common', icon: '🔥', name: 'Vonkje',          text: 'Reeksbonus +150%', k: 'streak', v: 1.5 },
+                { id: 'warm5',     r: 'common', icon: '🏁', name: 'Vliegende start', text: 'Eerste 8 goede antwoorden: dubbele XP', k: 'warm', v: 8 },
+                { id: 'sprint50',  r: 'common', icon: '🏃', name: 'Eindsprint',      text: 'Vraag 16 t/m 20: +75% XP', k: 'sprint', v: 0.75 },
+                { id: 'mile',      r: 'common', icon: '🚩', name: 'Mijlpaal',        text: 'Elk 5e goede antwoord: +40 XP', k: 'mile', v: 40 },
+                { id: 'last',      r: 'common', icon: '🥊', name: 'Slotstoot',       text: 'Laatste vraag goed: +100 XP', k: 'last', v: 100 },
+                // zeldzaam
+                { id: 'xp25',      r: 'rare',   icon: '💫', name: 'Sterrenregen',    text: '+35% XP op elk goed antwoord', k: 'xp', v: 0.35 },
+                { id: 'speed100',  r: 'rare',   icon: '🏎️', name: 'Turbovingers',    text: 'Snelheidsbonus +200%', k: 'speed', v: 2 },
+                { id: 'hard100',   r: 'rare',   icon: '🌋', name: 'Vuurproef',       text: '+150% XP op moeilijke sommen', k: 'hard', v: 1.5 },
+                { id: 'chest2',    r: 'rare',   icon: '🎁', name: 'Rijke schat',     text: 'Schatkisten leveren ×3 op', k: 'chest', v: 3 },
+                { id: 'comeback',  r: 'rare',   icon: '💪', name: 'Tweede kans',     text: 'Na een foutje: volgend goed antwoord +80 XP', k: 'comeback', v: 80 },
                 { id: 'shield',    r: 'rare',   icon: '🛡️', name: 'Reeksschild',     text: 'Je eerste fout verbreekt je reeks niet', k: 'shield', v: 1 },
-                { id: 'star50',    r: 'rare',   icon: '🎓', name: 'Slimme leerling', text: 'Nieuwe tafelster: +50% sterbonus', k: 'star', v: 0.5 },
-                { id: 'xp50',      r: 'epic',   icon: '🌈', name: 'Regenboogkracht', text: '+50% XP op elk goed antwoord', k: 'xp', v: 0.5 },
-                { id: 'speed200',  r: 'epic',   icon: '🌩️', name: 'Bliksemschicht',  text: 'Snelheidsbonus +200%', k: 'speed', v: 2 },
-                { id: 'hard200',   r: 'epic',   icon: '🐲', name: 'Drakentemmer',    text: '+200% XP op moeilijke sommen', k: 'hard', v: 2 },
-                { id: 'chest3',    r: 'epic',   icon: '💰', name: 'Schatkamer',      text: 'Schatkisten leveren ×3 op', k: 'chest', v: 3 },
-                { id: 'perfect2',  r: 'epic',   icon: '👑', name: 'Kroonbonus',      text: 'Perfecte ronde: +500 XP extra', k: 'perfect', v: 1 },
-                { id: 'time100',   r: 'epic',   icon: '⏱️', name: 'Tijdmeester',     text: 'Tijdbonus +100%', k: 'time', v: 1 },
-                { id: 'star100',   r: 'epic',   icon: '🏅', name: 'Meesterbrein',    text: 'Nieuwe tafelster: +100% sterbonus', k: 'star', v: 1 },
-                { id: 'xp100',     r: 'legend', icon: '☀️', name: 'Gouden ronde',    text: '+100% XP op elk goed antwoord', k: 'xp', v: 1 },
-                { id: 'hard300',   r: 'legend', icon: '🗡️', name: 'Eindbazenjager',  text: '+300% XP op moeilijke sommen', k: 'hard', v: 3 },
-                { id: 'chest5',    r: 'legend', icon: '🏰', name: 'Drakenschat',     text: 'Schatkisten leveren ×5 op', k: 'chest', v: 5 },
-                { id: 'speed400',  r: 'legend', icon: '🌠', name: 'Komeetvingers',   text: 'Snelheidsbonus +400%', k: 'speed', v: 4 }
+                { id: 'star50',    r: 'rare',   icon: '🎓', name: 'Slimme leerling', text: 'Nieuwe tafelster: +75% sterbonus', k: 'star', v: 0.75 },
+                { id: 'fasthard',  r: 'rare',   icon: '🦸', name: 'Snelle held',     text: 'Moeilijke som én snel: +60 XP extra', k: 'fasthard', v: 60 },
+                { id: 'chain',     r: 'rare',   icon: '⛓️', name: 'Bliksemketting',  text: '3 snelle antwoorden achter elkaar: +80 XP', k: 'chain', v: 80 },
+                { id: 'total12',   r: 'rare',   icon: '🎼', name: 'Slotakkoord',     text: '+12% op je totale ronde-XP', k: 'total', v: 0.12 },
+                // episch
+                { id: 'xp50',      r: 'epic',   icon: '💎', name: 'Diamantkracht',   text: '+75% XP op elk goed antwoord', k: 'xp', v: 0.75 },
+                { id: 'speed200',  r: 'epic',   icon: '🌩️', name: 'Bliksemschicht',  text: 'Snelheidsbonus +350%', k: 'speed', v: 3.5 },
+                { id: 'hard200',   r: 'epic',   icon: '🐲', name: 'Drakentemmer',    text: '+300% XP op moeilijke sommen', k: 'hard', v: 3 },
+                { id: 'chest3',    r: 'epic',   icon: '💰', name: 'Schatkamer',      text: 'Schatkisten leveren ×5 op', k: 'chest', v: 5 },
+                { id: 'perfect2',  r: 'epic',   icon: '👑', name: 'Kroonbonus',      text: 'Perfecte ronde: +1.000 XP extra', k: 'perfect', v: 2 },
+                { id: 'time100',   r: 'epic',   icon: '⏱️', name: 'Tijdmeester',     text: 'Tijdbonus +150%', k: 'time', v: 1.5 },
+                { id: 'star100',   r: 'epic',   icon: '🏅', name: 'Meesterbrein',    text: 'Nieuwe tafelster: +150% sterbonus', k: 'star', v: 1.5 },
+                { id: 'team',      r: 'epic',   icon: '🤝', name: 'Teamgeest',       text: 'Elke andere ingezette kaart: +20% XP op goede antwoorden', k: 'team', v: 0.2 },
+                { id: 'boss',      r: 'epic',   icon: '🔨', name: 'Baasbreker',      text: 'Goed antwoord op een eindbaas: +150 XP', k: 'boss', v: 150 },
+                { id: 'rainbow',   r: 'epic',   icon: '🎨', name: 'Kleurenset',      text: '3 kaarten van verschillende zeldzaamheid: +500 XP', k: 'rainbow', v: 500 },
+                { id: 'perftime',  r: 'epic',   icon: '💯', name: 'Vlekkeloos & vlot', text: 'Perfecte ronde mét tijdbonus: +600 XP', k: 'perftime', v: 600 },
+                // legendarisch
+                { id: 'xp100',     r: 'legend', icon: '☀️', name: 'Gouden ronde',    text: '+150% XP op elk goed antwoord', k: 'xp', v: 1.5 },
+                { id: 'hard300',   r: 'legend', icon: '🗡️', name: 'Eindbazenjager',  text: '+500% XP op moeilijke sommen', k: 'hard', v: 5 },
+                { id: 'chest5',    r: 'legend', icon: '🏰', name: 'Drakenschat',     text: 'Schatkisten leveren ×8 op', k: 'chest', v: 8 },
+                { id: 'speed400',  r: 'legend', icon: '🌠', name: 'Komeetvingers',   text: 'Snelheidsbonus +700%', k: 'speed', v: 7 },
+                { id: 'hot',       r: 'legend', icon: '☄️', name: 'Vuurstaart',      text: 'Vanaf een reeks van 10: +60% XP op goede antwoorden', k: 'hot', v: 0.6 },
+                { id: 'shield2',   r: 'legend', icon: '🔰', name: 'Dubbel schild',   text: 'Je eerste 2 fouten verbreken je reeks niet', k: 'shield', v: 2 },
+                { id: 'time300',   r: 'legend', icon: '⌛', name: 'Tijdheer',        text: 'Tijdbonus +300%', k: 'time', v: 3 },
+                { id: 'total40',   r: 'legend', icon: '🌅', name: 'Grootse finale',  text: '+40% op je totale ronde-XP', k: 'total', v: 0.4 }
             ];
+            // Uiterlijk en soort per effect
+            const BX_TYPE = { xp: 'xp', speed: 'speed', hard: 'hard', streak: 'streak', hot: 'streak', warm: 'timing', sprint: 'timing', mile: 'timing', last: 'timing', chain: 'timing', chest: 'treasure', boss: 'treasure', comeback: 'guard', shield: 'guard', star: 'star', perfect: 'combo', time: 'combo', total: 'combo', team: 'combo', rainbow: 'combo', fasthard: 'combo', perftime: 'combo' };
+            const BX_TYPE_LABEL = { xp: 'XP-boost', speed: 'Snelheid', hard: 'Moeilijke sommen', streak: 'Reeks', hot: 'Reeks', warm: 'Start', sprint: 'Eindsprint', mile: 'Mijlpaal', last: 'Finale', chain: 'Combo', chest: 'Schatkist', boss: 'Eindbaas', comeback: 'Herstel', shield: 'Bescherming', star: 'Tafelster', perfect: 'Perfecte ronde', time: 'Tijd', total: 'Afsluiter', team: 'Combo', rainbow: 'Combo', fasthard: 'Combo', perftime: 'Combo' };
             const BX_BY_ID = {};
             BX_CARDS.forEach((c) => { BX_BY_ID[c.id] = c; });
             const BX_MAX = 3;
@@ -5681,7 +5758,7 @@
                 roundKind: 'normal',
                 profileId: null,
                 selectedTables: new Set(ALL_TABLES),
-                inputMode: 'mc',
+                inputMode: 'num',
                 questions: [],
                 currentIndex: 0,
                 score: 0,
@@ -5862,7 +5939,8 @@
             function persistPrefs() {
                 store.savePrefs({
                     tables: Array.from(state.selectedTables),
-                    mode: state.inputMode
+                    mode: state.inputMode,
+                    modeDefault: 2
                 });
                 persistAudio();
             }
@@ -6056,14 +6134,20 @@
 
                 // Tijdbonus: vermenigvuldigt álles wat de ronde heeft opgeleverd
                 // Boosterkaarten: extra's die pas aan het einde van de ronde bekend zijn
-                let bxEnd = 0;
-                if (perfect && bxHas('perfect2')) { bxAdd('perfect2', bonus); bxEnd += bonus; }
-                BX_CARDS.forEach((c) => {
-                    if (c.k === 'star' && bxHas(c.id) && starXP > 0) { const x = Math.round(starXP * c.v); bxAdd(c.id, x); bxEnd += x; }
-                });
-                const subtotal = state.roundXP + bonus + starXP + bxEnd;
                 const secs = Math.round(state.roundElapsedSec);
                 const tier = TIME_TIERS.find((x) => state.roundElapsedSec < x.max) || null;
+                let bxEnd = 0;
+                const bxEndAdd = (id, x) => { x = Math.round(x); if (x > 0) { bxAdd(id, x); bxEnd += x; } };
+                const usedC = state.boost.cards.map((id) => BX_BY_ID[id]);
+                usedC.forEach((c) => {
+                    if (c.k === 'perfect' && perfect) bxEndAdd(c.id, bonus * c.v);
+                    else if (c.k === 'star' && starXP > 0) bxEndAdd(c.id, starXP * c.v);
+                    else if (c.k === 'perftime' && perfect && tier) bxEndAdd(c.id, c.v);
+                    else if (c.k === 'rainbow' && usedC.length === 3 && new Set(usedC.map((x) => x.r)).size === 3) bxEndAdd(c.id, c.v);
+                });
+                const preTotal = state.roundXP + bonus + starXP + bxEnd;
+                usedC.forEach((c) => { if (c.k === 'total') bxEndAdd(c.id, preTotal * c.v); });
+                const subtotal = state.roundXP + bonus + starXP + bxEnd;
                 const timeExtra = tier ? Math.round(subtotal * (tier.mult - 1)) : 0;
                 let timeBoost = 0;
                 BX_CARDS.forEach((c) => {
@@ -6666,7 +6750,7 @@
                             fx.spawnFloatingText(ox, oy - 12, label, '#34d399', 1.0);
                         }
 
-                        const bx = bxOnCorrect({ earnedXP, streakXP, speedPart: speedXP + multiXP, diffCat, idx: state.currentIndex });
+                        const bx = bxOnCorrect({ earnedXP, streakXP, speedPart: speedXP + multiXP, diffCat, idx: state.currentIndex, streak: state.streak });
                         const gemCount = isJackpot ? 14 : (isCrit ? 10 : Math.min(5 + Math.floor(state.streak / 2), 11));
                         fx.spawnMagneticGems(ox, oy, els.xpHud, gemCount, state.streak >= 10);
                         addXP(earnedXP + bx);
@@ -6691,6 +6775,7 @@
                     } else {
                         const prevStreak = state.streak;
                         state.boost.afterWrong = true;
+                        state.boost.fastRun = 0;
                         if (!bxShieldSave(prevStreak, ox, oy)) state.streak = 0;
                         updateStreakVisuals(prevStreak);
                         audio.playWrong();
@@ -7462,7 +7547,8 @@
                 const p = store.loadPrefs();
                 const tables = Array.isArray(p.tables) ? p.tables.filter((t) => t >= 1 && t <= 12) : ALL_TABLES;
                 state.selectedTables = new Set(tables.length ? tables : ALL_TABLES);
-                state.inputMode = p.mode === 'num' ? 'num' : 'mc';
+                // Numeriek is de standaard; oudere profielen (zonder modeDefault) schakelen één keer mee
+                state.inputMode = (p.modeDefault === 2 && p.mode === 'mc') ? 'mc' : 'num';
                 const sx = readJSON(pk('xp'), {});
                 state.xp = Number(sx.xp) || 0;
                 state.level = Number(sx.level) || 1;
@@ -7788,7 +7874,6 @@
             const bxHaveCount = (d) => Object.values(d.have).reduce((a, b) => a + (b > 0 ? b : 0), 0);
             // Willekeurige packs: elke kaart krijgt zijn eigen zeldzaamheid volgens vaste kansen (in %)
             const BX_ODDS = [['common', 60], ['rare', 28], ['epic', 9], ['legend', 3]];
-            const bxOddsText = () => BX_ODDS.map(([k, w]) => `${BX_RARITY[k].name} ${w}%`).join(' · ');
             function bxRollRarity() {
                 let r = Math.random() * 100;
                 for (const [k, w] of BX_ODDS) { if (r < w) return k; r -= w; }
@@ -7815,7 +7900,7 @@
             }
 
             // ----- kaarten in een ronde -----
-            const bxNewRound = (ids) => ({ cards: ids.slice(), total: 0, log: {}, shieldUsed: false, afterWrong: false, lastHits: [] });
+            const bxNewRound = (ids) => ({ cards: ids.slice(), total: 0, log: {}, shieldUsed: {}, afterWrong: false, fastRun: 0, lastHits: [] });
             const bxHas = (id) => state.boost.cards.includes(id);
             function bxAdd(id, xp) {
                 if (xp <= 0) return;
@@ -7828,16 +7913,29 @@
                 let total = 0;
                 b.lastHits = [];
                 const hard = a.diffCat === 'hard' || a.diffCat === 'boss';
+                const fast = a.speedPart > 0;
+                b.fastRun = fast ? (b.fastRun || 0) + 1 : 0;
+                const others = b.cards.length - 1;
                 const add = (id, x) => { x = Math.round(x); if (x > 0) { bxAdd(id, x); total += x; b.lastHits.push(id); } };
                 b.cards.forEach((id) => {
                     const c = BX_BY_ID[id];
-                    if (c.k === 'xp') add(id, a.earnedXP * c.v);
-                    else if (c.k === 'speed') { if (a.speedPart > 0) add(id, a.speedPart * c.v); }
-                    else if (c.k === 'hard') { if (hard) add(id, a.earnedXP * c.v); }
-                    else if (c.k === 'streak') add(id, a.streakXP * c.v);
-                    else if (c.k === 'warm') { if (state.score <= c.v) add(id, a.earnedXP); }
-                    else if (c.k === 'sprint') { if (a.idx >= 15) add(id, a.earnedXP * c.v); }
-                    else if (c.k === 'comeback') { if (b.afterWrong) add(id, c.v); }
+                    switch (c.k) {
+                        case 'xp': add(id, a.earnedXP * c.v); break;
+                        case 'speed': if (fast) add(id, a.speedPart * c.v); break;
+                        case 'hard': if (hard) add(id, a.earnedXP * c.v); break;
+                        case 'streak': add(id, a.streakXP * c.v); break;
+                        case 'warm': if (state.score <= c.v) add(id, a.earnedXP); break;
+                        case 'sprint': if (a.idx >= 15) add(id, a.earnedXP * c.v); break;
+                        case 'comeback': if (b.afterWrong) add(id, c.v); break;
+                        case 'mile': if (state.score % 5 === 0) add(id, c.v); break;
+                        case 'last': if (a.idx >= TOTAL_QUESTIONS - 1) add(id, c.v); break;
+                        case 'fasthard': if (hard && fast) add(id, c.v); break;
+                        case 'chain': if (b.fastRun > 0 && b.fastRun % 3 === 0) add(id, c.v); break;
+                        case 'team': if (others > 0) add(id, a.earnedXP * c.v * others); break;
+                        case 'boss': if (a.diffCat === 'boss') add(id, c.v); break;
+                        case 'hot': if (a.streak >= 10) add(id, a.earnedXP * c.v); break;
+                        default: break;
+                    }
                 });
                 b.afterWrong = false;
                 return total;
@@ -7852,11 +7950,15 @@
             }
             function bxShieldSave(prevStreak, ox, oy) {
                 const b = state.boost;
-                if (!bxHas('shield') || b.shieldUsed || prevStreak < 1) return false;
-                b.shieldUsed = true;
-                bxPulse('shield');
-                const hud = document.getElementById('boost-hud').querySelector('[data-id="shield"]');
-                if (hud) hud.style.opacity = '0.35';
+                if (prevStreak < 1) return false;
+                const card = b.cards.map((id) => BX_BY_ID[id]).find((c) => c.k === 'shield' && (b.shieldUsed[c.id] || 0) < c.v);
+                if (!card) return false;
+                b.shieldUsed[card.id] = (b.shieldUsed[card.id] || 0) + 1;
+                bxPulse(card.id);
+                if (b.shieldUsed[card.id] >= card.v) {
+                    const hud = document.getElementById('boost-hud').querySelector(`[data-id="${card.id}"]`);
+                    if (hud) hud.style.opacity = '0.35';
+                }
                 audio.playBoostPing();
                 fx.spawnFloatingText(ox, oy - 40, '🛡️ Reeks gered!', '#7dd3fc', 1.1);
                 return true;
@@ -7889,9 +7991,16 @@
             const bxCardHTML = (c, o = {}) => {
                 const tag = o.tag || 'div';
                 const lock = !!o.lock;
-                return `<${tag}${tag === 'button' ? ' type="button"' : ''} class="bx-card r-${c.r}${o.cls ? ' ' + o.cls : ''}" data-id="${c.id}">`
+                const cls = ['bx-card', `r-${c.r}`, `t-${BX_TYPE[c.k] || 'xp'}`];
+                if (o.mini) cls.push('mini');
+                if (o.big) cls.push('big');
+                if (lock) cls.push('lock');
+                if (o.cls) cls.push(o.cls);
+                return `<${tag}${tag === 'button' ? ' type="button"' : ''} class="${cls.join(' ')}" data-id="${c.id}">`
+                    + `<span class="bx-tick" aria-hidden="true">✓</span>`
                     + `<span class="bx-ico" aria-hidden="true">${lock ? '❔' : c.icon}</span>`
                     + `<span class="bx-name">${lock ? '???' : c.name}</span>`
+                    + (o.big ? `<span class="bx-type">${lock ? 'Onbekend' : (BX_TYPE_LABEL[c.k] || '')}</span>` : '')
                     + `<span class="bx-text">${lock ? 'Nog niet gevonden' : c.text}</span>`
                     + `<span class="bx-rar">${BX_RARITY[c.r].name}</span>`
                     + `${o.count > 1 ? `<span class="bx-count">×${o.count}</span>` : ''}</${tag}>`;
@@ -7907,14 +8016,35 @@
                 const d = bxSync();
                 const un = bxUnopened(d);
                 document.getElementById('bxs-count').textContent = un === 1 ? '1 pack klaar' : `${un} packs klaar`;
-                document.getElementById('bxs-hint').innerHTML = `⭐ Elke nieuwe tafelster = 1 pack.<br>Kans per kaart: ${bxOddsText()}`;
+                document.getElementById('bxs-hint').textContent = '⭐ = 1 pakje';
                 const open = document.getElementById('bxs-open');
                 open.disabled = un < 1;
                 open.textContent = un < 1 ? 'Verdien een ster' : 'Open pack';
                 const found = BX_CARDS.filter((c) => (d.got[c.id] || 0) > 0).length;
                 document.getElementById('bxs-found').textContent = `${found}/${BX_CARDS.length}`;
-                document.getElementById('bxs-grid').innerHTML = BX_CARDS.map((c) => bxCardHTML(c, { lock: !(d.got[c.id] > 0), count: d.have[c.id] || 0, cls: (d.have[c.id] || 0) < 1 && d.got[c.id] > 0 ? 'dim' : '' })).join('');
+                document.getElementById('bxs-grid').innerHTML = BX_CARDS.map((c) => bxCardHTML(c, { tag: 'button', mini: true, lock: !(d.got[c.id] > 0), count: d.have[c.id] || 0, cls: (d.have[c.id] || 0) < 1 && d.got[c.id] > 0 ? 'dim' : '' })).join('');
             }
+
+            // ----- grote kaartvoorbeeld vanuit de verzameling -----
+            const bxViewEl = document.getElementById('bx-view');
+            function bxViewOpen(id) {
+                const c = BX_BY_ID[id];
+                if (!c) return;
+                const d = bxLoad();
+                const lock = !(d.got[id] > 0);
+                const have = d.have[id] || 0;
+                document.getElementById('bxv-card').innerHTML = bxCardHTML(c, { big: true, lock });
+                document.getElementById('bxv-own').textContent = lock ? 'Vind deze kaart in een pack' : (have > 0 ? `Je hebt ${have === 1 ? '1 kaart' : have + ' kaarten'}` : 'Al eens gevonden, nu niet in bezit');
+                bxViewEl.classList.remove('hidden');
+                const rank = BX_RARITY[c.r].rank;
+                if (!lock && rank >= 2) audio.playBoostPing(); else audio.playTick();
+            }
+            function bxViewClose() { bxViewEl.classList.add('hidden'); }
+            document.getElementById('bxs-grid').addEventListener('click', (e) => {
+                const card = e.target.closest('.bx-card');
+                if (card) bxViewOpen(card.dataset.id);
+            });
+            bxViewEl.addEventListener('click', (e) => { if (!e.target.closest('.bx-card') && !e.target.closest('#bxv-own')) { audio.playTick(); bxViewClose(); } });
 
             // ----- uitleg bij het eerste pack -----
             const bxIntroEl = document.getElementById('bx-intro');
@@ -8063,7 +8193,13 @@
                 bxoFront.innerHTML = bxCardHTML(c);
                 bxoBig.className = `bxo-big enter r-${c.r}`;
                 bxo.phase = 'back';
-                bxoHint.textContent = `Tik op de kaart om hem om te draaien (${bxo.i + 1}/3)`;
+                if (bxo.i === 0) {
+                    // De eerste kaart draait vanzelf om; de volgende tik je zelf om
+                    bxoHint.textContent = '';
+                    bxoLater(650, bxoFlip);
+                } else {
+                    bxoHint.textContent = `Tik op de kaart om hem om te draaien (${bxo.i + 1}/3)`;
+                }
             }
             function bxoFlip() {
                 if (bxo.phase !== 'back') return;
@@ -8130,12 +8266,14 @@
                 else if (bxo.phase === 'shown') bxoNext();
             });
             document.getElementById('bxo-skip').addEventListener('click', bxoSkip);
+            document.getElementById('bxv-close').addEventListener('click', () => { audio.playTick(); bxViewClose(); });
             document.getElementById('bxo-close').addEventListener('click', () => { audio.playTick(); bxoClose(); });
             document.getElementById('bxo-again').addEventListener('click', () => { bxoOpen(); bxRenderScreen(); });
             function bxOverlaysClosed() {
-                return bxoEl.classList.contains('hidden') && bxPickEl.classList.contains('hidden') && bxIntroEl.classList.contains('hidden');
+                return bxoEl.classList.contains('hidden') && bxPickEl.classList.contains('hidden') && bxIntroEl.classList.contains('hidden') && bxViewEl.classList.contains('hidden');
             }
             function bxCloseTopLayer() {
+                if (!bxViewEl.classList.contains('hidden')) { bxViewClose(); return true; }
                 if (!bxoEl.classList.contains('hidden')) { bxoClose(); return true; }
                 if (!bxPickEl.classList.contains('hidden')) { bxPickClose(); return true; }
                 if (!bxIntroEl.classList.contains('hidden')) { bxIntroClose(); return true; }
