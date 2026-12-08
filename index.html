@@ -2481,13 +2481,14 @@
         .r-epic { --rc: #c084fc; --rg: rgba(192, 132, 252, 0.65); }
         .r-legend { --rc: #fbbf24; --rg: rgba(251, 191, 36, 0.75); }
         /* ----- kaartontwerp: kader en glans per zeldzaamheid, achtergrond en patroon per effect ----- */
-        .bx-card { --t1: #2b2a7a; --t2: #10124a; position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 6px 7px; min-width: 0; text-align: center; border-radius: 14px; background: linear-gradient(165deg, var(--t1), var(--t2)); border: 2px solid var(--rc); box-shadow: 0 0 12px -3px var(--rg); color: #fff; overflow: hidden; font: inherit; }
-        .bx-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--pat, none); background-size: var(--pat-size, auto); }
-        .bx-card::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+        .bx-card { --t1: #2b2a7a; --t2: #10124a; position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 6px 7px; min-width: 0; text-align: center; border-radius: 14px; background: linear-gradient(180deg, rgba(6, 4, 32, 0) 30%, rgba(6, 4, 32, 0.62) 100%), linear-gradient(165deg, var(--t1), var(--t2)); border: 2px solid var(--rc); box-shadow: 0 0 12px -3px var(--rg); color: #fff; overflow: hidden; font: inherit; }
+        .bx-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--pat, none); background-size: var(--pat-size, auto); -webkit-mask-image: linear-gradient(180deg, #000 0, #000 22%, rgba(0, 0, 0, 0.16) 58%, rgba(0, 0, 0, 0.1) 100%); mask-image: linear-gradient(180deg, #000 0, #000 22%, rgba(0, 0, 0, 0.16) 58%, rgba(0, 0, 0, 0.1) 100%); }
+        .bx-card::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+        .bx-ico, .bx-name, .bx-type, .bx-text, .bx-rar { position: relative; z-index: 1; }
         .t-xp { --t1: #2b2a7a; --t2: #10124a; --pat: radial-gradient(circle, rgba(255, 255, 255, 0.3) 1.2px, transparent 1.8px); --pat-size: 14px 14px; }
         .t-speed { --t1: #0e6377; --t2: #082f49; --pat: repeating-linear-gradient(115deg, rgba(125, 211, 252, 0.28) 0 2px, transparent 2px 13px); }
         .t-hard { --t1: #8a1c1c; --t2: #3b0a0a; --pat: repeating-linear-gradient(45deg, rgba(251, 146, 60, 0.24) 0 3px, transparent 3px 12px), repeating-linear-gradient(-45deg, rgba(251, 146, 60, 0.14) 0 2px, transparent 2px 12px); }
-        .t-streak { --t1: #a3410f; --t2: #450a0a; --pat: radial-gradient(ellipse at 50% 118%, rgba(253, 224, 71, 0.65), transparent 62%), radial-gradient(circle at 18% 92%, rgba(251, 146, 60, 0.45), transparent 40%); }
+        .t-streak { --t1: #a3410f; --t2: #450a0a; --pat: radial-gradient(ellipse at 50% 26%, rgba(253, 224, 71, 0.6), transparent 58%), radial-gradient(circle at 18% 14%, rgba(251, 146, 60, 0.4), transparent 40%); }
         .t-timing { --t1: #166534; --t2: #052e16; --pat: linear-gradient(rgba(134, 239, 172, 0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(134, 239, 172, 0.22) 1px, transparent 1px); --pat-size: 15px 15px; }
         .t-treasure { --t1: #854d0e; --t2: #2d1503; --pat: repeating-conic-gradient(rgba(251, 191, 36, 0.22) 0 25%, transparent 0 50%); --pat-size: 18px 18px; }
         .t-guard { --t1: #1e4a7a; --t2: #0b1b34; --pat: radial-gradient(circle, transparent 5px, rgba(147, 197, 253, 0.3) 5.5px, rgba(147, 197, 253, 0.3) 7px, transparent 7.5px); --pat-size: 20px 20px; }
@@ -2497,19 +2498,20 @@
         .r-rare.bx-card::after { background: linear-gradient(115deg, transparent 40%, rgba(186, 230, 253, 0.3) 50%, transparent 60%); background-size: 260% 100%; background-position: 115% 0; }
         .r-epic.bx-card { box-shadow: 0 0 14px -2px var(--rg), inset 0 0 12px rgba(192, 132, 252, 0.35); }
         .r-epic.bx-card::after { background: linear-gradient(115deg, transparent 15%, rgba(244, 114, 182, 0.2) 30%, rgba(103, 232, 249, 0.2) 45%, rgba(253, 224, 71, 0.18) 60%, transparent 75%); background-size: 300% 100%; background-position: 40% 0; mix-blend-mode: screen; }
-        .r-legend.bx-card { border: 3px solid transparent; background: linear-gradient(165deg, var(--t1), var(--t2)) padding-box, linear-gradient(140deg, #fff3b0, #f59e0b 30%, #b45309 55%, #fde68a 80%, #f59e0b) border-box; box-shadow: 0 0 18px -1px var(--rg), inset 0 0 14px rgba(251, 191, 36, 0.3); }
+        .r-legend.bx-card { border: 3px solid transparent; background: linear-gradient(180deg, rgba(6, 4, 32, 0) 30%, rgba(6, 4, 32, 0.62) 100%) padding-box, linear-gradient(165deg, var(--t1), var(--t2)) padding-box, linear-gradient(140deg, #fff3b0, #f59e0b 30%, #b45309 55%, #fde68a 80%, #f59e0b) border-box; box-shadow: 0 0 18px -1px var(--rg), inset 0 0 14px rgba(251, 191, 36, 0.3); }
         .r-legend.bx-card::after { background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.42) 50%, transparent 65%); background-size: 250% 100%; animation: bxShine 3s linear infinite; }
         .bx-card.big.r-rare::after, .bx-card.big.r-epic::after, .bxo-front .r-rare.bx-card::after, .bxo-front .r-epic.bx-card::after { animation: bxShine 3.6s linear infinite; }
         .bx-ico { display: grid; place-items: center; width: 1.45em; height: 1.45em; font-size: 1.9rem; line-height: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.24), transparent 70%); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45)); }
         .r-rare .bx-ico { background: radial-gradient(circle, rgba(125, 211, 252, 0.4), transparent 70%); }
         .r-epic .bx-ico { background: radial-gradient(circle, rgba(240, 171, 252, 0.5), transparent 70%); }
         .r-legend .bx-ico { background: radial-gradient(circle, rgba(255, 240, 170, 0.6), rgba(251, 191, 36, 0.2) 55%, transparent 72%); }
-        .bx-name { font-size: 0.8rem; font-weight: 900; line-height: 1.1; }
+        .bx-name { font-size: 0.8rem; font-weight: 900; line-height: 1.1; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 8px rgba(0, 0, 0, 0.5); }
         .r-rare .bx-name { color: #bae6fd; }
+        .r-epic .bx-name, .r-legend .bx-name { text-shadow: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 5px rgba(0, 0, 0, 0.45)); }
         .r-epic .bx-name { background-image: linear-gradient(90deg, #f0abfc, #93c5fd, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
         .r-legend .bx-name { background-image: linear-gradient(100deg, #fde68a, #fff7c2 40%, #f59e0b 60%, #fde68a); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: nmFlow 3s linear infinite; }
-        .bx-type { display: none; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #c7d2fe; opacity: 0.9; }
-        .bx-text { font-size: 0.64rem; font-weight: 700; color: #dbe4ff; line-height: 1.2; }
+        .bx-type { display: none; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #e0e7ff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
+        .bx-text { font-size: 0.64rem; font-weight: 700; color: #f1f5ff; line-height: 1.2; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.55); }
         .bx-rar { margin-top: 3px; padding: 1px 7px; border-radius: 999px; font-size: 0.56rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #0b1020; background: var(--rc); }
         .bx-rar::before { content: '●'; margin-right: 3px; }
         .r-rare .bx-rar::before { content: '◆'; }
@@ -2530,6 +2532,8 @@
         button.bx-card { cursor: pointer; }
         .bx-card.mini { min-height: 116px; justify-content: center; gap: 3px; padding: 8px 3px 6px; }
         .bx-card.mini .bx-text { display: none; }
+        .bx-card.mini .bx-rar { letter-spacing: 0.03em; font-size: 0.52rem; padding: 1px 6px; }
+        .bx-card.mini::before { -webkit-mask-image: linear-gradient(180deg, #000 0, #000 14%, rgba(0, 0, 0, 0.14) 50%, rgba(0, 0, 0, 0.08) 100%); mask-image: linear-gradient(180deg, #000 0, #000 14%, rgba(0, 0, 0, 0.14) 50%, rgba(0, 0, 0, 0.08) 100%); }
         .bx-card.mini .bx-name { font-size: 0.7rem; }
         .bx-grid.mini { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
         .bx-card.big { width: min(72vw, 290px); aspect-ratio: 5 / 7; max-height: 62vh; justify-content: center; gap: 9px; padding: 16px 12px; border-radius: 20px; border-width: 4px; animation: bxEnter 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
