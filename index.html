@@ -2465,8 +2465,13 @@
            14. BOOSTERKAARTEN
            ============================================================================ */
         .btn-boost { position: relative; font-size: 1.05rem; }
-        .boost-badge { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: #f43f5e; color: #fff; font-size: 0.68rem; font-weight: 900; display: flex; align-items: center; justify-content: center; border: 2px solid #1e1b4b; animation: bxBadge 1.6s ease-in-out infinite; }
-        @keyframes bxBadge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+        .btn-boost.has-packs { width: auto; padding: 0 6px 0 8px; gap: 5px; }
+        .boost-badge { min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; background: linear-gradient(180deg, #fb7185, #e11d48); color: #fff; font-size: 0.78rem; font-weight: 900; line-height: 1; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid #fecdd3; box-shadow: 0 2px 0 #9f1239; }
+        .boost-badge.hidden { display: none; }
+        .boost-badge.is-new { font-size: 0.58rem; letter-spacing: 0.04em; padding: 0 5px; position: relative; overflow: hidden; animation: bxNew 1.3s ease-in-out infinite; }
+        .boost-badge.is-new::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: bxNewShine 1.9s ease-in-out infinite; }
+        @keyframes bxNew { 0%, 100% { transform: scale(1); box-shadow: 0 2px 0 #9f1239, 0 0 0 rgba(251, 113, 133, 0); } 50% { transform: scale(1.1); box-shadow: 0 2px 0 #9f1239, 0 0 12px rgba(251, 113, 133, 0.9); } }
+        @keyframes bxNewShine { 0% { left: -60%; } 55%, 100% { left: 130%; } }
         .boost-hud { display: inline-flex; gap: 3px; font-size: 0.85rem; line-height: 1; }
         .boost-hud:empty { display: none; }
         .boost-hud i { font-style: normal; padding: 1px 3px; border-radius: 7px; background: rgba(255, 255, 255, 0.14); border: 1px solid var(--rc, #c084fc); }
@@ -2646,7 +2651,7 @@
         .bxo.done .bxo-slots .bx-name { grid-area: name; font-size: 0.95rem; }
         .bxo.done .bxo-slots .bx-text { grid-area: text; display: block; font-size: 0.72rem; }
         .bxo.done .bxo-slots .bx-rar { grid-area: rar; }
-        body.no-motion .boost-badge, body.no-motion .victory-packs, body.no-motion .r-legend.bx-card::after, body.no-motion .bx-pack.big, body.no-motion .bxo-rays { animation: none !important; }
+        body.no-motion .boost-badge, body.no-motion .boost-badge::after, body.no-motion .victory-packs, body.no-motion .r-legend.bx-card::after, body.no-motion .bx-pack.big, body.no-motion .bxo-rays { animation: none !important; }
         @media (max-width: 400px) { #btn-open-heatmap span:last-child { display: none; } }
         @media (max-height: 680px) { .bxo:not(.done) .bxo-slots .bx-text { display: none; } .bxo-slot { min-height: 70px; } .bxo-top { padding-top: 14px; } }
 
@@ -2685,7 +2690,7 @@
 
         @media (max-width: 380px) {
             #screen-start .brand { gap: 7px; }
-            #screen-start .brand-title { font-size: 1.12rem; }
+            #screen-start .brand-title { font-size: 1.02rem; }
             #screen-start .btn-header { padding: 0 9px; }
             #screen-start .brand-icon { width: 34px; height: 34px; }
         }
@@ -2868,7 +2873,7 @@
         </section>
 
         <!-- ====================================================================
-             SCHERM: BOOSTERS (#screen-boost): packs openen en kaartenverzameling
+             SCHERM: BOOSTERS (#screen-boost): pakjes openen en kaartenverzameling
              ==================================================================== -->
         <section id="screen-boost" class="screen hidden">
             <div class="st-wrap">
@@ -2881,10 +2886,10 @@
                     <div class="st-card bxs-hero">
                         <div class="bx-pack sm" aria-hidden="true"><span class="bxp-ico">✨</span><span class="bxp-txt">BOOSTER</span></div>
                         <div class="bxs-info">
-                            <div id="bxs-count" class="bxs-count">0 packs</div>
+                            <div id="bxs-count" class="bxs-count">0 pakjes</div>
                             <div id="bxs-hint" class="bxs-hint"></div>
                             <div id="bxs-end" class="bxs-end hidden"><div class="bxs-bar"><i id="bxs-bar-fill"></i></div><div id="bxs-end-txt" class="bxs-endtxt"></div></div>
-                            <button type="button" id="bxs-open" class="bx-btn go">Open pack</button>
+                            <button type="button" id="bxs-open" class="bx-btn go">Open pakje</button>
                         </div>
                     </div>
                     <div class="st-card">
@@ -3254,11 +3259,6 @@
              ==================================================================== -->
         <section id="screen-summary" class="screen hidden">
             <div class="card">
-                <div class="end-header">
-                    <div id="end-badge" class="end-badge" aria-hidden="true">🏆</div>
-                    <h2 id="end-title" class="end-title">Ronde voltooid!</h2>
-                </div>
-
                 <div class="stats-row">
                     <div class="stat-box">
                         <div class="stat-label">Score</div>
@@ -3342,18 +3342,18 @@
         </div>
     </div>
 
-    <!-- Booster: korte uitleg bij het eerste pack -->
+    <!-- Booster: korte uitleg bij het eerste pakje -->
     <div id="bx-intro" class="bx-modal hidden" role="dialog" aria-modal="true" aria-label="Uitleg boosterpacks">
         <div class="bx-sheet bx-intro">
             <div class="bx-pack sm" aria-hidden="true"><span class="bxp-ico">✨</span><span class="bxp-txt">BOOSTER</span></div>
-            <h3 class="bx-h">Je eerste booster-pack!</h3>
+            <h3 class="bx-h">Je eerste boosterpakje!</h3>
             <ul class="bx-list">
-                <li><span aria-hidden="true">⭐</span><span>Voor elke tafelster die je verdient krijg je een pack met 3 kaarten.</span></li>
+                <li><span aria-hidden="true">⭐</span><span>Voor elke tafelster die je verdient krijg je een pakje met 3 kaarten.</span></li>
                 <li><span aria-hidden="true">📦</span><span>Zet vóór een ronde maximaal 3 kaarten in voor extra XP en bonussen.</span></li>
                 <li><span aria-hidden="true">✨</span><span>Een ingezette kaart is op na een voltooide ronde. Zeldzamere kaarten geven grotere bonussen.</span></li>
                 <li><span aria-hidden="true">🔔</span><span>Welke kaarten je krijgt, ligt niet vast. Zeldzame kaarten zijn lastiger te vinden.</span></li>
             </ul>
-            <button type="button" id="bxi-go" class="bx-btn go">Naar mijn pack</button>
+            <button type="button" id="bxi-go" class="bx-btn go">Naar mijn pakje</button>
         </div>
     </div>
 
@@ -3366,16 +3366,16 @@
         </div>
     </div>
 
-    <!-- Booster: pack uitpakken -->
-    <div id="bx-open" class="bxo hidden" role="dialog" aria-modal="true" aria-label="Booster-pack openen">
+    <!-- Booster: pakje uitpakken -->
+    <div id="bx-open" class="bxo hidden" role="dialog" aria-modal="true" aria-label="Boosterpakje openen">
         <div class="bxo-rays" aria-hidden="true"></div>
         <button type="button" id="bxo-skip" class="bxo-skip">Overslaan</button>
         <div class="bxo-top">
-            <div id="bxo-title" class="bxo-title">Booster-pack</div>
-            <div id="bxo-hint" class="bxo-hint">Tik op het pack om het te openen</div>
+            <div id="bxo-title" class="bxo-title">Boosterpakje</div>
+            <div id="bxo-hint" class="bxo-hint">Tik op het pakje om het te openen</div>
         </div>
         <div id="bxo-stage" class="bxo-stage">
-            <button type="button" id="bxo-pack" class="bx-pack big" aria-label="Pack openen"><span class="bxp-ico">✨</span><span class="bxp-txt">BOOSTER</span><span id="bxo-num" class="bxp-num"></span></button>
+            <button type="button" id="bxo-pack" class="bx-pack big" aria-label="Pakje openen"><span class="bxp-ico">✨</span><span class="bxp-txt">BOOSTER</span><span id="bxo-num" class="bxp-num"></span></button>
             <div id="bxo-big" class="bxo-big hidden">
                 <div class="bxo-inner">
                     <div class="bxo-face bxo-back"><span>⭐</span></div>
@@ -3386,7 +3386,7 @@
         </div>
         <div id="bxo-slots" class="bxo-slots"></div>
         <div class="bxo-actions">
-            <button type="button" id="bxo-again" class="bx-btn go hidden">Nog een pack</button>
+            <button type="button" id="bxo-again" class="bx-btn go hidden">Nog een pakje</button>
             <button type="button" id="bxo-close" class="bx-btn ghost hidden">Klaar</button>
         </div>
     </div>
@@ -3827,7 +3827,7 @@
                 if (tier >= 3) { this.bell((2349.32), now + n * 0.09, 1.2, 0.1); this.bell((3135.96), now + n * 0.09 + 0.12, 1.4, 0.08); }
             }
 
-            // Booster-pack scheurt open: oplopende spanning, dan een knal met belletjes
+            // Boosterpakje scheurt open: oplopende spanning, dan een knal met belletjes
             playPackTear() {
                 if (!this.ready()) return;
                 const now = this.ctx.currentTime;
@@ -5879,7 +5879,7 @@
             // Bonus-XP voor een nieuwe tafelster (ster 1, 2, 3)
             const STAR_XP = [0, 300, 500, 800];
 
-            // ===== BOOSTERKAARTEN: kaartenset en vaste pack-samenstelling =====
+            // ===== BOOSTERKAARTEN: kaartenset en vaste pakje-samenstelling =====
             const BX_RARITY = {
                 common: { name: 'Gewoon', rank: 0 },
                 rare:   { name: 'Zeldzaam', rank: 1 },
@@ -6060,8 +6060,6 @@
                 btnVictorySummary: document.getElementById('btn-victory-summary'),
                 btnVictoryHome: document.getElementById('btn-victory-home'),
 
-                endBadge: document.getElementById('end-badge'),
-                endTitle: document.getElementById('end-title'),
                 finalScore: document.getElementById('final-score'),
                 finalTime: document.getElementById('final-time'),
                 mistakesContainer: document.getElementById('mistakes-container'),
@@ -6223,6 +6221,7 @@
                 // Menumuziek loopt door over profielen, instellingen, tafelkeuze en statistieken; de markt heeft een eigen nummer
                 audio.setScreenMusic(musicKeyFor(name));
                 if (name === 'settings') syncSettingsUI();
+                if (name === 'boost') bxMarkBtnSeen();
                 if (name === 'start' || name === 'boost') { bxRefreshBadge(); if (name === 'boost') bxRenderScreen(); setTimeout(() => { if (!(name === 'start' && champAutoCheck())) bxMaybeIntro(); }, 400); }
                 if (name === 'champ') champPlay(); else champStop();
                 Object.entries(screens).forEach(([key, sec]) => {
@@ -6367,7 +6366,7 @@
                 }
                 saveXP();
 
-                // Ingezette kaarten zijn nu op; nieuwe sterren geven nieuwe packs
+                // Ingezette kaarten zijn nu op; nieuwe sterren geven nieuwe pakjes
                 const bxD = bxSync(now);
                 const usedCards = state.boost.cards.slice();
                 usedCards.forEach((id) => { if ((bxD.have[id] || 0) > 0) bxD.have[id] -= 1; });
@@ -7480,11 +7479,6 @@
                 document.getElementById('final-xp').textContent = `+${rs.total}`;
 
                 const perfect = state.score === TOTAL_QUESTIONS;
-                els.endBadge.textContent = perfect ? '👑' : '🏆';
-                els.endTitle.textContent = perfect ? 'PERFECT! 20 van 20!' : (state.score >= 16 ? 'Geweldige ronde!' : (state.score >= 10 ? 'Goed bezig!' : 'Blijven oefenen, je wordt steeds beter!'));
-                els.endBadge.classList.remove('pop');
-                void els.endBadge.offsetWidth;
-                els.endBadge.classList.add('pop');
 
                 const chips = [];
                 if (rs.stars > 0) chips.push(`Ronde: ${'★'.repeat(rs.stars)}${'☆'.repeat(3 - rs.stars)}`);
@@ -8088,15 +8082,15 @@
 
 
             // ================================================================
-            // BOOSTERKAARTEN: packs, verzameling, inzetten en effecten
+            // BOOSTERKAARTEN: pakjes, verzameling, inzetten en effecten
             // ================================================================
             const bxLoad = () => {
                 const d = readJSON(pk('boost'), null) || {};
-                return { earned: d.earned || 0, opened: d.opened || 0, extra: d.extra || 0, xpAcc: d.xpAcc || 0, have: d.have || {}, got: d.got || {}, intro: !!d.intro };
+                return { earned: d.earned || 0, opened: d.opened || 0, extra: d.extra || 0, xpAcc: d.xpAcc || 0, have: d.have || {}, got: d.got || {}, intro: !!d.intro, btnSeen: !!d.btnSeen };
             };
             const bxSave = (d) => { try { if (state.profileId) safeStorage.set(pk('boost'), JSON.stringify(d)); } catch (e) {} };
             const bxStarTotal = (snap) => Object.values(snap || starSnapshot()).reduce((a, b) => a + b, 0);
-            // Verdiende packs onthouden we als hoogste sterrenaantal ooit; opnieuw verdienen geeft niets dubbel
+            // Verdiende pakjes onthouden we als hoogste sterrenaantal ooit; opnieuw verdienen geeft niets dubbel
             function bxSync(snap) {
                 const d = bxLoad();
                 const st = bxStarTotal(snap);
@@ -8104,16 +8098,16 @@
                 return d;
             }
             const bxUnopened = (d) => Math.max(0, d.earned + (d.extra || 0) - d.opened);
-            // Endgame (alle 36 sterren): packs via gespeelde XP en via snelle, goede rondes
+            // Endgame (alle 36 sterren): pakjes via gespeelde XP en via snelle, goede rondes
             const BX_STARS_MAX = 36;
-            const BX_ENDGAME_XP = 10000;   // XP uit rondes per extra pack
+            const BX_ENDGAME_XP = 10000;   // XP uit rondes per extra pakje
             const BX_FAST_SECS = 50;       // snelle ronde: sneller dan dit (zelfde grens als Komeetvaart)
-            const BX_FAST_PACKS = [[40, 2], [50, 1]];   // [sneller dan (s), aantal packs]
+            const BX_FAST_PACKS = [[40, 2], [50, 1]];   // [sneller dan (s), aantal pakjes]
             const bxFastPacks = (secs) => { const t = BX_FAST_PACKS.find((x) => secs < x[0]); return t ? t[1] : 0; };
             const BX_FAST_MIN = 18;        // en minstens zoveel goed
             const BX_FAST_TABLES = 6;      // en minstens zoveel tafels gekozen (of een slimme ronde)
             const bxHaveCount = (d) => Object.values(d.have).reduce((a, b) => a + (b > 0 ? b : 0), 0);
-            // Willekeurige packs: elke kaart krijgt zijn eigen zeldzaamheid volgens vaste kansen (in %)
+            // Willekeurige pakjes: elke kaart krijgt zijn eigen zeldzaamheid volgens vaste kansen (in %)
             const BX_ODDS = [['common', 60], ['rare', 28], ['epic', 9], ['legend', 3]];
             function bxRollRarity() {
                 let r = Math.random() * 100;
@@ -8224,8 +8218,8 @@
                 const btn = document.getElementById('victory-packs');
                 if (!rs || !rs.newPacks) return;
                 document.getElementById('vp-txt').textContent = rs.fastPack
-                    ? (rs.newPacks === 1 ? '⚡ Snelle ronde! Pack openen' : `⚡ Snelle ronde! ${rs.newPacks} packs`)
-                    : (rs.newPacks === 1 ? '1 nieuw pack! Openen' : `${rs.newPacks} nieuwe packs! Openen`);
+                    ? (rs.newPacks === 1 ? '⚡ Snelle ronde! Pakje openen' : `⚡ Snelle ronde! ${rs.newPacks} pakjes`)
+                    : (rs.newPacks === 1 ? '1 nieuw pakje! Openen' : `${rs.newPacks} nieuwe pakjes! Openen`);
                 btn.classList.remove('hidden');
                 audio.playBoostPing();
             }
@@ -8250,25 +8244,39 @@
             };
             function bxRefreshBadge() {
                 const badge = document.getElementById('boost-badge');
-                if (!state.profileId) { badge.classList.add('hidden'); return; }
-                const n = bxUnopened(bxSync());
-                badge.textContent = String(n);
+                const btn = document.getElementById('btn-open-boost');
+                if (!state.profileId) { badge.classList.add('hidden'); btn.classList.remove('has-packs'); return; }
+                const d = bxSync();
+                const n = bxUnopened(d);
+                // Eerste keer dat er een pakje is: 'NIEUW' (tot het boosterscherm voor het eerst is bezocht); daarna het aantal
+                const isNew = n > 0 && !d.btnSeen && !(d.opened > 0);
+                badge.textContent = isNew ? 'NIEUW' : String(n);
+                badge.classList.toggle('is-new', isNew);
                 badge.classList.toggle('hidden', n < 1);
+                btn.classList.toggle('has-packs', n > 0);
+                btn.setAttribute('aria-label', n > 0 ? `Boosterkaarten, ${n} ${n === 1 ? 'pakje' : 'pakjes'} om te openen` : 'Boosterkaarten');
+            }
+            function bxMarkBtnSeen() {
+                if (!state.profileId) return;
+                const d = bxSync();
+                if (d.btnSeen) return;
+                d.btnSeen = true;
+                bxSave(d);
             }
             function bxRenderScreen() {
                 const d = bxSync();
                 const un = bxUnopened(d);
-                document.getElementById('bxs-count').textContent = un === 1 ? '1 pack klaar' : `${un} packs klaar`;
+                document.getElementById('bxs-count').textContent = un === 1 ? '1 pakje klaar' : `${un} pakjes klaar`;
                 document.getElementById('bxs-hint').textContent = '⭐ = 1 pakje';
                 const endgame = bxStarTotal() >= BX_STARS_MAX;
                 document.getElementById('bxs-end').classList.toggle('hidden', !endgame);
                 if (endgame) {
                     document.getElementById('bxs-bar-fill').style.width = `${Math.min(100, (d.xpAcc / BX_ENDGAME_XP) * 100)}%`;
-                    document.getElementById('bxs-end-txt').innerHTML = `Volgend pack: ${d.xpAcc.toLocaleString('nl-NL')} / ${BX_ENDGAME_XP.toLocaleString('nl-NL')} XP<br>⚡ Snelle ronde (onder ${BX_FAST_SECS} s) = ook packs`;
+                    document.getElementById('bxs-end-txt').innerHTML = `Volgend pakje: ${d.xpAcc.toLocaleString('nl-NL')} / ${BX_ENDGAME_XP.toLocaleString('nl-NL')} XP<br>⚡ Snelle ronde (onder ${BX_FAST_SECS} s) = ook pakjes`;
                 }
                 const open = document.getElementById('bxs-open');
                 open.disabled = un < 1;
-                open.textContent = un < 1 ? (endgame ? 'Speel voor packs' : 'Verdien een ster') : 'Open pack';
+                open.textContent = un < 1 ? (endgame ? 'Speel voor pakjes' : 'Verdien een ster') : 'Open pakje';
                 const found = BX_CARDS.filter((c) => (d.got[c.id] || 0) > 0).length;
                 document.getElementById('bxs-found').textContent = `${found}/${BX_CARDS.length}`;
                 document.getElementById('bxs-grid').innerHTML = BX_CARDS.map((c) => bxCardHTML(c, { tag: 'button', mini: true, lock: !(d.got[c.id] > 0), count: d.have[c.id] || 0, cls: (d.have[c.id] || 0) < 1 && d.got[c.id] > 0 ? 'dim' : '' })).join('');
@@ -8283,7 +8291,7 @@
                 const lock = !(d.got[id] > 0);
                 const have = d.have[id] || 0;
                 document.getElementById('bxv-card').innerHTML = bxCardHTML(c, { big: true, lock });
-                document.getElementById('bxv-own').textContent = lock ? 'Vind deze kaart in een pack' : (have > 0 ? `Je hebt ${have === 1 ? '1 kaart' : have + ' kaarten'}` : 'Al eens gevonden, nu niet in bezit');
+                document.getElementById('bxv-own').textContent = lock ? 'Vind deze kaart in een pakje' : (have > 0 ? `Je hebt ${have === 1 ? '1 kaart' : have + ' kaarten'}` : 'Al eens gevonden, nu niet in bezit');
                 bxViewEl.classList.remove('hidden');
                 const rank = BX_RARITY[c.r].rank;
                 if (!lock && rank >= 2) audio.playBoostPing(); else audio.playTap();
@@ -8295,7 +8303,7 @@
             });
             bxViewEl.addEventListener('click', (e) => { if (!e.target.closest('.bx-card') && !e.target.closest('#bxv-own')) { audio.playTap(); bxViewClose(); } });
 
-            // ----- uitleg bij het eerste pack -----
+            // ----- uitleg bij het eerste pakje -----
             const bxIntroEl = document.getElementById('bx-intro');
             function bxMaybeIntro() {
                 if (!state.profileId || (currentScreen !== 'start' && currentScreen !== 'boost')) return;
@@ -8304,7 +8312,7 @@
                 if (d.intro || bxUnopened(d) < 1) return;
                 d.intro = true;
                 bxSave(d);
-                document.getElementById('bxi-go').textContent = currentScreen === 'boost' ? 'Begrepen!' : 'Naar mijn pack';
+                document.getElementById('bxi-go').textContent = currentScreen === 'boost' ? 'Begrepen!' : 'Naar mijn pakje';
                 bxIntroEl.classList.remove('hidden');
                 audio.playBoostPing();
             }
@@ -8344,7 +8352,7 @@
                 const un = bxUnopened(d);
                 const link = document.getElementById('bxp-packs');
                 link.classList.toggle('hidden', un < 1);
-                link.textContent = un === 1 ? '📦 Je hebt nog 1 pack om te openen' : `📦 Je hebt nog ${un} packs om te openen`;
+                link.textContent = un === 1 ? '📦 Je hebt nog 1 pakje om te openen' : `📦 Je hebt nog ${un} pakjes om te openen`;
             }
             function bxPickClose() { bxPickEl.classList.add('hidden'); }
             document.getElementById('bxp-grid').addEventListener('click', (e) => {
@@ -8366,7 +8374,7 @@
             document.getElementById('bxp-cancel').addEventListener('click', () => { audio.playTap(); bxPickClose(); });
             document.getElementById('bxp-packs').addEventListener('click', () => { bxPickClose(); showScreen('boost'); });
 
-            // ----- pack uitpakken (met animatie en eigen muziek) -----
+            // ----- pakje uitpakken (met animatie en eigen muziek) -----
             const bxoEl = document.getElementById('bx-open');
             const bxoPack = document.getElementById('bxo-pack');
             const bxoBig = document.getElementById('bxo-big');
@@ -8394,9 +8402,9 @@
                 bxo.res = res;
                 bxo.i = 0;
                 bxo.phase = 'pack';
-                document.getElementById('bxo-title').textContent = 'Booster-pack';
+                document.getElementById('bxo-title').textContent = 'Boosterpakje';
                 document.getElementById('bxo-num').textContent = `#${res.n}`;
-                bxoHint.textContent = 'Tik op het pack om het te openen';
+                bxoHint.textContent = 'Tik op het pakje om het te openen';
                 bxoEl.classList.remove('done');
                 bxoPack.classList.remove('tearing', 'hidden');
                 bxoBig.className = 'bxo-big hidden';
@@ -8487,7 +8495,7 @@
                 const left = bxUnopened(bxLoad());
                 const again = document.getElementById('bxo-again');
                 again.classList.toggle('hidden', left < 1);
-                again.textContent = `Nog een pack (${left})`;
+                again.textContent = `Nog een pakje (${left})`;
                 const close = document.getElementById('bxo-close');
                 close.classList.remove('hidden');
                 close.textContent = 'Klaar';
@@ -8641,7 +8649,7 @@
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '26';
+            const APP_VERSION = '27';
             document.getElementById('pf-ver').textContent = `v${APP_VERSION}`;
             function syncSettingsUI() {
                 setSw('st-music-on', audio.musicEnabled);

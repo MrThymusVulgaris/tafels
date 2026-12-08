@@ -26,10 +26,10 @@ De app is één enkel HTML-bestand (geen framework, geen build-stap) en is een i
 - Deeltjes, geluid en muziek groeien mee met je prestaties; geluiden hebben een gelijkmatig volume en nummers lopen netjes in elkaar over. In de instellingen zet je alle muziek, geluid en visuele effecten (rustige modus) aan of uit.
 
 **Boosterkaarten**
-- Tafelsterren leveren boosterpacks op met kaarten van verschillende zeldzaamheid en met uiteenlopende effecten.
+- Tafelsterren leveren boosterpakjes op met kaarten van verschillende zeldzaamheid en met uiteenlopende effecten.
 - Pakjes uitpakken gebeurt met animatie en muziek. De verzameling staat op een eigen scherm; tik op een kaart voor een grote weergave.
 - Voor een ronde zet je zelf kaarten in die extra XP opleveren. Wat ze opleveren zie je terug op het overwinningsscherm.
-- Heb je alle sterren al, dan blijf je packs verdienen door te blijven spelen, en een snelle, goede ronde kan ook een pack opleveren.
+- Heb je alle sterren al, dan blijf je pakjes verdienen door te blijven spelen, en een snelle, goede ronde kan ook een pakje opleveren.
 
 **Meer**
 - Een geheim bonusscherm wacht op wie alle tafels volledig onder de knie heeft.
@@ -61,7 +61,7 @@ Open de link in Safari, tik op *Delen* en kies *Zet op beginscherm*. (Dit is nie
 
 ### Een update uitrollen
 
-1. Pas in `sw.js` de regel `const CACHE = 'tafels-v26';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v27'`), en zet in `index.html` `APP_VERSION` op hetzelfde nummer (bijvoorbeeld `'27'`). Dat nummer staat klein onderaan het profielscherm, zodat je op een geïnstalleerd apparaat kunt zien welke versie draait.
+1. Pas in `sw.js` de regel `const CACHE = 'tafels-v27';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v28'`), en zet in `index.html` `APP_VERSION` op hetzelfde nummer (bijvoorbeeld `'28'`). Dat nummer staat klein onderaan het profielscherm, zodat je op een geïnstalleerd apparaat kunt zien welke versie draait.
 2. Zet de bestanden online.
 3. Op een geïnstalleerd apparaat verschijnt de nieuwe versie nadat je de app **één keer helemaal sluit en weer opent**.
 
@@ -141,7 +141,7 @@ Open the link in Safari, tap *Share* and choose *Add to Home Screen*. (This has 
 
 ### Rolling out an update
 
-1. In `sw.js`, change the line `const CACHE = 'tafels-v26';` to the next number (for example `'tafels-v27'`), and set `APP_VERSION` in `index.html` to the same number (for example `'27'`). That number is shown in small letters at the bottom of the profile screen, so you can see which version an installed device is running.
+1. In `sw.js`, change the line `const CACHE = 'tafels-v27';` to the next number (for example `'tafels-v28'`), and set `APP_VERSION` in `index.html` to the same number (for example `'28'`). That number is shown in small letters at the bottom of the profile screen, so you can see which version an installed device is running.
 2. Put the files online.
 3. On an installed device the new version appears after you **fully close and reopen the app once**.
 
