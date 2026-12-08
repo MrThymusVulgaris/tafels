@@ -23,7 +23,7 @@ De app is één enkel HTML-bestand (geen framework, geen build-stap) en is een i
 - XP, levels, reeksen, snelheid en kisten maken van elke ronde een spel, met een overwinningsscherm waarin alle beloningen worden opgeteld.
 - Per tafel verdien je sterren naarmate je ze beter beheerst.
 - Sommen die je al goed kent leveren minder op dan lastige sommen, zodat echt oefenen loont.
-- Deeltjes, geluid en muziek groeien mee met je prestaties; geluiden hebben een gelijkmatig volume en nummers lopen netjes in elkaar over. In de instellingen zet je alle muziek, geluid en visuele effecten (rustige modus) aan of uit.
+- Deeltjes, geluid en muziek groeien mee met je prestaties; geluiden hebben een gelijkmatig volume en nummers lopen netjes in elkaar over. Schermovergangen, knoppen, sterren en effecten gebruiken moderne, vloeiende animaties. In de instellingen zet je alle muziek, geluid en visuele effecten (rustige modus) aan of uit.
 
 **Boosterkaarten**
 - Tafelsterren leveren boosterpakjes op met kaarten van verschillende zeldzaamheid en met uiteenlopende effecten.
@@ -61,7 +61,7 @@ Open de link in Safari, tik op *Delen* en kies *Zet op beginscherm*. (Dit is nie
 
 ### Een update uitrollen
 
-1. Pas in `sw.js` de regel `const CACHE = 'tafels-v30';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v31'`), en zet in `index.html` `APP_VERSION` op hetzelfde nummer (bijvoorbeeld `'31'`). Dat nummer staat klein onderaan het profielscherm en in de instellingen, zodat je op een geïnstalleerd apparaat kunt zien welke versie draait.
+1. Pas in `sw.js` de regel `const CACHE = 'tafels-v31';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v32'`), en zet in `index.html` `APP_VERSION` op hetzelfde nummer (bijvoorbeeld `'32'`). Dat nummer staat klein onderaan het profielscherm en in de instellingen, zodat je op een geïnstalleerd apparaat kunt zien welke versie draait.
 2. Zet de bestanden online.
 3. Op een geïnstalleerd apparaat verschijnt de nieuwe versie nadat je de app **één keer helemaal sluit en weer opent**.
 
@@ -103,7 +103,7 @@ The app is a single HTML file (no framework, no build step) and an installable w
 - XP, levels, streaks, speed and chests turn every round into a game, with a victory screen that adds up all rewards.
 - Every table earns stars as you master it better.
 - Sums you already know well earn less than difficult ones, so real practice pays off.
-- Particles, sound and music grow with your performance; sounds have an even volume and tracks hand over cleanly. In the settings you can switch music, sound and visual effects (calm mode) on or off.
+- Particles, sound and music grow with your performance; sounds have an even volume and tracks hand over cleanly. Screen transitions, buttons, stars and effects use modern, smooth animations. In the settings you can switch music, sound and visual effects (calm mode) on or off.
 
 **Booster cards**
 - Table stars earn booster packs with cards of different rarity and a variety of effects.
@@ -141,7 +141,7 @@ Open the link in Safari, tap *Share* and choose *Add to Home Screen*. (This has 
 
 ### Rolling out an update
 
-1. In `sw.js`, change the line `const CACHE = 'tafels-v30';` to the next number (for example `'tafels-v31'`), and set `APP_VERSION` in `index.html` to the same number (for example `'31'`). That number is shown in small letters at the bottom of the profile selection and in the settings, so you can see which version an installed device is running.
+1. In `sw.js`, change the line `const CACHE = 'tafels-v31';` to the next number (for example `'tafels-v32'`), and set `APP_VERSION` in `index.html` to the same number (for example `'32'`). That number is shown in small letters at the bottom of the profile selection and in the settings, so you can see which version an installed device is running.
 2. Put the files online.
 3. On an installed device the new version appears after you **fully close and reopen the app once**.
 

@@ -2829,6 +2829,206 @@
 
 
         /* ============================================================================
+           16. MODERNE ANIMATIES: veerkrachtige beweging, glans, gloed en stralen in de hele app
+           ============================================================================ */
+        :root { --spring: cubic-bezier(0.34, 1.56, 0.64, 1); --ease-out: cubic-bezier(0.22, 1, 0.36, 1); }
+        @keyframes scrIn { from { opacity: 0; transform: translateY(16px) scale(0.985); } to { opacity: 1; transform: none; } }
+        @keyframes riseIn { from { opacity: 0; transform: translateY(22px) scale(0.96); } to { opacity: 1; transform: none; } }
+        @keyframes fadeIn2 { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes sheetIn { from { opacity: 0; transform: translateY(40px) scale(0.94); } to { opacity: 1; transform: none; } }
+        @keyframes sweepOnce { 0% { left: -60%; } 100% { left: 130%; } }
+        @keyframes icoPop { from { opacity: 0; transform: scale(0) rotate(-30deg); } to { opacity: 1; transform: none; } }
+
+        /* schermen: zacht binnenvliegen, kaarten en knoppen veren na elkaar op hun plek */
+        .screen.scr-in { animation: scrIn 0.38s var(--ease-out) backwards; }
+        .screen.scr-in .pf-card, .screen.scr-in .st-card, .screen.scr-in .pp-stat, .screen.scr-in .stat-box { animation: riseIn 0.5s var(--spring) backwards; }
+        .screen.scr-in .pf-card:nth-child(2), .screen.scr-in .st-card:nth-child(2), .screen.scr-in .pp-stat:nth-child(2), .screen.scr-in .stat-box:nth-child(2) { animation-delay: 0.07s; }
+        .screen.scr-in .pf-card:nth-child(3), .screen.scr-in .st-card:nth-child(3), .screen.scr-in .pp-stat:nth-child(3), .screen.scr-in .stat-box:nth-child(3) { animation-delay: 0.14s; }
+        .screen.scr-in .pf-card:nth-child(4), .screen.scr-in .st-card:nth-child(4) { animation-delay: 0.21s; }
+        .screen.scr-in .pf-card:nth-child(5), .screen.scr-in .st-card:nth-child(5) { animation-delay: 0.28s; }
+        #screen-start.scr-in .table-btn { animation: tbIn 0.45s var(--spring) backwards; animation-delay: calc(var(--i, 0) * 24ms + 90ms); }
+        @keyframes tbIn { from { opacity: 0; transform: translateY(12px) scale(0.6); } to { opacity: 1; transform: none; } }
+        @keyframes tbPop { 0% { transform: scale(0.86); } 55% { transform: scale(1.09); } 100% { transform: scale(1); } }
+        .table-btn.tb-pop.tb-pop { animation: tbPop 0.42s var(--spring); animation-delay: calc(var(--w, 0) * 22ms); }
+        #screen-start .table-btn:nth-child(1) { --i: 0; }
+        #screen-start .table-btn:nth-child(2) { --i: 1; }
+        #screen-start .table-btn:nth-child(3) { --i: 2; }
+        #screen-start .table-btn:nth-child(4) { --i: 3; }
+        #screen-start .table-btn:nth-child(5) { --i: 4; }
+        #screen-start .table-btn:nth-child(6) { --i: 5; }
+        #screen-start .table-btn:nth-child(7) { --i: 6; }
+        #screen-start .table-btn:nth-child(8) { --i: 7; }
+        #screen-start .table-btn:nth-child(9) { --i: 8; }
+        #screen-start .table-btn:nth-child(10) { --i: 9; }
+        #screen-start .table-btn:nth-child(11) { --i: 10; }
+        #screen-start .table-btn:nth-child(12) { --i: 11; }
+        /* titel en logo op de profielkeuze, pijltje dat uitnodigt */
+        .pf-brand .brand-icon { animation: bxFloatSm 3.6s ease-in-out infinite; }
+        .pf-brand .brand-title { background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.95) 50%, rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #fffbeb 0%, #fde047 45%, #f59e0b 100%); background-size: 260% 100%, 100% 100%; background-position: 150% 0, 0 0; background-repeat: no-repeat; animation: bxShine 4.2s linear 1s infinite; }
+        .pf-go { display: inline-block; animation: goNudge 2.4s ease-in-out infinite; }
+        @keyframes goNudge { 0%, 65%, 100% { transform: none; } 80% { transform: translateX(5px); } }
+
+        /* startknop: glanssprong; voortgangsbalken: stromende glans */
+        .btn-start { overflow: hidden; }
+        .btn-start::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 32%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: bxNewShine 3.6s ease-in-out 1.2s infinite; pointer-events: none; }
+        .btn-start:disabled::after, .btn-start:active::after { display: none; }
+        .progress-fill, .hp-fill, .pp-fill, .level-fill, #xp-bar-fill { position: relative; overflow: hidden; }
+        .progress-fill::after, .hp-fill::after, .pp-fill::after, .level-fill::after, #xp-bar-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%) 150% 0 / 260% 100% no-repeat; animation: bxShine 2.8s linear infinite; pointer-events: none; }
+
+        /* speelscherm: som en antwoorden veren binnen, goed en fout krijgen elk hun eigen reactie */
+        .question-math.q-in { animation: qMath 0.45s var(--spring); }
+        @keyframes qMath { from { opacity: 0; transform: translateY(14px) scale(0.78); } to { opacity: 1; transform: none; } }
+        .mc-btn { position: relative; overflow: hidden; animation: mcIn 0.46s var(--spring) backwards; transition: opacity 0.25s ease, transform 0.12s ease, filter 0.2s ease; }
+        .mc-btn:nth-child(2):not(.correct):not(.wrong):not(.reveal) { animation-delay: 0.05s; }
+        .mc-btn:nth-child(3):not(.correct):not(.wrong):not(.reveal) { animation-delay: 0.1s; }
+        .mc-btn:nth-child(4):not(.correct):not(.wrong):not(.reveal) { animation-delay: 0.15s; }
+        @keyframes mcIn { from { opacity: 0; transform: translateY(28px) scale(0.84); } to { opacity: 1; transform: none; } }
+        .mc-btn:disabled:not(.correct):not(.wrong):not(.reveal) { transform: scale(0.95); }
+        .mc-btn.correct { animation: mcCorrect 0.55s var(--spring); }
+        @keyframes mcCorrect { 0% { transform: scale(1); } 35% { transform: scale(1.08); } 100% { transform: scale(1); } }
+        .mc-btn.correct::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 38%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: sweepOnce 0.7s ease-out 0.05s both; pointer-events: none; }
+        .mc-btn.wrong { animation: mcWrong 0.5s ease; }
+        @keyframes mcWrong { 0%, 100% { transform: translateX(0) rotate(0); } 15% { transform: translateX(-9px) rotate(-1.5deg); } 35% { transform: translateX(8px) rotate(1.2deg); } 55% { transform: translateX(-6px); } 75% { transform: translateX(4px); } }
+        .mc-btn.reveal { animation: mcReveal 0.9s ease-in-out 0.2s backwards; }
+        @keyframes mcReveal { 0% { transform: scale(0.96); box-shadow: 0 0 0 rgba(74, 222, 128, 0); } 40% { transform: scale(1.05); box-shadow: 0 0 30px rgba(74, 222, 128, 0.95); } 100% { transform: scale(1); } }
+        .num-display.correct { animation: numOk 0.5s var(--spring); box-shadow: 0 0 24px rgba(74, 222, 128, 0.7); }
+        @keyframes numOk { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
+        .streak-pill-badge.bump { animation: pillBump 0.45s var(--spring); }
+        @keyframes pillBump { 0% { transform: scale(1); } 40% { transform: scale(1.4) rotate(-6deg); } 100% { transform: scale(1); } }
+        .fever-strip.tick { animation: feverTick 0.45s var(--spring); }
+        @keyframes feverTick { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
+        .feedback-line.visible.err { animation: feedIn 0.4s var(--spring); }
+        @keyframes feedIn { from { opacity: 0; transform: translateY(10px) scale(0.9); } to { opacity: 1; transform: none; } }
+        .slot-roulette-banner { transform: translate(-50%, -30px) scale(0.8); overflow: hidden; transition: opacity 0.22s ease, transform 0.45s var(--spring); }
+        .slot-roulette-banner.active { transform: translate(-50%, 0) scale(1); }
+        .slot-roulette-banner::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 35%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0)); transform: skewX(-18deg); opacity: 0; pointer-events: none; }
+        .slot-roulette-banner.active::after { opacity: 1; animation: bxNewShine 1.4s ease-in-out 0.4s infinite; }
+        .xp-hud.level-up::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 35%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: sweepOnce 0.8s ease-out both; pointer-events: none; }
+        @keyframes lvlPop { 0% { transform: scale(1); } 35% { transform: scale(1.7) rotate(-6deg); } 60% { transform: scale(0.92) rotate(3deg); } 100% { transform: scale(1) rotate(0); } }
+
+        /* overwinning: titel met glans, kist met gloed die oploopt, kostbaarheden met glans, sterren met ring en gloed */
+        .victory-heading { background: linear-gradient(100deg, rgba(253, 224, 71, 0) 38%, rgba(253, 224, 71, 0.95) 50%, rgba(253, 224, 71, 0) 62%) 150% 0 / 260% 100% no-repeat, linear-gradient(#ffffff, #ffffff); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 4px 14px rgba(245, 158, 11, 0.65)); animation: headIn 0.7s var(--spring) 0.15s backwards, bxShine 3.2s linear 1s infinite; }
+        .victory-heading.perfect { background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 1) 50%, rgba(255, 255, 255, 0) 64%), linear-gradient(#fde047, #fde047); }
+        @keyframes headIn { from { opacity: 0; transform: translateY(-18px) scale(0.7); } to { opacity: 1; transform: none; } }
+        .chest-centerpiece::before { content: ''; position: absolute; inset: -45%; z-index: -1; border-radius: 50%; background: radial-gradient(circle, rgba(253, 224, 71, 0.55), rgba(245, 158, 11, 0.18) 45%, transparent 68%); opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
+        .chest-centerpiece:has(.rumble)::before { opacity: 0.45; animation: chestAura 0.5s ease-in-out infinite; }
+        .chest-centerpiece:has(.rumble-fast)::before { opacity: 0.85; animation: chestAura 0.25s ease-in-out infinite; }
+        .victory-stage.stage-opened .chest-centerpiece::before { opacity: 1; animation: chestAura 2.4s ease-in-out infinite; }
+        @keyframes chestAura { 0%, 100% { transform: scale(0.92); } 50% { transform: scale(1.08); } }
+        .loot-row { position: relative; overflow: hidden; }
+        .loot-row.in::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 30%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: sweepOnce 0.8s ease-out 0.15s both; pointer-events: none; }
+        .loot-row.in .loot-ico { animation: icoPop 0.5s var(--spring) 0.1s backwards; }
+        .loot-row.big.in { animation: lootGlow 2.2s ease-in-out 0.6s infinite; }
+        @keyframes lootGlow { 0%, 100% { box-shadow: 0 0 0 rgba(253, 224, 71, 0); } 50% { box-shadow: 0 0 16px rgba(253, 224, 71, 0.55); } }
+        @keyframes lootSlam { 0% { transform: scale(1); } 28% { transform: scale(1.55) rotate(-3deg); } 55% { transform: scale(0.94) rotate(1deg); } 100% { transform: scale(1); } }
+        .vstar { position: relative; }
+        .vstar.on { animation: starPop 0.85s var(--ease-out), starGlow 2.4s ease-in-out 0.9s infinite; }
+        @keyframes starPop { 0% { transform: scale(0.1) rotate(-70deg); opacity: 0; } 50% { transform: scale(1.85) rotate(14deg); opacity: 1; } 75% { transform: scale(0.92) rotate(-4deg); } 100% { transform: scale(1) rotate(0); } }
+        @keyframes starGlow { 0%, 100% { text-shadow: 0 0 14px rgba(250, 204, 21, 0.85); } 50% { text-shadow: 0 0 26px rgba(253, 224, 71, 1), 0 0 6px #fff; } }
+        .vstar.on::before { content: ''; position: absolute; left: 50%; top: 50%; width: 1.4em; height: 1.4em; margin: -0.7em 0 0 -0.7em; border-radius: 50%; border: 3px solid rgba(253, 224, 71, 0.95); animation: starRing 0.85s ease-out both; pointer-events: none; }
+        @keyframes starRing { from { transform: scale(0.3); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
+        .level-line { transform: translateY(8px); transition: opacity 0.4s ease, transform 0.5s var(--spring); }
+        .level-line.show { transform: none; }
+        .victory-kicker:not(:empty) { animation: kickIn 0.65s var(--spring) backwards; }
+        @keyframes kickIn { from { opacity: 0; transform: scale(2.3) rotate(-6deg); } to { opacity: 1; transform: none; } }
+        .master-bonus-banner { position: relative; overflow: hidden; }
+        .master-bonus-banner.slam::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 30%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: bxNewShine 2.2s ease-in-out 0.6s infinite; pointer-events: none; }
+        #screen-victory:not(.hidden) .victory-footer { animation: riseIn 0.6s var(--spring) 0.6s backwards; }
+
+        /* vensters: achtergrond vervaagt in, het venster veert omhoog */
+        .modal-backdrop:not(.hidden), .bx-modal:not(.hidden), .bxo:not(.hidden) { animation: fadeIn2 0.25s ease; }
+        .modal-backdrop:not(.hidden) .modal-card, .bx-modal:not(.hidden) .bx-sheet { animation: sheetIn 0.45s var(--spring); }
+        /* geen beweging: alle nieuwe animaties uit */
+        body.no-motion .screen.scr-in,
+        body.no-motion .screen.scr-in .pf-card,
+        body.no-motion .screen.scr-in .st-card,
+        body.no-motion .screen.scr-in .pp-stat,
+        body.no-motion .screen.scr-in .stat-box,
+        body.no-motion #screen-start.scr-in .table-btn,
+        body.no-motion .table-btn.tb-pop,
+        body.no-motion .pf-brand .brand-icon,
+        body.no-motion .pf-brand .brand-title,
+        body.no-motion .pf-go,
+        body.no-motion .progress-fill::after,
+        body.no-motion .hp-fill::after,
+        body.no-motion .pp-fill::after,
+        body.no-motion .level-fill::after,
+        body.no-motion #xp-bar-fill::after,
+        body.no-motion .question-math.q-in,
+        body.no-motion .mc-btn,
+        body.no-motion .mc-btn.correct,
+        body.no-motion .mc-btn.wrong,
+        body.no-motion .mc-btn.reveal,
+        body.no-motion .num-display.correct,
+        body.no-motion .streak-pill-badge.bump,
+        body.no-motion .fever-strip.tick,
+        body.no-motion .feedback-line.visible.err,
+        body.no-motion .victory-heading,
+        body.no-motion .chest-centerpiece::before,
+        body.no-motion .loot-row.in .loot-ico,
+        body.no-motion .loot-row.big.in,
+        body.no-motion .vstar.on,
+        body.no-motion .victory-kicker:not(:empty),
+        body.no-motion #screen-victory:not(.hidden) .victory-footer,
+        body.no-motion .modal-backdrop:not(.hidden),
+        body.no-motion .bx-modal:not(.hidden),
+        body.no-motion .bxo:not(.hidden),
+        body.no-motion .modal-backdrop:not(.hidden) .modal-card,
+        body.no-motion .bx-modal:not(.hidden) .bx-sheet { animation: none !important; }
+        body.no-motion .btn-start::after,
+        body.no-motion .mc-btn.correct::after,
+        body.no-motion .slot-roulette-banner::after,
+        body.no-motion .xp-hud.level-up::after,
+        body.no-motion .loot-row.in::after,
+        body.no-motion .vstar.on::before,
+        body.no-motion .master-bonus-banner.slam::after { display: none; }
+        @media (prefers-reduced-motion: reduce) {
+            .screen.scr-in,
+            .screen.scr-in .pf-card,
+            .screen.scr-in .st-card,
+            .screen.scr-in .pp-stat,
+            .screen.scr-in .stat-box,
+            #screen-start.scr-in .table-btn,
+            .table-btn.tb-pop,
+            .pf-brand .brand-icon,
+            .pf-brand .brand-title,
+            .pf-go,
+            .progress-fill::after,
+            .hp-fill::after,
+            .pp-fill::after,
+            .level-fill::after,
+            #xp-bar-fill::after,
+            .question-math.q-in,
+            .mc-btn,
+            .mc-btn.correct,
+            .mc-btn.wrong,
+            .mc-btn.reveal,
+            .num-display.correct,
+            .streak-pill-badge.bump,
+            .fever-strip.tick,
+            .feedback-line.visible.err,
+            .victory-heading,
+            .chest-centerpiece::before,
+            .loot-row.in .loot-ico,
+            .loot-row.big.in,
+            .vstar.on,
+            .victory-kicker:not(:empty),
+            #screen-victory:not(.hidden) .victory-footer,
+            .modal-backdrop:not(.hidden),
+            .bx-modal:not(.hidden),
+            .bxo:not(.hidden),
+            .modal-backdrop:not(.hidden) .modal-card,
+            .bx-modal:not(.hidden) .bx-sheet { animation: none !important; }
+            .btn-start::after,
+            .mc-btn.correct::after,
+            .slot-roulette-banner::after,
+            .xp-hud.level-up::after,
+            .loot-row.in::after,
+            .vstar.on::before,
+            .master-bonus-banner.slam::after { display: none; }
+        }
+
+        /* ============================================================================
            15. GEHEIM KAMPIOENSSCHERM
            ============================================================================ */
         #screen-champ { position: relative; background: radial-gradient(circle at 50% 30%, #7c4a03 0%, #3b1d6e 45%, #0b0830 100%); }
@@ -3058,7 +3258,7 @@
                     <div class="st-card bxs-hero">
                         <div class="bx-pack sm" aria-hidden="true"><span class="bxp-ico">✨</span><span class="bxp-txt">BOOSTER</span></div>
                         <div class="bxs-info">
-                            <div id="bxs-count" class="bxs-count">Geen pakjes klaar</div>
+                            <div id="bxs-count" class="bxs-count">Geen pakjes</div>
                             <div id="bxs-hint" class="bxs-hint"></div>
                             <div id="bxs-end" class="bxs-end hidden"><div class="bxs-bar"><i id="bxs-bar-fill"></i></div><div id="bxs-end-txt" class="bxs-endtxt"></div></div>
                             <button type="button" id="bxs-open" class="bx-btn go">Open pakje</button>
@@ -5665,6 +5865,8 @@
                         drag: 0.985,
                         w: 7 + Math.random() * 5,
                         h: 4 + Math.random() * 4,
+                        shape: i % 4 === 0 ? 1 : 0,
+                        phase: Math.random() * Math.PI * 2,
                         color: colors[i % colors.length],
                         rot: Math.random() * Math.PI * 2,
                         rotSpeed: (Math.random() - 0.5) * 12,
@@ -5690,6 +5892,7 @@
                 ];
                 const pal = palettes[Math.floor(Math.random() * palettes.length)];
                 this.spawnShockwave(fx, fy, pal[0], 130);
+                this.spawnSparkles(fx, fy, 7, pal, 1.1);
 
                 const rays = 34;
                 for (let i = 0; i < rays; i++) {
@@ -5707,6 +5910,32 @@
                         color: pal[i % pal.length],
                         life: 0.85 + Math.random() * 0.4,
                         maxLife: 1.25
+                    });
+                }
+            }
+
+            /**
+             * Twinkelende vierpuntssterren die uitwaaieren en krimpen
+             */
+            spawnSparkles(x, y, count = 10, palette = null, power = 1) {
+                if (!this.particlesOn) return;
+                const pal = palette || ['#fff7c2', '#fde047', '#ffffff'];
+                for (let i = 0; i < count; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = (60 + Math.random() * 170) * power;
+                    this.particles.push({
+                        kind: 'star',
+                        x, y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 30,
+                        drag: 0.955,
+                        size: 7 + Math.random() * 9,
+                        color: pal[i % pal.length],
+                        rot: Math.random() * Math.PI,
+                        rotSpeed: (Math.random() - 0.5) * 6,
+                        phase: Math.random() * Math.PI * 2,
+                        life: 0.7 + Math.random() * 0.6,
+                        maxLife: 1.3
                     });
                 }
             }
@@ -5807,12 +6036,23 @@
                         this.shockwaves.splice(i, 1);
                         continue;
                     }
+                    const swA = Math.max(0, sw.alpha);
                     ctx.save();
+                    ctx.globalCompositeOperation = 'lighter';
                     ctx.beginPath();
                     ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = sw.color;
+                    ctx.globalAlpha = swA * 0.1;
+                    ctx.fill();
                     ctx.strokeStyle = sw.color;
-                    ctx.globalAlpha = Math.max(0, sw.alpha);
+                    ctx.globalAlpha = swA;
                     ctx.lineWidth = 4;
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.arc(sw.x, sw.y, sw.radius * 0.82, 0, Math.PI * 2);
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.globalAlpha = swA * 0.55;
+                    ctx.lineWidth = 1.6;
                     ctx.stroke();
                     ctx.restore();
                 }
@@ -5834,16 +6074,20 @@
 
                     if (rb.trail.length > 1) {
                         ctx.save();
-                        ctx.beginPath();
-                        ctx.moveTo(rb.trail[0].x, rb.trail[0].y);
-                        for (let j = 1; j < rb.trail.length; j++) {
-                            ctx.lineTo(rb.trail[j].x, rb.trail[j].y);
-                        }
+                        ctx.globalCompositeOperation = 'lighter';
                         ctx.strokeStyle = rb.color;
-                        ctx.lineWidth = 5;
                         ctx.lineCap = 'round';
-                        ctx.globalAlpha = Math.min(1, rb.life * 1.4);
-                        ctx.stroke();
+                        const tl = rb.trail.length;
+                        const fade = Math.min(1, rb.life * 1.4);
+                        for (let j = 1; j < tl; j++) {
+                            const f = j / tl;
+                            ctx.globalAlpha = fade * (0.15 + 0.85 * f);
+                            ctx.lineWidth = 1.5 + 5 * f;
+                            ctx.beginPath();
+                            ctx.moveTo(rb.trail[j - 1].x, rb.trail[j - 1].y);
+                            ctx.lineTo(rb.trail[j].x, rb.trail[j].y);
+                            ctx.stroke();
+                        }
                         ctx.restore();
                     }
                 }
@@ -5880,6 +6124,14 @@
 
                         ctx.save();
                         ctx.translate(p.x, p.y);
+                        ctx.globalCompositeOperation = 'lighter';
+                        ctx.globalAlpha = 0.32;
+                        ctx.fillStyle = p.color;
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size * 2.1, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.globalCompositeOperation = 'source-over';
+                        ctx.globalAlpha = 1;
                         ctx.rotate(p.rot);
                         ctx.fillStyle = p.color;
                         ctx.strokeStyle = '#ffffff';
@@ -5913,12 +6165,21 @@
                         ctx.translate(p.x, p.y);
                         ctx.scale(scaleX, 1);
                         ctx.globalAlpha = Math.min(1, p.life * 2);
-                        ctx.fillStyle = '#fbbf24';
+                        const cg = ctx.createLinearGradient(-p.size, -p.size, p.size, p.size);
+                        cg.addColorStop(0, '#fff3b0');
+                        cg.addColorStop(0.5, '#fbbf24');
+                        cg.addColorStop(1, '#d97706');
+                        ctx.fillStyle = cg;
                         ctx.strokeStyle = '#b45309';
                         ctx.lineWidth = 2;
                         ctx.beginPath();
                         ctx.arc(0, 0, p.size, 0, Math.PI * 2);
                         ctx.fill();
+                        ctx.stroke();
+                        ctx.strokeStyle = 'rgba(146, 64, 14, 0.55)';
+                        ctx.lineWidth = 1.2;
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size * 0.6, 0, Math.PI * 2);
                         ctx.stroke();
                         ctx.restore();
                     } else if (p.kind === 'confetti') {
@@ -5927,20 +6188,29 @@
                         p.x += p.vx * dt;
                         p.y += p.vy * dt;
                         p.rot += p.rotSpeed * dt;
+                        p.x += Math.sin(p.rot * 0.7 + p.phase) * 18 * dt;
+                        const flip = 0.25 + 0.75 * Math.abs(Math.cos(p.rot * 1.4 + p.phase));
 
                         ctx.save();
                         ctx.translate(p.x, p.y);
                         ctx.rotate(p.rot);
                         ctx.globalAlpha = Math.min(1, p.life * 1.5);
                         ctx.fillStyle = p.color;
-                        ctx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h);
+                        if (p.shape === 1) {
+                            ctx.beginPath();
+                            ctx.ellipse(0, 0, p.w * 0.42, p.w * 0.42 * flip, 0, 0, Math.PI * 2);
+                            ctx.fill();
+                        } else {
+                            ctx.fillRect(-p.w * 0.5, -p.h * 0.5 * flip, p.w, p.h * flip);
+                        }
                         ctx.restore();
                     } else if (p.kind === 'flame') {
                         p.x += p.vx * dt;
                         p.y += p.vy * dt;
                         const ratio = p.life / p.maxLife;
                         ctx.save();
-                        ctx.globalAlpha = ratio * 0.85;
+                        ctx.globalCompositeOperation = 'lighter';
+                        ctx.globalAlpha = ratio * 0.8;
                         ctx.fillStyle = p.color;
                         ctx.beginPath();
                         ctx.arc(p.x, p.y, p.size * ratio, 0, Math.PI * 2);
@@ -5953,10 +6223,37 @@
                         p.y += p.vy * dt;
                         const ratio = p.life / p.maxLife;
                         ctx.save();
+                        ctx.globalCompositeOperation = 'lighter';
                         ctx.globalAlpha = ratio;
+                        ctx.strokeStyle = p.color;
+                        ctx.lineCap = 'round';
+                        ctx.lineWidth = Math.max(1, p.size * ratio * 1.2);
+                        ctx.beginPath();
+                        ctx.moveTo(p.x - p.vx * 0.04, p.y - p.vy * 0.04);
+                        ctx.lineTo(p.x, p.y);
+                        ctx.stroke();
+                        ctx.restore();
+                    } else if (p.kind === 'star') {
+                        p.x += p.vx * dt;
+                        p.y += p.vy * dt;
+                        p.vx *= p.drag;
+                        p.vy *= p.drag;
+                        p.rot += p.rotSpeed * dt;
+                        p.phase += dt * 14;
+                        const ratio = p.life / p.maxLife;
+                        const r = p.size * Math.sin(Math.min(1, ratio * 1.4) * Math.PI * 0.5) * (0.75 + 0.25 * Math.sin(p.phase));
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rot);
+                        ctx.globalCompositeOperation = 'lighter';
+                        ctx.globalAlpha = Math.min(1, ratio * 1.6);
                         ctx.fillStyle = p.color;
                         ctx.beginPath();
-                        ctx.arc(p.x, p.y, p.size * ratio, 0, Math.PI * 2);
+                        ctx.moveTo(0, -r);
+                        ctx.quadraticCurveTo(r * 0.14, -r * 0.14, r, 0);
+                        ctx.quadraticCurveTo(r * 0.14, r * 0.14, 0, r);
+                        ctx.quadraticCurveTo(-r * 0.14, r * 0.14, -r, 0);
+                        ctx.quadraticCurveTo(-r * 0.14, -r * 0.14, 0, -r);
                         ctx.fill();
                         ctx.restore();
                     }
@@ -5974,15 +6271,23 @@
                     ft.vy *= 0.94;
                     const alpha = Math.min(1, (ft.life / ft.maxLife) * 1.6);
 
+                    // Veerkrachtig binnenploppen (easeOutBack) en een zachte gloed in de kleur van de tekst
+                    const popT = Math.min(1, (ft.maxLife - ft.life) / 0.26);
+                    const popS = 1 + 2.70158 * Math.pow(popT - 1, 3) + 1.70158 * Math.pow(popT - 1, 2);
                     ctx.save();
                     ctx.globalAlpha = alpha;
+                    ctx.translate(ft.x, ft.y);
+                    ctx.scale(popS, popS);
                     ctx.font = `900 ${Math.round(17 * ft.scale)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
                     ctx.textAlign = 'center';
+                    ctx.lineJoin = 'round';
                     ctx.lineWidth = 4;
                     ctx.strokeStyle = 'rgba(15, 23, 42, 0.88)';
-                    ctx.strokeText(ft.text, ft.x, ft.y);
+                    ctx.strokeText(ft.text, 0, 0);
+                    ctx.shadowColor = ft.color;
+                    ctx.shadowBlur = 12;
                     ctx.fillStyle = ft.color;
-                    ctx.fillText(ft.text, ft.x, ft.y);
+                    ctx.fillText(ft.text, 0, 0);
                     ctx.restore();
                 }
 
@@ -6429,6 +6734,7 @@
             const musicKeyFor = (name) => (name === 'market' ? 'market' : (['profiles', 'profile', 'settings', 'start', 'summary', 'boost'].includes(name) ? 'menu' : (name === 'champ' ? 'booster' : null)));
 
             function showScreen(name) {
+                const prevScreen = currentScreen;
                 currentScreen = name;
                 holdScreen(name === 'quiz' || name === 'victory');
                 if (name === 'start') renderMastery();
@@ -6443,6 +6749,14 @@
                 Object.entries(screens).forEach(([key, sec]) => {
                     sec.classList.toggle('hidden', key !== name);
                 });
+                // Nieuw scherm: zacht binnenvliegen (de speel-, overwinnings- en kampioensschermen hebben hun eigen opkomst)
+                const entering = screens[name];
+                if (entering && prevScreen !== name && !['quiz', 'victory', 'champ'].includes(name)) {
+                    entering.classList.remove('scr-in');
+                    void entering.offsetWidth;
+                    entering.classList.add('scr-in');
+                    setTimeout(() => entering.classList.remove('scr-in'), 1000);
+                }
             }
 
             function setInputMode(mode) {
@@ -6493,14 +6807,16 @@
 
             function renderMastery() {
                 let total = 0;
-                els.tableButtons.forEach((btn) => {
-                    const t = Number(btn.dataset.table);
-                    const n = starsForTable(t);
-                    total += n;
+                const perTable = els.tableButtons.map((btn) => starsForTable(Number(btn.dataset.table)));
+                perTable.forEach((n) => { total += n; });
+                // De sterren zijn leidend: pas als alle 12 tafels drie sterren hebben gloeien de tafelknoppen goud
+                const allMastered = perTable.length === 12 && perTable.every((n) => n === 3);
+                els.tableButtons.forEach((btn, i) => {
+                    const n = perTable[i];
                     let el = btn.querySelector('.stars');
                     if (!el) { el = document.createElement('span'); el.className = 'stars'; btn.appendChild(el); }
                     el.innerHTML = [0, 1, 2].map((k) => `<i class="${k < n ? 'on' : ''}">★</i>`).join('');
-                    btn.classList.toggle('mastered', n === 3);
+                    btn.classList.toggle('mastered', allMastered);
                 });
                 const ds = readDayStreak();
                 const hpL = document.getElementById('hp-lvl');
@@ -6683,19 +6999,24 @@
                     else state.selectedTables.add(num);
                     audio.playTick();
                     syncTablesUI();
+                    btn.style.setProperty('--w', '0');
+                    flashEl(btn, 'tb-pop', 460);
                 });
             });
 
+            const tableWave = () => els.tableButtons.forEach((b, i) => { b.style.setProperty('--w', String(i)); flashEl(b, 'tb-pop', 460 + i * 22); });
             bindFastTap(els.btnSelectAll, () => {
                 for (let i = 1; i <= 12; i++) state.selectedTables.add(i);
                 audio.playTick();
                 syncTablesUI();
+                tableWave();
             });
 
             bindFastTap(els.btnSelectNone, () => {
                 state.selectedTables.clear();
                 audio.playTick();
                 syncTablesUI();
+                tableWave();
             });
 
             document.addEventListener('visibilitychange', () => {
@@ -6784,6 +7105,7 @@
                     const icon = s >= 18 ? '👑' : (s >= 15 ? '🌀' : (s >= 10 ? '🎆' : (s >= 5 ? '🔥' : '⚡')));
                     els.streakPillBadge.textContent = `${icon} ${s}`;
                     els.streakPillBadge.classList.add('visible');
+                    if (s > prevStreak) flashEl(els.streakPillBadge, 'bump', 500);
                 } else {
                     els.streakPillBadge.classList.remove('visible');
                 }
@@ -6793,6 +7115,7 @@
                 const filled = state.score % 5;
                 els.feverStatus.textContent = '🎁 ' + '●'.repeat(filled) + '○'.repeat(5 - filled);
                 els.feverGoal.textContent = '';
+                if (s > prevStreak) flashEl(els.feverStrip, 'tick', 480);
                 if (s === 4 || s === 9) els.feverStrip.classList.add('near-miss');
                 else if (s >= 10) els.feverStrip.classList.add('tier-fireworks');
                 else if (s >= 5) els.feverStrip.classList.add('tier-fire');
@@ -7103,6 +7426,7 @@
                 els.questionNumber.textContent = String(num);
                 setFill(els.progressBar, (num / TOTAL_QUESTIONS) * 100);
                 els.questionText.textContent = `${q.factor} × ${q.table} = ?`;
+                flashEl(els.questionText, 'q-in', 520);
                 els.feedbackBanner.className = 'feedback-line';
 
                 state.questionStartTime = performance.now();
@@ -7314,6 +7638,14 @@
                 void el.offsetWidth;
                 el.classList.add(cls);
             }
+            // Korte animatieklasse die zichzelf weer opruimt (anders speelt hij opnieuw af zodra het scherm terugkomt)
+            function flashEl(el, cls, ms) {
+                if (!el) return;
+                el.classList.remove(cls);
+                void el.offsetWidth;
+                el.classList.add(cls);
+                setTimeout(() => el.classList.remove(cls), ms);
+            }
 
             function buildLootRows(rs) {
                 const host = document.getElementById('loot-rows');
@@ -7371,6 +7703,7 @@
                 els.victoryKicker.textContent = '';
                 document.getElementById('victory-packs').classList.add('hidden');
                 els.victoryHeading.textContent = isPerfect ? 'ONVERSLAANBAAR!' : (state.score >= 16 ? 'Geweldige ronde!' : 'Ronde voltooid!');
+                els.victoryHeading.classList.toggle('perfect', isPerfect);
                 els.victoryHint.textContent = 'Tik op het scherm om te versnellen';
 
                 const showLevel = (animate) => {
@@ -8558,7 +8891,7 @@
             function bxRenderScreen() {
                 const d = bxSync();
                 const un = bxUnopened(d);
-                document.getElementById('bxs-count').textContent = un < 1 ? 'Geen pakjes klaar' : (un === 1 ? '1 pakje klaar' : `${un} pakjes klaar`);
+                document.getElementById('bxs-count').textContent = un < 1 ? 'Geen pakjes' : (un === 1 ? '1 pakje' : `${un} pakjes`);
                 document.getElementById('bxs-hint').textContent = '⭐ = 1 pakje';
                 const endgame = bxStarTotal() >= BX_STARS_MAX;
                 document.getElementById('bxs-end').classList.toggle('hidden', !endgame);
@@ -9006,7 +9339,7 @@
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '30';
+            const APP_VERSION = '31';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
