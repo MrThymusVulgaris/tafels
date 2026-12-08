@@ -2189,6 +2189,7 @@
         .hp-swap { font-size: 0.9rem; font-weight: 900; color: #a5b4fc; }
         .hero-profile:hover { border-color: #7c75f0; }
 
+        .pf-ver { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); text-align: center; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; color: rgba(199, 210, 254, 0.35); pointer-events: none; user-select: none; }
         .pf-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: stretch; gap: clamp(10px, 2vh, 18px); padding-top: clamp(8px, 7vh, 56px); overflow: hidden; }
         .pf-brand { display: flex; align-items: center; justify-content: center; gap: 10px; flex-shrink: 0; }
         .pf-brand .brand-title {
@@ -2422,10 +2423,6 @@
         .st-back { height: 36px; padding: 0 12px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; white-space: nowrap; color: #c7d2fe; background: rgba(15, 12, 58, 0.55); border: 1.5px solid rgba(124, 117, 240, 0.4); }
         .st-title { flex: 1; text-align: center; font-size: 1.1rem; font-weight: 900; color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
         .st-spacer { width: 76px; }
-        .st-ver { text-align: center; padding: 4px 8px 2px; }
-        .st-ver-main { font-size: 0.8rem; font-weight: 800; color: #c7d2fe; }
-        .st-ver-sub { margin-top: 2px; font-size: 0.68rem; font-weight: 700; color: #8b93c9; }
-        .st-ver-sub.warn { color: #fbbf24; }
         .st-scroll { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 10px; overscroll-behavior: contain; }
         .st-card { flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 20px; background: rgba(15, 12, 58, 0.5); border: 1.5px solid var(--panel-line); }
         .st-h { font-size: 0.95rem; font-weight: 900; color: #fcd34d; }
@@ -2791,6 +2788,7 @@
 
                 <button type="button" id="pf-manage" class="pf-manage">✏️ Profielen beheren</button>
             </div>
+            <div id="pf-ver" class="pf-ver" aria-hidden="true"></div>
         </section>
 
         <!-- ====================================================================
@@ -2898,10 +2896,6 @@
                             <span class="st-label">Bewegende animaties<small>Pulserende knoppen, sterren, randen, namen</small></span>
                             <button type="button" id="st-vfx-motion" class="st-sw" role="switch" aria-checked="true" data-st="motion" aria-label="Bewegende animaties"><i></i></button>
                         </div>
-                    </div>
-                    <div class="st-ver">
-                        <div id="st-ver-main" class="st-ver-main"></div>
-                        <div id="st-ver-sub" class="st-ver-sub"></div>
                     </div>
                 </div>
             </div>
@@ -8440,27 +8434,9 @@
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '21';
-            function renderVersion() {
-                document.getElementById('st-ver-main').textContent = `Tafels Oefenen · versie ${APP_VERSION}`;
-                const sub = document.getElementById('st-ver-sub');
-                sub.textContent = '';
-                sub.classList.remove('warn');
-                if (!('caches' in window)) return;
-                caches.keys().then((keys) => {
-                    const mine = keys.filter((k) => k.startsWith('tafels-v'));
-                    if (!mine.length) { sub.textContent = 'Offline-versie: nog niet opgeslagen'; return; }
-                    const want = `tafels-v${APP_VERSION}`;
-                    if (mine.includes(want) && mine.length === 1) {
-                        sub.textContent = `Offline-versie: ${want} ✓`;
-                    } else {
-                        sub.classList.add('warn');
-                        sub.textContent = `Offline-versie: ${mine.join(', ')}. Sluit de app helemaal af en open hem opnieuw voor de nieuwste versie.`;
-                    }
-                }).catch(() => {});
-            }
+            const APP_VERSION = '22';
+            document.getElementById('pf-ver').textContent = `v${APP_VERSION}`;
             function syncSettingsUI() {
-                renderVersion();
                 setSw('st-music-on', audio.musicEnabled);
                 setSw('st-sfx-on', audio.enabled);
                 setRange('st-music-vol', 'st-music-val', audio.musicVol);
