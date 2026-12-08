@@ -2458,19 +2458,7 @@
         .pp-bar { width: 100%; max-width: 280px; height: 12px; border-radius: 999px; background: rgba(0, 0, 0, 0.45); overflow: hidden; }
         .pp-fill { height: 100%; width: 100%; border-radius: 999px; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, #06b6d4, #38bdf8, #a78bfa); box-shadow: 0 0 8px rgba(56, 189, 248, 0.8); transition: transform 0.5s ease-out; }
 
-        .pp-gear { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-        .pp-gt { --rc: #6d66d8; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 8px 6px 9px; border-radius: 18px; text-align: center; color: #fff; background: rgba(255, 255, 255, 0.06); border: 1.5px solid color-mix(in srgb, var(--rc) 65%, transparent); }
-        .pp-gt.r-common { --rc: #b9d9c3; }
-        .pp-gt.r-rare { --rc: #9fd0ff; }
-        .pp-gt.r-epic { --rc: #d3b2ff; }
-        .pp-gt.r-legendary { --rc: #ffd27a; background: linear-gradient(180deg, rgba(255, 220, 140, 0.16), rgba(255, 255, 255, 0.05)); }
-        .pp-gt:active:not(:disabled) { transform: translateY(2px); }
-        .pp-gt-cat { font-size: 0.62rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rc); }
-        .pp-gt .mk-prev { height: 66px; }
-        .pp-gt-name { max-width: 100%; font-size: 0.92rem; font-weight: 900; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .pp-gt.plain .pp-gt-name { color: #a5a3e6; }
-        .pp-gt-sub { font-size: 0.6rem; font-weight: 800; color: #a5a3e6; }
-        .pp-market { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 2px; padding: 9px 12px; border-radius: 18px; text-align: left; color: #4a2540; background: linear-gradient(180deg, #ffe7c7, #ffc9a3); border-bottom: 5px solid #c98a6b; box-shadow: 0 0 14px rgba(255, 200, 150, 0.25); }
+        .pp-market { flex-shrink: 0; display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; border-radius: 18px; text-align: left; color: #4a2540; background: linear-gradient(180deg, #ffe7c7, #ffc9a3); border-bottom: 5px solid #c98a6b; box-shadow: 0 0 14px rgba(255, 200, 150, 0.25); }
         .pp-market:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 2px; }
         .pp-m-ico { font-size: 1.7rem; line-height: 1; }
         .pp-m-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
@@ -2492,7 +2480,7 @@
         .pp-link:active:not(:disabled) { background: rgba(255, 255, 255, 0.06); }
         .pp-l-ico { width: 28px; text-align: center; font-size: 1.15rem; }
         .pp-l-go { margin-left: auto; font-size: 1.4rem; line-height: 1; color: #a5a3e6; }
-        @media (max-height: 700px) { .pp-av.av { width: 92px; height: 92px; font-size: 3.2rem; } .pp-name { font-size: 1.45rem; } .pp-gt .mk-prev { height: 56px; } }
+        @media (max-height: 700px) { .pp-av.av { width: 92px; height: 92px; font-size: 3.2rem; } .pp-name { font-size: 1.45rem; } }
 
         /* Rustige modus: decoratieve, eindeloze animaties uit */
         body.no-motion::before,
@@ -3047,7 +3035,7 @@
         </section>
 
         <!-- ====================================================================
-             SCHERM: PROFIELPAGINA (#screen-profile): held, upgrades, statistieken, markt
+             SCHERM: PROFIELPAGINA (#screen-profile): held, statistieken, markt
              ==================================================================== -->
         <section id="screen-profile" class="screen hidden">
             <div class="st-wrap">
@@ -3064,18 +3052,14 @@
                         <div class="pp-bar"><div id="pp-fill" class="pp-fill"></div></div>
                     </div>
                     <div class="st-card">
-                        <h3 class="st-h">🎨 Mijn upgrades</h3>
-                        <div id="pp-gear" class="pp-gear"></div>
-                        <button type="button" id="pp-market" class="pp-market">
-                            <span class="pp-m-ico" aria-hidden="true">🏮</span>
-                            <span class="pp-m-txt"><b>Naar de markt</b><small>Koop upgrades</small></span>
-                            <span class="pp-m-wallet" title="XP die je kunt besteden">💰 <i id="pp-wallet">0</i> XP</span>
-                        </button>
-                    </div>
-                    <div class="st-card">
                         <h3 class="st-h">📊 Statistieken</h3>
                         <div id="pp-stats" class="pp-stats"></div>
                     </div>
+                    <button type="button" id="pp-market" class="pp-market">
+                        <span class="pp-m-ico" aria-hidden="true">🏮</span>
+                        <span class="pp-m-txt"><b>Naar de markt</b><small>Koop upgrades</small></span>
+                        <span class="pp-m-wallet" title="XP die je kunt besteden">💰 <i id="pp-wallet">0</i> XP</span>
+                    </button>
                     <div class="st-card pp-menu">
                         <button type="button" id="pp-settings" class="pp-link"><span class="pp-l-ico" aria-hidden="true">⚙️</span><span>Instellingen</span><span class="pp-l-go" aria-hidden="true">›</span></button>
                         <button type="button" id="pp-switch" class="pp-link"><span class="pp-l-ico" aria-hidden="true">⇄</span><span>Andere speler kiezen</span><span class="pp-l-go" aria-hidden="true">›</span></button>
@@ -8222,24 +8206,9 @@
                 lvl: document.getElementById('pp-lvl'),
                 xp: document.getElementById('pp-xp'),
                 fill: document.getElementById('pp-fill'),
-                gear: document.getElementById('pp-gear'),
                 wallet: document.getElementById('pp-wallet'),
                 stats: document.getElementById('pp-stats')
             };
-            const PP_GEAR = [
-                { cat: 'avatar', label: 'Held' },
-                { cat: 'frame', label: 'Rand' },
-                { cat: 'name', label: 'Naam' },
-                { cat: 'btn', label: 'Knoppen' }
-            ];
-            function ppPreview(cat, pr, cos) {
-                const it = cos.eq[cat] ? ITEM[cos.eq[cat]] : null;
-                const emoji = cos.eq.avatar ? ITEM[cos.eq.avatar].emoji : pr.avatar;
-                if (cat === 'avatar') return `<span class="av mk-av"><i class="av-e">${emoji}</i></span>`;
-                if (cat === 'frame') return `<span class="av mk-av"${it ? ` data-frame="${it.id}"` : ''}><i class="av-e">${emoji}</i></span>`;
-                if (cat === 'name') return `<span class="mk-nm${it ? ` nm-fx ${it.id}` : ''}">${escapeHtml(pr.name)}</span>`;
-                return `<span class="mk-btnprev"${it ? ` data-btn="${it.id}"` : ''}><span class="btn-start mk-sample"><span class="bs-main">Start</span></span><span class="table-btn selected mk-tile">7</span></span>`;
-            }
             function ppStatTiles(pr) {
                 let att = 0, cor = 0;
                 Object.values(store.data || {}).forEach((e) => {
@@ -8268,7 +8237,6 @@
             function renderProfilePage() {
                 const pr = profilesData.list.find((p) => p.id === state.profileId);
                 if (!pr) return;
-                const cos = loadCos(pr.id);
                 const v = cosView(pr);
                 ppEl.av.innerHTML = `<i class="av-e">${v.emoji}</i>`;
                 if (v.frame) ppEl.av.setAttribute('data-frame', v.frame); else ppEl.av.removeAttribute('data-frame');
@@ -8279,25 +8247,11 @@
                 ppEl.xp.textContent = `${fmtXP(state.xp)} / ${fmtXP(need)} XP`;
                 setFill(ppEl.fill, Math.min(100, (state.xp / need) * 100));
                 ppEl.wallet.textContent = fmtXP(walletFor(pr.id));
-                ppEl.gear.innerHTML = PP_GEAR.map((g) => {
-                    const it = cos.eq[g.cat] ? ITEM[cos.eq[g.cat]] : null;
-                    const total = SHOP[g.cat].items.length;
-                    const owned = cos.owned.filter((id) => ITEM[id] && ITEM[id].cat === g.cat).length;
-                    return `<button type="button" class="pp-gt${it ? ` r-${it.r}` : ' plain'}" data-cat="${g.cat}" aria-label="${g.label}: ${it ? it.name : 'standaard'}. Open de markt">`
-                        + `<span class="pp-gt-cat">${g.label}</span>`
-                        + `<span class="mk-prev">${ppPreview(g.cat, pr, cos)}</span>`
-                        + `<span class="pp-gt-name">${it ? it.name : 'Standaard'}</span>`
-                        + `<span class="pp-gt-sub">${it ? RARITIES[it.r] : 'Nog niets gekozen'} · ${owned}/${total}</span></button>`;
-                }).join('');
                 ppEl.stats.innerHTML = ppStatTiles(pr).map((t) => `<div class="pp-stat${t.empty ? ' empty' : ''}"><span class="pp-s-ico" aria-hidden="true">${t.ico}</span><span class="pp-s-val">${t.val}</span><span class="pp-s-lab">${t.lab}</span></div>`).join('');
                 document.getElementById('pp-scroll').scrollTop = 0;
             }
             document.getElementById('pp-back').addEventListener('click', () => { audio.playTap(); showScreen('start'); });
             document.getElementById('pp-market').addEventListener('click', () => openMarket(state.profileId));
-            ppEl.gear.addEventListener('click', (e) => {
-                const b = e.target.closest('[data-cat]');
-                if (b) openMarket(state.profileId, b.dataset.cat);
-            });
             document.getElementById('pp-switch').addEventListener('click', () => { audio.playTap(); openProfiles(); });
 
 
@@ -8895,7 +8849,7 @@
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '28';
+            const APP_VERSION = '29';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
