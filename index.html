@@ -1907,7 +1907,7 @@
         /* ---------- Startscherm ---------- */
         #screen-start { gap: clamp(6px, 1.2vh, 12px); }
         #screen-start .brand-title {
-            font-size: clamp(1.3rem, 5.6vw, 1.62rem);
+            font-size: clamp(1rem, 4.6vw, 1.62rem);
             letter-spacing: -0.01em;
             background: linear-gradient(180deg, #fffbeb 0%, #fde047 45%, #f59e0b 100%);
             -webkit-background-clip: text; background-clip: text;
@@ -2339,11 +2339,6 @@
         @keyframes btSway { from { filter: hue-rotate(-35deg); } to { filter: hue-rotate(75deg); } }
         @keyframes btSpin { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
 
-        /* --- profielkaart: marktknop --- */
-        .pf-shop { width: 48px; height: 48px; margin-right: 10px; border-radius: 16px; font-size: 1.4rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: linear-gradient(180deg, rgba(255, 214, 170, 0.28), rgba(255, 170, 130, 0.18)); border: 2px solid rgba(255, 210, 160, 0.55); border-bottom-width: 4px; }
-        .pf-shop:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
-        .pf-card.managing .pf-shop { margin-right: 6px; }
-
         /* --- de markt zelf: zacht, warm, schemerig --- */
         #screen-market { background: linear-gradient(180deg, #2a2150 0%, #4a306e 32%, #9b5c80 66%, #e8a07f 100%); position: relative; }
         .mk-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 1; color: #fff1e0; }
@@ -2447,6 +2442,57 @@
         .st-chips { display: flex; flex-wrap: wrap; gap: 6px; }
         .st-chip { height: 34px; padding: 0 12px; border-radius: 999px; font-weight: 800; font-size: 0.8rem; color: #c7d2fe; background: rgba(15, 12, 58, 0.6); border: 1.5px solid rgba(124, 117, 240, 0.45); }
         .st-chip.on { color: #422006; background: linear-gradient(180deg, #fde047, #f59e0b); border-color: #fff3b0; }
+
+        .st-val-txt { font-weight: 900; font-size: 0.95rem; color: #fde68a; letter-spacing: 0.02em; }
+
+        /* ============================================================================
+           13b. PROFIELPAGINA
+           ============================================================================ */
+        .pp-hero { align-items: center; text-align: center; gap: 6px; padding: 16px 14px 14px; background: radial-gradient(ellipse at 50% 0%, rgba(124, 117, 240, 0.38), transparent 68%), rgba(15, 12, 58, 0.5); }
+        .pp-av.av { width: 112px; height: 112px; font-size: 4rem; background: rgba(15, 12, 58, 0.6); border: 3px solid rgba(199, 210, 254, 0.45); --ring: 6px; --ring-in: -3px; margin-bottom: 4px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+        .pp-av.av[data-frame] { border-color: transparent; }
+        .pp-name { max-width: 100%; padding: 0 4px; font-size: 1.7rem; font-weight: 900; line-height: 1.2; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
+        .pp-name.nm-fx { text-shadow: none; }
+        .pp-lvlrow { display: flex; align-items: center; gap: 10px; }
+        .pp-xp { font-size: 0.82rem; font-weight: 800; color: #e0f2fe; }
+        .pp-bar { width: 100%; max-width: 280px; height: 12px; border-radius: 999px; background: rgba(0, 0, 0, 0.45); overflow: hidden; }
+        .pp-fill { height: 100%; width: 100%; border-radius: 999px; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, #06b6d4, #38bdf8, #a78bfa); box-shadow: 0 0 8px rgba(56, 189, 248, 0.8); transition: transform 0.5s ease-out; }
+
+        .pp-gear { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .pp-gt { --rc: #6d66d8; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 8px 6px 9px; border-radius: 18px; text-align: center; color: #fff; background: rgba(255, 255, 255, 0.06); border: 1.5px solid color-mix(in srgb, var(--rc) 65%, transparent); }
+        .pp-gt.r-common { --rc: #b9d9c3; }
+        .pp-gt.r-rare { --rc: #9fd0ff; }
+        .pp-gt.r-epic { --rc: #d3b2ff; }
+        .pp-gt.r-legendary { --rc: #ffd27a; background: linear-gradient(180deg, rgba(255, 220, 140, 0.16), rgba(255, 255, 255, 0.05)); }
+        .pp-gt:active:not(:disabled) { transform: translateY(2px); }
+        .pp-gt-cat { font-size: 0.62rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rc); }
+        .pp-gt .mk-prev { height: 66px; }
+        .pp-gt-name { max-width: 100%; font-size: 0.92rem; font-weight: 900; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .pp-gt.plain .pp-gt-name { color: #a5a3e6; }
+        .pp-gt-sub { font-size: 0.6rem; font-weight: 800; color: #a5a3e6; }
+        .pp-market { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 2px; padding: 9px 12px; border-radius: 18px; text-align: left; color: #4a2540; background: linear-gradient(180deg, #ffe7c7, #ffc9a3); border-bottom: 5px solid #c98a6b; box-shadow: 0 0 14px rgba(255, 200, 150, 0.25); }
+        .pp-market:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 2px; }
+        .pp-m-ico { font-size: 1.7rem; line-height: 1; }
+        .pp-m-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+        .pp-m-txt b { font-size: 1rem; font-weight: 900; }
+        .pp-m-txt small { font-size: 0.7rem; font-weight: 700; color: #7a4a60; }
+        .pp-m-wallet { flex-shrink: 0; padding: 5px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 900; white-space: nowrap; color: #5a2d12; background: rgba(255, 255, 255, 0.55); border: 1.5px solid rgba(160, 90, 60, 0.35); }
+        .pp-m-wallet i { font-style: normal; }
+
+        .pp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+        .pp-stat { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; min-width: 0; padding: 9px 3px 8px; border-radius: 16px; text-align: center; background: rgba(255, 255, 255, 0.06); border: 1.5px solid rgba(124, 117, 240, 0.4); }
+        .pp-s-ico { font-size: 1.2rem; line-height: 1.1; }
+        .pp-s-val { max-width: 100%; font-size: 1.1rem; font-weight: 900; line-height: 1.15; color: #fde68a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .pp-stat.empty .pp-s-val { color: #7d79c4; }
+        .pp-s-lab { font-size: 0.62rem; font-weight: 800; line-height: 1.15; color: #a5a3e6; }
+
+        .pp-menu { gap: 0; padding: 4px 6px; }
+        .pp-link { display: flex; align-items: center; gap: 10px; width: 100%; height: 50px; padding: 0 8px; text-align: left; font-size: 0.95rem; font-weight: 800; color: #fff; }
+        .pp-link + .pp-link { border-top: 1px solid rgba(124, 117, 240, 0.3); }
+        .pp-link:active:not(:disabled) { background: rgba(255, 255, 255, 0.06); }
+        .pp-l-ico { width: 28px; text-align: center; font-size: 1.15rem; }
+        .pp-l-go { margin-left: auto; font-size: 1.4rem; line-height: 1; color: #a5a3e6; }
+        @media (max-height: 700px) { .pp-av.av { width: 92px; height: 92px; font-size: 3.2rem; } .pp-name { font-size: 1.45rem; } .pp-gt .mk-prev { height: 56px; } }
 
         /* Rustige modus: decoratieve, eindeloze animaties uit */
         body.no-motion::before,
@@ -2552,6 +2598,39 @@
         .bxv-own { font-size: 0.85rem; font-weight: 800; color: #e0e7ff; text-align: center; }
         .bxv-wrap .bx-btn { min-width: 160px; }
         body.no-motion .bx-card::after, body.no-motion .bx-card .bx-name { animation: none !important; }
+
+        /* ----- NIEUW: gouden gloed en lint voor een kaart die je nog niet eerder had gezien ----- */
+        .bx-card.is-new { box-shadow: 0 0 0 2px #fde047, 0 0 12px 1px rgba(253, 224, 71, 0.75), inset 0 0 12px rgba(253, 224, 71, 0.35); animation: bxNewGlow 1.7s ease-in-out infinite; }
+        @keyframes bxNewGlow {
+            0%, 100% { box-shadow: 0 0 0 2px #fde047, 0 0 8px 0 rgba(253, 224, 71, 0.5), inset 0 0 8px rgba(253, 224, 71, 0.22); }
+            50% { box-shadow: 0 0 0 2px #fff3b0, 0 0 16px 3px rgba(253, 224, 71, 0.95), inset 0 0 16px rgba(253, 224, 71, 0.5); }
+        }
+        @keyframes bxNewGlowBig {
+            0%, 100% { box-shadow: 0 0 0 3px #fde047, 0 0 22px 3px rgba(253, 224, 71, 0.6), inset 0 0 14px rgba(253, 224, 71, 0.25); }
+            50% { box-shadow: 0 0 0 3px #fff3b0, 0 0 44px 10px rgba(253, 224, 71, 0.95), inset 0 0 26px rgba(253, 224, 71, 0.5); }
+        }
+        .bx-new { position: absolute; z-index: 4; top: 11px; left: -27px; width: 92px; padding: 2px 0 2px; transform: rotate(-45deg); text-align: center; overflow: hidden; pointer-events: none; font-size: 0.55rem; font-weight: 900; letter-spacing: 0.1em; line-height: 1.25; color: #422006; background: linear-gradient(180deg, #fff7c2, #fbbf24 55%, #f59e0b); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); }
+        .bx-new::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: bxNewShine 2.2s ease-in-out infinite; }
+        /* grote kaart: een gouden stempel bovenaan in plaats van een hoeklint */
+        .bx-card.big .bx-new, .bxo-front .bx-new { top: 12px; left: 50%; width: auto; padding: 3px 16px; border-radius: 999px; transform: translateX(-50%) rotate(-4deg); font-size: 0.95rem; letter-spacing: 0.16em; border: 2px solid #fffbeb; box-shadow: 0 3px 0 #b45309, 0 0 16px rgba(253, 224, 71, 0.8); }
+        .bx-card.big.is-new { animation: bxEnter 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), bxNewGlowBig 1.7s ease-in-out 0.45s infinite; }
+        .bx-card.big .bx-new { animation: bxStamp 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both; }
+        .bxo-front .bx-card.is-new { animation: bxNewGlowBig 1.7s ease-in-out infinite; }
+        .bxo-front .bx-new { opacity: 0; }
+        .bxo-big.flipped .bx-new { animation: bxStamp 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both; }
+        @keyframes bxStamp {
+            from { opacity: 0; transform: translateX(-50%) rotate(-14deg) scale(2.6); }
+            to { opacity: 1; transform: translateX(-50%) rotate(-4deg) scale(1); }
+        }
+        @keyframes bxNewShine { 0% { left: -60%; } 55%, 100% { left: 130%; } }
+        .bxo-slots .bx-card.is-new { animation: bxEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), bxNewGlow 1.7s ease-in-out 0.4s infinite; }
+        /* gouden stralen achter de grote kaart bij het onthullen */
+        .bxo-big::before { content: ''; position: absolute; inset: -42% -85%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.5s ease; background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.5) 0 7deg, rgba(253, 224, 71, 0) 7deg 18deg); -webkit-mask-image: radial-gradient(circle, #000 12%, transparent 62%); mask-image: radial-gradient(circle, #000 12%, transparent 62%); animation: bxRays 12s linear infinite; }
+        .bxo-big.new::before { opacity: 0.85; }
+        @keyframes bxRays { to { transform: rotate(360deg); } }
+        body.no-motion .bx-card.is-new, body.no-motion .bxo-front .bx-card.is-new, body.no-motion .bxo-slots .bx-card.is-new { animation: none !important; box-shadow: 0 0 0 2px #fde047, 0 0 14px 2px rgba(253, 224, 71, 0.8) !important; }
+        body.no-motion .bx-new, body.no-motion .bx-new::after, body.no-motion .bxo-big::before { animation: none !important; }
+        body.no-motion .bxo-front .bx-new, body.no-motion .bx-card.big .bx-new { opacity: 1; transform: translateX(-50%) rotate(-4deg); }
         @keyframes bxShine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
         .bx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
         .bx-scroll { overflow-y: auto; min-height: 0; flex: 1; padding: 4px 2px; overscroll-behavior: contain; align-content: start; grid-auto-rows: max-content; }
@@ -2901,7 +2980,7 @@
         </section>
 
         <!-- ====================================================================
-             SCHERM: INSTELLINGEN (#screen-settings), bereikbaar via het profielscherm
+             SCHERM: INSTELLINGEN (#screen-settings), bereikbaar via het hoofdmenu (profielkeuze) en de profielpagina
              ==================================================================== -->
         <section id="screen-settings" class="screen hidden">
             <div class="st-wrap">
@@ -2956,12 +3035,57 @@
                             <button type="button" id="st-vfx-motion" class="st-sw" role="switch" aria-checked="true" data-st="motion" aria-label="Bewegende animaties"><i></i></button>
                         </div>
                     </div>
+                    <div class="st-card">
+                        <h3 class="st-h">ℹ️ Over de app</h3>
+                        <div class="st-row">
+                            <span class="st-label">Versie van de app</span>
+                            <span id="st-ver" class="st-val-txt"></span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- ====================================================================
-             SCHERM: MARKT (#screen-market), bereikbaar via het profielscherm
+             SCHERM: PROFIELPAGINA (#screen-profile): held, upgrades, statistieken, markt
+             ==================================================================== -->
+        <section id="screen-profile" class="screen hidden">
+            <div class="st-wrap">
+                <header class="st-head">
+                    <button type="button" id="pp-back" class="st-back">← Terug</button>
+                    <h2 class="st-title">👤 Mijn profiel</h2>
+                    <span class="st-spacer" aria-hidden="true"></span>
+                </header>
+                <div class="st-scroll" id="pp-scroll">
+                    <div class="st-card pp-hero">
+                        <span id="pp-av" class="av pp-av" aria-hidden="true"></span>
+                        <div id="pp-name" class="pp-name"></div>
+                        <div class="pp-lvlrow"><span id="pp-lvl" class="hp-lvl">LVL 1</span><span id="pp-xp" class="pp-xp">0 / 100 XP</span></div>
+                        <div class="pp-bar"><div id="pp-fill" class="pp-fill"></div></div>
+                    </div>
+                    <div class="st-card">
+                        <h3 class="st-h">🎨 Mijn upgrades</h3>
+                        <div id="pp-gear" class="pp-gear"></div>
+                        <button type="button" id="pp-market" class="pp-market">
+                            <span class="pp-m-ico" aria-hidden="true">🏮</span>
+                            <span class="pp-m-txt"><b>Naar de markt</b><small>Koop upgrades</small></span>
+                            <span class="pp-m-wallet" title="XP die je kunt besteden">💰 <i id="pp-wallet">0</i> XP</span>
+                        </button>
+                    </div>
+                    <div class="st-card">
+                        <h3 class="st-h">📊 Statistieken</h3>
+                        <div id="pp-stats" class="pp-stats"></div>
+                    </div>
+                    <div class="st-card pp-menu">
+                        <button type="button" id="pp-settings" class="pp-link"><span class="pp-l-ico" aria-hidden="true">⚙️</span><span>Instellingen</span><span class="pp-l-go" aria-hidden="true">›</span></button>
+                        <button type="button" id="pp-switch" class="pp-link"><span class="pp-l-ico" aria-hidden="true">⇄</span><span>Andere speler kiezen</span><span class="pp-l-go" aria-hidden="true">›</span></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+             SCHERM: MARKT (#screen-market), bereikbaar via de profielpagina
              ==================================================================== -->
         <section id="screen-market" class="screen hidden">
             <div class="mk-fireflies" aria-hidden="true">
@@ -3010,13 +3134,13 @@
                 </div>
             </header>
 
-            <button type="button" class="hero-profile" id="hero-profile" aria-label="Andere speler kiezen">
+            <button type="button" class="hero-profile" id="hero-profile" aria-label="Mijn profiel">
                 <span class="hp-avatar" id="hp-avatar" aria-hidden="true">🦊</span>
                 <span class="hp-name" id="hp-name">Speler</span>
                 <span class="hp-lvl" id="hp-lvl">LVL 1</span>
                 <div class="hp-bar"><div class="hp-fill" id="hp-fill"></div></div>
                 <span class="hp-xp" id="hp-xp">0 XP</span>
-                <span class="hp-swap" aria-hidden="true">⇄</span>
+                <span class="hp-swap" aria-hidden="true">›</span>
             </button>
 
             <div class="card start-card">
@@ -5993,6 +6117,7 @@
                 victory: document.getElementById('screen-victory'),
                 summary: document.getElementById('screen-summary'),
                 profiles: document.getElementById('screen-profiles'),
+                profile: document.getElementById('screen-profile'),
                 market: document.getElementById('screen-market'),
                 settings: document.getElementById('screen-settings'),
                 boost: document.getElementById('screen-boost'),
@@ -6211,13 +6336,14 @@
                 } catch (e) { wakeLock = null; }
             }
 
-            const musicKeyFor = (name) => (name === 'market' ? 'market' : (['profiles', 'settings', 'start', 'summary', 'boost'].includes(name) ? 'menu' : (name === 'champ' ? 'booster' : null)));
+            const musicKeyFor = (name) => (name === 'market' ? 'market' : (['profiles', 'profile', 'settings', 'start', 'summary', 'boost'].includes(name) ? 'menu' : (name === 'champ' ? 'booster' : null)));
 
             function showScreen(name) {
                 currentScreen = name;
                 holdScreen(name === 'quiz' || name === 'victory');
                 if (name === 'start') renderMastery();
                 if (name === 'profiles') renderProfiles();
+                if (name === 'profile') renderProfilePage();
                 // Menumuziek loopt door over profielen, instellingen, tafelkeuze en statistieken; de markt heeft een eigen nummer
                 audio.setScreenMusic(musicKeyFor(name));
                 if (name === 'settings') syncSettingsUI();
@@ -6391,6 +6517,11 @@
                 const faster = !newRecord && !!last && state.score >= last.score && state.roundElapsedSec < last.time - 1;
                 safeStorage.set(pk('best'), JSON.stringify({ xp: Math.max(best.xp || 0, total) }));
                 safeStorage.set(pk('last'), JSON.stringify({ score: state.score, time: state.roundElapsedSec }));
+                // Persoonlijke records voor de profielpagina: langste reeks goede antwoorden en snelste ronde (minstens BX_FAST_MIN goed)
+                const rec = readJSON(pk('rec'), {});
+                const nrec = { streak: Math.max(rec.streak || 0, state.bestStreak || 0), fast: rec.fast || 0 };
+                if (state.score >= BX_FAST_MIN && state.roundElapsedSec > 0 && (!nrec.fast || state.roundElapsedSec < nrec.fast)) nrec.fast = Math.round(state.roundElapsedSec * 10) / 10;
+                safeStorage.set(pk('rec'), JSON.stringify(nrec));
 
                 updateDayStreak();
 
@@ -7540,10 +7671,13 @@
                     els.modalHeatmap.classList.add('hidden');
                     history.pushState({ tafels: 1 }, '');
                 } else if (currentScreen === 'settings') {
-                    showScreen('profiles');
+                    showScreen(settingsFrom);
                     history.pushState({ tafels: 1 }, '');
                 } else if (currentScreen === 'market') {
-                    if (!mkSheetEl.classList.contains('hidden')) closeSheet(); else showScreen('profiles');
+                    if (!mkSheetEl.classList.contains('hidden')) closeSheet(); else showScreen('profile');
+                    history.pushState({ tafels: 1 }, '');
+                } else if (currentScreen === 'profile') {
+                    showScreen('start');
                     history.pushState({ tafels: 1 }, '');
                 } else if (!(currentScreen === 'start' || (currentScreen === 'profiles' && !state.profileId))) {
                     exitToStart();
@@ -7701,7 +7835,7 @@
                     } else {
                         const sm = profileSummary(pr.id);
                         const cv = cosView(pr);
-                        html += `<div class="pf-card${pfManaging ? ' managing' : ''}"><button type="button" class="pf-main" data-act="pick" data-id="${pr.id}"><span class="pf-avatar av"${cv.frame ? ` data-frame="${cv.frame}"` : ''}><i class="av-e">${cv.emoji}</i></span><span class="pf-info"><span class="pf-name ${cv.nameCls}">${escapeHtml(pr.name)}</span><span class="pf-meta">LVL ${sm.level} · ⭐ ${sm.stars}/36</span></span><span class="pf-go">▶</span></button><button type="button" class="pf-shop" aria-label="Markt van ${escapeHtml(pr.name)}" data-act="market" data-id="${pr.id}">🏮</button>${pfManaging ? `<button type="button" class="pf-trash" aria-label="Verwijder ${escapeHtml(pr.name)}" data-act="del" data-id="${pr.id}">🗑</button>` : ''}</div>`;
+                        html += `<div class="pf-card${pfManaging ? ' managing' : ''}"><button type="button" class="pf-main" data-act="pick" data-id="${pr.id}"><span class="pf-avatar av"${cv.frame ? ` data-frame="${cv.frame}"` : ''}><i class="av-e">${cv.emoji}</i></span><span class="pf-info"><span class="pf-name ${cv.nameCls}">${escapeHtml(pr.name)}</span><span class="pf-meta">LVL ${sm.level} · ⭐ ${sm.stars}/36</span></span><span class="pf-go">▶</span></button>${pfManaging ? `<button type="button" class="pf-trash" aria-label="Verwijder ${escapeHtml(pr.name)}" data-act="del" data-id="${pr.id}">🗑</button>` : ''}</div>`;
                     }
                 }
                 pfEl.list.innerHTML = html;
@@ -7760,7 +7894,7 @@
             }
 
             function deleteProfile(id) {
-                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
+                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ', 'rec'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
                 profilesData.list = profilesData.list.filter((p) => p.id !== id);
                 if (profilesData.last === id) profilesData.last = null;
                 saveProfiles();
@@ -7815,7 +7949,6 @@
                 const act = b.dataset.act;
                 if (act === 'new') { audio.playTap(); showProfileCreate(); }
                 else if (act === 'pick') selectProfile(b.dataset.id);
-                else if (act === 'market') openMarket(b.dataset.id);
                 else if (act === 'del') { pfPendingDelete = b.dataset.id; renderProfiles(); }
                 else if (act === 'del-no') { pfPendingDelete = null; renderProfiles(); }
                 else if (act === 'del-yes') deleteProfile(b.dataset.id);
@@ -7831,7 +7964,8 @@
             document.getElementById('pf-save').addEventListener('click', createProfile);
             document.getElementById('pf-cancel').addEventListener('click', hideProfileCreate);
             pfEl.name.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); createProfile(); } });
-            document.getElementById('hero-profile').addEventListener('click', openProfiles);
+            // De profielbalk op de tafelkeuze opent je eigen profielpagina; de profielkeuze is het hoofdmenu bij het opstarten
+            document.getElementById('hero-profile').addEventListener('click', () => { audio.playTap(); els.modalHeatmap.classList.add('hidden'); showScreen('profile'); });
 
 
             // ================================================================
@@ -7961,8 +8095,8 @@
                 }).join('');
             }
 
-            function openMarket(id) {
-                mk.id = id; mk.tab = 'avatar'; mk.sel = null; mk.confirm = false;
+            function openMarket(id, tab) {
+                mk.id = id; mk.tab = SHOP[tab] ? tab : 'avatar'; mk.sel = null; mk.confirm = false;
                 closeSheet();
                 mkRender();
                 audio.playTap();
@@ -8077,7 +8211,94 @@
                 if (b) { mkDo(b.dataset.do); return; }
                 if (e.target === mkSheetEl) closeSheet();
             });
-            document.getElementById('mk-back').addEventListener('click', () => { audio.playTap(); closeSheet(); showScreen('profiles'); });
+            document.getElementById('mk-back').addEventListener('click', () => { audio.playTap(); closeSheet(); showScreen('profile'); });
+
+            // ================================================================
+            // PROFIELPAGINA: grote held, upgrades, statistieken en de weg naar de markt
+            // ================================================================
+            const ppEl = {
+                av: document.getElementById('pp-av'),
+                name: document.getElementById('pp-name'),
+                lvl: document.getElementById('pp-lvl'),
+                xp: document.getElementById('pp-xp'),
+                fill: document.getElementById('pp-fill'),
+                gear: document.getElementById('pp-gear'),
+                wallet: document.getElementById('pp-wallet'),
+                stats: document.getElementById('pp-stats')
+            };
+            const PP_GEAR = [
+                { cat: 'avatar', label: 'Held' },
+                { cat: 'frame', label: 'Rand' },
+                { cat: 'name', label: 'Naam' },
+                { cat: 'btn', label: 'Knoppen' }
+            ];
+            function ppPreview(cat, pr, cos) {
+                const it = cos.eq[cat] ? ITEM[cos.eq[cat]] : null;
+                const emoji = cos.eq.avatar ? ITEM[cos.eq.avatar].emoji : pr.avatar;
+                if (cat === 'avatar') return `<span class="av mk-av"><i class="av-e">${emoji}</i></span>`;
+                if (cat === 'frame') return `<span class="av mk-av"${it ? ` data-frame="${it.id}"` : ''}><i class="av-e">${emoji}</i></span>`;
+                if (cat === 'name') return `<span class="mk-nm${it ? ` nm-fx ${it.id}` : ''}">${escapeHtml(pr.name)}</span>`;
+                return `<span class="mk-btnprev"${it ? ` data-btn="${it.id}"` : ''}><span class="btn-start mk-sample"><span class="bs-main">Start</span></span><span class="table-btn selected mk-tile">7</span></span>`;
+            }
+            function ppStatTiles(pr) {
+                let att = 0, cor = 0;
+                Object.values(store.data || {}).forEach((e) => {
+                    if (!e || !e.attempts) return;
+                    att += e.attempts;
+                    cor += typeof e.correct === 'number' ? e.correct : Math.max(0, e.attempts - (e.wrong || 0));
+                });
+                const stars = profileSummary(pr.id).stars;
+                const days = readDayStreak();
+                const rec = readJSON(pk('rec'), {});
+                const best = readJSON(pk('best'), { xp: 0 });
+                const found = Object.values(bxLoad().got).filter((n) => n > 0).length;
+                const dash = '–';
+                return [
+                    { ico: '🧮', val: fmtXP(att), lab: 'Sommen beantwoord', empty: att < 1 },
+                    { ico: '🎯', val: att ? `${Math.round((cor / att) * 100)}%` : dash, lab: 'Goed beantwoord', empty: att < 1 },
+                    { ico: '⭐', val: `${stars}/36`, lab: 'Tafelsterren', empty: stars < 1 },
+                    { ico: '📅', val: days > 0 ? String(days) : dash, lab: days === 1 ? 'Dag op rij' : 'Dagen op rij', empty: days < 1 },
+                    { ico: '🔥', val: rec.streak ? String(rec.streak) : dash, lab: 'Beste reeks goed', empty: !rec.streak },
+                    { ico: '🏆', val: best.xp ? fmtXP(best.xp) : dash, lab: 'Beste ronde (XP)', empty: !best.xp },
+                    { ico: '⏱️', val: rec.fast ? `${Math.round(rec.fast)} s` : dash, lab: 'Snelste ronde', empty: !rec.fast },
+                    { ico: '📚', val: `${found}/${BX_CARDS.length}`, lab: 'Kaarten verzameld', empty: found < 1 },
+                    { ico: '💰', val: fmtXP(lifetimeXP(pr.id)), lab: 'XP verdiend', empty: false }
+                ];
+            }
+            function renderProfilePage() {
+                const pr = profilesData.list.find((p) => p.id === state.profileId);
+                if (!pr) return;
+                const cos = loadCos(pr.id);
+                const v = cosView(pr);
+                ppEl.av.innerHTML = `<i class="av-e">${v.emoji}</i>`;
+                if (v.frame) ppEl.av.setAttribute('data-frame', v.frame); else ppEl.av.removeAttribute('data-frame');
+                ppEl.name.className = `pp-name ${v.nameCls}`.trim();
+                ppEl.name.textContent = pr.name;
+                const need = xpNeededForLevel(state.level);
+                ppEl.lvl.textContent = `LVL ${state.level}`;
+                ppEl.xp.textContent = `${fmtXP(state.xp)} / ${fmtXP(need)} XP`;
+                setFill(ppEl.fill, Math.min(100, (state.xp / need) * 100));
+                ppEl.wallet.textContent = fmtXP(walletFor(pr.id));
+                ppEl.gear.innerHTML = PP_GEAR.map((g) => {
+                    const it = cos.eq[g.cat] ? ITEM[cos.eq[g.cat]] : null;
+                    const total = SHOP[g.cat].items.length;
+                    const owned = cos.owned.filter((id) => ITEM[id] && ITEM[id].cat === g.cat).length;
+                    return `<button type="button" class="pp-gt${it ? ` r-${it.r}` : ' plain'}" data-cat="${g.cat}" aria-label="${g.label}: ${it ? it.name : 'standaard'}. Open de markt">`
+                        + `<span class="pp-gt-cat">${g.label}</span>`
+                        + `<span class="mk-prev">${ppPreview(g.cat, pr, cos)}</span>`
+                        + `<span class="pp-gt-name">${it ? it.name : 'Standaard'}</span>`
+                        + `<span class="pp-gt-sub">${it ? RARITIES[it.r] : 'Nog niets gekozen'} · ${owned}/${total}</span></button>`;
+                }).join('');
+                ppEl.stats.innerHTML = ppStatTiles(pr).map((t) => `<div class="pp-stat${t.empty ? ' empty' : ''}"><span class="pp-s-ico" aria-hidden="true">${t.ico}</span><span class="pp-s-val">${t.val}</span><span class="pp-s-lab">${t.lab}</span></div>`).join('');
+                document.getElementById('pp-scroll').scrollTop = 0;
+            }
+            document.getElementById('pp-back').addEventListener('click', () => { audio.playTap(); showScreen('start'); });
+            document.getElementById('pp-market').addEventListener('click', () => openMarket(state.profileId));
+            ppEl.gear.addEventListener('click', (e) => {
+                const b = e.target.closest('[data-cat]');
+                if (b) openMarket(state.profileId, b.dataset.cat);
+            });
+            document.getElementById('pp-switch').addEventListener('click', () => { audio.playTap(); openProfiles(); });
 
 
 
@@ -8086,8 +8307,13 @@
             // ================================================================
             const bxLoad = () => {
                 const d = readJSON(pk('boost'), null) || {};
-                return { earned: d.earned || 0, opened: d.opened || 0, extra: d.extra || 0, xpAcc: d.xpAcc || 0, have: d.have || {}, got: d.got || {}, intro: !!d.intro, btnSeen: !!d.btnSeen };
+                const got = d.got || {};
+                // 'seen' = kaarten die je al hebt bekeken; profielen van vóór deze functie hebben alles wat ze al vonden als gezien
+                let seen = d.seen;
+                if (!seen || typeof seen !== 'object') { seen = {}; Object.keys(got).forEach((id) => { if (got[id] > 0) seen[id] = 1; }); }
+                return { earned: d.earned || 0, opened: d.opened || 0, extra: d.extra || 0, xpAcc: d.xpAcc || 0, have: d.have || {}, got, seen, intro: !!d.intro, btnSeen: !!d.btnSeen };
             };
+            const bxIsNew = (d, id) => (d.got[id] || 0) > 0 && !d.seen[id];
             const bxSave = (d) => { try { if (state.profileId) safeStorage.set(pk('boost'), JSON.stringify(d)); } catch (e) {} };
             const bxStarTotal = (snap) => Object.values(snap || starSnapshot()).reduce((a, b) => a + b, 0);
             // Verdiende pakjes onthouden we als hoogste sterrenaantal ooit; opnieuw verdienen geeft niets dubbel
@@ -8128,10 +8354,13 @@
                 }
                 // Zeldzaamste kaart als laatste onthullen
                 taken.sort((x, y) => BX_RARITY[BX_BY_ID[x].r].rank - BX_RARITY[BX_BY_ID[y].r].rank);
+                // Nieuw = nog nooit eerder gevonden (een dubbele kaart in hetzelfde pakje telt maar één keer)
+                const counted = new Set();
+                const fresh = taken.map((id) => { const f = (d.got[id] || 0) < 1 && !counted.has(id); counted.add(id); return f; });
                 taken.forEach((id) => { d.have[id] = (d.have[id] || 0) + 1; d.got[id] = (d.got[id] || 0) + 1; });
                 d.opened = n;
                 bxSave(d);
-                return { n, cards: taken };
+                return { n, cards: taken, fresh };
             }
 
             // ----- kaarten in een ronde -----
@@ -8232,6 +8461,8 @@
                 if (o.mini) cls.push('mini');
                 if (o.big) cls.push('big');
                 if (lock) cls.push('lock');
+                const fresh = !!o.fresh && !lock;
+                if (fresh) cls.push('is-new');
                 if (o.cls) cls.push(o.cls);
                 return `<${tag}${tag === 'button' ? ' type="button"' : ''} class="${cls.join(' ')}" data-id="${c.id}">`
                     + `<span class="bx-tick" aria-hidden="true">✓</span>`
@@ -8240,7 +8471,8 @@
                     + (o.big ? `<span class="bx-type">${lock ? 'Onbekend' : (BX_TYPE_LABEL[c.k] || '')}</span>` : '')
                     + `<span class="bx-text">${lock ? 'Nog niet gevonden' : c.text}</span>`
                     + `<span class="bx-rar">${BX_RARITY[c.r].name}</span>`
-                    + `${o.count > 1 ? `<span class="bx-count">×${o.count}</span>` : ''}</${tag}>`;
+                    + `${o.count > 1 ? `<span class="bx-count">×${o.count}</span>` : ''}`
+                    + `${fresh ? '<span class="bx-new">NIEUW</span>' : ''}</${tag}>`;
             };
             function bxRefreshBadge() {
                 const badge = document.getElementById('boost-badge');
@@ -8279,7 +8511,7 @@
                 open.textContent = un < 1 ? (endgame ? 'Speel voor pakjes' : 'Verdien een ster') : 'Open pakje';
                 const found = BX_CARDS.filter((c) => (d.got[c.id] || 0) > 0).length;
                 document.getElementById('bxs-found').textContent = `${found}/${BX_CARDS.length}`;
-                document.getElementById('bxs-grid').innerHTML = BX_CARDS.map((c) => bxCardHTML(c, { tag: 'button', mini: true, lock: !(d.got[c.id] > 0), count: d.have[c.id] || 0, cls: (d.have[c.id] || 0) < 1 && d.got[c.id] > 0 ? 'dim' : '' })).join('');
+                document.getElementById('bxs-grid').innerHTML = BX_CARDS.map((c) => bxCardHTML(c, { tag: 'button', mini: true, lock: !(d.got[c.id] > 0), count: d.have[c.id] || 0, fresh: bxIsNew(d, c.id), cls: (d.have[c.id] || 0) < 1 && d.got[c.id] > 0 ? 'dim' : '' })).join('');
             }
 
             // ----- grote kaartvoorbeeld vanuit de verzameling -----
@@ -8290,13 +8522,15 @@
                 const d = bxLoad();
                 const lock = !(d.got[id] > 0);
                 const have = d.have[id] || 0;
-                document.getElementById('bxv-card').innerHTML = bxCardHTML(c, { big: true, lock });
+                const fresh = !lock && bxIsNew(d, id);
+                document.getElementById('bxv-card').innerHTML = bxCardHTML(c, { big: true, lock, fresh });
+                if (fresh) { d.seen[id] = 1; bxSave(d); }
                 document.getElementById('bxv-own').textContent = lock ? 'Vind deze kaart in een pakje' : (have > 0 ? `Je hebt ${have === 1 ? '1 kaart' : have + ' kaarten'}` : 'Al eens gevonden, nu niet in bezit');
                 bxViewEl.classList.remove('hidden');
                 const rank = BX_RARITY[c.r].rank;
                 if (!lock && rank >= 2) audio.playBoostPing(); else audio.playTap();
             }
-            function bxViewClose() { bxViewEl.classList.add('hidden'); }
+            function bxViewClose() { bxViewEl.classList.add('hidden'); if (currentScreen === 'boost') bxRenderScreen(); }
             document.getElementById('bxs-grid').addEventListener('click', (e) => {
                 const card = e.target.closest('.bx-card');
                 if (card) bxViewOpen(card.dataset.id);
@@ -8392,7 +8626,7 @@
                 const c = BX_BY_ID[bxo.res.cards[i]];
                 const slot = bxoSlots.children[i];
                 const tmp = document.createElement('div');
-                tmp.innerHTML = bxCardHTML(c);
+                tmp.innerHTML = bxCardHTML(c, { fresh: !!(bxo.res.fresh && bxo.res.fresh[i]) });
                 slot.replaceWith(tmp.firstChild);
             }
             function bxoOpen() {
@@ -8447,7 +8681,7 @@
             }
             function bxoShowBack() {
                 const c = BX_BY_ID[bxo.res.cards[bxo.i]];
-                bxoFront.innerHTML = bxCardHTML(c);
+                bxoFront.innerHTML = bxCardHTML(c, { fresh: !!(bxo.res.fresh && bxo.res.fresh[bxo.i]) });
                 bxoBig.className = `bxo-big enter r-${c.r}`;
                 bxo.phase = 'back';
                 if (bxo.i === 0) {
@@ -8467,10 +8701,22 @@
                 audio.playCardReveal(rank);
                 bxoHint.textContent = '';
                 bxoLater(380, () => bxoBurstAt(rank, c.r));
+                const isNew = !!(bxo.res.fresh && bxo.res.fresh[bxo.i]);
+                if (isNew) {
+                    bxoBig.classList.add('new');
+                    bxoLater(560, bxoNewFx);
+                }
                 bxoLater(900, () => {
                     bxo.phase = 'shown';
-                    bxoHint.textContent = `${BX_RARITY[c.r].name}! Tik om verder te gaan`;
+                    bxoHint.textContent = isNew ? `✨ Nieuwe kaart! ${BX_RARITY[c.r].name}. Tik om verder te gaan` : `${BX_RARITY[c.r].name}! Tik om verder te gaan`;
                 });
+            }
+            // Gouden extraatje voor een kaart die je nog nooit had: glans, belletje en een gouden schokgolf
+            function bxoNewFx() {
+                audio.playBoostPing();
+                if (!vfx.particles) return;
+                const r = bxoBurst.getBoundingClientRect();
+                fx.spawnShockwave(r.left + r.width / 2, r.top + r.height / 2, '#fde047', 150);
             }
             function bxoNext() {
                 if (bxo.phase !== 'shown') return;
@@ -8649,8 +8895,10 @@
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '27';
-            document.getElementById('pf-ver').textContent = `v${APP_VERSION}`;
+            const APP_VERSION = '28';
+            const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
+            document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
+            document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
             function syncSettingsUI() {
                 setSw('st-music-on', audio.musicEnabled);
                 setSw('st-sfx-on', audio.enabled);
@@ -8698,8 +8946,11 @@
                 setRange('st-sfx-vol', 'st-sfx-val', audio.sfxVol);
             });
             document.getElementById('st-sfx-vol').addEventListener('change', () => { persistAudio(); audio.playPling(3); });
-            document.getElementById('st-back').addEventListener('click', () => { audio.playTap(); showScreen('profiles'); });
-            document.getElementById('pf-settings').addEventListener('click', () => { audio.playTap(); showScreen('settings'); });
+            // Instellingen bereik je vanuit het hoofdmenu (profielkeuze) en vanuit je profielpagina; Terug brengt je daar weer naartoe
+            let settingsFrom = 'profiles';
+            document.getElementById('st-back').addEventListener('click', () => { audio.playTap(); showScreen(settingsFrom); });
+            document.getElementById('pf-settings').addEventListener('click', () => { audio.playTap(); settingsFrom = 'profiles'; showScreen('settings'); });
+            document.getElementById('pp-settings').addEventListener('click', () => { audio.playTap(); settingsFrom = 'profile'; showScreen('settings'); });
 
             // Alle bedienbare onderdelen krijgen een tikje, tenzij de actie zelf al een geluid maakte (dan zou het dubbel klinken)
             let pressAt = 0;
