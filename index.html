@@ -2609,6 +2609,7 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .bx-link { align-self: center; font-weight: 800; font-size: 0.8rem; color: #f0abfc; padding: 6px 10px; }
         .bx-modal { position: fixed; inset: 0; z-index: 52; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(8, 5, 40, 0.82); }
         .bx-modal.hidden, .bxo.hidden { display: none; }
+        .bx-modal.fresh .bx-sheet, .bx-modal.fresh .bx-sheet * { pointer-events: none; }
         .bx-sheet { width: 100%; max-width: 440px; max-height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 22px; background: linear-gradient(180deg, #2a1f78, #130f45); border: 2px solid rgba(167, 139, 250, 0.6); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); min-height: 0; }
         .bx-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
         .bx-h { font-size: 1.15rem; font-weight: 900; color: #fff; text-align: center; }
@@ -2803,7 +2804,7 @@ body.no-motion .boost-badge::after,
 body.no-motion .r-legend.bx-card::after,
 body.no-motion .bx-pack.big,
 body.no-motion .bxo-rays { animation: none !important; }
-        @media (max-width: 400px) { #btn-open-heatmap span:last-child { display: none; } }
+        @media (max-width: 405px) { #btn-open-heatmap span:last-child { display: none; } }
         @media (max-height: 680px) { .bxo:not(.done) .bxo-slots .bx-text { display: none; } .bxo-slot { min-height: 70px; } .bxo-top { padding-top: 14px; } }
 
 
@@ -3782,9 +3783,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         <span aria-hidden="true">📦</span>
                         <span id="boost-badge" class="boost-badge hidden">0</span>
                     </button>
-                    <button type="button" id="btn-open-heatmap" class="btn-header" aria-label="Heatmap bekijken">
+                    <button type="button" id="btn-open-heatmap" class="btn-header" aria-label="Overzicht bekijken">
                         <span aria-hidden="true">🔥</span>
-                        <span>Heatmap</span>
+                        <span>Overzicht</span>
                     </button>
                     <button type="button" id="btn-fullscreen" class="btn-header btn-icon-only" aria-label="Volledig scherm" title="Volledig scherm">
                         <svg id="icon-fs-enter" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
@@ -4353,7 +4354,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
         /**
          * ============================================================================
-         * OVERWINNING v36: één tijdlijn voor geluid én beeld
+         * OVERWINNING v37: één tijdlijn voor geluid én beeld
          * Alle tijden zijn seconden na het einde van de ronde. Het geluid wordt vooruit op de
          * audioklok ingepland, het beeld volgt dezelfde klok. Zo vallen klap en flits samen.
          * ============================================================================
@@ -4373,25 +4374,38 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             P.hitstop = [0.07, 0.08, 0.10][L - 1];
             P.tSwitch = 0.40;                   // het donker is dicht: het scherm wisselt
             P.tAnchor = 0.40;                   // titel en kader klikken vast
-            P.tRows = 0.90;                     // eerste regel van de opbouw
-            // Regels komen steeds sneller binnen: van 190 ms naar 80 ms tussenpoos
-            const roll = n > 9 ? 0.34 : 0.46;
-            const win = [0.74, 1.0, 1.2][L - 1];
-            const dt0 = n > 2 ? Math.max(0.08, Math.min(0.19, (2 * win) / (n - 1) - 0.08)) : 0.19;
+            P.tRows = 2.25;                     // eerste regel van de opbouw: eerst een lange rust waarin de spanning groeit (2,5 x zo lang als eerst)
+            P.beats = [P.tRows - 1.2, P.tRows - 0.6];   // twee zachte hartslagen in die rust, de tweede iets sterker
+            // Tellen: de regels komen één voor één en tellen allemaal even snel (lineair): meer XP = langer bezig.
+            // De snelheid (XP per seconde) volgt uit de tijd die de telling in totaal mag duren (2 x zo lang als eerst).
+            const vals = [];
+            for (let i = 0; i < n; i++) vals.push(Math.abs((o.values && o.values[i]) || 0));
+            const sum = vals.reduce((a, b) => a + b, 0);
+            const gaps = [];                    // pauze na elke regel: steeds korter (220 -> 100 ms), dat versnelt het ritme
+            for (let i = 0; i < n - 1; i++) gaps.push(0.22 + (0.10 - 0.22) * (n > 2 ? i / (n - 2) : 0));
+            const gapSum = gaps.reduce((a, b) => a + b, 0);
+            const target = [2.6, 3.6, 4.4][L - 1] + 0.25 * Math.max(0, n - 7);   // totale duur van de telling (s)
+            // Een heel klein bedrag blijft minstens ~0,14 s zichtbaar tellen; de kleine helling (0,1 s per 1000 XP) houdt de volgorde strikt: meer XP is altijd iets langer
+            const dOf = (v, R) => Math.max(0.14 + v * 0.0001, v / R);
+            const dur = (R) => vals.reduce((a, v) => a + dOf(v, R), 0);
+            let lo = 100, hi = 10000;           // zoek de snelheid waarbij alle regels samen (target - pauzes) duren
+            const pure = Math.max(0.6, target - gapSum);
+            for (let k = 0; k < 40; k++) { const mid = Math.sqrt(lo * hi); if (dur(mid) > pure) lo = mid; else hi = mid; }
+            P.rate = Math.max(300, Math.min(10000, Math.sqrt(lo * hi)));   // XP per seconde, voor alle regels gelijk (begrensd: een kleine ronde kruipt niet; boven 10.000 XP/s geeft de ondergrens-helling hierboven toch geen snelheid meer)
             P.rows = [];
             let t = P.tRows;
             for (let i = 0; i < n; i++) {
-                P.rows.push({ t, lock: t + roll, roll });
-                const k = n > 2 ? i / (n - 2) : 0;
-                t += dt0 + (0.08 - dt0) * Math.min(1, k);
+                const d = dOf(vals[i], P.rate);
+                P.rows.push({ t, lock: t + d, roll: d });
+                t += d + (i < n - 1 ? gaps[i] : 0);
             }
-            const lastLock = n ? P.rows[n - 1].lock : P.tRows;
-            const base = [2.2, 2.7, 3.1][L - 1];
+            P.tCountEnd = n ? P.rows[n - 1].lock : P.tRows;
             P.hitch = L === 3 ? 0.15 : 0;       // stilte vlak voor de klimax (alleen niveau 3)
-            P.tHitch = Math.max(base, lastLock + 0.26);
+            P.tHitch = P.tCountEnd + [0.16, 0.2, 0.24][L - 1];   // het getal staat vast, één ademtocht, dan de klap
             P.tClimax = P.tHitch + P.hitch;
-            P.charge = [0.34, 0.46, 0.62][L - 1];   // zo lang klapt de energie naar binnen
-            P.tCharge = P.tHitch - P.charge;
+            P.charge = [0.5, 0.7, 0.9][L - 1];  // zo lang klapt de energie naar binnen (loopt over het einde van de laatste telling)
+            P.tCharge = Math.max(P.tRows, P.tHitch - P.charge);   // niet vóór de eerste regel beginnen
+            P.charge = P.tHitch - P.tCharge;                       // bij een heel korte telling klapt de energie ook korter naar binnen
             const tc = P.tClimax;
             P.tRecord = tc + 0.10;
             P.stars = [];
@@ -5345,7 +5359,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     g.connect(o.dest || bus);
                 };
                 // Een zwiep van ruis (bandfilter dat glijdt)
-                const swoosh = (s0, s1, f0, f1, g0, g1, q, dest, off) => {
+                const swoosh = (s0, s1, f0, f1, g0, g1, q, dest, off, mid) => {
                     const src = c.createBufferSource();
                     src.buffer = this.noiseBuf;
                     src.loop = true;
@@ -5356,6 +5370,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     bp.frequency.exponentialRampToValueAtTime(f1, at(s1));
                     const g = c.createGain();
                     g.gain.setValueAtTime(Math.max(0.0001, g0), at(s0));
+                    if (mid) g.gain.exponentialRampToValueAtTime(Math.max(0.0001, mid[1]), at(mid[0]));      // knik: de laatste seconde stijgt steiler dan de rest
                     g.gain.exponentialRampToValueAtTime(Math.max(0.0001, g1), at(s1 - 0.004));
                     g.gain.linearRampToValueAtTime(0, at(s1 + 0.01));
                     src.connect(bp);
@@ -5380,21 +5395,30 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 glass(1046.5, P.tAnchor + 0.005, 0.8, 0.15);
                 glass(1568.0, P.tAnchor + 0.045, 0.6, 0.09);
 
-                // ===== 3. OPBOUW: dominant-akkoord (G7) zwelt aan, ruis stijgt, tikken versnellen =====
-                const tB0 = P.tAnchor + 0.04;
+                // ===== 3. RUST EN OPBOUW =====
+                // Rust (tot de eerste regel): twee zachte hartslagen, de tweede iets sterker, en het dominant-akkoord (G7) begint laag te zweven.
+                // Tellen: elke regel tikt op een vaste snelheid (meer XP = langer tikken); dominant, ruis en toon stijgen mee naar de klimax.
+                P.beats.forEach((tb, k) => {
+                    const a = [0.2, 0.3][k];
+                    thump(tb, a, 270, 105, 0.16);
+                    thump(tb + 0.15, a * 0.62, 220, 90, 0.14);
+                    sub(tb, a * 1.3, 95, 46, 0.3);
+                });
+                const tB0 = P.beats[0];
                 const gap = L === 3 ? 0 : (L === 2 ? 0.05 : 0.035);      // korte stilte voor de klap; bij niveau 3 is de stilte 150 ms
                 const tB1 = P.tHitch - gap;
                 {   // zwellend dominant: G7 (G2 B3 D4 F4 G4)
                     const lp = c.createBiquadFilter();
                     lp.type = 'lowpass';
                     lp.Q.value = 1.1;
-                    const tM = Math.max(tB0 + 0.2, tB1 - 0.9);      // laatste 0,9 s: steeds dezelfde stijging, ook als de opbouw langer is
+                    const tM = Math.max(tB0 + 0.6, tB1 - 0.9);      // laatste 0,9 s: steeds dezelfde stijging, ook als de opbouw langer is
                     lp.frequency.setValueAtTime(260, at(tB0));
-                    lp.frequency.exponentialRampToValueAtTime(1100, at(tM));
+                    lp.frequency.exponentialRampToValueAtTime(900, at(tM));
                     lp.frequency.exponentialRampToValueAtTime(4200, at(tB1));
                     const g = c.createGain();
                     g.gain.setValueAtTime(0.0001, at(tB0));
-                    g.gain.exponentialRampToValueAtTime(0.012, at(tM));
+                    g.gain.exponentialRampToValueAtTime(0.004, at(tB0 + 0.5));
+                    g.gain.exponentialRampToValueAtTime(0.02, at(tM));
                     g.gain.exponentialRampToValueAtTime(0.16, at(tB1));
                     [43, 59, 62, 65, 67].forEach((m, i) => {
                         (i === 0 ? [0] : [-8, 8]).forEach((d) => {        // de grondtoon enkel: twee ontstemde tonen op 98 Hz zouden langzaam in en uit elkaar vallen (1 Hz) en de laagte per niveau anders laten uitkomen
@@ -5414,7 +5438,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     g.connect(bBus);
                 }
                 // stijgende ruis en een stijgende toon (twee tot drie octaven, eindigt op de dominant G)
-                swoosh(P.tRows, tB1, 450, 9500, 0.002, 0.11, 1.0, bBus, 0.5);
+                swoosh(P.tRows, tB1, 450, 9500, 0.002, 0.11, 1.0, bBus, 0.5, [Math.max(P.tRows + 0.2, tB1 - 1.0), 0.012]);
                 {
                     const gl = c.createOscillator(), gg = c.createGain();
                     const tg0 = Math.max(tB0 + 0.1, tB1 - [1.0, 1.5, 2.0][L - 1]);
@@ -5429,7 +5453,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     gl.stop(at(tB1 + 0.05));
                     trk(gl);
                 }
-                {   // één ratelende tik-lijn: steeds sneller en hoger (pentatonisch, een enkele oscillator)
+                {   // één ratelende tik-lijn: tikt op een vaste snelheid zolang een regel telt (dus meer XP = langer tikken) en stijgt in toonhoogte met de voortgang (pentatonisch, een enkele oscillator)
                     const pent = [0, 2, 4, 7, 9];
                     const o1 = c.createOscillator(), o2 = c.createOscillator();
                     const g = c.createGain(), g2 = c.createGain();
@@ -5442,19 +5466,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     g2.connect(g);
                     g.connect(bBus);
                     const tStart = P.tRows;
-                    let d = 0.062, tt = tStart, j = 0;
                     const ticks = [];
-                    while (tt < tB1 - 0.012 && j < 140) { ticks.push([tt, d]); d = Math.max(0.024, d * 0.968); tt += d; j++; }
+                    P.rows.forEach((r) => { for (let tt = r.t; tt < r.lock - 0.006 && tt < tB1 - 0.012 && ticks.length < 420; tt += 0.04) ticks.push(tt); });
                     ticks.forEach((tk, i) => {
                         const prog = i / Math.max(1, ticks.length - 1);
                         const k = Math.floor(Math.pow(prog, 0.85) * 13.99);
                         const m = 72 + pent[k % 5] + 12 * Math.floor(k / 5);
-                        const pk = 0.02 + 0.07 * prog;
-                        o1.frequency.setValueAtTime(mf(m), at(tk[0]));
-                        o2.frequency.setValueAtTime(mf(m), at(tk[0]));
-                        g.gain.setValueAtTime(0.0001, at(tk[0]));
-                        g.gain.linearRampToValueAtTime(pk, at(tk[0]) + 0.003);
-                        g.gain.exponentialRampToValueAtTime(0.0001, at(tk[0]) + Math.min(0.022, tk[1] * 0.9));
+                        const pk = 0.032 + 0.058 * prog;
+                        o1.frequency.setValueAtTime(mf(m), at(tk));
+                        o2.frequency.setValueAtTime(mf(m), at(tk));
+                        g.gain.setValueAtTime(0.0001, at(tk));
+                        g.gain.linearRampToValueAtTime(pk, at(tk) + 0.003);
+                        g.gain.exponentialRampToValueAtTime(0.0001, at(tk) + 0.022);
                     });
                     o1.start(at(tStart));
                     o2.start(at(tStart));
@@ -5463,22 +5486,23 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     trk(o1);
                     trk(o2);
                 }
-                // per regel een heldere tik op een stijgende trap die op G6 (de dominant) eindigt
+                // zodra een regel af is een heldere tik op een stijgende trap die op G6 (de dominant) eindigt
                 {
                     const pm = (k) => 60 + 12 * Math.floor(k / 5) + [0, 2, 4, 7, 9][((k % 5) + 5) % 5];
                     const n = P.rows.length;
                     const step = n <= 10 ? 1 : 9 / (n - 1);
                     P.rows.forEach((r, i) => {
+                        if (i === n - 1) return;
                         const k = Math.max(0, Math.round(13 - (n - 1 - i) * step));
                         const f = mf(pm(k));
                         const pk = 0.07 + 0.13 * (n > 1 ? i / (n - 1) : 1);
                         const o = { bus: bBus, pan: (i % 2 ? 0.25 : -0.25) };
-                        T(f, r.t, 0.17, 'triangle', pk, null, o);
-                        T(f * 2, r.t, 0.11, 'sine', pk * 0.55, null, o);
-                        N(r.t, 0.012, 6500, 'highpass', pk * 0.5, { bus: bBus });
+                        T(f, r.lock, 0.17, 'triangle', pk, null, o);
+                        T(f * 2, r.lock, 0.11, 'sine', pk * 0.55, null, o);
+                        N(r.lock, 0.012, 6500, 'highpass', pk * 0.5, { bus: bBus });
                     });
                 }
-                swoosh(P.tCharge, tB1, 900, 11000, 0.001, 0.14, 1.6, bBus, 1.2);    // inklappen vlak voor de klimax
+                swoosh(P.tCharge, tB1, 900, 11000, 0.0001, 0.14, 1.6, bBus, 1.2);    // inklappen vlak voor de klimax
                 // De opbouw stopt scherp
                 bBus.gain.setValueAtTime(1.4, at(tB1 - 0.004));
                 bBus.gain.linearRampToValueAtTime(0, at(tB1 + 0.01));
@@ -9159,7 +9183,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const vxQ = (d) => (d.ema > 26 ? 0.5 : 1);           // 1 = volle pracht; 0,5 als het beeld op deze telefoon onder ~40 beelden per seconde loopt
             const vxClamp = (v, a, b) => Math.max(a, Math.min(b, v));
             const vxOutCubic = (p) => 1 - Math.pow(1 - p, 3);
-            const vxOutBack = (p) => { const q = p - 1; return 1 + 3.2 * q * q * q + 2.2 * q * q; };   // schiet ruim 10% door en zakt terug
             function vxAnim(el, frames, opts) {
                 if (!el || vxCalm() || !el.animate) return null;
                 try { return el.animate(frames, opts); } catch (e) { return null; }
@@ -9611,13 +9634,30 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             function vxBuildStart(d) {
-                d.spin.forEach((a) => { a.playbackRate = 1.8; });
-                vxAnim(d.rays, [{ opacity: 0, transform: 'scale(0.6)' }, { opacity: 0.18 * VX_LV[d.plan.level].raysOp + 0.06, transform: 'scale(1)' }], { duration: 900, easing: 'ease-out', fill: 'forwards' });
+                // het licht zwelt langzaam aan tijdens de rust: de stralen komen op vanaf de eerste hartslag en staan er bij de eerste regel
+                d.spin.forEach((a) => { a.playbackRate = 1.3; });
+                const ms = Math.round(1000 * (d.plan.tRows - d.plan.beats[0] + 0.6));
+                vxAnim(d.rays, [{ opacity: 0, transform: 'scale(0.6)' }, { opacity: 0.18 * VX_LV[d.plan.level].raysOp + 0.06, transform: 'scale(1)' }], { duration: ms, easing: 'ease-in-out', fill: 'forwards' });
+            }
+
+            /** Een hartslag in de rust voor het tellen: de kern zwelt twee keer kort, de tweede keer iets sterker */
+            function vxBeat(d, k) {
+                if (k === 0) vxBuildStart(d);
+                d.spin.forEach((a) => { a.playbackRate = 1.3 + 0.3 * k; });
+                vxAnim(d.core, [
+                    { transform: 'scale(1)' },
+                    { transform: `scale(${1 + 0.035 + 0.025 * k})`, offset: 0.16 },
+                    { transform: 'scale(1)', offset: 0.34 },
+                    { transform: `scale(${1 + 0.02 + 0.015 * k})`, offset: 0.5 },
+                    { transform: 'scale(1)' }
+                ], { duration: 460, easing: 'ease-out' });
+                if (vxParts()) vxfx.ring(d.cx, d.cy, d.coreR * (1.35 + 0.15 * k), 0.8, { lw: 1.8 + 0.6 * k, color: VX_PAL[d.plan.level][2], alpha: 0.3 + 0.18 * k });
             }
 
             function vxRowIn(d, i) {
                 const row = d.rowEls[i];
                 const r = d.plan.rows[i];
+                if (i === 0) d.spin.forEach((a) => { a.playbackRate = 1.9; });
                 row.classList.add('in');
                 vxAnim(row, [
                     { transform: 'translateX(-20px) scale(0.97)', opacity: 0 },
@@ -9642,6 +9682,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 row.classList.add('lock');
                 // de cijfers klikken vast: een kleine duw
                 vxAnim(row.querySelector('.vx-val'), [{ transform: 'scale(1)' }, { transform: 'scale(1.22)', offset: 0.35 }, { transform: 'scale(1)' }], { duration: 230, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
+                // het bedrag is geteld: de kern pulseert (meer bij een groter bedrag en naarmate het einde nadert) en het laatste lichtpakketje vliegt erheen
+                vxCorePulse(d, 0.010 + 0.018 * d.fracs[i] + 0.016 * (i / Math.max(1, d.n - 1)));
+                if (vxParts()) {
+                    const p = d.rowPos[i];
+                    vxfx.streak(p.x, p.y, d.cx, d.cy, 0.18, '#ffffff', 3.2);
+                }
             }
 
             function vxCorePulse(d, amp) {
@@ -9686,10 +9732,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 d.arc.setAttribute('stroke-dasharray', '100 100');
                 d.arcG.setAttribute('stroke-dasharray', '100 100');
                 d.dot.style.opacity = '0';
-                // de klap: flits, trilling, het getal slaat vast met overshoot, de kern stoot uit
+                // de klap: flits, trilling, het totaal (dat al volledig stond) krijgt een stoot, de kern stoot uit
                 vxFlash(cfg.flash, cfg.flashMs);
                 vxShake(cfg.shake, cfg.shakeMs);
-                vxAnim(d.totBox, [{ transform: 'scale(0.72)' }, { transform: 'scale(1.16)', offset: 0.4 }, { transform: 'scale(0.98)', offset: 0.72 }, { transform: 'scale(1)' }], { duration: 380, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
+                vxAnim(d.totBox, [{ transform: 'scale(1)' }, { transform: 'scale(1.2)', offset: 0.3 }, { transform: 'scale(0.97)', offset: 0.64 }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
                 vxAnim(d.core, [{ transform: 'scale(1)' }, { transform: `scale(${1 + 0.05 * L})`, offset: 0.22 }, { transform: 'scale(1)' }], { duration: 420, easing: 'ease-out' });
                 vxAnim(d.heading, [{ transform: 'scale(1)' }, { transform: 'scale(1.07)', offset: 0.3 }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-out' });
                 vxAnim(d.core.querySelector('.vx-l1'), [{ transform: 'scale(0.9)' }, { transform: 'scale(1.1)', offset: 0.3 }, { transform: 'scale(1)' }], { duration: 480, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
@@ -9899,25 +9945,42 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function vxContinuous(d, e, dt) {
                 const P = d.plan;
                 if (!d.anchored) return;
-                // rollende getallen per regel (vertragen als een telwerk dat vastklikt)
+                // tellende regels: lineair (vaste snelheid), dus een regel met meer XP is langer bezig
                 for (let k = 0; k < d.rolls.length; k++) {
                     const r = d.rolls[k];
-                    const p = vxClamp((e - r.t0) / (r.t1 - r.t0), 0, 0.999);
-                    const v = Math.round(r.v * vxOutCubic(p));
+                    const p = vxClamp((e - r.t0) / (r.t1 - r.t0), 0, 1);
+                    const v = Math.round(r.v * p);
                     if (v !== r.last) { r.last = v; r.el.textContent = fmtN(v); }
-                    r.bar.style.transform = `translateX(${(r.f * vxOutBack(p) - 1) * 100}%)`;
+                    r.bar.style.transform = `translateX(${(r.f * p - 1) * 100}%)`;
                 }
                 if (!d.hit) {
-                    // totaal en boog versnellen samen naar de klimax; het laatste stukje valt pas bij de klap
-                    const q = vxClamp((e - P.tRows) / Math.max(0.2, P.tHitch - P.tRows), 0, 1);
+                    // totaal en boog lopen mee met wat er geteld is (lineair; een aftrekregel haalt er weer af); bij de klap is het getal al af
                     if (e >= P.tRows) {
-                        vxSetTotal(d, Math.floor(d.total * 0.94 * Math.pow(q, 1.8)));
+                        let sum = 0, work = 0;
+                        for (let i = 0; i < d.n; i++) {
+                            const rw = P.rows[i];
+                            const pr = e <= rw.t ? 0 : (e >= rw.lock ? 1 : (e - rw.t) / (rw.lock - rw.t));
+                            sum += d.signs[i] * d.absV[i] * pr;
+                            work += d.absV[i] * pr;
+                        }
+                        const q = d.sumAbs > 0 ? vxClamp(work / d.sumAbs, 0, 1) : 0;
+                        vxSetTotal(d, Math.max(0, Math.round(sum * d.tScale)));
                         d.arc.setAttribute('stroke-dasharray', `${(q * 100).toFixed(2)} 100`);
                         d.arcG.setAttribute('stroke-dasharray', `${(q * 100).toFixed(2)} 100`);
                         const ang = -Math.PI / 2 + q * 6.2832;
                         d.dot.setAttribute('cx', (94 * Math.cos(ang)).toFixed(2));
                         d.dot.setAttribute('cy', (94 * Math.sin(ang)).toFixed(2));
                         d.dot.style.opacity = q > 0.01 && q < 0.999 ? '1' : '0';
+                        // een gelijkmatige stroom lichtstrepen van de regel die telt naar de kern (steeds even veel per seconde: meer XP = langere stroom)
+                        if (vxParts() && dt > 0 && d.rolls.length) {
+                            d.streamAcc += 7 * vxQ(d) * dt;
+                            while (d.streamAcc >= 1) {
+                                d.streamAcc -= 1;
+                                const rr = d.rolls[d.rolls.length - 1];
+                                const pp = d.rowPos[rr.i];
+                                vxfx.streak(pp.x + (Math.random() - 0.5) * 36, pp.y + (Math.random() - 0.5) * 8, d.cx, d.cy, 0.2, VX_PAL[P.level][1 + (Math.random() * 3 | 0)], 1.5 + Math.random() * 1.2);
+                            }
+                        }
                     }
                     if (d.charging) {
                         const u = vxClamp((e - P.tCharge) / P.charge, 0, 1);
@@ -9996,7 +10059,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     perfect: rs.perfect, record: rs.newRecord, bigStar: rs.newStars.some((s) => s.n >= 3),
                     score: state.score, newStars: rs.newStars.length, levelUp, fastTime: rs.timeMult >= 1.3
                 });
-                const plan = vxPlan(n, lvl, { stars: rs.stars, newStars: Math.min(3, rs.newStars.length), record: !!recordText, levelUp, packs: rs.newPacks });
+                const plan = vxPlan(n, lvl, { values: rowsData.map((r) => r.value), stars: rs.stars, newStars: Math.min(3, rs.newStars.length), record: !!recordText, levelUp, packs: rs.newPacks });
 
                 // ----- het scherm opbouwen (nog onzichtbaar) -----
                 stage.className = 'vx-stage';
@@ -10072,10 +10135,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     rays: stage.querySelector('.vx-rays'), bloom: stage.querySelector('.vx-bloom'), hexI: stage.querySelector('.vx-hex i'),
                     total: Math.max(0, rs.total), totShown: -1, fA, fB,
                     audio: null, t0: null, tNow: 0, lastNow: performance.now(), eNow: -1,
-                    events: [], ei: 0, rolls: [], moteAcc: 0, spin: [],
+                    events: [], ei: 0, rolls: [], moteAcc: 0, streamAcc: 0, spin: [],
+                    signs: rowsData.map((r) => (r.value < 0 ? -1 : 1)), absV: rowsData.map((r) => Math.abs(r.value)), sumAbs: 0, tScale: 1,
                     ema: 0, rawLast: 0, charging: false, freeze: false, hit: false, skipped: false, finished: false, anchored: false, lvAnim: false, pre: false, measured: false,
                     W: 0, H: 0, cx: 0, cy: 0, coreR: 0
                 };
+
+                d.sumAbs = d.absV.reduce((a, b) => a + b, 0);
+                const sumSigned = d.absV.reduce((a, v, i) => a + d.signs[i] * v, 0);
+                if (sumSigned > 0 && Math.abs(sumSigned - d.total) > 0.5) d.tScale = d.total / sumSigned;     // vangnet: de optelling eindigt altijd precies op het totaal
 
                 // ----- het geluid (vooruit ingepland op de audioklok) -----
                 const t0 = audio.vxBegin();
@@ -10094,11 +10162,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 at(plan.tSwitch, vxAnchor);
                 at(plan.tSwitch + 0.42, vxBreakEnd);
                 at(plan.tSkip, vxSkipReady);
-                at(plan.tRows - 0.02, vxBuildStart);
+                plan.beats.forEach((t, k) => at(t, (dd) => vxBeat(dd, k)));
                 plan.rows.forEach((r, i) => {
                     at(r.t, (dd) => vxRowIn(dd, i));
                     at(r.lock, (dd) => vxRowLock(dd, i));
-                    at(r.t + 0.22, (dd) => vxCorePulse(dd, 0.012 + 0.03 * (i / Math.max(1, n - 1))));
                 });
                 at(plan.tCharge, vxChargeStart);
                 at(plan.tHitch, vxHitch);
@@ -11335,10 +11402,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (bxHaveCount(d) > 0) { audio.unlock(); bxOpenPick(kind === 'smart' ? 'smart' : (kind === 'replay' ? 'replay' : 'normal')); return; }
                 beginRound(kind, []);
             }
+            // Bij veel kaarten reikt de vraag tot onder de startknop. De 'click' van de tik die de vraag opende landde dan op
+            // "Start zonder kaarten", waardoor de ronde meteen begon. Daarom is de vraag de eerste momenten onaanraakbaar.
+            let bxPickGuard = 0;
             function bxOpenPick(kind) {
                 bxPick.kind = kind;
                 bxPick.sel = [];
                 bxRenderPick();
+                bxPickEl.classList.add('fresh');
+                clearTimeout(bxPickGuard);
+                bxPickGuard = setTimeout(() => bxPickEl.classList.remove('fresh'), 650);
                 bxPickEl.classList.remove('hidden');
             }
             function bxRenderPick() {
@@ -11356,7 +11429,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 link.classList.toggle('hidden', un < 1);
                 link.textContent = un === 1 ? '📦 Je hebt nog 1 pakje om te openen' : `📦 Je hebt nog ${un} pakjes om te openen`;
             }
-            function bxPickClose() { bxPickEl.classList.add('hidden'); }
+            function bxPickClose() { clearTimeout(bxPickGuard); bxPickEl.classList.remove('fresh'); bxPickEl.classList.add('hidden'); }
             document.getElementById('bxp-grid').addEventListener('click', (e) => {
                 const card = e.target.closest('.bx-card');
                 if (!card) return;
@@ -12271,7 +12344,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '36';
+            const APP_VERSION = '37';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;

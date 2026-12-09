@@ -17,10 +17,10 @@ De app is één enkel HTML-bestand (geen framework, geen build-stap) en is een i
 **Oefenen**
 - Kies één, meerdere of alle tafels (1 t/m 12) en antwoord met meerkeuze of via een cijfertoetsenbord (standaard).
 - Een slimme ronde oefent vooral de sommen die nog lastig zijn, en gebruikt alleen sommen die je al eerder hebt geoefend.
-- Een heatmap en statistieken laten per som zien hoe het gaat.
+- Het overzicht (een heatmap van alle sommen) en de statistieken laten per som zien hoe het gaat.
 
 **Spelelementen**
-- XP, levels, reeksen, snelheid en kisten maken van elke ronde een spel. Het overwinningsscherm telt alle beloningen stap voor stap op, met een kort moment van spanning vóór het totaal; hoe beter de ronde, hoe groter de ontknoping. Een tik slaat het over.
+- XP, levels, reeksen, snelheid en kisten maken van elke ronde een spel. Het overwinningsscherm telt alle beloningen één voor één op, na een stille opbouw van spanning vóór het totaal; hoe beter de ronde, hoe groter de ontknoping. Een tik slaat het over.
 - Per tafel verdien je sterren naarmate je ze beter beheerst.
 - Sommen die je al goed kent leveren minder op dan lastige sommen, zodat echt oefenen loont.
 - Deeltjes, geluid en muziek groeien mee met je prestaties; geluiden hebben een gelijkmatig volume en nummers lopen netjes in elkaar over. Schermovergangen, knoppen, sterren en effecten gebruiken moderne, vloeiende animaties. In de instellingen zet je alle muziek, geluid en visuele effecten (rustige modus) aan of uit.
@@ -62,7 +62,7 @@ Open de link in Safari, tik op *Delen* en kies *Zet op beginscherm*. (Dit is nie
 
 ### Een update uitrollen
 
-1. Pas in `sw.js` de regel `const CACHE = 'tafels-v36';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v37'`), en zet in `index.html` `APP_VERSION` op hetzelfde nummer (bijvoorbeeld `'37'`). Dat nummer staat klein onderaan het profielscherm en in de instellingen, zodat je op een geïnstalleerd apparaat kunt zien welke versie draait.
+1. Pas in `sw.js` de regel `const CACHE = 'tafels-v37';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v38'`), en zet in `index.html` `APP_VERSION` op hetzelfde nummer (bijvoorbeeld `'38'`). Dat nummer staat klein onderaan het profielscherm en in de instellingen, zodat je op een geïnstalleerd apparaat kunt zien welke versie draait.
 2. Zet de bestanden online.
 3. Op een geïnstalleerd apparaat verschijnt de nieuwe versie nadat je de app **één keer helemaal sluit en weer opent**.
 
@@ -98,10 +98,10 @@ The app is a single HTML file (no framework, no build step) and an installable w
 **Practice**
 - Pick one, several or all tables (1 to 12) and answer with multiple choice or a number keypad (the default).
 - A smart round mainly practises the sums that are still difficult, and only uses sums you have practised before.
-- A heatmap and statistics show how each sum is going.
+- The overview (a heatmap of all sums) and the statistics show how each sum is going.
 
 **Game mechanics**
-- XP, levels, streaks, speed and chests turn every round into a game. The victory screen adds up all rewards step by step, with a short moment of tension before the total; the better the round, the bigger the payoff. A tap skips ahead.
+- XP, levels, streaks, speed and chests turn every round into a game. The victory screen adds up all rewards one by one, after a quiet build-up of tension before the total; the better the round, the bigger the payoff. A tap skips ahead.
 - Every table earns stars as you master it better.
 - Sums you already know well earn less than difficult ones, so real practice pays off.
 - Particles, sound and music grow with your performance; sounds have an even volume and tracks hand over cleanly. Screen transitions, buttons, stars and effects use modern, smooth animations. In the settings you can switch music, sound and visual effects (calm mode) on or off.
@@ -143,7 +143,7 @@ Open the link in Safari, tap *Share* and choose *Add to Home Screen*. (This has 
 
 ### Rolling out an update
 
-1. In `sw.js`, change the line `const CACHE = 'tafels-v36';` to the next number (for example `'tafels-v37'`), and set `APP_VERSION` in `index.html` to the same number (for example `'37'`). That number is shown in small letters at the bottom of the profile selection and in the settings, so you can see which version an installed device is running.
+1. In `sw.js`, change the line `const CACHE = 'tafels-v37';` to the next number (for example `'tafels-v38'`), and set `APP_VERSION` in `index.html` to the same number (for example `'38'`). That number is shown in small letters at the bottom of the profile selection and in the settings, so you can see which version an installed device is running.
 2. Put the files online.
 3. On an installed device the new version appears after you **fully close and reopen the app once**.
 
