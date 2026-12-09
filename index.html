@@ -1000,318 +1000,78 @@
         }
 
         /* ============================================================================
-           5. OVERWINNINGSSCHERM (#screen-victory — VAMPIRE SURVIVORS SCHATKIST!)
+           5. OVERWINNINGSSCHERM: zie sectie 18 (alle klassen met vx-)
            ============================================================================ */
-        .victory-stage {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            border-radius: var(--radius-xl);
-            background: radial-gradient(circle at 50% 44%, #312e81 0%, #1e1b4b 52%, #0f172a 100%);
-            border: 2px solid #f59e0b;
-            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.45), inset 0 0 60px rgba(245, 158, 11, 0.25);
-            padding: clamp(12px, 2vh, 20px);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            overflow: hidden;
-            color: #ffffff;
-        }
+        
 
         /* Draaiende zonnestralen op de achtergrond */
-        .victory-sunburst {
-            position: absolute;
-            top: 40%;
-            left: 50%;
-            width: 180vmax;
-            height: 180vmax;
-            margin-left: -90vmax;
-            margin-top: -90vmax;
-            background: repeating-conic-gradient(
-                from 0deg,
-                rgba(253, 224, 71, 0.16) 0deg 10deg,
-                transparent 10deg 20deg
-            );
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0;
-            transition: opacity 0.6s ease;
-            animation: spinSlow 18s linear infinite;
-        }
+        
 
-        .victory-stage.stage-opened .victory-sunburst {
-            opacity: 1;
-        }
+        
 
         /* Verticale lichtstralen (1, 3 of 5 Penta-Chest stralen) */
-        .chest-beams {
-            position: absolute;
-            bottom: 36%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            height: 75%;
-            pointer-events: none;
-            z-index: 1;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-        }
+        
 
-        .light-beam {
-            position: absolute;
-            bottom: 0;
-            width: 44px;
-            height: 0%;
-            transform-origin: bottom center;
-            background: linear-gradient(to top, rgba(254, 240, 138, 0.95), rgba(56, 189, 248, 0.55) 55%, transparent 100%);
-            filter: blur(4px);
-            opacity: 0;
-            transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-        }
+        
 
-        .light-beam.active {
-            height: 120%;
-            opacity: 0.92;
-        }
+        
 
-        .light-beam.b-center { transform: rotate(0deg); width: 64px; }
-        .light-beam.b-left1  { transform: rotate(-16deg); }
-        .light-beam.b-right1 { transform: rotate(16deg); }
-        .light-beam.b-left2  { transform: rotate(-32deg); background: linear-gradient(to top, rgba(244, 63, 94, 0.9), rgba(250, 204, 21, 0.55) 60%, transparent 100%); }
-        .light-beam.b-right2 { transform: rotate(32deg); background: linear-gradient(to top, rgba(168, 85, 247, 0.9), rgba(250, 204, 21, 0.55) 60%, transparent 100%); }
+        
+        
+        
+        
+        
 
-        .victory-top {
-            position: relative;
-            z-index: 3;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            flex-shrink: 0;
-        }
+        
 
-        .victory-kicker:empty { display: none; }
-        .victory-kicker {
-            font-size: 0.75rem;
-            font-weight: 900;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: #fde047;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-        }
+        
+        
 
-        .victory-heading {
-            font-size: clamp(1.45rem, 6vw, 2.05rem);
-            font-weight: 900;
-            letter-spacing: -0.01em;
-            color: #ffffff;
-            text-shadow: 0 4px 16px rgba(245, 158, 11, 0.65);
-        }
+        
 
         /* Ultieme Meesterbonus (20/20 goed) */
-        .master-bonus-banner {
-            margin-top: 2px;
-            padding: 5px 14px;
-            border-radius: 999px;
-            background: linear-gradient(90deg, #f59e0b, #fde047, #f59e0b);
-            color: #0f172a;
-            font-size: clamp(0.76rem, 3.2vw, 0.92rem);
-            font-weight: 900;
-            box-shadow: 0 0 24px rgba(253, 224, 71, 0.9);
-            transform: scale(0);
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
+        
 
-        .master-bonus-banner.slam {
-            transform: scale(1);
-        }
+        
 
         /* Schatkist Container & SVG */
-        .chest-centerpiece {
-            position: relative;
-            z-index: 3;
-            width: clamp(120px, 21vh, 168px);
-            height: clamp(120px, 21vh, 168px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
+        
 
-        .crown-drop {
-            position: absolute;
-            top: -22px;
-            font-size: clamp(2.1rem, 8vw, 2.9rem);
-            filter: drop-shadow(0 4px 12px rgba(250, 204, 21, 0.9));
-            opacity: 0;
-            transform: translateY(-45px) scale(0.5);
-            transition: all 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-            z-index: 5;
-        }
+        
 
-        .crown-drop.landed {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
+        
 
-        .chest-svg {
-            width: 100%;
-            height: 100%;
-            overflow: visible;
-            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
-        }
+        
 
-        .chest-svg.drop-in {
-            animation: chestDropBounce 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
+        
 
-        .chest-svg.rumble {
-            animation: chestRumble 0.14s infinite linear;
-        }
+        
 
-        .chest-svg.rumble-fast {
-            animation: chestRumbleHard 0.08s infinite linear;
-        }
+        
 
-        #chest-lid-group {
-            transform-origin: 100px 92px;
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
+        
 
-        .chest-svg.open #chest-lid-group {
-            transform: translateY(-28px) rotate(-18deg) scale(1.04);
-        }
+        
 
-        #chest-core-glow {
-            opacity: 0;
-            transition: opacity 0.25s ease;
-        }
+        
 
-        .chest-svg.open #chest-core-glow {
-            opacity: 1;
-        }
+        
 
         /* Buit-lijst: elke regel telt apart op, zoals het eindscherm van een roguelite */
-        .loot-panel {
-            position: relative;
-            z-index: 3;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            padding: clamp(6px, 1.1vh, 10px) 8px 6px;
-            border-radius: 18px;
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.88), rgba(30, 27, 75, 0.88));
-            border: 2px solid rgba(251, 191, 36, 0.55);
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(251, 191, 36, 0.12);
-            opacity: 0;
-            transform: translateY(16px);
-            transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .loot-panel.show { opacity: 1; transform: none; }
-        .loot-rows { display: flex; flex-direction: column; gap: 3px; }
-        .loot-row {
-            display: grid;
-            grid-template-columns: 30px 1fr auto;
-            align-items: center;
-            gap: 8px;
-            padding: clamp(2px, 0.6vh, 5px) 8px;
-            border-radius: 11px;
-            background: rgba(255, 255, 255, 0.06);
-            opacity: 0;
-            transform: translateX(34px);
-            transition: opacity 0.25s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .loot-row.in { opacity: 1; transform: none; }
-        .loot-row.big {
-            background: linear-gradient(90deg, rgba(245, 158, 11, 0.3), rgba(253, 224, 71, 0.12));
-            border: 1px solid rgba(253, 224, 71, 0.65);
-        }
-        .loot-ico { font-size: 1.3rem; text-align: center; line-height: 1; }
-        .loot-label { font-size: 0.9rem; font-weight: 900; color: #ffffff; line-height: 1.1; }
-        .loot-sub { font-size: 0.66rem; font-weight: 700; color: #a5b4fc; line-height: 1.2; }
-        .loot-val {
-            font-size: 1.12rem;
-            font-weight: 900;
-            color: #fde047;
-            font-variant-numeric: tabular-nums;
-            text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
-            min-width: 3.2ch;
-            text-align: right;
-        }
-        .loot-total {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 5px 8px 0;
-            border-top: 2px dashed rgba(251, 191, 36, 0.45);
-            margin-top: 2px;
-        }
-        .loot-total-label { font-size: 0.95rem; font-weight: 900; color: #fde68a; }
-        .loot-total-val {
-            display: inline-flex;
-            align-items: baseline;
-            gap: 6px;
-            font-size: clamp(1.7rem, 7.5vw, 2.3rem);
-            font-weight: 900;
-            color: #fde047;
-            font-variant-numeric: tabular-nums;
-            text-shadow: 0 3px 0 #92400e, 0 0 18px rgba(253, 224, 71, 0.55);
-            transform-origin: right center;
-        }
-        .loot-total-val .coin { font-size: 0.8em; }
-        .loot-total-val small { font-size: 0.45em; font-weight: 900; color: #fde68a; }
-        .loot-total-val.final { text-shadow: 0 3px 0 #92400e, 0 0 26px rgba(253, 224, 71, 0.95); }
-        .loot-total-val.bump { animation: lootBump 0.28s ease-out; }
-        .loot-total-val.slam { animation: lootSlam 0.75s cubic-bezier(0.34, 1.56, 0.64, 1); }
-        @keyframes lootBump { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
         @keyframes lootSlam { 0% { transform: scale(1); } 30% { transform: scale(1.5) rotate(-2deg); } 100% { transform: scale(1); } }
-        .chest-centerpiece { transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1), height 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-        .victory-stage.stage-opened .chest-centerpiece { width: clamp(84px, 12vh, 112px); height: clamp(84px, 12vh, 112px); }
-        @media (max-height: 700px) { .loot-sub { display: none; } .loot-label { font-size: 0.82rem; } }
-        @media (prefers-reduced-motion: reduce) { .loot-total-val.bump, .loot-total-val.slam { animation: none !important; } }
+        
+        
+        
+        
 
         /* Actieknoppen onderaan overwinningsscherm */
-        .victory-footer {
-            position: relative;
-            z-index: 4;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            flex-shrink: 0;
-        }
+        
 
-        .victory-hint {
-            text-align: center;
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: #94a3b8;
-        }
+        
 
-        .victory-btns {
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 8px;
-        }
+        
 
-        .btn-victory-replay {
-            height: clamp(44px, 6vh, 52px);
-            padding: 0 14px;
-            border-radius: var(--radius-md);
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            color: #ffffff;
-            font-size: 0.85rem;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
+        
 
         .btn-victory-next {
             height: clamp(44px, 6vh, 52px);
@@ -1759,23 +1519,17 @@
         @media (display-mode: standalone) { #btn-fullscreen { display: none; } }
         .table-btn.mastered { border-color: #f59e0b; box-shadow: 0 0 12px rgba(245, 158, 11, 0.55); }
         .mastery-total { font-size: 0.72rem; font-weight: 800; color: var(--warning-dark); margin-left: 6px; white-space: nowrap; }
-        .victory-extras { position: relative; z-index: 3; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; }
-        .victory-stars { display: flex; gap: 10px; font-size: clamp(1.7rem, 6.5vw, 2.3rem); line-height: 1; }
-        .vstar { color: rgba(148, 163, 184, 0.35); display: inline-block; }
-        .vstar.on { color: #fde047; text-shadow: 0 0 16px rgba(250, 204, 21, 0.95); animation: starPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        
+        
+        
+        
         @keyframes starPop { 0% { transform: scale(0.2) rotate(-40deg); } 60% { transform: scale(1.65) rotate(10deg); } 100% { transform: scale(1) rotate(0); } }
-        .level-line { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 320px; opacity: 0; transition: opacity 0.4s ease; }
-        .level-line.show { opacity: 1; }
-        .level-text { font-size: 0.72rem; font-weight: 900; color: #fde047; white-space: nowrap; }
-        .level-track { flex: 1; height: 10px; border-radius: 999px; background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255, 255, 255, 0.18); overflow: hidden; }
-        .level-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #06b6d4, #38bdf8, #818cf8); box-shadow: 0 0 8px rgba(56, 189, 248, 0.8); transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
-        @keyframes stagePunch { 0% { transform: scale(1); } 30% { transform: scale(1.045); } 100% { transform: scale(1); } }
-        .victory-stage.punch { animation: stagePunch 0.45s ease-out; }
+        
         .summary-extras { display: flex; flex-wrap: wrap; gap: 5px; flex-shrink: 0; }
         .extra-chip { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: var(--warning-soft); border: 1px solid var(--warning); color: #92400e; font-size: 0.72rem; font-weight: 800; }
         .stats-row { grid-template-columns: repeat(3, 1fr) !important; }
         .end-badge.pop { animation: lvlPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
-        @media (prefers-reduced-motion: reduce) { .victory-stage.punch, .vstar.on, .end-badge.pop { animation: none !important; } }
+        @media (prefers-reduced-motion: reduce) { .end-badge.pop { animation: none !important; } }
         /* === V2: toegankelijkheid & extra beloningsanimaties === */
         @keyframes lvlPop {
             0% { transform: scale(1); }
@@ -1835,30 +1589,6 @@
         @keyframes spinSlow {
             from { transform: rotate(0deg); }
             to   { transform: rotate(360deg); }
-        }
-
-        @keyframes chestDropBounce {
-            0%   { transform: translateY(-160px) scale(0.7); opacity: 0; }
-            55%  { transform: translateY(10px) scale(1.08, 0.92); opacity: 1; }
-            75%  { transform: translateY(-14px) scale(0.96, 1.04); }
-            90%  { transform: translateY(4px) scale(1.02, 0.98); }
-            100% { transform: translateY(0) scale(1, 1); opacity: 1; }
-        }
-
-        @keyframes chestRumble {
-            0%   { transform: translate(-3px, 1px) rotate(-2deg); }
-            25%  { transform: translate(3px, -2px) rotate(2deg); }
-            50%  { transform: translate(-2px, -1px) rotate(-1.5deg); }
-            75%  { transform: translate(2px, 2px) rotate(1.5deg); }
-            100% { transform: translate(-3px, 1px) rotate(-2deg); }
-        }
-
-        @keyframes chestRumbleHard {
-            0%   { transform: translate(-5px, 2px) rotate(-4deg) scale(1.03); }
-            25%  { transform: translate(5px, -3px) rotate(4deg) scale(1.05); }
-            50%  { transform: translate(-4px, -2px) rotate(-3deg) scale(1.03); }
-            75%  { transform: translate(4px, 3px) rotate(3deg) scale(1.05); }
-            100% { transform: translate(-5px, 2px) rotate(-4deg) scale(1.03); }
         }
 
         /* ============================================================================
@@ -2140,8 +1870,8 @@
         /* ============================================================================
            10. RUSTIGER SPEELSCHERM: één kleur antwoordknoppen, minder tekst
            ============================================================================ */
-        .victory-btns { grid-template-columns: 1fr 1.5fr; }
-        .victory-hint:empty { display: none; }
+        
+        
         .question-prompt { display: none; }
         .fever-strip { justify-content: center; height: 24px; font-size: 0.8rem; letter-spacing: 0.08em; }
         .fever-strip #fever-goal:empty { display: none; }
@@ -2247,18 +1977,18 @@
         .pf-create-btns .pf-btn-go { flex: 2; }
 
         /* ---- Overwinning: negatieve regels en compacte weergave bij veel regels ---- */
-        .loot-row.neg { background: rgba(244, 63, 94, 0.12); }
-        .loot-row.neg .loot-val { color: #fda4af; }
-        .loot-panel.dense { gap: 3px; padding: 5px 8px 5px; }
-        .loot-panel.dense .loot-rows { gap: 2px; }
-        .loot-panel.dense .loot-row { padding: 1px 8px; grid-template-columns: 24px 1fr auto; gap: 6px; border-radius: 9px; }
-        .loot-panel.dense .loot-ico { font-size: 1.05rem; }
-        .loot-panel.dense .loot-label { font-size: 0.8rem; }
-        .loot-panel.dense .loot-sub { display: none; }
-        .loot-panel.dense .loot-val { font-size: 0.98rem; }
-        .loot-panel.dense .loot-total { padding-top: 3px; }
-        .loot-panel.dense .loot-total-val { font-size: clamp(1.5rem, 6.4vw, 2rem); }
-        .victory-stage.dense-rows.stage-opened .chest-centerpiece { width: 58px; height: 58px; }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
 
 
         /* ============================================================================
@@ -2456,7 +2186,7 @@
         .mk-card.r-rare { --rc: #8fc8ff; }
         .mk-card.r-epic { --rc: #d3a8ff; box-shadow: 0 8px 18px rgba(10, 5, 30, 0.35), 0 0 16px rgba(190, 140, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
         .mk-card.r-legendary { --rc: #ffd24d; border-color: transparent; background: linear-gradient(180deg, #4e3270, #35224f) padding-box, conic-gradient(from var(--ang, 0deg), #fde047, #f59e0b, #fff7c2, #f472b6, #fde047) border-box; box-shadow: 0 8px 18px rgba(10, 5, 30, 0.4), 0 0 20px rgba(253, 210, 77, 0.3); animation: mkAng 5s linear infinite; }
-        @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+        
         @keyframes mkAng { to { --ang: 360deg; } }
         .mk-grid.in .mk-card.r-legendary { animation: riseIn 0.5s var(--spring) backwards, mkAng 5s linear infinite; animation-delay: calc(var(--i, 0) * 40ms), 0s; }
         .mk-card.r-epic::after, .mk-card.r-legendary::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.15) 50%, transparent 62%); background-size: 260% 100%; animation: mkSheen 5s ease-in-out infinite; }
@@ -2698,11 +2428,19 @@
 
         /* Rustige modus: decoratieve, eindeloze animaties uit */
         body.no-motion::before,
-        body.no-motion .btn-start, body.no-motion .table-btn.selected,
-        body.no-motion .av, body.no-motion .av::before, body.no-motion .av::after, body.no-motion .nm-fx,
-        body.no-motion .mk-fireflies i, body.no-motion .mk-lights i, body.no-motion .mk-card::after,
-        body.no-motion .fever-strip.near-miss, body.no-motion [class*="streak-t"],
-        body.no-motion .input-zone, body.no-motion .input-zone-bg, body.no-motion .victory-sunburst { animation: none !important; }
+body.no-motion .btn-start,
+body.no-motion .table-btn.selected,
+body.no-motion .av,
+body.no-motion .av::before,
+body.no-motion .av::after,
+body.no-motion .nm-fx,
+body.no-motion .mk-fireflies i,
+body.no-motion .mk-lights i,
+body.no-motion .mk-card::after,
+body.no-motion .fever-strip.near-miss,
+body.no-motion [class*="streak-t"],
+body.no-motion .input-zone,
+body.no-motion .input-zone-bg { animation: none !important; }
         body.no-motion .mk-fireflies { display: none; }
 
         /* Startknop: alleen het woord Start */
@@ -2726,10 +2464,10 @@
         .boost-hud i { font-style: normal; padding: 1px 3px; border-radius: 7px; background: rgba(255, 255, 255, 0.14); border: 1px solid var(--rc, #c084fc); }
         .boost-hud i.hit { animation: bxHit 0.5s ease-out; }
         @keyframes bxHit { 0% { transform: scale(1); } 40% { transform: scale(1.5); box-shadow: 0 0 10px var(--rc, #c084fc); } 100% { transform: scale(1); } }
-        .victory-packs { margin-top: 2px; padding: 6px 14px; border-radius: 999px; font-weight: 900; font-size: 0.82rem; color: #f5f3ff; background: linear-gradient(90deg, #7c3aed, #db2777); border: 2px solid #f0abfc; box-shadow: 0 0 16px rgba(217, 70, 239, 0.6); display: inline-flex; gap: 6px; align-items: center; animation: bxBadge 1.6s ease-in-out infinite; }
-        .victory-packs.hidden { display: none; }
-        .loot-row.boost { background: linear-gradient(90deg, rgba(124, 58, 237, 0.4), rgba(217, 70, 239, 0.16)); border: 1px solid rgba(240, 171, 252, 0.7); }
-        .loot-row.boost .loot-val { color: #f0abfc; }
+        
+        
+        
+        
 
         .r-common { --rc: #94a3b8; --rg: rgba(148, 163, 184, 0.45); }
         .r-rare { --rc: #38bdf8; --rg: rgba(56, 189, 248, 0.55); }
@@ -3032,13 +2770,39 @@
         #bxs-open:not(:disabled):active { animation: none; }
         @keyframes bxBtnPulse { 0%, 100% { box-shadow: 0 4px 0 #15803d, 0 0 0 0 rgba(134, 239, 172, 0); } 50% { box-shadow: 0 4px 0 #15803d, 0 0 20px 4px rgba(134, 239, 172, 0.7); } }
         @keyframes bxBadge { 0%, 100% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(1.06); filter: brightness(1.18); } }
-        .victory-packs { position: relative; overflow: hidden; }
-        .victory-packs:not(.hidden) { animation: bxPopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards, bxBadge 1.6s ease-in-out 0.6s infinite; }
-        .victory-packs::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 35%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: bxNewShine 2.6s ease-in-out 1s infinite; pointer-events: none; }
+        
+        
+        
         @keyframes bxPopIn { from { transform: scale(0.3); opacity: 0; } to { transform: none; opacity: 1; } }
-        body.no-motion .bx-pack, body.no-motion .bx-pack .bxp-ico, body.no-motion .bxo-aura::before, body.no-motion .bxo-aura::after, body.no-motion .bxo-hint, body.no-motion .bxo-back, body.no-motion .bxo-back::before, body.no-motion .bxo-back span, body.no-motion .bxo-big.flipped .bxo-front, body.no-motion .bxo-big .bxo-front .bx-card, body.no-motion .bxo-big .bxo-front .bx-rar, body.no-motion .bx-rar::after, body.no-motion .bxo.done .bxo-title, body.no-motion .bxo.done .bxo-slots .bx-card, body.no-motion .bxo.done .bxo-actions .bx-btn, body.no-motion #bxs-grid .bx-card, body.no-motion .bxv-card .bx-card.big, body.no-motion .bx-card.sel.pop, body.no-motion .bx-card.sel.pop .bx-tick, body.no-motion .btn-boost.has-packs > span:first-child, body.no-motion #bxs-open, body.no-motion .victory-packs, body.no-motion .victory-packs::after, body.no-motion .bxo-big::before, body.no-motion .bxo-big::after { animation: none !important; }
+        body.no-motion .bx-pack,
+body.no-motion .bx-pack .bxp-ico,
+body.no-motion .bxo-aura::before,
+body.no-motion .bxo-aura::after,
+body.no-motion .bxo-hint,
+body.no-motion .bxo-back,
+body.no-motion .bxo-back::before,
+body.no-motion .bxo-back span,
+body.no-motion .bxo-big.flipped .bxo-front,
+body.no-motion .bxo-big .bxo-front .bx-card,
+body.no-motion .bxo-big .bxo-front .bx-rar,
+body.no-motion .bx-rar::after,
+body.no-motion .bxo.done .bxo-title,
+body.no-motion .bxo.done .bxo-slots .bx-card,
+body.no-motion .bxo.done .bxo-actions .bx-btn,
+body.no-motion #bxs-grid .bx-card,
+body.no-motion .bxv-card .bx-card.big,
+body.no-motion .bx-card.sel.pop,
+body.no-motion .bx-card.sel.pop .bx-tick,
+body.no-motion .btn-boost.has-packs > span:first-child,
+body.no-motion #bxs-open,
+body.no-motion .bxo-big::before,
+body.no-motion .bxo-big::after { animation: none !important; }
         body.no-motion .bx-spark { display: none; }
-        body.no-motion .boost-badge, body.no-motion .boost-badge::after, body.no-motion .victory-packs, body.no-motion .r-legend.bx-card::after, body.no-motion .bx-pack.big, body.no-motion .bxo-rays { animation: none !important; }
+        body.no-motion .boost-badge,
+body.no-motion .boost-badge::after,
+body.no-motion .r-legend.bx-card::after,
+body.no-motion .bx-pack.big,
+body.no-motion .bxo-rays { animation: none !important; }
         @media (max-width: 400px) { #btn-open-heatmap span:last-child { display: none; } }
         @media (max-height: 680px) { .bxo:not(.done) .bxo-slots .bx-text { display: none; } .bxo-slot { min-height: 70px; } .bxo-top { padding-top: 14px; } }
 
@@ -3052,7 +2816,6 @@
         @keyframes fadeIn2 { from { opacity: 0; } to { opacity: 1; } }
         @keyframes sheetIn { from { opacity: 0; transform: translateY(40px) scale(0.94); } to { opacity: 1; transform: none; } }
         @keyframes sweepOnce { 0% { left: -60%; } 100% { left: 130%; } }
-        @keyframes icoPop { from { opacity: 0; transform: scale(0) rotate(-30deg); } to { opacity: 1; transform: none; } }
 
         /* schermen: zacht binnenvliegen, kaarten en knoppen veren na elkaar op hun plek */
         .screen.scr-in { animation: scrIn 0.38s var(--ease-out) backwards; }
@@ -3088,8 +2851,14 @@
         .btn-start::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 32%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0)); -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%); transform: skewX(-18deg); animation: sbShine 7.5s ease-in-out 1.5s infinite; pointer-events: none; }
         @keyframes sbShine { 0% { left: -60%; } 45%, 100% { left: 130%; } }
         .btn-start:disabled::after, .btn-start:active::after { display: none; }
-        .progress-fill, .hp-fill, .pp-fill, .level-fill, #xp-bar-fill { position: relative; overflow: hidden; }
-        .progress-fill::after, .hp-fill::after, .pp-fill::after, .level-fill::after, #xp-bar-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%) 150% 0 / 260% 100% no-repeat; animation: bxShine 2.8s linear infinite; pointer-events: none; }
+        .progress-fill,
+.hp-fill,
+.pp-fill,
+#xp-bar-fill { position: relative; overflow: hidden; }
+        .progress-fill::after,
+.hp-fill::after,
+.pp-fill::after,
+#xp-bar-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%) 150% 0 / 260% 100% no-repeat; animation: bxShine 2.8s linear infinite; pointer-events: none; }
 
         /* speelscherm: som en antwoorden veren binnen, goed en fout krijgen elk hun eigen reactie */
         .question-math.q-in { animation: qMath 0.45s var(--spring); }
@@ -3122,126 +2891,93 @@
         .xp-hud.level-up::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 35%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: sweepOnce 0.8s ease-out both; pointer-events: none; }
         @keyframes lvlPop { 0% { transform: scale(1); } 35% { transform: scale(1.7) rotate(-6deg); } 60% { transform: scale(0.92) rotate(3deg); } 100% { transform: scale(1) rotate(0); } }
 
-        /* overwinning: titel met glans, kist met gloed die oploopt, kostbaarheden met glans, sterren met ring en gloed */
-        .victory-heading { background: linear-gradient(100deg, rgba(253, 224, 71, 0) 38%, rgba(253, 224, 71, 0.95) 50%, rgba(253, 224, 71, 0) 62%) 150% 0 / 260% 100% no-repeat, linear-gradient(#ffffff, #ffffff); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 4px 14px rgba(245, 158, 11, 0.65)); animation: headIn 0.7s var(--spring) 0.15s backwards, bxShine 3.2s linear 1s infinite; }
-        .victory-heading.perfect { background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 1) 50%, rgba(255, 255, 255, 0) 64%), linear-gradient(#fde047, #fde047); }
+        /* gedeelde animaties (o.a. bonus-overwinning); het overwinningsscherm heeft eigen vx-stijlen */
+        
+        
         @keyframes headIn { from { opacity: 0; transform: translateY(-18px) scale(0.7); } to { opacity: 1; transform: none; } }
-        .chest-centerpiece::before { content: ''; position: absolute; inset: -45%; z-index: -1; border-radius: 50%; background: radial-gradient(circle, rgba(253, 224, 71, 0.55), rgba(245, 158, 11, 0.18) 45%, transparent 68%); opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
-        .chest-centerpiece:has(.rumble)::before { opacity: 0.45; animation: chestAura 0.5s ease-in-out infinite; }
-        .chest-centerpiece:has(.rumble-fast)::before { opacity: 0.85; animation: chestAura 0.25s ease-in-out infinite; }
-        .victory-stage.stage-opened .chest-centerpiece::before { opacity: 1; animation: chestAura 2.4s ease-in-out infinite; }
-        @keyframes chestAura { 0%, 100% { transform: scale(0.92); } 50% { transform: scale(1.08); } }
-        .loot-row { position: relative; overflow: hidden; }
-        .loot-row.in::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 30%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: sweepOnce 0.8s ease-out 0.15s both; pointer-events: none; }
-        .loot-row.in .loot-ico { animation: icoPop 0.5s var(--spring) 0.1s backwards; }
-        .loot-row.big.in { animation: lootGlow 2.2s ease-in-out 0.6s infinite; }
-        @keyframes lootGlow { 0%, 100% { box-shadow: 0 0 0 rgba(253, 224, 71, 0); } 50% { box-shadow: 0 0 16px rgba(253, 224, 71, 0.55); } }
         @keyframes lootSlam { 0% { transform: scale(1); } 28% { transform: scale(1.55) rotate(-3deg); } 55% { transform: scale(0.94) rotate(1deg); } 100% { transform: scale(1); } }
-        .vstar { position: relative; }
-        .vstar.on { animation: starPop 0.85s var(--ease-out), starGlow 2.4s ease-in-out 0.9s infinite; }
+        
+        
         @keyframes starPop { 0% { transform: scale(0.1) rotate(-70deg); opacity: 0; } 50% { transform: scale(1.85) rotate(14deg); opacity: 1; } 75% { transform: scale(0.92) rotate(-4deg); } 100% { transform: scale(1) rotate(0); } }
-        @keyframes starGlow { 0%, 100% { text-shadow: 0 0 14px rgba(250, 204, 21, 0.85); } 50% { text-shadow: 0 0 26px rgba(253, 224, 71, 1), 0 0 6px #fff; } }
-        .vstar.on::before { content: ''; position: absolute; left: 50%; top: 50%; width: 1.4em; height: 1.4em; margin: -0.7em 0 0 -0.7em; border-radius: 50%; border: 3px solid rgba(253, 224, 71, 0.95); animation: starRing 0.85s ease-out both; pointer-events: none; }
+        
         @keyframes starRing { from { transform: scale(0.3); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
-        .level-line { transform: translateY(8px); transition: opacity 0.4s ease, transform 0.5s var(--spring); }
-        .level-line.show { transform: none; }
-        .victory-kicker:not(:empty) { animation: kickIn 0.65s var(--spring) backwards; }
+        
+        
+        
         @keyframes kickIn { from { opacity: 0; transform: scale(2.3) rotate(-6deg); } to { opacity: 1; transform: none; } }
-        .master-bonus-banner { position: relative; overflow: hidden; }
-        .master-bonus-banner.slam::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 30%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: bxNewShine 2.2s ease-in-out 0.6s infinite; pointer-events: none; }
-        #screen-victory:not(.hidden) .victory-footer { animation: riseIn 0.6s var(--spring) 0.6s backwards; }
+        
+        
+        
 
         /* vensters: achtergrond vervaagt in, het venster veert omhoog */
         .modal-backdrop:not(.hidden), .bx-modal:not(.hidden), .bxo:not(.hidden) { animation: fadeIn2 0.25s ease; }
         .modal-backdrop:not(.hidden) .modal-card, .bx-modal:not(.hidden) .bx-sheet { animation: sheetIn 0.45s var(--spring); }
         /* geen beweging: alle nieuwe animaties uit */
         body.no-motion .screen.scr-in,
-        body.no-motion .screen.scr-in .pf-card,
-        body.no-motion .screen.scr-in .st-card,
-        body.no-motion .screen.scr-in .pp-stat,
-        body.no-motion .screen.scr-in .stat-box,
-        body.no-motion #screen-start.scr-in .table-btn,
-        body.no-motion .table-btn.tb-pop,
-        body.no-motion .pf-brand .brand-icon,
-        body.no-motion .pf-brand .brand-title,
-        body.no-motion .pf-go,
-        body.no-motion .progress-fill::after,
-        body.no-motion .hp-fill::after,
-        body.no-motion .pp-fill::after,
-        body.no-motion .level-fill::after,
-        body.no-motion #xp-bar-fill::after,
-        body.no-motion .question-math.q-in,
-        body.no-motion .mc-btn,
-        body.no-motion .mc-btn.correct,
-        body.no-motion .mc-btn.wrong,
-        body.no-motion .mc-btn.reveal,
-        body.no-motion .num-display.correct,
-        body.no-motion .streak-pill-badge.bump,
-        body.no-motion .fever-strip.tick,
-        body.no-motion .feedback-line.visible.err,
-        body.no-motion .victory-heading,
-        body.no-motion .chest-centerpiece::before,
-        body.no-motion .loot-row.in .loot-ico,
-        body.no-motion .loot-row.big.in,
-        body.no-motion .vstar.on,
-        body.no-motion .victory-kicker:not(:empty),
-        body.no-motion #screen-victory:not(.hidden) .victory-footer,
-        body.no-motion .modal-backdrop:not(.hidden),
-        body.no-motion .bx-modal:not(.hidden),
-        body.no-motion .bxo:not(.hidden),
-        body.no-motion .modal-backdrop:not(.hidden) .modal-card,
-        body.no-motion .bx-modal:not(.hidden) .bx-sheet { animation: none !important; }
+body.no-motion .screen.scr-in .pf-card,
+body.no-motion .screen.scr-in .st-card,
+body.no-motion .screen.scr-in .pp-stat,
+body.no-motion .screen.scr-in .stat-box,
+body.no-motion #screen-start.scr-in .table-btn,
+body.no-motion .table-btn.tb-pop,
+body.no-motion .pf-brand .brand-icon,
+body.no-motion .pf-brand .brand-title,
+body.no-motion .pf-go,
+body.no-motion .progress-fill::after,
+body.no-motion .hp-fill::after,
+body.no-motion .pp-fill::after,
+body.no-motion #xp-bar-fill::after,
+body.no-motion .question-math.q-in,
+body.no-motion .mc-btn,
+body.no-motion .mc-btn.correct,
+body.no-motion .mc-btn.wrong,
+body.no-motion .mc-btn.reveal,
+body.no-motion .num-display.correct,
+body.no-motion .streak-pill-badge.bump,
+body.no-motion .fever-strip.tick,
+body.no-motion .feedback-line.visible.err,
+body.no-motion .modal-backdrop:not(.hidden),
+body.no-motion .bx-modal:not(.hidden),
+body.no-motion .bxo:not(.hidden),
+body.no-motion .modal-backdrop:not(.hidden) .modal-card,
+body.no-motion .bx-modal:not(.hidden) .bx-sheet { animation: none !important; }
         body.no-motion .btn-start::after,
-        body.no-motion .mc-btn.correct::after,
-        body.no-motion .slot-roulette-banner::after,
-        body.no-motion .xp-hud.level-up::after,
-        body.no-motion .loot-row.in::after,
-        body.no-motion .vstar.on::before,
-        body.no-motion .master-bonus-banner.slam::after { display: none; }
+body.no-motion .mc-btn.correct::after,
+body.no-motion .slot-roulette-banner::after,
+body.no-motion .xp-hud.level-up::after { display: none; }
         @media (prefers-reduced-motion: reduce) {
             .screen.scr-in,
-            .screen.scr-in .pf-card,
-            .screen.scr-in .st-card,
-            .screen.scr-in .pp-stat,
-            .screen.scr-in .stat-box,
-            #screen-start.scr-in .table-btn,
-            .table-btn.tb-pop,
-            .pf-brand .brand-icon,
-            .pf-brand .brand-title,
-            .pf-go,
-            .progress-fill::after,
-            .hp-fill::after,
-            .pp-fill::after,
-            .level-fill::after,
-            #xp-bar-fill::after,
-            .question-math.q-in,
-            .mc-btn,
-            .mc-btn.correct,
-            .mc-btn.wrong,
-            .mc-btn.reveal,
-            .num-display.correct,
-            .streak-pill-badge.bump,
-            .fever-strip.tick,
-            .feedback-line.visible.err,
-            .victory-heading,
-            .chest-centerpiece::before,
-            .loot-row.in .loot-ico,
-            .loot-row.big.in,
-            .vstar.on,
-            .victory-kicker:not(:empty),
-            #screen-victory:not(.hidden) .victory-footer,
-            .modal-backdrop:not(.hidden),
-            .bx-modal:not(.hidden),
-            .bxo:not(.hidden),
-            .modal-backdrop:not(.hidden) .modal-card,
-            .bx-modal:not(.hidden) .bx-sheet { animation: none !important; }
+.screen.scr-in .pf-card,
+.screen.scr-in .st-card,
+.screen.scr-in .pp-stat,
+.screen.scr-in .stat-box,
+#screen-start.scr-in .table-btn,
+.table-btn.tb-pop,
+.pf-brand .brand-icon,
+.pf-brand .brand-title,
+.pf-go,
+.progress-fill::after,
+.hp-fill::after,
+.pp-fill::after,
+#xp-bar-fill::after,
+.question-math.q-in,
+.mc-btn,
+.mc-btn.correct,
+.mc-btn.wrong,
+.mc-btn.reveal,
+.num-display.correct,
+.streak-pill-badge.bump,
+.fever-strip.tick,
+.feedback-line.visible.err,
+.modal-backdrop:not(.hidden),
+.bx-modal:not(.hidden),
+.bxo:not(.hidden),
+.modal-backdrop:not(.hidden) .modal-card,
+.bx-modal:not(.hidden) .bx-sheet { animation: none !important; }
             .btn-start::after,
-            .mc-btn.correct::after,
-            .slot-roulette-banner::after,
-            .xp-hud.level-up::after,
-            .loot-row.in::after,
-            .vstar.on::before,
-            .master-bonus-banner.slam::after { display: none; }
+.mc-btn.correct::after,
+.slot-roulette-banner::after,
+.xp-hud.level-up::after { display: none; }
         }
 
         /* ============================================================================
@@ -3369,9 +3105,9 @@
            17. BONUSRONDE: speciale vormgeving die in een minuut steeds uitbundiger wordt
            (kleur en gloed volgen --bh en --bi; de vijf delen komen overeen met de muziek)
            ============================================================================ */
-        @property --bi { syntax: '<number>'; inherits: true; initial-value: 0; }
-        @property --bh { syntax: '<number>'; inherits: true; initial-value: 265; }
-        @property --bp { syntax: '<number>'; inherits: true; initial-value: 0; }
+        
+        
+        
 
         .bonus-bg { display: none; position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; --bi: 0; --bh: 265; transition: --bh 1.4s ease; }
         body.bonus-live .bonus-bg { display: block; animation: fadeIn2 0.5s ease; }
@@ -3561,7 +3297,218 @@
         #screen-bonus.paused, #screen-bonus.paused *, #screen-bonus.paused *::before, #screen-bonus.paused *::after,
         .bonus-bg.paused, .bonus-bg.paused * { animation-play-state: paused !important; }
         .bn-cdown.go { background: transparent; pointer-events: none; }
-    </style>
+    
+
+        /* ============================================================================
+           18. OVERWINNINGSSCHERM: breken, anker, opbouw, klimax, rust (alles met vx-)
+           De regisseur (startVictorySequence) zet klassen en vraagt animaties aan op de audioklok.
+           Drie lagen: kop (status), kern (totaal, sterren, niveau) en onderaan het rustige bewijs.
+           ============================================================================ */
+
+        /* --- de overgang: het spel stopt, klapt dicht tot een lichtstreep en een punt --- */
+        .vx-break { position: fixed; inset: 0; z-index: 58; display: none; touch-action: none; }
+        .vx-break.on { display: block; }
+        .vx-break.rel { pointer-events: none; }
+        .vx-break .bk-dark { position: absolute; inset: 0; background: #05031a; opacity: 0; }
+        .vx-break .bk-line { position: absolute; left: 0; right: 0; top: 38%; height: 3px; margin-top: -1.5px; opacity: 0; transform: scaleX(0); background: linear-gradient(90deg, transparent, #fff 10%, #fff 90%, transparent); box-shadow: 0 0 12px 2px rgba(190, 235, 255, 0.9), 0 0 38px 8px rgba(120, 180, 255, 0.4); }
+        .vx-break .bk-dot { position: absolute; left: 50%; top: 38%; width: 170px; height: 170px; margin: -85px 0 0 -85px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, #fff 0, rgba(255, 255, 255, 0.9) 9%, rgba(190, 235, 255, 0.42) 30%, rgba(190, 235, 255, 0) 62%); }
+        /* rustige modus: gewoon even donker, zonder beweging */
+        .vx-break.calm .bk-dark { transition: opacity 0.22s ease-out; }
+        .vx-break.calm.dim .bk-dark { opacity: 1; }
+        /* tijdens de stilstand (hitstop) staat alles stil */
+        body.vx-hitstop *, body.vx-hitstop *::before, body.vx-hitstop *::after { animation-play-state: paused !important; transition: none !important; }
+
+        /* --- het podium --- */
+        #screen-victory { gap: 0; }
+        /* alvast onzichtbaar opgebouwd (met de maten van het echte scherm, zie vxPrefit) */
+        #screen-victory.vx-pre { display: flex !important; position: absolute; visibility: hidden; pointer-events: none; }
+        .vx-stage {
+            --a-rgb: 125, 211, 252;
+            --a: rgb(var(--a-rgb));
+            --a2: #e0f2fe;
+            --glow: rgba(125, 211, 252, 0.55);
+            --cx: 50%;
+            --cy: 36%;
+            --nr: 6;
+            --rg: 3px;
+            --vh: 100vh;
+            --room: calc(var(--vh) - 330px);
+            --rh: clamp(22px, calc((var(--room) - 210px) / var(--nr) - var(--rg)), 46px);
+            --core: min(clamp(96px, calc(var(--room) - var(--nr) * (var(--rh) + var(--rg))), 236px), 56vw);
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: var(--radius-xl);
+            background: #07051f;
+            border: 1px solid rgba(var(--a-rgb), 0.28);
+            box-shadow: 0 20px 50px rgba(2, 1, 20, 0.5), inset 0 0 44px rgba(var(--a-rgb), 0.08);
+            color: #fff;
+            overflow: hidden;
+            isolation: isolate;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: clamp(10px, 1.9vh, 18px) clamp(10px, 3.4vw, 16px) clamp(10px, 1.7vh, 16px);
+            touch-action: manipulation;
+        }
+        @supports (height: 100dvh) { .vx-stage { --vh: 100dvh; } }
+        .vx-stage[data-lv="2"] { --a-rgb: 251, 191, 36; --a2: #fff3c4; --glow: rgba(251, 191, 36, 0.6); }
+        .vx-stage[data-lv="3"] { --a-rgb: 253, 224, 71; --a2: #ffffff; --glow: rgba(232, 121, 249, 0.6); }
+
+        /* achtergrondlagen */
+        .vx-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
+        .vx-void {
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(70% 52% at var(--cx) var(--cy), rgba(var(--a-rgb), 0.12) 0%, rgba(var(--a-rgb), 0) 70%),
+                radial-gradient(125% 92% at var(--cx) var(--cy), #1d1773 0%, #130e55 28%, #08061f 66%, #03020f 100%);
+        }
+        .vx-void::after { content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity 0.35s ease-out; background: radial-gradient(circle at var(--cx) var(--cy), rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0.74) 84%); }
+        .vx-stage.vx-charge .vx-void::after, .vx-stage.vx-hitch .vx-void::after { opacity: 1; }
+        .vx-dim { position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity 0.05s linear; }
+        .vx-stage.vx-hitch .vx-dim { opacity: 0.6; }
+
+        .vx-hex { position: absolute; inset: 0; opacity: 0; transform: scale(0.86); transform-origin: var(--cx) var(--cy); transition: opacity 0.7s ease-out, transform 0.9s cubic-bezier(0.2, 0.9, 0.2, 1);
+            -webkit-mask-image: radial-gradient(circle at var(--cx) var(--cy), #000 0, rgba(0, 0, 0, 0.45) 34%, transparent 74%);
+            mask-image: radial-gradient(circle at var(--cx) var(--cy), #000 0, rgba(0, 0, 0, 0.45) 34%, transparent 74%); }
+        .vx-hex i { position: absolute; inset: 0; background: var(--a); opacity: 0.2;
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34.64' height='60' viewBox='0 0 34.64 60'%3E%3Cpath d='M17.32 0 L34.64 10 V30 L17.32 40 L0 30 V10 Z M17.32 40 V60' fill='none' stroke='black' stroke-width='1.1'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34.64' height='60' viewBox='0 0 34.64 60'%3E%3Cpath d='M17.32 0 L34.64 10 V30 L17.32 40 L0 30 V10 Z M17.32 40 V60' fill='none' stroke='black' stroke-width='1.1'/%3E%3C/svg%3E");
+            -webkit-mask-size: 34.64px 60px; mask-size: 34.64px 60px; }
+        .vx-stage.vx-go .vx-hex { opacity: 1; transform: none; }
+
+        .vx-rays { position: absolute; left: var(--cx); top: var(--cy); width: 130vmax; height: 130vmax; margin: -65vmax 0 0 -65vmax; opacity: 0; will-change: transform, opacity;
+            background: repeating-conic-gradient(from 0deg, rgba(var(--a-rgb), 0.24) 0deg 5deg, transparent 5deg 15deg);
+            -webkit-mask-image: radial-gradient(circle, transparent 0, #000 5%, rgba(0, 0, 0, 0.6) 20%, transparent 62%);
+            mask-image: radial-gradient(circle, transparent 0, #000 5%, rgba(0, 0, 0, 0.6) 20%, transparent 62%); }
+        .vx-stage[data-lv="3"] .vx-rays {
+            background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.3) 0deg 4deg, transparent 4deg 10deg, rgba(232, 121, 249, 0.26) 10deg 14deg, transparent 14deg 20deg, rgba(103, 232, 249, 0.24) 20deg 24deg, transparent 24deg 30deg);
+        }
+        .vx-bloom { position: absolute; left: var(--cx); top: var(--cy); width: 120vmin; height: 120vmin; margin: -60vmin 0 0 -60vmin; border-radius: 50%; opacity: 0; will-change: transform, opacity;
+            background: radial-gradient(circle, #fff 0, rgba(var(--a-rgb), 0.9) 13%, rgba(var(--a-rgb), 0.34) 36%, rgba(var(--a-rgb), 0) 66%); }
+        .vx-stage[data-lv="3"] .vx-bloom { background: radial-gradient(circle, #fff 0, rgba(253, 224, 71, 0.92) 11%, rgba(232, 121, 249, 0.5) 34%, rgba(232, 121, 249, 0) 66%); }
+
+        /* voorgrond */
+        .vx-fg { position: absolute; inset: 0; z-index: 6; pointer-events: none; border-radius: inherit; overflow: hidden; }
+        .vx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .vx-flash { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at var(--cx) var(--cy), #fff 0, #fff 34%, rgba(var(--a-rgb), 0.6) 100%); }
+
+        /* laag 1: kop */
+        .vx-head { position: relative; z-index: 2; width: 100%; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; min-height: 62px; justify-content: flex-end; }
+        .vx-kicker { min-height: 1.15em; font-size: clamp(0.66rem, 3vw, 0.78rem); font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; color: var(--a); text-shadow: 0 0 14px rgba(var(--a-rgb), 0.7); opacity: 0; }
+        .vx-kicker.on { opacity: 1; }
+        .vx-heading { font-size: clamp(1.4rem, 7.6vw, 2rem); font-weight: 900; line-height: 1.04; letter-spacing: 0.01em; color: #fff; text-shadow: 0 0 22px var(--glow), 0 2px 0 rgba(0, 0, 0, 0.35); opacity: 0; }
+        .vx-stage.vx-go .vx-heading { opacity: 1; }
+        .vx-stage[data-lv="3"] .vx-heading { color: #fff7d6; }
+        .vx-bar-top { display: block; width: 0; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--a), transparent); box-shadow: 0 0 10px 1px rgba(var(--a-rgb), 0.8); transition: width 0.5s cubic-bezier(0.2, 0.9, 0.2, 1) 0.12s; }
+        .vx-stage.vx-go .vx-bar-top { width: min(70%, 260px); }
+
+        /* laag 2: kern, sterren en niveau */
+        .vx-mid { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: clamp(4px, 1vh, 9px); flex: 0 0 auto; width: 100%; }
+        .vx-core { position: relative; width: var(--core); height: var(--core); flex: 0 0 auto; will-change: transform; }
+        .vx-disc { position: absolute; inset: 9%; border-radius: 50%; opacity: 0; background: radial-gradient(circle, rgba(var(--a-rgb), 0) 0, rgba(var(--a-rgb), 0.1) 58%, rgba(var(--a-rgb), 0.3) 100%); box-shadow: 0 0 0 1px rgba(var(--a-rgb), 0.14) inset; }
+        .vx-core.on .vx-disc { opacity: 1; transition: opacity 0.4s ease-out; }
+        .vx-l { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; transition: opacity 0.35s ease-out; }
+        .vx-core.on .vx-l { opacity: 1; }
+        .vx-l circle { fill: none; vector-effect: non-scaling-stroke; }
+        .vx-l3 circle { stroke: rgba(var(--a-rgb), 0.22); stroke-width: 1.2; }
+        .vx-l2 .tk { stroke: rgba(var(--a-rgb), 0.5); stroke-width: 6; stroke-dasharray: 0.15 0.85; }
+        .vx-l2 .sg { stroke: rgba(var(--a-rgb), 0.42); stroke-width: 2; stroke-dasharray: 7 18; }
+        .vx-l1 circle { stroke: rgba(var(--a-rgb), 0.62); stroke-width: 1.6; }
+        .vx-la .arc-g { stroke: rgba(var(--a-rgb), 0.22); stroke-width: 9; stroke-dasharray: 0 100; }
+        .vx-la .arc { stroke: var(--a); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0 100; }
+        .vx-la .arc-dot { fill: #fff; stroke: none; opacity: 0; }
+        .vx-total { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1; gap: calc(var(--core) * 0.02); pointer-events: none; }
+        .vx-total .lab { font-size: calc(var(--core) * 0.062); font-weight: 800; letter-spacing: 0.24em; text-indent: 0.24em; color: rgba(var(--a-rgb), 0.9); opacity: 0; transition: opacity 0.4s ease-out; }
+        .vx-total .num { font-size: calc(var(--core) * 0.215); font-weight: 900; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #fff; text-shadow: 0 0 16px rgba(var(--a-rgb), 0.5); opacity: 0.55; transition: opacity 0.3s; white-space: nowrap; }
+        .vx-total .plus { font-size: 0.7em; margin-right: 0.04em; opacity: 0.85; }
+        .vx-total .xp { font-size: calc(var(--core) * 0.074); font-weight: 900; letter-spacing: 0.32em; text-indent: 0.32em; color: var(--a); opacity: 0; transition: opacity 0.4s ease-out; }
+        .vx-core.on .vx-total .lab, .vx-core.on .vx-total .xp { opacity: 1; }
+        .vx-core.on .vx-total .num { opacity: 1; }
+        .vx-total.d5 .num { font-size: calc(var(--core) * 0.185); }
+        .vx-total.d6 .num { font-size: calc(var(--core) * 0.16); }
+        .vx-total.final .num { text-shadow: 0 0 22px rgba(var(--a-rgb), 0.95), 0 0 2px #fff; }
+
+        .vx-stars { display: flex; align-items: flex-end; gap: clamp(9px, 2.8vw, 15px); height: 40px; flex: 0 0 auto; }
+        .vx-star { position: relative; display: block; width: 32px; height: 32px; }
+        .vx-star:nth-child(2) { margin-bottom: 7px; }
+        .vx-star svg { display: block; width: 100%; height: 100%; overflow: visible; }
+        .vx-star path { fill: rgba(255, 255, 255, 0.05); stroke: rgba(255, 255, 255, 0.26); stroke-width: 1.3; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: fill 0.2s, stroke 0.2s; }
+        .vx-star::before { content: ''; position: absolute; left: 50%; top: 50%; width: 190%; height: 190%; margin: -95% 0 0 -95%; border-radius: 50%; opacity: 0; background: radial-gradient(circle, rgba(253, 224, 71, 0.55) 0, rgba(253, 224, 71, 0) 62%); transition: opacity 0.3s; }
+        .vx-star.on path { fill: #fde047; stroke: #fff7ae; }
+        .vx-star.on::before { opacity: 1; }
+
+        .vx-lvl { position: relative; display: flex; align-items: center; gap: 8px; width: min(100%, 320px); height: 22px; flex: 0 0 auto; opacity: 0; transition: opacity 0.3s ease-out; }
+        .vx-lvl.show { opacity: 1; }
+        .vx-lvl-text { font-size: 0.74rem; font-weight: 900; letter-spacing: 0.06em; color: var(--a2); white-space: nowrap; min-width: 3.5em; transform-origin: left center; }
+        .vx-lvl-track { position: relative; flex: 1; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+        .vx-lvl-fill { position: absolute; inset: 0; border-radius: 99px; transform: translateX(-100%); background: linear-gradient(90deg, rgba(var(--a-rgb), 0.5), var(--a)); box-shadow: 0 0 8px rgba(var(--a-rgb), 0.7); }
+        .vx-lvl-fill::after { content: none !important; }
+        .vx-lvl-up { position: absolute; right: 0; top: -19px; font-size: 0.78rem; font-weight: 900; letter-spacing: 0.16em; color: #fff; text-shadow: 0 0 12px var(--a), 0 0 22px var(--a); opacity: 0; }
+
+        /* laag 3: het bewijs */
+        .vx-panel { position: relative; z-index: 2; width: 100%; flex: 0 0 auto; transition: opacity 0.3s ease-out; }
+        .vx-stage.vx-charge .vx-panel { opacity: 0.55; }
+        .vx-stage.vx-hitch .vx-panel { opacity: 0.22; transition-duration: 0.04s; }
+        .vx-rows { display: grid; grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); gap: var(--rg) 6px; width: 100%; }
+        .vx-row { --ra-rgb: var(--a-rgb); --ric: clamp(18px, calc(var(--rh) - 10px), 32px); position: relative; height: var(--rh); display: grid; grid-template-columns: var(--ric) minmax(0, 1fr) auto; align-items: center; column-gap: 8px; padding: 0 9px 0 5px; border-radius: 10px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.025)); overflow: hidden; visibility: hidden; }
+        .vx-row.in { visibility: visible; }
+        .vx-row.big { --ra-rgb: 253, 224, 71; }
+        .vx-row.boost { --ra-rgb: 240, 171, 252; }
+        .vx-row.neg { --ra-rgb: 251, 113, 133; }
+        .vx-row .hl { position: absolute; inset: 0; background: rgba(var(--ra-rgb), 0.5); opacity: 0; pointer-events: none; }
+        .vx-ico { width: var(--ric); height: var(--ric); display: grid; place-items: center; font-size: calc(var(--ric) * 0.56); line-height: 1; background: linear-gradient(150deg, rgba(var(--ra-rgb), 0.34), rgba(var(--ra-rgb), 0.08)); clip-path: polygon(50% 0, 94% 25%, 94% 75%, 50% 100%, 6% 75%, 6% 25%); }
+        .vx-txt { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
+        .vx-lab { font-size: clamp(11px, calc(var(--rh) * 0.33), 15px); font-weight: 900; line-height: 1.1; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .vx-sub { font-style: normal; font-size: clamp(9px, calc(var(--rh) * 0.21), 11px); font-weight: 700; line-height: 1.15; color: #a5b4fc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .vx-val { font-size: clamp(12px, calc(var(--rh) * 0.38), 17px); font-weight: 900; font-variant-numeric: tabular-nums; color: #fff; white-space: nowrap; display: inline-block; transform-origin: right center; }
+        .vx-val .sg { text-decoration: none; opacity: 0.7; margin-right: 1px; }
+        .vx-row.big .vx-lab, .vx-row.big .vx-val { color: #fde68a; }
+        .vx-row.boost .vx-lab, .vx-row.boost .vx-val { color: #f5d0fe; }
+        .vx-row.neg .vx-val { color: #fda4af; }
+        .vx-row.glow { box-shadow: inset 0 0 0 1px rgba(253, 224, 71, 0.55), 0 0 14px rgba(253, 224, 71, 0.25); }
+        .vx-row .bar { position: absolute; left: 8px; right: 8px; bottom: 2px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.07); clip-path: inset(-7px 0 -7px 0); }
+        .vx-row .bar i { position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, rgba(var(--ra-rgb), 0.2), rgba(var(--ra-rgb), 0.95)); }
+        .vx-row .bar i::after { content: ''; position: absolute; right: -4px; top: -4px; bottom: -4px; width: 12px; background: radial-gradient(closest-side, #fff 0, rgba(var(--ra-rgb), 0.9) 42%, rgba(var(--ra-rgb), 0) 100%); }
+        .vx-stage.vx-tight .vx-sub { display: none; }
+        .vx-stage.vx-tight .vx-row .bar { height: 2px; bottom: 1px; }
+        .vx-stage.vx-2col .vx-row { column-gap: 5px; padding: 0 6px 0 4px; }
+        .vx-stage.vx-2col .vx-lab { font-size: clamp(10px, calc(var(--rh) * 0.34), 12px); }
+        .vx-stage.vx-2col .vx-val { font-size: clamp(11px, calc(var(--rh) * 0.4), 14px); }
+        .vx-stage.vx-tight .vx-row { padding-right: 7px; column-gap: 6px; }
+        .vx-stage.vx-tight .vx-lab { font-size: clamp(10px, calc(var(--rh) * 0.4), 13px); }
+        .vx-stage.vx-tight .vx-val { font-size: clamp(11px, calc(var(--rh) * 0.46), 15px); }
+
+        /* voet: hint, pakjes, knoppen */
+        .vx-foot { position: relative; z-index: 3; width: 100%; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .vx-hint { height: 16px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(199, 210, 254, 0.7); opacity: 0; transition: opacity 0.4s ease-out; }
+        .vx-stage.vx-skippable .vx-hint { opacity: 1; }
+        .vx-stage.vx-hit.vx-rest .vx-hint, .vx-stage.vx-done .vx-hint { opacity: 0; }
+        .vx-packs { height: 34px; padding: 0 16px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; font-weight: 900; font-size: 0.84rem; color: #f5f3ff; background: linear-gradient(135deg, rgba(124, 58, 237, 0.85), rgba(217, 70, 239, 0.7)); border: 1.5px solid rgba(240, 171, 252, 0.8); box-shadow: 0 0 18px rgba(217, 70, 239, 0.45); position: relative; overflow: hidden; }
+        .vx-packs.hidden { display: none !important; }
+        .vx-packs.vx-off { visibility: hidden; }
+        .vx-packs:not(.vx-off):not(.hidden) { animation: bxBadge 1.6s ease-in-out 0.5s infinite; }
+        .vx-btns { display: grid; grid-template-columns: 1fr 1.5fr; gap: 10px; width: 100%; visibility: hidden; }
+        .vx-btns.show { visibility: visible; }
+        .vx-btn { height: clamp(46px, 7vh, 54px); border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 1rem; font-weight: 900; color: #fff; position: relative; overflow: hidden; }
+        .vx-btn-home { background: rgba(255, 255, 255, 0.09); border: 1.5px solid rgba(255, 255, 255, 0.24); }
+        .vx-btn-next { color: #1b1340; background: linear-gradient(180deg, #fff 0%, var(--a2) 55%, var(--a) 100%); border: 1.5px solid rgba(255, 255, 255, 0.85); box-shadow: 0 0 0 0 rgba(var(--a-rgb), 0.5), 0 8px 22px rgba(var(--a-rgb), 0.28); }
+        .vx-stage.vx-rest .vx-btn-next { animation: vxBtnPulse 2.4s ease-in-out 0.6s infinite; }
+        @keyframes vxBtnPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(var(--a-rgb), 0.45), 0 8px 22px rgba(var(--a-rgb), 0.28); } 50% { box-shadow: 0 0 0 7px rgba(var(--a-rgb), 0), 0 8px 26px rgba(var(--a-rgb), 0.4); } }
+        .vx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+        /* rustige modus en 'minder beweging': geen vervorming, wel gewoon zichtbaar */
+        body.no-motion .vx-hex, body.no-motion .vx-rays, body.no-motion .vx-bloom, body.no-motion .vx-btn-next, body.no-motion .vx-packs { animation: none !important; }
+        body.no-motion .vx-hex { transition: opacity 0.3s; transform: none; }
+        body.no-motion .vx-rays, body.no-motion .vx-bloom, body.no-motion .vx-fg { display: none; }
+        @media (prefers-reduced-motion: reduce) {
+            .vx-hex, .vx-btn-next, .vx-packs { animation: none !important; }
+            .vx-hex { transition: opacity 0.3s; transform: none; }
+            .vx-rays, .vx-bloom, .vx-fg { display: none; }
+        }
+</style>
 </head>
 <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo-mark" viewBox="0 0 512 512"><defs>
@@ -3600,6 +3547,7 @@
     </div>
     <canvas id="fx-canvas" aria-hidden="true"></canvas>
     <div id="screen-flash" aria-hidden="true"></div>
+    <div id="vx-break" class="vx-break" aria-hidden="true"><i class="bk-dark"></i><i class="bk-line"></i><i class="bk-dot"></i></div>
 
     <!-- Niet-blokkerende Slot Bonus Roulette tijdens reeksen -->
     <div id="slot-roulette" class="slot-roulette-banner" aria-hidden="true">
@@ -3999,103 +3947,76 @@
         </section>
 
         <!-- ====================================================================
-             SCHERM 3: OVERWINNINGSSCHERM (#screen-victory — SCHATKIST OPENING)
+             SCHERM 3: OVERWINNINGSSCHERM (#screen-victory — LICHT OP EEN DONKERE LEEGTE)
              ==================================================================== -->
-        <section id="screen-victory" class="screen hidden">
-            <div id="victory-stage" class="victory-stage">
-                <div class="victory-sunburst" aria-hidden="true"></div>
-
-                <!-- Verticale lichtstralen (1, 3 of 5 Penta-Chest stralen) -->
-                <div class="chest-beams" aria-hidden="true">
-                    <div id="beam-left2" class="light-beam b-left2"></div>
-                    <div id="beam-left1" class="light-beam b-left1"></div>
-                    <div id="beam-center" class="light-beam b-center"></div>
-                    <div id="beam-right1" class="light-beam b-right1"></div>
-                    <div id="beam-right2" class="light-beam b-right2"></div>
+        <section id="screen-victory" class="screen hidden" aria-label="Rondeoverzicht">
+            <div id="victory-stage" class="vx-stage" data-lv="1">
+                <!-- Achtergrond: puur licht op een donkere leegte -->
+                <div class="vx-bg" aria-hidden="true">
+                    <div class="vx-void"></div>
+                    <div class="vx-dim"></div>
+                    <div class="vx-hex"><i></i></div>
+                    <div class="vx-rays"></div>
+                    <div class="vx-bloom"></div>
                 </div>
 
-                <div class="victory-top">
-                    <div id="victory-kicker" class="victory-kicker"></div>
-                    <h2 id="victory-heading" class="victory-heading">Fantastisch gedaan!</h2>
-                    <div id="master-bonus-banner" class="master-bonus-banner">🏆 ULTIEME MEESTERBONUS: +500 XP!</div>
-                </div>
+                <!-- Laag 1: status -->
+                <header class="vx-head">
+                    <div id="victory-kicker" class="vx-kicker"></div>
+                    <h2 id="victory-heading" class="vx-heading">Ronde voltooid!</h2>
+                    <i class="vx-bar-top"></i>
+                </header>
 
-                <!-- Sierlijke Gouden Schatkist SVG -->
-                <div id="chest-centerpiece" class="chest-centerpiece">
-                    <div id="crown-drop" class="crown-drop" aria-hidden="true">👑</div>
-                    <svg id="chest-svg" class="chest-svg" viewBox="0 0 200 180" aria-label="Gouden Schatkist">
-                        <defs>
-                            <linearGradient id="woodGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#92400e"/>
-                                <stop offset="100%" stop-color="#451a03"/>
-                            </linearGradient>
-                            <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#fef08a"/>
-                                <stop offset="45%" stop-color="#f59e0b"/>
-                                <stop offset="100%" stop-color="#b45309"/>
-                            </linearGradient>
-                            <radialGradient id="coreLight" cx="50%" cy="50%" r="50%">
-                                <stop offset="0%" stop-color="#ffffff"/>
-                                <stop offset="45%" stop-color="#fde047"/>
-                                <stop offset="100%" stop-color="rgba(245,158,11,0)"/>
-                            </radialGradient>
-                        </defs>
-
-                        <!-- Schaduw op vloer -->
-                        <ellipse cx="100" cy="164" rx="74" ry="11" fill="rgba(0,0,0,0.45)"/>
-
-                        <!-- Lichtgloed binnenin wanneer de kist opent -->
-                        <ellipse id="chest-core-glow" cx="100" cy="96" rx="76" ry="36" fill="url(#coreLight)"/>
-
-                        <!-- Onderkant van de kist -->
-                        <rect x="30" y="92" width="140" height="68" rx="10" fill="url(#woodGrad)" stroke="url(#goldTrim)" stroke-width="6"/>
-                        <!-- Houten planklijnen -->
-                        <line x1="34" y1="115" x2="166" y2="115" stroke="#451a03" stroke-width="2.5"/>
-                        <line x1="34" y1="138" x2="166" y2="138" stroke="#451a03" stroke-width="2.5"/>
-                        <!-- Gouden verticale banden -->
-                        <rect x="46" y="92" width="12" height="68" fill="url(#goldTrim)"/>
-                        <rect x="142" y="92" width="12" height="68" fill="url(#goldTrim)"/>
-
-                        <!-- Deksel van de kist (animeert omhoog bij opening) -->
-                        <g id="chest-lid-group">
-                            <path d="M26 92 C26 48, 174 48, 174 92 Z" fill="url(#woodGrad)" stroke="url(#goldTrim)" stroke-width="6"/>
-                            <path d="M46 92 C46 56, 58 56, 58 92 Z" fill="url(#goldTrim)"/>
-                            <path d="M142 92 C142 56, 154 56, 154 92 Z" fill="url(#goldTrim)"/>
-                            <!-- Gouden slotplaat met robijn -->
-                            <rect x="84" y="76" width="32" height="32" rx="7" fill="url(#goldTrim)" stroke="#78350f" stroke-width="2"/>
-                            <circle cx="100" cy="92" r="7" fill="#ef4444" stroke="#fef08a" stroke-width="2"/>
-                        </g>
-                    </svg>
-                </div>
-
-                <!-- Buit-lijst met per categorie een oplopende teller -->
-                <div id="loot-panel" class="loot-panel" aria-live="polite">
-                    <div id="loot-rows" class="loot-rows"></div>
-                    <div class="loot-total">
-                        <span class="loot-total-label">Totaal</span>
-                        <span id="loot-total-val" class="loot-total-val"><span class="coin" aria-hidden="true">🪙</span><span id="loot-total-num">0</span><small>XP</small></span>
+                <!-- Laag 2: de kern (totaal, sterren, niveau) -->
+                <div class="vx-mid">
+                    <div id="vx-core" class="vx-core">
+                        <div class="vx-disc"></div>
+                        <svg class="vx-l vx-l3" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="97"/></svg>
+                        <svg class="vx-l vx-l2" viewBox="-100 -100 200 200" aria-hidden="true"><circle class="tk" r="86" pathLength="60"/><circle class="sg" r="86" pathLength="100"/></svg>
+                        <svg class="vx-l vx-l1" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="72"/></svg>
+                        <svg class="vx-l vx-la" viewBox="-100 -100 200 200" aria-hidden="true">
+                            <circle id="vx-arc-g" class="arc-g" r="94" pathLength="100" transform="rotate(-90)"/>
+                            <circle id="vx-arc" class="arc" r="94" pathLength="100" transform="rotate(-90)"/>
+                            <circle id="vx-arc-dot" class="arc-dot" r="3.4" cx="0" cy="-94"/>
+                        </svg>
+                        <div id="loot-total-val" class="vx-total">
+                            <span class="lab">TOTAAL</span>
+                            <span class="num"><span class="plus">+</span><span id="loot-total-num">0</span></span>
+                            <span class="xp">XP</span>
+                        </div>
+                    </div>
+                    <div id="victory-stars" class="vx-stars" role="img" aria-label="Sterren voor deze ronde">
+                        <span class="vx-star"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0.00 -11.00 L2.76 -3.80 L10.46 -3.40 L4.47 1.45 L6.47 8.90 L0.00 4.70 L-6.47 8.90 L-4.47 1.45 L-10.46 -3.40 L-2.76 -3.80 Z"/></svg></span>
+                        <span class="vx-star"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0.00 -11.00 L2.76 -3.80 L10.46 -3.40 L4.47 1.45 L6.47 8.90 L0.00 4.70 L-6.47 8.90 L-4.47 1.45 L-10.46 -3.40 L-2.76 -3.80 Z"/></svg></span>
+                        <span class="vx-star"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0.00 -11.00 L2.76 -3.80 L10.46 -3.40 L4.47 1.45 L6.47 8.90 L0.00 4.70 L-6.47 8.90 L-4.47 1.45 L-10.46 -3.40 L-2.76 -3.80 Z"/></svg></span>
+                    </div>
+                    <div id="level-line" class="vx-lvl">
+                        <span id="level-text" class="vx-lvl-text">LVL 1</span>
+                        <div class="vx-lvl-track"><div id="level-fill" class="vx-lvl-fill"></div></div>
+                        <span id="level-up" class="vx-lvl-up">LEVEL UP!</span>
                     </div>
                 </div>
 
-                <div class="victory-extras">
-                    <div id="victory-stars" class="victory-stars" aria-label="Sterren voor deze ronde"><span class="vstar">★</span><span class="vstar">★</span><span class="vstar">★</span></div>
-                    <div id="level-line" class="level-line"><span id="level-text" class="level-text">LVL 1</span><div class="level-track"><div id="level-fill" class="level-fill"></div></div></div>
-                    <button type="button" id="victory-packs" class="victory-packs hidden"><span aria-hidden="true">📦</span><span id="vp-txt"></span></button>
+                <!-- Laag 3: bewijs (rustig, scherp) -->
+                <div id="loot-panel" class="vx-panel">
+                    <div id="loot-rows" class="vx-rows"></div>
                 </div>
 
-                <div class="victory-footer">
-                    <div id="victory-hint" class="victory-hint">Tik op het scherm om te versnellen</div>
-                    <div class="victory-btns">
-                        <button type="button" id="btn-victory-home" class="btn-victory-replay">
-                            <span aria-hidden="true">🏠</span>
-                            <span>Home</span>
-                        </button>
-                        <button type="button" id="btn-victory-summary" class="btn-victory-next">
-                            <span>Statistieken</span>
-                            <span aria-hidden="true">📊</span>
-                        </button>
+                <div class="vx-foot">
+                    <div id="victory-hint" class="vx-hint">Tik om over te slaan</div>
+                    <button type="button" id="victory-packs" class="vx-packs vx-off hidden"><span aria-hidden="true">📦</span><span id="vp-txt"></span></button>
+                    <div id="vx-btns" class="vx-btns">
+                        <button type="button" id="btn-victory-home" class="vx-btn vx-btn-home"><span aria-hidden="true">🏠</span><span>Home</span></button>
+                        <button type="button" id="btn-victory-summary" class="vx-btn vx-btn-next"><span>Statistieken</span><span aria-hidden="true">📊</span></button>
                     </div>
                 </div>
+
+                <!-- Voorgrond: deeltjes en flits -->
+                <div class="vx-fg" aria-hidden="true">
+                    <canvas id="vx-canvas" class="vx-canvas"></canvas>
+                    <div class="vx-flash"></div>
+                </div>
+                <div id="vx-sr" class="vx-sr" aria-live="polite"></div>
             </div>
         </section>
 
@@ -4422,13 +4343,73 @@
             playBoostPing: 0.834, playCombo: 0.628, playGemPickup: 1.425, playCritJackpot: 0.473,
             playBonusChest: 0.593, playStar: 0.969, playRecord: 0.523, playCountRoll: 0.418,
             playLevelUp: 0.467, playFireIgnite: 0.715, playFirework: 0.419, playWrong: 0.747,
-            playChestAnticipation: 0.49, playBeamEscalate: 0.688, playVictoryScore: 0.272
+            playChestAnticipation: 0.49, playBeamEscalate: 0.688, playVictoryScore: 0.272, playVictoryX: 0.62
         };
         // Hoe de muziek wegzakt tijdens een geluid: [seconden, diepte]
         const SFX_DUCK = {
             playPackTear: [1.2, 0.5], playChampFanfare: [2.4, 0.35], playRecord: [1.5, 0.45], playStar: [0.9, 0.55],
             playCardReveal: (a) => ((a[0] || 0) >= 2 ? [1.5, 0.45] : null), playFirework: [0.6, 0.65]
         };
+
+        /**
+         * ============================================================================
+         * OVERWINNING v36: één tijdlijn voor geluid én beeld
+         * Alle tijden zijn seconden na het einde van de ronde. Het geluid wordt vooruit op de
+         * audioklok ingepland, het beeld volgt dezelfde klok. Zo vallen klap en flits samen.
+         * ============================================================================
+         */
+        // Niveau 1 = standaard, 2 = sterke ronde, 3 = uitzonderlijk (perfect, record of een tafel met 3 sterren)
+        function vxLevelOf(o) {
+            if (o.perfect || o.record || o.bigStar) return 3;
+            if (o.score >= 16 || o.newStars > 0 || o.levelUp || o.fastTime) return 2;
+            return 1;
+        }
+
+        function vxPlan(n, level, o) {
+            o = o || {};
+            const L = Math.max(1, Math.min(3, level | 0));
+            const P = { n, level: L };
+            P.tSkip = 0.5;                      // overslaan kan pas vanaf hier (voorkomt een per ongeluk doorgetikte tik)
+            P.hitstop = [0.07, 0.08, 0.10][L - 1];
+            P.tSwitch = 0.40;                   // het donker is dicht: het scherm wisselt
+            P.tAnchor = 0.40;                   // titel en kader klikken vast
+            P.tRows = 0.90;                     // eerste regel van de opbouw
+            // Regels komen steeds sneller binnen: van 190 ms naar 80 ms tussenpoos
+            const roll = n > 9 ? 0.34 : 0.46;
+            const win = [0.74, 1.0, 1.2][L - 1];
+            const dt0 = n > 2 ? Math.max(0.08, Math.min(0.19, (2 * win) / (n - 1) - 0.08)) : 0.19;
+            P.rows = [];
+            let t = P.tRows;
+            for (let i = 0; i < n; i++) {
+                P.rows.push({ t, lock: t + roll, roll });
+                const k = n > 2 ? i / (n - 2) : 0;
+                t += dt0 + (0.08 - dt0) * Math.min(1, k);
+            }
+            const lastLock = n ? P.rows[n - 1].lock : P.tRows;
+            const base = [2.2, 2.7, 3.1][L - 1];
+            P.hitch = L === 3 ? 0.15 : 0;       // stilte vlak voor de klimax (alleen niveau 3)
+            P.tHitch = Math.max(base, lastLock + 0.26);
+            P.tClimax = P.tHitch + P.hitch;
+            P.charge = [0.34, 0.46, 0.62][L - 1];   // zo lang klapt de energie naar binnen
+            P.tCharge = P.tHitch - P.charge;
+            const tc = P.tClimax;
+            P.tRecord = tc + 0.10;
+            P.stars = [];
+            for (let k = 0; k < (o.stars || 0); k++) P.stars.push(tc + 0.26 + k * 0.16);
+            P.newStars = [];
+            for (let j = 0; j < Math.min(3, o.newStars || 0); j++) P.newStars.push(tc + 0.66 + j * 0.15);
+            P.tButtons = tc + 0.70;
+            P.tRest = tc + 0.80;
+            P.tLevel = tc + 0.85;
+            P.levelUp = !!o.levelUp;
+            P.tLevelUp = P.tLevel + 0.62;
+            P.tLevelEnd = P.levelUp ? P.tLevelUp + 0.7 : P.tLevel + 1.0;
+            P.tPacks = Math.max(tc + 1.3, P.tLevelEnd + 0.1);
+            P.hasPacks = !!o.packs;
+            P.hasRecord = !!o.record;
+            P.tEnd = Math.max(P.tLevelEnd, P.hasPacks ? P.tPacks + 0.6 : 0, P.newStars.length ? P.newStars[P.newStars.length - 1] + 0.5 : 0, tc + 1.6);
+            return P;
+        }
 
         class DopamineAudio {
             constructor(initialEnabled, initialMusic = 'mix') {
@@ -4447,6 +4428,8 @@
                 this.master = null;
                 this.sfxBus = null;
                 this.musicBus = null;
+                this.musicLP = null;
+                this.conv = null;
                 this.noiseBuf = null;
                 this._lv = 1;
                 this.lastSfxPerf = 0;
@@ -4531,7 +4514,13 @@
 
                 this.musicBus = c.createGain();
                 this.musicBus.gain.value = 0;
-                this.musicBus.connect(this.master);
+                // Laagdoorlaatfilter op de muziek: staat open (20 kHz), sluit even als het spel stopt en de overwinning begint
+                this.musicLP = c.createBiquadFilter();
+                this.musicLP.type = 'lowpass';
+                this.musicLP.frequency.value = 20000;
+                this.musicLP.Q.value = 0.5;
+                this.musicBus.connect(this.musicLP);
+                this.musicLP.connect(this.master);
 
                 // Zachte galm: gegenereerde impulsrespons (geen extern bestand nodig)
                 const len = Math.floor(c.sampleRate * 1.5);
@@ -4542,6 +4531,7 @@
                 }
                 const conv = c.createConvolver();
                 conv.buffer = ir;
+                this.conv = conv;
                 const send = c.createGain();
                 send.gain.value = 0.22;
                 const wet = c.createGain();
@@ -5190,6 +5180,456 @@
                 }
             }
 
+            /* ---------- Overwinning v36: break, anker, opbouw, klimax en uitloop op één tijdlijn ---------- */
+            // Begin van de tijdlijn op de audioklok (ook als de effecten uit staan, dan loopt alleen het beeld mee op deze klok)
+            vxBegin() {
+                if (!this.ctx || this.ctx.state !== 'running') return null;
+                return this.ctx.currentTime + 0.1;     // ruimte om het hele geluid in te plannen voordat het begint
+            }
+
+            // Tijd (s) sinds het begin, gerekend op wat je nu daadwerkelijk hoort (klok minus vertraging tot de luidspreker)
+            vxElapsed(t0) {
+                const c = this.ctx;
+                return c.currentTime - (c.outputLatency || c.baseLatency || 0) - t0;
+            }
+
+            // De spelmuziek dooft als een muffe, gedempte klank weg op het moment dat het spel stopt
+            vxBreakMusic(t0) {
+                const c = this.ctx;
+                if (!c || !this.musicBus || !this.engine || !this.engine.playing) return;
+                try {
+                    const now = c.currentTime;
+                    if (this.musicLP) {
+                        const f = this.musicLP.frequency;
+                        f.cancelScheduledValues(now);
+                        f.setValueAtTime(Math.max(300, f.value), now);
+                        f.exponentialRampToValueAtTime(420, t0 + 0.24);
+                    }
+                    const g = this.musicBus.gain;
+                    g.cancelScheduledValues(now);
+                    g.setValueAtTime(g.value, now);
+                    g.linearRampToValueAtTime(this.musicLevel() * 0.16, t0 + 0.14);
+                    this._duck = { until: t0 + 0.9, depth: 0.16 };
+                } catch (e) {}
+            }
+
+            // De hele overwinningsklank, vooruit ingepland op de audioklok. Loopt langs een eigen directe weg naar de uitgang
+            // (zonder de compressor van de hoofdketen): die perst alles vlak en haalt zo de klap uit de klimax.
+            playVictoryX(P, t0) {
+                if (!this.ready() || !this.noiseBuf) return null;
+                const c = this.ctx;
+                const T0 = t0 || (c.currentTime + 0.05);
+                const L = P.level;
+                const master = this._lv;                // niveau van dit geluid (SFX_LEVEL)
+                this._lv = 1;
+                let seed = 1234 + L * 77;
+                const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+                const mf = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
+                // Uitgangsketen: bus -> zachte hoogtes (zoals de effectenbus) -> niveau -> zachte begrenzer -> uitgang; plus een galmzending
+                const bus = c.createGain();
+                const shelf = c.createBiquadFilter();
+                shelf.type = 'highshelf';
+                shelf.frequency.value = 4500;
+                shelf.gain.value = -3;
+                const lpf = c.createBiquadFilter();
+                lpf.type = 'lowpass';
+                lpf.frequency.value = 12000;
+                lpf.Q.value = 0.5;
+                const out = c.createGain();
+                out.gain.value = master * this.sfxVol * 0.8;
+                const lim = c.createWaveShaper();
+                const lc = new Float32Array(2048);
+                for (let i = 0; i < 2048; i++) { const x = (i / 2047) * 2 - 1; lc[i] = 0.92 * Math.tanh(x / 0.92); }
+                lim.curve = lc;
+                try { lim.oversample = '2x'; } catch (e) {}
+                bus.connect(shelf);
+                shelf.connect(lpf);
+                lpf.connect(out);
+                out.connect(lim);
+                lim.connect(c.destination);
+                let send = null;
+                if (this.conv) {
+                    send = c.createGain();
+                    send.gain.value = 0.085;           // de galm loopt nog door de hoofdketen (+10 dB opmaak): daarvoor gecompenseerd
+                    bus.connect(send);
+                    send.connect(this.conv);
+                }
+                const post = c.createGain();            // uitloop: sterren, record, niveau-balk
+                post.connect(bus);
+                const bBus = c.createGain();            // opbouw
+                bBus.gain.value = 1.4;
+                bBus.connect(bus);
+                const satOut = c.createGain();
+                satOut.gain.value = 0.26;
+                satOut.connect(bus);
+                const sat = c.createWaveShaper();       // zachte verzadiging: harmonischen zodat ook een telefoonluidspreker de bas hoort
+                const cv = new Float32Array(1024);
+                for (let i = 0; i < 1024; i++) { const x = (i / 1023) * 2 - 1; cv[i] = Math.tanh(x * 2.4) / Math.tanh(2.4); }
+                sat.curve = cv;
+                try { sat.oversample = '2x'; } catch (e) {}
+                sat.connect(satOut);
+
+                const at = (s) => T0 + s;
+                const T = (f, s, d, type, pk, f1, o) => this.tone(f, at(s), d, type, pk, f1 == null ? null : f1, o || { bus });
+                const N = (s, d, ff, ft, pk, o) => this.noise(at(s), d, ff, ft, pk, o || { bus });
+                const trk = (n) => { this.trackNode(n); return n; };
+
+                // Sub-impact: sinus met toonhoogteval, door de verzadiging (voor goede luidsprekers en koptelefoons)
+                const sub = (s, pk, f0, f1, dur) => {
+                    const o = c.createOscillator(), g = c.createGain();
+                    o.type = 'sine';
+                    o.frequency.setValueAtTime(f0, at(s));
+                    o.frequency.exponentialRampToValueAtTime(f1, at(s) + 0.15);
+                    g.gain.setValueAtTime(0.0001, at(s));
+                    g.gain.linearRampToValueAtTime(pk, at(s) + 0.005);
+                    g.gain.setValueAtTime(pk, at(s) + 0.08);
+                    g.gain.exponentialRampToValueAtTime(0.0001, at(s) + dur);
+                    o.connect(g);
+                    g.connect(sat);
+                    o.start(at(s));
+                    o.stop(at(s) + dur + 0.05);
+                    trk(o);
+                };
+                // Klopper: snelle toonhoogteval in het middengebied (100-400 Hz), hoorbaar op elke luidspreker
+                const thump = (s, pk, f0, f1, dur) => {
+                    const o = c.createOscillator(), g = c.createGain();
+                    o.type = 'sine';
+                    o.frequency.setValueAtTime(f0, at(s));
+                    o.frequency.exponentialRampToValueAtTime(f1, at(s) + 0.05);
+                    g.gain.setValueAtTime(0.0001, at(s));
+                    g.gain.linearRampToValueAtTime(pk, at(s) + 0.002);
+                    g.gain.exponentialRampToValueAtTime(0.0001, at(s) + dur);
+                    o.connect(g);
+                    g.connect(bus);
+                    o.start(at(s));
+                    o.stop(at(s) + dur + 0.04);
+                    trk(o);
+                };
+                // Glasachtige bel: grondtoon + onharmonische boventonen
+                const glass = (f, s, dur, pk, dest, pan) => {
+                    const o = { bus: dest || bus, pan: pan || 0 };
+                    T(f, s, dur, 'sine', pk, null, o);
+                    T(f * 2.76, s, dur * 0.36, 'sine', pk * 0.4, null, o);
+                    T(f * 5.4, s, dur * 0.16, 'sine', pk * 0.18, null, o);
+                };
+                // Akkoordstoot: ontstemde zaagtanden, filter dat dichtvalt; de eerste milliseconden steken er scherp bovenuit
+                const stab = (midis, s, dur, pk, o) => {
+                    o = o || {};
+                    const lp = c.createBiquadFilter();
+                    lp.type = 'lowpass';
+                    lp.Q.value = 0.7;
+                    lp.frequency.setValueAtTime(o.lp0 || 9000, at(s));
+                    lp.frequency.exponentialRampToValueAtTime(o.lp1 || 1500, at(s) + Math.min(dur, 0.7));
+                    const g = c.createGain();
+                    g.gain.setValueAtTime(0.0001, at(s));
+                    g.gain.linearRampToValueAtTime(pk * 1.3, at(s) + 0.002);
+                    g.gain.exponentialRampToValueAtTime(pk * 0.62, at(s) + 0.07);
+                    g.gain.setValueAtTime(pk * 0.62, at(s) + Math.max(0.08, dur - 0.6));
+                    g.gain.exponentialRampToValueAtTime(0.0001, at(s) + dur);
+                    midis.forEach((m) => {
+                        [-7, 7].forEach((d) => {
+                            const os = c.createOscillator(), og = c.createGain();
+                            os.type = 'sawtooth';
+                            os.frequency.value = mf(m);
+                            os.detune.value = d;
+                            og.gain.value = 0.9 / midis.length;
+                            os.connect(og);
+                            og.connect(lp);
+                            os.start(at(s));
+                            os.stop(at(s) + dur + 0.05);
+                            trk(os);
+                        });
+                    });
+                    lp.connect(g);
+                    g.connect(o.dest || bus);
+                };
+                // Een zwiep van ruis (bandfilter dat glijdt)
+                const swoosh = (s0, s1, f0, f1, g0, g1, q, dest, off) => {
+                    const src = c.createBufferSource();
+                    src.buffer = this.noiseBuf;
+                    src.loop = true;
+                    const bp = c.createBiquadFilter();
+                    bp.type = 'bandpass';
+                    bp.Q.value = q;
+                    bp.frequency.setValueAtTime(f0, at(s0));
+                    bp.frequency.exponentialRampToValueAtTime(f1, at(s1));
+                    const g = c.createGain();
+                    g.gain.setValueAtTime(Math.max(0.0001, g0), at(s0));
+                    g.gain.exponentialRampToValueAtTime(Math.max(0.0001, g1), at(s1 - 0.004));
+                    g.gain.linearRampToValueAtTime(0, at(s1 + 0.01));
+                    src.connect(bp);
+                    bp.connect(g);
+                    g.connect(dest || bus);
+                    src.start(at(s0), off || 0.4);
+                    src.stop(at(s1 + 0.05));
+                    trk(src);
+                };
+
+                // ===== 1. BREAK (0 - 0,4 s): de klap, daarna het spel dat wegzakt, een inademing naar het anker =====
+                thump(0, 0.5, 340, 120, 0.22);
+                sub(0, 0.5, 130, 48, 0.3);
+                N(0, 0.07, 1400, 'lowpass', 0.3);
+                swoosh(0.02, 0.2, 1800, 260, 0.22, 0.0002, 0.9, bus, 0.9);          // het spel wordt weggezogen
+                swoosh(0.14, P.tAnchor, 320, 3600, 0.0003, 0.12, 1.2, bus, 0.4);    // inademen
+
+                // ===== 2. ANKER: titel en kader klikken vast =====
+                thump(P.tAnchor, 0.42, 300, 105, 0.26);
+                sub(P.tAnchor, 0.42, 120, 52, 0.5);
+                N(P.tAnchor, 0.03, 3000, 'highpass', 0.2);
+                glass(1046.5, P.tAnchor + 0.005, 0.8, 0.15);
+                glass(1568.0, P.tAnchor + 0.045, 0.6, 0.09);
+
+                // ===== 3. OPBOUW: dominant-akkoord (G7) zwelt aan, ruis stijgt, tikken versnellen =====
+                const tB0 = P.tAnchor + 0.04;
+                const gap = L === 3 ? 0 : (L === 2 ? 0.05 : 0.035);      // korte stilte voor de klap; bij niveau 3 is de stilte 150 ms
+                const tB1 = P.tHitch - gap;
+                {   // zwellend dominant: G7 (G2 B3 D4 F4 G4)
+                    const lp = c.createBiquadFilter();
+                    lp.type = 'lowpass';
+                    lp.Q.value = 1.1;
+                    const tM = Math.max(tB0 + 0.2, tB1 - 0.9);      // laatste 0,9 s: steeds dezelfde stijging, ook als de opbouw langer is
+                    lp.frequency.setValueAtTime(260, at(tB0));
+                    lp.frequency.exponentialRampToValueAtTime(1100, at(tM));
+                    lp.frequency.exponentialRampToValueAtTime(4200, at(tB1));
+                    const g = c.createGain();
+                    g.gain.setValueAtTime(0.0001, at(tB0));
+                    g.gain.exponentialRampToValueAtTime(0.012, at(tM));
+                    g.gain.exponentialRampToValueAtTime(0.16, at(tB1));
+                    [43, 59, 62, 65, 67].forEach((m, i) => {
+                        (i === 0 ? [0] : [-8, 8]).forEach((d) => {        // de grondtoon enkel: twee ontstemde tonen op 98 Hz zouden langzaam in en uit elkaar vallen (1 Hz) en de laagte per niveau anders laten uitkomen
+                            const os = c.createOscillator(), og = c.createGain();
+                            os.type = i === 0 ? 'triangle' : 'sawtooth';
+                            os.frequency.value = mf(m);
+                            os.detune.value = d;
+                            og.gain.value = i === 0 ? 0.6 : 0.17;
+                            os.connect(og);
+                            og.connect(lp);
+                            os.start(at(tB0));
+                            os.stop(at(tB1 + 0.05));
+                            trk(os);
+                        });
+                    });
+                    lp.connect(g);
+                    g.connect(bBus);
+                }
+                // stijgende ruis en een stijgende toon (twee tot drie octaven, eindigt op de dominant G)
+                swoosh(P.tRows, tB1, 450, 9500, 0.002, 0.11, 1.0, bBus, 0.5);
+                {
+                    const gl = c.createOscillator(), gg = c.createGain();
+                    const tg0 = Math.max(tB0 + 0.1, tB1 - [1.0, 1.5, 2.0][L - 1]);
+                    gl.type = 'triangle';
+                    gl.frequency.setValueAtTime(mf(55), at(tg0));
+                    gl.frequency.exponentialRampToValueAtTime(mf(L === 3 ? 103 : 91), at(tB1));
+                    gg.gain.setValueAtTime(0.0001, at(tg0));
+                    gg.gain.exponentialRampToValueAtTime(0.1, at(tB1));
+                    gl.connect(gg);
+                    gg.connect(bBus);
+                    gl.start(at(tg0));
+                    gl.stop(at(tB1 + 0.05));
+                    trk(gl);
+                }
+                {   // één ratelende tik-lijn: steeds sneller en hoger (pentatonisch, een enkele oscillator)
+                    const pent = [0, 2, 4, 7, 9];
+                    const o1 = c.createOscillator(), o2 = c.createOscillator();
+                    const g = c.createGain(), g2 = c.createGain();
+                    o1.type = 'triangle';
+                    o2.type = 'square';
+                    g.gain.value = 0.0001;
+                    g2.gain.value = 0.35;
+                    o1.connect(g);
+                    o2.connect(g2);
+                    g2.connect(g);
+                    g.connect(bBus);
+                    const tStart = P.tRows;
+                    let d = 0.062, tt = tStart, j = 0;
+                    const ticks = [];
+                    while (tt < tB1 - 0.012 && j < 140) { ticks.push([tt, d]); d = Math.max(0.024, d * 0.968); tt += d; j++; }
+                    ticks.forEach((tk, i) => {
+                        const prog = i / Math.max(1, ticks.length - 1);
+                        const k = Math.floor(Math.pow(prog, 0.85) * 13.99);
+                        const m = 72 + pent[k % 5] + 12 * Math.floor(k / 5);
+                        const pk = 0.02 + 0.07 * prog;
+                        o1.frequency.setValueAtTime(mf(m), at(tk[0]));
+                        o2.frequency.setValueAtTime(mf(m), at(tk[0]));
+                        g.gain.setValueAtTime(0.0001, at(tk[0]));
+                        g.gain.linearRampToValueAtTime(pk, at(tk[0]) + 0.003);
+                        g.gain.exponentialRampToValueAtTime(0.0001, at(tk[0]) + Math.min(0.022, tk[1] * 0.9));
+                    });
+                    o1.start(at(tStart));
+                    o2.start(at(tStart));
+                    o1.stop(at(tB1 + 0.05));
+                    o2.stop(at(tB1 + 0.05));
+                    trk(o1);
+                    trk(o2);
+                }
+                // per regel een heldere tik op een stijgende trap die op G6 (de dominant) eindigt
+                {
+                    const pm = (k) => 60 + 12 * Math.floor(k / 5) + [0, 2, 4, 7, 9][((k % 5) + 5) % 5];
+                    const n = P.rows.length;
+                    const step = n <= 10 ? 1 : 9 / (n - 1);
+                    P.rows.forEach((r, i) => {
+                        const k = Math.max(0, Math.round(13 - (n - 1 - i) * step));
+                        const f = mf(pm(k));
+                        const pk = 0.07 + 0.13 * (n > 1 ? i / (n - 1) : 1);
+                        const o = { bus: bBus, pan: (i % 2 ? 0.25 : -0.25) };
+                        T(f, r.t, 0.17, 'triangle', pk, null, o);
+                        T(f * 2, r.t, 0.11, 'sine', pk * 0.55, null, o);
+                        N(r.t, 0.012, 6500, 'highpass', pk * 0.5, { bus: bBus });
+                    });
+                }
+                swoosh(P.tCharge, tB1, 900, 11000, 0.001, 0.14, 1.6, bBus, 1.2);    // inklappen vlak voor de klimax
+                // De opbouw stopt scherp
+                bBus.gain.setValueAtTime(1.4, at(tB1 - 0.004));
+                bBus.gain.linearRampToValueAtTime(0, at(tB1 + 0.01));
+
+                // ===== 4. KLIMAX: alle drie de lagen tegelijk, dominant lost op in de tonica =====
+                const tc = P.tClimax;
+                // klik en klopper: de scherpe aanzet (hoorbaar op elke luidspreker)
+                N(tc, 0.014, 3200, 'bandpass', 0.75);
+                N(tc, 0.03, 1500, 'highpass', 0.4);
+                thump(tc, L === 3 ? 0.95 : 0.8, 420, 115, 0.3);
+                // laag: sub-impact voor goede luidsprekers en koptelefoons
+                sub(tc, L === 3 ? 0.9 : 0.75, 125, 44, L === 3 ? 1.5 : (L === 2 ? 1.15 : 0.95));
+                if (L === 3) sub(tc, 0.55, 80, 34, 1.9);
+                N(tc, 0.07, 2400, 'bandpass', 0.3);
+                N(tc, 0.18, 7000, 'highpass', 0.14);
+                // midden: akkoord (C groot) en een stijgend arpeggio
+                const chordDur = [1.15, 1.5, 2.1][L - 1];
+                stab([48, 55, 60, 64, 67, 72, 76], tc, chordDur, 0.66);
+                if (L >= 2) stab([84, 88, 91], tc, 0.9, 0.26, { lp0: 11000, lp1: 3500 });
+                if (L === 3) {
+                    stab([36, 48, 60, 72, 76, 79, 84], tc, 1.5, 0.5);       // extra octaafslag
+                    stab([60, 64, 67, 72, 79, 84], tc + 0.13, 1.2, 0.34);   // echo-slag
+                }
+                {
+                    const arpN = [6, 8, 12][L - 1];
+                    const arpD = [0.04, 0.03, 0.024][L - 1];
+                    const arp = [72, 76, 79, 84, 88, 91, 96, 100, 103, 108, 112, 115];
+                    for (let i = 0; i < arpN; i++) {
+                        const f = mf(arp[i]);
+                        const pk = 0.2 - 0.007 * i;
+                        const s = tc + 0.015 + i * arpD;
+                        const o = { bus, pan: (i % 2 ? 0.35 : -0.35) };
+                        T(f, s, 0.16, 'triangle', pk, null, o);
+                        T(f * 2, s, 0.1, 'square', pk * 0.18, null, o);
+                    }
+                }
+                // hoog: glasheldere bellen, digitale klikjes, glinstering
+                {
+                    const chimes = L === 1 ? [96, 100, 103] : (L === 2 ? [96, 100, 103, 108] : [96, 100, 103, 108, 112]);
+                    chimes.forEach((m, i) => glass(mf(m), tc + 0.02 + i * 0.055, 1.1 + 0.1 * i, 0.15 - 0.008 * i, bus, (i % 2 ? 0.45 : -0.45)));
+                    [0, 0.011, 0.027, 0.05].forEach((d) => N(tc + d, 0.005, 5600, 'highpass', 0.2));
+                    const sp = [96, 98, 100, 103, 105, 108];
+                    const cnt = [10, 16, 26][L - 1];
+                    for (let i = 0; i < cnt; i++) {
+                        const s = tc + 0.08 + Math.pow(rnd(), 1.6) * 0.85;
+                        T(mf(sp[Math.floor(rnd() * sp.length)]), s, 0.1 + rnd() * 0.08, 'sine', 0.04 + rnd() * 0.05, null, { bus, pan: rnd() * 1.6 - 0.8 });
+                    }
+                }
+                // ===== 5. UITLOOP: sterren, record, niveau, zachte rust =====
+                P.stars.forEach((s, k) => {
+                    const f = [1046.5, 1318.5, 1568.0][k];
+                    const o = { bus: post };
+                    glass(f, s, 0.8, 0.22, post);
+                    T(f * 0.5, s, 0.3, 'triangle', 0.12, null, o);
+                    T(300, s, 0.07, 'sine', 0.22, 130, o);
+                    if (k === 2) { glass(2093, s + 0.03, 1.1, 0.16, post); thump(s, 0.4, 300, 100, 0.3); sub(s, 0.4, 100, 50, 0.45); }
+                });
+                if (P.hasRecord) {
+                    [[2093, 0], [3136, 0.06], [2637, 0.12], [4186, 0.18]].forEach((x) => glass(x[0], P.tRecord + x[1], 0.9, 0.14, post));
+                    stab([72, 76, 79, 84], P.tRecord, 0.8, 0.3, { dest: post, lp0: 9000, lp1: 2500 });
+                }
+                P.newStars.forEach((s, j) => {
+                    glass(1318.5, s, 0.5, 0.14, post, j % 2 ? 0.3 : -0.3);
+                    glass(1975.5, s + 0.05, 0.6, 0.12, post, j % 2 ? 0.3 : -0.3);
+                });
+                {   // niveau-balk: zachte stijgende tikken, bij een niveaustijging een stijgend arpeggio
+                    [76, 79, 81, 84, 86, 88, 91, 93, 96].forEach((m, i) => T(mf(m), P.tLevel + i * 0.085, 0.04, 'triangle', 0.06, null, { bus: post }));
+                    if (P.levelUp) {
+                        [72, 76, 79, 84, 88, 91, 96].forEach((m, i) => glass(mf(m), P.tLevelUp + i * 0.05, 0.7, 0.15, post));
+                        stab([60, 64, 67, 72], P.tLevelUp, 1.0, 0.3, { dest: post });
+                        N(P.tLevelUp, 0.35, 5000, 'highpass', 0.1, { bus: post });
+                    }
+                }
+                {   // rust: zwevend akkoord (C groot, none) dat langzaam wegvalt, met af en toe een lichtpuntje
+                    const tr = tc + 0.35;
+                    const lp = c.createBiquadFilter();
+                    lp.type = 'lowpass';
+                    lp.frequency.value = 2200;
+                    const g = c.createGain();
+                    g.gain.setValueAtTime(0.0001, at(tr));
+                    g.gain.linearRampToValueAtTime(0.06, at(tr + 0.7));
+                    g.gain.exponentialRampToValueAtTime(0.0001, at(tr + 5.5));
+                    [48, 55, 64, 71, 74].forEach((m) => {
+                        const os = c.createOscillator(), og = c.createGain();
+                        os.type = 'triangle';
+                        os.frequency.value = mf(m);
+                        og.gain.value = 0.2;
+                        os.connect(og);
+                        og.connect(lp);
+                        os.start(at(tr));
+                        os.stop(at(tr + 5.6));
+                        trk(os);
+                    });
+                    lp.connect(g);
+                    g.connect(post);
+                    [93, 98, 96, 100, 103].forEach((m, i) => glass(mf(m), tc + 1.2 + i * 0.7 + rnd() * 0.15, 1.2, 0.04, post, rnd() * 1.4 - 0.7));
+                }
+
+                const nodes = [bus, shelf, lpf, out, lim, send, post, bBus, satOut, sat];
+                const handle = {
+                    t0: T0,
+                    // Overslaan: het geluid in 30 ms wegnemen en een korte afsluitende klank spelen
+                    skip: () => {
+                        try {
+                            const tn = c.currentTime;
+                            bus.gain.cancelScheduledValues(tn);
+                            bus.gain.setValueAtTime(bus.gain.value, tn);
+                            bus.gain.linearRampToValueAtTime(0, tn + 0.03);
+                            setTimeout(() => this.stopAllScheduled(), 80);
+                            const s0 = c.currentTime + 0.04;
+                            const fin = c.createGain();
+                            fin.gain.value = 1;
+                            fin.connect(shelf);
+                            const lp2 = c.createBiquadFilter();
+                            lp2.type = 'lowpass';
+                            lp2.frequency.setValueAtTime(6500, s0);
+                            lp2.frequency.exponentialRampToValueAtTime(1500, s0 + 0.5);
+                            const g2 = c.createGain();
+                            g2.gain.setValueAtTime(0.0001, s0);
+                            g2.gain.linearRampToValueAtTime(0.42, s0 + 0.004);
+                            g2.gain.exponentialRampToValueAtTime(0.0001, s0 + 0.8);
+                            [48, 55, 60, 64, 67, 72].forEach((m) => {
+                                const os = c.createOscillator(), og = c.createGain();
+                                os.type = 'sawtooth';
+                                os.frequency.value = mf(m);
+                                og.gain.value = 0.9 / 6;
+                                os.connect(og);
+                                og.connect(lp2);
+                                os.start(s0);
+                                os.stop(s0 + 0.85);
+                            });
+                            lp2.connect(g2);
+                            g2.connect(fin);
+                            const bl = c.createOscillator(), bg = c.createGain();
+                            bl.type = 'sine';
+                            bl.frequency.value = 2093;
+                            bg.gain.setValueAtTime(0.0001, s0);
+                            bg.gain.linearRampToValueAtTime(0.16, s0 + 0.004);
+                            bg.gain.exponentialRampToValueAtTime(0.0001, s0 + 0.7);
+                            bl.connect(bg);
+                            bg.connect(fin);
+                            bl.start(s0);
+                            bl.stop(s0 + 0.75);
+                        } catch (e) {}
+                    },
+                    // Opruimen als de tijdlijn klaar is
+                    dispose: () => { nodes.forEach((n) => { try { if (n) n.disconnect(); } catch (e) {} }); }
+                };
+                return handle;
+            }
+
             /* ---------- Achtergrondmuziek (zie MusicEngine hieronder) ---------- */
             setMusicIntensity(streak) {
                 if (this.engine) this.engine.setIntensity(streak);
@@ -5215,6 +5655,12 @@
                 g.cancelScheduledValues(t);
                 g.setValueAtTime(g.value, t);
                 g.linearRampToValueAtTime(this.musicLevel(), t + sec);
+                // Nieuwe of aangepaste muziek klinkt altijd open (het filter van het overwinningsmoment weer wegnemen)
+                if (this.musicLP) {
+                    const f = this.musicLP.frequency;
+                    f.cancelScheduledValues(t);
+                    f.setValueAtTime(20000, t);
+                }
             }
 
             prefs() {
@@ -6812,6 +7258,7 @@
                 this.fireEmitterEl = null;
                 this.sparkRainActive = false;
                 this.particlesOn = true;
+                this.frozen = false;
                 this.lastFrame = performance.now();
 
                 this.resize();
@@ -7093,7 +7540,7 @@
             }
 
             loop(now) {
-                if (document.hidden) {
+                if (document.hidden || this.frozen) {
                     this.lastFrame = now;
                     requestAnimationFrame((t) => this.loop(t));
                     return;
@@ -7577,10 +8024,6 @@
                 questionStartTime: 0,
                 isAnswering: false,
                 numericInput: '',
-                victoryTimers: [],
-                victoryDone: false,
-                tallyDone: false,
-                tallyToken: 0,
                 shownLevel: 1,
                 tally: newTally(),
                 boost: { cards: [], total: 0, log: {} }
@@ -7648,16 +8091,9 @@
                 btnNumSubmit: document.getElementById('btn-num-submit'),
 
                 victoryStage: document.getElementById('victory-stage'),
+                vxBreak: document.getElementById('vx-break'),
                 victoryKicker: document.getElementById('victory-kicker'),
                 victoryHeading: document.getElementById('victory-heading'),
-                masterBonusBanner: document.getElementById('master-bonus-banner'),
-                crownDrop: document.getElementById('crown-drop'),
-                chestSvg: document.getElementById('chest-svg'),
-                beamLeft2: document.getElementById('beam-left2'),
-                beamLeft1: document.getElementById('beam-left1'),
-                beamCenter: document.getElementById('beam-center'),
-                beamRight1: document.getElementById('beam-right1'),
-                beamRight2: document.getElementById('beam-right2'),
                 victoryHint: document.getElementById('victory-hint'),
                 btnVictorySummary: document.getElementById('btn-victory-summary'),
                 btnVictoryHome: document.getElementById('btn-victory-home'),
@@ -7921,19 +8357,6 @@
                 }
             }
 
-            function celebrateMastery(startDelay) {
-                const rs = state.roundSummary;
-                if (!rs) return;
-                rs.newStars.forEach((ns, i) => {
-                    scheduleVictory(startDelay + i * 900, () => {
-                        audio.playStar(1);
-                        buzz([20, 40, 20]);
-                        fx.spawnFirework();
-                        fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.3, `⭐ Tafel van ${ns.t}: ${'★'.repeat(ns.n)}`, '#fde047', 1.3);
-                    });
-                });
-            }
-
             function computeRoundResults() {
                 const perfect = state.score === TOTAL_QUESTIONS;
                 const bonus = perfect ? 500 : 0;
@@ -8035,7 +8458,7 @@
                 });
                 if (perfect) rows.push({ icon: '👑', label: 'Perfecte ronde', sub: `${TOTAL_QUESTIONS} van ${TOTAL_QUESTIONS} goed!`, value: bonus, big: true });
                 newStars.slice(0, 3).forEach((ns) => {
-                    rows.push({ icon: '⭐', label: `Tafel van ${ns.t}`, sub: `${'★'.repeat(ns.n)}${'☆'.repeat(3 - ns.n)} · nieuwe tafelster!`, value: ns.xp, big: true });
+                    rows.push({ icon: '⭐', label: `Tafel van ${ns.t}`, sub: `${'★'.repeat(ns.n)}${'☆'.repeat(3 - ns.n)} · nieuwe tafelster!`, value: ns.xp, big: true, ns: true });
                 });
                 if (newStars.length > 3) {
                     const rest = newStars.slice(3);
@@ -8054,6 +8477,10 @@
                     perfect, total, stars, newRecord, faster, newStars, newPacks, fastPack,
                     levelBefore: state.levelBefore || state.level,
                     levelAfter: state.level,
+                    xpBefore: state.xpBefore || 0,
+                    xpAfter: state.xp,
+                    secs,
+                    timeMult: tier ? tier.mult : 1,
                     dayStreak: readDayStreak()
                 };
             }
@@ -8487,6 +8914,7 @@
                 state.isAnswering = false;
                 state.starsBefore = starSnapshot();
                 state.levelBefore = state.level;
+                state.xpBefore = state.xp;
                 state.shownLevel = state.level;
                 state.tally = newTally();
                 state.boost = bxNewRound(boostIds || []);
@@ -8695,42 +9123,15 @@
 
             /**
              * ========================================================================
-             * 6. OVERWINNINGSSCHERM — VAMPIRE SURVIVORS SCHATKIST CHOREOGRAFIE
+             * 6. OVERWINNINGSSCHERM: DE REGISSEUR
+             * Het geluid is vooruit ingepland op de audioklok (vxPlan + playVictoryX). Het beeld kijkt in
+             * elk frame naar diezelfde klok en vuurt zijn momenten af, zodat klap, flits en trilling
+             * samenvallen: breken, anker, opbouw, klimax, rust.
              * ========================================================================
              */
-            function clearVictoryTimers() {
-                state.victoryTimers.forEach((id) => clearTimeout(id));
-                state.victoryTimers = [];
-                audio.stopAllScheduled();
-            }
+            const vxNF = new Intl.NumberFormat('nl-NL');
+            const fmtN = (n) => vxNF.format(Math.round(Number(n)));
 
-            function scheduleVictory(delayMs, fn) {
-                const id = setTimeout(fn, delayMs);
-                state.victoryTimers.push(id);
-            }
-
-            const BEAT_MS = 60000 / 144;
-            const fmtN = (n) => Number(n).toLocaleString('nl-NL');
-            const GOLD_GEMS = ['#fde047', '#fbbf24', '#f59e0b', '#fef08a'];
-            const PURPLE_GEMS = ['#e879f9', '#c084fc', '#a855f7', '#f5d0fe'];
-
-            function countUp(el, from, to, ms, token) {
-                const start = performance.now();
-                const step = (now) => {
-                    if (token !== state.tallyToken) return;
-                    const p = Math.min(1, (now - start) / ms);
-                    const e = 1 - Math.pow(1 - p, 3);
-                    el.textContent = fmtN(Math.round(from + (to - from) * e));
-                    if (p < 1) requestAnimationFrame(step);
-                };
-                requestAnimationFrame(step);
-            }
-
-            function popEl(el, cls) {
-                el.classList.remove(cls);
-                void el.offsetWidth;
-                el.classList.add(cls);
-            }
             // Korte animatieklasse die zichzelf weer opruimt (anders speelt hij opnieuw af zodra het scherm terugkomt)
             function flashEl(el, cls, ms) {
                 if (!el) return;
@@ -8740,293 +9141,1003 @@
                 setTimeout(() => el.classList.remove(cls), ms);
             }
 
-            function buildLootRows(rs) {
-                const host = document.getElementById('loot-rows');
-                host.innerHTML = '';
-                rs.rows.forEach((r) => {
-                    const row = document.createElement('div');
-                    row.className = `loot-row${r.big ? ' big' : ''}${r.value < 0 ? ' neg' : ''}${r.boost ? ' boost' : ''}`;
-                    row.innerHTML = `<div class="loot-ico" aria-hidden="true">${r.icon}</div>`
-                        + `<div class="loot-txt"><div class="loot-label">${r.label}</div><div class="loot-sub">${r.sub}</div></div>`
-                        + `<div class="loot-val"><span class="sg">${r.value < 0 ? '−' : '+'}</span><span class="n">0</span></div>`;
-                    host.appendChild(row);
+            const vx = { dir: null, raf: 0 };
+            // Per niveau: kracht van trilling en flits, aantal schokringen en deeltjes
+            const VX_LV = [null,
+                { shake: 2.2, shakeMs: 85, flash: 0.78, flashMs: 95, parts: 46, raysOp: 0.5, bloom: 0.8, buzz: [30, 40, 60] },
+                { shake: 3.6, shakeMs: 100, flash: 0.88, flashMs: 105, parts: 92, raysOp: 0.75, bloom: 1, buzz: [30, 50, 30, 60, 90] },
+                { shake: 5.2, shakeMs: 115, flash: 0.97, flashMs: 125, parts: 160, raysOp: 1, bloom: 1, buzz: [40, 60, 40, 60, 40, 60, 160] }
+            ];
+            const VX_PAL = [null,
+                ['#ffffff', '#e0f2fe', '#7dd3fc', '#38bdf8'],
+                ['#ffffff', '#fff3c4', '#fde68a', '#fbbf24', '#f59e0b'],
+                ['#ffffff', '#fde047', '#f0abfc', '#e879f9', '#67e8f9']
+            ];
+            const vxCalm = () => reduceMotion || !vfx.motion;            // rustige modus: geen beweging
+            const vxJolt = () => !vxCalm() && vfx.shake;                 // flits en trilling
+            const vxParts = () => !vxCalm() && vfx.particles;            // lichtdeeltjes
+            const vxQ = (d) => (d.ema > 26 ? 0.5 : 1);           // 1 = volle pracht; 0,5 als het beeld op deze telefoon onder ~40 beelden per seconde loopt
+            const vxClamp = (v, a, b) => Math.max(a, Math.min(b, v));
+            const vxOutCubic = (p) => 1 - Math.pow(1 - p, 3);
+            const vxOutBack = (p) => { const q = p - 1; return 1 + 3.2 * q * q * q + 2.2 * q * q; };   // schiet ruim 10% door en zakt terug
+            function vxAnim(el, frames, opts) {
+                if (!el || vxCalm() || !el.animate) return null;
+                try { return el.animate(frames, opts); } catch (e) { return null; }
+            }
+            function vxFlash(alpha, ms) {
+                if (!vxJolt()) return;
+                vxAnim(els.victoryStage.querySelector('.vx-flash'), [{ opacity: alpha }, { opacity: alpha * 0.5, offset: 0.2 }, { opacity: 0 }], { duration: ms, easing: 'linear' });
+            }
+            function vxShake(px, ms) {
+                if (!vxJolt()) return;
+                vxAnim(els.victoryStage, [
+                    { transform: 'translate(0, 0)' },
+                    { transform: `translate(${px}px, ${-px * 0.7}px)`, offset: 0.14 },
+                    { transform: `translate(${-px * 0.9}px, ${px * 0.6}px)`, offset: 0.34 },
+                    { transform: `translate(${px * 0.55}px, ${px * 0.35}px)`, offset: 0.56 },
+                    { transform: `translate(${-px * 0.3}px, ${-px * 0.2}px)`, offset: 0.78 },
+                    { transform: 'translate(0, 0)' }
+                ], { duration: ms, easing: 'linear' });
+            }
+
+            /** Lichtdeeltjes op een eigen canvas: schokringen, deeltjes, lichtstrepen, inkomende lichtpuntjes en rustpunten */
+            const vxfx = (() => {
+                const o = { cv: null, g: null, W: 0, H: 0, dpr: 1, P: [], R: [], S: [], M: [], D: [], dirty: false, acc: 0, odd: false, drift: false, pal: VX_PAL[1] };
+                const spr = {};
+                const rnd = Math.random;
+                const rgb = (hex) => { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+                function glow(color) {
+                    if (spr[color]) return spr[color];
+                    const c = document.createElement('canvas');
+                    c.width = c.height = 48;
+                    const g = c.getContext('2d');
+                    const [r, gg, b] = rgb(color);
+                    const gr = g.createRadialGradient(24, 24, 0, 24, 24, 24);
+                    gr.addColorStop(0, 'rgba(255,255,255,1)');
+                    gr.addColorStop(0.16, `rgba(${r},${gg},${b},0.95)`);
+                    gr.addColorStop(0.5, `rgba(${r},${gg},${b},0.22)`);
+                    gr.addColorStop(1, `rgba(${r},${gg},${b},0)`);
+                    g.fillStyle = gr;
+                    g.fillRect(0, 0, 48, 48);
+                    spr[color] = c;
+                    return c;
+                }
+                function clear() {
+                    const g = o.g;
+                    g.setTransform(1, 0, 0, 1, 0, 0);
+                    g.clearRect(0, 0, o.cv.width, o.cv.height);
+                    g.setTransform(o.dpr, 0, 0, o.dpr, 0, 0);
+                }
+                function reset() {
+                    o.P.length = 0; o.R.length = 0; o.S.length = 0; o.M.length = 0; o.D.length = 0;
+                    o.drift = false; o.acc = 0;
+                    if (o.g) { clear(); o.dirty = false; }
+                }
+                function setup(cv, w, h, pal) {
+                    o.cv = cv;
+                    o.g = cv.getContext('2d');
+                    o.dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+                    o.W = w; o.H = h;
+                    cv.width = Math.max(1, Math.floor(w * o.dpr));
+                    cv.height = Math.max(1, Math.floor(h * o.dpr));
+                    o.pal = pal;
+                    reset();
+                }
+                function burst(x, y, n, op) {
+                    if (!o.g) return;
+                    op = op || {};
+                    const pal = o.pal;
+                    const sp0 = op.speed || 300;
+                    for (let i = 0; i < n && o.P.length < 260; i++) {
+                        const a = op.arc ? op.a0 + rnd() * op.arc : rnd() * Math.PI * 2;
+                        const sp = sp0 * (0.3 + rnd() * 0.9);
+                        const r = rnd();
+                        const life = (op.life || 1) * (0.55 + rnd() * 0.6);
+                        o.P.push({
+                            kind: r < 0.34 ? 0 : (r < 0.56 ? 1 : (r < 0.72 ? 2 : 3)),
+                            x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+                            rot: rnd() * 6.28, vr: (rnd() - 0.5) * 9,
+                            size: (op.size || 5) * (0.6 + rnd() * 0.9),
+                            life, max: life, drag: op.drag || 2.4, g: op.g === undefined ? 40 : op.g,
+                            color: pal[(rnd() * pal.length) | 0]
+                        });
+                    }
+                }
+                function ring(x, y, r1, dur, op) {
+                    if (!o.g) return;
+                    op = op || {};
+                    o.R.push({ x, y, r0: op.r0 || 6, r1, t: -(op.delay || 0), dur, lw: op.lw || 3, color: op.color || '#ffffff', a: op.alpha === undefined ? 1 : op.alpha });
+                }
+                function streak(x0, y0, x1, y1, dur, color, w) {
+                    if (!o.g) return;
+                    o.S.push({ x0, y0, x1, y1, t: 0, dur, color: color || '#ffffff', w: w || 2.6, k: 0.34 });
+                }
+                function mote(x, y, cx, cy, color) {
+                    if (!o.g || o.M.length > 120) return;
+                    o.M.push({ x0: x, y0: y, x1: cx, y1: cy, t: 0, dur: 0.3 + rnd() * 0.22, color, w: 1 + rnd() * 1.3, k: 0.2 });
+                }
+                function driftOn() {
+                    if (!o.g || o.drift) return;
+                    o.drift = true;
+                    o.D.length = 0;
+                    for (let i = 0; i < 22; i++) {
+                        o.D.push({ x: rnd() * o.W, y: rnd() * o.H, vx: (rnd() - 0.5) * 6, vy: -(4 + rnd() * 10), s: 1.6 + rnd() * 2.6, ph: rnd() * 6.28, sp: 0.8 + rnd() * 1.6, color: o.pal[(rnd() * o.pal.length) | 0], a: 0.25 + rnd() * 0.4 });
+                    }
+                }
+                const busy = () => !!(o.P.length || o.R.length || o.S.length || o.M.length || o.drift);
+                // een lijn die naar zijn kop toe helderder wordt (vier stukjes, zonder verlopen aan te maken)
+                function trail(g, x0, y0, x1, y1, u, k, w, color) {
+                    const u0 = Math.max(0, u - k);
+                    g.strokeStyle = color;
+                    g.lineCap = 'round';
+                    for (let i = 0; i < 4; i++) {
+                        const a = u0 + (u - u0) * (i / 4), b = u0 + (u - u0) * ((i + 1) / 4);
+                        g.globalAlpha = 0.18 + 0.82 * (i / 3);
+                        g.lineWidth = w * (0.45 + 0.55 * (i / 3));
+                        g.beginPath();
+                        g.moveTo(x0 + (x1 - x0) * a, y0 + (y1 - y0) * a);
+                        g.lineTo(x0 + (x1 - x0) * b, y0 + (y1 - y0) * b);
+                        g.stroke();
+                    }
+                    const s = 10 + w * 3;
+                    g.globalAlpha = 1;
+                    g.drawImage(glow(color), x0 + (x1 - x0) * u - s / 2, y0 + (y1 - y0) * u - s / 2, s, s);
+                }
+                function frame(dt, freeze) {
+                    const g = o.g;
+                    if (!g) return;
+                    if (freeze) dt = 0;
+                    if (!busy()) {
+                        if (o.dirty) { clear(); o.dirty = false; }
+                        return;
+                    }
+                    const onlyDrift = o.drift && !o.P.length && !o.R.length && !o.S.length && !o.M.length;
+                    if (onlyDrift) {                       // alleen rustpunten: halve beeldsnelheid
+                        o.acc += dt;
+                        o.odd = !o.odd;
+                        if (o.odd) return;
+                        dt = o.acc;
+                        o.acc = 0;
+                    }
+                    clear();
+                    o.dirty = true;
+                    g.globalCompositeOperation = 'lighter';
+                    // schokringen
+                    for (let i = o.R.length - 1; i >= 0; i--) {
+                        const r = o.R[i];
+                        r.t += dt;
+                        if (r.t < 0) continue;
+                        const p = r.t / r.dur;
+                        if (p >= 1) { o.R[i] = o.R[o.R.length - 1]; o.R.pop(); continue; }
+                        const e = 1 - Math.pow(1 - p, 4);
+                        const rad = r.r0 + (r.r1 - r.r0) * e;
+                        const al = Math.pow(1 - p, 1.4) * r.a;
+                        g.beginPath();
+                        g.arc(r.x, r.y, rad, 0, 6.2832);
+                        g.strokeStyle = r.color;
+                        g.globalAlpha = al;
+                        g.lineWidth = r.lw * (1 - p * 0.55);
+                        g.stroke();
+                        g.strokeStyle = '#ffffff';
+                        g.globalAlpha = al * 0.6;
+                        g.lineWidth = Math.max(0.8, r.lw * 0.32);
+                        g.stroke();
+                    }
+                    // lichtstrepen van de regels naar de kern
+                    for (let i = o.S.length - 1; i >= 0; i--) {
+                        const s = o.S[i];
+                        s.t += dt;
+                        const p = s.t / s.dur;
+                        if (p >= 1) { o.S[i] = o.S[o.S.length - 1]; o.S.pop(); continue; }
+                        trail(g, s.x0, s.y0, s.x1, s.y1, p * p, s.k, s.w, s.color);
+                    }
+                    // inkomende lichtpuntjes (de opbouw klapt naar binnen)
+                    for (let i = o.M.length - 1; i >= 0; i--) {
+                        const m = o.M[i];
+                        m.t += dt;
+                        const p = m.t / m.dur;
+                        if (p >= 1) { o.M[i] = o.M[o.M.length - 1]; o.M.pop(); continue; }
+                        trail(g, m.x0, m.y0, m.x1, m.y1, Math.pow(p, 2.1), m.k, m.w, m.color);
+                    }
+                    // deeltjes
+                    const dpr = o.dpr;
+                    for (let i = o.P.length - 1; i >= 0; i--) {
+                        const p = o.P[i];
+                        p.life -= dt;
+                        if (p.life <= 0) { o.P[i] = o.P[o.P.length - 1]; o.P.pop(); continue; }
+                        const k = Math.exp(-p.drag * dt);
+                        p.vx *= k; p.vy = p.vy * k + p.g * dt;
+                        p.x += p.vx * dt; p.y += p.vy * dt;
+                        p.rot += p.vr * dt;
+                        const a = Math.min(1, p.life / (p.max * 0.45));
+                        g.globalAlpha = a;
+                        if (p.kind === 0) {
+                            const s = p.size * 2.8;
+                            g.drawImage(glow(p.color), p.x - s / 2, p.y - s / 2, s, s);
+                        } else if (p.kind === 3) {
+                            g.strokeStyle = p.color;
+                            g.lineCap = 'round';
+                            g.lineWidth = Math.max(1.2, p.size * 0.42);
+                            g.beginPath();
+                            g.moveTo(p.x, p.y);
+                            g.lineTo(p.x - p.vx * 0.055, p.y - p.vy * 0.055);
+                            g.stroke();
+                        } else {
+                            const c = Math.cos(p.rot) * dpr, s = Math.sin(p.rot) * dpr;
+                            g.setTransform(c, s, -s, c, p.x * dpr, p.y * dpr);
+                            g.fillStyle = p.color;
+                            const h = p.size * 0.5;
+                            if (p.kind === 1) {
+                                g.fillRect(-h, -h, p.size, p.size);
+                                g.globalAlpha = a * 0.3;
+                                g.fillRect(-p.size, -p.size, p.size * 2, p.size * 2);
+                            } else {
+                                g.beginPath();
+                                g.moveTo(0, -p.size * 0.75);
+                                g.lineTo(p.size * 0.65, p.size * 0.5);
+                                g.lineTo(-p.size * 0.65, p.size * 0.5);
+                                g.closePath();
+                                g.fill();
+                            }
+                            g.setTransform(dpr, 0, 0, dpr, 0, 0);
+                        }
+                    }
+                    // rustpunten: zacht zwevend en flonkerend
+                    if (o.drift) {
+                        for (let i = 0; i < o.D.length; i++) {
+                            const d = o.D[i];
+                            d.x += d.vx * dt; d.y += d.vy * dt; d.ph += d.sp * dt;
+                            if (d.y < -8) { d.y = o.H + 8; d.x = rnd() * o.W; }
+                            if (d.x < -8) d.x = o.W + 8; else if (d.x > o.W + 8) d.x = -8;
+                            g.globalAlpha = d.a * (0.55 + 0.45 * Math.sin(d.ph));
+                            const s = d.s * 6;
+                            g.drawImage(glow(d.color), d.x - s / 2, d.y - s / 2, s, s);
+                        }
+                    }
+                    g.globalAlpha = 1;
+                    g.globalCompositeOperation = 'source-over';
+                }
+                return { setup, reset, burst, ring, streak, mote, driftOn, frame, busy };
+            })();
+
+            function vxStop() {
+                const d = vx.dir;
+                vx.dir = null;
+                if (vx.raf) { cancelAnimationFrame(vx.raf); vx.raf = 0; }
+                if (d && d.audio) { try { d.audio.dispose(); } catch (e) {} }
+                fx.frozen = false;
+                document.body.classList.remove('vx-hitstop');
+                if (els.vxBreak) {
+                    els.vxBreak.classList.remove('on', 'calm', 'dim', 'rel');
+                    try { els.vxBreak.getAnimations({ subtree: true }).forEach((a) => a.cancel()); } catch (e) {}
+                }
+                try { els.appShell.getAnimations().forEach((a) => { if (a.animationName === undefined) a.cancel(); }); } catch (e) {}
+                els.appShell.style.transform = '';
+                els.appShell.style.transformOrigin = '';
+                try { els.victoryStage.getAnimations({ subtree: true }).forEach((a) => a.cancel()); } catch (e) {}
+                vxUnpre();
+                vxfx.reset();
+            }
+
+            function clearVictoryTimers() {
+                vxStop();
+                audio.stopAllScheduled();
+            }
+
+            /* ---------- de momenten ---------- */
+            function vxBreakStart(d) {
+                // stilstand (hitstop): het speelscherm bevriest op het laatste beeld
+                fx.frozen = true;
+                document.body.classList.add('vx-hitstop');
+                els.vxBreak.classList.add('on');
+                if (vxCalm()) {
+                    els.vxBreak.classList.add('calm');
+                    void els.vxBreak.offsetWidth;
+                    els.vxBreak.classList.add('dim');
+                } else {
+                    els.appShell.style.transformOrigin = '50% 38%';
+                    els.appShell.style.transform = 'scale(1.018)';       // de klap duwt het beeld een tikje naar voren
+                }
+            }
+
+            function vxBreakRun(d) {
+                fx.frozen = false;
+                document.body.classList.remove('vx-hitstop');
+                fx.clear();
+                if (vxCalm()) return;
+                const br = els.vxBreak;
+                const ms = Math.max(120, (d.plan.tSwitch - Math.max(d.plan.hitstop, d.eNow)) * 1000);
+                els.appShell.style.transform = '';
+                // het beeld klapt dicht tot een lichtstreep, de streep krimpt tot een punt
+                vxAnim(els.appShell, [{ transform: 'scale(1.018, 1.018)' }, { transform: 'scale(1, 0.006)' }], { duration: ms * 0.8, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)', fill: 'forwards' });
+                vxAnim(br.querySelector('.bk-dark'), [{ opacity: 0 }, { opacity: 1 }], { duration: ms * 0.86, easing: 'ease-in', fill: 'forwards' });
+                vxAnim(br.querySelector('.bk-line'), [
+                    { opacity: 0, transform: 'scaleX(0)' },
+                    { opacity: 1, transform: 'scaleX(1)', offset: 0.5 },
+                    { opacity: 1, transform: 'scaleX(0.04)' }
+                ], { duration: ms * 0.5, delay: ms * 0.5, easing: 'cubic-bezier(0.4, 0, 0.7, 1)', fill: 'both' });
+            }
+
+            function vxBreakEnd(d) {
+                els.vxBreak.classList.remove('on', 'calm', 'dim', 'rel');
+                try { els.vxBreak.getAnimations({ subtree: true }).forEach((a) => a.cancel()); } catch (e) {}
+            }
+
+            // De indeling past zichzelf aan het scherm aan. Volgorde van krimpen: eerst de rijen (tot 28 px), dan de cirkel
+            // (tot een vloer), dan de rijen nog iets verder (tot 22 px) en pas als laatste twee kolommen. Zo blijft de cirkel
+            // het grootste element en past alles, ook bij grotere letters of een kleiner scherm.
+            function vxFit(d) {
+                const stage = d.stage;
+                const num = (v) => parseFloat(v) || 0;
+                const cs = getComputedStyle(stage);
+                const q = (sel) => stage.querySelector(sel);
+                const midGap = num(getComputedStyle(q('.vx-mid')).rowGap);
+                const inner = stage.clientHeight - num(cs.paddingTop) - num(cs.paddingBottom);
+                const fixed = q('.vx-head').offsetHeight + q('.vx-foot').offsetHeight + q('#victory-stars').offsetHeight + d.lvl.offsetHeight + 2 * midGap + 3 * num(cs.rowGap);
+                const room = inner - fixed;
+                const rg = num(cs.getPropertyValue('--rg')) || 3;
+                const coreMax = Math.min(236, stage.clientWidth * 0.56);
+                const coreGoal = Math.min(coreMax, Math.max(104, inner * 0.3));
+                const coreFloor = Math.min(coreGoal, 140);
+                const split = (nr) => {
+                    let rh = vxClamp((room - coreGoal) / nr - rg, 28, 46);
+                    let core = room - nr * (rh + rg);
+                    if (core < coreFloor) {
+                        rh = vxClamp((room - coreFloor) / nr - rg, 22, 28);
+                        core = room - nr * (rh + rg);
+                    }
+                    return { rh, core };
+                };
+                let cols = 1;
+                let f = split(d.n);
+                if (f.core < coreFloor && d.n >= 5) {
+                    cols = 2;
+                    f = split(Math.ceil(d.n / 2));
+                }
+                const nr = Math.ceil(d.n / cols);
+                const core = vxClamp(f.core, 84, coreMax);
+                stage.style.setProperty('--cols', String(cols));
+                stage.style.setProperty('--nr', String(nr));
+                stage.style.setProperty('--rh', `${f.rh.toFixed(1)}px`);
+                stage.style.setProperty('--core', `${core.toFixed(1)}px`);
+                stage.classList.toggle('vx-tight', f.rh < 36);
+                stage.classList.toggle('vx-2col', cols === 2);
+            }
+
+            // maten opnemen, één keer, voordat er iets beweegt. Via offsets: die laten een schaalanimatie van het scherm eromheen buiten beschouwing.
+            function vxMeasure(d) {
+                const stage = d.stage;
+                d.W = stage.clientWidth;
+                d.H = stage.clientHeight;
+                const pos = (el, dx, dy) => {
+                    let x = el.offsetWidth / 2, y = el.offsetHeight / 2, e = el;
+                    while (e && e !== stage) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+                    return { x: x + (dx || 0), y: y + (dy || 0) };
+                };
+                const c = pos(d.core);
+                d.cx = c.x;
+                d.cy = c.y;
+                d.coreR = d.core.offsetWidth / 2;
+                d.rowPos = d.rowEls.map((row) => pos(row.querySelector('.vx-val')));
+                d.iconPos = d.rowEls.map((row) => pos(row.querySelector('.vx-ico')));
+                d.starPos = d.starEls.map((st) => pos(st));
+                d.lvlPos = pos(d.lvl);
+                d.kickPos = pos(d.kicker);
+                d.packsPos = pos(d.packsBtn);
+                stage.style.setProperty('--cx', `${d.cx}px`);
+                stage.style.setProperty('--cy', `${d.cy}px`);
+            }
+
+            // Het overzicht alvast onzichtbaar opbouwen en opmeten, terwijl het speelscherm nog stilstaat of dichtklapt.
+            // Het zware indelingswerk valt zo in de stilstand en niet op het moment van onthullen.
+            function vxPrefit(d) {
+                const sec = screens.victory;
+                const shell = els.appShell;
+                const cs = getComputedStyle(shell);
+                const pl = parseFloat(cs.paddingLeft) || 0, pt = parseFloat(cs.paddingTop) || 0;
+                const pr = parseFloat(cs.paddingRight) || 0, pb = parseFloat(cs.paddingBottom) || 0;
+                sec.style.left = `${pl}px`;
+                sec.style.top = `${pt}px`;
+                sec.style.width = `${shell.clientWidth - pl - pr}px`;
+                sec.style.height = `${shell.clientHeight - pt - pb}px`;
+                sec.classList.add('vx-pre');
+                d.pre = true;
+                vxFit(d);
+            }
+
+            function vxPremeasure(d) {
+                if (!d.pre || d.measured) return;
+                vxMeasure(d);
+                vxfx.setup(document.getElementById('vx-canvas'), d.W, d.H, VX_PAL[d.plan.level]);
+                d.measured = true;
+            }
+
+            function vxUnpre() {
+                const sec = screens.victory;
+                if (!sec || !sec.classList.contains('vx-pre')) return;
+                sec.classList.remove('vx-pre');
+                sec.style.left = sec.style.top = sec.style.width = sec.style.height = '';
+            }
+
+            function vxAnchor(d) {
+                const { stage, plan } = d;
+                const br = els.vxBreak;
+                vxUnpre();
+                showScreen('victory');
+                if (!d.measured) {                         // normaal al gedaan in de stilstand; dit is de vangnetroute
+                    vxFit(d);
+                    vxMeasure(d);
+                    vxfx.setup(document.getElementById('vx-canvas'), d.W, d.H, VX_PAL[plan.level]);
+                    d.measured = true;
+                }
+                d.anchored = true;
+                br.classList.add('rel');                   // de overlay laat tikken door: overslaan kan vanaf een halve seconde
+                // het podium klikt vast met een kleine overshoot, de titel slaat erin
+                stage.classList.add('vx-go');
+                vxAnim(stage, [
+                    { transform: 'scale(0.93)', opacity: 0 },
+                    { transform: 'scale(1.018)', opacity: 1, offset: 0.55 },
+                    { transform: 'scale(1)', opacity: 1 }
+                ], { duration: 300, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)', fill: 'backwards' });
+                vxAnim(d.heading, [
+                    { transform: 'scale(1.55)', opacity: 0 },
+                    { transform: 'scale(0.94)', opacity: 1, offset: 0.55 },
+                    { transform: 'scale(1)', opacity: 1 }
+                ], { duration: 440, delay: 40, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)', fill: 'backwards' });
+                d.core.classList.add('on');
+                ['.vx-l1', '.vx-l2', '.vx-l3', '.vx-disc'].forEach((sel, i) => {
+                    vxAnim(d.core.querySelector(sel), [{ opacity: 0 }, { opacity: 1 }], { duration: 380, delay: 60 + i * 45, easing: 'ease-out', fill: 'backwards' });
                 });
-                document.getElementById('loot-total-num').textContent = '0';
-                // Veel regels: compacter weergeven zodat alles op het scherm past
-                document.getElementById('loot-panel').classList.toggle('dense', rs.rows.length >= 7);
-                els.victoryStage.classList.toggle('dense-rows', rs.rows.length >= 8);
-                return Array.from(host.children);
+                vxAnim(d.core.querySelector('.vx-l1'), [{ transform: 'scale(0.6)' }, { transform: 'scale(1.07)', offset: 0.62 }, { transform: 'scale(1)' }], { duration: 440, delay: 60, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)', fill: 'backwards' });
+                const spin = (el, ms, dir) => vxAnim(el, [{ transform: 'rotate(0deg)' }, { transform: `rotate(${dir * 360}deg)` }], { duration: ms, iterations: Infinity });
+                d.spin = [spin(d.core.querySelector('.vx-l2'), 16000, 1), spin(d.core.querySelector('.vx-l3'), 42000, -1)].filter(Boolean);
+                // het donker gaat open vanuit een lichtpunt
+                vxFlash(0.2, 180);
+                vxfx.ring(d.cx, d.cy, d.coreR * 1.5, 0.55, { lw: 2.4, color: VX_PAL[plan.level][2], alpha: 0.75 });
+                if (vxCalm()) {
+                    br.classList.remove('dim');
+                } else {
+                    els.appShell.getAnimations().forEach((a) => { if (a.animationName === undefined) a.cancel(); });
+                    els.appShell.style.transform = '';
+                    els.appShell.style.transformOrigin = '';
+                    vxAnim(br.querySelector('.bk-dot'), [{ opacity: 1, transform: 'scale(0.35)' }, { opacity: 0, transform: 'scale(2.7)' }], { duration: 360, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)', fill: 'forwards' });
+                    vxAnim(br.querySelector('.bk-dark'), [{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out', fill: 'forwards' });
+                    vxAnim(br.querySelector('.bk-line'), [{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards' });
+                }
+            }
+
+            function vxSkipReady(d) {
+                d.stage.classList.add('vx-skippable');
+            }
+
+            function vxBuildStart(d) {
+                d.spin.forEach((a) => { a.playbackRate = 1.8; });
+                vxAnim(d.rays, [{ opacity: 0, transform: 'scale(0.6)' }, { opacity: 0.18 * VX_LV[d.plan.level].raysOp + 0.06, transform: 'scale(1)' }], { duration: 900, easing: 'ease-out', fill: 'forwards' });
+            }
+
+            function vxRowIn(d, i) {
+                const row = d.rowEls[i];
+                const r = d.plan.rows[i];
+                row.classList.add('in');
+                vxAnim(row, [
+                    { transform: 'translateX(-20px) scale(0.97)', opacity: 0 },
+                    { transform: 'translateX(2px) scale(1)', opacity: 1, offset: 0.6 },
+                    { transform: 'none', opacity: 1 }
+                ], { duration: 240, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)', fill: 'backwards' });
+                vxAnim(row.querySelector('.hl'), [{ opacity: 0.55 }, { opacity: 0 }], { duration: 420, easing: 'ease-out' });
+                vxAnim(row.querySelector('.vx-ico'), [{ transform: 'scale(0.4) rotate(-20deg)' }, { transform: 'scale(1.18) rotate(4deg)', offset: 0.6 }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)', fill: 'backwards' });
+                d.rolls.push({ i, t0: r.t, t1: r.lock, v: Math.abs(d.rowsData[i].value), f: d.fracs[i], el: row.querySelector('.n'), bar: row.querySelector('.bar i'), last: -1 });
+                // een lichtstreep van de waarde naar de kern
+                if (vxParts()) {
+                    const p = d.rowPos[i];
+                    vxfx.streak(p.x, p.y, d.cx, d.cy, 0.22, VX_PAL[d.plan.level][i % 2 ? 2 : 1], 2.4 + 0.8 * (i / Math.max(1, d.n - 1)));
+                }
+            }
+
+            function vxRowLock(d, i) {
+                const row = d.rowEls[i];
+                d.rolls = d.rolls.filter((r) => r.i !== i);
+                row.querySelector('.n').textContent = fmtN(Math.abs(d.rowsData[i].value));
+                row.querySelector('.bar i').style.transform = `translateX(${(d.fracs[i] - 1) * 100}%)`;
+                row.classList.add('lock');
+                // de cijfers klikken vast: een kleine duw
+                vxAnim(row.querySelector('.vx-val'), [{ transform: 'scale(1)' }, { transform: 'scale(1.22)', offset: 0.35 }, { transform: 'scale(1)' }], { duration: 230, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
+            }
+
+            function vxCorePulse(d, amp) {
+                vxAnim(d.core, [{ transform: 'scale(1)' }, { transform: `scale(${1 + amp})`, offset: 0.3 }, { transform: 'scale(1)' }], { duration: 140, easing: 'ease-out' });
+            }
+
+            function vxChargeStart(d) {
+                d.stage.classList.add('vx-charge');
+                d.charging = true;
+                d.spin.forEach((a) => { a.playbackRate = 5; });
+            }
+
+            function vxHitch(d) {
+                d.charging = false;
+                if (d.plan.hitch > 0) {
+                    // een adempauze: alles houdt even stil
+                    d.stage.classList.add('vx-hitch');
+                    d.freeze = true;
+                    d.spin.forEach((a) => { a.playbackRate = 0; });
+                    d.core.style.transform = '';
+                }
+            }
+
+            function vxSetTotal(d, v) {
+                if (d.totShown !== v) { d.totShown = v; d.totEl.textContent = fmtN(v); }
+            }
+
+            function vxClimax(d) {
+                const { stage, plan, rs } = d;
+                const L = plan.level;
+                const cfg = VX_LV[L];
+                const pal = VX_PAL[L];
+                d.charging = false;
+                d.freeze = false;
+                d.hit = true;
+                stage.classList.remove('vx-charge', 'vx-hitch');
+                stage.classList.add('vx-hit');
+                d.core.style.transform = '';
+                d.spin.forEach((a) => { a.playbackRate = 1.5; });
+                vxSetTotal(d, d.total);
+                d.totBox.classList.add('final');
+                d.arc.setAttribute('stroke-dasharray', '100 100');
+                d.arcG.setAttribute('stroke-dasharray', '100 100');
+                d.dot.style.opacity = '0';
+                // de klap: flits, trilling, het getal slaat vast met overshoot, de kern stoot uit
+                vxFlash(cfg.flash, cfg.flashMs);
+                vxShake(cfg.shake, cfg.shakeMs);
+                vxAnim(d.totBox, [{ transform: 'scale(0.72)' }, { transform: 'scale(1.16)', offset: 0.4 }, { transform: 'scale(0.98)', offset: 0.72 }, { transform: 'scale(1)' }], { duration: 380, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
+                vxAnim(d.core, [{ transform: 'scale(1)' }, { transform: `scale(${1 + 0.05 * L})`, offset: 0.22 }, { transform: 'scale(1)' }], { duration: 420, easing: 'ease-out' });
+                vxAnim(d.heading, [{ transform: 'scale(1)' }, { transform: 'scale(1.07)', offset: 0.3 }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-out' });
+                vxAnim(d.core.querySelector('.vx-l1'), [{ transform: 'scale(0.9)' }, { transform: 'scale(1.1)', offset: 0.3 }, { transform: 'scale(1)' }], { duration: 480, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
+                // licht: gloed uit de kern, stralen, het hexraster licht op
+                vxAnim(d.bloom, [
+                    { opacity: 0, transform: 'scale(0.3)' },
+                    { opacity: 1, transform: 'scale(1)', offset: 0.16 },
+                    { opacity: 0.4, transform: 'scale(1.45)', offset: 0.55 },
+                    { opacity: 0.26, transform: 'scale(1.65)' }
+                ], { duration: 1000 + L * 300, easing: 'ease-out', fill: 'forwards' });
+                vxAnim(d.rays, [
+                    { opacity: 0.18, transform: 'scale(0.55)' },
+                    { opacity: cfg.raysOp, transform: 'scale(1)', offset: 0.18 },
+                    { opacity: 0.12 + 0.12 * cfg.raysOp, transform: 'scale(1.2)' }
+                ], { duration: 1400 + L * 600, easing: 'ease-out', fill: 'forwards' });
+                d.raysSpin = vxAnim(d.rays, [{ rotate: '0deg' }, { rotate: '360deg' }], { duration: 120000, iterations: Infinity });
+                vxAnim(d.hexI, [{ opacity: 0.8 }, { opacity: 0.2 }], { duration: 800 + L * 200, easing: 'ease-out' });
+                // schokringen en deeltjes
+                if (vxParts()) {
+                    vxfx.ring(d.cx, d.cy, d.coreR * 1.9, 0.55, { lw: 5, color: '#ffffff', alpha: 1 });
+                    if (L >= 2) vxfx.ring(d.cx, d.cy, d.coreR * 2.7, 0.72, { lw: 3.6, color: pal[3], delay: 0.09, alpha: 0.9 });
+                    if (L >= 3) vxfx.ring(d.cx, d.cy, d.coreR * 3.6, 0.9, { lw: 3, color: pal[2], delay: 0.18, alpha: 0.85 });
+                    vxfx.burst(d.cx, d.cy, Math.round(cfg.parts * vxQ(d)), { speed: 360 + L * 70, size: 5.5, life: 1 + 0.25 * L, drag: 2.2 });
+                }
+                buzz(cfg.buzz);
+            }
+
+            function vxEcho(d) {
+                // niveau 3: een echo-slag vlak na de klimax
+                const L = d.plan.level;
+                vxFlash(0.32, 100);
+                vxShake(2.4, 80);
+                if (vxParts()) {
+                    vxfx.ring(d.cx, d.cy, d.coreR * 2.2, 0.6, { lw: 3, color: VX_PAL[L][1], alpha: 0.8 });
+                    vxfx.burst(d.cx, d.cy, Math.round(60 * vxQ(d)), { speed: 300, size: 4.5, life: 1.2, drag: 2.4 });
+                }
+            }
+
+            function vxRecord(d) {
+                d.kicker.classList.add('on');
+                vxAnim(d.kicker, [{ transform: 'scale(2.1)', opacity: 0 }, { transform: 'scale(0.92)', opacity: 1, offset: 0.55 }, { transform: 'scale(1)', opacity: 1 }], { duration: 360, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
+                vxFlash(0.2, 110);
+                if (vxParts()) {
+                    vxfx.ring(d.kickPos.x, d.kickPos.y, 90, 0.5, { lw: 2.6, color: VX_PAL[d.plan.level][2], alpha: 0.85 });
+                    vxfx.burst(d.kickPos.x, d.kickPos.y, 26, { speed: 240, size: 4, life: 0.9, drag: 2.8 });
+                }
+                buzz([25, 50, 25]);
+            }
+
+            function vxStar(d, k) {
+                const el = d.starEls[k];
+                el.classList.add('on');
+                vxAnim(el, [
+                    { transform: 'scale(0.1) rotate(-50deg)', opacity: 0 },
+                    { transform: 'scale(1.5) rotate(8deg)', opacity: 1, offset: 0.55 },
+                    { transform: 'scale(0.94) rotate(0deg)', offset: 0.78 },
+                    { transform: 'scale(1)', opacity: 1 }
+                ], { duration: 500, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
+                const p = d.starPos[k];
+                if (vxParts()) {
+                    vxfx.ring(p.x, p.y, 46 + (k === 2 ? 30 : 0), 0.5, { lw: 2.6, color: '#fde047', alpha: 0.9 });
+                    vxfx.burst(p.x, p.y, 12 + k * 6 + (k === 2 ? 14 : 0), { speed: 200, size: 4, life: 0.85, drag: 3 });
+                }
+                if (k === 2) { vxShake(2.4, 90); vxFlash(0.22, 100); buzz([20, 30, 20]); } else buzz(15);
+            }
+
+            function vxNewStar(d, j) {
+                const i = d.nsRows[j];
+                if (i === undefined) return;
+                const row = d.rowEls[i];
+                row.classList.add('glow');
+                vxAnim(row.querySelector('.hl'), [{ opacity: 0 }, { opacity: 0.8 }, { opacity: 0 }], { duration: 520, easing: 'ease-out' });
+                vxAnim(row.querySelector('.vx-ico'), [{ transform: 'scale(1)' }, { transform: 'scale(1.5) rotate(10deg)', offset: 0.4 }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
+                if (vxParts()) {
+                    const p = d.iconPos[i];
+                    vxfx.ring(p.x, p.y, 34, 0.45, { lw: 2.2, color: '#fde047', alpha: 0.9 });
+                    vxfx.burst(p.x, p.y, 10, { speed: 150, size: 3.6, life: 0.7, drag: 3 });
+                }
+                buzz(12);
+            }
+
+            function vxButtons(d) {
+                d.btns.classList.add('show');
+                vxAnim(d.btns, [{ transform: 'translateY(16px)', opacity: 0 }, { transform: 'translateY(-2px)', opacity: 1, offset: 0.7 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)', fill: 'backwards' });
+            }
+
+            function vxRest(d) {
+                d.stage.classList.add('vx-rest');
+                if (vxParts()) vxfx.driftOn();
+            }
+
+            function vxLevelStart(d) {
+                d.lvl.classList.add('show');
+                d.lvAnim = true;
+            }
+
+            function vxLevelUp(d) {
+                const rs = d.rs;
+                d.lvlText.textContent = `LVL ${rs.levelAfter}`;
+                vxAnim(d.lvlText, [{ transform: 'scale(1)' }, { transform: 'scale(1.7)', offset: 0.35 }, { transform: 'scale(1)' }], { duration: 480, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
+                vxAnim(d.lvlUp, [
+                    { opacity: 0, transform: 'scale(1.8)' },
+                    { opacity: 1, transform: 'scale(1)', offset: 0.2 },
+                    { opacity: 1, transform: 'scale(1)', offset: 0.75 },
+                    { opacity: 0, transform: 'translateY(-6px)' }
+                ], { duration: 1500, easing: 'ease-out' });
+                vxFlash(0.22, 110);
+                vxShake(1.8, 80);
+                if (vxParts()) {
+                    vxfx.ring(d.lvlPos.x, d.lvlPos.y, 120, 0.6, { lw: 3, color: VX_PAL[d.plan.level][2], alpha: 0.9 });
+                    vxfx.burst(d.lvlPos.x, d.lvlPos.y, 40, { speed: 280, size: 4.4, life: 1, drag: 2.5 });
+                }
+                buzz([20, 40, 20, 40, 60]);
+            }
+
+            function vxPacks(d) {
+                const b = d.packsBtn;
+                b.classList.remove('vx-off');
+                vxAnim(b, [{ transform: 'scale(0.5)', opacity: 0 }, { transform: 'scale(1.14)', opacity: 1, offset: 0.6 }, { transform: 'scale(1)', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)', fill: 'backwards' });
+                audio.playBoostPing();
+                if (vxParts()) {
+                    vxfx.ring(d.packsPos.x, d.packsPos.y, 80, 0.5, { lw: 2.4, color: '#f0abfc', alpha: 0.85 });
+                    vxfx.burst(d.packsPos.x, d.packsPos.y, 16, { speed: 200, size: 3.8, life: 0.8, drag: 3 });
+                }
+                buzz(15);
+            }
+
+            function vxFinish(d) {
+                d.finished = true;
+                d.stage.classList.add('vx-done');
+                const rs = d.rs;
+                const sr = document.getElementById('vx-sr');
+                if (sr) sr.textContent = `Ronde klaar. Totaal ${fmtN(rs.total)} XP en ${rs.stars} ${rs.stars === 1 ? 'ster' : 'sterren'}.`;
+            }
+
+            /** Alles meteen op de eindstand zetten (overslaan) */
+            function vxApplyFinal(d) {
+                const { rs, stage } = d;
+                d.skipped = true;
+                d.hit = true;
+                d.charging = false;
+                d.freeze = false;
+                d.rolls = [];
+                d.ei = d.events.length;
+                stage.classList.remove('vx-charge', 'vx-hitch');
+                stage.classList.add('vx-go', 'vx-hit', 'vx-rest', 'vx-done', 'vx-skippable');
+                d.core.classList.add('on');
+                d.core.style.transform = '';
+                d.rowEls.forEach((row, i) => {
+                    row.classList.add('in', 'lock');
+                    row.querySelector('.n').textContent = fmtN(Math.abs(d.rowsData[i].value));
+                    row.querySelector('.bar i').style.transform = `translateX(${(d.fracs[i] - 1) * 100}%)`;
+                });
+                d.nsRows.forEach((i) => d.rowEls[i].classList.add('glow'));
+                vxSetTotal(d, d.total);
+                d.totBox.classList.add('final');
+                d.arc.setAttribute('stroke-dasharray', '100 100');
+                d.arcG.setAttribute('stroke-dasharray', '100 100');
+                d.dot.style.opacity = '0';
+                d.starEls.forEach((el, k) => el.classList.toggle('on', k < rs.stars));
+                if (d.recordText) d.kicker.classList.add('on');
+                d.lvl.classList.add('show');
+                d.lvlText.textContent = `LVL ${rs.levelAfter}`;
+                d.lvFill.style.transform = `translateX(${(d.fA - 1) * 100}%)`;
+                d.lvAnim = false;
+                if (rs.newPacks) d.packsBtn.classList.remove('vx-off');
+                d.btns.classList.add('show');
+                // lopende korte animaties meteen laten eindigen (de draaiende ringen blijven draaien)
+                try {
+                    stage.getAnimations({ subtree: true }).forEach((a) => {
+                        const it = a.effect && a.effect.getTiming ? a.effect.getTiming().iterations : 1;
+                        if (it !== Infinity) { try { a.finish(); } catch (e) {} }
+                    });
+                } catch (e) {}
+                if (d.spin) d.spin.forEach((a) => { a.playbackRate = 1; });
+                if (!d.raysSpin) {
+                    // overgeslagen voor de klimax: gloed en stralen staan meteen in hun rustige eindstand
+                    d.bloom.style.opacity = '0.26';
+                    d.bloom.style.transform = 'scale(1.65)';
+                    d.rays.style.opacity = String(0.12 + 0.12 * VX_LV[d.plan.level].raysOp);
+                    d.rays.style.transform = 'scale(1.2)';
+                    d.raysSpin = vxAnim(d.rays, [{ rotate: '0deg' }, { rotate: '360deg' }], { duration: 120000, iterations: Infinity });
+                }
+                if (vxParts()) vxfx.driftOn();
+                vxFinish(d);
+                vxBreakEnd(d);
+                els.appShell.style.transform = '';
+                els.appShell.style.transformOrigin = '';
+                document.body.classList.remove('vx-hitstop');
+                fx.frozen = false;
+            }
+
+            function vxSkip(d) {
+                if (!d || d.skipped || d.finished || !d.anchored || d.eNow < d.plan.tSkip) return;
+                if (d.audio) d.audio.skip();
+                vxApplyFinal(d);
+                vxFlash(0.3, 100);
+                vxShake(1.8, 70);
+                if (vxParts()) {
+                    vxfx.ring(d.cx, d.cy, d.coreR * 1.8, 0.5, { lw: 4, color: '#ffffff', alpha: 0.9 });
+                    vxfx.burst(d.cx, d.cy, 40, { speed: 280, size: 4.5, life: 0.9, drag: 2.6 });
+                }
+                buzz(20);
+            }
+
+            /** Per frame: dingen die doorlopend meebewegen met de klok */
+            function vxContinuous(d, e, dt) {
+                const P = d.plan;
+                if (!d.anchored) return;
+                // rollende getallen per regel (vertragen als een telwerk dat vastklikt)
+                for (let k = 0; k < d.rolls.length; k++) {
+                    const r = d.rolls[k];
+                    const p = vxClamp((e - r.t0) / (r.t1 - r.t0), 0, 0.999);
+                    const v = Math.round(r.v * vxOutCubic(p));
+                    if (v !== r.last) { r.last = v; r.el.textContent = fmtN(v); }
+                    r.bar.style.transform = `translateX(${(r.f * vxOutBack(p) - 1) * 100}%)`;
+                }
+                if (!d.hit) {
+                    // totaal en boog versnellen samen naar de klimax; het laatste stukje valt pas bij de klap
+                    const q = vxClamp((e - P.tRows) / Math.max(0.2, P.tHitch - P.tRows), 0, 1);
+                    if (e >= P.tRows) {
+                        vxSetTotal(d, Math.floor(d.total * 0.94 * Math.pow(q, 1.8)));
+                        d.arc.setAttribute('stroke-dasharray', `${(q * 100).toFixed(2)} 100`);
+                        d.arcG.setAttribute('stroke-dasharray', `${(q * 100).toFixed(2)} 100`);
+                        const ang = -Math.PI / 2 + q * 6.2832;
+                        d.dot.setAttribute('cx', (94 * Math.cos(ang)).toFixed(2));
+                        d.dot.setAttribute('cy', (94 * Math.sin(ang)).toFixed(2));
+                        d.dot.style.opacity = q > 0.01 && q < 0.999 ? '1' : '0';
+                    }
+                    if (d.charging) {
+                        const u = vxClamp((e - P.tCharge) / P.charge, 0, 1);
+                        if (vxParts() && dt > 0) {
+                            d.moteAcc += (26 + 270 * u * u) * vxQ(d) * dt;
+                            while (d.moteAcc >= 1) {
+                                d.moteAcc -= 1;
+                                const a = Math.random() * 6.2832;
+                                const R = Math.max(d.W, d.H) * (0.45 + Math.random() * 0.3);
+                                vxfx.mote(d.cx + Math.cos(a) * R, d.cy + Math.sin(a) * R * 0.9, d.cx, d.cy, VX_PAL[P.level][1 + (Math.random() * 3 | 0)]);
+                            }
+                        }
+                        if (!vxCalm()) {
+                            const amp = 0.3 + 1.8 * u;
+                            d.core.style.transform = `translate(${(Math.random() - 0.5) * amp}px, ${(Math.random() - 0.5) * amp}px) scale(${1 - 0.05 * u})`;
+                        }
+                    }
+                }
+                // niveaubalk: van de stand van voor de ronde naar de stand erna (bij een niveaustijging via vol)
+                if (d.lvAnim) {
+                    let f;
+                    if (!P.levelUp) {
+                        const p = vxClamp((e - P.tLevel) / (P.tLevelEnd - P.tLevel), 0, 1);
+                        f = d.fB + (d.fA - d.fB) * vxOutCubic(p);
+                    } else if (e < P.tLevelUp) {
+                        const p = vxClamp((e - P.tLevel) / (P.tLevelUp - P.tLevel), 0, 1);
+                        f = d.fB + (1 - d.fB) * p * p;
+                    } else {
+                        const p = vxClamp((e - P.tLevelUp) / (P.tLevelEnd - P.tLevelUp), 0, 1);
+                        f = d.fA * vxOutCubic(p);
+                    }
+                    d.lvFill.style.transform = `translateX(${(f - 1) * 100}%)`;
+                }
+            }
+
+            function vxFrame(now) {
+                const d = vx.dir;
+                if (!d) { vx.raf = 0; return; }
+                vx.raf = requestAnimationFrame(vxFrame);
+                let e;
+                if (d.t0 != null) {
+                    e = audio.vxElapsed(d.t0);
+                } else {
+                    d.tNow += vxClamp((now - d.lastNow) / 1000, 0, 0.05);
+                    d.lastNow = now;
+                    e = d.tNow;
+                }
+                if (!(e === e)) e = d.eNow;
+                const dt = vxClamp(e - d.eNow, 0, 0.05);
+                d.eNow = e;
+                if (d.rawLast && d.anchored && !d.hit) {      // gemeten beeldtempo: bij een trage telefoon minder deeltjes (de klap zelf blijft staan)
+                    const raw = now - d.rawLast;
+                    if (raw < 250) d.ema = d.ema ? d.ema * 0.92 + raw * 0.08 : raw;
+                }
+                d.rawLast = now;
+                const eV = e + 0.012;                         // één beeldframe vooruit: dan valt het beeld samen met wat je hoort
+                while (d.ei < d.events.length && d.events[d.ei].t <= eV) {
+                    const ev = d.events[d.ei++];
+                    try { ev.fn(d); } catch (err) { /* een mislukt moment mag de rest niet tegenhouden */ }
+                }
+                try { vxContinuous(d, e, dt); } catch (err) {}
+                vxfx.frame(dt, d.freeze);
+                if (d.finished && !vxfx.busy()) { cancelAnimationFrame(vx.raf); vx.raf = 0; }
             }
 
             function startVictorySequence() {
                 clearVictoryTimers();
                 fx.clear();
-                state.victoryDone = false;
-                state.tallyDone = false;
-                state.tallyToken = (state.tallyToken || 0) + 1;
-                const token = state.tallyToken;
-
                 const rs = state.roundSummary;
-                const isPerfect = rs.perfect;
-                const tier = isPerfect ? 2 : (state.score >= 16 ? 1 : 0);
-                const panel = document.getElementById('loot-panel');
-                const totalEl = document.getElementById('loot-total-num');
-                const totalBox = document.getElementById('loot-total-val');
-                const rowEls = buildLootRows(rs);
-                const n = rowEls.length;
-                const S = 4 + 2 * n;
-                const slamBeat = S + 4;
-                const starEls = Array.from(document.querySelectorAll('#victory-stars .vstar'));
-                const levelLine = document.getElementById('level-line');
-                const levelFill = document.getElementById('level-fill');
-                const levelText = document.getElementById('level-text');
-                const beams = [els.beamLeft2, els.beamLeft1, els.beamCenter, els.beamRight1, els.beamRight2];
+                const stage = els.victoryStage;
+                const rowsData = rs.rows;
+                const n = rowsData.length;
+                const recordText = rs.newRecord ? 'Nieuw XP-record' : (rs.faster ? 'Sneller dan vorige keer' : '');
+                const levelUp = rs.levelAfter > rs.levelBefore;
+                const lvl = vxLevelOf({
+                    perfect: rs.perfect, record: rs.newRecord, bigStar: rs.newStars.some((s) => s.n >= 3),
+                    score: state.score, newStars: rs.newStars.length, levelUp, fastTime: rs.timeMult >= 1.3
+                });
+                const plan = vxPlan(n, lvl, { stars: rs.stars, newStars: Math.min(3, rs.newStars.length), record: !!recordText, levelUp, packs: rs.newPacks });
 
-                els.victoryStage.classList.remove('stage-opened', 'punch');
-                els.chestSvg.className = 'chest-svg drop-in';
-                els.crownDrop.classList.remove('landed');
-                els.masterBonusBanner.classList.remove('slam');
-                beams.forEach((b) => b.classList.remove('active'));
-                panel.classList.remove('show');
-                totalBox.classList.remove('bump', 'slam', 'final');
+                // ----- het scherm opbouwen (nog onzichtbaar) -----
+                stage.className = 'vx-stage';
+                stage.dataset.lv = String(lvl);
+                const cols = (n >= 11 || (n >= 9 && window.innerHeight < 700)) ? 2 : 1;
+                stage.style.setProperty('--cols', String(cols));
+                stage.style.setProperty('--nr', String(Math.ceil(n / cols)));
+                stage.style.removeProperty('--cx');
+                stage.style.removeProperty('--cy');
+                const host = document.getElementById('loot-rows');
+                host.textContent = '';
+                const maxAbs = Math.max(1, ...rowsData.map((r) => Math.abs(r.value)));
+                const fracs = rowsData.map((r) => Math.max(0.07, Math.abs(r.value) / maxAbs));
+                const nsRows = [];
+                const rowEls = rowsData.map((r, i) => {
+                    const row = document.createElement('div');
+                    row.className = `vx-row${r.big ? ' big' : ''}${r.value < 0 ? ' neg' : ''}${r.boost ? ' boost' : ''}`;
+                    row.innerHTML = '<span class="hl"></span><span class="vx-ico" aria-hidden="true"></span><span class="vx-txt"><b class="vx-lab"></b><i class="vx-sub"></i></span><span class="vx-val"><u class="sg"></u><span class="n">0</span></span><span class="bar"><i></i></span>';
+                    row.querySelector('.vx-ico').textContent = r.icon;
+                    row.querySelector('.vx-lab').textContent = r.label;
+                    row.querySelector('.vx-sub').textContent = r.sub;
+                    row.querySelector('.sg').textContent = r.value < 0 ? '−' : '+';
+                    host.appendChild(row);
+                    if (r.ns) nsRows.push(i);
+                    return row;
+                });
+                const heading = els.victoryHeading;
+                heading.textContent = rs.perfect ? 'ONVERSLAANBAAR!' : (state.score >= 16 ? 'Geweldige ronde!' : 'Ronde voltooid!');
+                const kicker = els.victoryKicker;
+                kicker.textContent = recordText;
+                const totBox = document.getElementById('loot-total-val');
+                const totEl = document.getElementById('loot-total-num');
+                const digits = fmtN(rs.total).length;
+                totBox.className = `vx-total${digits >= 7 ? ' d6' : (digits >= 6 ? ' d5' : '')}`;
+                totEl.textContent = '0';
+                const starEls = Array.from(document.querySelectorAll('#victory-stars .vx-star'));
                 starEls.forEach((el) => el.classList.remove('on'));
-                levelLine.classList.remove('show');
-                levelFill.style.transition = 'none';
-                levelFill.style.width = '0%';
-                els.victoryKicker.textContent = '';
-                document.getElementById('victory-packs').classList.add('hidden');
-                els.victoryHeading.textContent = isPerfect ? 'ONVERSLAANBAAR!' : (state.score >= 16 ? 'Geweldige ronde!' : 'Ronde voltooid!');
-                els.victoryHeading.classList.toggle('perfect', isPerfect);
-                els.victoryHint.textContent = 'Tik op het scherm om te versnellen';
+                const needB = xpNeededForLevel(rs.levelBefore);
+                const needA = xpNeededForLevel(rs.levelAfter);
+                const lvl$ = document.getElementById('level-line');
+                const lvlText = document.getElementById('level-text');
+                const lvFill = document.getElementById('level-fill');
+                const fB = vxClamp((rs.xpBefore || 0) / needB, 0, 1);
+                const fA = vxClamp((rs.xpAfter || 0) / needA, 0, 1);
+                lvlText.textContent = `LVL ${rs.levelBefore}`;
+                lvFill.style.transform = `translateX(${(fB - 1) * 100}%)`;
+                lvl$.classList.remove('show');
+                const packsBtn = document.getElementById('victory-packs');
+                if (rs.newPacks) {
+                    document.getElementById('vp-txt').textContent = rs.fastPack
+                        ? (rs.newPacks === 1 ? '⚡ Snelle ronde! Pakje openen' : `⚡ Snelle ronde! ${rs.newPacks} pakjes`)
+                        : (rs.newPacks === 1 ? '1 nieuw pakje! Openen' : `${rs.newPacks} nieuwe pakjes! Openen`);
+                    packsBtn.classList.remove('hidden');
+                    packsBtn.classList.add('vx-off');
+                } else {
+                    packsBtn.classList.add('hidden');
+                }
+                const btns = document.getElementById('vx-btns');
+                btns.classList.remove('show');
+                document.getElementById('vx-sr').textContent = '';
+                const arc = document.getElementById('vx-arc');
+                const arcG = document.getElementById('vx-arc-g');
+                const dot = document.getElementById('vx-arc-dot');
+                arc.setAttribute('stroke-dasharray', '0 100');
+                arcG.setAttribute('stroke-dasharray', '0 100');
+                dot.style.opacity = '0';
+                els.victoryHint.textContent = 'Tik om over te slaan';
 
-                const showLevel = (animate) => {
-                    levelText.textContent = `LVL ${state.level}`;
-                    levelLine.classList.add('show');
-                    levelFill.style.transition = animate ? 'width 1.1s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
-                    levelFill.style.width = `${Math.min(100, (state.xp / xpNeededForLevel(state.level)) * 100)}%`;
+                const d = {
+                    rs, plan, stage, n, rowsData, rowEls, fracs, nsRows, recordText,
+                    heading, kicker, totBox, totEl, starEls, lvl: lvl$, lvlText, lvFill, lvlUp: document.getElementById('level-up'), packsBtn, btns,
+                    core: document.getElementById('vx-core'), arc, arcG, dot,
+                    rays: stage.querySelector('.vx-rays'), bloom: stage.querySelector('.vx-bloom'), hexI: stage.querySelector('.vx-hex i'),
+                    total: Math.max(0, rs.total), totShown: -1, fA, fB,
+                    audio: null, t0: null, tNow: 0, lastNow: performance.now(), eNow: -1,
+                    events: [], ei: 0, rolls: [], moteAcc: 0, spin: [],
+                    ema: 0, rawLast: 0, charging: false, freeze: false, hit: false, skipped: false, finished: false, anchored: false, lvAnim: false, pre: false, measured: false,
+                    W: 0, H: 0, cx: 0, cy: 0, coreR: 0
                 };
-                const recordText = rs.newRecord ? '🏆 NIEUW XP-RECORD! 🏆' : (rs.faster ? '⏱️ SNELLER DAN VORIGE KEER! ⏱️' : null);
 
-                // Direct naar de eindstand (tik om te versnellen)
-                const applyFinal = () => {
-                    state.tallyToken += 1;
-                    clearVictoryTimers();
-                    panel.classList.add('show');
-                    rowEls.forEach((row, i) => {
-                        row.classList.add('in');
-                        row.querySelector('.n').textContent = fmtN(Math.abs(rs.rows[i].value));
-                    });
-                    totalEl.textContent = fmtN(rs.total);
-                    totalBox.classList.add('final');
-                    starEls.forEach((el, i) => el.classList.toggle('on', i < rs.stars));
-                    showLevel(false);
-                    if (recordText) els.victoryKicker.textContent = recordText;
-                    if (isPerfect) {
-                        els.crownDrop.classList.add('landed');
-                        els.masterBonusBanner.classList.add('slam');
-                    }
-                    els.victoryHint.textContent = '';
-                    state.tallyDone = true;
-                    showVictoryPacks();
-                    audio.playCombo();
-                };
-
-                showScreen('victory');
-
-                // FASE 1 (0.0s - 1.7s): Schatkist valt neer, trilt met oplopende spanning & lichtstraal 1
-                audio.playChestAnticipation(1.65);
-
-                scheduleVictory(550, () => {
-                    els.chestSvg.classList.remove('drop-in');
-                    els.chestSvg.classList.add('rumble');
-                    els.beamCenter.classList.add('active');
-                    audio.playBeamEscalate(1);
-                });
-
-                // FASE 2 (1.2s - 2.3s): Escalatie naar 3 stralen + fake-out pauze naar 5 Penta-stralen
-                scheduleVictory(1200, () => {
-                    els.chestSvg.classList.remove('rumble');
-                    els.chestSvg.classList.add('rumble-fast');
-                    els.beamLeft1.classList.add('active');
-                    els.beamRight1.classList.add('active');
-                    audio.playBeamEscalate(3);
-                    triggerMicroShake();
-                });
-
-                const hasFiveBeams = isPerfect || state.bestStreak >= 8 || state.score >= 15;
-                if (hasFiveBeams) {
-                    scheduleVictory(1850, () => {
-                        els.beamLeft2.classList.add('active');
-                        els.beamRight2.classList.add('active');
-                        audio.playBeamEscalate(5);
-                        triggerFlash();
-                        triggerMicroShake();
-                    });
+                // ----- het geluid (vooruit ingepland op de audioklok) -----
+                const t0 = audio.vxBegin();
+                if (t0 != null) {
+                    d.t0 = t0;
+                    audio.vxBreakMusic(t0);
+                    d.audio = audio.playVictoryX(plan, t0);
                 }
 
-                // FASE 3 (2.45s): deksel barst open, fanfare, daarna telt de buit regel voor regel op
-                const openChestNow = () => {
-                    if (state.victoryDone) return;
-                    state.victoryDone = true;
+                // ----- de momenten -----
+                const at = (t, fn) => d.events.push({ t, fn });
+                at(0, vxBreakStart);
+                at(0.02, vxPrefit);
+                at(plan.hitstop, vxBreakRun);
+                at(0.16, vxPremeasure);
+                at(plan.tSwitch, vxAnchor);
+                at(plan.tSwitch + 0.42, vxBreakEnd);
+                at(plan.tSkip, vxSkipReady);
+                at(plan.tRows - 0.02, vxBuildStart);
+                plan.rows.forEach((r, i) => {
+                    at(r.t, (dd) => vxRowIn(dd, i));
+                    at(r.lock, (dd) => vxRowLock(dd, i));
+                    at(r.t + 0.22, (dd) => vxCorePulse(dd, 0.012 + 0.03 * (i / Math.max(1, n - 1))));
+                });
+                at(plan.tCharge, vxChargeStart);
+                at(plan.tHitch, vxHitch);
+                at(plan.tClimax, vxClimax);
+                if (plan.level === 3) at(plan.tClimax + 0.13, vxEcho);
+                if (plan.hasRecord) at(plan.tRecord, vxRecord);
+                plan.stars.forEach((t, k) => at(t, (dd) => vxStar(dd, k)));
+                plan.newStars.forEach((t, j) => at(t, (dd) => vxNewStar(dd, j)));
+                at(plan.tButtons, vxButtons);
+                at(plan.tRest, vxRest);
+                at(plan.tLevel, vxLevelStart);
+                if (plan.levelUp) at(plan.tLevelUp, vxLevelUp);
+                if (plan.hasPacks) at(plan.tPacks, vxPacks);
+                at(plan.tEnd, vxFinish);
+                d.events.sort((a, b) => a.t - b.t);
 
-                    els.chestSvg.classList.remove('drop-in', 'rumble', 'rumble-fast');
-                    els.chestSvg.classList.add('open');
-                    els.victoryStage.classList.add('stage-opened');
-                    panel.classList.add('show');
-                    beams.slice(1, 4).forEach((b) => b.classList.add('active'));
-                    if (hasFiveBeams) {
-                        els.beamLeft2.classList.add('active');
-                        els.beamRight2.classList.add('active');
-                    }
-
-                    triggerFlash();
-                    triggerMicroShake();
-                    buzz([30, 50, 30, 50, 120]);
-                    popEl(els.victoryStage, 'punch');
-                    audio.playVictoryScore({ rows: n, perfect: isPerfect, tier });
-
-                    const chestRect = els.chestSvg.getBoundingClientRect();
-                    const cx = chestRect.left + chestRect.width * 0.5;
-                    const cy = chestRect.top + chestRect.height * 0.45;
-                    fx.spawnSpiralRibbons(cx, cy, 8);
-                    fx.spawnCoinFountain(cx, cy, 42, 1.15);
-                    fx.spawnConfetti(cx, cy, 65);
-                    fx.spawnFirework(fx.width * 0.25, fx.height * 0.24);
-                    fx.spawnFirework(fx.width * 0.75, fx.height * 0.24);
-
-                    // FASE 4: elke regel van de buit komt binnen en telt op; het totaal telt mee
-                    let running = 0;
-                    rs.rows.forEach((r, i) => {
-                        const from = running;
-                        running += r.value;
-                        const to = running;
-                        scheduleVictory((4 + 2 * i) * BEAT_MS, () => {
-                            const row = rowEls[i];
-                            row.classList.add('in');
-                            const valEl = row.querySelector('.n');
-                            countUp(valEl, 0, Math.abs(r.value), 640, token);
-                            countUp(totalEl, from, to, 640, token);
-                            popEl(totalBox, 'bump');
-                            buzz(12);
-                            const vr = valEl.getBoundingClientRect();
-                            if (r.boost) audio.playBoostRow();
-                            if (r.value > 0) {
-                                fx.spawnMagneticGems(vr.left + vr.width / 2, vr.top + vr.height / 2, totalEl,
-                                    Math.max(4, Math.min(12, Math.round(r.value / 40) + 3)), false, null,
-                                    { silent: true, palette: r.boost ? PURPLE_GEMS : GOLD_GEMS });
-                            }
-                            if (r.big) {
-                                triggerFlash();
-                                fx.spawnFirework(fx.width * 0.5, fx.height * 0.3);
-                                fx.spawnConfetti(vr.left + vr.width / 2, vr.top, 30);
-                            }
-                        });
-                    });
-
-                    // FASE 5: de slotstoot bouwt op; het totaal pulseert op elke noot en slaat dan in
-                    [S + 1, S + 2, S + 2.5, S + 3, S + 3.5].forEach((b) => {
-                        scheduleVictory(b * BEAT_MS, () => popEl(totalBox, 'bump'));
-                    });
-
-                    const tA = slamBeat * BEAT_MS;
-                    scheduleVictory(tA, () => {
-                        totalEl.textContent = fmtN(rs.total);
-                        popEl(totalBox, 'slam');
-                        totalBox.classList.add('final');
-                        triggerFlash();
-                        triggerMicroShake();
-                        buzz([30, 50, 30, 50, 120]);
-                        const tr = totalBox.getBoundingClientRect();
-                        const tx = tr.left + tr.width * 0.5;
-                        const ty = tr.top + tr.height * 0.5;
-                        fx.spawnShockwave(tx, ty, '#fde047', 220);
-                        fx.spawnCoinFountain(tx, ty, 46, 1.2);
-                        fx.spawnConfetti(tx, ty, 50);
-                        fx.spawnFirework(fx.width * 0.25, fx.height * 0.22);
-                        fx.spawnFirework(fx.width * 0.75, fx.height * 0.22);
-                        if (isPerfect) {
-                            els.crownDrop.classList.add('landed');
-                            els.masterBonusBanner.classList.add('slam');
-                            fx.sparkRainActive = true;
-                        }
-                    });
-
-                    // Perfecte ronde: toonsoortwissel-coda met vuurwerksalvo
-                    if (isPerfect) {
-                        for (let k = 0; k < 6; k++) {
-                            scheduleVictory((S + 8) * BEAT_MS + k * 0.5 * BEAT_MS, () => {
-                                fx.spawnFirework(fx.width * (0.15 + (k % 3) * 0.35), fx.height * (0.16 + (k % 2) * 0.14));
-                            });
-                        }
-                    }
-
-                    // FASE 6: rondesterren, levelbalk, record, nieuwe tafelsterren
-                    const t1 = tA + 350;
-                    starEls.forEach((el, i) => {
-                        if (i >= rs.stars) return;
-                        scheduleVictory(t1 + i * 560, () => {
-                            el.classList.add('on');
-                            audio.playStar(i);
-                            buzz(15);
-                            const r = el.getBoundingClientRect();
-                            const sx = r.left + r.width * 0.5;
-                            const sy = r.top + r.height * 0.5;
-                            fx.spawnShockwave(sx, sy, '#fde047', 100);
-                            fx.spawnConfetti(sx, sy, 16);
-                            if (i === 2) {
-                                fx.spawnFirework(fx.width * 0.5, fx.height * 0.28);
-                                fx.spawnCoinFountain(sx, sy, 20, 0.9);
-                            }
-                        });
-                    });
-
-                    const tLevel = t1 + 3 * 560 + 150;
-                    scheduleVictory(tLevel, () => {
-                        showLevel(true);
-                        if (rs.levelAfter > rs.levelBefore) {
-                            const r = levelLine.getBoundingClientRect();
-                            audio.playLevelUp();
-                            buzz([20, 40, 20, 40, 60]);
-                            fx.spawnFloatingText(r.left + r.width * 0.5, r.top - 14, `LEVEL UP! → LVL ${rs.levelAfter} 🎉`, '#fde047', 1.35);
-                            fx.spawnConfetti(r.left + r.width * 0.5, r.top, 40);
-                            fx.spawnFirework(fx.width * 0.3, fx.height * 0.3);
-                            fx.spawnFirework(fx.width * 0.7, fx.height * 0.3);
-                        }
-                    });
-
-                    let tNext = tLevel + 1400;
-                    if (recordText) {
-                        scheduleVictory(tNext, () => {
-                            els.victoryKicker.textContent = recordText;
-                            triggerFlash();
-                            audio.playRecord();
-                            buzz([25, 50, 25, 50, 25]);
-                            fx.spawnFirework(fx.width * 0.3, fx.height * 0.2);
-                            fx.spawnFirework(fx.width * 0.7, fx.height * 0.24);
-                        });
-                        tNext += 1600;
-                    }
-                    celebrateMastery(tNext);
-                    scheduleVictory(tNext + rs.newStars.length * 900 + 500, () => {
-                        els.victoryHint.textContent = '';
-                        state.tallyDone = true;
-                        showVictoryPacks();
-                    });
-                };
-
-                scheduleVictory(2450, openChestNow);
-
-                // Tik 1: direct de kist openen. Tik 2: de hele telling overslaan.
-                els.victoryStage.onpointerdown = (e) => {
-                    if (e.target.closest('button')) return;
-                    if (!state.victoryDone) {
-                        clearVictoryTimers();
-                        openChestNow();
-                    } else if (!state.tallyDone) {
-                        applyFinal();
-                    }
-                };
+                vx.dir = d;
+                vx.raf = requestAnimationFrame(vxFrame);
             }
+
+            // Scherm gedraaid of vergroot terwijl dit scherm open staat: opnieuw passen
+            let vxResizeT = 0;
+            window.addEventListener('resize', () => {
+                clearTimeout(vxResizeT);
+                vxResizeT = setTimeout(() => {
+                    const d = vx.dir;
+                    if (!d || !d.anchored || els.victoryStage.offsetParent === null) return;
+                    vxFit(d);
+                    vxMeasure(d);
+                    vxfx.setup(document.getElementById('vx-canvas'), d.W, d.H, VX_PAL[d.plan.level]);
+                    if (d.hit && !vxCalm() && vxParts()) vxfx.driftOn();
+                }, 140);
+            });
+
+            // Tik op het scherm: overslaan naar de eindstand (kan pas na een halve seconde)
+            els.victoryStage.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('button')) return;
+                if (vx.dir) vxSkip(vx.dir);
+            });
 
             bindFastTap(els.btnVictoryHome, () => {
                 clearVictoryTimers();
@@ -10107,17 +11218,6 @@
             function bxRenderHud() {
                 document.getElementById('boost-hud').innerHTML = state.boost.cards.map((id) => `<i class="r-${BX_BY_ID[id].r}" data-id="${id}" title="${BX_BY_ID[id].name}">${BX_BY_ID[id].icon}</i>`).join('');
             }
-            function showVictoryPacks() {
-                const rs = state.roundSummary;
-                const btn = document.getElementById('victory-packs');
-                if (!rs || !rs.newPacks) return;
-                document.getElementById('vp-txt').textContent = rs.fastPack
-                    ? (rs.newPacks === 1 ? '⚡ Snelle ronde! Pakje openen' : `⚡ Snelle ronde! ${rs.newPacks} pakjes`)
-                    : (rs.newPacks === 1 ? '1 nieuw pakje! Openen' : `${rs.newPacks} nieuwe pakjes! Openen`);
-                btn.classList.remove('hidden');
-                audio.playBoostPing();
-            }
-
             // ----- weergave -----
             const bxCardHTML = (c, o = {}) => {
                 const tag = o.tag || 'div';
@@ -11171,7 +12271,7 @@
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '35';
+            const APP_VERSION = '36';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
