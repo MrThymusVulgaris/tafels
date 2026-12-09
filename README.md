@@ -62,7 +62,7 @@ Open de link in Safari, tik op *Delen* en kies *Zet op beginscherm*. (Dit is nie
 
 ### Een update uitrollen
 
-1. Pas in `sw.js` de regel `const CACHE = 'tafels-v34';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v35'`), en zet in `index.html` `APP_VERSION` op hetzelfde nummer (bijvoorbeeld `'35'`). Dat nummer staat klein onderaan het profielscherm en in de instellingen, zodat je op een geïnstalleerd apparaat kunt zien welke versie draait.
+1. Pas in `sw.js` de regel `const CACHE = 'tafels-v35';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v36'`), en zet in `index.html` `APP_VERSION` op hetzelfde nummer (bijvoorbeeld `'36'`). Dat nummer staat klein onderaan het profielscherm en in de instellingen, zodat je op een geïnstalleerd apparaat kunt zien welke versie draait.
 2. Zet de bestanden online.
 3. Op een geïnstalleerd apparaat verschijnt de nieuwe versie nadat je de app **één keer helemaal sluit en weer opent**.
 
@@ -143,7 +143,7 @@ Open the link in Safari, tap *Share* and choose *Add to Home Screen*. (This has 
 
 ### Rolling out an update
 
-1. In `sw.js`, change the line `const CACHE = 'tafels-v34';` to the next number (for example `'tafels-v35'`), and set `APP_VERSION` in `index.html` to the same number (for example `'35'`). That number is shown in small letters at the bottom of the profile selection and in the settings, so you can see which version an installed device is running.
+1. In `sw.js`, change the line `const CACHE = 'tafels-v35';` to the next number (for example `'tafels-v36'`), and set `APP_VERSION` in `index.html` to the same number (for example `'36'`). That number is shown in small letters at the bottom of the profile selection and in the settings, so you can see which version an installed device is running.
 2. Put the files online.
 3. On an installed device the new version appears after you **fully close and reopen the app once**.
 

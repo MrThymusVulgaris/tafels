@@ -1899,10 +1899,6 @@
             animation: starTwinkle 5s ease-in-out infinite alternate;
         }
         @keyframes starTwinkle { from { opacity: 0.45; } to { opacity: 0.95; } }
-        @keyframes startPulse {
-            0%, 100% { transform: scale(1); box-shadow: 0 6px 0 hsl(var(--sb-h, 143) 64% 24%), 0 2px 16px hsl(var(--sb-h, 142) 71% 45% / 0.3); }
-            50% { transform: scale(1.012); box-shadow: 0 6px 0 hsl(var(--sb-h, 143) 64% 24%), 0 2px 24px hsl(var(--sb-h, 142) 80% 58% / 0.55); }
-        }
 
         /* ---------- Startscherm ---------- */
         #screen-start { gap: clamp(6px, 1.2vh, 12px); overflow: visible; }
@@ -1940,7 +1936,7 @@
             padding: 3px 9px; border-radius: 999px; white-space: nowrap;
             box-shadow: 0 2px 0 #92400e;
         }
-        .hp-bar { flex: 0 1 38px; min-width: 22px; height: 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.45); overflow: hidden; }
+        .hp-bar { flex: 1 1 0; min-width: 26px; height: 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.45); overflow: hidden; }
         .hp-fill {
             height: 100%; width: 100%; border-radius: 999px;
             transform-origin: left center; transform: scaleX(0);
@@ -2019,9 +2015,9 @@
             gap: 10px;
             box-shadow: 0 6px 0 hsl(var(--sb-h, 143) 64% 24%), 0 2px 16px hsl(var(--sb-h, 142) 71% 45% / 0.3);
             text-shadow: 0 3px 0 hsl(var(--sb-h, 143) 64% 20% / 0.7);
-            animation: startPulse 2.2s ease-in-out infinite;
             position: relative;
         }
+        .btn-start { --sb-rest: 0 6px 0 hsl(var(--sb-h, 143) 64% 24%), 0 2px 16px hsl(var(--sb-h, 142) 71% 45% / 0.3); --sb-peak: 0 6px 0 hsl(var(--sb-h, 143) 64% 24%), 0 2px 26px hsl(var(--sb-h, 142) 80% 58% / 0.5); }
         .btn-start:active:not(:disabled) { transform: translateY(4px); animation: none; box-shadow: 0 2px 0 hsl(var(--sb-h, 143) 64% 24%); }
         .bs-main { font-size: clamp(1.25rem, 5.4vw, 1.6rem); font-weight: 900; letter-spacing: 0.02em; text-transform: uppercase; }
         .bs-sub { font-size: 0.74rem; font-weight: 900; padding: 3px 9px; border-radius: 999px; background: rgba(0, 60, 20, 0.35); text-shadow: none; }
@@ -2185,7 +2181,7 @@
            ============================================================================ */
         .hero-profile { font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; }
         .hp-avatar { font-size: 1.25rem; line-height: 1; margin-left: 2px; }
-        .hp-name { font-size: 1rem; font-weight: 900; color: #ffffff; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .hp-name { font-size: 1rem; font-weight: 900; color: #ffffff; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .hp-swap { font-size: 0.9rem; font-weight: 900; color: #a5b4fc; }
         .hero-profile:hover { border-color: #7c75f0; }
 
@@ -2389,15 +2385,15 @@
         [data-btn="bt_lime"] { --th: 88; --sb-h: 88; }
         [data-btn="bt_cherry"] { --th: 350; --sb-h: 350; }
         [data-btn="bt_neon"] { --th: 295; --sb-h: 295; }
-        [data-btn="bt_gold"] .btn-start { animation: startPulse 2.2s ease-in-out infinite, btShine 3s ease-in-out infinite; }
+        [data-btn="bt_gold"] .btn-start { animation: btShine 3s ease-in-out infinite; }
         [data-btn="bt_gold"] .table-btn.selected { animation: btShine 3s ease-in-out infinite; }
-        [data-btn="bt_ember"] .btn-start { animation: startPulse 2.2s ease-in-out infinite, btEmber 2.2s ease-in-out infinite; }
+        [data-btn="bt_ember"] .btn-start { animation: btEmber 2.2s ease-in-out infinite; }
         [data-btn="bt_ember"] .table-btn.selected { animation: btEmber 2.2s ease-in-out infinite; }
-        [data-btn="bt_aurora"] .btn-start { animation: startPulse 2.2s ease-in-out infinite, btSway 8s ease-in-out infinite alternate; }
+        [data-btn="bt_aurora"] .btn-start { animation: btSway 8s ease-in-out infinite alternate; }
         [data-btn="bt_aurora"] .table-btn.selected { animation: btSway 8s ease-in-out infinite alternate; }
-        [data-btn="bt_rainbow"] .btn-start { animation: startPulse 2.2s ease-in-out infinite, btSpin 7s linear infinite; }
+        [data-btn="bt_rainbow"] .btn-start { animation: btSpin 7s linear infinite; }
         [data-btn="bt_rainbow"] .table-btn.selected { animation: btSpin 7s linear infinite; }
-        [data-btn="bt_neon"] .btn-start { animation: startPulse 2.2s ease-in-out infinite, btNeon 1.8s ease-in-out infinite alternate; }
+        [data-btn="bt_neon"] .btn-start { animation: btNeon 1.8s ease-in-out infinite alternate; }
         [data-btn="bt_neon"] .table-btn.selected { animation: btNeon 1.8s ease-in-out infinite alternate; }
         .btn-start:active:not(:disabled) { animation: none !important; }
         @keyframes btShine { 0%, 100% { filter: brightness(1) saturate(1); } 50% { filter: brightness(1.14) saturate(1.15); } }
@@ -3089,7 +3085,8 @@
 
         /* startknop: glanssprong; voortgangsbalken: stromende glans */
         .btn-start { overflow: hidden; }
-        .btn-start::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 32%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0)); -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%); transform: skewX(-18deg); animation: bxNewShine 3.6s ease-in-out 1.2s infinite; pointer-events: none; }
+        .btn-start::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 32%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0)); -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%); transform: skewX(-18deg); animation: sbShine 7.5s ease-in-out 1.5s infinite; pointer-events: none; }
+        @keyframes sbShine { 0% { left: -60%; } 45%, 100% { left: 130%; } }
         .btn-start:disabled::after, .btn-start:active::after { display: none; }
         .progress-fill, .hp-fill, .pp-fill, .level-fill, #xp-bar-fill { position: relative; overflow: hidden; }
         .progress-fill::after, .hp-fill::after, .pp-fill::after, .level-fill::after, #xp-bar-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%) 150% 0 / 260% 100% no-repeat; animation: bxShine 2.8s linear infinite; pointer-events: none; }
@@ -5266,6 +5263,18 @@
                 else this.startMusic(key);
             }
 
+            // Waar we zijn in de maat van de menumuziek (0 = eerste tel van de maat, tot 1); null als de menumuziek niet klinkt.
+            // Gerekend op de audioklok, min de vertraging tot de luidspreker, zodat beeld en geluid samenvallen.
+            menuBarPhase() {
+                const e = this.engine;
+                if (!e || !e.playing || e.trackKey !== 'menu' || e.endAt || !this.ctx || this.ctx.state !== 'running') return null;
+                const t = this.ctx.currentTime - (this.ctx.outputLatency || this.ctx.baseLatency || 0);
+                if (t < e.startAt) return null;
+                const sd = 60 / e.bpm / 4;
+                const steps = (t - e.nextTime) / sd + e.step;
+                return (((steps % 16) + 16) % 16) / 16;
+            }
+
             // Nummerwissel: het oude nummer sluit af op een tel (laatste 0,3 s uitfaden), daarna begint het nieuwe nummer
             // schoon op diezelfde tel. De twee nummers klinken dus nooit tegelijk (anders botsen tempo en toonsoort).
             crossfadeTo(key) {
@@ -6692,6 +6701,7 @@
                 this.endAt = 0;
                 this.bpm = this.track.bpm;
                 this.nextTime = Math.max(this.ctx.currentTime + 0.12, at || 0);
+                this.startAt = this.nextTime;
                 this.pump.gain.cancelScheduledValues(this.ctx.currentTime);
                 this.pump.gain.setValueAtTime(1, this.ctx.currentTime);
                 this.setIntensity(this.streak);
@@ -7812,6 +7822,7 @@
                 if (prevScreen === 'bonus' && name !== 'bonus') bnCleanup();
                 if (prevScreen === 'bonusvictory' && name !== 'bonusvictory') { bvClear(); fx.clear(); }
                 document.body.classList.toggle('bonus-live', name === 'bonus');
+                sbSync(name);
                 if (name === 'start') { renderMastery(); bnRenderBanner(); setTimeout(bnMaybeAnnounce, 700); }
                 if (name === 'profiles') renderProfiles();
                 if (name === 'profile') renderProfilePage();
@@ -9265,6 +9276,42 @@
                 renderHeatmapMatrix(els.modalHeatmapGrid, els.modalHeatmapDetail);
                 els.modalHeatmapDetail.innerHTML = '<span style="color:#059669;font-weight:700;">Statistieken gewist.</span>';
             });
+
+            // Startknop: één rustige puls per maat van de menumuziek (valt de muziek weg, dan elke 2,5 s)
+            var sbS;
+            const SB_BAR_MS = 2500;
+            function sbPulse(btn) {
+                if (!btn.animate || btn.disabled || btn.matches(':active')) return;
+                if (sbS.anim) sbS.anim.cancel();
+                sbS.anim = btn.animate([
+                    { transform: 'scale(1)', boxShadow: 'var(--sb-rest)' },
+                    { transform: 'scale(1.028)', boxShadow: 'var(--sb-peak)', offset: 0.16 },
+                    { transform: 'scale(1)', boxShadow: 'var(--sb-rest)' }
+                ], { duration: 900, easing: 'ease-out' });
+                sbS.anim.onfinish = () => { sbS.anim = null; };
+            }
+            function sbLoop() {
+                sbS.raf = requestAnimationFrame(sbLoop);
+                if (document.hidden || document.body.classList.contains('no-motion')) return;
+                let ph = audio.menuBarPhase();
+                if (ph === null) ph = (performance.now() % SB_BAR_MS) / SB_BAR_MS;
+                // Een nieuwe maat begint zodra de fase terugspringt
+                if (sbS.last >= 0 && ph < sbS.last - 0.5) sbPulse(els.btnStart);
+                sbS.last = ph;
+            }
+            function sbSync(name) {
+                if (!sbS) {
+                    sbS = { raf: 0, last: -1, anim: null };
+                    els.btnStart.addEventListener('pointerdown', () => { if (sbS.anim) { sbS.anim.cancel(); sbS.anim = null; } });
+                }
+                if (name === 'start') {
+                    if (!sbS.raf) { sbS.last = -1; sbS.raf = requestAnimationFrame(sbLoop); }
+                } else if (sbS.raf) {
+                    cancelAnimationFrame(sbS.raf);
+                    sbS.raf = 0;
+                    if (sbS.anim) { sbS.anim.cancel(); sbS.anim = null; }
+                }
+            }
 
             // Fysiek toetsenbord ondersteuning
             document.addEventListener('keydown', (e) => {
@@ -11124,7 +11171,7 @@
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '34';
+            const APP_VERSION = '35';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
