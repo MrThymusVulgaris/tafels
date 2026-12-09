@@ -2387,6 +2387,127 @@
 
         .st-val-txt { font-weight: 900; font-size: 0.95rem; color: #fde68a; letter-spacing: 0.02em; }
 
+
+        /* ============================================================================
+           13c. AVONDMARKT: donker en geheimzinnig, vanaf level 20
+           ============================================================================ */
+        #screen-evening { position: relative; background: #07040f; font-family: Georgia, 'Times New Roman', serif; color: #e9defa; }
+        .ev-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; background: radial-gradient(ellipse 130% 55% at 78% -6%, #2e1560 0, rgba(46, 21, 96, 0) 64%), linear-gradient(180deg, #0a0616 0%, #0c0719 52%, #170a24 100%); }
+        .ev-stars { position: absolute; left: 0; right: 0; top: 0; height: 46%; opacity: 0.6; animation: evTwinkle 6s ease-in-out infinite alternate;
+            background-image: radial-gradient(1.3px 1.3px at 9% 18%, #fff 60%, transparent), radial-gradient(1px 1px at 21% 8%, #d8c8ff 60%, transparent), radial-gradient(1.4px 1.4px at 33% 27%, #fff 60%, transparent), radial-gradient(1px 1px at 46% 12%, #ffe9b8 60%, transparent), radial-gradient(1.2px 1.2px at 57% 31%, #fff 60%, transparent), radial-gradient(1px 1px at 66% 9%, #d8c8ff 60%, transparent), radial-gradient(1.3px 1.3px at 74% 22%, #fff 60%, transparent), radial-gradient(1px 1px at 88% 34%, #ffe9b8 60%, transparent), radial-gradient(1.2px 1.2px at 94% 14%, #fff 60%, transparent), radial-gradient(1px 1px at 14% 40%, #fff 60%, transparent), radial-gradient(1px 1px at 41% 44%, #d8c8ff 60%, transparent), radial-gradient(1px 1px at 82% 46%, #fff 60%, transparent); }
+        .ev-moon { position: absolute; right: 7%; top: 13%; width: 46px; height: 46px; border-radius: 50%; box-shadow: inset 12px -4px 0 0 #f4e7bf, 0 0 26px 4px rgba(244, 231, 191, 0.22), 14px -2px 70px 14px rgba(150, 110, 255, 0.2); animation: evMoon 11s ease-in-out infinite alternate; }
+        .ev-fog { position: absolute; left: -30%; width: 160%; height: 34%; border-radius: 50%; will-change: transform; background: radial-gradient(ellipse at 50% 50%, rgba(120, 90, 190, 0.2), rgba(120, 90, 190, 0) 68%); }
+        .ev-fog.f1 { bottom: 18%; animation: evFog 20s ease-in-out infinite alternate; }
+        .ev-fog.f2 { bottom: -6%; animation: evFog 26s ease-in-out -9s infinite alternate-reverse; background: radial-gradient(ellipse at 50% 50%, rgba(190, 60, 120, 0.16), rgba(190, 60, 120, 0) 68%); }
+        @keyframes evTwinkle { from { opacity: 0.35; } to { opacity: 0.75; } }
+        @keyframes evMoon { from { transform: translateY(0); } to { transform: translateY(7px); } }
+        @keyframes evFog { from { transform: translateX(-9%); } to { transform: translateX(9%); } }
+        .ev-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; position: relative; z-index: 1; }
+        .ev-head { flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
+        .ev-back { white-space: nowrap; height: 36px; padding: 0 12px; border-radius: 999px; font-family: inherit; font-weight: 700; font-size: 0.85rem; color: #e9defa; background: rgba(30, 16, 56, 0.7); border: 1.5px solid rgba(190, 160, 255, 0.35); transition: transform 0.15s var(--spring); }
+        .ev-back:active { transform: scale(0.93); }
+        .ev-title { flex: 1; min-width: 0; overflow: hidden; text-align: center; font-size: clamp(0.8rem, 4.1vw, 1rem); font-weight: 700; letter-spacing: 0.13em; text-indent: 0.13em; text-transform: uppercase; white-space: nowrap; color: #f3e8ff; text-shadow: 0 0 16px rgba(168, 120, 255, 0.85), 0 0 2px rgba(255, 255, 255, 0.6); }
+        .ev-wallet { min-width: 36px; height: 36px; padding: 0 12px 0 9px; border-radius: 999px; display: flex; align-items: center; gap: 6px; font-family: system-ui, sans-serif; font-weight: 900; font-size: 0.86rem; color: #ffe2a8; white-space: nowrap; background: rgba(20, 10, 40, 0.75); border: 1.5px solid rgba(255, 216, 155, 0.4); }
+        .ev-wallet small { font-size: 0.6rem; font-weight: 900; color: #e7c98f; margin-left: -2px; }
+        .ev-wallet.spend { animation: mkSpend 0.8s var(--spring); }
+        .ev-timer { flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 7px 12px; border-radius: 14px; font-size: 0.8rem; color: #cbb8f0; background: rgba(24, 12, 46, 0.7); border: 1px solid rgba(190, 160, 255, 0.22); }
+        .ev-timer b { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 1.02rem; font-weight: 700; letter-spacing: 0.06em; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 0 10px rgba(168, 120, 255, 0.9); }
+        .ev-timer.fresh { animation: evFresh 1.4s ease-out; }
+        @keyframes evFresh { 0% { box-shadow: 0 0 0 0 rgba(255, 220, 140, 0.9); border-color: #ffe08a; } 100% { box-shadow: 0 0 0 18px rgba(255, 220, 140, 0); } }
+        .ev-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px 2px 12px; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 10px; }
+        .ev-sec { flex-shrink: 0; display: flex; align-items: baseline; justify-content: space-between; margin-top: 2px; padding: 0 4px; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: #b9a3e6; }
+        .ev-sec b { font-family: system-ui, sans-serif; letter-spacing: 0.04em; color: #e9defa; }
+        .ev-offers { display: flex; flex-direction: column; gap: 10px; }
+        .r-common { --ev-rgb: 167, 139, 250; } .r-rare { --ev-rgb: 56, 189, 248; } .r-epic { --ev-rgb: 232, 121, 249; } .r-legend { --ev-rgb: 251, 191, 36; }
+        .ev-offer { position: relative; display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 4px 12px; padding: 12px 12px 12px 10px; border-radius: 18px; background: linear-gradient(160deg, rgba(44, 24, 76, 0.88), rgba(13, 7, 26, 0.94)); border: 1px solid rgba(var(--ev-rgb), 0.5); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 22px rgba(var(--ev-rgb), 0.14); overflow: hidden; }
+        .ev-offer::before { content: ''; position: absolute; left: -30%; top: -60%; width: 90%; height: 160%; background: radial-gradient(circle, rgba(var(--ev-rgb), 0.18), transparent 60%); pointer-events: none; }
+        .ev-offer.own { opacity: 0.72; }
+        .ev-orb { position: relative; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-size: 1.9rem; line-height: 1; background: radial-gradient(circle at 50% 38%, rgba(var(--ev-rgb), 0.38), rgba(10, 5, 22, 0.95) 72%); border: 1.5px solid rgba(var(--ev-rgb), 0.7); box-shadow: 0 0 18px rgba(var(--ev-rgb), 0.4), inset 0 0 14px rgba(0, 0, 0, 0.6); animation: evFlick 3.4s ease-in-out infinite; }
+        @keyframes evFlick { 0%, 100% { box-shadow: 0 0 16px rgba(var(--ev-rgb), 0.35), inset 0 0 14px rgba(0, 0, 0, 0.6); } 40% { box-shadow: 0 0 24px rgba(var(--ev-rgb), 0.6), inset 0 0 14px rgba(0, 0, 0, 0.6); } 62% { box-shadow: 0 0 14px rgba(var(--ev-rgb), 0.3), inset 0 0 14px rgba(0, 0, 0, 0.6); } }
+        .ev-info { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+        .ev-name { font-size: 1.08rem; font-weight: 700; line-height: 1.15; color: #fff; letter-spacing: 0.02em; }
+        .ev-rar { font-family: system-ui, sans-serif; font-size: 0.62rem; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(var(--ev-rgb)); }
+        .ev-fx { display: flex; align-items: flex-start; gap: 6px; font-family: system-ui, sans-serif; font-size: 0.78rem; font-weight: 700; line-height: 1.25; color: #e6dcf7; }
+        .ev-tag { flex: 0 0 auto; margin-top: 1px; padding: 1px 6px; border-radius: 6px; font-size: 0.6rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; }
+        .ev-tag.gain { color: #052e16; background: #86efac; }
+        .ev-tag.loss { color: #fff; background: #be123c; }
+        .ev-buy { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; padding-top: 9px; border-top: 1px solid rgba(var(--ev-rgb), 0.2); }
+        .ev-price { display: inline-flex; align-items: center; gap: 6px; font-family: system-ui, sans-serif; font-weight: 900; font-size: 0.95rem; color: #ffe2a8; font-variant-numeric: tabular-nums; }
+        .ev-price small { font-size: 0.6rem; color: #e7c98f; margin-left: -2px; }
+        .ev-btn { min-width: 128px; height: 40px; padding: 0 16px; border-radius: 12px; font-family: system-ui, sans-serif; font-weight: 900; font-size: 0.86rem; letter-spacing: 0.02em; color: #fff; background: linear-gradient(180deg, rgb(var(--ev-rgb)), rgba(var(--ev-rgb), 0.55)); border: 1px solid rgba(255, 255, 255, 0.35); border-bottom-width: 3px; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5); transition: transform 0.12s var(--spring); }
+        .ev-btn:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 1px; }
+        .ev-btn.confirm { background: linear-gradient(180deg, #fb7185, #be123c); animation: evPulse 0.9s ease-in-out infinite alternate; }
+        .ev-btn:disabled { color: #a99bc7; background: rgba(60, 40, 96, 0.55); border-color: rgba(190, 160, 255, 0.2); text-shadow: none; }
+        .ev-owned { font-family: system-ui, sans-serif; font-weight: 900; font-size: 0.86rem; color: #86efac; }
+        @keyframes evPulse { from { transform: scale(1); } to { transform: scale(1.04); } }
+        .ev-none { padding: 18px 12px; text-align: center; font-size: 0.88rem; color: #b9a3e6; border: 1px dashed rgba(190, 160, 255, 0.3); border-radius: 16px; }
+        .ev-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+        .ev-tile { position: relative; aspect-ratio: 1; border-radius: 14px; display: grid; place-items: center; font-size: 1.55rem; line-height: 1; padding: 0; background: radial-gradient(circle at 50% 35%, rgba(var(--ev-rgb), 0.32), rgba(10, 5, 22, 0.95) 76%); border: 1.5px solid rgba(var(--ev-rgb), 0.7); box-shadow: 0 0 12px rgba(var(--ev-rgb), 0.3); transition: transform 0.14s var(--spring); }
+        button.ev-tile:active { transform: scale(0.93); }
+        .ev-tile.lock { border: 1.5px dashed rgba(190, 160, 255, 0.18); box-shadow: none; background: rgba(12, 6, 24, 0.55); color: rgba(190, 160, 255, 0.22); font-size: 1.1rem; font-family: Georgia, serif; }
+        .ev-tile.on::after { content: '🌙'; position: absolute; right: -4px; top: -6px; font-size: 0.8rem; filter: drop-shadow(0 0 4px rgba(255, 230, 150, 0.9)); }
+        .ev-tile.fresh { animation: evNew 1.6s ease-in-out infinite; }
+        .ev-tile.fresh::before { content: 'NIEUW'; position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%); padding: 1px 5px; border-radius: 6px; font-family: system-ui, sans-serif; font-size: 0.5rem; font-weight: 900; letter-spacing: 0.06em; color: #422006; background: #fde047; }
+        @keyframes evNew { 0%, 100% { box-shadow: 0 0 10px rgba(var(--ev-rgb), 0.35); } 50% { box-shadow: 0 0 22px rgba(255, 224, 120, 0.95); } }
+        .ev-hint { flex-shrink: 0; text-align: center; font-size: 0.72rem; line-height: 1.35; padding: 2px 8px 0; color: #9d89c9; }
+        .ev-sheet, .ev-intro { position: absolute; inset: 0; z-index: 5; display: flex; align-items: flex-end; justify-content: center; padding: 14px; background: rgba(4, 2, 10, 0.78); animation: evIn 0.25s ease-out; }
+        .ev-intro { align-items: center; }
+        .ev-sheet.hidden, .ev-intro.hidden { display: none; }
+        @keyframes evIn { from { opacity: 0; } to { opacity: 1; } }
+        .ev-panel { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 16px 16px; text-align: center; border-radius: 22px; background: linear-gradient(170deg, rgba(48, 26, 84, 0.97), rgba(12, 6, 24, 0.98)); border: 1px solid rgba(var(--ev-rgb, 190, 160, 255), 0.55); box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(var(--ev-rgb, 190, 160, 255), 0.18); animation: evUp 0.35s var(--spring); }
+        @keyframes evUp { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+        .ev-panel .ev-orb { width: 84px; height: 84px; font-size: 2.8rem; }
+        .ev-panel .ev-name { font-size: 1.3rem; }
+        .ev-panel .ev-fx { text-align: left; width: 100%; font-size: 0.86rem; }
+        .ev-panel h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #f3e8ff; text-shadow: 0 0 14px rgba(168, 120, 255, 0.8); }
+        .ev-panel p { font-family: system-ui, sans-serif; font-size: 0.88rem; line-height: 1.45; color: #d6c8f0; }
+        .ev-panel .ev-btn { width: 100%; margin-top: 4px; }
+        .ev-panel .ev-btn.ghost { background: rgba(60, 40, 96, 0.55); border-color: rgba(190, 160, 255, 0.3); }
+        .ev-state { font-family: system-ui, sans-serif; font-size: 0.76rem; font-weight: 800; color: #b9a3e6; }
+        .ev-state.on { color: #fde68a; }
+
+        /* profiel: de weg naar de avondmarkt en de schakelaars */
+        .pp-evening { position: relative; overflow: hidden; flex-shrink: 0; display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 20px; text-align: left; color: #efe4ff; background: linear-gradient(160deg, #2a1650, #0f0820); border: 1.5px solid rgba(190, 160, 255, 0.5); border-bottom-width: 4px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 18px rgba(150, 110, 255, 0.25); transition: transform 0.12s var(--spring); }
+        .pp-evening:active { transform: translateY(3px); border-bottom-width: 2px; }
+        .pp-evening .pp-m-ico { filter: drop-shadow(0 0 6px rgba(255, 230, 150, 0.7)); }
+        .pp-evening .pp-m-txt small { color: #b9a3e6; }
+        .pp-evening.is-new::after { content: 'NIEUW'; position: absolute; right: 10px; top: 8px; padding: 2px 7px; border-radius: 7px; font-size: 0.6rem; font-weight: 900; letter-spacing: 0.06em; color: #422006; background: #fde047; animation: evPulse 0.9s ease-in-out infinite alternate; }
+        .pp-eve-list { background: linear-gradient(170deg, rgba(34, 18, 62, 0.85), rgba(12, 6, 24, 0.9)); border-color: rgba(190, 160, 255, 0.35); }
+        .pe-top { display: flex; align-items: baseline; justify-content: space-between; }
+        .pe-count { font-size: 0.78rem; font-weight: 900; color: #fde68a; }
+        .pe-count.shake { animation: evShake 0.4s linear; color: #fb7185; }
+        @keyframes evShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
+        .pe-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 8px 8px 6px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(var(--ev-rgb), 0.28); transition: background 0.2s, border-color 0.2s; }
+        .pe-row.on { background: rgba(var(--ev-rgb), 0.12); border-color: rgba(var(--ev-rgb), 0.75); }
+        .pe-row .ev-orb { width: 38px; height: 38px; font-size: 1.25rem; animation: none; }
+        .pe-row .ev-name { font-size: 0.95rem; }
+        .pe-row .ev-fx { font-size: 0.7rem; }
+        .ev-sw { position: relative; width: 48px; height: 28px; padding: 0; border-radius: 999px; background: rgba(0, 0, 0, 0.5); border: 1.5px solid rgba(190, 160, 255, 0.4); transition: background 0.2s, border-color 0.2s; }
+        .ev-sw::after { content: ''; position: absolute; left: 2px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: #9d89c9; transition: transform 0.2s var(--spring), background 0.2s; }
+        .ev-sw[aria-checked="true"] { background: rgba(168, 120, 255, 0.55); border-color: #d8b4fe; }
+        .ev-sw[aria-checked="true"]::after { transform: translateX(20px); background: #fde68a; box-shadow: 0 0 10px rgba(253, 224, 71, 0.8); }
+        .boost-hud.ev-hud { margin-left: 4px; }
+        .boost-hud.ev-hud i { border-color: rgba(190, 160, 255, 0.85); background: rgba(60, 30, 110, 0.6); box-shadow: 0 0 7px rgba(168, 120, 255, 0.55); }
+        @media (max-width: 350px) { .ev-wallet small { display: none; } .ev-back { padding: 0 9px; } .ev-title { letter-spacing: 0.07em; text-indent: 0.07em; } .ev-offer { grid-template-columns: 52px minmax(0, 1fr); } .ev-orb { width: 50px; height: 50px; font-size: 1.6rem; } }
+        body.no-motion .ev-stars, body.no-motion .ev-moon, body.no-motion .ev-fog, body.no-motion .ev-orb, body.no-motion .ev-tile.fresh, body.no-motion .ev-btn.confirm, body.no-motion .pp-evening.is-new::after { animation: none !important; }
+
+
+        .ev-panel { position: relative; }
+        .ev-panel.still { animation: none; }
+        .ev-x { position: absolute; right: 10px; top: 10px; width: 34px; height: 34px; border-radius: 50%; font-size: 0.95rem; font-weight: 900; color: #e9defa; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(190, 160, 255, 0.4); }
+        .ev-offers.in .ev-offer { animation: riseIn 0.5s var(--spring) backwards; }
+        .ev-offers.in .ev-offer:nth-child(2) { animation-delay: 0.09s; }
+        .ev-offers.in .ev-offer:nth-child(3) { animation-delay: 0.18s; }
+        .pp-eve { flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; }
+        .pp-eve.hidden { display: none; }
+        .pp-eve-list { gap: 8px; }
+        .ev-msgsheet { align-items: center; text-align: center; border-color: rgba(190, 160, 255, 0.7); background: linear-gradient(180deg, #2b1558, #0d0620); box-shadow: 0 0 40px rgba(150, 110, 255, 0.35), 0 20px 50px rgba(0, 0, 0, 0.6); }
+        .ev-msg-moon { font-size: 3.2rem; line-height: 1; filter: drop-shadow(0 0 16px rgba(255, 230, 150, 0.85)); animation: evMoon 3.2s ease-in-out infinite alternate; }
+        .ev-msg-text { font-size: 1rem; font-weight: 800; line-height: 1.4; color: #efe4ff; }
+        .ev-msgsheet .bx-btn { width: 100%; }
+        .ev-msgsheet .bx-btn.go { color: #1e0b3a; background: linear-gradient(180deg, #fde68a, #f59e0b); border-color: #fef3c7; box-shadow: 0 4px 0 #b45309; }
+        body.no-motion .ev-msg-moon, body.no-motion .ev-offers.in .ev-offer { animation: none !important; }
+
         /* ============================================================================
            13b. PROFIELPAGINA
            ============================================================================ */
@@ -3255,6 +3376,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .bv-num { position: relative; font-size: clamp(5rem, 30vw, 9rem); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; color: #fff;
             text-shadow: 0 6px 0 rgba(120, 53, 15, 0.8), 0 0 calc(12px + 34px * var(--bi)) rgba(253, 224, 71, 0.95); }
         .bv-num.pop { animation: bvPop 0.2s cubic-bezier(0.2, 1.5, 0.4, 1); }
+        .bv-stage.charge .bv-num { animation: bvTremble 0.07s linear infinite; text-shadow: 0 0 26px rgba(253, 224, 71, 0.95), 0 4px 0 rgba(0, 0, 0, 0.4); }
+        .bv-stage.charge .bv-ring { filter: brightness(1.5) saturate(1.3); }
+        @keyframes bvTremble { 0% { transform: translate(0, 0); } 25% { transform: translate(1.6px, -1.2px) scale(1.03); } 50% { transform: translate(-1.4px, 1px) scale(1.05); } 75% { transform: translate(1px, 1.4px) scale(1.03); } 100% { transform: translate(0, 0); } }
         .bv-num.slam { animation: bvSlam 0.9s cubic-bezier(0.2, 1.4, 0.3, 1); }
         @keyframes bvPop { 0% { transform: scale(1.26); } 100% { transform: none; } }
         @keyframes bvSlam { 0% { transform: scale(0.7); } 35% { transform: scale(1.5) rotate(-3deg); } 65% { transform: scale(0.94) rotate(2deg); } 100% { transform: none; } }
@@ -3421,16 +3545,43 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .vx-la .arc-g { stroke: rgba(var(--a-rgb), 0.22); stroke-width: 9; stroke-dasharray: 0 100; }
         .vx-la .arc { stroke: var(--a); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0 100; }
         .vx-la .arc-dot { fill: #fff; stroke: none; opacity: 0; }
-        .vx-total { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1; gap: calc(var(--core) * 0.02); pointer-events: none; }
-        .vx-total .lab { font-size: calc(var(--core) * 0.062); font-weight: 800; letter-spacing: 0.24em; text-indent: 0.24em; color: rgba(var(--a-rgb), 0.9); opacity: 0; transition: opacity 0.4s ease-out; }
-        .vx-total .num { font-size: calc(var(--core) * 0.215); font-weight: 900; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #fff; text-shadow: 0 0 16px rgba(var(--a-rgb), 0.5); opacity: 0.55; transition: opacity 0.3s; white-space: nowrap; }
+        .vx-total { position: absolute; inset: 55% 0 5% 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1; gap: calc(var(--core) * 0.02); pointer-events: none; }
+        .vx-total .num { font-size: calc(var(--core) * 0.2); font-weight: 900; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #fff; text-shadow: 0 0 16px rgba(var(--a-rgb), 0.5); opacity: 0.55; transition: opacity 0.3s; white-space: nowrap; }
         .vx-total .plus { font-size: 0.7em; margin-right: 0.04em; opacity: 0.85; }
-        .vx-total .xp { font-size: calc(var(--core) * 0.074); font-weight: 900; letter-spacing: 0.32em; text-indent: 0.32em; color: var(--a); opacity: 0; transition: opacity 0.4s ease-out; }
-        .vx-core.on .vx-total .lab, .vx-core.on .vx-total .xp { opacity: 1; }
+        .vx-total .xp { font-size: calc(var(--core) * 0.066); font-weight: 900; letter-spacing: 0.32em; text-indent: 0.32em; color: var(--a); opacity: 0; transition: opacity 0.4s ease-out; }
+        .vx-core.on .vx-total .xp { opacity: 1; }
         .vx-core.on .vx-total .num { opacity: 1; }
-        .vx-total.d5 .num { font-size: calc(var(--core) * 0.185); }
-        .vx-total.d6 .num { font-size: calc(var(--core) * 0.16); }
+        .vx-total.d5 .num { font-size: calc(var(--core) * 0.172); }
+        .vx-total.d6 .num { font-size: calc(var(--core) * 0.15); }
         .vx-total.final .num { text-shadow: 0 0 22px rgba(var(--a-rgb), 0.95), 0 0 2px #fff; }
+
+        /* de schatkist: dezelfde kist als vroeger, nu als pure lichtvorm in de kleur van het niveau */
+        .vx-chest { --lk: 0; position: absolute; left: 18%; top: 0; width: 64%; aspect-ratio: 200 / 180; opacity: 0; will-change: transform; pointer-events: none; }
+        .vx-core.on .vx-chest { opacity: 1; }
+        .vx-chest svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+        .vx-ch-halo { position: absolute; left: -22%; top: 4%; width: 144%; height: 110%; border-radius: 50%; opacity: calc(0.12 + 0.55 * var(--lk)); background: radial-gradient(circle, rgba(var(--a-rgb), 0.5) 0, rgba(var(--a-rgb), 0.16) 45%, rgba(var(--a-rgb), 0) 70%); }
+        .vx-ch-flare { position: absolute; left: 6%; top: 18%; width: 88%; height: 66%; border-radius: 50%; opacity: 0; background: radial-gradient(circle, #fff 0, rgba(var(--a-rgb), 0.85) 30%, rgba(var(--a-rgb), 0) 70%); }
+        .vx-chest .ch-floor { fill: rgba(var(--a-rgb), 0.16); }
+        .vx-chest .ch-body, .vx-chest .ch-lid { fill: url(#vxChBody); stroke: rgba(var(--a-rgb), 0.9); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+        .vx-chest .ch-lid { stroke: url(#vxChRim); stroke-width: 1.8; }
+        .vx-chest .ch-pl { fill: none; stroke: rgba(var(--a-rgb), 0.3); stroke-width: 1; vector-effect: non-scaling-stroke; }
+        .vx-chest .ch-band { fill: rgba(var(--a-rgb), 0.2); stroke: rgba(var(--a-rgb), 0.62); stroke-width: 1; vector-effect: non-scaling-stroke; }
+        .vx-chest .ch-lock { fill: rgba(var(--a-rgb), 0.34); stroke: #fff; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+        .vx-chest .ch-gem { fill: #fff; }
+        .vx-chest .ch-gem-g { fill: url(#vxChGlow); opacity: calc(0.25 + 0.75 * var(--lk)); }
+        .vx-chest .ch-seam-g { stroke: rgba(var(--a-rgb), 0.55); stroke-width: 9; stroke-linecap: round; opacity: calc(0.1 + 0.9 * var(--lk)); }
+        .vx-chest .ch-seam { stroke: #fff; stroke-width: 2.4; stroke-linecap: round; opacity: calc(0.18 + 0.82 * var(--lk)); }
+        .vx-chest .ch-core { fill: url(#vxChGlow); opacity: 0; transition: opacity 0.25s ease-out; }
+        .vx-chest .ch-beam { fill: url(#vxChBeam); opacity: 0; transform-origin: 100px 92px; transform: scaleY(0.05); transition: opacity 0.3s ease-out, transform 0.55s cubic-bezier(0.2, 0.9, 0.25, 1); }
+        #vx-lid { transform-origin: 100px 92px; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .vx-chest.open #vx-lid { transform: translateY(-30px) rotate(-19deg); }
+        .vx-chest.open .ch-core { opacity: 1; }
+        .vx-chest.open .ch-beam { opacity: 0.6; transform: scaleY(1); }
+        .vx-chest.open { --lk: 1; }
+        .vx-stage.vx-rest .vx-chest.open .ch-beam { animation: vxChBreath 3.2s ease-in-out infinite; }
+        .vx-stage.vx-rest .vx-chest.open .vx-ch-halo { animation: vxChHalo 3.2s ease-in-out infinite; }
+        @keyframes vxChBreath { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.72; } }
+        @keyframes vxChHalo { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.8; } }
 
         .vx-stars { display: flex; align-items: flex-end; gap: clamp(9px, 2.8vw, 15px); height: 40px; flex: 0 0 auto; }
         .vx-star { position: relative; display: block; width: 32px; height: 32px; }
@@ -3738,6 +3889,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         <span class="pp-m-txt"><b>Naar de puntenwinkel</b><small>Koop upgrades</small></span>
                         <span class="pp-m-wallet" title="XP die je kunt besteden"><span class="mk-coin sm" aria-hidden="true"></span><i id="pp-wallet">0</i> XP</span>
                     </button>
+                    <div id="pp-eve" class="pp-eve hidden">
+                        <button type="button" id="pp-evening" class="pp-evening">
+                            <span class="pp-m-ico" aria-hidden="true">🌙</span>
+                            <span class="pp-m-txt"><b>Naar de avondmarkt</b><small id="pp-ev-sub">Geheimzinnige waren</small></span>
+                        </button>
+                        <div id="pp-eve-list" class="st-card pp-eve-list hidden"></div>
+                    </div>
                     <div class="st-card pp-menu">
                         <button type="button" id="pp-settings" class="pp-link"><span class="pp-l-ico" aria-hidden="true">⚙️</span><span>Instellingen</span><span class="pp-l-go" aria-hidden="true">›</span></button>
                         <button type="button" id="pp-switch" class="pp-link"><span class="pp-l-ico" aria-hidden="true">⇄</span><span>Andere speler kiezen</span><span class="pp-l-go" aria-hidden="true">›</span></button>
@@ -3771,6 +3929,39 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             </div>
             <div id="mk-sheet" class="mk-sheet hidden" role="dialog" aria-modal="true"></div>
         </section>
+
+        <!-- ====================================================================
+             SCHERM: AVONDMARKT (#screen-evening), vanaf level 20, bereikbaar via de profielpagina
+             ==================================================================== -->
+        <section id="screen-evening" class="screen hidden" aria-label="Avondmarkt">
+            <div class="ev-bg" aria-hidden="true"><i class="ev-stars"></i><i class="ev-moon"></i><i class="ev-fog f1"></i><i class="ev-fog f2"></i></div>
+            <div class="ev-wrap">
+                <div class="ev-head">
+                    <button type="button" id="ev-back" class="ev-back">← Terug</button>
+                    <h2 class="ev-title">Avondmarkt</h2>
+                    <div id="ev-wallet" class="ev-wallet" title="XP die je kunt besteden"><span class="mk-coin" aria-hidden="true"></span><span id="ev-xp">0</span><small>XP</small></div>
+                </div>
+                <div id="ev-timer" class="ev-timer"><span aria-hidden="true">🌙</span><span>Nieuwe waren over</span><b id="ev-count">--:--:--</b></div>
+                <div class="ev-scroll" id="ev-scroll">
+                    <div class="ev-sec"><span>Vanavond te koop</span></div>
+                    <div id="ev-offers" class="ev-offers"></div>
+                    <div class="ev-sec"><span>Jouw verzameling</span><b id="ev-found">0/0</b></div>
+                    <div id="ev-grid" class="ev-grid"></div>
+                </div>
+                <div class="ev-hint">Elk item geeft een boost én een straf. Op je profiel zet je er maximaal 3 tegelijk aan.</div>
+            </div>
+            <div id="ev-sheet" class="ev-sheet hidden"></div>
+            <div id="ev-intro" class="ev-intro hidden">
+                <div class="ev-panel">
+                    <div class="ev-orb" aria-hidden="true" style="--ev-rgb: 251, 191, 36">🌙</div>
+                    <h3>De avondmarkt</h3>
+                    <p>Hier verkopen schimmige kooplieden bijzondere spullen. Elk item geeft je een boost, maar vraagt er ook iets voor terug.</p>
+                    <p>Elke dag liggen er drie nieuwe items. Ze zijn duur en blijven van jou. Zet ze op je profiel aan of uit, maximaal drie tegelijk.</p>
+                    <button type="button" id="ev-intro-go" class="ev-btn" style="--ev-rgb: 168, 120, 255">Naar binnen</button>
+                </div>
+            </div>
+        </section>
+
 
         <section id="screen-start" class="screen hidden">
             <header class="start-header">
@@ -3903,6 +4094,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 <div id="fever-strip" class="fever-strip">
                     <span id="fever-status">🎁 ○○○○○</span>
                     <span id="boost-hud" class="boost-hud" aria-label="Ingezette kaarten"></span>
+                    <span id="ev-hud" class="boost-hud ev-hud" aria-label="Actieve avond-items"></span>
                     <span id="fever-goal"></span>
                 </div>
             </div>
@@ -3980,8 +4172,36 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             <circle id="vx-arc" class="arc" r="94" pathLength="100" transform="rotate(-90)"/>
                             <circle id="vx-arc-dot" class="arc-dot" r="3.4" cx="0" cy="-94"/>
                         </svg>
+                        <div id="vx-chest" class="vx-chest" aria-hidden="true">
+                            <i class="vx-ch-halo"></i>
+                            <svg viewBox="0 0 200 180">
+                                <defs>
+                                    <linearGradient id="vxChBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: rgba(var(--a-rgb), 0.3)"/><stop offset="1" style="stop-color: rgba(var(--a-rgb), 0.05)"/></linearGradient>
+                                    <linearGradient id="vxChRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="0.5" style="stop-color: var(--a)"/><stop offset="1" style="stop-color: var(--a2)"/></linearGradient>
+                                    <linearGradient id="vxChBeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="0.3" style="stop-color: var(--a)" stop-opacity="0.5"/><stop offset="1" style="stop-color: var(--a)" stop-opacity="0"/></linearGradient>
+                                    <radialGradient id="vxChGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff"/><stop offset="0.45" style="stop-color: var(--a)"/><stop offset="1" style="stop-color: var(--a)" stop-opacity="0"/></radialGradient>
+                                </defs>
+                                <ellipse class="ch-floor" cx="100" cy="165" rx="74" ry="7"/>
+                                <path class="ch-beam" d="M40 92 L160 92 L214 -92 L-14 -92 Z"/>
+                                <ellipse class="ch-core" cx="100" cy="96" rx="74" ry="30"/>
+                                <rect class="ch-body" x="30" y="92" width="140" height="68" rx="10"/>
+                                <path class="ch-pl" d="M34 115 H166 M34 138 H166"/>
+                                <rect class="ch-band" x="46" y="92" width="12" height="68"/>
+                                <rect class="ch-band" x="142" y="92" width="12" height="68"/>
+                                <line class="ch-seam-g" x1="34" y1="92" x2="166" y2="92"/>
+                                <line class="ch-seam" x1="34" y1="92" x2="166" y2="92"/>
+                                <g id="vx-lid">
+                                    <path class="ch-lid" d="M26 92 C26 48 174 48 174 92 Z"/>
+                                    <path class="ch-band" d="M46 92 C46 58 58 58 58 92 Z"/>
+                                    <path class="ch-band" d="M142 92 C142 58 154 58 154 92 Z"/>
+                                    <rect class="ch-lock" x="84" y="76" width="32" height="32" rx="7"/>
+                                    <circle class="ch-gem-g" cx="100" cy="92" r="17"/>
+                                    <circle class="ch-gem" cx="100" cy="92" r="6"/>
+                                </g>
+                            </svg>
+                            <i class="vx-ch-flare"></i>
+                        </div>
                         <div id="loot-total-val" class="vx-total">
-                            <span class="lab">TOTAAL</span>
                             <span class="num"><span class="plus">+</span><span id="loot-total-num">0</span></span>
                             <span class="xp">XP</span>
                         </div>
@@ -4207,6 +4427,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         </div>
     </div>
 
+    <!-- Avondmarkt geopend (level 20) -->
+    <div id="ev-msg" class="bx-modal hidden" role="dialog" aria-modal="true" aria-label="Avondmarkt geopend">
+        <div class="bx-sheet bx-intro ev-msgsheet">
+            <div class="ev-msg-moon" aria-hidden="true">🌙</div>
+            <h3 class="bx-h">De avondmarkt is open</h3>
+            <p class="ev-msg-text">Op level 20 verschijnt er 's avonds een geheimzinnige markt. Kooplieden verkopen er bijzondere items, met een boost én een prijs.</p>
+            <button type="button" id="ev-msg-go" class="bx-btn go">Naar de avondmarkt</button>
+            <button type="button" id="ev-msg-later" class="bx-btn ghost">Later</button>
+        </div>
+    </div>
+
     <!-- Booster: kaart groot bekijken -->
     <div id="bx-view" class="bx-modal hidden" role="dialog" aria-modal="true" aria-label="Kaart bekijken">
         <div class="bxv-wrap">
@@ -4344,7 +4575,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             playBoostPing: 0.834, playCombo: 0.628, playGemPickup: 1.425, playCritJackpot: 0.473,
             playBonusChest: 0.593, playStar: 0.969, playRecord: 0.523, playCountRoll: 0.418,
             playLevelUp: 0.467, playFireIgnite: 0.715, playFirework: 0.419, playWrong: 0.747,
-            playChestAnticipation: 0.49, playBeamEscalate: 0.688, playVictoryScore: 0.272, playVictoryX: 0.62
+            playChestAnticipation: 0.49, playBeamEscalate: 0.688, playVictoryScore: 0.272, playVictoryX: 0.62, playBonusWin: 0.62,
+            playEveEnter: 0.33, playEveBuy: 0.47, playEveGain: 1.0, playEveLoss: 1.0, playEveToggle: 0.7, playEveFresh: 0.6, playEveDeny: 1.75
         };
         // Hoe de muziek wegzakt tijdens een geluid: [seconden, diepte]
         const SFX_DUCK = {
@@ -4843,6 +5075,76 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const now = this.ctx.currentTime;
                 this.bell(1568, now, 0.35, 0.07);
                 this.bell(2093, now + 0.07, 0.4, 0.06);
+            }
+
+            // ----- Avondmarkt: donker, zacht en een beetje dreigend -----
+            // Een zware deur piept open, daarna één doffe klokslag met een kil belletje
+            playEveEnter() {
+                if (!this.ready()) return;
+                const now = this.ctx.currentTime;
+                this.sweep(now, 0.8, 1500, 260, 0.045);
+                this.tone(196, now + 0.05, 0.7, 'sawtooth', 0.025, 150);
+                this.tone(65.41, now + 0.55, 2.4, 'sine', 0.2, 62);
+                this.tone(130.81, now + 0.55, 1.9, 'sine', 0.09);
+                this.bell(311.13, now + 0.6, 1.6, 0.07, -0.2);
+                this.bell(466.16, now + 0.78, 1.5, 0.05, 0.25);
+                this.bell(622.25, now + 1.12, 1.4, 0.035, -0.1);
+            }
+            // Kopen: een lage gong en vier bellen omhoog in mineur
+            playEveBuy(tier = 0) {
+                if (!this.ready()) return;
+                const now = this.ctx.currentTime;
+                this.tone(73.42, now, 2.6, 'sine', 0.24, 70);
+                this.tone(146.83, now, 1.8, 'triangle', 0.08);
+                this.noise(now, 0.35, 700, 'lowpass', 0.06);
+                const up = [293.66, 349.23, 440, 587.33, 698.46, 880];
+                const n = 4 + Math.min(2, tier);
+                for (let i = 0; i < n; i++) this.bell(up[i], now + 0.14 + i * 0.11, 1.1, 0.09, (i % 2 ? 0.25 : -0.25));
+                if (tier >= 3) { this.bell(1174.66, now + 0.14 + n * 0.11, 1.5, 0.07); this.bell(1396.91, now + 0.26 + n * 0.11, 1.8, 0.05); }
+            }
+            // Bonus van een item: warm donker belletje
+            playEveGain() {
+                if (!this.ready()) return;
+                const now = this.ctx.currentTime;
+                this.bell(659.25, now, 0.55, 0.075, -0.15);
+                this.bell(783.99, now + 0.07, 0.6, 0.06, 0.15);
+                this.tone(110, now, 0.3, 'sine', 0.06, 100);
+            }
+            // Straf van een item: dof, zakkend, net niet gemeen
+            playEveLoss() {
+                if (!this.ready()) return;
+                const now = this.ctx.currentTime;
+                this.tone(207.65, now, 0.42, 'sine', 0.14, 120);
+                this.tone(103.83, now, 0.5, 'triangle', 0.1, 70);
+                this.tone(196, now + 0.02, 0.3, 'sawtooth', 0.025, 130);
+                this.noise(now, 0.22, 380, 'lowpass', 0.06);
+            }
+            // Item aan of uit: aan = twee bellen omhoog, uit = één lage klok
+            playEveToggle(on) {
+                if (!this.ready()) return;
+                const now = this.ctx.currentTime;
+                if (on) {
+                    this.bell(392, now, 0.7, 0.1, -0.2);
+                    this.bell(587.33, now + 0.09, 0.9, 0.09, 0.2);
+                    this.tone(98, now, 0.5, 'sine', 0.1, 92);
+                } else {
+                    this.bell(293.66, now, 0.8, 0.08);
+                    this.tone(82.41, now, 0.4, 'sine', 0.09, 70);
+                }
+            }
+            // Nieuwe waren: drie kille belletjes
+            playEveFresh() {
+                if (!this.ready()) return;
+                const now = this.ctx.currentTime;
+                [[523.25, 0], [622.25, 0.18], [783.99, 0.36]].forEach(([f, d]) => this.bell(f, now + d, 1.2, 0.08, d ? 0.2 : -0.2));
+                this.tone(65.41, now, 1.2, 'sine', 0.1, 62);
+            }
+            // Drie items zijn al aan (of te weinig XP): kort, laag, afwijzend
+            playEveDeny() {
+                if (!this.ready()) return;
+                const now = this.ctx.currentTime;
+                this.tone(155.56, now, 0.12, 'square', 0.04);
+                this.tone(138.59, now + 0.11, 0.2, 'square', 0.04, 130);
             }
 
             playCombo() {
@@ -5878,9 +6180,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             playBonusEnd() {
                 if (!this.ready()) return;
                 const t = this.ctx.currentTime;
-                [60, 64, 67, 72, 76].forEach((m) => this.brass(m, t, 0.9, 0.9));
-                this.tone(70, t, 0.6, 'sine', 0.4, 34);
-                this.cymbal(t, 1);
+                const mf = (m) => 440 * Math.pow(2, (m - 69) / 12);
+                this.tone(300, t, 0.2, 'sine', 0.5, 105);
+                this.tone(120, t, 0.5, 'sine', 0.5, 46);
+                [48, 55, 60, 64, 67, 72].forEach((m) => { this.tone(mf(m), t, 0.9, 'sawtooth', 0.07, null); this.tone(mf(m) * 1.004, t, 0.9, 'sawtooth', 0.07, null); });
+                [96, 100, 103].forEach((m, i) => {
+                    const f = mf(m);
+                    this.tone(f, t + 0.02 + i * 0.055, 0.8, 'sine', 0.13, null);
+                    this.tone(f * 2.76, t + 0.02 + i * 0.055, 0.3, 'sine', 0.05, null);
+                });
             }
 
             // Overwinningsscherm: elke stap van de teller stijgt een stukje in toonhoogte (p loopt van 0 tot 1)
@@ -5893,16 +6201,323 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const f = 659.25 * Math.pow(2, semis / 12);
                 this.tone(f, t, big ? 0.34 : 0.14, 'triangle', big ? 0.2 : 0.15);
                 this.tone(f * 2, t, big ? 0.24 : 0.08, 'sine', 0.07);
-                if (big) this.bell(f * 2, t, 0.5, 0.08);
+                if (big) { this.tone(f * 2.76, t, 0.5, 'sine', 0.06); this.tone(f * 5.4, t, 0.2, 'sine', 0.025); }
             }
 
-            // Slot van de telling: de bekende slotstoot met extra glinstering
-            playBonusFinale() {
-                if (!this.ready()) return;
-                const B = 60 / 144;
-                const T0 = this.ctx.currentTime + 0.04;
-                this.duck(2.6, 0.3);
-                this.victoryStinger((beat) => T0 + beat * B, B, 0, 2, 4);
+            // Slot van de bonusronde: dezelfde klankwereld als de overwinning na een gewone ronde. Eerst loopt de energie naar binnen
+            // (zwellend dominant-akkoord, stijgende ruis en toon), dan een korte stilte, dan de klap: laag, akkoord, arpeggio en glasheldere bellen,
+            // met daarna een zwevend akkoord. `o.charge` = seconden opbouw voor de klap, `o.tier` 1 t/m 3 = hoeveel lagen mee klinken.
+            // Alles wordt vooruit ingepland op de audioklok; de teruggegeven `skip()` neemt het weg en speelt een korte afsluiter.
+            playBonusWin(o) {
+                if (!this.ready() || !this.noiseBuf) return null;
+                const c = this.ctx;
+                o = o || {};
+                const master = this._lv;
+                this._lv = 1;
+                const L = Math.max(1, Math.min(3, o.tier || 2));
+                const CH = Math.max(0.3, o.charge || 0.55);
+                const T0 = c.currentTime + 0.05;
+                const mf = (m) => 440 * Math.pow(2, (m - 69) / 12);
+                let seed = 4321 + L * 91;
+                const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+                const bus = c.createGain();
+                const shelf = c.createBiquadFilter();
+                shelf.type = 'highshelf';
+                shelf.frequency.value = 4500;
+                shelf.gain.value = -3;
+                const lpf = c.createBiquadFilter();
+                lpf.type = 'lowpass';
+                lpf.frequency.value = 12000;
+                lpf.Q.value = 0.5;
+                const out = c.createGain();
+                out.gain.value = master * this.sfxVol * 0.8;
+                const lim = c.createWaveShaper();
+                const lc = new Float32Array(2048);
+                for (let i = 0; i < 2048; i++) { const x = (i / 2047) * 2 - 1; lc[i] = 0.92 * Math.tanh(x / 0.92); }
+                lim.curve = lc;
+                try { lim.oversample = '2x'; } catch (e) {}
+                bus.connect(shelf);
+                shelf.connect(lpf);
+                lpf.connect(out);
+                out.connect(lim);
+                lim.connect(c.destination);
+                let send = null;
+                if (this.conv) {
+                    send = c.createGain();
+                    send.gain.value = 0.085;
+                    bus.connect(send);
+                    send.connect(this.conv);
+                }
+                const post = c.createGain();
+                post.connect(bus);
+                const bBus = c.createGain();
+                bBus.gain.value = 1.4;
+                bBus.connect(bus);
+                const satOut = c.createGain();
+                satOut.gain.value = 0.26;
+                satOut.connect(bus);
+                const sat = c.createWaveShaper();
+                const cv = new Float32Array(1024);
+                for (let i = 0; i < 1024; i++) { const x = (i / 1023) * 2 - 1; cv[i] = Math.tanh(x * 2.4) / Math.tanh(2.4); }
+                sat.curve = cv;
+                try { sat.oversample = '2x'; } catch (e) {}
+                sat.connect(satOut);
+
+                const at = (t) => T0 + t;
+                const T = (f, t, d, type, pk, f1, oo) => this.tone(f, at(t), d, type, pk, f1 == null ? null : f1, oo || { bus });
+                const N = (t, d, ff, ft, pk, oo) => this.noise(at(t), d, ff, ft, pk, oo || { bus });
+                const trk = (n) => { this.trackNode(n); return n; };
+                const sub = (t, pk, f0, f1, dur) => {
+                    const os = c.createOscillator(), g = c.createGain();
+                    os.type = 'sine';
+                    os.frequency.setValueAtTime(f0, at(t));
+                    os.frequency.exponentialRampToValueAtTime(f1, at(t) + 0.15);
+                    g.gain.setValueAtTime(0.0001, at(t));
+                    g.gain.linearRampToValueAtTime(pk, at(t) + 0.005);
+                    g.gain.setValueAtTime(pk, at(t) + 0.08);
+                    g.gain.exponentialRampToValueAtTime(0.0001, at(t) + dur);
+                    os.connect(g);
+                    g.connect(sat);
+                    os.start(at(t));
+                    os.stop(at(t) + dur + 0.05);
+                    trk(os);
+                };
+                const thump = (t, pk, f0, f1, dur) => {
+                    const os = c.createOscillator(), g = c.createGain();
+                    os.type = 'sine';
+                    os.frequency.setValueAtTime(f0, at(t));
+                    os.frequency.exponentialRampToValueAtTime(f1, at(t) + 0.05);
+                    g.gain.setValueAtTime(0.0001, at(t));
+                    g.gain.linearRampToValueAtTime(pk, at(t) + 0.002);
+                    g.gain.exponentialRampToValueAtTime(0.0001, at(t) + dur);
+                    os.connect(g);
+                    g.connect(bus);
+                    os.start(at(t));
+                    os.stop(at(t) + dur + 0.04);
+                    trk(os);
+                };
+                const glass = (f, t, dur, pk, dest, pan) => {
+                    const oo = { bus: dest || bus, pan: pan || 0 };
+                    T(f, t, dur, 'sine', pk, null, oo);
+                    T(f * 2.76, t, dur * 0.36, 'sine', pk * 0.4, null, oo);
+                    T(f * 5.4, t, dur * 0.16, 'sine', pk * 0.18, null, oo);
+                };
+                const stab = (midis, t, dur, pk, oo) => {
+                    oo = oo || {};
+                    const lp = c.createBiquadFilter();
+                    lp.type = 'lowpass';
+                    lp.Q.value = 0.7;
+                    lp.frequency.setValueAtTime(oo.lp0 || 9000, at(t));
+                    lp.frequency.exponentialRampToValueAtTime(oo.lp1 || 1500, at(t) + Math.min(dur, 0.7));
+                    const g = c.createGain();
+                    g.gain.setValueAtTime(0.0001, at(t));
+                    g.gain.linearRampToValueAtTime(pk * 1.3, at(t) + 0.002);
+                    g.gain.exponentialRampToValueAtTime(pk * 0.62, at(t) + 0.07);
+                    g.gain.setValueAtTime(pk * 0.62, at(t) + Math.max(0.08, dur - 0.6));
+                    g.gain.exponentialRampToValueAtTime(0.0001, at(t) + dur);
+                    midis.forEach((m) => {
+                        [-7, 7].forEach((dt) => {
+                            const os = c.createOscillator(), og = c.createGain();
+                            os.type = 'sawtooth';
+                            os.frequency.value = mf(m);
+                            os.detune.value = dt;
+                            og.gain.value = 0.9 / midis.length;
+                            os.connect(og);
+                            og.connect(lp);
+                            os.start(at(t));
+                            os.stop(at(t) + dur + 0.05);
+                            trk(os);
+                        });
+                    });
+                    lp.connect(g);
+                    g.connect(oo.dest || bus);
+                };
+                const swoosh = (t0, t1, f0, f1, g0, g1, q, dest, off) => {
+                    const src = c.createBufferSource();
+                    src.buffer = this.noiseBuf;
+                    src.loop = true;
+                    const bp = c.createBiquadFilter();
+                    bp.type = 'bandpass';
+                    bp.Q.value = q;
+                    bp.frequency.setValueAtTime(f0, at(t0));
+                    bp.frequency.exponentialRampToValueAtTime(f1, at(t1));
+                    const g = c.createGain();
+                    g.gain.setValueAtTime(Math.max(0.0001, g0), at(t0));
+                    g.gain.exponentialRampToValueAtTime(Math.max(0.0001, g1), at(t1 - 0.004));
+                    g.gain.linearRampToValueAtTime(0, at(t1 + 0.01));
+                    src.connect(bp);
+                    bp.connect(g);
+                    g.connect(dest || bus);
+                    src.start(at(t0), off || 0.4);
+                    src.stop(at(t1 + 0.05));
+                    trk(src);
+                };
+
+                // ===== opbouw: de energie loopt naar binnen (0 tot CH), de laatste 40 ms is stilte =====
+                const tB = CH - 0.04;
+                {   // zwellend dominant: G7
+                    const lp = c.createBiquadFilter();
+                    lp.type = 'lowpass';
+                    lp.Q.value = 1.1;
+                    lp.frequency.setValueAtTime(260, at(0));
+                    lp.frequency.exponentialRampToValueAtTime(900, at(Math.max(0.2, tB - 0.35)));
+                    lp.frequency.exponentialRampToValueAtTime(4200, at(tB));
+                    const g = c.createGain();
+                    g.gain.setValueAtTime(0.0001, at(0));
+                    g.gain.exponentialRampToValueAtTime(0.01, at(Math.max(0.2, tB - 0.35)));
+                    g.gain.exponentialRampToValueAtTime(0.16, at(tB));
+                    [43, 59, 62, 65, 67].forEach((m, i) => {
+                        (i === 0 ? [0] : [-8, 8]).forEach((dt) => {
+                            const os = c.createOscillator(), og = c.createGain();
+                            os.type = i === 0 ? 'triangle' : 'sawtooth';
+                            os.frequency.value = mf(m);
+                            os.detune.value = dt;
+                            og.gain.value = i === 0 ? 0.6 : 0.17;
+                            os.connect(og);
+                            og.connect(lp);
+                            os.start(at(0));
+                            os.stop(at(tB + 0.05));
+                            trk(os);
+                        });
+                    });
+                    lp.connect(g);
+                    g.connect(bBus);
+                }
+                swoosh(0.04, tB, 450, 9500, 0.002, 0.11, 1.0, bBus, 0.5);
+                {   // stijgende toon, eindigt op de dominant
+                    const gl = c.createOscillator(), gg = c.createGain();
+                    gl.type = 'triangle';
+                    gl.frequency.setValueAtTime(mf(60), at(0.02));
+                    gl.frequency.exponentialRampToValueAtTime(mf(L === 3 ? 103 : 91), at(tB));
+                    gg.gain.setValueAtTime(0.0001, at(0.02));
+                    gg.gain.exponentialRampToValueAtTime(0.1, at(tB));
+                    gl.connect(gg);
+                    gg.connect(bBus);
+                    gl.start(at(0.02));
+                    gl.stop(at(tB + 0.05));
+                    trk(gl);
+                }
+                swoosh(0.1, tB, 900, 11000, 0.0001, 0.14, 1.6, bBus, 1.2);
+                bBus.gain.setValueAtTime(1.4, at(tB - 0.004));
+                bBus.gain.linearRampToValueAtTime(0, at(tB + 0.01));
+
+                // ===== klap: laag, midden en hoog tegelijk =====
+                const tc = CH;
+                N(tc, 0.014, 3200, 'bandpass', 0.75);
+                N(tc, 0.03, 1500, 'highpass', 0.4);
+                thump(tc, L === 3 ? 0.95 : 0.8, 420, 115, 0.3);
+                sub(tc, L === 3 ? 0.9 : 0.75, 125, 44, L === 3 ? 1.5 : (L === 2 ? 1.15 : 0.95));
+                N(tc, 0.07, 2400, 'bandpass', 0.3);
+                N(tc, 0.18, 7000, 'highpass', 0.14);
+                stab([48, 55, 60, 64, 67, 72, 76], tc, [1.15, 1.5, 2.1][L - 1], 0.66);
+                if (L >= 2) stab([84, 88, 91], tc, 0.9, 0.26, { lp0: 11000, lp1: 3500 });
+                if (L === 3) {
+                    stab([36, 48, 60, 72, 76, 79, 84], tc, 1.5, 0.5);
+                    stab([60, 64, 67, 72, 79, 84], tc + 0.13, 1.2, 0.34);
+                }
+                {
+                    const arpN = [6, 8, 12][L - 1];
+                    const arpD = [0.04, 0.03, 0.024][L - 1];
+                    const arp = [72, 76, 79, 84, 88, 91, 96, 100, 103, 108, 112, 115];
+                    for (let i = 0; i < arpN; i++) {
+                        const f = mf(arp[i]);
+                        const pk = 0.2 - 0.007 * i;
+                        const st = tc + 0.015 + i * arpD;
+                        const oo = { bus, pan: (i % 2 ? 0.35 : -0.35) };
+                        T(f, st, 0.16, 'triangle', pk, null, oo);
+                        T(f * 2, st, 0.1, 'square', pk * 0.18, null, oo);
+                    }
+                }
+                {
+                    const chimes = L === 1 ? [96, 100, 103] : (L === 2 ? [96, 100, 103, 108] : [96, 100, 103, 108, 112]);
+                    chimes.forEach((m, i) => glass(mf(m), tc + 0.02 + i * 0.055, 1.1 + 0.1 * i, 0.15 - 0.008 * i, bus, (i % 2 ? 0.45 : -0.45)));
+                    [0, 0.011, 0.027, 0.05].forEach((dt) => N(tc + dt, 0.005, 5600, 'highpass', 0.2));
+                    const sp = [96, 98, 100, 103, 105, 108];
+                    const cnt = [10, 16, 26][L - 1];
+                    for (let i = 0; i < cnt; i++) {
+                        const st = tc + 0.08 + Math.pow(rnd(), 1.6) * 0.85;
+                        T(mf(sp[Math.floor(rnd() * sp.length)]), st, 0.1 + rnd() * 0.08, 'sine', 0.04 + rnd() * 0.05, null, { bus, pan: rnd() * 1.6 - 0.8 });
+                    }
+                }
+                // ===== uitloop: record en niveaustijging in dezelfde stijl als bij een gewone ronde =====
+                let tx = tc + 0.9;
+                if (o.record) {
+                    [[2093, 0], [3136, 0.06], [2637, 0.12], [4186, 0.18]].forEach((x) => glass(x[0], tx + x[1], 0.9, 0.14, post));
+                    stab([72, 76, 79, 84], tx, 0.8, 0.3, { dest: post, lp0: 9000, lp1: 2500 });
+                    tx += 0.55;
+                }
+                if (o.levelUp) {
+                    [76, 79, 81, 84, 86, 88, 91, 93, 96].forEach((m, i) => T(mf(m), tx + i * 0.07, 0.04, 'triangle', 0.06, null, { bus: post }));
+                    const t2 = tx + 0.6;
+                    [72, 76, 79, 84, 88, 91, 96].forEach((m, i) => glass(mf(m), t2 + i * 0.05, 0.7, 0.15, post));
+                    stab([60, 64, 67, 72], t2, 1.0, 0.3, { dest: post });
+                    N(t2, 0.35, 5000, 'highpass', 0.1, { bus: post });
+                }
+                {   // rust: zwevend akkoord (C groot, none) dat langzaam wegvalt
+                    const tr = tc + 0.35;
+                    const lp = c.createBiquadFilter();
+                    lp.type = 'lowpass';
+                    lp.frequency.value = 2200;
+                    const g = c.createGain();
+                    g.gain.setValueAtTime(0.0001, at(tr));
+                    g.gain.linearRampToValueAtTime(0.06, at(tr + 0.7));
+                    g.gain.exponentialRampToValueAtTime(0.0001, at(tr + 5.5));
+                    [48, 55, 64, 71, 74].forEach((m) => {
+                        const os = c.createOscillator(), og = c.createGain();
+                        os.type = 'triangle';
+                        os.frequency.value = mf(m);
+                        og.gain.value = 0.2;
+                        os.connect(og);
+                        og.connect(lp);
+                        os.start(at(tr));
+                        os.stop(at(tr + 5.6));
+                        trk(os);
+                    });
+                    lp.connect(g);
+                    g.connect(post);
+                    [93, 98, 96, 100, 103].forEach((m, i) => glass(mf(m), tc + 1.2 + i * 0.7 + rnd() * 0.15, 1.2, 0.04, post, rnd() * 1.4 - 0.7));
+                }
+                this.duck(CH + 3, 0.3);
+                const nodes = [bus, shelf, lpf, out, lim, send, post, bBus, satOut, sat];
+                return {
+                    t0: T0,
+                    tHit: T0 + tc,
+                    // Overslaan: alles in 30 ms wegnemen en een korte afsluitende klank spelen
+                    skip: () => {
+                        try {
+                            const tn = c.currentTime;
+                            bus.gain.cancelScheduledValues(tn);
+                            bus.gain.setValueAtTime(bus.gain.value, tn);
+                            bus.gain.linearRampToValueAtTime(0, tn + 0.03);
+                            setTimeout(() => this.stopAllScheduled(), 80);
+                            const s0 = c.currentTime + 0.04;
+                            const fin = c.createGain();
+                            fin.gain.value = 1;
+                            fin.connect(shelf);
+                            const lp2 = c.createBiquadFilter();
+                            lp2.type = 'lowpass';
+                            lp2.frequency.setValueAtTime(6500, s0);
+                            lp2.frequency.exponentialRampToValueAtTime(1500, s0 + 0.5);
+                            const g2 = c.createGain();
+                            g2.gain.setValueAtTime(0.0001, s0);
+                            g2.gain.linearRampToValueAtTime(0.42, s0 + 0.004);
+                            g2.gain.exponentialRampToValueAtTime(0.0001, s0 + 0.8);
+                            [48, 55, 60, 64, 67, 72].forEach((m) => {
+                                const os = c.createOscillator(), og = c.createGain();
+                                os.type = 'sawtooth';
+                                os.frequency.value = mf(m);
+                                og.gain.value = 0.9 / 6;
+                                os.connect(og);
+                                og.connect(lp2);
+                                os.start(s0);
+                                os.stop(s0 + 0.85);
+                            });
+                            lp2.connect(g2);
+                            g2.connect(fin);
+                        } catch (e) {}
+                    },
+                    dispose: () => { nodes.forEach((n) => { try { if (n) n.disconnect(); } catch (e) {} }); }
+                };
             }
         }
 
@@ -6549,6 +7164,34 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 ]
             }
 ,
+            evening: {
+                // Alleen voor de avondmarkt (niet in Mix of de muziekknop): a-klein met een kleine tweede trap, hartslag en tikkende klok
+                name: 'Middernachtmarkt', vol: 1.12, bpm: 72, swing: 0, pump: 0.55, fixedLevel: 2, filter: 3300,
+                noCrash: true, noFill: true, noHatFill: true, rimSnare: true,
+                leadType: 'organ', arpType: 'harpsi', bassType: 'walk', padType: 'soft', stab: [],
+                prog: [
+                    { r: 45, t: [57, 60, 64] }, { r: 46, t: [58, 62, 65] }, { r: 45, t: [57, 60, 64] }, { r: 40, t: [56, 59, 64] },
+                    { r: 38, t: [57, 62, 65] }, { r: 46, t: [58, 62, 65] }, { r: 40, t: [56, 59, 62] }, { r: 40, t: [56, 59, 64] }
+                ],
+                kick:  [1,0,0,1, 0,0,0,0, 1,0,0,1, 0,0,0,0],
+                snare: [0,0,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0],
+                hat:   [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
+                open:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+                clap: false,
+                bass:  [0,N,N,N, N,N,N,N, N,N,N,N, 7,N,N,N],
+                arp:   [0,N,N,2, N,N,1,N, N,N,2,N, 3,N,N,N],
+                lead: [
+                    [[0,76,6],[8,72,4],[12,71,4]],
+                    [[0,77,6],[8,74,4],[12,70,4]],
+                    [[0,72,4],[4,76,4],[8,81,6],[14,79,2]],
+                    [[0,80,6],[8,76,4],[12,74,2],[14,71,2]],
+                    [[0,77,6],[8,74,4],[12,69,4]],
+                    [[0,74,4],[4,77,4],[8,82,6],[14,81,2]],
+                    [[0,80,4],[4,79,2],[6,76,2],[8,74,6],[14,71,2]],
+                    [[0,76,8],[8,71,4],[12,68,4]]
+                ]
+            }
+,
             menu: {
                 // Menumuziek (profielen, instellingen, tafelkeuze, statistieken): rustig avontuurlijk, met orgel en klavecimbel
                 name: 'Schatkaart', vol: 1.08, bpm: 96, swing: 0, pump: 0.75, fixedLevel: 2, filter: 4800,
@@ -7155,7 +7798,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             pickTrack(theme) {
                 let key = theme;
                 if (!MUSIC_TRACKS[key]) {
-                    const keys = Object.keys(MUSIC_TRACKS).filter((k) => k !== this.lastMixKey && k !== 'market' && k !== 'menu' && k !== 'booster');
+                    const keys = Object.keys(MUSIC_TRACKS).filter((k) => k !== this.lastMixKey && k !== 'market' && k !== 'evening' && k !== 'menu' && k !== 'booster');
                     key = keys[Math.floor(Math.random() * keys.length)];
                 }
                 this.lastMixKey = key;
@@ -7957,49 +8600,66 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 legend: { name: 'Legendarisch', rank: 3 }
             };
             // Let op: de id's blijven gelijk (ze staan in opgeslagen verzamelingen); alleen namen, teksten en waarden zijn aangepast
+            // <<CSV:BX_CARDS (gegenereerd uit items.csv; pas de csv aan en niet deze regels)
             const BX_CARDS = [
-                // gewoon
-                { id: 'xp10',      r: 'common', icon: '🌟', name: 'Sterrenstof',     text: '+15% XP op elk goed antwoord', k: 'xp', v: 0.15 },
-                { id: 'speed50',   r: 'common', icon: '👟', name: 'Vlotte vingers',  text: 'Snelheidsbonus +100%', k: 'speed', v: 1 },
-                { id: 'hard50',    r: 'common', icon: '🌶️', name: 'Pittige hap',     text: '+75% XP op moeilijke sommen', k: 'hard', v: 0.75 },
-                { id: 'streak100', r: 'common', icon: '🔥', name: 'Vonkje',          text: 'Reeksbonus +150%', k: 'streak', v: 1.5 },
-                { id: 'warm5',     r: 'common', icon: '🏁', name: 'Vliegende start', text: 'Eerste 8 goede antwoorden: dubbele XP', k: 'warm', v: 8 },
-                { id: 'sprint50',  r: 'common', icon: '🏃', name: 'Eindsprint',      text: 'Vraag 16 t/m 20: +75% XP', k: 'sprint', v: 0.75 },
-                { id: 'mile',      r: 'common', icon: '🚩', name: 'Mijlpaal',        text: 'Elk 5e goede antwoord: +40 XP', k: 'mile', v: 40 },
-                { id: 'last',      r: 'common', icon: '🥊', name: 'Slotstoot',       text: 'Laatste vraag goed: +100 XP', k: 'last', v: 100 },
-                // zeldzaam
-                { id: 'xp25',      r: 'rare',   icon: '💫', name: 'Sterrenregen',    text: '+35% XP op elk goed antwoord', k: 'xp', v: 0.35 },
-                { id: 'speed100',  r: 'rare',   icon: '🏎️', name: 'Turbovingers',    text: 'Snelheidsbonus +200%', k: 'speed', v: 2 },
-                { id: 'hard100',   r: 'rare',   icon: '🌋', name: 'Vuurproef',       text: '+150% XP op moeilijke sommen', k: 'hard', v: 1.5 },
-                { id: 'chest2',    r: 'rare',   icon: '🎁', name: 'Rijke schat',     text: 'Schatkisten leveren ×3 op', k: 'chest', v: 3 },
-                { id: 'comeback',  r: 'rare',   icon: '💪', name: 'Tweede kans',     text: 'Na een foutje: volgend goed antwoord +80 XP', k: 'comeback', v: 80 },
-                { id: 'shield',    r: 'rare',   icon: '🛡️', name: 'Reeksschild',     text: 'Je eerste fout verbreekt je reeks niet', k: 'shield', v: 1 },
-                { id: 'star50',    r: 'rare',   icon: '🎓', name: 'Slimme leerling', text: 'Nieuwe tafelster: +75% sterbonus', k: 'star', v: 0.75 },
-                { id: 'fasthard',  r: 'rare',   icon: '🦸', name: 'Snelle held',     text: 'Moeilijke som én snel: +60 XP extra', k: 'fasthard', v: 60 },
-                { id: 'chain',     r: 'rare',   icon: '⛓️', name: 'Bliksemketting',  text: '3 snelle antwoorden achter elkaar: +80 XP', k: 'chain', v: 80 },
-                { id: 'total12',   r: 'rare',   icon: '🎼', name: 'Slotakkoord',     text: '+12% op je totale ronde-XP', k: 'total', v: 0.12 },
-                // episch
-                { id: 'xp50',      r: 'epic',   icon: '💎', name: 'Diamantkracht',   text: '+75% XP op elk goed antwoord', k: 'xp', v: 0.75 },
-                { id: 'speed200',  r: 'epic',   icon: '🌩️', name: 'Bliksemschicht',  text: 'Snelheidsbonus +350%', k: 'speed', v: 3.5 },
-                { id: 'hard200',   r: 'epic',   icon: '🐲', name: 'Drakentemmer',    text: '+300% XP op moeilijke sommen', k: 'hard', v: 3 },
-                { id: 'chest3',    r: 'epic',   icon: '💰', name: 'Schatkamer',      text: 'Schatkisten leveren ×5 op', k: 'chest', v: 5 },
-                { id: 'perfect2',  r: 'epic',   icon: '👑', name: 'Kroonbonus',      text: 'Perfecte ronde: +1.000 XP extra', k: 'perfect', v: 2 },
-                { id: 'time100',   r: 'epic',   icon: '⏱️', name: 'Tijdmeester',     text: 'Tijdbonus +150%', k: 'time', v: 1.5 },
-                { id: 'star100',   r: 'epic',   icon: '🏅', name: 'Meesterbrein',    text: 'Nieuwe tafelster: +150% sterbonus', k: 'star', v: 1.5 },
-                { id: 'team',      r: 'epic',   icon: '🤝', name: 'Teamgeest',       text: 'Elke andere ingezette kaart: +20% XP op goede antwoorden', k: 'team', v: 0.2 },
-                { id: 'boss',      r: 'epic',   icon: '🔨', name: 'Baasbreker',      text: 'Goed antwoord op een eindbaas: +150 XP', k: 'boss', v: 150 },
-                { id: 'rainbow',   r: 'epic',   icon: '🎨', name: 'Kleurenset',      text: '3 kaarten van verschillende zeldzaamheid: +500 XP', k: 'rainbow', v: 500 },
-                { id: 'perftime',  r: 'epic',   icon: '💯', name: 'Vlekkeloos & vlot', text: 'Perfecte ronde mét tijdbonus: +600 XP', k: 'perftime', v: 600 },
-                // legendarisch
-                { id: 'xp100',     r: 'legend', icon: '☀️', name: 'Gouden ronde',    text: '+150% XP op elk goed antwoord', k: 'xp', v: 1.5 },
-                { id: 'hard300',   r: 'legend', icon: '🗡️', name: 'Eindbazenjager',  text: '+500% XP op moeilijke sommen', k: 'hard', v: 5 },
-                { id: 'chest5',    r: 'legend', icon: '🏰', name: 'Drakenschat',     text: 'Schatkisten leveren ×8 op', k: 'chest', v: 8 },
-                { id: 'speed400',  r: 'legend', icon: '🌠', name: 'Komeetvingers',   text: 'Snelheidsbonus +700%', k: 'speed', v: 7 },
-                { id: 'hot',       r: 'legend', icon: '☄️', name: 'Vuurstaart',      text: 'Vanaf een reeks van 10: +60% XP op goede antwoorden', k: 'hot', v: 0.6 },
-                { id: 'shield2',   r: 'legend', icon: '🔰', name: 'Dubbel schild',   text: 'Je eerste 2 fouten verbreken je reeks niet', k: 'shield', v: 2 },
-                { id: 'time300',   r: 'legend', icon: '⌛', name: 'Tijdheer',        text: 'Tijdbonus +300%', k: 'time', v: 3 },
-                { id: 'total40',   r: 'legend', icon: '🌅', name: 'Grootse finale',  text: '+40% op je totale ronde-XP', k: 'total', v: 0.4 }
+                { id: 'xp10', r: 'common', icon: '🌟', name: 'Sterrenstof', text: '+15% XP op elk goed antwoord', k: 'xp', v: 0.15 },
+                { id: 'speed50', r: 'common', icon: '👟', name: 'Vlotte vingers', text: 'Snelheidsbonus +100%', k: 'speed', v: 1 },
+                { id: 'hard50', r: 'common', icon: '🌶️', name: 'Pittige hap', text: '+75% XP op moeilijke sommen', k: 'hard', v: 0.75 },
+                { id: 'streak100', r: 'common', icon: '🔥', name: 'Vonkje', text: 'Reeksbonus +150%', k: 'streak', v: 1.5 },
+                { id: 'warm5', r: 'common', icon: '🏁', name: 'Vliegende start', text: 'Eerste 8 goede antwoorden: dubbele XP', k: 'warm', v: 8 },
+                { id: 'sprint50', r: 'common', icon: '🏃', name: 'Eindsprint', text: 'Vraag 16 t/m 20: +75% XP', k: 'sprint', v: 0.75 },
+                { id: 'mile', r: 'common', icon: '🚩', name: 'Mijlpaal', text: 'Elk 5e goede antwoord: +40 XP', k: 'mile', v: 40 },
+                { id: 'last', r: 'common', icon: '🥊', name: 'Slotstoot', text: 'Laatste vraag goed: +100 XP', k: 'last', v: 100 },
+                { id: 'xp25', r: 'rare', icon: '💫', name: 'Sterrenregen', text: '+35% XP op elk goed antwoord', k: 'xp', v: 0.35 },
+                { id: 'speed100', r: 'rare', icon: '🏎️', name: 'Turbovingers', text: 'Snelheidsbonus +200%', k: 'speed', v: 2 },
+                { id: 'hard100', r: 'rare', icon: '🌋', name: 'Vuurproef', text: '+150% XP op moeilijke sommen', k: 'hard', v: 1.5 },
+                { id: 'chest2', r: 'rare', icon: '🎁', name: 'Rijke schat', text: 'Schatkisten leveren ×3 op', k: 'chest', v: 3 },
+                { id: 'comeback', r: 'rare', icon: '💪', name: 'Tweede kans', text: 'Na een foutje: volgend goed antwoord +80 XP', k: 'comeback', v: 80 },
+                { id: 'shield', r: 'rare', icon: '🛡️', name: 'Reeksschild', text: 'Je eerste fout verbreekt je reeks niet', k: 'shield', v: 1 },
+                { id: 'star50', r: 'rare', icon: '🎓', name: 'Slimme leerling', text: 'Nieuwe tafelster: +75% sterbonus', k: 'star', v: 0.75 },
+                { id: 'fasthard', r: 'rare', icon: '🦸', name: 'Snelle held', text: 'Moeilijke som én snel: +60 XP extra', k: 'fasthard', v: 60 },
+                { id: 'chain', r: 'rare', icon: '⛓️', name: 'Bliksemketting', text: '3 snelle antwoorden achter elkaar: +80 XP', k: 'chain', v: 80 },
+                { id: 'total12', r: 'rare', icon: '🎼', name: 'Slotakkoord', text: '+12% op je totale ronde-XP', k: 'total', v: 0.12 },
+                { id: 'xp50', r: 'epic', icon: '💎', name: 'Diamantkracht', text: '+75% XP op elk goed antwoord', k: 'xp', v: 0.75 },
+                { id: 'speed200', r: 'epic', icon: '🌩️', name: 'Bliksemschicht', text: 'Snelheidsbonus +350%', k: 'speed', v: 3.5 },
+                { id: 'hard200', r: 'epic', icon: '🐲', name: 'Drakentemmer', text: '+300% XP op moeilijke sommen', k: 'hard', v: 3 },
+                { id: 'chest3', r: 'epic', icon: '💰', name: 'Schatkamer', text: 'Schatkisten leveren ×5 op', k: 'chest', v: 5 },
+                { id: 'perfect2', r: 'epic', icon: '👑', name: 'Kroonbonus', text: 'Perfecte ronde: +1.000 XP extra', k: 'perfect', v: 2 },
+                { id: 'time100', r: 'epic', icon: '⏱️', name: 'Tijdmeester', text: 'Tijdbonus +150%', k: 'time', v: 1.5 },
+                { id: 'star100', r: 'epic', icon: '🏅', name: 'Meesterbrein', text: 'Nieuwe tafelster: +150% sterbonus', k: 'star', v: 1.5 },
+                { id: 'team', r: 'epic', icon: '🤝', name: 'Teamgeest', text: 'Elke andere ingezette kaart: +20% XP op goede antwoorden', k: 'team', v: 0.2 },
+                { id: 'boss', r: 'epic', icon: '🔨', name: 'Baasbreker', text: 'Goed antwoord op een eindbaas: +150 XP', k: 'boss', v: 150 },
+                { id: 'rainbow', r: 'epic', icon: '🎨', name: 'Kleurenset', text: '3 kaarten van verschillende zeldzaamheid: +500 XP', k: 'rainbow', v: 500 },
+                { id: 'perftime', r: 'epic', icon: '💯', name: 'Vlekkeloos & vlot', text: 'Perfecte ronde mét tijdbonus: +600 XP', k: 'perftime', v: 600 },
+                { id: 'xp100', r: 'legend', icon: '☀️', name: 'Gouden ronde', text: '+150% XP op elk goed antwoord', k: 'xp', v: 1.5 },
+                { id: 'hard300', r: 'legend', icon: '🗡️', name: 'Eindbazenjager', text: '+500% XP op moeilijke sommen', k: 'hard', v: 5 },
+                { id: 'chest5', r: 'legend', icon: '🏰', name: 'Drakenschat', text: 'Schatkisten leveren ×8 op', k: 'chest', v: 8 },
+                { id: 'speed400', r: 'legend', icon: '🌠', name: 'Komeetvingers', text: 'Snelheidsbonus +700%', k: 'speed', v: 7 },
+                { id: 'hot', r: 'legend', icon: '☄️', name: 'Vuurstaart', text: 'Vanaf een reeks van 10: +60% XP op goede antwoorden', k: 'hot', v: 0.6, t: 10 },
+                { id: 'shield2', r: 'legend', icon: '🔰', name: 'Dubbel schild', text: 'Je eerste 2 fouten verbreken je reeks niet', k: 'shield', v: 2 },
+                { id: 'time300', r: 'legend', icon: '⌛', name: 'Tijdheer', text: 'Tijdbonus +300%', k: 'time', v: 3 },
+                { id: 'total40', r: 'legend', icon: '🌅', name: 'Grootse finale', text: '+40% op je totale ronde-XP', k: 'total', v: 0.4 }
             ];
+            // CSV:BX_CARDS>>
+            // <<CSV:EV_ITEMS (gegenereerd uit items.csv; pas de csv aan en niet deze regels)
+            const EV_ITEMS = [
+                { id: 'ev_kaars', r: 'common', icon: '🕯️', name: 'Fluisterkaars', price: 75000, b: { k: 'xp', v: 0.2, text: '+20% XP op elk goed antwoord' }, p: { k: 'wrong', v: 50, text: 'Elk fout antwoord kost 50 XP' } },
+                { id: 'ev_kat', r: 'common', icon: '🐈‍⬛', name: 'Zwarte kat', price: 80000, b: { k: 'speed', v: 0.6, text: 'Snelle antwoorden leveren +60% XP extra' }, p: { k: 'slow', v: 0.25, t: 4, text: 'Antwoorden na 4 seconden leveren 25% minder op' } },
+                { id: 'ev_veer', r: 'common', icon: '🪶', name: 'Ravenveer', price: 85000, b: { k: 'flat', v: 12, text: '+12 XP op elk goed antwoord' }, p: { k: 'cold', v: 3, text: 'De eerste 3 vragen leveren geen XP op' } },
+                { id: 'ev_lantaarn', r: 'common', icon: '🏮', name: 'Mistlantaarn', price: 95000, b: { k: 'hard', v: 1, text: '+100% XP op pittige sommen en eindbazen' }, p: { k: 'easy', v: 1, text: 'Oude bekende sommen leveren geen XP op' } },
+                { id: 'ev_mantel', r: 'rare', icon: '🕸️', name: 'Spinnenmantel', price: 105000, b: { k: 'streak', v: 2, text: 'Reeksbonus +200%' }, p: { k: 'fee', v: 150, text: 'Na elke ronde betaal je 150 XP' } },
+                { id: 'ev_boek', r: 'rare', icon: '📖', name: 'Verzegeld boek', price: 115000, b: { k: 'late', v: 1, t: 16, text: 'Vraag 16 t/m 20: +100% XP' }, p: { k: 'wrongpct', v: 0.05, text: 'Elk fout antwoord kost 5% van je XP uit deze ronde' } },
+                { id: 'ev_kompas', r: 'rare', icon: '🧭', name: 'Duister kompas', price: 120000, b: { k: 'chest', v: 5, text: 'Schatkisten leveren 5× zoveel op' }, p: { k: 'shaky', v: 0.5, text: 'Eerste goede antwoord na een fout: 50% minder XP' } },
+                { id: 'ev_klokje', r: 'rare', icon: '🔔', name: 'Vergeten klokje', price: 130000, b: { k: 'round', v: 400, text: 'Na elke ronde: +400 XP' }, p: { k: 'slow', v: 0.2, t: 4, text: 'Antwoorden na 4 seconden leveren 20% minder op' } },
+                { id: 'ev_masker', r: 'epic', icon: '🎭', name: 'Schaduwmasker', price: 150000, b: { k: 'xp', v: 0.45, text: '+45% XP op elk goed antwoord' }, p: { k: 'wrong', v: 100, text: 'Elk fout antwoord kost 100 XP' } },
+                { id: 'ev_maan', r: 'epic', icon: '🌕', name: 'Bloedmaan', price: 160000, b: { k: 'hot', v: 0.8, t: 8, text: 'Vanaf een reeks van 8: +80% XP' }, p: { k: 'cold', v: 5, text: 'De eerste 5 vragen leveren geen XP op' } },
+                { id: 'ev_bol', r: 'epic', icon: '🔮', name: 'Kristallen bol', price: 170000, b: { k: 'star', v: 1.5, text: 'Nieuwe tafelster: +150% sterbonus' }, p: { k: 'fee', v: 250, text: 'Na elke ronde betaal je 250 XP' } },
+                { id: 'ev_koets', r: 'epic', icon: '🐎', name: 'Nachtkoets', price: 180000, b: { k: 'perfectflat', v: 1500, text: 'Perfecte ronde: +1.500 XP extra' }, p: { k: 'nospeed', v: 1, text: 'Geen snelheidsbonus meer' } },
+                { id: 'ev_sleutel', r: 'legend', icon: '🗝️', name: 'Kerkhofsleutel', price: 220000, b: { k: 'xp', v: 0.8, text: '+80% XP op elk goed antwoord' }, p: { k: 'wrong', v: 150, text: 'Elk fout antwoord kost 150 XP' } },
+                { id: 'ev_vleermuis', r: 'legend', icon: '🦇', name: 'Vleermuisvleugels', price: 235000, b: { k: 'speed', v: 1.5, text: 'Snelle antwoorden leveren +150% XP extra' }, p: { k: 'slow', v: 0.4, t: 4, text: 'Antwoorden na 4 seconden leveren 40% minder op' } },
+                { id: 'ev_ring', r: 'legend', icon: '💀', name: 'Doodskopring', price: 250000, b: { k: 'xp', v: 1, text: 'Dubbele XP op elk goed antwoord' }, p: { k: 'wrongpct', v: 0.1, text: 'Elk fout antwoord kost 10% van je XP uit deze ronde' } }
+            ];
+            // CSV:EV_ITEMS>>
             // Uiterlijk en soort per effect
             const BX_TYPE = { xp: 'xp', speed: 'speed', hard: 'hard', streak: 'streak', hot: 'streak', warm: 'timing', sprint: 'timing', mile: 'timing', last: 'timing', chain: 'timing', chest: 'treasure', boss: 'treasure', comeback: 'guard', shield: 'guard', star: 'star', perfect: 'combo', time: 'combo', total: 'combo', team: 'combo', rainbow: 'combo', fasthard: 'combo', perftime: 'combo' };
             const BX_TYPE_LABEL = { xp: 'XP-boost', speed: 'Snelheid', hard: 'Moeilijke sommen', streak: 'Reeks', hot: 'Reeks', warm: 'Start', sprint: 'Eindsprint', mile: 'Mijlpaal', last: 'Finale', chain: 'Combo', chest: 'Schatkist', boss: 'Eindbaas', comeback: 'Herstel', shield: 'Bescherming', star: 'Tafelster', perfect: 'Perfecte ronde', time: 'Tijd', total: 'Afsluiter', team: 'Combo', rainbow: 'Combo', fasthard: 'Combo', perftime: 'Combo' };
@@ -8050,7 +8710,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 numericInput: '',
                 shownLevel: 1,
                 tally: newTally(),
-                boost: { cards: [], total: 0, log: {} }
+                boost: { cards: [], total: 0, log: {} },
+                ev: { ids: [], gain: 0, loss: 0, log: {}, afterWrong: false }
             };
 
             const screens = {
@@ -8061,6 +8722,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 profiles: document.getElementById('screen-profiles'),
                 profile: document.getElementById('screen-profile'),
                 market: document.getElementById('screen-market'),
+                evening: document.getElementById('screen-evening'),
                 settings: document.getElementById('screen-settings'),
                 boost: document.getElementById('screen-boost'),
                 champ: document.getElementById('screen-champ'),
@@ -8273,7 +8935,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 } catch (e) { wakeLock = null; }
             }
 
-            const musicKeyFor = (name) => (name === 'market' ? 'market' : (['profiles', 'profile', 'settings', 'start', 'summary', 'boost'].includes(name) ? 'menu' : (name === 'champ' ? 'booster' : null)));
+            const musicKeyFor = (name) => (name === 'evening' ? 'evening' : name === 'market' ? 'market' : (['profiles', 'profile', 'settings', 'start', 'summary', 'boost'].includes(name) ? 'menu' : (name === 'champ' ? 'booster' : null)));
 
             function showScreen(name) {
                 const prevScreen = currentScreen;
@@ -8283,7 +8945,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (prevScreen === 'bonusvictory' && name !== 'bonusvictory') { bvClear(); fx.clear(); }
                 document.body.classList.toggle('bonus-live', name === 'bonus');
                 sbSync(name);
-                if (name === 'start') { renderMastery(); bnRenderBanner(); setTimeout(bnMaybeAnnounce, 700); }
+                if (name === 'start') { renderMastery(); bnRenderBanner(); setTimeout(() => { bnMaybeAnnounce(); evMaybeAnnounce(); }, 700); }
+                if (prevScreen === 'evening' && name !== 'evening') evLeave();
                 if (name === 'profiles') renderProfiles();
                 if (name === 'profile') renderProfilePage();
                 // Menumuziek loopt door over profielen, instellingen, tafelkeuze en statistieken; de puntenwinkel heeft een eigen nummer
@@ -8420,18 +9083,22 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const preTotal = state.roundXP + bonus + starXP + bxEnd;
                 usedC.forEach((c) => { if (c.k === 'total') bxEndAdd(c.id, preTotal * c.v); });
                 const subtotal = state.roundXP + bonus + starXP + bxEnd;
-                const timeExtra = tier ? Math.round(subtotal * (tier.mult - 1)) : 0;
+                const timeExtra = tier && subtotal > 0 ? Math.round(subtotal * (tier.mult - 1)) : 0;
                 let timeBoost = 0;
                 BX_CARDS.forEach((c) => {
                     if (c.k === 'time' && bxHas(c.id) && timeExtra > 0) { const x = Math.round(timeExtra * c.v); bxAdd(c.id, x); timeBoost += x; }
                 });
-                const total = subtotal + timeExtra + timeBoost;
+                // Avondmarkt: bonussen aan het einde (na de tijdbonus, dus precies zoals beloofd)
+                const evEnd = evEndBonus(perfect, starXP);
+                let total = subtotal + timeExtra + timeBoost + evEnd;
 
-                state.xp += bonus + starXP + bxEnd + timeExtra + timeBoost;
+                state.xp += bonus + starXP + bxEnd + timeExtra + timeBoost + evEnd;
                 while (state.xp >= xpNeededForLevel(state.level)) {
                     state.xp -= xpNeededForLevel(state.level);
                     state.level += 1;
                 }
+                // ... en de rekening achteraf (kan je ronde nooit onder 0 XP brengen of je level laten zakken)
+                total -= evEndFee(total);
                 saveXP();
 
                 // Ingezette kaarten zijn nu op; nieuwe sterren geven nieuwe pakjes
@@ -8491,6 +9158,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (usedCards.length && state.boost.total > 0) {
                     rows.push({ icon: '📦', label: 'Boosterbonus', sub: usedCards.map((id) => BX_BY_ID[id].name).join(', '), value: state.boost.total, boost: true });
                 }
+                evSummaryRows(rows);
                 if (tier && timeExtra > 0) {
                     const pTxt = `+${String(Math.round((tier.mult - 1) * 1000) / 10).replace('.', ',')}%`;
                     rows.push({ icon: tier.icon, label: `${tier.name} ${pTxt}`, sub: `Ronde in ${secs} s · ${pTxt} op alles`, value: timeExtra, big: tier.mult >= 1.25 });
@@ -8944,6 +9612,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 state.boost = bxNewRound(boostIds || []);
                 state.boost.earnedBefore = bxSync().earned;
                 bxRenderHud();
+                state.ev = evNewRound(evActiveIds());
+                evRenderHud();
 
                 setFill(els.xpBarFill, (state.xp / xpNeededForLevel(state.level)) * 100);
                 els.lvlBadge.textContent = `LVL ${state.level}`;
@@ -9031,10 +9701,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         // Lucky Crit / Jackpot kans op basis van snelheid & reeks
                         // Geen kans meer: een snel antwoord (< 2 sec) geeft altijd 2,5× XP
                         const isJackpot = false;
-                        const isCrit = durationSec < 2.0;
+                        const evNoSpeed = state.ev.ids.some((id) => EV_BY_ID[id].p.k === 'nospeed');
+                        const isCrit = durationSec < 2.0 && !evNoSpeed;
 
                         const streakXP = Math.min(state.streak * 2, 30);
-                        const speedXP = durationSec < 2.2 ? 20 : 0;
+                        const speedXP = durationSec < 2.2 && !evNoSpeed ? 20 : 0;
                         let earnedXP = 20 + streakXP + speedXP;
                         let multiXP = 0;
                         if (isJackpot) { multiXP = earnedXP * 2; earnedXP *= 3; }
@@ -9075,13 +9746,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         const bx = bxOnCorrect({ earnedXP, streakXP, speedPart: speedXP + multiXP, diffCat, idx: state.currentIndex, streak: state.streak });
                         const gemCount = isJackpot ? 14 : (isCrit ? 10 : Math.min(5 + Math.floor(state.streak / 2), 11));
                         fx.spawnMagneticGems(ox, oy, els.xpHud, gemCount, state.streak >= 10);
-                        addXP(earnedXP + bx);
+                        const ev = evOnCorrect({ earnedXP, bx, streakXP, speedPart: speedXP + multiXP, diffCat, idx: state.currentIndex, streak: state.streak, sec: durationSec });
+                        addXP(earnedXP + bx + ev.gain - ev.cut);
                         if (bx > 0) bxShowGain(bx, ox, oy);
+                        if (ev.gain > 0 || ev.cut > 0) evShowHit(ev, ox, oy);
                         updateStreakVisuals(prevStreak);
                         if (state.score % 5 === 0 && state.score < TOTAL_QUESTIONS) {
                             state.tally.chests += 1;
                             state.tally.chestXP += CHEST_XP;
                             grantXP(CHEST_XP);
+                            const ebx = evChestExtra();
+                            if (ebx > 0) { grantXP(ebx); setTimeout(() => { if (currentScreen === 'quiz') evShowChest(ebx); }, 1500); }
                             const cbx = bxChestExtra();
                             if (cbx > 0) { grantXP(cbx); setTimeout(() => { if (currentScreen === 'quiz') { fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.4, `📦 +${cbx}`, '#c084fc', 1.1); audio.playBoostPing(); } }, 1100); }
                             setTimeout(() => { if (currentScreen === 'quiz') triggerBonusChest(); }, 900);
@@ -9099,6 +9774,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         state.boost.afterWrong = true;
                         state.boost.fastRun = 0;
                         if (!bxShieldSave(prevStreak, ox, oy)) state.streak = 0;
+                        evOnWrong(ox, oy);
                         updateStreakVisuals(prevStreak);
                         audio.playWrong();
                         buzz(30);
@@ -9537,7 +10213,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     while (e && e !== stage) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
                     return { x: x + (dx || 0), y: y + (dy || 0) };
                 };
-                const c = pos(d.core);
+                const c = pos(d.chest || d.core);                 // lichtstrepen, schokgolven en stralen komen uit de opening van de kist
                 d.cx = c.x;
                 d.cy = c.y;
                 d.coreR = d.core.offsetWidth / 2;
@@ -9612,6 +10288,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     vxAnim(d.core.querySelector(sel), [{ opacity: 0 }, { opacity: 1 }], { duration: 380, delay: 60 + i * 45, easing: 'ease-out', fill: 'backwards' });
                 });
                 vxAnim(d.core.querySelector('.vx-l1'), [{ transform: 'scale(0.6)' }, { transform: 'scale(1.07)', offset: 0.62 }, { transform: 'scale(1)' }], { duration: 440, delay: 60, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)', fill: 'backwards' });
+                vxAnim(d.chest, [
+                    { transform: 'translateY(-34px) scale(0.72)', opacity: 0 },
+                    { transform: 'translateY(3px) scale(1.05)', opacity: 1, offset: 0.58 },
+                    { transform: 'translateY(-1px) scale(0.99)', offset: 0.8 },
+                    { transform: 'none', opacity: 1 }
+                ], { duration: 560, delay: 90, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)', fill: 'backwards' });
                 const spin = (el, ms, dir) => vxAnim(el, [{ transform: 'rotate(0deg)' }, { transform: `rotate(${dir * 360}deg)` }], { duration: ms, iterations: Infinity });
                 d.spin = [spin(d.core.querySelector('.vx-l2'), 16000, 1), spin(d.core.querySelector('.vx-l3'), 42000, -1)].filter(Boolean);
                 // het donker gaat open vanuit een lichtpunt
@@ -9651,6 +10333,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     { transform: `scale(${1 + 0.02 + 0.015 * k})`, offset: 0.5 },
                     { transform: 'scale(1)' }
                 ], { duration: 460, easing: 'ease-out' });
+                // de kist zucht mee: het deksel licht kort op en er lekt licht uit de naad
+                vxAnim(d.lid, [
+                    { transform: 'rotate(0deg)' },
+                    { transform: `translateY(${-2 - k}px) rotate(${-4 - 3 * k}deg)`, offset: 0.16 },
+                    { transform: 'rotate(0deg)', offset: 0.34 },
+                    { transform: `translateY(-1px) rotate(${-2 - 2 * k}deg)`, offset: 0.5 },
+                    { transform: 'rotate(0deg)' }
+                ], { duration: 460, easing: 'ease-out' });
+                d.chest.style.setProperty('--lk', String(0.18 + 0.12 * k));
                 if (vxParts()) vxfx.ring(d.cx, d.cy, d.coreR * (1.35 + 0.15 * k), 0.8, { lw: 1.8 + 0.6 * k, color: VX_PAL[d.plan.level][2], alpha: 0.3 + 0.18 * k });
             }
 
@@ -9708,6 +10399,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     d.freeze = true;
                     d.spin.forEach((a) => { a.playbackRate = 0; });
                     d.core.style.transform = '';
+                    d.chest.style.transform = '';
+                    d.lid.style.transform = 'translateY(-1.5px) rotate(-5deg)';
+                    d.chest.style.setProperty('--lk', '1');
                 }
             }
 
@@ -9726,6 +10420,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 stage.classList.remove('vx-charge', 'vx-hitch');
                 stage.classList.add('vx-hit');
                 d.core.style.transform = '';
+                vxOpenChest(d);
                 d.spin.forEach((a) => { a.playbackRate = 1.5; });
                 vxSetTotal(d, d.total);
                 d.totBox.classList.add('final');
@@ -9761,6 +10456,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     vxfx.burst(d.cx, d.cy, Math.round(cfg.parts * vxQ(d)), { speed: 360 + L * 70, size: 5.5, life: 1 + 0.25 * L, drag: 2.2 });
                 }
                 buzz(cfg.buzz);
+            }
+
+            /** De kist gaat open: deksel omhoog, lichtstraal, gloed en een lichtflits uit de opening */
+            function vxOpenChest(d) {
+                d.lid.style.transform = '';
+                d.chest.style.transform = '';
+                d.chest.style.removeProperty('--lk');
+                d.chest.classList.add('open');
+                vxAnim(d.chest, [{ transform: 'scale(1)' }, { transform: 'translateY(2px) scale(1.12)', offset: 0.2 }, { transform: 'scale(1)' }], { duration: 480, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
+                vxAnim(d.chest.querySelector('.vx-ch-flare'), [{ opacity: 1, transform: 'scale(0.4)' }, { opacity: 0.85, transform: 'scale(1.5)', offset: 0.25 }, { opacity: 0, transform: 'scale(2.3)' }], { duration: 640, easing: 'ease-out' });
             }
 
             function vxEcho(d) {
@@ -9884,6 +10589,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 stage.classList.add('vx-go', 'vx-hit', 'vx-rest', 'vx-done', 'vx-skippable');
                 d.core.classList.add('on');
                 d.core.style.transform = '';
+                d.chest.style.transform = '';
+                d.lid.style.transform = '';
+                d.chest.style.removeProperty('--lk');
+                d.chest.classList.add('open');
                 d.rowEls.forEach((row, i) => {
                     row.classList.add('in', 'lock');
                     row.querySelector('.n').textContent = fmtN(Math.abs(d.rowsData[i].value));
@@ -9971,6 +10680,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         d.dot.setAttribute('cx', (94 * Math.cos(ang)).toFixed(2));
                         d.dot.setAttribute('cy', (94 * Math.sin(ang)).toFixed(2));
                         d.dot.style.opacity = q > 0.01 && q < 0.999 ? '1' : '0';
+                        // de kist gloeit steeds feller naarmate er meer geteld is en begint zacht te trillen
+                        d.chest.style.setProperty('--lk', (0.3 + 0.55 * q).toFixed(3));
+                        if (!d.charging && !vxCalm() && !d.freeze) {
+                            const a = 0.5 * q * q;
+                            d.chest.style.transform = a > 0.02 ? `translate(${((Math.random() - 0.5) * a).toFixed(2)}px, ${((Math.random() - 0.5) * a).toFixed(2)}px)` : '';
+                        }
                         // een gelijkmatige stroom lichtstrepen van de regel die telt naar de kern (steeds even veel per seconde: meer XP = langere stroom)
                         if (vxParts() && dt > 0 && d.rolls.length) {
                             d.streamAcc += 7 * vxQ(d) * dt;
@@ -9996,6 +10711,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         if (!vxCalm()) {
                             const amp = 0.3 + 1.8 * u;
                             d.core.style.transform = `translate(${(Math.random() - 0.5) * amp}px, ${(Math.random() - 0.5) * amp}px) scale(${1 - 0.05 * u})`;
+                            const ca = 0.7 + 2.6 * u;
+                            d.chest.style.transform = `translate(${((Math.random() - 0.5) * ca).toFixed(2)}px, ${((Math.random() - 0.5) * ca).toFixed(2)}px)`;
+                            d.chest.style.setProperty('--lk', (0.85 + 0.15 * u).toFixed(3));
+                            d.lid.style.transform = `translateY(${(-1.5 * u).toFixed(2)}px) rotate(${((-1.5 - 3.5 * u) + (Math.random() - 0.5) * 1.2 * u).toFixed(2)}deg)`;
                         }
                     }
                 }
@@ -10120,6 +10839,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const btns = document.getElementById('vx-btns');
                 btns.classList.remove('show');
                 document.getElementById('vx-sr').textContent = '';
+                const chest = document.getElementById('vx-chest');
+                const lid = document.getElementById('vx-lid');
+                chest.classList.remove('open');
+                chest.style.cssText = '';
+                lid.style.cssText = '';
                 const arc = document.getElementById('vx-arc');
                 const arcG = document.getElementById('vx-arc-g');
                 const dot = document.getElementById('vx-arc-dot');
@@ -10131,7 +10855,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const d = {
                     rs, plan, stage, n, rowsData, rowEls, fracs, nsRows, recordText,
                     heading, kicker, totBox, totEl, starEls, lvl: lvl$, lvlText, lvFill, lvlUp: document.getElementById('level-up'), packsBtn, btns,
-                    core: document.getElementById('vx-core'), arc, arcG, dot,
+                    core: document.getElementById('vx-core'), chest, lid, arc, arcG, dot,
                     rays: stage.querySelector('.vx-rays'), bloom: stage.querySelector('.vx-bloom'), hexI: stage.querySelector('.vx-hex i'),
                     total: Math.max(0, rs.total), totShown: -1, fA, fB,
                     audio: null, t0: null, tNow: 0, lastNow: performance.now(), eNow: -1,
@@ -10366,6 +11090,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     history.pushState({ tafels: 1 }, '');
                 } else if (currentScreen === 'settings') {
                     showScreen(settingsFrom);
+                    history.pushState({ tafels: 1 }, '');
+                } else if (currentScreen === 'evening') {
+                    if (!evEl.intro.classList.contains('hidden')) evEl.intro.classList.add('hidden');
+                    else if (!evEl.sheet.classList.contains('hidden')) evCloseSheet();
+                    else showScreen('profile');
                     history.pushState({ tafels: 1 }, '');
                 } else if (currentScreen === 'market') {
                     if (!mkSheetEl.classList.contains('hidden')) closeSheet(); else showScreen('profile');
@@ -10627,7 +11356,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             function deleteProfile(id) {
-                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ', 'rec'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
+                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ', 'rec', 'eve'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
                 profilesData.list = profilesData.list.filter((p) => p.id !== id);
                 if (profilesData.last === id) profilesData.last = null;
                 saveProfiles();
@@ -10650,6 +11379,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 state.roundXP = 0;
                 state.roundSummary = null;
                 state.boost = bxNewRound([]);
+                state.ev = evNewRound([]);
                 profilesData.last = id;
                 saveProfiles();
                 const pr = profilesData.list.find((x) => x.id === id);
@@ -11137,6 +11867,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 setFill(ppEl.fill, Math.min(100, (state.xp / need) * 100));
                 ppEl.wallet.textContent = fmtXP(walletFor(pr.id));
                 ppEl.stats.innerHTML = ppStatTiles(pr).map((t) => `<div class="pp-stat${t.empty ? ' empty' : ''}"><span class="pp-s-ico" aria-hidden="true">${t.ico}</span><span class="pp-s-val">${t.val}</span><span class="pp-s-lab">${t.lab}</span></div>`).join('');
+                evRenderProfile();
                 document.getElementById('pp-scroll').scrollTop = 0;
             }
             document.getElementById('pp-back').addEventListener('click', () => { audio.playTap(); showScreen('start'); });
@@ -11144,6 +11875,433 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             document.getElementById('pp-switch').addEventListener('click', () => { audio.playTap(); openProfiles(); });
 
 
+
+
+            // ================================================================
+            // AVONDMARKT: vanaf level 20. Duur en donker; elk item geeft een boost én een straf.
+            // De waren staan in items.csv (soort 'avondmarkt'); hieronder staat alleen de werking.
+            // ================================================================
+            const EV_MIN_LEVEL = 20;     // vanaf dit level bestaat de avondmarkt
+            const EV_MAX_ON = 3;         // zoveel items kunnen tegelijk aan
+            const EV_PER_DAY = 3;        // zoveel items liggen er per dag te koop
+            const EV_RESET_HOUR = 0;     // lokale tijd waarop de nieuwe waren komen (0 = middernacht)
+            const EV_SLOW_SEC = 4;       // 'langzaam' = zo veel seconden of meer (kan per item in de csv met straf_drempel)
+            const EV_BY_ID = {};
+            EV_ITEMS.forEach((it) => { EV_BY_ID[it.id] = it; });
+            const evU = { sel: null, confirm: null, timer: 0, tick: 0, next: 0 };
+            const evEl = {
+                scroll: document.getElementById('ev-scroll'),
+                offers: document.getElementById('ev-offers'),
+                grid: document.getElementById('ev-grid'),
+                found: document.getElementById('ev-found'),
+                xp: document.getElementById('ev-xp'),
+                wallet: document.getElementById('ev-wallet'),
+                count: document.getElementById('ev-count'),
+                timer: document.getElementById('ev-timer'),
+                sheet: document.getElementById('ev-sheet'),
+                intro: document.getElementById('ev-intro'),
+                msg: document.getElementById('ev-msg')
+            };
+
+            // ----- opslag per profiel -----
+            const evLoad = () => {
+                const d = readJSON(pk('eve'), null) || {};
+                const uniq = (a) => a.filter((x, i) => EV_BY_ID[x] && a.indexOf(x) === i);
+                const owned = uniq(Array.isArray(d.owned) ? d.owned : []);
+                return {
+                    owned,
+                    on: uniq(Array.isArray(d.on) ? d.on : []).filter((x) => owned.includes(x)).slice(0, EV_MAX_ON),
+                    offers: uniq(Array.isArray(d.offers) ? d.offers : []).slice(0, EV_PER_DAY),
+                    day: typeof d.day === 'string' ? d.day : '',
+                    seen: d.seen && typeof d.seen === 'object' ? d.seen : {},
+                    intro: !!d.intro, ann: !!d.ann, entered: !!d.entered
+                };
+            };
+            const evSave = (d) => { try { if (state.profileId) safeStorage.set(pk('eve'), JSON.stringify(d)); } catch (e) {} };
+            const evShuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+            // ----- aanbod: elke dag drie nieuwe items, tot de volgende reset hetzelfde -----
+            function evResetAt(now) {
+                const d = new Date(now);
+                const r = new Date(d.getFullYear(), d.getMonth(), d.getDate(), EV_RESET_HOUR, 0, 0, 0);
+                if (r.getTime() <= now) r.setDate(r.getDate() + 1);
+                return r.getTime();
+            }
+            const evDayKey = (now) => new Date(evResetAt(now)).toLocaleDateString('sv-SE');
+            function evRoll(d, now) {
+                const key = evDayKey(now);
+                if (d.day === key && d.offers.length >= Math.min(EV_PER_DAY, EV_ITEMS.length)) return false;
+                const all = EV_ITEMS.map((x) => x.id);
+                const free = all.filter((id) => !d.owned.includes(id));
+                let pool = free.filter((id) => !d.offers.includes(id));       // liefst iets anders dan gisteren
+                if (pool.length < EV_PER_DAY) pool = free.slice();
+                let pick = evShuffle(pool).slice(0, EV_PER_DAY);
+                if (pick.length < EV_PER_DAY) pick = pick.concat(evShuffle(all.filter((id) => !pick.includes(id))).slice(0, EV_PER_DAY - pick.length));
+                d.offers = pick;
+                d.day = key;
+                return true;
+            }
+            function evFresh() { const d = evLoad(); if (evRoll(d, Date.now())) evSave(d); return d; }
+            const evActiveIds = () => (state.level >= EV_MIN_LEVEL ? evLoad().on.slice() : []);
+            const evFmtLeft = (ms) => {
+                const t = Math.max(0, Math.ceil(ms / 1000));
+                const p = (n) => String(n).padStart(2, '0');
+                return `${p(Math.floor(t / 3600))}:${p(Math.floor((t % 3600) / 60))}:${p(t % 60)}`;
+            };
+
+            // ----- weergave -----
+            const evFx = (it) => `<div class="ev-fx"><span class="ev-tag gain">Boost</span><span>${it.b.text}</span></div><div class="ev-fx"><span class="ev-tag loss">Straf</span><span>${it.p.text}</span></div>`;
+            function evOfferHTML(it, d, wallet) {
+                const own = d.owned.includes(it.id);
+                let buy;
+                if (own) {
+                    buy = '<span class="ev-owned">✓ Van jou</span>';
+                } else {
+                    const short = it.price - wallet;
+                    const price = `<span class="ev-price"><i class="mk-coin" aria-hidden="true"></i>${fmtXP(it.price)}<small>XP</small></span>`;
+                    if (short > 0) buy = `${price}<button type="button" class="ev-btn" disabled>Nog ${fmtXP(short)} XP</button>`;
+                    else if (evU.confirm === it.id) buy = `${price}<button type="button" class="ev-btn confirm" data-do="buy" data-id="${it.id}">Zeker weten?</button>`;
+                    else buy = `${price}<button type="button" class="ev-btn" data-do="buy" data-id="${it.id}">Koop</button>`;
+                }
+                return `<div class="ev-offer r-${it.r}${own ? ' own' : ''}" data-id="${it.id}"><span class="ev-orb" aria-hidden="true">${it.icon}</span><div class="ev-info"><span class="ev-name">${it.name}</span><span class="ev-rar">${BX_RARITY[it.r].name}</span>${evFx(it)}</div><div class="ev-buy">${buy}</div></div>`;
+            }
+            function evTileHTML(it, d) {
+                if (!d.owned.includes(it.id)) return '<span class="ev-tile lock" aria-label="Nog niet gevonden">?</span>';
+                const on = d.on.includes(it.id);
+                const fresh = !d.seen[it.id];
+                return `<button type="button" class="ev-tile r-${it.r}${on ? ' on' : ''}${fresh ? ' fresh' : ''}" data-id="${it.id}" aria-label="${it.name}">${it.icon}</button>`;
+            }
+            function evRender(anim) {
+                const d = evLoad();
+                const wallet = walletFor(state.profileId);
+                evEl.xp.textContent = fmtXP(wallet);
+                evEl.offers.innerHTML = d.offers.map((id) => evOfferHTML(EV_BY_ID[id], d, wallet)).join('');
+                evEl.grid.innerHTML = EV_ITEMS.map((it) => evTileHTML(it, d)).join('');
+                evEl.found.textContent = `${d.owned.length}/${EV_ITEMS.length}`;
+                if (anim) flashEl(evEl.offers, 'in', 1000);
+            }
+            function evCloseSheet() {
+                evEl.sheet.classList.add('hidden');
+                evEl.sheet.innerHTML = '';
+                evU.sel = null;
+            }
+            function evOpenSheet(id, still) {
+                const it = EV_BY_ID[id];
+                const d = evLoad();
+                if (!it || !d.owned.includes(id)) return;
+                if (!d.seen[id]) { d.seen[id] = 1; evSave(d); evRender(false); }
+                evU.sel = id;
+                const on = d.on.includes(id);
+                const full = !on && d.on.length >= EV_MAX_ON;
+                evEl.sheet.setAttribute('aria-label', it.name);
+                evEl.sheet.innerHTML = `<div class="ev-panel r-${it.r}${still ? ' still' : ''}"><button type="button" class="ev-x" data-do="close" aria-label="Sluiten">✕</button><span class="ev-orb" aria-hidden="true">${it.icon}</span><span class="ev-name">${it.name}</span><span class="ev-rar">${BX_RARITY[it.r].name} · Avondmarkt</span>${evFx(it)}<span class="ev-state${on ? ' on' : ''}">${on ? '🌙 Staat aan op je profiel' : (full ? `Je hebt al ${EV_MAX_ON} items aan` : 'Staat uit')}</span><button type="button" class="ev-btn${full ? ' ghost' : ''}" data-do="toggle">${on ? 'Zet uit' : 'Zet aan'}</button></div>`;
+                evEl.sheet.classList.remove('hidden');
+            }
+
+            // ----- kopen en aan/uitzetten -----
+            function evCelebrate(id) {
+                const el = evEl.offers.querySelector(`.ev-offer[data-id="${id}"] .ev-orb`);
+                if (!el) return;
+                const r = el.getBoundingClientRect();
+                const x = r.left + r.width / 2;
+                const y = r.top + r.height / 2;
+                const t = BX_RARITY[EV_BY_ID[id].r].rank;
+                const col = ['#c4b5fd', '#7dd3fc', '#f0abfc', '#fde047'][t];
+                flashEl(evEl.wallet, 'spend', 900);
+                fx.spawnShockwave(x, y, col, 110 + t * 30);
+                fx.spawnSparkles(x, y, 10 + t * 6, null, 1);
+                if (t >= 2) fx.spawnConfetti(x, y - 10, 14 + t * 8);
+                if (t >= 3) fx.spawnFirework(x, y - 80);
+                fx.spawnFloatingText(x, y - 60, t >= 3 ? '🌙 Legendarisch!' : '🌙 Gekocht', col, 1.15);
+            }
+            function evBuy(id) {
+                const it = EV_BY_ID[id];
+                const d = evFresh();
+                if (!it || d.owned.includes(id) || !d.offers.includes(id)) return;
+                if (walletFor(state.profileId) < it.price) { audio.playEveDeny(); evRender(false); return; }
+                if (evU.confirm !== id) {
+                    evU.confirm = id;
+                    audio.playTap();
+                    clearTimeout(evU.timer);
+                    evU.timer = setTimeout(() => { evU.confirm = null; if (currentScreen === 'evening') evRender(false); }, 4000);
+                    evRender(false);
+                    return;
+                }
+                clearTimeout(evU.timer);
+                evU.confirm = null;
+                const cos = loadCos(state.profileId);
+                cos.spent += it.price;
+                saveCos(state.profileId, cos);
+                d.owned.push(id);
+                evSave(d);
+                audio.playEveBuy(BX_RARITY[it.r].rank);
+                buzz([20, 30, 20]);
+                evRender(false);
+                evCelebrate(id);
+            }
+            // true = nu aan, false = nu uit, null = mislukt (al drie aan)
+            function evToggle(id) {
+                const d = evLoad();
+                if (!d.owned.includes(id)) return null;
+                const i = d.on.indexOf(id);
+                if (i >= 0) { d.on.splice(i, 1); evSave(d); audio.playEveToggle(false); return false; }
+                if (d.on.length >= EV_MAX_ON) { audio.playEveDeny(); buzz(30); return null; }
+                d.on.push(id);
+                evSave(d);
+                audio.playEveToggle(true);
+                buzz(10);
+                return true;
+            }
+            function evDo(act) {
+                if (act === 'close') { evCloseSheet(); return; }
+                if (act === 'toggle' && evU.sel) {
+                    const id = evU.sel;
+                    evToggle(id);
+                    evOpenSheet(id, true);
+                    evRender(false);
+                }
+            }
+
+            // ----- het scherm zelf -----
+            function evTickFn() {
+                const now = Date.now();
+                if (now >= evU.next) {
+                    const d = evLoad();
+                    if (evRoll(d, now)) { evSave(d); evU.confirm = null; evRender(true); flashEl(evEl.timer, 'fresh', 1500); audio.playEveFresh(); }
+                    evU.next = evResetAt(now);
+                }
+                evEl.count.textContent = evFmtLeft(evU.next - now);
+            }
+            function evStopTick() { clearInterval(evU.tick); evU.tick = 0; }
+            function evStartTick() { evStopTick(); evU.next = evResetAt(Date.now()); evTickFn(); evU.tick = setInterval(evTickFn, 1000); }
+            function evLeave() {
+                evStopTick();
+                clearTimeout(evU.timer);
+                evU.confirm = null;
+                evCloseSheet();
+                evEl.intro.classList.add('hidden');
+            }
+            function openEvening() {
+                if (!state.profileId || state.level < EV_MIN_LEVEL) return;
+                const d = evFresh();
+                const first = !d.intro;
+                d.entered = true;
+                d.intro = true;
+                evSave(d);
+                evU.confirm = null;
+                evCloseSheet();
+                evRender(true);
+                evEl.scroll.scrollTop = 0;
+                evEl.intro.classList.toggle('hidden', !first);
+                showScreen('evening');
+                evStartTick();
+                audio.playEveEnter();
+            }
+            // ----- profielpagina: de weg naar de markt en de schakelaars -----
+            function evRenderProfile() {
+                const box = document.getElementById('pp-eve');
+                const open = state.level >= EV_MIN_LEVEL;
+                box.classList.toggle('hidden', !open);
+                if (!open) return;
+                const d = evLoad();
+                document.getElementById('pp-evening').classList.toggle('is-new', !d.entered);
+                document.getElementById('pp-ev-sub').textContent = d.owned.length ? `${d.owned.length}/${EV_ITEMS.length} gevonden · ${d.on.length}/${EV_MAX_ON} aan` : 'Geheimzinnige waren';
+                const list = document.getElementById('pp-eve-list');
+                list.classList.toggle('hidden', !d.owned.length);
+                list.innerHTML = `<div class="pe-top"><b>Jouw avond-items</b><span class="pe-count" id="pe-count">${d.on.length}/${EV_MAX_ON} aan</span></div>`
+                    + EV_ITEMS.filter((it) => d.owned.includes(it.id)).map((it) => {
+                        const on = d.on.includes(it.id);
+                        return `<div class="pe-row r-${it.r}${on ? ' on' : ''}"><span class="ev-orb" aria-hidden="true">${it.icon}</span><div class="ev-info"><span class="ev-name">${it.name}</span>${evFx(it)}</div><button type="button" class="ev-sw" role="switch" aria-checked="${on}" aria-label="${it.name}" data-do="sw" data-id="${it.id}"></button></div>`;
+                    }).join('');
+            }
+            document.getElementById('pp-evening').addEventListener('click', () => openEvening());
+            document.getElementById('pp-eve-list').addEventListener('click', (e) => {
+                const b = e.target.closest('[data-do="sw"]');
+                if (!b) return;
+                if (evToggle(b.dataset.id) === null) { const c = document.getElementById('pe-count'); if (c) flashEl(c, 'shake', 450); } else evRenderProfile();
+            });
+            document.getElementById('ev-back').addEventListener('click', () => { audio.playTap(); showScreen('profile'); });
+            document.getElementById('ev-intro-go').addEventListener('click', () => { audio.playTap(); evEl.intro.classList.add('hidden'); });
+            evEl.offers.addEventListener('click', (e) => { const b = e.target.closest('[data-do="buy"]'); if (b) evBuy(b.dataset.id); });
+            evEl.grid.addEventListener('click', (e) => { const b = e.target.closest('button[data-id]'); if (!b) return; audio.playTap(); evOpenSheet(b.dataset.id); });
+            evEl.sheet.addEventListener('click', (e) => {
+                const b = e.target.closest('[data-do]');
+                if (b) { evDo(b.dataset.do); return; }
+                if (e.target === evEl.sheet) evCloseSheet();
+            });
+            // ----- aankondiging bij level 20 -----
+            function evMsgClose() { evEl.msg.classList.add('hidden'); }
+            function evMaybeAnnounce() {
+                if (!state.profileId || currentScreen !== 'start' || state.level < EV_MIN_LEVEL) return;
+                if (!bxOverlaysClosed() || !bnMsgEl.classList.contains('hidden') || !evEl.msg.classList.contains('hidden')) return;
+                const d = evLoad();
+                if (d.ann) return;
+                d.ann = true;
+                evSave(d);
+                evEl.msg.classList.remove('hidden');
+                audio.playEveFresh();
+                buzz([20, 40, 20]);
+            }
+            document.getElementById('ev-msg-go').addEventListener('click', () => { evMsgClose(); openEvening(); });
+            document.getElementById('ev-msg-later').addEventListener('click', () => { audio.playTap(); evMsgClose(); });
+
+            // ----- in de ronde -----
+            const evNewRound = (ids) => ({ ids: ids.slice(), gain: 0, loss: 0, log: {}, afterWrong: false });
+            function evAdd(id, kind, x) {
+                const e = state.ev;
+                const l = e.log[id] || (e.log[id] = { g: 0, l: 0 });
+                l[kind] += x;
+                if (kind === 'g') e.gain += x; else e.loss += x;
+            }
+            // Verdeel een verlies over de items die het veroorzaken (pro rata; de som klopt altijd)
+            function evSplit(parts, amount, raw) {
+                let left = amount;
+                parts.forEach(([id, v], i) => {
+                    const share = i === parts.length - 1 ? left : Math.min(left, Math.round(amount * v / raw));
+                    left -= share;
+                    if (share > 0) evAdd(id, 'l', share);
+                });
+            }
+            function evRenderHud() {
+                document.getElementById('ev-hud').innerHTML = state.ev.ids.map((id) => `<i class="r-${EV_BY_ID[id].r}" data-id="${id}" title="${EV_BY_ID[id].name}">${EV_BY_ID[id].icon}</i>`).join('');
+            }
+            function evPulse(id) {
+                const el = document.getElementById('ev-hud').querySelector(`[data-id="${id}"]`);
+                if (!el) return;
+                el.classList.remove('hit');
+                void el.offsetWidth;
+                el.classList.add('hit');
+            }
+            // Goed antwoord: eerst de boosts van de items, dan de straffen die dit antwoord korten
+            function evOnCorrect(a) {
+                const e = state.ev;
+                const out = { gain: 0, cut: 0, gainIds: [], cutIds: [] };
+                if (!e.ids.length) { e.afterWrong = false; return out; }
+                const hard = a.diffCat === 'hard' || a.diffCat === 'boss';
+                e.ids.forEach((id) => {
+                    const b = EV_BY_ID[id].b;
+                    let x = 0;
+                    switch (b.k) {
+                        case 'xp': x = a.earnedXP * b.v; break;
+                        case 'speed': if (a.speedPart > 0) x = a.speedPart * b.v; break;
+                        case 'flat': x = b.v; break;
+                        case 'hard': if (hard) x = a.earnedXP * b.v; break;
+                        case 'streak': x = a.streakXP * b.v; break;
+                        case 'late': if (a.idx + 1 >= (b.t || 16)) x = a.earnedXP * b.v; break;
+                        case 'hot': if (a.streak >= (b.t || 8)) x = a.earnedXP * b.v; break;
+                        default: break;
+                    }
+                    x = Math.round(x);
+                    if (x > 0) { evAdd(id, 'g', x); out.gain += x; out.gainIds.push(id); }
+                });
+                const parts = [];
+                let frac = 0;
+                e.ids.forEach((id) => {
+                    const p = EV_BY_ID[id].p;
+                    let f = 0;
+                    switch (p.k) {
+                        case 'cold': if (a.idx < p.v) f = 1; break;
+                        case 'slow': if (a.sec >= (p.t || EV_SLOW_SEC)) f = p.v; break;
+                        case 'easy': if (a.diffCat === 'known') f = p.v; break;
+                        case 'shaky': if (e.afterWrong) f = p.v; break;
+                        default: break;
+                    }
+                    if (f > 0) { parts.push([id, f]); frac += f; }
+                });
+                e.afterWrong = false;
+                if (parts.length) {
+                    const pay = a.earnedXP + a.bx + out.gain;
+                    out.cut = Math.min(pay, Math.round(pay * Math.min(1, frac)));
+                    if (out.cut > 0) { evSplit(parts, out.cut, frac); parts.forEach(([id]) => out.cutIds.push(id)); }
+                }
+                return out;
+            }
+            function evShowHit(o, ox, oy) {
+                if (o.gain > 0) {
+                    o.gainIds.forEach(evPulse);
+                    audio.playEveGain();
+                    fx.spawnFloatingText(ox, oy - 72, `🌙 +${o.gain}`, '#fde68a', 1.0);
+                }
+                if (o.cut > 0) {
+                    o.cutIds.forEach(evPulse);
+                    setTimeout(() => audio.playEveLoss(), o.gain > 0 ? 170 : 0);
+                    fx.spawnFloatingText(ox, oy - (o.gain > 0 ? 100 : 72), `🌙 −${o.cut}`, '#fb7185', 1.0);
+                }
+            }
+            // Fout antwoord: vaste of procentuele straf. Je kunt nooit meer verliezen dan je deze ronde hebt verdiend,
+            // en je level zakt nooit.
+            function evOnWrong(ox, oy) {
+                const e = state.ev;
+                e.afterWrong = true;
+                if (!e.ids.length) return;
+                const parts = [];
+                let raw = 0;
+                e.ids.forEach((id) => {
+                    const p = EV_BY_ID[id].p;
+                    let x = 0;
+                    if (p.k === 'wrong') x = p.v;
+                    else if (p.k === 'wrongpct') x = Math.max(0, state.roundXP) * p.v;
+                    x = Math.round(x);
+                    if (x > 0) { parts.push([id, x]); raw += x; }
+                });
+                if (!raw) return;
+                const take = Math.min(raw, Math.max(0, Math.floor(state.roundXP)), Math.max(0, Math.floor(state.xp)));
+                parts.forEach(([id]) => evPulse(id));
+                if (take <= 0) return;
+                evSplit(parts, take, raw);
+                state.xp -= take;
+                state.roundXP -= take;
+                saveXP();
+                renderXP();
+                setTimeout(() => audio.playEveLoss(), 170);
+                fx.spawnFloatingText(ox, oy - 44, `🌙 −${take}`, '#fb7185', 1.05);
+            }
+            function evChestExtra() {
+                let t = 0;
+                state.ev.ids.forEach((id) => {
+                    const b = EV_BY_ID[id].b;
+                    if (b.k !== 'chest') return;
+                    const x = Math.round(CHEST_XP * (b.v - 1));
+                    if (x > 0) { evAdd(id, 'g', x); t += x; evPulse(id); }
+                });
+                return t;
+            }
+            function evShowChest(x) {
+                audio.playEveGain();
+                fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.46, `🌙 +${x}`, '#fde68a', 1.1);
+            }
+            // Einde van de ronde: vaste bonussen (na de tijdbonus, dus precies zoals beloofd)
+            function evEndBonus(perfect, starXP) {
+                let t = 0;
+                state.ev.ids.forEach((id) => {
+                    const b = EV_BY_ID[id].b;
+                    let x = 0;
+                    if (b.k === 'round') x = b.v;
+                    else if (b.k === 'perfectflat' && perfect) x = b.v;
+                    else if (b.k === 'star' && starXP > 0) x = starXP * b.v;
+                    x = Math.round(x);
+                    if (x > 0) { evAdd(id, 'g', x); t += x; }
+                });
+                return t;
+            }
+            // De rekening na de ronde; nooit meer dan de ronde opleverde en nooit onder je level
+            function evEndFee(total) {
+                const parts = [];
+                let raw = 0;
+                state.ev.ids.forEach((id) => { const p = EV_BY_ID[id].p; if (p.k === 'fee' && p.v > 0) { parts.push([id, p.v]); raw += p.v; } });
+                if (!raw) return 0;
+                const fee = Math.min(raw, Math.max(0, Math.floor(total)), Math.max(0, Math.floor(state.xp)));
+                if (fee <= 0) return 0;
+                state.xp -= fee;
+                evSplit(parts, fee, raw);
+                return fee;
+            }
+            function evSummaryRows(rows) {
+                const e = state.ev;
+                const names = (k) => e.ids.filter((id) => (e.log[id] || {})[k] > 0).map((id) => EV_BY_ID[id].name).join(', ');
+                if (e.gain > 0) rows.push({ icon: '🌙', label: 'Avondbonus', sub: names('g'), value: e.gain, boost: true });
+                if (e.loss > 0) rows.push({ icon: '🌘', label: 'Avondstraf', sub: names('l'), value: -e.loss });
+            }
 
             // ================================================================
             // BOOSTERKAARTEN: pakjes, verzameling, inzetten en effecten
@@ -11240,7 +12398,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         case 'chain': if (b.fastRun > 0 && b.fastRun % 3 === 0) add(id, c.v); break;
                         case 'team': if (others > 0) add(id, a.earnedXP * c.v * others); break;
                         case 'boss': if (a.diffCat === 'boss') add(id, c.v); break;
-                        case 'hot': if (a.streak >= 10) add(id, a.earnedXP * c.v); break;
+                        case 'hot': if (a.streak >= (c.t || 10)) add(id, a.earnedXP * c.v); break;
                         default: break;
                     }
                 });
@@ -11665,6 +12823,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 return bxoEl.classList.contains('hidden') && bxPickEl.classList.contains('hidden') && bxIntroEl.classList.contains('hidden') && bxViewEl.classList.contains('hidden');
             }
             function bxCloseTopLayer() {
+                if (!evEl.msg.classList.contains('hidden')) { evMsgClose(); return true; }
                 if (!bxViewEl.classList.contains('hidden')) { bxViewClose(); return true; }
                 if (!bxoEl.classList.contains('hidden')) { bxoClose(); return true; }
                 if (!bxPickEl.classList.contains('hidden')) { bxPickClose(); return true; }
@@ -12119,7 +13278,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             // ----- overwinningsscherm: een teller die oploopt tot het aantal goede sommen -----
-            const bv = { timers: [], done: false, n: 0 };
+            const bv = { timers: [], done: false, n: 0, audio: null };
             const bvLater = (ms, fn) => { bv.timers.push(setTimeout(fn, ms)); };
             function bvClear() { bv.timers.forEach(clearTimeout); bv.timers = []; }
             function bnShowVictory() {
@@ -12127,12 +13286,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 showScreen('bonusvictory');
                 bvPlay();
             }
-            function bvNoteHTML() {
+            function bvFlags() {
                 const d = bnLoad();
                 const others = Object.keys(d.rec).filter((k) => Number(k) !== bn.table).map((k) => (d.rec[k] && d.rec[k].n) | 0);
+                return { record: bv.n > 0 && others.length > 0 && bv.n > Math.max.apply(null, others), levelUp: state.level > bn.lvlBefore };
+            }
+            function bvNoteHTML() {
+                const fl = bvFlags();
                 const lines = [];
-                if (bv.n > 0 && others.length && bv.n > Math.max.apply(null, others)) lines.push('🏆 JE BESTE BONUSRONDE TOT NU TOE!');
-                if (state.level > bn.lvlBefore) lines.push(`LEVEL UP! → LVL ${state.level} 🎉`);
+                if (fl.record) lines.push('🏆 JE BESTE BONUSRONDE TOT NU TOE!');
+                if (fl.levelUp) lines.push(`LEVEL UP! → LVL ${state.level} 🎉`);
                 if (bv.n === 0) lines.push('Dat was een lastige! Blijf oefenen, dan lukt het straks wel.');
                 return lines.map((l) => `<div>${l}</div>`).join('');
             }
@@ -12162,6 +13325,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 $b('bv-head').textContent = n >= 25 ? 'Razendsnel!' : (n >= 15 ? 'Geweldig gedaan!' : (n >= 1 ? 'Goed gedaan!' : 'Bonusronde voorbij'));
                 numEl.textContent = '0';
                 numEl.classList.remove('pop', 'slam');
+                stage.classList.remove('charge');
+                bv.audio = null;
                 ring.style.setProperty('--bp', '0');
                 stage.style.setProperty('--bi', '0');
                 xpBox.classList.remove('show');
@@ -12171,6 +13336,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 stage.onpointerdown = (e) => {
                     if (e.target.closest('button') || bv.done) return;
                     bvClear();
+                    stage.classList.remove('charge');
+                    if (bv.audio) { try { bv.audio.skip(); } catch (er) {} bv.audio = null; }
                     bvFinal();
                 };
                 if (n === 0) {
@@ -12204,15 +13371,22 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         }
                     });
                 }
-                // Slag: de eindstand klapt erin met alles wat erbij hoort
-                const tEnd = START + D + 450;
+                // Slag: de eindstand klapt erin met alles wat erbij hoort. Daarvoor loopt de energie een halve seconde naar binnen
+                // (geluid en een trillend getal), net als bij de overwinning na een gewone ronde.
+                const CH = 0.55;
+                const tEnd = START + D + 700;
+                const fl = bvFlags();
+                bvLater(tEnd - CH * 1000, () => {
+                    stage.classList.add('charge');
+                    bv.audio = audio.playBonusWin({ charge: CH, tier: n >= 25 ? 3 : (n >= 15 ? 2 : 1), record: fl.record, levelUp: fl.levelUp });
+                });
                 bvLater(tEnd, () => {
                     const c = centre();
+                    stage.classList.remove('charge');
                     flashEl(numEl, 'slam', 900);
                     triggerFlash();
                     triggerMicroShake();
                     buzz([30, 50, 30, 50, 120]);
-                    audio.playBonusFinale();
                     fx.spawnShockwave(c[0], c[1], '#fde047', 300);
                     fx.spawnCoinFountain(c[0], c[1], 52, 1.25);
                     fx.spawnConfetti(c[0], c[1], 70);
@@ -12228,16 +13402,19 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     $b('bv-hint').textContent = '';
                     bv.done = true;
                     if (state.level > bn.lvlBefore) {
-                        audio.playLevelUp();
                         buzz([20, 40, 20, 40, 60]);
                         const r = $b('bv-note').getBoundingClientRect();
                         fx.spawnConfetti(r.left + r.width / 2, r.top, 40);
-                    } else if ($b('bv-note').textContent.indexOf('BESTE') >= 0) {
-                        audio.playRecord();
                     }
                 });
             }
-            bindFastTap($b('bv-home'), () => { bvClear(); fx.clear(); showScreen('start'); });
+            bindFastTap($b('bv-home'), () => {
+                bvClear();
+                $b('bv-stage').classList.remove('charge');
+                if (bv.audio) { audio.stopAllScheduled(); bv.audio = null; }
+                fx.clear();
+                showScreen('start');
+            });
 
             // ================================================================
             // GEHEIM KAMPIOENSSCHERM: alle 36 sterren
@@ -12344,7 +13521,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '37';
+            const APP_VERSION = '38';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
