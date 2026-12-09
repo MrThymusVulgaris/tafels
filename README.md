@@ -32,6 +32,7 @@ De app is één enkel HTML-bestand (geen framework, geen build-stap) en is een i
 - Heb je alle sterren al, dan blijf je pakjes verdienen door te blijven spelen, en een snelle, goede ronde kan ook een pakje opleveren.
 
 **Meer**
+- Zet je een tafel op alle sterren, dan mag je voor die tafel een bonusronde spelen: een korte race tegen de klok met eigen vormgeving en muziek die steeds uitbundiger worden.
 - Een geheim bonusscherm wacht op wie alle tafels volledig onder de knie heeft.
 - Tot 3 profielen met eigen voortgang. De profielkeuze is het hoofdmenu bij het opstarten; je eigen profielpagina toont je held en een paar statistieken, en leidt naar de puntenwinkel waar je verdiende XP aan cosmetische spullen uitgeeft: helden, randen, auras, accessoires, namen en knoppen.
 
@@ -61,7 +62,7 @@ Open de link in Safari, tik op *Delen* en kies *Zet op beginscherm*. (Dit is nie
 
 ### Een update uitrollen
 
-1. Pas in `sw.js` de regel `const CACHE = 'tafels-v32';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v33'`), en zet in `index.html` `APP_VERSION` op hetzelfde nummer (bijvoorbeeld `'33'`). Dat nummer staat klein onderaan het profielscherm en in de instellingen, zodat je op een geïnstalleerd apparaat kunt zien welke versie draait.
+1. Pas in `sw.js` de regel `const CACHE = 'tafels-v33';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v34'`), en zet in `index.html` `APP_VERSION` op hetzelfde nummer (bijvoorbeeld `'34'`). Dat nummer staat klein onderaan het profielscherm en in de instellingen, zodat je op een geïnstalleerd apparaat kunt zien welke versie draait.
 2. Zet de bestanden online.
 3. Op een geïnstalleerd apparaat verschijnt de nieuwe versie nadat je de app **één keer helemaal sluit en weer opent**.
 
@@ -112,6 +113,7 @@ The app is a single HTML file (no framework, no build step) and an installable w
 - Once you have all the stars, you keep earning packs by playing on, and a fast, accurate round can earn a pack too.
 
 **More**
+- Earn all the stars on a table and you may play a bonus round for that table: a short race against the clock with its own look and music that grow ever more exuberant.
 - A secret bonus screen awaits anyone who has fully mastered all tables.
 - Up to 3 profiles with their own progress. The profile selection is the main menu when the app starts; your own profile page shows your hero and a few statistics, and leads to the points shop where earned XP is spent on cosmetic items: heroes, frames, auras, accessories, names and buttons.
 
@@ -141,7 +143,7 @@ Open the link in Safari, tap *Share* and choose *Add to Home Screen*. (This has 
 
 ### Rolling out an update
 
-1. In `sw.js`, change the line `const CACHE = 'tafels-v32';` to the next number (for example `'tafels-v33'`), and set `APP_VERSION` in `index.html` to the same number (for example `'33'`). That number is shown in small letters at the bottom of the profile selection and in the settings, so you can see which version an installed device is running.
+1. In `sw.js`, change the line `const CACHE = 'tafels-v33';` to the next number (for example `'tafels-v34'`), and set `APP_VERSION` in `index.html` to the same number (for example `'34'`). That number is shown in small letters at the bottom of the profile selection and in the settings, so you can see which version an installed device is running.
 2. Put the files online.
 3. On an installed device the new version appears after you **fully close and reopen the app once**.
 
