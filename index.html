@@ -1928,8 +1928,8 @@
 
         .hero-profile {
             flex-shrink: 0;
-            display: flex; align-items: center; gap: 8px;
-            height: 32px; padding: 0 10px 0 5px;
+            display: flex; align-items: center; gap: 6px;
+            height: 42px; padding: 0 9px 0 5px;
             border-radius: 999px;
             background: rgba(15, 12, 58, 0.6);
             border: 2px solid var(--panel-line);
@@ -1940,7 +1940,7 @@
             padding: 3px 9px; border-radius: 999px; white-space: nowrap;
             box-shadow: 0 2px 0 #92400e;
         }
-        .hp-bar { flex: 1; height: 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.45); overflow: hidden; }
+        .hp-bar { flex: 0 1 38px; min-width: 22px; height: 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.45); overflow: hidden; }
         .hp-fill {
             height: 100%; width: 100%; border-radius: 999px;
             transform-origin: left center; transform: scaleX(0);
@@ -2185,7 +2185,7 @@
            ============================================================================ */
         .hero-profile { font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; }
         .hp-avatar { font-size: 1.25rem; line-height: 1; margin-left: 2px; }
-        .hp-name { font-size: 0.82rem; font-weight: 900; color: #ffffff; max-width: 6.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .hp-name { font-size: 1rem; font-weight: 900; color: #ffffff; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .hp-swap { font-size: 0.9rem; font-weight: 900; color: #a5b4fc; }
         .hero-profile:hover { border-color: #7c75f0; }
 
@@ -2297,8 +2297,8 @@
         @keyframes frSpin { to { transform: rotate(360deg); } }
         @keyframes frGlow { 0%, 100% { box-shadow: 0 0 4px 0 rgba(var(--glow), 0.35); } 50% { box-shadow: 0 0 12px 2px rgba(var(--glow), 0.8); } }
         @keyframes frGlowHue { 0% { box-shadow: 0 0 10px 1px rgba(248, 113, 113, 0.7); } 33% { box-shadow: 0 0 10px 1px rgba(163, 230, 53, 0.7); } 66% { box-shadow: 0 0 10px 1px rgba(129, 140, 248, 0.7); } 100% { box-shadow: 0 0 10px 1px rgba(248, 113, 113, 0.7); } }
-        .hp-avatar.av { width: 1.3em; height: 1.3em; margin-left: 2px; font-size: 1.2rem; --ring: 2px; --ring-in: 0px; }
-        @media (max-height: 700px) { .hp-avatar.av { font-size: 1.1rem; } }
+        .hp-avatar.av { width: 1.3em; height: 1.3em; margin-left: 2px; font-size: 1.6rem; --ring: 2px; --ring-in: 0px; }
+        @media (max-height: 700px) { .hp-avatar.av { font-size: 1.4rem; } }
         .pf-avatar.av { --ring: 3px; --ring-in: -2px; }
         .pf-avatar.av[data-frame] { border-color: transparent; }
 
@@ -2718,11 +2718,12 @@
            ============================================================================ */
         .btn-boost { position: relative; font-size: 1.05rem; }
         .btn-boost.has-packs { width: auto; padding: 0 6px 0 8px; gap: 5px; }
-        .boost-badge { min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; background: linear-gradient(180deg, #fb7185, #e11d48); color: #fff; font-size: 0.78rem; font-weight: 900; line-height: 1; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid #fecdd3; box-shadow: 0 2px 0 #9f1239; }
+        .boost-badge { position: relative; overflow: hidden; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; background: linear-gradient(90deg, #7c3aed, #db2777); color: #f5f3ff; font-size: 0.78rem; font-weight: 900; line-height: 1; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid #f0abfc; box-shadow: 0 0 10px rgba(217, 70, 239, 0.6); animation: bxBadge 1.6s ease-in-out infinite; }
         .boost-badge.hidden { display: none; }
-        .boost-badge.is-new { font-size: 0.58rem; letter-spacing: 0.04em; padding: 0 5px; position: relative; overflow: hidden; animation: bxNew 1.3s ease-in-out infinite; }
-        .boost-badge.is-new::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: bxNewShine 1.9s ease-in-out infinite; }
-        @keyframes bxNew { 0%, 100% { transform: scale(1); box-shadow: 0 2px 0 #9f1239, 0 0 0 rgba(251, 113, 133, 0); } 50% { transform: scale(1.1); box-shadow: 0 2px 0 #9f1239, 0 0 12px rgba(251, 113, 133, 0.9); } }
+        .boost-badge::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: bxNewShine 2.6s ease-in-out 1s infinite; pointer-events: none; }
+        .boost-badge.is-new { font-size: 0.58rem; letter-spacing: 0.04em; padding: 0 5px; animation: bxNew 1.3s ease-in-out infinite; }
+        .boost-badge.is-new::after { width: 50%; animation-duration: 1.9s; animation-delay: 0s; }
+        @keyframes bxNew { 0%, 100% { transform: scale(1); box-shadow: 0 0 8px rgba(217, 70, 239, 0.45); } 50% { transform: scale(1.1); box-shadow: 0 0 16px rgba(217, 70, 239, 0.95); } }
         @keyframes bxNewShine { 0% { left: -60%; } 55%, 100% { left: 130%; } }
         .boost-hud { display: inline-flex; gap: 3px; font-size: 0.85rem; line-height: 1; }
         .boost-hud:empty { display: none; }
@@ -3280,13 +3281,14 @@
 
         @media (max-width: 380px) {
             #screen-start .brand { gap: 7px; }
-            #screen-start .brand-title { font-size: 1.02rem; }
+            #screen-start .brand-title { font-size: 0.95rem; }
             #screen-start .btn-header { padding: 0 9px; }
             #screen-start .brand-icon { width: 34px; height: 34px; }
         }
         @media (max-height: 700px) {
             #screen-start .brand-icon { width: 34px; height: 34px; }
-            .hero-profile { height: 28px; }
+            .hero-profile { height: 36px; }
+            .hp-name { font-size: 0.94rem; }
             .btn-start, .btn-smart { height: 52px; }
         }
 
@@ -3497,7 +3499,6 @@
         .bn-intro-kick { font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 900; color: #fde68a; }
         .bn-intro-table { font-size: clamp(1.8rem, 8.4vw, 2.4rem); font-weight: 900; line-height: 1.1; color: #fff; text-shadow: 0 3px 0 #7c2d12, 0 0 18px rgba(253, 224, 71, 0.6); }
         .bn-intro-msg { font-size: 1.12rem; font-weight: 800; line-height: 1.3; color: #fff; }
-        .bn-intro-sub { font-size: 0.82rem; font-weight: 700; line-height: 1.3; color: #c7d2fe; }
         .bn-go { width: 100%; min-height: 56px; border-radius: 999px; font-size: 1.35rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: #052e16; background: linear-gradient(180deg, #bbf7d0, #22c55e); border: 3px solid #dcfce7; box-shadow: 0 6px 0 #15803d, 0 0 26px rgba(74, 222, 128, 0.5); animation: bnGoPulse 1.6s ease-in-out infinite; }
         @keyframes bnGoPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
         .bn-go:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #15803d; }
@@ -4133,7 +4134,6 @@
                     <div class="bn-intro-kick">Bonusronde</div>
                     <div id="bn-intro-t" class="bn-intro-table">Tafel van 7</div>
                     <p class="bn-intro-msg">Probeer zoveel mogelijk sommen op te lossen in 1 minuut. Zet 'm op!</p>
-                    <p class="bn-intro-sub">Elk goed antwoord is 250 XP waard. Een fout kost niets.</p>
                     <button type="button" id="bn-go" class="bn-go">Start!</button>
                     <button type="button" id="bn-back" class="bn-later">Terug</button>
                 </div>
@@ -10750,9 +10750,19 @@
                 bn.typed = bn.typed === '0' ? k : bn.typed + k;
                 audio.playTick();
                 bnDisp();
-                // Het antwoord is compleet zodra er evenveel cijfers staan als in het goede antwoord
-                if (bn.typed.length >= String(bn.cur.answer).length) bnSubmit(parseInt(bn.typed, 10), null);
             }
+            // Fysiek toetsenbord: cijfers, Backspace en Enter (numeriek), 1 t/m 4 (meerkeuze)
+            document.addEventListener('keydown', (e) => {
+                if (currentScreen !== 'bonus' || bn.phase !== 'play' || !bn.answering || e.ctrlKey || e.metaKey || e.altKey) return;
+                if (state.inputMode === 'num') {
+                    if (e.key >= '0' && e.key <= '9' && e.key.length === 1) { e.preventDefault(); bnKey(e.key); }
+                    else if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); bnKey('back'); }
+                    else if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) bnKey('ok'); }
+                } else if (['1', '2', '3', '4'].includes(e.key)) {
+                    const b = $b('bn-mc').querySelectorAll('.bn-opt')[Number(e.key) - 1];
+                    if (b && !b.disabled) bnSubmit(Number(b.dataset.value), b);
+                }
+            });
             function bnBurst(ox, oy, ty) {
                 const st = Math.max(0, bn.stage);
                 const col = st >= 4 ? '#fde047' : '#34d399';
@@ -11114,7 +11124,7 @@
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '33';
+            const APP_VERSION = '34';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
