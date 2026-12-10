@@ -3865,6 +3865,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) calm = true; } catch (e) {}
         if (calm) de.classList.add('sp-calm');
         if (!parts) de.classList.add('sp-noparts');
+        // Voor het openingsgeluid (hoofdscript): wanneer de animatie begon (t0 = performance.now() op klok 0), rustig of niet, en gebeurtenissen go / skip / end
+        var hooks = [], api = window.__splash = {
+            state: 'wait', calm: calm, parts: parts, t0: null, skipped: false,
+            on: function (fn) {
+                hooks.push(fn);
+                try { if (api.state === 'run') fn('go', api); else if (api.state === 'done') fn(api.skipped ? 'skip' : 'end', api); } catch (e) {}
+            }
+        };
+        function emit(type) { for (var i = 0; i < hooks.length; i++) { try { hooks[i](type, api); } catch (e) {} } }
         function later(f, ms) { timers.push(setTimeout(f, Math.max(0, ms))); }
         function stop() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
         function end() {
@@ -3872,6 +3881,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             over = true; stop();
             if (s.parentNode) s.parentNode.removeChild(s);
             de.classList.remove('sp-calm', 'sp-noparts', 'sp-go');
+            api.state = 'done'; emit('end');
         }
         function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
         // milliseconden sinds de start van de CSS-animaties van de splash (de animatie spEnd loopt mee met alle andere).
@@ -3914,6 +3924,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         function skip() {
             if (over || skipped) return;
             skipped = true; stop();
+            api.skipped = true; emit('skip');
             de.classList.add('sp-go');
             s.classList.remove('sp-aimed'); s.classList.add('sp-skip');
             replay();
@@ -3928,6 +3939,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             var e = clock();
             if (!calm) { later(aim, 1000 - e); later(aim, 1150 - e); later(replay, 1400 - e); }
             later(end, (calm ? 1400 : 2050) - e);
+            api.state = 'run'; api.t0 = now() - e; emit('go');
         }
         function frame(ts) {
             if (over || skipped) return;
@@ -4089,12 +4101,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             <span class="st-label">Muziek aan</span>
                             <button type="button" id="st-music-on" class="st-sw" role="switch" aria-checked="true" data-st="music-on" aria-label="Muziek aan of uit"><i></i></button>
                         </div>
+                        <div class="st-sub">Menumuziek</div>
                         <div class="st-row st-slider-row">
                             <span class="st-ico" aria-hidden="true">🔈</span>
-                            <input id="st-music-vol" class="st-range" type="range" min="0" max="100" step="5" value="100" aria-label="Muziekvolume">
-                            <span id="st-music-val" class="st-val">100%</span>
+                            <input id="st-menu-vol" class="st-range" type="range" min="0" max="100" step="5" value="80" aria-label="Volume menumuziek">
+                            <span id="st-menu-val" class="st-val">80%</span>
                         </div>
                         <div class="st-sub">Muziek tijdens een ronde (tik om te luisteren)</div>
+                        <div class="st-row st-slider-row">
+                            <span class="st-ico" aria-hidden="true">🔈</span>
+                            <input id="st-music-vol" class="st-range" type="range" min="0" max="100" step="5" value="100" aria-label="Volume muziek tijdens een ronde">
+                            <span id="st-music-val" class="st-val">100%</span>
+                        </div>
                         <div id="st-tracks" class="st-chips"></div>
                     </div>
                     <div class="st-card">
@@ -4949,6 +4967,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.musicTheme = initialMusic === true ? 'mix' : (initialMusic === false ? 'off' : (themes.indexOf(initialMusic) !== -1 ? initialMusic : 'mix'));
                 this.musicEnabled = this.musicTheme !== 'off';
                 this.musicVol = 1;
+                this.menuVol = 0.8;     // menumuziek: eigen volume, standaard 80% van de overige muziek
                 this.sfxVol = 1;
                 this.screenTarget = null;
                 this.engine = null;
@@ -6245,26 +6264,43 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (this.engine) this.engine.setIntensity(streak);
             }
 
-            startMusic(themeOverride) {
+            // at: audiotijd waarop het nummer begint (het splash-geluid laat de menumuziek zo op de eerste tel van de maat binnenkomen);
+            // fadeSec: dan fadet het nummer vanaf stilte in
+            startMusic(themeOverride, at, fadeSec) {
                 if (!this.musicEnabled) return;
                 this.unlock();
                 if (!this.ctx || !this.master) return;
                 if (!this.engine) this.engine = new MusicEngine(this);
                 if (this.engine.playing) return;
                 this.engine.streak = 0;
-                this.engine.start(themeOverride || this.musicTheme);
+                this.engine.start(themeOverride || this.musicTheme, at);
                 this.rampMusic(0.8);
+                if (at) {
+                    const e = this.engine, now = this.ctx.currentTime;
+                    const g = e.levelBus.gain;
+                    g.cancelScheduledValues(now);
+                    g.setValueAtTime(0, now);
+                    g.setValueAtTime(0, e.startAt);
+                    g.linearRampToValueAtTime(Math.max(LEVEL_GAIN[e.intensity] * (e.track.vol || 1), 0.0001), e.startAt + (fadeSec || 0.8));
+                }
             }
 
-            musicLevel() { return 0.42 * this.musicVol; }
+            // Niveau van de muziekbus. De menumuziek heeft een eigen volumeschuif; alle andere muziek (rondes, winkel, pakjes) de gewone.
+            musicLevel() {
+                const e = this.engine;
+                return 0.42 * ((e && e.trackKey === 'menu') ? this.menuVol : this.musicVol);
+            }
 
-            rampMusic(sec) {
+            // at: pas op dat moment (audiotijd) naar het nieuwe niveau gaan; zo blijft een uitfadend nummer ongemoeid bij een nummerwissel
+            rampMusic(sec, at) {
                 if (!this.musicBus) return;
                 const g = this.musicBus.gain;
                 const t = this.ctx.currentTime;
+                const t0 = at && at > t ? at : t;
                 g.cancelScheduledValues(t);
                 g.setValueAtTime(g.value, t);
-                g.linearRampToValueAtTime(this.musicLevel(), t + sec);
+                if (t0 > t) g.setValueAtTime(g.value, t0);
+                g.linearRampToValueAtTime(this.musicLevel(), t0 + sec);
                 // Nieuwe of aangepaste muziek klinkt altijd open (het filter van het overwinningsmoment weer wegnemen)
                 if (this.musicLP) {
                     const f = this.musicLP.frequency;
@@ -6274,21 +6310,32 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             prefs() {
-                return { sound: this.enabled, musicOn: this.musicEnabled, music: this.musicTheme, musicVol: this.musicVol, sfxVol: this.sfxVol };
+                return { sound: this.enabled, musicOn: this.musicEnabled, music: this.musicTheme, musicVol: this.musicVol, menuVol: this.menuVol, sfxVol: this.sfxVol };
             }
 
             applyPrefs(p) {
-                const num = (v) => (typeof v === 'number' && v >= 0 && v <= 1 ? v : 1);
-                this.musicVol = num(p.musicVol);
-                this.sfxVol = num(p.sfxVol);
+                const num = (v, d) => (typeof v === 'number' && v >= 0 && v <= 1 ? v : d);
+                this.musicVol = num(p.musicVol, 1);
+                this.sfxVol = num(p.sfxVol, 1);
+                // Menumuziek: eigen volume. Nog niets bewaard (eerste keer, of een app van vóór deze schuif)? Dan 80% van de overige muziek.
+                this.menuVol = num(p.menuVol, Math.round(this.musicVol * 0.8 * 20) / 20);
                 if (this.musicTheme === 'off') { this.musicTheme = 'mix'; this.musicEnabled = false; }
                 else this.musicEnabled = p.musicOn !== false;
             }
 
             setMusicVol(v) {
                 this.musicVol = v;
-                if (this.engine && this.engine.playing) this.rampMusic(0.05);
+                const e = this.engine;
+                if (e && e.playing && e.trackKey !== 'menu') this.rampMusic(0.05);
                 if (this.bonus) this.bonus.bus.gain.value = 0.55 * v;
+            }
+
+            setMenuVol(v) {
+                this.menuVol = v;
+                const e = this.engine;
+                if (e && e.playing && e.trackKey === 'menu') this.rampMusic(0.05);
+                // Klinkt er een proefnummer terwijl je de menumuziek instelt? Dan terug naar de menumuziek, zodat je hoort wat je instelt
+                else if (e && e.playing && this.screenTarget === 'menu' && this.musicEnabled) this.setScreenMusic('menu');
             }
 
             setSfxVol(v) {
@@ -6313,6 +6360,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 clearTimeout(this._pvTimer);
                 if (!key) { this.stopMusic(0.4); return; }
                 if (!this.musicEnabled) return;
+                // Bij het opstarten brengt het splash-geluid de menumuziek zelf binnen (zie splashPlan)
+                if (this._hold && key === 'menu') return;
                 const eng = this.engine;
                 if (eng && eng.playing && eng.trackKey === key) return;
                 if (eng && eng.playing) this.crossfadeTo(key);
@@ -6359,7 +6408,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 ng.setValueAtTime(0, now);
                 ng.setValueAtTime(0, T);
                 ng.linearRampToValueAtTime(Math.max(tgt, 0.0001), T + 0.25);
-                this.rampMusic(0.1);
+                this.rampMusic(0.1, T);     // het niveau van het nieuwe nummer pas op de wisseltel (het oude is dan al uitgefadet)
                 setTimeout(() => { try { old.levelBus.disconnect(); } catch (e) {} }, Math.max(1500, (T - now) * 1000 + 1500));
             }
 
@@ -6395,6 +6444,172 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     this.engine = null;
                     setTimeout(() => { try { e.levelBus.disconnect(); } catch (err) {} }, (fadeSec + 0.4) * 1000);
                 }
+            }
+
+            /* ---------- Splashscreen: zacht openingsgeluid dat de stilte met de menumuziek verbindt ---------- */
+            // sp is het object van het scriptje bij de splash (window.__splash). Het geluid volgt de klok van de animatie en eindigt op een
+            // F-majeur-akkoord, precies als de menumuziek (ook F majeur) op de eerste tel binnenkomt. Het volgt het volume van de menumuziek.
+            // Lukt het geluid niet (nog geen aanraking, uitgezet) of wordt de splash weggetikt, dan begint de menumuziek gewoon zoals anders.
+            splashPlan(sp) {
+                if (!sp || sp.state === 'done' || sp.skipped || !this.musicEnabled || this.menuVol <= 0.001) return;
+                const S = this._sp = { timers: [], bus: null, at: 0, done: false };
+                this._hold = true;          // setScreenMusic('menu') wacht tot het splash-geluid de muziek binnenbrengt
+                this.unlock();
+                sp.on((type, api) => {
+                    if (S.done) return;
+                    if (type === 'go') this.splashGo(S, api);
+                    else this.splashRelease(S, type === 'skip' || !S.at || (this.ctx && this.ctx.currentTime < S.at - 0.2));
+                });
+            }
+
+            splashGo(S, api) {
+                const c = this.ctx;
+                if (!c || !this.master || api.skipped) { this.splashRelease(S, false); return; }
+                const landMs = api.calm ? 1260 : 1920;
+                const attempt = () => {
+                    if (S.done) return;
+                    if (c.state === 'running') { this.splashStart(S, api, landMs); return; }
+                    // Geluid mag nog niet starten (nog geen aanraking, of de luidspreker is nog niet wakker): even blijven kijken, daarna de menumuziek gewoon laten beginnen
+                    if (performance.now() - api.t0 > landMs - 450) { this.splashRelease(S, false); return; }
+                    S.timers.push(setTimeout(attempt, 40));
+                };
+                attempt();
+            }
+
+            splashStart(S, api, landMs) {
+                const c = this.ctx;
+                const nowA = c.currentTime, nowP = performance.now();
+                const lat = (c.outputLatency > 0 && c.outputLatency < 0.5) ? c.outputLatency : (c.baseLatency || 0);
+                // audiotijd van klok 0 van de splash, min de vertraging tot de luidspreker: zo klinkt het geluid op hetzelfde moment als het beeld
+                const A0 = nowA + (api.t0 - nowP) / 1000 - lat;
+                const A = (ms) => A0 + ms / 1000;
+                S.at = A(landMs);
+                try {
+                    S.bus = this.splashBus();
+                    this.playSplashSound(A, S.bus, api, nowA);
+                } catch (e) {}
+                // de menumuziek begint op de landing (of zo kort erna als kan) en fadet vanuit stilte binnen onder het slotakkoord
+                const at = Math.max(S.at, nowA + 0.25);
+                S.timers.push(setTimeout(() => this.splashRelease(S, false, at), Math.max(0, (at - nowA) * 1000 - 350)));
+            }
+
+            // Eigen bus voor het openingsgeluid: volgt de menumuziek-schuif, met dezelfde zachte hoogtes en galm als de effecten
+            splashBus() {
+                const c = this.ctx;
+                const bus = c.createGain();
+                bus.gain.value = this.menuVol;
+                const shelf = c.createBiquadFilter();
+                shelf.type = 'highshelf';
+                shelf.frequency.value = 4500;
+                shelf.gain.value = -3;
+                const lpf = c.createBiquadFilter();
+                lpf.type = 'lowpass';
+                lpf.frequency.value = 9500;
+                lpf.Q.value = 0.5;
+                bus.connect(shelf);
+                shelf.connect(lpf);
+                lpf.connect(this.master);
+                if (this.conv) {
+                    // galm alleen op het midden en de hoogte: de diepe klanken blijven droog
+                    const hp = c.createBiquadFilter();
+                    hp.type = 'highpass';
+                    hp.frequency.value = 350;
+                    const send = c.createGain();
+                    send.gain.value = 0.3;
+                    bus.connect(hp);
+                    hp.connect(send);
+                    send.connect(this.conv);
+                }
+                return bus;
+            }
+
+            splashRelease(S, fade, at) {
+                if (S.done) return;
+                S.done = true;
+                S.timers.forEach(clearTimeout);
+                this._hold = false;
+                if (S.bus) {
+                    const b = S.bus;
+                    // weggetikt: het openingsgeluid verdwijnt in een oogwenk
+                    if (fade && this.ctx) b.gain.setTargetAtTime(0, this.ctx.currentTime, 0.04);
+                    setTimeout(() => { try { b.disconnect(); } catch (e) {} }, 7000);
+                }
+                const key = this.screenTarget;
+                if (key === 'menu' && at && !(this.engine && this.engine.playing)) this.startMusic('menu', at, 0.9);
+                else this.setScreenMusic(key);
+            }
+
+            // Het geluid zelf, vooruit ingepland op de audioklok. A(ms) geeft de audiotijd van een moment op de klok van de splash.
+            // Alles is zacht en zonder harde aanzet: eerst een zwelling met het logo, twee klokjes bij de lichtringen, lichtjes bij de vonken,
+            // geschitter bij de glans, een luchtstroom bij de vlucht naar de kop, en dan de landing: diepe F en een F-majeur-akkoord.
+            playSplashSound(A, bus, api, nowA) {
+                const c = this.ctx;
+                const V = 0.55;                                            // niveau van het openingsgeluid t.o.v. de menumuziek (op gehoor gewogen: net iets boven de muziek)
+                const live = (ms) => A(ms) >= nowA - 0.05;                 // moment al voorbij (het geluid begon laat)? Dan overslaan
+                const cl = (ms) => Math.max(A(ms), nowA + 0.015);
+                const tn = (f, ms, dur, type, g, o = {}) => {
+                    if (live(ms)) this.tone(f, cl(ms), dur, type, g * V, o.glide || null, { attack: o.attack, pan: o.pan, bus, track: false });
+                };
+                const bl = (f, ms, dur, g, pan) => {
+                    tn(f, ms, dur, 'sine', g, { pan });
+                    tn(f * 2, ms, dur * 0.55, 'sine', g * 0.3, { pan });
+                    tn(f * 3.01, ms, dur * 0.3, 'sine', g * 0.12, { pan });
+                };
+                // een zwelling van gefilterde ruis (de 'lucht'), met een zoekende middenfrequentie
+                const air = (ms, dur, f0, f1, g, q, attack) => {
+                    if (!live(ms) || !this.noiseBuf) return;
+                    const t = cl(ms);
+                    const src = c.createBufferSource();
+                    src.buffer = this.noiseBuf;
+                    const f = c.createBiquadFilter();
+                    f.type = 'bandpass';
+                    f.Q.value = q;
+                    f.frequency.setValueAtTime(f0, t);
+                    f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+                    const gn = c.createGain();
+                    gn.gain.setValueAtTime(0.0001, t);
+                    gn.gain.linearRampToValueAtTime(g * V, t + attack);
+                    gn.gain.linearRampToValueAtTime(0.0001, t + dur);
+                    src.connect(f);
+                    f.connect(gn);
+                    gn.connect(bus);
+                    src.start(t, 0.37);
+                    src.stop(t + dur + 0.03);
+                };
+                const land = api.calm ? 1260 : 1920;
+                if (!api.calm) {
+                    air(0, 0.56, 320, 1700, 0.030, 0.8, 0.46);                      // het scherm gaat open
+                    tn(87.31, 0, 0.78, 'sine', 0.08, { attack: 0.5 });               // F, diep
+                    tn(174.61, 40, 0.70, 'sine', 0.045, { attack: 0.46 });
+                    bl(698.46, 430, 1.1, 0.085, -0.18);                              // ring 1: klokje F
+                    bl(1046.5, 570, 1.0, 0.060, 0.18);                               // ring 2: klokje C
+                    tn(150, 500, 0.24, 'sine', 0.07, { glide: 72, attack: 0.008 });  // het logo is het grootst: een zachte bonk
+                    if (api.parts) {
+                        // vonken: ijle lichtjes in F-majeur-pentatoniek
+                        [[1760, 640, -0.3, 0.030], [2093, 690, 0.25, 0.028], [2793, 745, -0.1, 0.026], [2349.3, 800, 0.35, 0.024],
+                            [1760, 860, -0.35, 0.020], [2093, 925, 0.2, 0.017], [2793, 990, -0.2, 0.014], [2349.3, 1070, 0.3, 0.011]].forEach(([f, ms, pan, g]) => {
+                            tn(f, ms, 0.32, 'sine', g, { attack: 0.004, pan });
+                            tn(f * 2, ms, 0.14, 'sine', g * 0.22, { attack: 0.003, pan });
+                        });
+                    }
+                    tn(1175, 850, 0.52, 'sine', 0.020, { glide: 2349, attack: 0.2 });   // de glans: zacht opstijgend geschitter
+                    tn(1181, 850, 0.52, 'sine', 0.014, { glide: 2362, attack: 0.2 });
+                    air(850, 0.52, 4200, 7600, 0.012, 1.4, 0.24);
+                    bl(1568, 1100, 0.9, 0.034, 0.1);
+                    air(1400, 0.54, 600, 3000, 0.048, 0.9, 0.48);                    // de vlucht naar de kop: aanzwellende lucht en een stijgende toon
+                    tn(349.23, 1400, 0.56, 'sine', 0.048, { glide: 698.46, attack: 0.46 });
+                } else {
+                    // rustige modus: één zachte zwelling en twee klokjes
+                    tn(174.61, 100, 0.8, 'sine', 0.04, { attack: 0.5 });
+                    bl(698.46, 260, 1.0, 0.060, -0.1);
+                    bl(1046.5, 380, 0.9, 0.040, 0.1);
+                }
+                // landing: diepe F en een zacht, vol F-majeur-akkoord (F A C F)
+                tn(87.31, land, 0.5, 'sine', 0.11, { attack: 0.008 });
+                [[349.23, 0.050], [440, 0.040], [523.25, 0.040], [698.46, 0.034]].forEach(([f, g]) => {
+                    tn(f, land, 1.9, 'triangle', g, { attack: 0.02 });
+                    tn(f, land + 6, 1.7, 'sine', g * 0.8, { attack: 0.02 });
+                });
             }
 
             /* ---------- Bonusronde: eigen muziek van 60 seconden en bijbehorende geluidjes ---------- */
@@ -9182,6 +9397,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const audioPrefs = store.loadJSON('tafels_audio_v1', null) || store.loadJSON('tafels_1_12_prefs_v4', {});
             const audio = new DopamineAudio(audioPrefs.sound !== false, audioPrefs.music === undefined ? 'mix' : audioPrefs.music);
             audio.applyPrefs(audioPrefs);
+            // Splashscreen: het openingsgeluid brengt de menumuziek binnen (vóór het eerste scherm, dat de menumuziek aanvraagt)
+            try { audio.splashPlan(window.__splash); } catch (e) { audio._hold = false; }
             const fx = new DopamineFXEngine(document.getElementById('fx-canvas'), audio);
 
             const readJSON = (k, fb) => { try { return JSON.parse(safeStorage.get(k) || 'null') || fb; } catch (e) { return fb; } };
@@ -14095,22 +14312,24 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 b.classList.toggle('on', on);
                 b.setAttribute('aria-checked', String(on));
             }
-            function setRange(id, valId, v) {
+            // (niet 'setRange' noemen: dat is al de naam van de functie die het bereik van de tafels wisselt)
+            function setSlider(id, valId, v) {
                 const r = document.getElementById(id);
                 r.value = Math.round(v * 100);
                 r.style.setProperty('--p', `${r.value}%`);
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '41';
+            const APP_VERSION = '42';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
             function syncSettingsUI() {
                 setSw('st-music-on', audio.musicEnabled);
                 setSw('st-sfx-on', audio.enabled);
-                setRange('st-music-vol', 'st-music-val', audio.musicVol);
-                setRange('st-sfx-vol', 'st-sfx-val', audio.sfxVol);
+                setSlider('st-menu-vol', 'st-menu-val', audio.menuVol);
+                setSlider('st-music-vol', 'st-music-val', audio.musicVol);
+                setSlider('st-sfx-vol', 'st-sfx-val', audio.sfxVol);
                 document.getElementById('st-music-vol').closest('.st-card').classList.toggle('off', !audio.musicEnabled);
                 document.getElementById('st-sfx-vol').closest('.st-card').classList.toggle('off', !audio.enabled);
                 document.getElementById('st-tracks').innerHTML = TRACK_CHIPS.map((k) => `<button type="button" class="st-chip${k === audio.musicTheme ? ' on' : ''}" data-track="${k}">${k === 'mix' ? 'Mix' : MUSIC_TRACKS[k].name.split(' ')[0]}</button>`).join('');
@@ -14144,14 +14363,21 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 audio.playTap();
                 syncSoundUI();
             });
+            // Menumuziek: tijdens het schuiven klinkt de menumuziek zelf, dus je hoort meteen wat je instelt
+            document.getElementById('st-menu-vol').addEventListener('input', (e) => {
+                audio.setMenuVol(Number(e.target.value) / 100);
+                setSlider('st-menu-vol', 'st-menu-val', audio.menuVol);
+            });
+            document.getElementById('st-menu-vol').addEventListener('change', persistAudio);
+            // Muziek tijdens een ronde: de menumuziek verandert hier niet mee, dus bij loslaten klinkt een nummer als proef (net als bij de keuzeknoppen)
             document.getElementById('st-music-vol').addEventListener('input', (e) => {
                 audio.setMusicVol(Number(e.target.value) / 100);
-                setRange('st-music-vol', 'st-music-val', audio.musicVol);
+                setSlider('st-music-vol', 'st-music-val', audio.musicVol);
             });
-            document.getElementById('st-music-vol').addEventListener('change', persistAudio);
+            document.getElementById('st-music-vol').addEventListener('change', () => { persistAudio(); audio.previewTrack(audio.musicTheme); });
             document.getElementById('st-sfx-vol').addEventListener('input', (e) => {
                 audio.setSfxVol(Number(e.target.value) / 100);
-                setRange('st-sfx-vol', 'st-sfx-val', audio.sfxVol);
+                setSlider('st-sfx-vol', 'st-sfx-val', audio.sfxVol);
             });
             document.getElementById('st-sfx-vol').addEventListener('change', () => { persistAudio(); audio.playPling(3); });
             // Instellingen bereik je vanuit het hoofdmenu (profielkeuze) en vanuit je profielpagina; Terug brengt je daar weer naartoe
