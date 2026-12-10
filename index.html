@@ -2383,7 +2383,9 @@
         .st-range::-moz-range-track { height: 8px; border-radius: 999px; background: rgba(0, 0, 0, 0.45); }
         .st-range::-moz-range-progress { height: 8px; border-radius: 999px; background: #fbbf24; }
         .st-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid #f59e0b; }
-        .st-card.off .st-slider-row, .st-card.off .st-chips { opacity: 0.4; pointer-events: none; }
+        .st-sec { display: flex; flex-direction: column; gap: 8px; }
+        .st-sec + .st-sec { padding-top: 10px; border-top: 1px solid rgba(124, 117, 240, 0.22); }
+        .st-sec.off .st-slider-row, .st-sec.off .st-chips { opacity: 0.4; pointer-events: none; }
         .st-chips { display: flex; flex-wrap: wrap; gap: 6px; }
         .st-chip { height: 34px; padding: 0 12px; border-radius: 999px; font-weight: 800; font-size: 0.8rem; color: #c7d2fe; background: rgba(15, 12, 58, 0.6); border: 1.5px solid rgba(124, 117, 240, 0.45); }
         .st-chip.on { color: #422006; background: linear-gradient(180deg, #fde047, #f59e0b); border-color: #fff3b0; }
@@ -4079,52 +4081,40 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     <span class="st-spacer" aria-hidden="true"></span>
                 </header>
                 <div class="st-scroll">
-                    <div id="st-range-card" class="st-card hidden">
-                        <h3 class="st-h">🔢 Tafels</h3>
-                        <div id="st-range-who" class="st-sub"></div>
-                        <div id="st-range" class="st-chips">
-                            <button type="button" class="st-chip" data-range="10">Tot en met 10</button>
-                            <button type="button" class="st-chip" data-range="12">Tot en met 12</button>
-                        </div>
-                        <div id="st-range-note" class="st-sub"></div>
-                        <div id="st-range-confirm" class="st-range-confirm hidden">
-                            <div id="st-range-confirm-txt" class="st-sub"></div>
-                            <div class="st-chips">
-                                <button type="button" id="st-range-yes" class="st-chip on">Ja, wissel</button>
-                                <button type="button" id="st-range-no" class="st-chip">Annuleer</button>
+                    <div class="st-card">
+                        <h3 class="st-h">🔊 Audio</h3>
+                        <div id="st-sec-sfx" class="st-sec">
+                            <div class="st-row">
+                                <span class="st-label">Effecten</span>
+                                <button type="button" id="st-sfx-on" class="st-sw" role="switch" aria-checked="true" data-st="sfx-on" aria-label="Geluidseffecten aan of uit"><i></i></button>
+                            </div>
+                            <div class="st-row st-slider-row">
+                                <span class="st-ico" aria-hidden="true">🔈</span>
+                                <input id="st-sfx-vol" class="st-range" type="range" min="0" max="100" step="5" value="100" aria-label="Volume geluidseffecten">
+                                <span id="st-sfx-val" class="st-val">100%</span>
                             </div>
                         </div>
-                    </div>
-                    <div class="st-card">
-                        <h3 class="st-h">🎵 Muziek</h3>
-                        <div class="st-row">
-                            <span class="st-label">Muziek aan</span>
-                            <button type="button" id="st-music-on" class="st-sw" role="switch" aria-checked="true" data-st="music-on" aria-label="Muziek aan of uit"><i></i></button>
+                        <div id="st-sec-menu" class="st-sec">
+                            <div class="st-row">
+                                <span class="st-label">Menu</span>
+                            </div>
+                            <div class="st-row st-slider-row">
+                                <span class="st-ico" aria-hidden="true">🔈</span>
+                                <input id="st-menu-vol" class="st-range" type="range" min="0" max="100" step="5" value="80" aria-label="Volume menumuziek">
+                                <span id="st-menu-val" class="st-val">80%</span>
+                            </div>
                         </div>
-                        <div class="st-sub">Menumuziek</div>
-                        <div class="st-row st-slider-row">
-                            <span class="st-ico" aria-hidden="true">🔈</span>
-                            <input id="st-menu-vol" class="st-range" type="range" min="0" max="100" step="5" value="80" aria-label="Volume menumuziek">
-                            <span id="st-menu-val" class="st-val">80%</span>
-                        </div>
-                        <div class="st-sub">Muziek tijdens een ronde (tik om te luisteren)</div>
-                        <div class="st-row st-slider-row">
-                            <span class="st-ico" aria-hidden="true">🔈</span>
-                            <input id="st-music-vol" class="st-range" type="range" min="0" max="100" step="5" value="100" aria-label="Volume muziek tijdens een ronde">
-                            <span id="st-music-val" class="st-val">100%</span>
-                        </div>
-                        <div id="st-tracks" class="st-chips"></div>
-                    </div>
-                    <div class="st-card">
-                        <h3 class="st-h">🔔 Geluidseffecten</h3>
-                        <div class="st-row">
-                            <span class="st-label">Geluidseffecten aan</span>
-                            <button type="button" id="st-sfx-on" class="st-sw" role="switch" aria-checked="true" data-st="sfx-on" aria-label="Geluidseffecten aan of uit"><i></i></button>
-                        </div>
-                        <div class="st-row st-slider-row">
-                            <span class="st-ico" aria-hidden="true">🔈</span>
-                            <input id="st-sfx-vol" class="st-range" type="range" min="0" max="100" step="5" value="100" aria-label="Volume geluidseffecten">
-                            <span id="st-sfx-val" class="st-val">100%</span>
+                        <div id="st-sec-music" class="st-sec">
+                            <div class="st-row">
+                                <span class="st-label">Muziek</span>
+                                <button type="button" id="st-music-on" class="st-sw" role="switch" aria-checked="true" data-st="music-on" aria-label="Muziek aan of uit"><i></i></button>
+                            </div>
+                            <div class="st-row st-slider-row">
+                                <span class="st-ico" aria-hidden="true">🔈</span>
+                                <input id="st-music-vol" class="st-range" type="range" min="0" max="100" step="5" value="100" aria-label="Volume muziek tijdens een ronde">
+                                <span id="st-music-val" class="st-val">100%</span>
+                            </div>
+                            <div id="st-tracks" class="st-chips"></div>
                         </div>
                     </div>
                     <div class="st-card">
@@ -4144,6 +4134,22 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         <div class="st-row">
                             <span class="st-label">Bewegende animaties<small>Pulserende knoppen, sterren, randen, namen</small></span>
                             <button type="button" id="st-vfx-motion" class="st-sw" role="switch" aria-checked="true" data-st="motion" aria-label="Bewegende animaties"><i></i></button>
+                        </div>
+                    </div>
+                    <div id="st-range-card" class="st-card hidden">
+                        <h3 class="st-h">🔢 Tafels</h3>
+                        <div id="st-range-who" class="st-sub"></div>
+                        <div id="st-range" class="st-chips">
+                            <button type="button" class="st-chip" data-range="10">Tot en met 10</button>
+                            <button type="button" class="st-chip" data-range="12">Tot en met 12</button>
+                        </div>
+                        <div id="st-range-note" class="st-sub"></div>
+                        <div id="st-range-confirm" class="st-range-confirm hidden">
+                            <div id="st-range-confirm-txt" class="st-sub"></div>
+                            <div class="st-chips">
+                                <button type="button" id="st-range-yes" class="st-chip on">Ja, wissel</button>
+                                <button type="button" id="st-range-no" class="st-chip">Annuleer</button>
+                            </div>
                         </div>
                     </div>
                     <div class="st-card">
@@ -4963,7 +4969,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             constructor(initialEnabled, initialMusic = 'mix') {
                 this.ctx = null;
                 this.enabled = initialEnabled;
-                const themes = ['mix', 'arcade', 'neon', 'crypt', 'inferno', 'lounge', 'pulse', 'off'];
+                const themes = ['mix', 'arcade', 'neon', 'crypt', 'pulse', 'off'];
                 this.musicTheme = initialMusic === true ? 'mix' : (initialMusic === false ? 'off' : (themes.indexOf(initialMusic) !== -1 ? initialMusic : 'mix'));
                 this.musicEnabled = this.musicTheme !== 'off';
                 this.musicVol = 1;
@@ -5111,7 +5117,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             cycleMusic() {
-                const order = ['mix', 'arcade', 'neon', 'crypt', 'inferno', 'lounge', 'pulse', 'off'];
+                const order = ['mix', 'arcade', 'neon', 'crypt', 'pulse', 'off'];
                 this.musicTheme = order[(order.indexOf(this.musicTheme) + 1) % order.length];
                 this.musicEnabled = this.musicTheme !== 'off';
                 if (!this.musicEnabled) this.stopMusic(0.3);
@@ -6448,7 +6454,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             /* ---------- Splashscreen: zacht openingsgeluid dat de stilte met de menumuziek verbindt ---------- */
             // sp is het object van het scriptje bij de splash (window.__splash). Het geluid volgt de klok van de animatie en eindigt op een
-            // F-majeur-akkoord, precies als de menumuziek (ook F majeur) op de eerste tel binnenkomt. Het volgt het volume van de menumuziek.
+            // G-mineur-7-akkoord (G Bes D F), precies het akkoord waarmee de menumuziek (F majeur) op de eerste tel binnenkomt. Het volgt het volume van de menumuziek.
             // Lukt het geluid niet (nog geen aanraking, uitgezet) of wordt de splash weggetikt, dan begint de menumuziek gewoon zoals anders.
             splashPlan(sp) {
                 if (!sp || sp.state === 'done' || sp.skipped || !this.musicEnabled || this.menuVol <= 0.001) return;
@@ -6541,7 +6547,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             // Het geluid zelf, vooruit ingepland op de audioklok. A(ms) geeft de audiotijd van een moment op de klok van de splash.
             // Alles is zacht en zonder harde aanzet: eerst een zwelling met het logo, twee klokjes bij de lichtringen, lichtjes bij de vonken,
-            // geschitter bij de glans, een luchtstroom bij de vlucht naar de kop, en dan de landing: diepe F en een F-majeur-akkoord.
+            // geschitter bij de glans, een luchtstroom bij de vlucht naar de kop, en dan de landing: diepe G en een G-mineur-7-akkoord.
             playSplashSound(A, bus, api, nowA) {
                 const c = this.ctx;
                 const V = 0.55;                                            // niveau van het openingsgeluid t.o.v. de menumuziek (op gehoor gewogen: net iets boven de muziek)
@@ -6579,13 +6585,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const land = api.calm ? 1260 : 1920;
                 if (!api.calm) {
                     air(0, 0.56, 320, 1700, 0.030, 0.8, 0.46);                      // het scherm gaat open
-                    tn(87.31, 0, 0.78, 'sine', 0.08, { attack: 0.5 });               // F, diep
-                    tn(174.61, 40, 0.70, 'sine', 0.045, { attack: 0.46 });
-                    bl(698.46, 430, 1.1, 0.085, -0.18);                              // ring 1: klokje F
-                    bl(1046.5, 570, 1.0, 0.060, 0.18);                               // ring 2: klokje C
+                    tn(98.00, 0, 0.78, 'sine', 0.08, { attack: 0.5 });               // G, diep
+                    tn(196.00, 40, 0.70, 'sine', 0.045, { attack: 0.46 });
+                    bl(698.46, 430, 1.1, 0.085, -0.18);                              // ring 1: klokje F (boven de G: de zevende)
+                    bl(1046.5, 570, 1.0, 0.060, 0.18);                               // ring 2: klokje C (de kwart)
                     tn(150, 500, 0.24, 'sine', 0.07, { glide: 72, attack: 0.008 });  // het logo is het grootst: een zachte bonk
                     if (api.parts) {
-                        // vonken: ijle lichtjes in F-majeur-pentatoniek
+                        // vonken: ijle lichtjes (F G A C D: past op de G-mineur-7 en op F majeur)
                         [[1760, 640, -0.3, 0.030], [2093, 690, 0.25, 0.028], [2793, 745, -0.1, 0.026], [2349.3, 800, 0.35, 0.024],
                             [1760, 860, -0.35, 0.020], [2093, 925, 0.2, 0.017], [2793, 990, -0.2, 0.014], [2349.3, 1070, 0.3, 0.011]].forEach(([f, ms, pan, g]) => {
                             tn(f, ms, 0.32, 'sine', g, { attack: 0.004, pan });
@@ -6595,18 +6601,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     tn(1175, 850, 0.52, 'sine', 0.020, { glide: 2349, attack: 0.2 });   // de glans: zacht opstijgend geschitter
                     tn(1181, 850, 0.52, 'sine', 0.014, { glide: 2362, attack: 0.2 });
                     air(850, 0.52, 4200, 7600, 0.012, 1.4, 0.24);
-                    bl(1568, 1100, 0.9, 0.034, 0.1);
+                    bl(1568, 1100, 0.9, 0.034, 0.1);                                 // klokje G: de grondtoon van het slotakkoord
                     air(1400, 0.54, 600, 3000, 0.048, 0.9, 0.48);                    // de vlucht naar de kop: aanzwellende lucht en een stijgende toon
                     tn(349.23, 1400, 0.56, 'sine', 0.048, { glide: 698.46, attack: 0.46 });
                 } else {
                     // rustige modus: één zachte zwelling en twee klokjes
-                    tn(174.61, 100, 0.8, 'sine', 0.04, { attack: 0.5 });
+                    tn(196.00, 100, 0.8, 'sine', 0.04, { attack: 0.5 });
                     bl(698.46, 260, 1.0, 0.060, -0.1);
                     bl(1046.5, 380, 0.9, 0.040, 0.1);
                 }
-                // landing: diepe F en een zacht, vol F-majeur-akkoord (F A C F)
-                tn(87.31, land, 0.5, 'sine', 0.11, { attack: 0.008 });
-                [[349.23, 0.050], [440, 0.040], [523.25, 0.040], [698.46, 0.034]].forEach(([f, g]) => {
+                // landing: diepe G en een zacht, vol G-mineur-7-akkoord (G Bes D F), hetzelfde akkoord als waarmee de muziek begint
+                tn(98.00, land, 0.5, 'sine', 0.11, { attack: 0.008 });
+                [[392.00, 0.065], [466.16, 0.052], [587.33, 0.052], [698.46, 0.044]].forEach(([f, g]) => {
                     tn(f, land, 1.9, 'triangle', g, { attack: 0.02 });
                     tn(f, land + 6, 1.7, 'sine', g * 0.8, { attack: 0.02 });
                 });
@@ -7561,59 +7567,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     [[0,75,4],[4,78,4],[8,83,6],[14,82,2]]
                 ]
             },
-            inferno: {
-                // Hades / metal-achtig: tribale toms, rollende grit-bas, koperen melodie in G harmonisch mineur
-                name: 'Inferno Rush', vol: 0.9, bpm: 148, swing: 0, pump: 0.5, leadType: 'brass', arpType: 'pluck', bassType: 'grit',
-                tomFill: true, noHatFill: true, stab: [0, 3, 6, 10],
-                prog: [
-                    { r: 31, t: [58, 62, 67] }, { r: 32, t: [60, 63, 68] }, { r: 38, t: [57, 62, 66] }, { r: 31, t: [58, 62, 67] },
-                    { r: 36, t: [60, 63, 67] }, { r: 32, t: [60, 63, 68] }, { r: 38, t: [57, 62, 66] }, { r: 38, t: [57, 62, 66] }
-                ],
-                kick:  [1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,0],
-                snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-                tom:   [0,0,0,0, 0,0,3,0, 0,0,0,2, 0,0,1,0],
-                hat:   [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
-                open:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
-                clap: false,
-                bass:  [0,N,0,0, N,0,N,N, 0,N,0,0, N,0,N,12],
-                arp:   [0,N,N,1, N,N,2,N, 0,N,N,1, N,N,2,4],
-                lead: [
-                    [[0,74,3],[3,74,1],[4,77,2],[6,75,2],[8,74,4],[12,70,2],[14,72,2]],
-                    [[0,75,3],[3,75,1],[4,80,2],[6,79,2],[8,75,4],[12,72,2],[14,75,2]],
-                    [[0,78,3],[3,78,1],[4,81,2],[6,78,2],[8,74,4],[12,78,2],[14,81,2]],
-                    [[0,79,4],[4,77,2],[6,75,2],[8,74,2],[10,72,2],[12,70,2],[14,74,2]],
-                    [[0,75,3],[3,75,1],[4,79,2],[6,77,2],[8,75,4],[12,72,2],[14,75,2]],
-                    [[0,80,3],[3,80,1],[4,84,2],[6,82,2],[8,80,4],[12,79,2],[14,75,2]],
-                    [[0,81,3],[3,81,1],[4,86,2],[6,84,2],[8,81,2],[10,78,2],[12,81,4]],
-                    [[0,86,2],[2,84,2],[4,81,2],[6,78,2],[8,81,2],[10,84,2],[12,86,2],[14,90,2]]
-                ]
-            },
-            lounge: {
-                // Balatro / lo-fi jazz: shuffle-groove, elektrische piano, zachte contrabas, rim-klik
-                name: 'Mellow Lounge', vol: 1.67, bpm: 88, swing: 0.33, pump: 0.7, leadType: 'ep', arpType: 'ep', bassType: 'walk', padType: 'soft',
-                rimSnare: true, noHatFill: true, stab: [],
-                prog: [
-                    { r: 43, t: [58, 62, 65] }, { r: 36, t: [64, 67, 70] }, { r: 41, t: [57, 60, 64] }, { r: 38, t: [57, 60, 65] },
-                    { r: 43, t: [58, 62, 65] }, { r: 36, t: [64, 67, 70] }, { r: 41, t: [57, 60, 64] }, { r: 36, t: [64, 67, 70] }
-                ],
-                kick:  [1,0,0,0, 0,0,0,1, 0,0,1,0, 0,0,0,0],
-                snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-                hat:   [1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,1],
-                open:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,1],
-                clap: false,
-                bass:  [0,N,N,N, N,N,7,N, 0,N,N,N, N,N,5,7],
-                arp:   [N,N,1,N, N,N,N,2, N,0,N,N, 4,N,N,N],
-                lead: [
-                    [[0,74,3],[4,77,3],[8,79,4],[14,77,2]],
-                    [[0,76,3],[4,79,3],[8,82,4],[14,79,2]],
-                    [[0,81,3],[4,77,3],[8,76,4],[12,72,4]],
-                    [[0,74,4],[4,72,2],[6,69,2],[8,72,4],[14,74,2]],
-                    [[0,79,3],[4,81,3],[8,82,4],[14,81,2]],
-                    [[0,79,3],[4,76,3],[8,72,4],[14,76,2]],
-                    [[0,77,6],[6,81,2],[8,84,4],[12,81,4]],
-                    [[0,82,3],[4,79,3],[8,76,2],[10,79,2],[12,82,4]]
-                ]
-            },
             pulse: {
                 // rhythm-game EDM: four-on-the-floor, offbeat hats, wobble-bas, supersaw-melodie, belklanken
                 name: 'Pulse Rider', bpm: 142, swing: 0, pump: 0.12, leadType: 'super', arpType: 'bell', bassType: 'wobble', bassLen: 3,
@@ -7702,30 +7655,31 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 ,
             menu: {
-                // Menumuziek (profielen, instellingen, tafelkeuze, statistieken): rustig avontuurlijk, met orgel en klavecimbel
-                name: 'Schatkaart', vol: 1.08, bpm: 96, swing: 0, pump: 0.75, fixedLevel: 2, filter: 4800,
+                // Menumuziek (profielen, instellingen, tafelkeuze, statistieken): lo-fi jazz met een shuffle-groove, elektrische piano, zachte contrabas en rim-klik.
+                // Toonsoort F majeur; het nummer begint op G mineur 7 (de tweede trap), het akkoord waarop het splash-geluid landt.
+                name: 'Mellow Lounge', vol: 1.55, bpm: 88, swing: 0.33, pump: 0.7, fixedLevel: 2, filter: 6000,
                 noCrash: true, noFill: true, noHatFill: true, rimSnare: true,
-                leadType: 'organ', arpType: 'harpsi', bassType: 'walk', padType: 'soft', stab: [],
+                leadType: 'ep', arpType: 'ep', bassType: 'walk', padType: 'soft', stab: [],
                 prog: [
-                    { r: 41, t: [57, 60, 65] }, { r: 38, t: [57, 62, 65] }, { r: 46, t: [58, 62, 65] }, { r: 48, t: [55, 60, 64] },
-                    { r: 41, t: [57, 60, 65] }, { r: 45, t: [57, 60, 64] }, { r: 46, t: [58, 62, 65] }, { r: 48, t: [55, 60, 64] }
+                    { r: 43, t: [58, 62, 65] }, { r: 36, t: [64, 67, 70] }, { r: 41, t: [57, 60, 64] }, { r: 38, t: [57, 60, 65] },
+                    { r: 43, t: [58, 62, 65] }, { r: 36, t: [64, 67, 70] }, { r: 41, t: [57, 60, 64] }, { r: 36, t: [64, 67, 70] }
                 ],
-                kick:  [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0],
+                kick:  [1,0,0,0, 0,0,0,1, 0,0,1,0, 0,0,0,0],
                 snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-                hat:   [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
-                open:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+                hat:   [1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,1],
+                open:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,1],
                 clap: false,
-                bass:  [0,N,N,N, 7,N,N,N, 0,N,N,N, 7,N,5,N],
-                arp:   [0,N,1,N, 2,N,1,N, 0,N,1,N, 2,N,4,N],
+                bass:  [0,N,N,N, N,N,7,N, 0,N,N,N, N,N,5,7],
+                arp:   [N,N,1,N, N,N,N,2, N,0,N,N, 4,N,N,N],
                 lead: [
-                    [[0,72,2],[2,77,2],[4,81,4],[8,79,2],[10,77,2],[12,72,4]],
-                    [[0,74,2],[2,77,2],[4,81,4],[8,81,2],[10,79,2],[12,77,4]],
-                    [[0,74,2],[2,77,2],[4,82,4],[8,81,2],[10,79,2],[12,77,4]],
-                    [[0,76,2],[2,79,2],[4,84,6],[10,79,2],[12,76,4]],
-                    [[0,77,2],[2,81,2],[4,84,4],[8,81,2],[10,84,2],[12,86,4]],
-                    [[0,81,2],[2,84,2],[4,88,4],[8,84,2],[10,81,2],[12,76,4]],
-                    [[0,82,2],[2,86,2],[4,89,4],[8,86,2],[10,82,2],[12,77,4]],
-                    [[0,79,2],[2,76,2],[4,72,4],[8,74,2],[10,76,2],[12,79,4]]
+                    [[0,74,3],[4,77,3],[8,79,4],[14,77,2]],
+                    [[0,76,3],[4,79,3],[8,82,4],[14,79,2]],
+                    [[0,81,3],[4,77,3],[8,76,4],[12,72,4]],
+                    [[0,74,4],[4,72,2],[6,69,2],[8,72,4],[14,74,2]],
+                    [[0,79,3],[4,81,3],[8,82,4],[14,81,2]],
+                    [[0,79,3],[4,76,3],[8,72,4],[14,76,2]],
+                    [[0,77,6],[6,81,2],[8,84,4],[12,81,4]],
+                    [[0,82,3],[4,79,3],[8,76,2],[10,79,2],[12,82,4]]
                 ]
             },
             booster: {
@@ -14305,7 +14259,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // INSTELLINGEN: muziek, geluidseffecten en visuele effecten
             // ================================================================
             const stRoot = document.getElementById('screen-settings');
-            const TRACK_CHIPS = ['mix', 'arcade', 'neon', 'crypt', 'inferno', 'lounge', 'pulse'];
+            const TRACK_CHIPS = ['mix', 'arcade', 'neon', 'crypt', 'pulse'];
             const saveVfx = () => { try { safeStorage.set('tafels_vfx_v1', JSON.stringify(vfx)); } catch (e) {} };
             function setSw(id, on) {
                 const b = document.getElementById(id);
@@ -14320,7 +14274,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '42';
+            const APP_VERSION = '43';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
@@ -14330,8 +14284,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 setSlider('st-menu-vol', 'st-menu-val', audio.menuVol);
                 setSlider('st-music-vol', 'st-music-val', audio.musicVol);
                 setSlider('st-sfx-vol', 'st-sfx-val', audio.sfxVol);
-                document.getElementById('st-music-vol').closest('.st-card').classList.toggle('off', !audio.musicEnabled);
-                document.getElementById('st-sfx-vol').closest('.st-card').classList.toggle('off', !audio.enabled);
+                document.getElementById('st-sec-sfx').classList.toggle('off', !audio.enabled);
+                document.getElementById('st-sec-menu').classList.toggle('off', !audio.musicEnabled);
+                document.getElementById('st-sec-music').classList.toggle('off', !audio.musicEnabled);
                 document.getElementById('st-tracks').innerHTML = TRACK_CHIPS.map((k) => `<button type="button" class="st-chip${k === audio.musicTheme ? ' on' : ''}" data-track="${k}">${k === 'mix' ? 'Mix' : MUSIC_TRACKS[k].name.split(' ')[0]}</button>`).join('');
                 setSw('st-vfx-particles', vfx.particles);
                 setSw('st-vfx-shake', vfx.shake);
@@ -14436,6 +14391,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     const n = Number(rb.dataset.range);
                     state.rangePending = (n === state.maxN || rangeLockLeft() > 0) ? 0 : n;
                     syncRangeCard();
+                    // de tegel staat onderaan de lijst: de bevestiging moet dan ook echt in beeld komen
+                    if (state.rangePending) document.getElementById('st-range-confirm').scrollIntoView({ block: 'nearest' });
                     return;
                 }
                 if (e.target.closest('#st-range-no')) { state.rangePending = 0; syncRangeCard(); return; }
