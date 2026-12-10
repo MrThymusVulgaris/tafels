@@ -8,7 +8,7 @@
 
 ### Wat is dit?
 
-**Tafels Oefenen** is een app waarmee kinderen de tafels van 1 t/m 12 oefenen, verpakt als een spel. Elke ronde bestaat uit 20 vragen. Goede antwoorden leveren XP, edelstenen, kisten en een overwinningsscherm op. Het doel is dat oefenen aanvoelt als spelen: **alle beloningen zijn verdiend**.
+**Tafels Oefenen** is een app waarmee kinderen de tafels van 1 t/m 12 (of t/m 10) oefenen, verpakt als een spel. Elke ronde bestaat uit 20 vragen. Goede antwoorden leveren XP, edelstenen, kisten en een overwinningsscherm op. Het doel is dat oefenen aanvoelt als spelen: **alle beloningen zijn verdiend**.
 
 De app is één enkel HTML-bestand (geen framework, geen build-stap) en is een installeerbare webapp (PWA): na de eerste keer werkt hij **volledig offline**. Alle gegevens blijven op het apparaat. Er is geen account, geen server en geen tracking.
 
@@ -16,6 +16,7 @@ De app is één enkel HTML-bestand (geen framework, geen build-stap) en is een i
 
 **Oefenen**
 - Kies één, meerdere of alle tafels (1 t/m 12) en antwoord met meerkeuze of via een cijfertoetsenbord (standaard).
+- Oefen je liever tot en met 10? Kies in de instellingen het bereik; je voortgang blijft bewaard.
 - Een slimme ronde oefent vooral de sommen die nog lastig zijn, en gebruikt alleen sommen die je al eerder hebt geoefend.
 - Het overzicht (een heatmap van alle sommen) en de statistieken laten per som zien hoe het gaat.
 
@@ -63,7 +64,7 @@ Open de link in Safari, tik op *Delen* en kies *Zet op beginscherm*. (Dit is nie
 
 ### Een update uitrollen
 
-1. Pas in `sw.js` de regel `const CACHE = 'tafels-v39';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v40'`), en zet in `index.html` `APP_VERSION` op hetzelfde nummer (bijvoorbeeld `'40'`). Dat nummer staat klein onderaan het profielscherm en in de instellingen, zodat je op een geïnstalleerd apparaat kunt zien welke versie draait.
+1. Pas in `sw.js` de regel `const CACHE = 'tafels-v40';` aan naar het volgende nummer (bijvoorbeeld `'tafels-v41'`), en zet in `index.html` `APP_VERSION` op hetzelfde nummer (bijvoorbeeld `'41'`). Dat nummer staat klein onderaan het profielscherm en in de instellingen, zodat je op een geïnstalleerd apparaat kunt zien welke versie draait.
 2. Zet de bestanden online.
 3. Op een geïnstalleerd apparaat verschijnt de nieuwe versie nadat je de app **één keer helemaal sluit en weer opent**.
 
@@ -90,7 +91,7 @@ Met <https://www.pwabuilder.com> kun je van de online link een Android-pakket (T
 
 ### What is this?
 
-**Tafels Oefenen** ("Practice the Tables") is an app that helps kids practise the multiplication tables from 1 to 12, wrapped in a game. Each round has 20 questions. Correct answers earn XP, gems, chests and a victory screen. The goal is that practising feels like playing: **all rewards are earned**.
+**Tafels Oefenen** ("Practice the Tables") is an app that helps kids practise the multiplication tables from 1 to 12 (or up to 10), wrapped in a game. Each round has 20 questions. Correct answers earn XP, gems, chests and a victory screen. The goal is that practising feels like playing: **all rewards are earned**.
 
 The app is a single HTML file (no framework, no build step) and an installable web app (PWA): after the first visit it works **fully offline**. All data stays on the device. There is no account, no server and no tracking.
 
@@ -98,6 +99,7 @@ The app is a single HTML file (no framework, no build step) and an installable w
 
 **Practice**
 - Pick one, several or all tables (1 to 12) and answer with multiple choice or a number keypad (the default).
+- Prefer to stop at 10? Choose the range in the settings; your progress is kept.
 - A smart round mainly practises the sums that are still difficult, and only uses sums you have practised before.
 - The overview (a heatmap of all sums) and the statistics show how each sum is going.
 
@@ -145,7 +147,7 @@ Open the link in Safari, tap *Share* and choose *Add to Home Screen*. (This has 
 
 ### Rolling out an update
 
-1. In `sw.js`, change the line `const CACHE = 'tafels-v39';` to the next number (for example `'tafels-v40'`), and set `APP_VERSION` in `index.html` to the same number (for example `'40'`). That number is shown in small letters at the bottom of the profile selection and in the settings, so you can see which version an installed device is running.
+1. In `sw.js`, change the line `const CACHE = 'tafels-v40';` to the next number (for example `'tafels-v41'`), and set `APP_VERSION` in `index.html` to the same number (for example `'41'`). That number is shown in small letters at the bottom of the profile selection and in the settings, so you can see which version an installed device is running.
 2. Put the files online.
 3. On an installed device the new version appears after you **fully close and reopen the app once**.
 

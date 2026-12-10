@@ -1,7 +1,7 @@
 {
   "name": "Tafels Oefenen",
   "short_name": "Tafels",
-  "description": "Oefen de tafels van 1 t/m 12 met XP, reeksen, sterren en een schatkist.",
+  "description": "Oefen de tafels van 1 t/m 12 (of t/m 10) met XP, reeksen, sterren en een schatkist.",
   "lang": "nl",
   "start_url": "./index.html",
   "scope": "./",
