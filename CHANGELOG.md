@@ -4,6 +4,7 @@ Changes to Tafels Oefenen, newest first. The version (`v1.N`) is shown in the ap
 
 ## 2026-12-10
 
+- **v41** – Splash screen with the logo, no text and over in under two seconds: the logo pops in with rings of light, a glint and sparks, then flies to its place on the profile screen. Tap to skip; calm mode and reduced-motion get a short, soft fade instead.
 - **v40** – Tables up to 10 or up to 12, chosen per player in the settings; progress is kept. Table-star rewards are paid out once only, also after switching or clearing statistics. Fixes: stars refresh right after clearing statistics; deleting a player also removes bonus-round data.
 
 ## 2026-12-09

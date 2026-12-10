@@ -3726,6 +3726,76 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             .vx-hex { transition: opacity 0.3s; transform: none; }
             .vx-rays, .vx-bloom, .vx-fg { display: none; }
         }
+
+        /* ============================================================================
+           17. SPLASHSCREEN (max. 2 s): het logo veert binnen met lichtringen, glans en vonken en vliegt daarna naar
+               zijn plek in de kop van de profielkeuze. Geen tekst. Puur CSS (alleen transform en opacity), zodat het
+               ook tijdens het opstarten soepel loopt; het scriptje bij de markup regelt alleen de uitzonderingen
+               (rustige modus, tikken om over te slaan en het vliegpad naar de kop).
+           ============================================================================ */
+        .splash { --sp-size: clamp(120px, 40vmin, 200px); position: fixed; inset: 0; z-index: 3000; overflow: hidden; touch-action: none; animation: spEnd 0.04s linear 1.92s forwards, spSafe 0.04s linear 4s forwards; animation-play-state: paused, running; }
+        /* de animaties wachten tot het scriptje bij het eerste getekende beeld html.sp-go zet (zo gaat er bij het laden niets van de animatie verloren);
+           het vangnet spSafe loopt altijd en verbergt de splash na 4 s, ook als het scriptje er niet is */
+        .splash *, .splash *::before, .splash *::after { animation-play-state: paused; }
+        html.sp-go .splash *, html.sp-go .splash *::before, html.sp-go .splash *::after { animation-play-state: running; }
+        html.sp-go .splash { animation-play-state: running, running; }
+        /* eindmoment: een korte fade; de laatste stap geeft de laag ook nul oppervlak, zodat ze nooit taps kan tegenhouden */
+        @keyframes spEnd { 0%, 95% { transform: none; } 100% { opacity: 0; visibility: hidden; transform: scale(0); } }
+        @keyframes spSafe { 0%, 95% { transform: none; } 100% { opacity: 0; visibility: hidden; transform: scale(0); } }
+        .sp-back { position: absolute; inset: 0; background: #1e1b4b; animation: spBackOut 0.4s ease-in-out 1.45s forwards; }
+        @keyframes spBackOut { to { opacity: 0; } }
+        .sp-sky { position: absolute; inset: 0; background: radial-gradient(120% 60% at 50% -8%, #4a3bb8 0%, rgba(74, 59, 184, 0) 62%), radial-gradient(100% 45% at 50% 112%, #86307f 0%, rgba(134, 48, 127, 0) 68%), linear-gradient(180deg, var(--night-1), var(--night-2)); animation: fadeIn2 0.7s var(--ease-out) both; }
+        .sp-stars { position: absolute; inset: 0; background-image: radial-gradient(1.6px 1.6px at 22px 34px, rgba(255, 255, 255, 0.95), transparent), radial-gradient(1px 1px at 96px 88px, rgba(255, 255, 255, 0.7), transparent), radial-gradient(2px 2px at 154px 22px, rgba(253, 230, 138, 0.95), transparent), radial-gradient(1px 1px at 64px 146px, rgba(255, 255, 255, 0.8), transparent), radial-gradient(1.4px 1.4px at 128px 120px, rgba(196, 181, 253, 0.9), transparent); background-size: 190px 170px; animation: spStars 0.9s ease-out 0.15s both; }
+        @keyframes spStars { from { opacity: 0; } to { opacity: 0.9; } }
+        .sp-rays { position: absolute; left: 50%; top: 50%; width: 150vmin; height: 150vmin; margin: -75vmin 0 0 -75vmin; background: repeating-conic-gradient(rgba(253, 224, 71, 0) 0deg, rgba(253, 224, 71, 0.26) 4deg, rgba(253, 224, 71, 0) 8deg, rgba(253, 224, 71, 0) 18deg); -webkit-mask-image: radial-gradient(circle closest-side, #000 16%, transparent 100%); mask-image: radial-gradient(circle closest-side, #000 16%, transparent 100%); opacity: 0; animation: spRays 1.25s ease-out 0.4s both; will-change: transform, opacity; }
+        @keyframes spRays { 0% { opacity: 0; transform: rotate(-8deg) scale(0.55); } 30% { opacity: 1; } 100% { opacity: 0; transform: rotate(34deg) scale(1.12); } }
+        .sp-bloom { position: absolute; left: 50%; top: 50%; width: calc(var(--sp-size) * 3.2); height: calc(var(--sp-size) * 3.2); margin: calc(var(--sp-size) * -1.6) 0 0 calc(var(--sp-size) * -1.6); border-radius: 50%; background: radial-gradient(circle closest-side, rgba(199, 210, 254, 0.55) 0%, rgba(129, 140, 248, 0.28) 40%, rgba(129, 140, 248, 0) 100%); opacity: 0; animation: spBloom 1.3s var(--ease-out) 0.15s both; will-change: transform, opacity; }
+        @keyframes spBloom { 0% { opacity: 0; transform: scale(0.3); } 35% { opacity: 1; } 100% { opacity: 0.75; transform: scale(1); } }
+        .sp-ring { position: absolute; left: 50%; top: 50%; width: var(--sp-size); height: var(--sp-size); margin: calc(var(--sp-size) / -2) 0 0 calc(var(--sp-size) / -2); border-radius: 22%; border: 3px solid rgba(253, 224, 71, 0.9); box-shadow: 0 0 18px rgba(251, 191, 36, 0.55), inset 0 0 14px rgba(251, 191, 36, 0.3); opacity: 0; animation: spRing 0.85s cubic-bezier(0.15, 0.7, 0.3, 1) 0.42s both; will-change: transform, opacity; }
+        .sp-ring.r2 { border-color: rgba(196, 181, 253, 0.85); box-shadow: 0 0 18px rgba(167, 139, 250, 0.5), inset 0 0 14px rgba(167, 139, 250, 0.28); animation-delay: 0.56s; }
+        @keyframes spRing { 0% { opacity: 0; transform: scale(0.8); } 14% { opacity: 1; } 100% { opacity: 0; transform: scale(2.6); } }
+        .sp-spark { position: absolute; left: 50%; top: 50%; width: var(--z); height: var(--z); margin: calc(var(--z) / -2) 0 0 calc(var(--z) / -2); color: var(--c); overflow: visible; opacity: 0; filter: drop-shadow(0 0 4px var(--c)); animation: spSpark 0.85s cubic-bezier(0.12, 0.8, 0.3, 1) var(--d) both; will-change: transform, opacity; }
+        @keyframes spSpark {
+            0% { opacity: 0; transform: translate(calc(var(--sp-size) * var(--x0)), calc(var(--sp-size) * var(--y0))) scale(0) rotate(0deg); }
+            30% { opacity: 1; transform: translate(calc(var(--sp-size) * var(--x1)), calc(var(--sp-size) * var(--y1))) scale(1.3) rotate(calc(var(--r) * 0.4)); }
+            100% { opacity: 0; transform: translate(calc(var(--sp-size) * var(--x2)), calc(var(--sp-size) * var(--y2))) scale(0.25) rotate(var(--r)); }
+        }
+        .sp-fly { position: absolute; left: 50%; top: 50%; width: var(--sp-size); height: var(--sp-size); margin: calc(var(--sp-size) / -2) 0 0 calc(var(--sp-size) / -2); will-change: transform; }
+        .sp-zoom { width: 100%; height: 100%; animation: spZoomOut 0.45s cubic-bezier(0.5, 0, 0.75, 0) 1.45s forwards; }
+        @keyframes spZoomOut { to { opacity: 0; transform: scale(1.35); } }
+        .splash.sp-aimed .sp-zoom { animation: none; }
+        /* de vlucht naar de kop: pad (--fx/--fy/--fs) en startmoment (--fd, gerekend op de klok van de splash) komen uit het scriptje */
+        .splash.sp-aimed .sp-fly { animation: spFly 0.52s cubic-bezier(0.55, 0, 0.1, 1) var(--fd, 1.4s) forwards; }
+        @keyframes spFly { to { transform: translate(var(--fx), var(--fy)) scale(var(--fs)); } }
+        .sp-float { width: 100%; height: 100%; animation: spFloat 1.6s ease-in-out 0.8s both; }
+        @keyframes spFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(var(--sp-size) * -0.035)); } }
+        .sp-pop { position: relative; width: 100%; height: 100%; animation: spPop 0.95s linear 0.05s both; }
+        @keyframes spPop {
+            0% { opacity: 0; transform: scale(0.3) rotate(-16deg); animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1); }
+            22% { opacity: 1; }
+            52% { transform: scale(1.16) rotate(4deg); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+            76% { transform: scale(0.96) rotate(-1.5deg); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+        .sp-mark { display: block; width: 100%; height: 100%; filter: drop-shadow(0 6px 14px rgba(10, 8, 40, 0.5)) drop-shadow(0 0 22px rgba(129, 140, 248, 0.5)); }
+        .sp-shine { position: absolute; inset: 0; border-radius: 21.9%; overflow: hidden; pointer-events: none; }
+        .sp-shine i { position: absolute; top: -20%; left: 0; width: 38%; height: 140%; background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 50%, rgba(255, 255, 255, 0) 100%); opacity: 0; transform: translateX(-150%) skewX(-18deg); animation: spShine 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.85s both; will-change: transform, opacity; }
+        @keyframes spShine { 0% { opacity: 0; transform: translateX(-150%) skewX(-18deg); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(330%) skewX(-18deg); } }
+        /* het echte logo in de kop wacht tot het vliegende logo er is geland (het scriptje zet de klasse op het scherm en rekent --iw uit) */
+        .screen.sp-icon-wait .pf-brand .brand-icon { opacity: 0; animation: spIconIn 0.01s linear var(--iw, 0.52s) forwards; }
+        @keyframes spIconIn { to { opacity: 1; } }
+        /* rustige modus en 'minder beweging': alleen zacht in- en uitfaden, korter */
+        html.sp-calm .splash { animation-delay: 1.26s, 4s; }
+        html.sp-calm .sp-back { animation: spBackOut 0.3s ease-in-out 1s forwards; }
+        html.sp-calm .sp-rays, html.sp-calm .sp-bloom, html.sp-calm .sp-ring, html.sp-calm .sp-spark, html.sp-calm .sp-shine { display: none; }
+        html.sp-calm .sp-float { animation: none; }
+        html.sp-calm .sp-pop { animation: fadeIn2 0.5s ease-out 0.1s both; }
+        html.sp-calm .sp-zoom { animation: spCalmOut 0.3s ease-in-out 1s forwards; }
+        @keyframes spCalmOut { to { opacity: 0; } }
+        html.sp-noparts .sp-spark { display: none; }
+        /* tikken = overslaan: snel wegfaden; het scherm blijft nog heel even liggen zodat de tik niet doorvalt naar de app */
+        html .splash.sp-skip { animation: spSkip 0.2s ease-out forwards; }
+        @keyframes spSkip { to { opacity: 0; } }
 </style>
 </head>
 <body>
@@ -3751,6 +3821,130 @@ body.no-motion .xp-hud.level-up::after { display: none; }
   <g stroke="#0f0c3a" stroke-opacity="0.38" transform="translate(0 12)"><path d="M152 152 L360 360 M360 152 L152 360"/></g>
   <path d="M152 152 L360 360 M360 152 L152 360" stroke="url(#lgm-x)"/>
 </g></symbol></svg>
+
+    <!-- Splashscreen: logo met veer, lichtringen, glans en vonken (max. 2 s, geen tekst; alles in CSS, zie sectie 17) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="sp-star" viewBox="0 0 100 100"><path d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z" fill="currentColor"/></symbol></svg>
+    <div id="splash" class="splash" aria-hidden="true">
+        <div class="sp-back">
+            <div class="sp-sky"></div>
+            <div class="sp-stars"></div>
+            <div class="sp-rays"></div>
+            <div class="sp-bloom"></div>
+            <i class="sp-ring"></i>
+            <i class="sp-ring r2"></i>
+            <svg class="sp-spark" style="--x0:0.057;--y0:-0.268;--x1:0.167;--y1:-0.786;--x2:0.204;--y2:-0.959;--z:16px;--c:#fde047;--d:0.50s;--r:80deg" viewBox="0 0 100 100"><use href="#sp-star"/></svg>
+            <svg class="sp-spark" style="--x0:0.238;--y0:-0.230;--x1:0.696;--y1:-0.672;--x2:0.849;--y2:-0.820;--z:10px;--c:#ffffff;--d:0.60s;--r:-70deg" viewBox="0 0 100 100"><use href="#sp-star"/></svg>
+            <svg class="sp-spark" style="--x0:0.288;--y0:-0.041;--x1:0.845;--y1:-0.119;--x2:1.030;--y2:-0.145;--z:18px;--c:#fbbf24;--d:0.54s;--r:90deg" viewBox="0 0 100 100"><use href="#sp-star"/></svg>
+            <svg class="sp-spark" style="--x0:0.302;--y0:0.147;--x1:0.884;--y1:0.431;--x2:1.079;--y2:0.526;--z:11px;--c:#c4b5fd;--d:0.64s;--r:-80deg" viewBox="0 0 100 100"><use href="#sp-star"/></svg>
+            <svg class="sp-spark" style="--x0:0.131;--y0:0.247;--x1:0.385;--y1:0.724;--x2:0.469;--y2:0.883;--z:15px;--c:#ffffff;--d:0.52s;--r:70deg" viewBox="0 0 100 100"><use href="#sp-star"/></svg>
+            <svg class="sp-spark" style="--x0:-0.034;--y0:0.323;--x1:-0.099;--y1:0.946;--x2:-0.121;--y2:1.154;--z:12px;--c:#fde047;--d:0.62s;--r:-90deg" viewBox="0 0 100 100"><use href="#sp-star"/></svg>
+            <svg class="sp-spark" style="--x0:-0.180;--y0:0.200;--x1:-0.527;--y1:0.585;--x2:-0.642;--y2:0.713;--z:17px;--c:#f0abfc;--d:0.56s;--r:80deg" viewBox="0 0 100 100"><use href="#sp-star"/></svg>
+            <svg class="sp-spark" style="--x0:-0.326;--y0:0.081;--x1:-0.955;--y1:0.238;--x2:-1.164;--y2:0.290;--z:10px;--c:#ffffff;--d:0.66s;--r:-70deg" viewBox="0 0 100 100"><use href="#sp-star"/></svg>
+            <svg class="sp-spark" style="--x0:-0.274;--y0:-0.100;--x1:-0.801;--y1:-0.292;--x2:-0.977;--y2:-0.356;--z:14px;--c:#fde047;--d:0.58s;--r:90deg" viewBox="0 0 100 100"><use href="#sp-star"/></svg>
+            <svg class="sp-spark" style="--x0:-0.182;--y0:-0.269;--x1:-0.532;--y1:-0.789;--x2:-0.649;--y2:-0.962;--z:12px;--c:#c4b5fd;--d:0.68s;--r:-80deg" viewBox="0 0 100 100"><use href="#sp-star"/></svg>
+            <svg class="sp-spark" style="--x0:-0.000;--y0:-0.263;--x1:-0.000;--y1:-0.771;--x2:-0.000;--y2:-0.940;--z:16px;--c:#fbbf24;--d:0.51s;--r:70deg" viewBox="0 0 100 100"><use href="#sp-star"/></svg>
+            <svg class="sp-spark" style="--x0:0.185;--y0:-0.274;--x1:0.541;--y1:-0.802;--x2:0.660;--y2:-0.978;--z:9px;--c:#ffffff;--d:0.70s;--r:-90deg" viewBox="0 0 100 100"><use href="#sp-star"/></svg>
+        </div>
+        <div class="sp-fly"><div class="sp-zoom"><div class="sp-float"><div class="sp-pop">
+            <svg class="sp-mark" viewBox="0 0 512 512"><use href="#logo-mark"/></svg>
+            <div class="sp-shine"><i></i></div>
+        </div></div></div></div>
+    </div>
+    <script>
+    /* Splashscreen: regelt alleen de uitzonderingen (de animatie zelf is CSS en verdwijnt na 2 s ook zonder dit script).
+       Alle tijden hieronder lopen op de klok van de CSS-animatie (clock), zodat scriptje en animatie gelijk blijven, ook als het opstarten even duurt. */
+    (function () {
+        var s = document.getElementById('splash');
+        if (!s) return;
+        var de = document.documentElement, calm = false, parts = true, over = false, skipped = false, started = false, base = null, waits = 0, timers = [];
+        try {
+            var v = JSON.parse(localStorage.getItem('tafels_vfx_v1') || 'null') || {};
+            calm = v.motion === false;
+            parts = v.particles !== false;
+        } catch (e) {}
+        try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) calm = true; } catch (e) {}
+        if (calm) de.classList.add('sp-calm');
+        if (!parts) de.classList.add('sp-noparts');
+        function later(f, ms) { timers.push(setTimeout(f, Math.max(0, ms))); }
+        function stop() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
+        function end() {
+            if (over) return;
+            over = true; stop();
+            if (s.parentNode) s.parentNode.removeChild(s);
+            de.classList.remove('sp-calm', 'sp-noparts', 'sp-go');
+        }
+        function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
+        // milliseconden sinds de start van de CSS-animaties van de splash (de animatie spEnd loopt mee met alle andere).
+        // Let op: currentTime staat tijdens een beeld stil op de beeldtijd en loopt bij een druk script achter, daarom rekenen we vanaf de starttijd.
+        function clock() {
+            try {
+                var as = s.getAnimations ? s.getAnimations() : [];
+                for (var i = 0; i < as.length; i++) if (as[i].animationName === 'spEnd' && as[i].startTime != null) { var c = now() - as[i].startTime; if (c >= 0 && c < 6000) return c; }
+            } catch (e) {}
+            return base == null ? 0 : now() - base;
+        }
+        // het logo vliegt naar de plek van het logo in de kop van de profielkeuze (alleen als die er al staat)
+        function aim() {
+            if (over || skipped || calm || s.classList.contains('sp-aimed') || clock() > 1250) return;
+            var icon = document.querySelector('.pf-brand .brand-icon'), fly = s.querySelector('.sp-fly');
+            if (!icon || !fly) return;
+            // meten zonder de zweefbeweging van het logo en zonder de binnenvlieg-beweging van het scherm: dan krijg je de rustplek
+            var sc = icon.closest ? icon.closest('.screen') : null, i0 = icon.style.animation, s0 = sc ? sc.style.animation : '';
+            icon.style.animation = 'none'; if (sc) sc.style.animation = 'none';
+            var t = icon.getBoundingClientRect(), b = fly.getBoundingClientRect();
+            icon.style.animation = i0; if (sc) sc.style.animation = s0;
+            if (!(t.width > 8) || !(b.width > 8) || t.bottom < 0 || t.top > window.innerHeight) return;
+            s.style.setProperty('--fx', (t.left + t.width / 2 - b.left - b.width / 2).toFixed(1) + 'px');
+            s.style.setProperty('--fy', (t.top + t.height / 2 - b.top - b.height / 2).toFixed(1) + 'px');
+            s.style.setProperty('--fs', (t.width / b.width).toFixed(4));
+            s.style.setProperty('--fd', (Math.max(0, 1400 - clock()) / 1000).toFixed(3) + 's');
+            s.classList.add('sp-aimed');
+        }
+        // het scherm eronder komt opnieuw binnenveren terwijl de splash wegtrekt
+        function replay() {
+            if (calm) return;
+            var sc = document.querySelector('.screen:not(.hidden)');
+            if (!sc || sc.id !== 'screen-profiles') return;
+            var fly = s.classList.contains('sp-aimed');
+            if (fly) { sc.style.setProperty('--iw', (Math.max(0, 1920 - clock()) / 1000).toFixed(3) + 's'); sc.classList.add('sp-icon-wait'); }
+            sc.classList.remove('scr-in'); void sc.offsetWidth; sc.classList.add('scr-in');
+            setTimeout(function () { sc.classList.remove('scr-in'); }, 1000);
+            if (fly) setTimeout(function () { sc.classList.remove('sp-icon-wait'); sc.style.removeProperty('--iw'); }, 700);
+        }
+        function skip() {
+            if (over || skipped) return;
+            skipped = true; stop();
+            de.classList.add('sp-go');
+            s.classList.remove('sp-aimed'); s.classList.add('sp-skip');
+            replay();
+            timers.push(setTimeout(end, 450));
+        }
+        s.addEventListener('pointerdown', skip);
+        // de animatie en de tijd hieronder starten bij het eerste getekende beeld, ook als het laden even duurt
+        function begin(ts) {
+            if (over || skipped || started) return;
+            started = true;
+            base = typeof ts === 'number' ? ts : now();
+            var e = clock();
+            if (!calm) { later(aim, 1000 - e); later(aim, 1150 - e); later(replay, 1400 - e); }
+            later(end, (calm ? 1400 : 2050) - e);
+        }
+        function frame(ts) {
+            if (over || skipped) return;
+            if (!de.classList.contains('sp-go')) {
+                // bij het opstarten is het hoofdscript nog even bezig: wacht op een beeld dat niet achterloopt, dan begint de animatie bij het eerste echte beeld
+                if (waits++ < 40 && now() - ts > 24) { requestAnimationFrame(frame); return; }
+                de.classList.add('sp-go');
+                requestAnimationFrame(frame);
+                return;
+            }
+            begin(ts);
+        }
+        if (window.requestAnimationFrame) requestAnimationFrame(frame); else { de.classList.add('sp-go'); begin(); }
+        // vangnet (bijv. achtergrondtabblad): de splash verdwijnt hoe dan ook
+        later(end, 3200);
+    })();
+    </script>
 
     <!-- Volledig scherm deeltjes-canvas & witte/gouden flits -->
     <!-- Bonusronde: schermvullende achtergrond (tussen de sterren en de app) -->
@@ -13908,7 +14102,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '40';
+            const APP_VERSION = '41';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
