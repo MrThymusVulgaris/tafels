@@ -2952,7 +2952,7 @@ body.no-motion .input-zone-bg { animation: none !important; }
         @keyframes bxSelPop { 0% { transform: scale(0.9); } 55% { transform: translateY(-4px) scale(1.07); } 100% { transform: translateY(-2px); } }
         @keyframes bxTickPop { from { transform: scale(0); } to { transform: scale(1); } }
 
-        /* knoppen: pakje-icoon wiebelt af en toe, 'Open pakje' pulseert zolang er iets te openen is, melding na een ronde */
+        /* knoppen: pakje-icoon wiebelt af en toe, 'Pakje openen' pulseert zolang er iets te openen is, melding na een ronde */
         .btn-boost.has-packs > span:first-child { display: inline-block; transform-origin: 50% 80%; animation: bxBoxWiggle 3.4s ease-in-out infinite; }
         @keyframes bxBoxWiggle { 0%, 70%, 100% { transform: none; } 74% { transform: rotate(-14deg) scale(1.15); } 78% { transform: rotate(12deg) scale(1.15); } 82% { transform: rotate(-8deg); } 86% { transform: rotate(4deg); } 90% { transform: none; } }
         #bxs-open:not(:disabled) { animation: bxBtnPulse 1.8s ease-in-out infinite; }
@@ -4059,7 +4059,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             <div id="bxs-count" class="bxs-count">Geen pakjes</div>
                             <div id="bxs-hint" class="bxs-hint"></div>
                             <div id="bxs-end" class="bxs-end hidden"><div class="bxs-bar"><i id="bxs-bar-fill"></i></div><div id="bxs-end-txt" class="bxs-endtxt"></div></div>
-                            <button type="button" id="bxs-open" class="bx-btn go">Open pakje</button>
+                            <button type="button" id="bxs-open" class="bx-btn go">Pakje openen</button>
                         </div>
                     </div>
                     <div class="st-card">
@@ -4148,7 +4148,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             <div id="st-range-confirm-txt" class="st-sub"></div>
                             <div class="st-chips">
                                 <button type="button" id="st-range-yes" class="st-chip on">Ja, wissel</button>
-                                <button type="button" id="st-range-no" class="st-chip">Annuleer</button>
+                                <button type="button" id="st-range-no" class="st-chip">Nee</button>
                             </div>
                         </div>
                     </div>
@@ -4264,7 +4264,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     <div class="ev-orb" aria-hidden="true" style="--ev-rgb: 251, 191, 36">🌙</div>
                     <h3>De avondmarkt</h3>
                     <p>Hier verkopen schimmige kooplieden bijzondere spullen. Elk item geeft je een boost, maar vraagt er ook iets voor terug.</p>
-                    <p>Elke dag liggen er drie nieuwe items. Ze zijn duur en blijven van jou. Zet ze op je profiel aan of uit, maximaal drie tegelijk.</p>
+                    <p>Elke dag liggen er 3 nieuwe items. Ze zijn duur en blijven van jou. Zet ze op je profiel aan of uit, maximaal 3 tegelijk.</p>
                     <button type="button" id="ev-intro-go" class="ev-btn" style="--ev-rgb: 168, 120, 255">Naar binnen</button>
                 </div>
             </div>
@@ -4316,7 +4316,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         </button>
                         <button type="button" id="btn-mode-num" class="mode-btn" aria-pressed="false">
                             <span aria-hidden="true">🔢</span>
-                            <span>Numeriek</span>
+                            <span>Cijfers</span>
                         </button>
                     </div>
                 </div>
@@ -4402,7 +4402,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 <div id="fever-strip" class="fever-strip">
                     <span id="fever-status">🎁 ○○○○○</span>
                     <span id="boost-hud" class="boost-hud" aria-label="Ingezette kaarten"></span>
-                    <span id="ev-hud" class="boost-hud ev-hud" aria-label="Actieve avond-items"></span>
+                    <span id="ev-hud" class="boost-hud ev-hud" aria-label="Actieve avonditems"></span>
                     <span id="fever-goal"></span>
                 </div>
             </div>
@@ -9279,7 +9279,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 { id: 'xp25', r: 'rare', icon: '💫', name: 'Sterrenregen', text: '+35% XP op elk goed antwoord', k: 'xp', v: 0.35 },
                 { id: 'speed100', r: 'rare', icon: '🏎️', name: 'Turbovingers', text: 'Snelheidsbonus +200%', k: 'speed', v: 2 },
                 { id: 'hard100', r: 'rare', icon: '🌋', name: 'Vuurproef', text: '+150% XP op moeilijke sommen', k: 'hard', v: 1.5 },
-                { id: 'chest2', r: 'rare', icon: '🎁', name: 'Rijke schat', text: 'Schatkisten leveren ×3 op', k: 'chest', v: 3 },
+                { id: 'chest2', r: 'rare', icon: '🎁', name: 'Rijke schat', text: 'Schatkisten leveren 3× zoveel op', k: 'chest', v: 3 },
                 { id: 'comeback', r: 'rare', icon: '💪', name: 'Tweede kans', text: 'Na een foutje: volgend goed antwoord +80 XP', k: 'comeback', v: 80 },
                 { id: 'shield', r: 'rare', icon: '🛡️', name: 'Reeksschild', text: 'Je eerste fout verbreekt je reeks niet', k: 'shield', v: 1 },
                 { id: 'star50', r: 'rare', icon: '🎓', name: 'Slimme leerling', text: 'Nieuwe tafelster: +75% sterbonus', k: 'star', v: 0.75 },
@@ -9289,7 +9289,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 { id: 'xp50', r: 'epic', icon: '💎', name: 'Diamantkracht', text: '+75% XP op elk goed antwoord', k: 'xp', v: 0.75 },
                 { id: 'speed200', r: 'epic', icon: '🌩️', name: 'Bliksemschicht', text: 'Snelheidsbonus +350%', k: 'speed', v: 3.5 },
                 { id: 'hard200', r: 'epic', icon: '🐲', name: 'Drakentemmer', text: '+300% XP op moeilijke sommen', k: 'hard', v: 3 },
-                { id: 'chest3', r: 'epic', icon: '💰', name: 'Schatkamer', text: 'Schatkisten leveren ×5 op', k: 'chest', v: 5 },
+                { id: 'chest3', r: 'epic', icon: '💰', name: 'Schatkamer', text: 'Schatkisten leveren 5× zoveel op', k: 'chest', v: 5 },
                 { id: 'perfect2', r: 'epic', icon: '👑', name: 'Kroonbonus', text: 'Perfecte ronde: +1.000 XP extra', k: 'perfect', v: 2 },
                 { id: 'time100', r: 'epic', icon: '⏱️', name: 'Tijdmeester', text: 'Tijdbonus +150%', k: 'time', v: 1.5 },
                 { id: 'star100', r: 'epic', icon: '🏅', name: 'Meesterbrein', text: 'Nieuwe tafelster: +150% sterbonus', k: 'star', v: 1.5 },
@@ -9299,7 +9299,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 { id: 'perftime', r: 'epic', icon: '💯', name: 'Vlekkeloos & vlot', text: 'Perfecte ronde mét tijdbonus: +600 XP', k: 'perftime', v: 600 },
                 { id: 'xp100', r: 'legend', icon: '☀️', name: 'Gouden ronde', text: '+150% XP op elk goed antwoord', k: 'xp', v: 1.5 },
                 { id: 'hard300', r: 'legend', icon: '🗡️', name: 'Eindbazenjager', text: '+500% XP op moeilijke sommen', k: 'hard', v: 5 },
-                { id: 'chest5', r: 'legend', icon: '🏰', name: 'Drakenschat', text: 'Schatkisten leveren ×8 op', k: 'chest', v: 8 },
+                { id: 'chest5', r: 'legend', icon: '🏰', name: 'Drakenschat', text: 'Schatkisten leveren 8× zoveel op', k: 'chest', v: 8 },
                 { id: 'speed400', r: 'legend', icon: '🌠', name: 'Komeetvingers', text: 'Snelheidsbonus +700%', k: 'speed', v: 7 },
                 { id: 'hot', r: 'legend', icon: '☄️', name: 'Vuurstaart', text: 'Vanaf een reeks van 10: +60% XP op goede antwoorden', k: 'hot', v: 0.6, t: 10 },
                 { id: 'shield2', r: 'legend', icon: '🔰', name: 'Dubbel schild', text: 'Je eerste 2 fouten verbreken je reeks niet', k: 'shield', v: 2 },
@@ -9310,9 +9310,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // <<CSV:EV_ITEMS (gegenereerd uit items.csv; pas de csv aan en niet deze regels)
             const EV_ITEMS = [
                 { id: 'ev_kaars', r: 'common', icon: '🕯️', name: 'Fluisterkaars', lore: 'Haar vlam fluistert wat je nog niet wist.', price: 75000, b: { k: 'xp', v: 0.5, text: '+50% XP op elk goed antwoord' }, p: { k: 'wrong', v: 250, text: 'Elk fout antwoord kost 250 XP' } },
-                { id: 'ev_munt', r: 'common', icon: '🪙', name: 'Gezichtloze munt', lore: 'Eén kant toont haast, de andere stilte.', price: 80000, b: { k: 'speed', v: 1, text: 'Bliksemsnel-bonus telt dubbel' }, p: { k: 'slow', v: 0.5, t: 3, text: 'Antwoorden na 3 seconden leveren 50% minder op' } },
+                { id: 'ev_munt', r: 'common', icon: '🪙', name: 'Gezichtloze munt', lore: 'Eén kant toont haast, de andere stilte.', price: 80000, b: { k: 'speed', v: 1, text: 'Snelheidsbonus telt dubbel' }, p: { k: 'slow', v: 0.5, t: 3, text: 'Antwoorden na 3 seconden leveren 50% minder op' } },
                 { id: 'ev_veer', r: 'common', icon: '🪶', name: 'Inktveer', lore: 'Schrijft met inkt die pas later zichtbaar wordt.', price: 85000, b: { k: 'flat', v: 80, text: '+80 XP op elk goed antwoord' }, p: { k: 'cold', v: 5, text: 'De eerste 5 vragen leveren geen XP op' } },
-                { id: 'ev_lantaarn', r: 'common', icon: '🏮', name: 'Mistlantaarn', lore: 'Verlicht alleen wat zich verborgen houdt.', price: 95000, b: { k: 'hard', v: 2, text: '+200% XP op pittige sommen en eindbazen' }, p: { k: 'easy', v: 1, text: 'Oude bekende sommen leveren geen XP op' } },
+                { id: 'ev_lantaarn', r: 'common', icon: '🏮', name: 'Mistlantaarn', lore: 'Verlicht alleen wat zich verborgen houdt.', price: 95000, b: { k: 'hard', v: 2, text: '+200% XP op moeilijke sommen' }, p: { k: 'easy', v: 1, text: 'Oude bekende sommen leveren geen XP op' } },
                 { id: 'ev_mantel', r: 'rare', icon: '🧥', name: 'Fluwelen mantel', lore: 'Wie hem draagt, loopt ongezien, tegen betaling.', price: 105000, b: { k: 'streak', v: 6, text: 'Reeksbonus ×7' }, p: { k: 'fee', v: 800, text: 'Na elke ronde betaal je 800 XP' } },
                 { id: 'ev_boek', r: 'rare', icon: '📖', name: 'Verzegeld boek', lore: 'Zijn laatste bladzijden openen zich pas later.', price: 115000, b: { k: 'late', v: 2, t: 13, text: 'Vraag 13 t/m 20: +200% XP' }, p: { k: 'wrongpct', v: 0.2, text: 'Elk fout antwoord kost 20% van je XP uit deze ronde' } },
                 { id: 'ev_kompas', r: 'rare', icon: '🧭', name: 'Duister kompas', lore: 'Wijst nooit naar het noorden, altijd naar een kist.', price: 120000, b: { k: 'chest', v: 10, text: 'Schatkisten leveren 10× zoveel op' }, p: { k: 'wrong', v: 300, text: 'Elk fout antwoord kost 300 XP' } },
@@ -9322,7 +9322,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 { id: 'ev_bol', r: 'epic', icon: '🔮', name: 'Kristallen bol', lore: 'Eerst troebel, dan glashelder.', price: 170000, b: { k: 'late', v: 2.5, t: 11, text: 'Vanaf vraag 11: +250% XP' }, p: { k: 'cold', v: 8, text: 'De eerste 8 vragen leveren geen XP op' } },
                 { id: 'ev_koets', r: 'epic', icon: '🐎', name: 'Nachtkoets', lore: 'Rijdt alleen als de weg foutloos is.', price: 180000, b: { k: 'perfectflat', v: 10000, text: 'Perfecte ronde: +10.000 XP extra' }, p: { k: 'wrongpct', v: 0.2, text: 'Elk fout antwoord kost 20% van je XP uit deze ronde' } },
                 { id: 'ev_sleutel', r: 'legend', icon: '🗝️', name: 'Sleutel zonder slot', lore: 'Opent elke deur, maar vraagt om een offer.', price: 220000, b: { k: 'xp', v: 1.5, text: '+150% XP op elk goed antwoord' }, p: { k: 'wrong', v: 600, text: 'Elk fout antwoord kost 600 XP' } },
-                { id: 'ev_oog', r: 'legend', icon: '👁️', name: 'Alziend oog', lore: 'Het ziet alles en wacht niet op trage voeten.', price: 235000, b: { k: 'speed', v: 3, text: 'Bliksemsnel-bonus telt viervoudig' }, p: { k: 'slow', v: 0.6, t: 3, text: 'Antwoorden na 3 seconden leveren 60% minder op' } },
+                { id: 'ev_oog', r: 'legend', icon: '👁️', name: 'Alziend oog', lore: 'Het ziet alles en wacht niet op trage voeten.', price: 235000, b: { k: 'speed', v: 3, text: 'Snelheidsbonus telt viervoudig' }, p: { k: 'slow', v: 0.6, t: 3, text: 'Antwoorden na 3 seconden leveren 60% minder op' } },
                 { id: 'ev_ring', r: 'legend', icon: '💍', name: 'Zegelring', lore: 'Wat hij verzegelt, is driedubbel waard.', price: 250000, b: { k: 'xp', v: 2, text: 'Driedubbele XP op elk goed antwoord' }, p: { k: 'wrongpct', v: 0.35, text: 'Elk fout antwoord kost 35% van je XP uit deze ronde' } }
             ];
             // CSV:EV_ITEMS>>
@@ -9808,7 +9808,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
                 const t = state.tally;
                 const rows = [{ icon: '🎯', label: 'Goede antwoorden', sub: `${t.correct} van ${TOTAL_QUESTIONS} goed × 20 XP`, value: t.base }];
-                if (t.speedXP > 0) rows.push({ icon: '⚡', label: 'Bliksemsnel', sub: `${t.fastCount}× snel beantwoord · 2,5× XP`, value: t.speedXP });
+                if (t.speedXP > 0) rows.push({ icon: '⚡', label: 'Snelheidsbonus', sub: `${t.fastCount}× snel beantwoord · 2,5× XP`, value: t.speedXP });
                 if (t.streakXP > 0) rows.push({ icon: '🔥', label: 'Reeksbonus', sub: `Beste reeks: ${state.bestStreak} op een rij`, value: t.streakXP });
                 if (t.chests > 0) rows.push({ icon: '🎁', label: t.chests === 1 ? 'Schatkist' : 'Schatkisten', sub: `${t.chests} × ${CHEST_XP} XP`, value: t.chestXP });
                 DIFF_ORDER.forEach((k) => {
@@ -11666,7 +11666,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const times = stats.attempts === 1 ? '1× gevraagd' : `${stats.attempts}× gevraagd`;
                 detailEl.innerHTML = `<span class="hd-title"><strong>${factor} × ${table} = ${prod}</strong> (${info.label})</span>`
                     + `<span class="hd-line"><strong class="hd-count">${times}</strong> · ${stats.correct} goed`
-                    + `${wrong > 0 ? `, ${wrong} fout` : ''} · ${accPct}% · gem. <strong class="hd-time">${avgStr}s</strong></span>`;
+                    + `${wrong > 0 ? `, ${wrong} fout` : ''} · ${accPct}% · gem. <strong class="hd-time">${avgStr} s</strong></span>`;
             }
 
             function renderHeatmapMatrix(gridEl, detailEl) {
@@ -12142,7 +12142,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     { id: 'av_penguin', name: 'Pinguïn', r: 'common', price: 2400, emoji: '🐧', desc: 'Houdt het hoofd koel, ook bij de 12-tafel.' },
                     { id: 'av_tiger', name: 'Tijger', r: 'common', price: 2800, emoji: '🐯', desc: 'Snel en scherp, zonder haast.' },
                     { id: 'av_lion', name: 'Leeuw', r: 'common', price: 3000, emoji: '🦁', desc: 'Koning van de tafels.' },
-                    { id: 'av_owl', name: 'Wijze Uil', r: 'rare', price: 7000, emoji: '🦉', desc: 'Ziet elk antwoord al van verre.' },
+                    { id: 'av_owl', name: 'Wijze uil', r: 'rare', price: 7000, emoji: '🦉', desc: 'Ziet elk antwoord al van verre.' },
                     { id: 'av_eagle', name: 'Adelaar', r: 'rare', price: 7500, emoji: '🦅', desc: 'Scherpe ogen en razendsnelle antwoorden.' },
                     { id: 'av_wolf', name: 'Maanwolf', r: 'rare', price: 8000, emoji: '🐺', desc: 'Huilt naar de maan en rekent in het donker.' },
                     { id: 'av_shark', name: 'Rekenhaai', r: 'rare', price: 9000, emoji: '🦈', desc: 'Ruikt een lastige som op kilometers afstand.' },
@@ -12150,7 +12150,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     { id: 'av_robot', name: 'Rekenrobot', r: 'epic', price: 16000, emoji: '🤖', desc: 'Piept blij bij elk goed antwoord.' },
                     { id: 'av_ninja', name: 'Schaduwninja', r: 'epic', price: 17500, emoji: '🥷', desc: 'Antwoordt voordat je hem ziet bewegen.' },
                     { id: 'av_genie', name: 'Lampgeest', r: 'epic', price: 19500, emoji: '🧞', desc: 'Je eerste wens: een perfecte ronde.' },
-                    { id: 'av_peacock', name: 'Gouden Pauw', r: 'legendary', price: 36000, emoji: '🦚', desc: 'Een verzamelaarsstuk met een prachtige staart.' },
+                    { id: 'av_peacock', name: 'Gouden pauw', r: 'legendary', price: 36000, emoji: '🦚', desc: 'Een verzamelaarsstuk met een prachtige staart.' },
                     { id: 'av_hero', name: 'Rekenheld', r: 'legendary', price: 42000, emoji: '🦸', desc: 'Vliegt met een supersnel antwoord door elke ronde.' },
                     { id: 'av_dragon', name: 'Tafeldraak', r: 'legendary', price: 52000, emoji: '🐉', desc: 'De zeldzaamste held van de hele puntenwinkel.' }
                 ] },
@@ -12158,17 +12158,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     { id: 'fr_mint', name: 'Muntrand', r: 'common', price: 2200, desc: 'Een frisse, rustige ring.' },
                     { id: 'fr_berry', name: 'Bessenrand', r: 'common', price: 2400, desc: 'Zoet roze en paars, rond je held.' },
                     { id: 'fr_peach', name: 'Perzikrand', r: 'common', price: 2600, desc: 'Zacht als een zomeravond.' },
-                    { id: 'fr_glow', name: 'Zachte Gloed', r: 'rare', price: 7500, desc: 'Een ring die langzaam ademt.' },
+                    { id: 'fr_glow', name: 'Zachte gloed', r: 'rare', price: 7500, desc: 'Een ring die langzaam ademt.' },
                     { id: 'fr_ember', name: 'Vuurkring', r: 'rare', price: 8200, desc: 'Een gloeiende ring van smeulend vuur.' },
                     { id: 'fr_dusk', name: 'Schemering', r: 'rare', price: 9000, desc: 'Kleuren die rustig om je heen draaien.' },
                     { id: 'fr_orbit', name: 'Sterrenbaan', r: 'epic', price: 15000, desc: 'Een kleine ster cirkelt om je held.' },
-                    { id: 'fr_crystal', name: 'Kristalrand', r: 'epic', price: 16500, desc: 'Ijskristallen die flonkeren en tegen elkaar in draaien.' },
+                    { id: 'fr_crystal', name: 'Kristalrand', r: 'epic', price: 16500, desc: 'IJskristallen die flonkeren en tegen elkaar in draaien.' },
                     { id: 'fr_aurora', name: 'Aurora', r: 'epic', price: 18000, desc: 'Noorderlicht als lijst.' },
-                    { id: 'fr_sun', name: 'Gouden Zon', r: 'legendary', price: 38000, desc: 'Stralend goud met twee dwarrelende sterren.' },
+                    { id: 'fr_sun', name: 'Gouden zon', r: 'legendary', price: 38000, desc: 'Stralend goud met twee dwarrelende sterren.' },
                     { id: 'fr_royal', name: 'Koningskrans', r: 'legendary', price: 44000, desc: 'Goud en paars met twee sterren die elkaar achterna zitten.' },
                     { id: 'fr_rainbow', name: 'Regenboogkrans', r: 'legendary', price: 48000, desc: 'Alle kleuren, altijd in beweging.' }
                 ] },
-                aura: { label: 'Auras', icon: '🌈', items: [
+                aura: { label: "Aura's", icon: '🌈', items: [
                     { id: 'au_sunrise', name: 'Zonsopgang', r: 'common', price: 2200, desc: 'Een warme gloed van geel naar roze achter je held.' },
                     { id: 'au_meadow', name: 'Weide', r: 'common', price: 2400, desc: 'Fris groen, als een zonnig grasveld.' },
                     { id: 'au_sea', name: 'Zeebries', r: 'common', price: 2600, desc: 'Koel blauw van een rustige zee.' },
@@ -12186,12 +12186,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     { id: 'ac_cap', name: 'Pet', r: 'common', price: 2300, emoji: '🧢', pos: 'top', desc: 'Stoer en sportief, met de klep vooruit.' },
                     { id: 'ac_flower', name: 'Bloem', r: 'rare', price: 6500, emoji: '🌸', pos: 'tl', desc: 'Een bloesem achter het oor.' },
                     { id: 'ac_straw', name: 'Strohoed', r: 'rare', price: 7500, emoji: '👒', pos: 'top', desc: 'Perfect voor een zonnige dag vol sommen.' },
-                    { id: 'ac_hat', name: 'Hoge Hoed', r: 'rare', price: 8200, emoji: '🎩', pos: 'top', desc: 'Voor wie sommen uit zijn hoed tovert.' },
-                    { id: 'ac_medal', name: 'Gouden Medaille', r: 'epic', price: 14500, emoji: '🥇', pos: 'co', desc: 'Voor de winnaar van elke ronde.' },
+                    { id: 'ac_hat', name: 'Hoge hoed', r: 'rare', price: 8200, emoji: '🎩', pos: 'top', desc: 'Voor wie sommen uit zijn hoed tovert.' },
+                    { id: 'ac_medal', name: 'Gouden medaille', r: 'epic', price: 14500, emoji: '🥇', pos: 'co', desc: 'Voor de winnaar van elke ronde.' },
                     { id: 'ac_grad', name: 'Geleerdenhoed', r: 'epic', price: 15000, emoji: '🎓', pos: 'top', desc: 'Je bent officieel een tafelprofessor.' },
-                    { id: 'ac_orb', name: 'Kristallen Bol', r: 'epic', price: 17500, emoji: '🔮', pos: 'co', desc: 'Voorspelt je volgende goede antwoord.' },
+                    { id: 'ac_orb', name: 'Kristallen bol', r: 'epic', price: 17500, emoji: '🔮', pos: 'co', desc: 'Voorspelt je volgende goede antwoord.' },
                     { id: 'ac_halo', name: 'Stralenkrans', r: 'legendary', price: 34000, pos: 'halo', desc: 'Een zachte gouden gloed boven je held.' },
-                    { id: 'ac_crown', name: 'Gouden Kroon', r: 'legendary', price: 38000, emoji: '👑', pos: 'top', cls: 'crown', desc: 'Alleen voor de koning of koningin van de tafels.' },
+                    { id: 'ac_crown', name: 'Gouden kroon', r: 'legendary', price: 38000, emoji: '👑', pos: 'top', cls: 'crown', desc: 'Alleen voor de koning of koningin van de tafels.' },
                     { id: 'ac_gem', name: 'Diamant', r: 'legendary', price: 42000, emoji: '💎', pos: 'co', cls: 'gem', desc: 'Een flonkerende steen die het licht vangt.' }
                 ] },
                 name: { label: 'Namen', icon: '✨', items: [
@@ -12209,16 +12209,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     { id: 'nm_galaxy', name: 'Sterrenstelsel', r: 'legendary', price: 56000, desc: 'Je naam als een twinkelend sterrenstelsel.' }
                 ] },
                 btn: { label: 'Knoppen', icon: '🎨', items: [
-                    { id: 'bt_lime', name: 'Limoen', r: 'common', price: 2000, desc: 'Startknop en tafeltegels in frisse limoengroen.' },
-                    { id: 'bt_peach', name: 'Perzik', r: 'common', price: 2400, desc: 'Startknop en tafeltegels in zachte perzik.' },
+                    { id: 'bt_lime', name: 'Limoen', r: 'common', price: 2000, desc: 'Startknop en tafeltegels in fris limoengroen.' },
+                    { id: 'bt_peach', name: 'Perzik', r: 'common', price: 2400, desc: 'Startknop en tafeltegels in zacht perzik.' },
                     { id: 'bt_grape', name: 'Druif', r: 'common', price: 2600, desc: 'Diep, zacht paars voor je knoppen.' },
                     { id: 'bt_sea', name: 'Zeeglas', r: 'common', price: 2800, desc: 'Rustig blauwgroen, zoals zeeglas.' },
-                    { id: 'bt_rose', name: 'Roze Wolk', r: 'rare', price: 7500, desc: 'Donzig roze voor je knoppen.' },
+                    { id: 'bt_rose', name: 'Roze wolk', r: 'rare', price: 7500, desc: 'Donzig roze voor je knoppen.' },
                     { id: 'bt_cherry', name: 'Kersenrood', r: 'rare', price: 8000, desc: 'Sappig rood, als een rijpe kers.' },
                     { id: 'bt_mint', name: 'IJsmunt', r: 'rare', price: 9000, desc: 'Koel en fris muntgroen.' },
-                    { id: 'bt_gold', name: 'Gouden Uur', r: 'epic', price: 16000, desc: 'Goud dat zacht glanst.' },
+                    { id: 'bt_gold', name: 'Gouden uur', r: 'epic', price: 16000, desc: 'Goud dat zacht glanst.' },
                     { id: 'bt_neon', name: 'Neonpaars', r: 'epic', price: 17500, desc: 'Gloeiend paars dat zachtjes pulseert.' },
-                    { id: 'bt_ember', name: 'Gloeiend Vuur', r: 'epic', price: 18500, desc: 'Knoppen als smeulende kolen.' },
+                    { id: 'bt_ember', name: 'Gloeiend vuur', r: 'epic', price: 18500, desc: 'Knoppen als smeulende kolen.' },
                     { id: 'bt_aurora', name: 'Aurora', r: 'legendary', price: 40000, desc: 'Kleuren die langzaam heen en weer zweven.' },
                     { id: 'bt_rainbow', name: 'Regenboog', r: 'legendary', price: 52000, desc: 'Knoppen die door alle kleuren draaien.' }
                 ] }
@@ -12813,7 +12813,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById('pp-ev-sub').textContent = d.owned.length ? `${d.owned.length}/${EV_ITEMS.length} gevonden · ${d.on.length}/${EV_MAX_ON} aan` : 'Geheimzinnige waren';
                 const list = document.getElementById('pp-eve-list');
                 list.classList.toggle('hidden', !d.owned.length);
-                list.innerHTML = `<div class="pe-top"><b>Jouw avond-items</b><span class="pe-count" id="pe-count">${d.on.length}/${EV_MAX_ON} aan</span></div>`
+                list.innerHTML = `<div class="pe-top"><b>Jouw avonditems</b><span class="pe-count" id="pe-count">${d.on.length}/${EV_MAX_ON} aan</span></div>`
                     + EV_ITEMS.filter((it) => d.owned.includes(it.id)).map((it) => {
                         const on = d.on.includes(it.id);
                         return `<div class="pe-row r-${it.r}${on ? ' on' : ''}"><span class="ev-orb" aria-hidden="true">${it.icon}</span><div class="ev-info"><span class="ev-name">${it.name}</span>${evFx(it)}</div><button type="button" class="ev-sw" role="switch" aria-checked="${on}" aria-label="${it.name}" data-do="sw" data-id="${it.id}"></button></div>`;
@@ -13240,7 +13240,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 }
                 const open = document.getElementById('bxs-open');
                 open.disabled = un < 1;
-                open.textContent = un < 1 ? (endgame ? 'Speel voor pakjes' : 'Verdien een ster') : 'Open pakje';
+                open.textContent = un < 1 ? (endgame ? 'Speel voor pakjes' : 'Verdien een ster') : 'Pakje openen';
                 const found = BX_CARDS.filter((c) => (d.got[c.id] || 0) > 0).length;
                 document.getElementById('bxs-found').textContent = `${found}/${BX_CARDS.length}`;
                 document.getElementById('bxs-grid').innerHTML = BX_CARDS.map((c) => bxCardHTML(c, { tag: 'button', mini: true, lock: !(d.got[c.id] > 0), count: d.have[c.id] || 0, fresh: bxIsNew(d, c.id), cls: (d.have[c.id] || 0) < 1 && d.got[c.id] > 0 ? 'dim' : '' })).join('');
@@ -13647,7 +13647,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 d.ann.push(t);
                 bnSave(d);
                 bnMsgTable = t;
-                $b('bn-msg-text').textContent = `Gefeliciteerd! Je hebt 3 sterren in de tafel van ${t} behaald. Je kan nu een bonusronde starten.`;
+                $b('bn-msg-text').textContent = `Gefeliciteerd! Je hebt 3 sterren in de tafel van ${t} behaald. Je kunt nu een bonusronde starten.`;
                 bnMsgEl.classList.remove('hidden');
                 audio.playBoostPing();
                 buzz([20, 40, 20]);
@@ -14274,7 +14274,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '43';
+            const APP_VERSION = '44';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
@@ -14371,8 +14371,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (target) {
                     const wacht = `Daarna kun je ${Math.round(RANGE_COOLDOWN_MS / 3600000)} uur niet wisselen.`;
                     document.getElementById('st-range-confirm-txt').textContent = target === 10
-                        ? `Tot en met 10 oefenen? Tafel 11 en 12 en de sommen met 11 en 12 verdwijnen dan uit de vragen, de tafelknoppen en de heatmap. Je sterren, pakjes en bonusrondes blijven bewaard; elke ster levert maar één keer iets op. ${wacht}`
-                        : `Tot en met 12 oefenen? Tafel 11 en 12 en de sommen met 11 en 12 komen erbij, dus je sterren staan misschien tijdelijk lager. Je pakjes en bonusrondes blijven bewaard; elke ster levert maar één keer iets op. ${wacht}`;
+                        ? `Tot en met 10 oefenen? De tafels van 11 en 12 en alle sommen met 11 of 12 verdwijnen dan uit de vragen, de tafelknoppen en de heatmap. Je sterren, pakjes en bonusrondes blijven bewaard; elke ster levert maar één keer iets op. ${wacht}`
+                        : `Tot en met 12 oefenen? De tafels van 11 en 12 en alle sommen met 11 of 12 komen erbij, dus je sterren staan misschien tijdelijk lager. Je pakjes en bonusrondes blijven bewaard; elke ster levert maar één keer iets op. ${wacht}`;
                 }
             }
             function setRange(n) {

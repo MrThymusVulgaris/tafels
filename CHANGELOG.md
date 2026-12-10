@@ -4,6 +4,7 @@ Changes to Tafels Oefenen, newest first. The version (`v1.N`) is shown in the ap
 
 ## 2026-12-10
 
+- **v44** – Consistent Dutch wording throughout the app: the same name for the same bonus everywhere, sentence-case item names, clearer labels and spelling fixes.
 - **v43** – All sound settings now sit on one "Audio" tile: effects first, then menu, then music. "Mellow" is the new menu music and no longer plays during rounds; the splash sound was retuned to match it. "Inferno" is gone, and a saved choice of either track falls back to the mix. The tables tile now sits right above "About the app".
 - **v42** – The splash screen now has a soft sound that follows the animation and leads into the menu music. The menu music has its own volume slider in the settings, set a little lower than the round music by default. Fix: the volume sliders in the settings showed 100% after a restart instead of the saved value.
 - **v41** – Splash screen with the logo, no text and over in under two seconds: the logo pops in with rings of light, a glint and sparks, then flies to its place on the profile screen. Tap to skip; calm mode and reduced-motion get a short, soft fade instead.
