@@ -615,8 +615,8 @@
             color: #581c87;
         }
 
-        /* Niet-blokkerende Slot Bonus Roulette banner bovenin */
-        .slot-roulette-banner {
+        /* Niet-blokkerende schatkist-melding bovenin */
+        .chest-banner {
             position: fixed;
             top: 52px;
             left: 50%;
@@ -636,22 +636,25 @@
             transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
-        .slot-roulette-banner.active {
+        .chest-banner.active {
             opacity: 1;
             transform: translateX(-50%) scale(1);
         }
 
-        .slot-reels {
-            display: flex;
-            gap: 4px;
-            background: #0f172a;
-            padding: 3px 6px;
-            border-radius: 9px;
-            border: 1px solid #f59e0b;
-            font-size: 1.05rem;
+        .chest-ico {
+            display: inline-block;
+            font-size: 1.35rem;
+            line-height: 1;
+            transform-origin: 50% 80%;
         }
 
-        .slot-prize-text {
+        .chest-banner.active .chest-ico { animation: chestWiggle 0.45s ease-in-out; }
+        .chest-banner.open .chest-ico { animation: chestPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes chestWiggle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-12deg); } 45% { transform: rotate(10deg); } 70% { transform: rotate(-6deg); } }
+        @keyframes chestPop { 0% { transform: scale(0.6); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+        body.no-motion .chest-banner .chest-ico { animation: none !important; }
+
+        .chest-text {
             font-size: 0.78rem;
             font-weight: 900;
             color: #fde047;
@@ -3084,10 +3087,10 @@ body.no-motion .bxo-rays { animation: none !important; }
         @keyframes feverTick { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
         .feedback-line.visible.err { animation: feedIn 0.4s var(--spring); }
         @keyframes feedIn { from { opacity: 0; transform: translateY(10px) scale(0.9); } to { opacity: 1; transform: none; } }
-        .slot-roulette-banner { transform: translate(-50%, -30px) scale(0.8); overflow: hidden; transition: opacity 0.22s ease, transform 0.45s var(--spring); }
-        .slot-roulette-banner.active { transform: translate(-50%, 0) scale(1); }
-        .slot-roulette-banner::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 35%; --shw: 0.35; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0)); transform: skewX(-18deg); opacity: 0; pointer-events: none; }
-        .slot-roulette-banner.active::after { opacity: 1; animation: bxNewShine 1.4s ease-in-out 0.4s infinite; }
+        .chest-banner { transform: translate(-50%, -30px) scale(0.8); overflow: hidden; transition: opacity 0.22s ease, transform 0.45s var(--spring); }
+        .chest-banner.active { transform: translate(-50%, 0) scale(1); }
+        .chest-banner::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 35%; --shw: 0.35; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0)); transform: skewX(-18deg); opacity: 0; pointer-events: none; }
+        .chest-banner.active::after { opacity: 1; animation: bxNewShine 1.4s ease-in-out 0.4s infinite; }
         .xp-hud.level-up::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 35%; --shw: 0.35; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: sweepOnce 0.8s ease-out both; pointer-events: none; }
         @keyframes lvlPop { 0% { transform: scale(1); } 35% { transform: scale(1.7) rotate(-6deg); } 60% { transform: scale(0.92) rotate(3deg); } 100% { transform: scale(1) rotate(0); } }
 
@@ -3143,7 +3146,7 @@ body.no-motion .modal-backdrop:not(.hidden) .modal-card,
 body.no-motion .bx-modal:not(.hidden) .bx-sheet { animation: none !important; }
         body.no-motion .btn-start::after,
 body.no-motion .mc-btn.correct::after,
-body.no-motion .slot-roulette-banner::after,
+body.no-motion .chest-banner::after,
 body.no-motion .xp-hud.level-up::after { display: none; }
         @media (prefers-reduced-motion: reduce) {
             .screen.scr-in,
@@ -3176,7 +3179,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 .bx-modal:not(.hidden) .bx-sheet { animation: none !important; }
             .btn-start::after,
 .mc-btn.correct::after,
-.slot-roulette-banner::after,
+.chest-banner::after,
 .xp-hud.level-up::after { display: none; }
         }
 
@@ -3988,14 +3991,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
     <div id="screen-flash" aria-hidden="true"></div>
     <div id="vx-break" class="vx-break" aria-hidden="true"><i class="bk-dark"></i><i class="bk-line"></i><i class="bk-dot"></i></div>
 
-    <!-- Niet-blokkerende Slot Bonus Roulette tijdens reeksen -->
-    <div id="slot-roulette" class="slot-roulette-banner" aria-hidden="true">
-        <div class="slot-reels">
-            <span id="reel-1">💎</span>
-            <span id="reel-2">⭐</span>
-            <span id="reel-3">👑</span>
-        </div>
-        <div id="slot-prize-text" class="slot-prize-text">BONUS +75 XP!</div>
+    <!-- Niet-blokkerende schatkist-melding tijdens reeksen -->
+    <div id="chest-banner" class="chest-banner" aria-hidden="true">
+        <span id="chest-ico" class="chest-ico">🎁</span>
+        <div id="chest-text" class="chest-text">Schatkist!</div>
     </div>
 
     <main id="app-shell" class="app-shell">
@@ -9431,11 +9430,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const els = {
                 appShell: document.getElementById('app-shell'),
                 screenFlash: document.getElementById('screen-flash'),
-                slotRoulette: document.getElementById('slot-roulette'),
-                reel1: document.getElementById('reel-1'),
-                reel2: document.getElementById('reel-2'),
-                reel3: document.getElementById('reel-3'),
-                slotPrizeText: document.getElementById('slot-prize-text'),
+                chestBanner: document.getElementById('chest-banner'),
+                chestIco: document.getElementById('chest-ico'),
+                chestText: document.getElementById('chest-text'),
 
                 btnOpenHeatmap: document.getElementById('btn-open-heatmap'),
                 btnFullscreen: document.getElementById('btn-fullscreen'),
@@ -10065,21 +10062,19 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             /**
-             * Niet-blokkerende Gokkast Bonus-Roulette bovenin
+             * Niet-blokkerende schatkist bovenin: het cadeautje wiebelt en springt open (vaste beloning)
              */
             function triggerBonusChest() {
                 const XP = CHEST_XP;
-                els.slotRoulette.classList.add('active');
-                els.reel1.textContent = '🎁';
-                els.reel2.textContent = '🎁';
-                els.reel3.textContent = '🎁';
-                els.slotPrizeText.textContent = '…';
+                els.chestBanner.classList.remove('open');
+                els.chestBanner.classList.add('active');
+                els.chestIco.textContent = '🎁';
+                els.chestText.textContent = 'Schatkist!';
                 buzz([30, 60, 30]);
                 setTimeout(() => {
-                    els.reel1.textContent = '💎';
-                    els.reel2.textContent = '⭐';
-                    els.reel3.textContent = '👑';
-                    els.slotPrizeText.textContent = `+${XP}`;
+                    els.chestBanner.classList.add('open');
+                    els.chestIco.textContent = '✨';
+                    els.chestText.textContent = `Schatkist! +${XP} XP`;
                     audio.playBonusChest();
                     fx.spawnCoinFountain(fx.width * 0.5, fx.height * 0.32, 26, 1);
                     fx.spawnConfetti(fx.width * 0.5, fx.height * 0.25, 34);
@@ -10087,7 +10082,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     renderXP();
                     buzz([20, 40, 20, 40, 80]);
                 }, 450);
-                setTimeout(() => els.slotRoulette.classList.remove('active'), 2100);
+                setTimeout(() => els.chestBanner.classList.remove('active', 'open'), 2100);
             }
 
             /**
@@ -10330,7 +10325,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 setFill(els.xpBarFill, (state.xp / xpNeededForLevel(state.level)) * 100);
                 els.lvlBadge.textContent = `LVL ${state.level}`;
                 els.xpText.textContent = '0 XP';
-                els.slotRoulette.classList.remove('active');
+                els.chestBanner.classList.remove('active', 'open');
 
                 const isNum = state.inputMode === 'num';
                 els.mcContainer.classList.toggle('hidden', isNum);
@@ -10525,7 +10520,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     state.roundElapsedSec = (performance.now() - state.roundStartTime) / 1000;
                     fx.fireEmitterEl = null;
                     fx.sparkRainActive = false;
-                    els.slotRoulette.classList.remove('active');
+                    els.chestBanner.classList.remove('active', 'open');
                     computeRoundResults();
                     startVictorySequence();
                 } else {
@@ -11787,7 +11782,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 clearVictoryTimers();
                 state.isAnswering = false;
                 fx.clear();
-                els.slotRoulette.classList.remove('active');
+                els.chestBanner.classList.remove('active', 'open');
                 showScreen('start');
             }
 
@@ -11864,7 +11859,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             bindFastTap(els.btnQuit, () => {
                 state.isAnswering = false;
                 fx.clear();
-                els.slotRoulette.classList.remove('active');
+                els.chestBanner.classList.remove('active', 'open');
                 showScreen('start');
             });
 
@@ -14295,7 +14290,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '48';
+            const APP_VERSION = '49';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
