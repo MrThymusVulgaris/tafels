@@ -4002,8 +4002,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "vx.newPacks": { one: "1 nieuw pakje! Openen", other: "{n} nieuwe pakjes! Openen" },
         "vx.skip": "Tik om over te slaan",
         "hm.new": "Nieuw",
-        "hm.fast": "Snel & goed",
-        "hm.slow": "Traag",
+        "hm.fast": "Gekend",
+        "hm.slow": "Bijna",
+        "hm.need": { one: "nog 1× goed voor gekend", other: "nog {n}× goed voor gekend" },
         "hm.hard": "Oefenen",
         "hm.notAsked": "Nog niet gevraagd",
         "hm.asked": { one: "1× gevraagd", other: "{n}× gevraagd" },
@@ -4275,8 +4276,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.alle_statistieken_wissen": "Alle statistieken wissen?",
         "h.ja_wis": "Ja, wis",
         "h.nieuw": "Nieuw",
-        "h.snel_goed": "Snel & goed",
-        "h.traag": "Traag",
+        "h.gekend": "Gekend",
+        "h.bijna": "Bijna",
         "h.oefenen": "Oefenen",
         "h.tik_op_een_vakje_in_de_heatmap_voor": "Tik op een vakje in de heatmap voor details.",
         "h.home2": "🏠 Home",
@@ -4348,8 +4349,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "vx.newPacks": { one: "1 new pack! Open", other: "{n} new packs! Open" },
         "vx.skip": "Tap to skip",
         "hm.new": "New",
-        "hm.fast": "Fast & right",
-        "hm.slow": "Slow",
+        "hm.fast": "Known",
+        "hm.slow": "Almost",
+        "hm.need": { one: "1 more right to be known", other: "{n} more right to be known" },
         "hm.hard": "Practise",
         "hm.notAsked": "Not asked yet",
         "hm.asked": { one: "Asked 1×", other: "Asked {n}×" },
@@ -4619,8 +4621,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.alle_statistieken_wissen": "Clear all statistics?",
         "h.ja_wis": "Yes, clear",
         "h.nieuw": "New",
-        "h.snel_goed": "Fast & right",
-        "h.traag": "Slow",
+        "h.gekend": "Known",
+        "h.bijna": "Almost",
         "h.oefenen": "Practise",
         "h.tik_op_een_vakje_in_de_heatmap_voor": "Tap a square in the heatmap for details.",
         "h.home2": "🏠 Home",
@@ -5016,8 +5018,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "vx.newPacks": { one: "1 neues Päckchen! Öffnen", other: "{n} neue Päckchen! Öffnen" },
         "vx.skip": "Tippen zum Überspringen",
         "hm.new": "Neu",
-        "hm.fast": "Schnell & richtig",
-        "hm.slow": "Langsam",
+        "hm.fast": "Gekonnt",
+        "hm.slow": "Fast geschafft",
+        "hm.need": { one: "noch 1× richtig bis gekonnt", other: "noch {n}× richtig bis gekonnt" },
         "hm.hard": "Üben",
         "hm.notAsked": "Noch nicht gefragt",
         "hm.asked": { one: "1× gefragt", other: "{n}× gefragt" },
@@ -5287,8 +5290,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.alle_statistieken_wissen": "Gesamte Statistik löschen?",
         "h.ja_wis": "Ja, löschen",
         "h.nieuw": "Neu",
-        "h.snel_goed": "Schnell & richtig",
-        "h.traag": "Langsam",
+        "h.gekend": "Gekonnt",
+        "h.bijna": "Fast geschafft",
         "h.oefenen": "Üben",
         "h.tik_op_een_vakje_in_de_heatmap_voor": "Tippe auf ein Feld der Heatmap für Details.",
         "h.home2": "🏠 Home",
@@ -6620,8 +6623,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
                     <div class="heatmap-legend">
                         <span class="legend-item"><span class="legend-dot ld-new"></span>Nieuw</span>
-                        <span class="legend-item"><span class="legend-dot ld-fast"></span>Snel &amp; goed</span>
-                        <span class="legend-item"><span class="legend-dot ld-slow"></span>Traag</span>
+                        <span class="legend-item"><span class="legend-dot ld-fast"></span>Gekend</span>
+                        <span class="legend-item"><span class="legend-dot ld-slow"></span>Bijna</span>
                         <span class="legend-item"><span class="legend-dot ld-hard"></span>Oefenen</span>
                     </div>
 
@@ -6787,8 +6790,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
                 <div class="heatmap-legend">
                     <span class="legend-item"><span class="legend-dot ld-new"></span>Nieuw</span>
-                    <span class="legend-item"><span class="legend-dot ld-fast"></span>Snel &amp; goed</span>
-                    <span class="legend-item"><span class="legend-dot ld-slow"></span>Traag</span>
+                    <span class="legend-item"><span class="legend-dot ld-fast"></span>Gekend</span>
+                    <span class="legend-item"><span class="legend-dot ld-slow"></span>Bijna</span>
                     <span class="legend-item"><span class="legend-dot ld-hard"></span>Oefenen</span>
                 </div>
 
@@ -11807,12 +11810,33 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             // Sterren per tafel: 1★ = 4 sommen goed gekend, 2★ = 8, 3★ = alle sommen van het bereik (n = 10 of 12)
+            // "Gekend" (groen in de heatmap, telt voor sterren): minstens KNOWN_MIN keer gevraagd en minstens 80% goed.
+            // Sommen die vóór v59 al gekend waren (toen was 2 keer genoeg), blijven onder de oude regel meetellen.
+            const KNOWN_MIN = 4, KNOWN_ACC = 0.8;
+            let knownOld = null, knownOldFor = null;
+            function knownOldLoad() {
+                if (knownOld && knownOldFor === state.profileId) return knownOld;
+                let d = readJSON(pk('known2'), null);
+                if (!Array.isArray(d)) {
+                    d = [];
+                    for (let t = 1; t <= 12; t++) for (let f = 1; f <= 12; f++) { const g = store.get(f, t); if (g && g.attempts >= 2 && g.accuracy >= KNOWN_ACC) d.push(`${f}x${t}`); }
+                    try { if (state.profileId) safeStorage.set(pk('known2'), JSON.stringify(d)); } catch (e) {}
+                }
+                knownOld = new Set(d); knownOldFor = state.profileId;
+                return knownOld;
+            }
+            const isKnownStat = (g, key, old) => !!g && g.accuracy >= KNOWN_ACC && (g.attempts >= KNOWN_MIN || (g.attempts >= 2 && !!old && old.has(key)));
+            const isKnown = (f, t) => isKnownStat(store.get(f, t), `${f}x${t}`, knownOldLoad());
+            // Hoe vaak nog goed (zonder fout) tot gekend
+            function knownNeed(g) {
+                for (let k = 0; k < 200; k++) if (g.attempts + k >= KNOWN_MIN && (g.correct + k) / (g.attempts + k) >= KNOWN_ACC) return k;
+                return 0;
+            }
             const starLevel = (m, n) => (m >= n ? 3 : (m >= 8 ? 2 : (m >= 4 ? 1 : 0)));
             function starsRaw(t, n = state.maxN) {
                 let m = 0;
                 for (let f = 1; f <= n; f++) {
-                    const g = store.get(f, t);
-                    if (g && g.attempts >= 2 && g.accuracy >= 0.8) m++;
+                    if (isKnown(f, t)) m++;
                 }
                 return starLevel(m, n);
             }
@@ -13824,17 +13848,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
              * 7. HEATMAP RENDERING & SAMENVATTINGSSCHERM
              * ========================================================================
              */
-            function getCellInfo(stats) {
+            function getCellInfo(stats, known) {
                 if (!stats) return { cls: '', label: _t('hm.new') };
-                // Groen: >= 75% goed EN gemiddeld <= 5,5s
-                if (stats.accuracy >= 0.75 && stats.avgTime <= 5.5) {
-                    return { cls: 'fast', label: _t('hm.fast') };
-                }
-                // Geel: >= 50% goed EN gemiddeld <= 10,0s
-                if (stats.accuracy >= 0.50 && stats.avgTime <= 10.0) {
-                    return { cls: 'slow', label: _t('hm.slow') };
-                }
-                // Rood: < 50% goed OF gemiddeld > 10,0s
+                // Groen: gekend (zelfde regel als de sterren)
+                if (known) return { cls: 'fast', label: _t('hm.fast') };
+                // Geel: op weg (minstens de helft goed); rood: vaker fout dan goed
+                if (stats.accuracy >= 0.5) return { cls: 'slow', label: _t('hm.slow') };
                 return { cls: 'hard', label: _t('hm.hard') };
             }
 
@@ -13845,14 +13864,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     detailEl.innerHTML = `<span class="hd-title"><strong>${factor} × ${table} = ${prod}</strong></span><span class="hd-line">${_t('hm.notAsked')}</span>`;
                     return;
                 }
-                const info = getCellInfo(stats);
+                const known = isKnown(factor, table);
+                const info = getCellInfo(stats, known);
+                const need = known ? 0 : knownNeed(stats);
                 const accPct = Math.round(stats.accuracy * 100);
                 const avgStr = _d(stats.avgTime, 1, 1);
                 const wrong = stats.attempts - stats.correct;
                 const times = _t('hm.asked', { n: stats.attempts });
                 detailEl.innerHTML = `<span class="hd-title"><strong>${factor} × ${table} = ${prod}</strong> (${info.label})</span>`
                     + `<span class="hd-line"><strong class="hd-count">${times}</strong> · ${_t('hm.right', { n: stats.correct })}`
-                    + `${wrong > 0 ? `, ${_t('hm.wrong', { n: wrong })}` : ''} · ${accPct}% · ${_t('hm.avg')} <strong class="hd-time">${avgStr} s</strong></span>`;
+                    + `${wrong > 0 ? `, ${_t('hm.wrong', { n: wrong })}` : ''} · ${accPct}% · ${_t('hm.avg')} <strong class="hd-time">${avgStr} s</strong></span>`
+                    + (need > 0 ? `<span class="hd-line">${_t('hm.need', { n: need })}</span>` : '');
             }
 
             function renderHeatmapMatrix(gridEl, detailEl) {
@@ -13881,7 +13903,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
                     for (let t = 1; t <= nMax; t++) {
                         const stats = store.get(f, t);
-                        const info = getCellInfo(stats);
+                        const info = getCellInfo(stats, isKnown(f, t));
                         const cell = document.createElement('button');
                         cell.type = 'button';
                         cell.className = `hm-cell ${info.cls}`.trim();
@@ -14039,6 +14061,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             bindFastTap(els.btnConfirmReset, () => {
                 store.clearStats();
                 starCapReset();
+                knownOld = new Set(); knownOldFor = state.profileId;
+                try { safeStorage.set(pk('known2'), '[]'); } catch (e) {}
                 els.resetConfirmBar.classList.add('hidden');
                 renderHeatmapMatrix(els.heatmapGrid, els.heatmapDetail);
                 els.heatmapDetail.innerHTML = `<span style="color:#059669;font-weight:700;">${_t('hm.cleared')}</span>`;
@@ -14061,6 +14085,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             bindFastTap(els.btnModalConfirmYes, () => {
                 store.clearStats();
                 starCapReset();
+                knownOld = new Set(); knownOldFor = state.profileId;
+                try { safeStorage.set(pk('known2'), '[]'); } catch (e) {}
                 renderMastery();
                 els.modalResetConfirm.classList.add('hidden');
                 renderHeatmapMatrix(els.modalHeatmapGrid, els.modalHeatmapDetail);
@@ -14155,6 +14181,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const data = readJSON(`tafels_${id}_heatmap`, {});
                 const n = rangeOf(id);
                 const cap = readJSON(`tafels_${id}_starcap`, null);
+                const oldK = readJSON(`tafels_${id}_known2`, null);
+                const old = Array.isArray(oldK) ? new Set(oldK) : null;
                 let stars = 0;
                 for (let t = 1; t <= n; t++) {
                     let m = 0;
@@ -14162,7 +14190,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         const e = data[`${f}x${t}`];
                         if (!e || !e.attempts) continue;
                         const c = typeof e.correct === 'number' ? e.correct : Math.max(0, e.attempts - (e.wrong || 0));
-                        if (e.attempts >= 2 && c / e.attempts >= 0.8) m++;
+                        if (isKnownStat({ attempts: e.attempts, accuracy: c / e.attempts }, `${f}x${t}`, old || { has: () => true })) m++;
                     }
                     const lv = starLevel(m, n);
                     stars += cap && typeof cap === 'object' ? Math.min(lv, Math.floor(Number(cap[t]) || 0)) : lv;
@@ -14244,7 +14272,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             function deleteProfile(id) {
-                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ', 'rec', 'eve', 'bonus', 'range', 'paid', 'starcap'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
+                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ', 'rec', 'eve', 'bonus', 'range', 'paid', 'starcap', 'known2'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
                 profilesData.list = profilesData.list.filter((p) => p.id !== id);
                 if (profilesData.last === id) profilesData.last = null;
                 saveProfiles();
@@ -14255,6 +14283,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function loadProfile(id) {
                 state.profileId = id;
                 store.useProfile(id);
+                knownOldLoad();   // vóór het grootboek en het plafond: oude gekende sommen blijven tellen
                 state.maxN = rangeOf(id);
                 paidLoad();   // profielen van vóór het bereik krijgen hier hun grootboek, vóór er een ronde gespeeld wordt
                 starCapLoad();
@@ -16919,7 +16948,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '58';
+            const APP_VERSION = '59';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
