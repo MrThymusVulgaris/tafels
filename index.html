@@ -203,6 +203,12 @@
             filter: drop-shadow(0 3px 6px rgba(30, 27, 75, 0.45));
         }
 
+        .brand-icon { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+        #gag-layer { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; }
+        #gag-layer > * { position: absolute; left: 0; top: 0; line-height: 1; will-change: transform, opacity; }
+        .gag-e { font-size: 34px; }
+        .gag-thread { width: 1.5px; background: rgba(255, 255, 255, 0.75); transform-origin: top center; }
+        .gag-digit { font-size: 22px; font-weight: 900; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
         .brand-title {
             font-size: clamp(1.1rem, 4.2vw, 1.38rem);
             font-weight: 900;
@@ -5877,6 +5883,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
     </div>
     <canvas id="fx-canvas" aria-hidden="true"></canvas>
     <div id="screen-flash" aria-hidden="true"></div>
+    <div id="gag-layer" aria-hidden="true"></div>
     <div id="vx-break" class="vx-break" aria-hidden="true"><i class="bk-dark"></i><i class="bk-line"></i><i class="bk-dot"></i></div>
 
     <!-- Niet-blokkerende schatkist-melding tijdens reeksen -->
@@ -6821,7 +6828,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             playBonusChest: 0.593, playStar: 0.969, playRecord: 0.523, playCountRoll: 0.418,
             playLevelUp: 0.467, playFireIgnite: 0.715, playFirework: 0.419, playWrong: 0.747,
             playChestAnticipation: 0.49, playBeamEscalate: 0.688, playVictoryScore: 0.272, playVictoryX: 0.62, playBonusWin: 0.62,
-            playEveEnter: 0.33, playEveBuy: 0.47, playEveGain: 1.0, playEveLoss: 1.0, playEveToggle: 0.7, playEveFresh: 0.6, playEveDeny: 1.75
+            playEveEnter: 0.33, playEveBuy: 0.47, playEveGain: 1.0, playEveLoss: 1.0, playEveToggle: 0.7, playEveFresh: 0.6, playEveDeny: 1.75,
+            playGag: 1.0
         };
         // Hoe de muziek wegzakt tijdens een geluid: [seconden, diepte]
         const SFX_DUCK = {
@@ -7288,6 +7296,75 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.sweep(now, 0.8, 300, 9000, 0.12);
                 this.tone(60, now + 0.84, 0.7, 'sine', 0.34, 32);
                 this.noise(now + 0.84, 0.9, 5000, 'highpass', 0.1);
+            }
+
+            // Grapjes bij het logo: tien korte, gekke geluidjes (i = 0..9). GAG_LV zet ze op gelijke piekhoogte.
+            playGag(i = 0) {
+                if (!this.ready()) return;
+                const GAG_LV = [0.61, 1.04, 0.4, 1.22, 0.42, 1.79, 1.32, 0.66, 0.28, 0.62];
+                const prev = this._lv;
+                this._lv = prev * (GAG_LV[i] || 1);
+                try {
+                    const t = this.ctx.currentTime + 0.01;
+                    const T = (f, at, d, type, g, fe, o) => this.tone(f, t + at, d, type, g, fe, o);
+                    const N = (at, d, f, ft, g) => this.noise(t + at, d, f, ft, g);
+                    if (i === 0) {
+                        // boing: een veer die uitdempt
+                        [[260, 520], [520, 240], [240, 430], [430, 280], [280, 360], [360, 300]].forEach((p, k) => T(p[0], k * 0.11, 0.13, 'sine', 0.26 * Math.pow(0.82, k), p[1]));
+                        T(90, 0, 0.18, 'sine', 0.2, 60);
+                    } else if (i === 1) {
+                        // kikker: drie keer kwaak, elke sprong een plofje
+                        for (let k = 0; k < 3; k++) {
+                            const a = 0.05 + k * 0.42;
+                            T(150, a, 0.09, 'sawtooth', 0.1, 120); T(300, a, 0.09, 'square', 0.035, 230);
+                            T(160, a + 0.11, 0.14, 'sawtooth', 0.1, 95); T(320, a + 0.11, 0.14, 'square', 0.035, 190);
+                            T(500, a + 0.26, 0.08, 'sine', 0.08, 900);
+                        }
+                    } else if (i === 2) {
+                        // raket: rommelen, wegsuizen, fluitend terugvallen en plof
+                        N(0, 0.35, 160, 'lowpass', 0.22);
+                        this.sweep(t + 0.3, 0.55, 300, 4000, 0.16);
+                        T(1900, 1.15, 0.55, 'sine', 0.07, 500);
+                        T(140, 1.72, 0.16, 'sine', 0.3, 55); N(1.72, 0.12, 900, 'bandpass', 0.12);
+                    } else if (i === 3) {
+                        // vogeltje: fladderen, drie keer tjilpen, wegvliegen
+                        for (let k = 0; k < 5; k++) N(k * 0.07, 0.05, 2500, 'bandpass', 0.05);
+                        [0.75, 1.05, 1.35].forEach((a) => { T(2600, a, 0.06, 'sine', 0.09, 3600); T(2900, a + 0.08, 0.07, 'sine', 0.08, 3900); });
+                        for (let k = 0; k < 5; k++) N(1.75 + k * 0.07, 0.05, 2800, 'bandpass', 0.05);
+                    } else if (i === 4) {
+                        // ei: vallen, tok, krak krak, piep piep
+                        T(1500, 0, 0.45, 'sine', 0.06, 600);
+                        T(110, 0.45, 0.12, 'sine', 0.26, 70);
+                        N(0.95, 0.05, 3500, 'highpass', 0.18); N(1.2, 0.06, 3000, 'highpass', 0.2);
+                        T(2100, 1.5, 0.09, 'sine', 0.1, 2600); T(2200, 1.68, 0.11, 'sine', 0.1, 2800);
+                    } else if (i === 5) {
+                        // spin: zakt aan een draadje, wiebelt, klimt weer omhoog
+                        T(1300, 0, 0.7, 'triangle', 0.06, 380);
+                        for (let k = 0; k < 4; k++) T(k % 2 ? 700 : 800, 0.78 + k * 0.09, 0.07, 'square', 0.03);
+                        T(380, 1.3, 0.6, 'triangle', 0.06, 1400);
+                    } else if (i === 6) {
+                        // duizelig: opdraaien, glijfluit omlaag, sterretjes
+                        T(260, 0, 0.9, 'triangle', 0.09, 1300);
+                        T(1500, 0.95, 0.55, 'sine', 0.08, 420);
+                        [2637, 3136, 3520, 3136].forEach((f, k) => this.bell(f, t + 1.15 + k * 0.16, 0.35, 0.05));
+                    } else if (i === 7) {
+                        // vis: plons, zoef, plons
+                        N(0, 0.35, 1400, 'bandpass', 0.2); T(400, 0, 0.12, 'sine', 0.1, 900);
+                        this.sweep(t + 0.15, 0.7, 500, 2600, 0.08);
+                        N(1.05, 0.45, 1200, 'bandpass', 0.24); T(300, 1.05, 0.15, 'sine', 0.12, 700);
+                    } else if (i === 8) {
+                        // ballon: opblazen met piepjes, knal, blub terug
+                        [0, 0.3, 0.6].forEach((a, k) => T(520 + k * 160, a, 0.22, 'square', 0.035, 700 + k * 200));
+                        N(1.0, 0.09, 2500, 'highpass', 0.34); T(170, 1.0, 0.12, 'sine', 0.3, 50);
+                        T(300, 1.65, 0.16, 'sine', 0.14, 800);
+                    } else if (i === 9) {
+                        // niezen: aaah... aaah... TSJOE!
+                        T(330, 0, 0.32, 'triangle', 0.08, 420);
+                        T(420, 0.42, 0.38, 'triangle', 0.09, 560);
+                        N(0.95, 0.35, 2600, 'bandpass', 0.3); N(0.95, 0.2, 6000, 'highpass', 0.12);
+                        T(700, 0.95, 0.12, 'sawtooth', 0.04, 300);
+                    }
+                } finally { this._lv = prev; }
             }
 
             // Kaartreeks klaar
@@ -16315,6 +16392,207 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             chEl('pk-tip-go').addEventListener('click', () => { audio.playTap(); pkTipClose(); showScreen('boost'); });
             chEl('pk-tip-later').addEventListener('click', () => { audio.playTap(); pkTipClose(); setTimeout(() => { bnMaybeAnnounce(); evMaybeAnnounce(); shMaybeAnnounce(); }, 350); });
             chEl('ch-back').addEventListener('click', () => { audio.playTap(); showScreen('start'); });
+            // ================================================================
+            // GRAPJES BIJ HET LOGO: tik op de gele X en er gebeurt iets geks (tien verschillende, in willekeurige volgorde)
+            // ================================================================
+            (function gags() {
+                const layer = document.getElementById('gag-layer');
+                const N_GAGS = 10;
+                let bag = [];
+                let busy = false;
+                const nextGag = () => {
+                    if (!bag.length) { bag = Array.from({ length: N_GAGS }, (_, i) => i); for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; } }
+                    return bag.pop();
+                };
+                const W = () => window.innerWidth, H = () => window.innerHeight;
+                // Los voorwerp op het scherm; x/y is het midden
+                function put(txt, x, y, cls = 'gag-e', size) {
+                    const el = document.createElement('div');
+                    el.className = cls;
+                    el.textContent = txt;
+                    if (size) el.style.fontSize = size + 'px';
+                    el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+                    layer.appendChild(el);
+                    return el;
+                }
+                const at = (x, y, extra = '') => `translate(${x}px, ${y}px) translate(-50%, -50%) ${extra}`;
+                const anim = (el, frames, ms, easing = 'ease-in-out', delay = 0) => el.animate(frames, { duration: ms, easing, delay, fill: 'both' });
+                const later = (ms, fn) => setTimeout(fn, ms);
+                const clean = (els, ms) => later(ms, () => els.forEach((e) => e.remove()));
+                // Boog van a naar b met hoogte h (voor springen en vliegen)
+                const arc = (a, b, h, n = 12, extra = () => '') => Array.from({ length: n + 1 }, (_, k) => { const u = k / n; return { transform: at(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - h * 4 * u * (1 - u), extra(u)) }; });
+
+                const GAGS = [
+                    // 0. Boing: het logo is opeens een veer
+                    (ic) => {
+                        anim(ic, [
+                            { transform: 'none' }, { transform: 'scale(1.35, 0.55)', offset: 0.12 }, { transform: 'translateY(-34px) scale(0.75, 1.45)', offset: 0.3 },
+                            { transform: 'scale(1.2, 0.8)', offset: 0.48 }, { transform: 'translateY(-14px) scale(0.9, 1.15)', offset: 0.64 },
+                            { transform: 'scale(1.06, 0.94)', offset: 0.8 }, { transform: 'none' }
+                        ], 1100, 'linear');
+                        return 1150;
+                    },
+                    // 1. Kikker: springt achter het logo vandaan en hupt weg
+                    (ic, r) => {
+                        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+                        const f = put('🐸', cx, cy);
+                        const pts = [[cx, cy], [cx + 70, cy + 4], [cx + 150, cy + 2], [W() + 60, cy + 4]];
+                        const frames = [{ transform: at(cx, cy, 'scale(0.2)'), opacity: 0 }, { transform: at(cx, cy - 8, 'scale(1.1)'), opacity: 1, offset: 0.08 }];
+                        for (let k = 0; k < 3; k++) arc(pts[k], pts[k + 1], Math.min(46, cy - 6), 6).slice(1).forEach((fr, j) => frames.push({ ...fr, offset: 0.12 + (k + (j + 1) / 6) * 0.29 }));
+                        anim(f, frames, 1500, 'linear');
+                        clean([f], 1550);
+                        return 1550;
+                    },
+                    // 2. Raket: het logo schiet weg en valt van boven weer terug
+                    (ic, r) => {
+                        const cx = r.left + r.width / 2, cy = r.bottom;
+                        anim(ic, [
+                            { transform: 'none' }, { transform: 'translateX(-2px) rotate(-3deg)', offset: 0.06 }, { transform: 'translateX(2px) rotate(3deg)', offset: 0.12 },
+                            { transform: 'translateX(-2px)', offset: 0.18 }, { transform: 'translateY(6px)', offset: 0.22 },
+                            { transform: `translateY(-${r.bottom + 80}px) scaleY(1.3)`, offset: 0.48, easing: 'ease-in' },
+                            { transform: `translateY(-${r.bottom + 80}px)`, offset: 0.6 },
+                            { transform: 'translateY(0) scaleY(1.15)', offset: 0.88, easing: 'ease-in' },
+                            { transform: 'scale(1.3, 0.7)', offset: 0.93 }, { transform: 'none' }
+                        ], 1950, 'linear');
+                        const puffs = [0, 1, 2, 3, 4].map((k) => {
+                            const p = put('💨', cx + (k - 2) * 10, cy, 'gag-e', 22);
+                            anim(p, [{ transform: at(cx, cy, 'scale(0.3)'), opacity: 0 }, { transform: at(cx + (k - 2) * 18, cy + 14, 'scale(1)'), opacity: 1, offset: 0.3 }, { transform: at(cx + (k - 2) * 30, cy + 26, 'scale(1.6)'), opacity: 0 }], 900, 'ease-out', 380 + k * 60);
+                            return p;
+                        });
+                        clean(puffs, 1700);
+                        return 2000;
+                    },
+                    // 3. Vogeltje: landt op het logo, tjilpt en vliegt weer weg
+                    (ic, r) => {
+                        const cx = r.left + r.width / 2, top = Math.max(r.top - 8, 17);
+                        const b = put('🐦', -40, 40, 'gag-e', 28);
+                        const flap = (u) => `scaleX(-1) rotate(${Math.sin(u * 40) * 10}deg)`;
+                        const frames = arc([-40, 60], [cx, top], -40, 10, flap).map((fr, k) => ({ ...fr, offset: (k / 10) * 0.3 }));
+                        [0.42, 0.56, 0.7].forEach((o) => { frames.push({ transform: at(cx, top - 7, 'scaleX(-1) rotate(-8deg)'), offset: o - 0.04 }); frames.push({ transform: at(cx, top, 'scaleX(-1)'), offset: o + 0.04 }); });
+                        frames.push({ transform: at(cx, top, 'scaleX(-1)'), offset: 0.8 });
+                        arc([cx, top], [W() + 50, -40], 30, 8, flap).slice(1).forEach((fr, k) => frames.push({ ...fr, offset: 0.8 + ((k + 1) / 8) * 0.2 }));
+                        anim(b, frames, 2300, 'linear');
+                        anim(ic, [{ transform: 'none' }, { transform: 'scale(1.08, 0.9)', offset: 0.5 }, { transform: 'none' }], 300, 'ease-out', 690);
+                        clean([b], 2350);
+                        return 2350;
+                    },
+                    // 4. Ei: valt op het logo, barst open en er komt een kuikentje uit
+                    (ic, r) => {
+                        const cx = r.left + r.width / 2, top = Math.max(r.top - 14, 17);
+                        const e = put('🥚', cx, -40, 'gag-e', 30);
+                        anim(e, [
+                            { transform: at(cx, -40) }, { transform: at(cx, top, 'scale(1.15, 0.85)'), offset: 0.45, easing: 'ease-in' },
+                            { transform: at(cx, top - 12), offset: 0.55 }, { transform: at(cx, top), offset: 0.62 },
+                            { transform: at(cx, top, 'rotate(-14deg)'), offset: 0.75 }, { transform: at(cx, top, 'rotate(14deg)'), offset: 0.85 },
+                            { transform: at(cx, top, 'rotate(-10deg)'), offset: 0.93 }, { transform: at(cx, top, 'rotate(0)'), opacity: 1, offset: 0.99 }, { transform: at(cx, top, 'scale(1.3)'), opacity: 0 }
+                        ], 1480, 'linear');
+                        anim(ic, [{ transform: 'none' }, { transform: 'scale(1.12, 0.86)', offset: 0.4 }, { transform: 'none' }], 260, 'ease-out', 660);
+                        const c = put('🐣', cx, top, 'gag-e', 32);
+                        anim(c, [{ transform: at(cx, top, 'scale(0)'), opacity: 0 }, { transform: at(cx, top - 10, 'scale(1.25)'), opacity: 1, offset: 0.12 }, { transform: at(cx, top, 'scale(1)'), offset: 0.2 },
+                            { transform: at(cx, top - 6, 'rotate(-8deg)'), offset: 0.35 }, { transform: at(cx, top, 'rotate(0)'), offset: 0.45 }, { transform: at(cx, top - 6, 'rotate(8deg)'), offset: 0.55 },
+                            { transform: at(cx, top, 'rotate(0)'), opacity: 1, offset: 0.85 }, { transform: at(cx, top - 20, 'scale(0.6)'), opacity: 0 }], 1500, 'ease-out', 1470);
+                        clean([e, c], 3000);
+                        return 3000;
+                    },
+                    // 5. Spin: zakt aan een draadje naar beneden, wiebelt en klimt terug
+                    (ic, r) => {
+                        const cx = r.left + r.width / 2 + 6, y = r.top + r.height * 0.55;
+                        const th = put('', cx, 0, 'gag-thread');
+                        th.style.height = y + 'px';
+                        th.style.transform = `translate(${cx}px, 0)`;
+                        anim(th, [{ transform: `translate(${cx}px, 0) scaleY(0)` }, { transform: `translate(${cx}px, 0) scaleY(1)`, offset: 0.36 }, { transform: `translate(${cx}px, 0) scaleY(1)`, offset: 0.62 }, { transform: `translate(${cx}px, 0) scaleY(0)` }], 1950, 'ease-in-out');
+                        const sp = put('🕷️', cx, -20, 'gag-e', 26);
+                        anim(sp, [{ transform: at(cx, -20) }, { transform: at(cx, y), offset: 0.36 },
+                            { transform: at(cx, y, 'rotate(-18deg)'), offset: 0.42 }, { transform: at(cx, y, 'rotate(18deg)'), offset: 0.48 },
+                            { transform: at(cx, y, 'rotate(-12deg)'), offset: 0.54 }, { transform: at(cx, y, 'rotate(0)'), offset: 0.62 }, { transform: at(cx, -24) }], 1950, 'ease-in-out');
+                        anim(ic, [{ transform: 'none' }, { transform: 'rotate(-6deg)', offset: 0.25 }, { transform: 'rotate(6deg)', offset: 0.5 }, { transform: 'rotate(-3deg)', offset: 0.75 }, { transform: 'none' }], 520, 'ease-in-out', 800);
+                        clean([th, sp], 2000);
+                        return 2000;
+                    },
+                    // 6. Duizelig: het logo tolt rond en ziet sterretjes
+                    (ic, r) => {
+                        anim(ic, [{ transform: 'rotate(0)' }, { transform: 'rotate(1080deg)', offset: 0.45, easing: 'ease-out' },
+                            { transform: 'rotate(1060deg)', offset: 0.55 }, { transform: 'rotate(1095deg)', offset: 0.65 }, { transform: 'rotate(1070deg)', offset: 0.75 },
+                            { transform: 'rotate(1086deg)', offset: 0.85 }, { transform: 'rotate(1080deg)' }], 2000, 'ease-in-out');
+                        const cx = r.left + r.width / 2, cy = Math.max(r.top - 2, 12);
+                        const stars = [0, 1, 2].map((k) => {
+                            const s2 = put(k === 1 ? '💫' : '⭐', cx, cy, 'gag-e', 15);
+                            const fr = [];
+                            for (let j = 0; j <= 16; j++) { const a = (j / 16) * Math.PI * 4 + (k * Math.PI * 2) / 3; fr.push({ transform: at(cx + Math.cos(a) * 24, cy + Math.sin(a) * 7), opacity: j === 0 || j === 16 ? 0 : 1 }); }
+                            anim(s2, fr, 1300, 'linear', 950);
+                            return s2;
+                        });
+                        clean(stars, 2300);
+                        return 2300;
+                    },
+                    // 7. Vis: springt uit het niets in een grote boog over het logo
+                    (ic, r) => {
+                        const a = [-30, H() * 0.42], b = [Math.min(W() - 30, r.right + 150), H() * 0.42];
+                        const top = Math.max(30, r.top - 10);
+                        const h = (a[1] - top) * 1.02;
+                        const f = put('🐟', a[0], a[1], 'gag-e', 36);
+                        anim(f, arc(a, b, h, 16, (u) => `rotate(${-50 + u * 100}deg) scaleX(-1)`), 1100, 'linear', 50);
+                        const sp1 = put('💦', 20, a[1], 'gag-e', 30), sp2 = put('💦', b[0], b[1], 'gag-e', 30);
+                        [sp1, sp2].forEach((sp, k) => anim(sp, [{ transform: at(k ? b[0] : 20, a[1], 'scale(0)'), opacity: 0 }, { transform: at(k ? b[0] : 20, a[1] - 14, 'scale(1.3)'), opacity: 1, offset: 0.3 }, { transform: at(k ? b[0] : 20, a[1] - 4, 'scale(1.6)'), opacity: 0 }], 600, 'ease-out', k ? 1100 : 0));
+                        anim(ic, [{ transform: 'none' }, { transform: 'translateY(4px) scale(0.9)', offset: 0.5 }, { transform: 'none' }], 300, 'ease-out', 520);
+                        clean([f, sp1, sp2], 1800);
+                        return 1800;
+                    },
+                    // 8. Ballon: het logo wordt opgeblazen tot het knapt
+                    (ic, r) => {
+                        anim(ic, [{ transform: 'scale(1)' }, { transform: 'scale(1.35)', offset: 0.14 }, { transform: 'scale(1.3)', offset: 0.2 },
+                            { transform: 'scale(1.75)', offset: 0.34 }, { transform: 'scale(1.7)', offset: 0.4 }, { transform: 'scale(2.2) rotate(4deg)', offset: 0.54 },
+                            { transform: 'scale(2.25) rotate(-4deg)', offset: 0.58 }, { transform: 'scale(2.3)', opacity: 1, offset: 0.6 },
+                            { transform: 'scale(0)', opacity: 0, offset: 0.61 }, { transform: 'scale(0)', opacity: 0, offset: 0.86 },
+                            { transform: 'scale(1.2)', opacity: 1, offset: 0.94 }, { transform: 'scale(1)', opacity: 1 }], 1750, 'ease-out');
+                        later(1050, () => {
+                            const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+                            if (vfx.particles) { fx.spawnConfetti(cx, cy, 40); fx.spawnShockwave(cx, cy, '#fde047', 70); }
+                            const p = put('💥', cx, cy, 'gag-e', 44);
+                            anim(p, [{ transform: at(cx, cy, 'scale(0.4)'), opacity: 1 }, { transform: at(cx, cy, 'scale(1.4)'), opacity: 0 }], 420, 'ease-out');
+                            clean([p], 450);
+                        });
+                        return 1800;
+                    },
+                    // 9. Niezen: aaah... aaah... TSJOE! en de cijfers vliegen eruit
+                    (ic, r) => {
+                        anim(ic, [{ transform: 'none' }, { transform: 'scale(0.95, 1.15) rotate(-6deg)', offset: 0.2 }, { transform: 'scale(1)', offset: 0.32 },
+                            { transform: 'scale(0.9, 1.25) rotate(-10deg)', offset: 0.5 }, { transform: 'scale(0.9, 1.25) rotate(-10deg)', offset: 0.6 },
+                            { transform: 'translateX(8px) scale(1.25, 0.8) rotate(8deg)', offset: 0.66 }, { transform: 'none' }], 1450, 'ease-in-out');
+                        const cx = r.right - 4, cy = r.top + r.height / 2;
+                        const els = [];
+                        const cols = ['#fde047', '#f472b6', '#67e8f9', '#86efac', '#fdba74', '#c4b5fd'];
+                        for (let k = 0; k < 10; k++) {
+                            const d = put(String(Math.floor(Math.random() * 10)), cx, cy, 'gag-digit');
+                            d.style.color = cols[k % cols.length];
+                            const ang = (Math.random() - 0.5) * 1.3, dist = 110 + Math.random() * 170;
+                            anim(d, [{ transform: at(cx, cy, 'scale(0.3)'), opacity: 0 }, { transform: at(cx + 20, cy, 'scale(1)'), opacity: 1, offset: 0.1 },
+                                { transform: at(cx + Math.cos(ang) * dist, cy + Math.sin(ang) * dist + 40, `rotate(${(Math.random() - 0.5) * 540}deg) scale(0.9)`), opacity: 0 }], 900 + Math.random() * 300, 'cubic-bezier(0.1, 0.8, 0.3, 1)', 950);
+                            els.push(d);
+                        }
+                        const puff = put('💨', cx + 16, cy, 'gag-e', 30);
+                        anim(puff, [{ transform: at(cx + 10, cy, 'scale(0.3)'), opacity: 0 }, { transform: at(cx + 34, cy, 'scale(1.2)'), opacity: 1, offset: 0.3 }, { transform: at(cx + 70, cy, 'scale(1.8)'), opacity: 0 }], 650, 'ease-out', 950);
+                        els.push(puff);
+                        clean(els, 2400);
+                        return 2400;
+                    }
+                ];
+
+                function play(ic) {
+                    if (busy || !ic || !ic.isConnected) return;
+                    busy = true;
+                    const i = nextGag();
+                    const r = ic.getBoundingClientRect();
+                    audio.unlock();
+                    audio.playGag(i);
+                    buzz(15);
+                    let ms = 1500;
+                    try { ms = GAGS[i](ic, r); } catch (e) {}
+                    later(ms + 120, () => { busy = false; });
+                }
+                document.querySelectorAll('.brand-icon').forEach((ic) => ic.addEventListener('click', (e) => { e.stopPropagation(); play(ic); }));
+            })();
+
             document.getElementById('mastery-total').addEventListener('click', (e) => {
                 if (e.currentTarget.classList.contains('champ-on') && champEligible()) { audio.playTap(); showScreen('champ'); }
             });
@@ -16338,7 +16616,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '54';
+            const APP_VERSION = '55';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
