@@ -4,6 +4,7 @@ Changes to Tafels Oefenen, newest first. The version (`v1.N`) is shown in the ap
 
 ## 2026-12-11
 
+- **v57** – Smoother on older phones, especially in the bonus round and when opening packs: the same effects, but drawn more efficiently.
 - **v56** – A tidier audio panel in the settings, tap your profile picture to see it big, and the letters of the title now play notes and get up to mischief when you tap them.
 - **v55** – Tap the yellow X logo for a surprise: a handful of silly little animations, each with its own sound.
 - **v54** – In calm mode, upgrades that normally move now show their full colours and glow standing still, so the rainbow buttons show the whole spectrum.
