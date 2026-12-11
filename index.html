@@ -204,6 +204,12 @@
         }
 
         .brand-icon { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+        .brand-title.tl-split { background: none !important; animation: none !important; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+        .brand-title.tl-split .tl { display: inline-block; background: linear-gradient(180deg, #fffbeb 0%, #fde047 45%, #f59e0b 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; will-change: transform; }
+        .brand-title.tl-split .tl.sp { width: 0.27em; }
+        .pf-brand .brand-title.tl-split .tl { background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.95) 50%, rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #fffbeb 0%, #fde047 45%, #f59e0b 100%); background-size: 260% 100%, 100% 100%; background-position: 150% 0, 0 0; background-repeat: no-repeat; animation: bxShine 4.2s linear calc(1s + var(--i, 0) * 60ms) infinite; }
+        body.no-motion .pf-brand .brand-title.tl-split .tl { animation: none !important; }
+        @media (prefers-reduced-motion: reduce) { .pf-brand .brand-title.tl-split .tl { animation: none !important; } }
         #gag-layer { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; }
         #gag-layer > * { position: absolute; left: 0; top: 0; line-height: 1; will-change: transform, opacity; }
         .gag-e { font-size: 34px; }
@@ -2460,7 +2466,10 @@
         .st-range::-moz-range-progress { height: 8px; border-radius: 999px; background: #fbbf24; }
         .st-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid #f59e0b; }
         .st-sec { display: flex; flex-direction: column; gap: 8px; }
-        .st-sec + .st-sec { padding-top: 10px; border-top: 1px solid rgba(124, 117, 240, 0.22); }
+        .st-sec + .st-sec { padding-top: 2px; border-top: 1px solid rgba(124, 117, 240, 0.22); }
+        .st-vlabel { flex: 0 0 auto; min-width: 5.2em; }
+        #st-sec-music { gap: 4px; }
+        #st-sec-music .st-chips { padding-bottom: 2px; }
         .st-sec.off .st-chips { opacity: 0.4; pointer-events: none; }
         .st-chips { display: flex; flex-wrap: wrap; gap: 6px; }
         .st-chip { height: 34px; padding: 0 12px; border-radius: 999px; font-weight: 800; font-size: 0.8rem; color: #c7d2fe; background: rgba(15, 12, 58, 0.6); border: 1.5px solid rgba(124, 117, 240, 0.45); }
@@ -2670,6 +2679,22 @@
         .pp-hero { align-items: center; text-align: center; gap: 6px; padding: 16px 14px 14px; background: radial-gradient(ellipse at 50% 0%, rgba(124, 117, 240, 0.38), transparent 68%), rgba(15, 12, 58, 0.5); }
         .pp-av.av { width: 112px; height: 112px; font-size: 4rem; background: rgba(15, 12, 58, 0.6); border: 3px solid rgba(199, 210, 254, 0.45); --ring: 6px; --ring-in: -3px; margin-bottom: 4px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
         .pp-av.av[data-frame] { border-color: transparent; }
+        .pp-av.av { cursor: pointer; transition: transform 0.12s ease; -webkit-tap-highlight-color: transparent; }
+        .pp-av.av:active { transform: scale(0.94); }
+        /* profielfoto groot bekijken: zoomt naar voren, zoals een kaart */
+        #av-view { background: rgba(8, 5, 40, 0.94); overflow: hidden; }
+        .avv-wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+        .avv-wrap .bx-btn { min-width: 160px; position: relative; }
+        .avv-rays { position: absolute; left: 50%; top: 38%; width: 160vmax; height: 160vmax; margin: -80vmax 0 0 -80vmax; background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.06) 0 7deg, transparent 7deg 18deg); animation: bxSpin 40s linear infinite; pointer-events: none; }
+        .avv-av.av { --s: min(66vw, 46vh, 280px); width: var(--s); height: var(--s); font-size: calc(var(--s) * 0.56); --ring: 12px; --ring-in: -6px; background: rgba(15, 12, 58, 0.7); border: 5px solid rgba(199, 210, 254, 0.45); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5); animation: avvIn 0.6s cubic-bezier(0.3, 1.35, 0.5, 1); }
+        .avv-av.av[data-frame] { border-color: transparent; }
+        .avv-name { position: relative; font-size: 2rem; }
+        .avv-lvl { position: relative; animation: avvUp 0.5s ease-out 0.25s backwards; }
+        .avv-name { animation: avvUp 0.5s ease-out 0.15s backwards; }
+        @keyframes avvIn { from { transform: scale(0.25) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+        @keyframes avvUp { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+        body.no-motion .avv-rays, body.no-motion .avv-av.av, body.no-motion .avv-name, body.no-motion .avv-lvl { animation: none !important; }
+        @media (prefers-reduced-motion: reduce) { .avv-rays, .avv-av.av, .avv-name, .avv-lvl { animation: none !important; } }
         .pp-name { max-width: 100%; padding: 0 4px; font-size: 1.7rem; font-weight: 900; line-height: 1.2; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
         .pp-name.nm-fx { text-shadow: none; }
         .pp-lvlrow { display: flex; align-items: center; gap: 10px; }
@@ -4267,6 +4292,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.versier_je_profiel": "Versier je profiel!",
         "h.je_hebt_al_flink_wat_xp_verdiend": "Je hebt al flink wat XP verdiend. Met die XP kun je in de puntenwinkel je profiel versieren. Tik bovenaan op je profielfoto om naar je profiel te gaan.",
         "h.naar_mijn_profiel": "Naar mijn profiel",
+        "h.profielfoto_bekijken": "Profielfoto bekijken",
         "h.kaart_bekijken": "Kaart bekijken",
         "h.sluiten": "Sluiten",
         "h.boosterpakje_openen": "Boosterpakje openen",
@@ -4610,6 +4636,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.versier_je_profiel": "Decorate your profile!",
         "h.je_hebt_al_flink_wat_xp_verdiend": "You have earned quite a lot of XP. You can spend it in the points shop to decorate your profile. Tap your profile picture at the top to go to your profile.",
         "h.naar_mijn_profiel": "To my profile",
+        "h.profielfoto_bekijken": "View profile picture",
         "h.kaart_bekijken": "View card",
         "h.sluiten": "Close",
         "h.boosterpakje_openen": "Open booster pack",
@@ -5277,6 +5304,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.versier_je_profiel": "Verschönere dein Profil!",
         "h.je_hebt_al_flink_wat_xp_verdiend": "Du hast schon ordentlich XP verdient. Damit kannst du im Punkteladen dein Profil verschönern. Tippe oben auf dein Profilbild, um zu deinem Profil zu kommen.",
         "h.naar_mijn_profiel": "Zu meinem Profil",
+        "h.profielfoto_bekijken": "Profilbild ansehen",
         "h.kaart_bekijken": "Karte ansehen",
         "h.sluiten": "Schließen",
         "h.boosterpakje_openen": "Boosterpäckchen öffnen",
@@ -5996,31 +6024,22 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     <div class="st-card">
                         <h3 class="st-h">🔊 Audio</h3>
                         <div id="st-sec-sfx" class="st-sec">
-                            <div class="st-row">
-                                <span class="st-label">Effecten</span>
-                            </div>
                             <div class="st-row st-slider-row">
-                                <span class="st-ico" aria-hidden="true">🔈</span>
+                                <span class="st-label st-vlabel">Effecten</span>
                                 <input id="st-sfx-vol" class="st-range" type="range" min="0" max="100" step="5" value="100" aria-label="Volume geluidseffecten">
                                 <span id="st-sfx-val" class="st-val">100%</span>
                             </div>
                         </div>
                         <div id="st-sec-menu" class="st-sec">
-                            <div class="st-row">
-                                <span class="st-label">Menu</span>
-                            </div>
                             <div class="st-row st-slider-row">
-                                <span class="st-ico" aria-hidden="true">🔈</span>
+                                <span class="st-label st-vlabel">Menu</span>
                                 <input id="st-menu-vol" class="st-range" type="range" min="0" max="100" step="5" value="80" aria-label="Volume menumuziek">
                                 <span id="st-menu-val" class="st-val">80%</span>
                             </div>
                         </div>
                         <div id="st-sec-music" class="st-sec">
-                            <div class="st-row">
-                                <span class="st-label">Muziek</span>
-                            </div>
                             <div class="st-row st-slider-row">
-                                <span class="st-ico" aria-hidden="true">🔈</span>
+                                <span class="st-label st-vlabel">Muziek</span>
                                 <input id="st-music-vol" class="st-range" type="range" min="0" max="100" step="5" value="100" aria-label="Volume muziek tijdens een ronde">
                                 <span id="st-music-val" class="st-val">100%</span>
                             </div>
@@ -6097,7 +6116,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 </header>
                 <div class="st-scroll" id="pp-scroll">
                     <div class="st-card pp-hero">
-                        <span id="pp-av" class="av pp-av" aria-hidden="true"></span>
+                        <span id="pp-av" class="av pp-av" role="button" tabindex="0" aria-label="Profielfoto bekijken"></span>
                         <div id="pp-name" class="pp-name"></div>
                         <div class="pp-lvlrow"><span id="pp-lvl" class="hp-lvl">LVL 1</span><span id="pp-xp" class="pp-xp">0 / 100 XP</span></div>
                         <div class="pp-bar"><div id="pp-fill" class="pp-fill"></div></div>
@@ -6690,6 +6709,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         </div>
     </div>
 
+    <!-- Profielfoto groot bekijken -->
+    <div id="av-view" class="bx-modal hidden" role="dialog" aria-modal="true" aria-label="Profielfoto bekijken">
+        <div class="avv-wrap">
+            <div class="avv-rays" aria-hidden="true"></div>
+            <span id="avv-av" class="av avv-av" aria-hidden="true"></span>
+            <div id="avv-name" class="pp-name avv-name"></div>
+            <div id="avv-lvl" class="hp-lvl avv-lvl"></div>
+            <button type="button" id="avv-close" class="bx-btn ghost">Sluiten</button>
+        </div>
+    </div>
+
     <!-- Booster: kaart groot bekijken -->
     <div id="bx-view" class="bx-modal hidden" role="dialog" aria-modal="true" aria-label="Kaart bekijken">
         <div class="bxv-wrap">
@@ -6829,7 +6859,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             playLevelUp: 0.467, playFireIgnite: 0.715, playFirework: 0.419, playWrong: 0.747,
             playChestAnticipation: 0.49, playBeamEscalate: 0.688, playVictoryScore: 0.272, playVictoryX: 0.62, playBonusWin: 0.62,
             playEveEnter: 0.33, playEveBuy: 0.47, playEveGain: 1.0, playEveLoss: 1.0, playEveToggle: 0.7, playEveFresh: 0.6, playEveDeny: 1.75,
-            playGag: 1.0
+            playGag: 1.0, playTitleGag: 1.0
         };
         // Hoe de muziek wegzakt tijdens een geluid: [seconden, diepte]
         const SFX_DUCK = {
@@ -7363,6 +7393,48 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         T(420, 0.42, 0.38, 'triangle', 0.09, 560);
                         N(0.95, 0.35, 2600, 'bandpass', 0.3); N(0.95, 0.2, 6000, 'highpass', 0.12);
                         T(700, 0.95, 0.12, 'sawtooth', 0.04, 300);
+                    }
+                } finally { this._lv = prev; }
+            }
+
+            // Grapjes op de letters van de titel. kind: note (a = plek), wave/domino (n letters), drop, scatter, jelly, swap
+            playTitleGag(kind, a = 0, n = 12) {
+                if (!this.ready()) return;
+                const LV = { note: 1.36, wave: 0.58, domino: 0.61, drop: 0.52, scatter: 1.5, jelly: 1.3, swap: 0.9 };
+                const prev = this._lv;
+                this._lv = prev * (LV[kind] || 1);
+                try {
+                    const t = this.ctx.currentTime + 0.01;
+                    const T = (f, at, d, type, g, fe, o) => this.tone(f, t + at, d, type, g, fe, o);
+                    const N = (at, d, f, ft, g) => this.noise(t + at, d, f, ft, g);
+                    const PENTA = [0, 2, 4, 7, 9];
+                    const noteF = (k) => 523.25 * Math.pow(2, (PENTA[k % 5] + 12 * Math.floor(k / 5)) / 12);
+                    // xylofoon: houtige toon met een korte tik
+                    const xylo = (f, at, g = 0.16) => { T(f, at, 0.32, 'sine', g); T(f * 3.99, at, 0.06, 'sine', g * 0.3); T(f * 2, at, 0.12, 'triangle', g * 0.25); };
+                    if (kind === 'note') {
+                        xylo(noteF(a), 0);
+                    } else if (kind === 'wave') {
+                        for (let k = 0; k < n; k++) xylo(noteF(k), k * 0.06, 0.11);
+                    } else if (kind === 'domino') {
+                        for (let k = 0; k < n; k++) { N(k * 0.09, 0.04, 2200 - k * 60, 'bandpass', 0.16); T(700 - k * 25, k * 0.09, 0.05, 'square', 0.03); }
+                        const e = n * 0.09 + 0.55;
+                        [[260, 520], [520, 300], [300, 420]].forEach((p, k) => T(p[0], e + k * 0.1, 0.12, 'sine', 0.18 * Math.pow(0.8, k), p[1]));
+                    } else if (kind === 'drop') {
+                        T(1600, 0, 0.6, 'sine', 0.07, 300);
+                        T(90, 0.65, 0.14, 'sine', 0.16, 55); N(0.65, 0.1, 500, 'lowpass', 0.12);
+                        T(500, 1.15, 0.35, 'sine', 0.06, 1500);
+                        T(160, 1.5, 0.12, 'sine', 0.2, 70); T(900, 1.5, 0.08, 'sine', 0.06, 1300);
+                    } else if (kind === 'scatter') {
+                        N(0, 0.3, 1800, 'bandpass', 0.2); T(300, 0, 0.18, 'sine', 0.12, 1200);
+                        this.sweep(t + 0.85, 0.4, 3000, 400, 0.12);
+                        for (let k = 0; k < 4; k++) T(1200 + k * 300, 1.2 + k * 0.04, 0.06, 'sine', 0.06);
+                    } else if (kind === 'jelly') {
+                        for (let k = 0; k < 8; k++) T(k % 2 ? 330 : 280, k * 0.11, 0.13, 'triangle', 0.1 * Math.pow(0.88, k), k % 2 ? 280 : 330);
+                    } else if (kind === 'swap') {
+                        T(440, 0, 0.12, 'sine', 0.12, 660); T(660, 0.1, 0.12, 'sine', 0.12, 440);
+                        T(300, 0.75, 0.22, 'triangle', 0.1, 520);
+                        T(660, 1.25, 0.12, 'sine', 0.12, 440); T(440, 1.35, 0.12, 'sine', 0.12, 660);
+                        this.bell(1568, t + 1.55, 0.3, 0.06);
                     }
                 } finally { this._lv = prev; }
             }
@@ -14586,6 +14658,25 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     { ico: '💰', val: fmtXP(lifetimeXP(pr.id)), lab: _t('pp.earned'), empty: false }
                 ];
             }
+            // Profielfoto groot bekijken (net als een kaart)
+            const avvEl = document.getElementById('av-view');
+            function avvOpen() {
+                const pr = profilesData.list.find((p) => p.id === state.profileId);
+                if (!pr) return;
+                const v = cosView(pr);
+                setAv(document.getElementById('avv-av'), v);
+                const nm = document.getElementById('avv-name');
+                nm.className = `pp-name avv-name ${v.nameCls}`.trim();
+                nm.textContent = pr.name;
+                document.getElementById('avv-lvl').textContent = `LVL ${state.level}`;
+                avvEl.classList.remove('hidden');
+                audio.playCardReveal(1);
+                if (vfx.particles) fx.spawnSparkles(fx.width / 2, fx.height * 0.4, 18, null, 1);
+            }
+            function avvClose() { avvEl.classList.add('hidden'); }
+            ppEl.av.addEventListener('click', () => avvOpen());
+            ppEl.av.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); avvOpen(); } });
+            avvEl.addEventListener('click', () => { audio.playTap(); avvClose(); });
             function renderProfilePage() {
                 const pr = profilesData.list.find((p) => p.id === state.profileId);
                 if (!pr) return;
@@ -15625,6 +15716,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function bxCloseTopLayer() {
                 if (!evEl.msg.classList.contains('hidden')) { evMsgClose(); return true; }
                 if (!shMsgEl.classList.contains('hidden')) { shMsgClose(); return true; }
+                if (!document.getElementById('av-view').classList.contains('hidden')) { document.getElementById('av-view').classList.add('hidden'); return true; }
                 if (!document.getElementById('pk-tip').classList.contains('hidden')) { document.getElementById('pk-tip').classList.add('hidden'); return true; }
                 if (!bxViewEl.classList.contains('hidden')) { bxViewClose(); return true; }
                 if (!bxoEl.classList.contains('hidden')) { bxoClose(); return true; }
@@ -16591,6 +16683,121 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     later(ms + 120, () => { busy = false; });
                 }
                 document.querySelectorAll('.brand-icon').forEach((ic) => ic.addEventListener('click', (e) => { e.stopPropagation(); play(ic); }));
+
+                // ----- de letters van de titel: elke letter is een xylofoontoets, en soms doet het hele woord iets geks -----
+                document.querySelectorAll('.brand-title').forEach((ttl) => {
+                    const chars = [...ttl.textContent.trim()];
+                    if (!chars.length) return;
+                    ttl.setAttribute('aria-label', ttl.textContent.trim());
+                    ttl.innerHTML = chars.map((c, i) => `<span class="tl${c === ' ' ? ' sp' : ''}" style="--i:${i}" aria-hidden="true">${c === ' ' ? ' ' : c}</span>`).join('');
+                    ttl.classList.add('tl-split');
+                    const L = [...ttl.querySelectorAll('.tl')];
+                    const real = L.filter((x) => !x.classList.contains('sp'));
+                    let wordBusy = false;
+                    const busyL = new Set();
+                    const go = (el, frames, ms, easing = 'ease-in-out', delay = 0) => el.animate(frames, { duration: ms, easing, delay, fill: 'none' });
+                    const WORD = {
+                        wave: () => {
+                            real.forEach((el, k) => go(el, [{ transform: 'none' }, { transform: 'translateY(-0.45em) scale(1.12)', offset: 0.45 }, { transform: 'translateY(0.05em) scale(1.08, 0.92)', offset: 0.75 }, { transform: 'none' }], 460, 'ease-out', k * 60));
+                            audio.playTitleGag('wave', 0, real.length);
+                            return real.length * 60 + 500;
+                        },
+                        domino: () => {
+                            const D = 90;
+                            real.forEach((el, k) => {
+                                el.style.transformOrigin = '100% 100%';
+                                const a = k * D, end = real.length * D + 550;
+                                const tot = end + 520;
+                                go(el, [{ transform: 'none', offset: 0 }, { transform: 'none', offset: a / tot }, { transform: 'rotate(78deg)', offset: Math.min(0.99, (a + 140) / tot), easing: 'ease-in' },
+                                    { transform: 'rotate(74deg)', offset: Math.min(0.995, (a + 200) / tot) }, { transform: 'rotate(76deg)', offset: end / tot },
+                                    { transform: 'rotate(-14deg)', offset: (end + 220) / tot }, { transform: 'rotate(6deg)', offset: (end + 360) / tot }, { transform: 'none', offset: 1 }], tot, 'linear');
+                            });
+                            audio.playTitleGag('domino', 0, real.length);
+                            const ms = real.length * D + 1100;
+                            setTimeout(() => real.forEach((el) => { el.style.transformOrigin = ''; }), ms);
+                            return ms;
+                        },
+                        scatter: () => {
+                            real.forEach((el) => {
+                                const dx = (Math.random() - 0.5) * 220, dy = 20 + Math.random() * 110, r = (Math.random() - 0.5) * 540;
+                                go(el, [{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) rotate(${r}deg) scale(0.8)`, offset: 0.25, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)' },
+                                    { transform: `translate(${dx * 1.05}px, ${dy + 6}px) rotate(${r}deg) scale(0.8)`, offset: 0.62 }, { transform: 'translate(0, -4px) scale(1.1)', offset: 0.9, easing: 'ease-in' }, { transform: 'none' }], 1400, 'linear');
+                            });
+                            audio.playTitleGag('scatter');
+                            return 1450;
+                        },
+                        jelly: () => {
+                            real.forEach((el, k) => {
+                                const fr = [];
+                                for (let j = 0; j <= 10; j++) { const d = Math.pow(1 - j / 10, 1.2), ph = j * 1.25 + k * 0.5; fr.push({ transform: `scale(${1 + Math.sin(ph) * 0.22 * d}, ${1 - Math.sin(ph) * 0.22 * d}) rotate(${Math.cos(ph) * 7 * d}deg)` }); }
+                                go(el, fr, 1000, 'linear');
+                            });
+                            audio.playTitleGag('jelly');
+                            return 1050;
+                        },
+                        swap: () => {
+                            if (real.length < 3) return 0;
+                            const i = Math.floor(Math.random() * (real.length - 1));
+                            let j = i + 1 + Math.floor(Math.random() * Math.min(3, real.length - 1 - i));
+                            const A = real[i], B = real[j];
+                            const ra = A.getBoundingClientRect(), rb = B.getBoundingClientRect();
+                            const dx = (rb.left + rb.width / 2) - (ra.left + ra.width / 2);
+                            const there = (s2, up) => [{ transform: 'none' }, { transform: `translate(${s2 * dx * 0.5}px, ${up ? -0.55 : 0.55}em) rotate(${s2 * 20}deg)`, offset: 0.12 }, { transform: `translate(${s2 * dx}px, 0)`, offset: 0.24 },
+                                { transform: `translate(${s2 * dx}px, 0) rotate(${s2 * -10}deg)`, offset: 0.42 }, { transform: `translate(${s2 * dx}px, 0) rotate(${s2 * 10}deg)`, offset: 0.5 }, { transform: `translate(${s2 * dx}px, 0)`, offset: 0.66 },
+                                { transform: `translate(${s2 * dx * 0.5}px, ${up ? 0.55 : -0.55}em) rotate(${s2 * -20}deg)`, offset: 0.8 }, { transform: 'none', offset: 0.92 }, { transform: 'none' }];
+                            go(A, there(1, true), 1700, 'ease-in-out');
+                            go(B, there(-1, false), 1700, 'ease-in-out');
+                            audio.playTitleGag('swap');
+                            return 1750;
+                        }
+                    };
+                    const WORD_KEYS = Object.keys(WORD);
+                    let wordBag = [];
+                    const nextWord = () => { if (!wordBag.length) wordBag = WORD_KEYS.slice().sort(() => Math.random() - 0.5); return wordBag.pop(); };
+                    let taps = 0;
+                    function letterHop(el, k) {
+                        busyL.add(el);
+                        go(el, [{ transform: 'none' }, { transform: 'translateY(-0.7em) rotate(360deg) scale(1.2)', offset: 0.45 }, { transform: 'translateY(0) rotate(360deg) scale(1.18, 0.82)', offset: 0.78 }, { transform: 'rotate(360deg)' }], 620, 'ease-out');
+                        audio.playTitleGag('note', k);
+                        setTimeout(() => busyL.delete(el), 640);
+                    }
+                    function letterDrop(el) {
+                        busyL.add(el);
+                        const r = el.getBoundingClientRect();
+                        const down = window.innerHeight - r.top + 40, up = -(r.bottom + 40), rot = (Math.random() < 0.5 ? -1 : 1) * (120 + Math.random() * 160);
+                        go(el, [{ transform: 'none' }, { transform: 'translateY(-0.3em) rotate(-8deg)', offset: 0.1 }, { transform: `translateY(${down}px) rotate(${rot}deg)`, offset: 0.4, easing: 'ease-in' },
+                            { transform: `translateY(${down}px)`, opacity: 0, offset: 0.41 }, { transform: `translateY(${up}px)`, opacity: 0, offset: 0.66 }, { transform: `translateY(${up}px)`, opacity: 1, offset: 0.67 },
+                            { transform: 'translateY(0) scale(1.25, 0.75)', offset: 0.88, easing: 'ease-in' }, { transform: 'none' }], 1700, 'linear');
+                        audio.playTitleGag('drop');
+                        setTimeout(() => busyL.delete(el), 1720);
+                    }
+                    ttl.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        if (wordBusy) return;
+                        audio.unlock();
+                        let el = e.target.closest('.tl');
+                        if (!el || el.classList.contains('sp')) {
+                            // tik naast een letter: neem de dichtstbijzijnde
+                            let best = null, bd = 1e9;
+                            real.forEach((x) => { const r = x.getBoundingClientRect(); const d = Math.abs(e.clientX - (r.left + r.width / 2)); if (d < bd) { bd = d; best = x; } });
+                            el = best;
+                        }
+                        if (!el || busyL.has(el)) return;
+                        taps += 1;
+                        // Eerst een paar losse tonen; daarna af en toe (ongeveer 1 op 3) een grap met het hele woord of een letter die eraf valt
+                        const roll = Math.random();
+                        if (taps > 2 && roll < 0.3 && !busyL.size) {
+                            wordBusy = true;
+                            const ms = WORD[nextWord()]();
+                            buzz(15);
+                            setTimeout(() => { wordBusy = false; }, ms + 80);
+                        } else if (taps > 2 && roll < 0.4) {
+                            letterDrop(el);
+                        } else {
+                            letterHop(el, real.indexOf(el));
+                        }
+                    });
+                });
             })();
 
             document.getElementById('mastery-total').addEventListener('click', (e) => {
@@ -16616,7 +16823,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '55';
+            const APP_VERSION = '56';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;

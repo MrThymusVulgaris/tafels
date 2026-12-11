@@ -4,6 +4,7 @@ Changes to Tafels Oefenen, newest first. The version (`v1.N`) is shown in the ap
 
 ## 2026-12-11
 
+- **v56** – A tidier audio panel in the settings, tap your profile picture to see it big, and the letters of the title now play notes and get up to mischief when you tap them.
 - **v55** – Tap the yellow X logo for a surprise: a handful of silly little animations, each with its own sound.
 - **v54** – In calm mode, upgrades that normally move now show their full colours and glow standing still, so the rainbow buttons show the whole spectrum.
 - **v53** – The table champion celebration is longer and grander and plays only once; afterwards a short explanation shows how you keep earning packs. Only one night market item can be on at a time, and new packs after all the stars take more play.
