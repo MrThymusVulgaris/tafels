@@ -4,6 +4,7 @@ Changes to Tafels Oefenen, newest first. The version (`v1.N`) is shown in the ap
 
 ## 2026-12-11
 
+- **v50** – The app now speaks Dutch, English and German. It follows the language of the device and can be switched in the settings; progress, profiles and cards stay the same in every language. The privacy policy page is now in all three languages too.
 - **v49** – The treasure chest bonus during a round now shows a gift that wiggles and pops open, instead of spinning symbols.
 - **v48** – The app icon now fills the whole square, so phones and stores no longer show white corners around it.
 - **v47** – A short privacy note under "About the app" in the settings, and a separate privacy policy page for the store listing.

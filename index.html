@@ -2497,7 +2497,7 @@
         .ev-tile.lock { border: 1.5px dashed rgba(255, 150, 140, 0.2); box-shadow: none; background: rgba(0, 0, 0, 0.35); color: rgba(255, 150, 140, 0.3); font-size: 1.2rem; font-weight: 900; }
         .ev-tile.on::after { content: '🌙'; position: absolute; right: -4px; top: -6px; font-size: 0.8rem; filter: drop-shadow(0 0 4px rgba(255, 230, 150, 0.9)); }
         .ev-tile.fresh { animation: evNew 1.6s ease-in-out infinite; }
-        .ev-tile.fresh::before { content: 'NIEUW'; position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); padding: 1px 5px; border-radius: 6px; font-size: 0.5rem; font-weight: 900; letter-spacing: 0.06em; color: #422006; background: #fde047; }
+        .ev-tile.fresh::before { content: var(--t-new, 'NIEUW'); position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); padding: 1px 5px; border-radius: 6px; font-size: 0.5rem; font-weight: 900; letter-spacing: 0.06em; color: #422006; background: #fde047; }
         @keyframes evNew { 0%, 100% { box-shadow: 0 0 10px rgba(var(--ev-rgb), 0.35), 0 4px 8px rgba(0, 0, 0, 0.5); } 50% { box-shadow: 0 0 22px rgba(255, 224, 120, 0.95), 0 4px 8px rgba(0, 0, 0, 0.5); } }
         .ev-hint { flex-shrink: 0; position: relative; z-index: 1; text-align: center; font-size: 0.72rem; font-weight: 700; line-height: 1.35; padding: 2px 8px 0; color: rgba(255, 205, 196, 0.62); }
 
@@ -2535,7 +2535,7 @@
         .pp-evening:active { transform: translateY(3px); border-bottom-width: 2px; }
         .pp-evening .pp-m-ico { filter: drop-shadow(0 0 6px rgba(255, 230, 150, 0.7)); }
         .pp-evening .pp-m-txt small { color: #b9a3e6; }
-        .pp-evening.is-new::after { content: 'NIEUW'; position: absolute; right: 10px; top: 8px; padding: 2px 7px; border-radius: 7px; font-size: 0.6rem; font-weight: 900; letter-spacing: 0.06em; color: #422006; background: #fde047; animation: evPulse 0.9s ease-in-out infinite alternate; }
+        .pp-evening.is-new::after { content: var(--t-new, 'NIEUW'); position: absolute; right: 10px; top: 8px; padding: 2px 7px; border-radius: 7px; font-size: 0.6rem; font-weight: 900; letter-spacing: 0.06em; color: #422006; background: #fde047; animation: evPulse 0.9s ease-in-out infinite alternate; }
         .pp-eve { flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; }
         .pp-eve.hidden { display: none; }
         .pp-eve-list { gap: 8px; background: linear-gradient(170deg, rgba(58, 12, 22, 0.86), rgba(14, 4, 7, 0.92)); border-color: rgba(255, 120, 108, 0.32); }
@@ -3815,6 +3815,1742 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         html .splash.sp-skip { animation: spSkip 0.2s ease-out forwards; }
         @keyframes spSkip { to { opacity: 0; } }
 </style>
+    <script>
+    /* ===== Talen: Nederlands, Engels en Duits =====
+       _t('sleutel', { n: 3 }) geeft de tekst in de gekozen taal ({n}, {x}, ... worden ingevuld; een tekst met one/other is
+       enkelvoud/meervoud en kiest op n). _n(getal) en _d(getal, min, max) schrijven getallen zoals de taal dat doet.
+       Nieuwe tekst? Zet hem in alle drie de woordenboeken onder dezelfde sleutel.
+       Sleutels die met h. beginnen zijn teksten uit de vaste HTML: _applyI18n zoekt de Nederlandse tekst op en zet de vertaling neer.
+       Namen en teksten van kaarten, winkelitems en avonditems staan in het Nederlands in de code; en/de vullen ze aan via _loc.
+       De keuze staat in localStorage (tafels_lang_v1); zonder keuze volgt de app de taal van de telefoon (anders Engels). */
+    var I18N_DICT = {
+    nl: {
+        "music.off": "Uit",
+        "days": { one: "{n} dag", other: "{n} dagen" },
+        "vx.correct": "Goede antwoorden",
+        "vx.correctSub": "{a} van {b} goed × 20 XP",
+        "vx.speed": "Snelheidsbonus",
+        "vx.speedSub": "{n}× snel beantwoord · 2,5× XP",
+        "vx.streak": "Reeksbonus",
+        "vx.streakSub": "Beste reeks: {n} op een rij",
+        "vx.chests": { one: "Schatkist", other: "Schatkisten" },
+        "sums": { one: "{n} som", other: "{n} sommen" },
+        "vx.perfect": "Perfecte ronde",
+        "vx.perfectSub": "{a} van {a} goed!",
+        "tableOf": "Tafel van {t}",
+        "vx.newStar": "nieuwe tafelster!",
+        "vx.moreStarsSub": "Je tafels worden steeds sterker",
+        "vx.moreStars": { one: "Nog 1 tafelster", other: "Nog {n} tafelsterren" },
+        "vx.boost": "Boosterbonus",
+        "vx.timeSub": "Ronde in {s} s · {p} op alles",
+        "aria.tables": "Tafels 1 tot en met {n}",
+        "vx.sr": "Ronde klaar. Totaal {x} XP en {s}.",
+        "stars": { one: "{n} ster", other: "{n} sterren" },
+        "vx.record": "Nieuw XP-record",
+        "vx.faster": "Sneller dan vorige keer",
+        "vx.h.perfect": "ONVERSLAANBAAR!",
+        "vx.h.great": "Geweldige ronde!",
+        "vx.h.done": "Ronde voltooid!",
+        "vx.fastPacks": { one: "⚡ Snelle ronde! Pakje openen", other: "⚡ Snelle ronde! {n} pakjes" },
+        "vx.newPacks": { one: "1 nieuw pakje! Openen", other: "{n} nieuwe pakjes! Openen" },
+        "vx.skip": "Tik om over te slaan",
+        "hm.new": "Nieuw",
+        "hm.fast": "Snel & goed",
+        "hm.slow": "Traag",
+        "hm.hard": "Oefenen",
+        "hm.notAsked": "Nog niet gevraagd",
+        "hm.asked": { one: "1× gevraagd", other: "{n}× gevraagd" },
+        "hm.right": "{n} goed",
+        "hm.wrong": "{n} fout",
+        "hm.avg": "gem.",
+        "aria.cell": "{a} keer {b} is {c}",
+        "sum.round": "Ronde:",
+        "sum.record": "Nieuw XP-record!",
+        "sum.faster": "Sneller dan vorige keer!",
+        "sum.level": "Level {n}!",
+        "sum.days": { one: "{n} dag op rij", other: "{n} dagen op rij" },
+        "hm.tip": "Tik op een vakje in de heatmap voor details.",
+        "toast.back": "Druk nogmaals op terug om af te sluiten",
+        "hm.cleared": "Statistieken gewist.",
+        "pf.welcome": "Welkom! Maak je profiel",
+        "pf.who": "Wie speelt er?",
+        "pf.new": "Nieuw profiel",
+        "pf.delQ": "Alles van {name} wissen?",
+        "yesWipe": "Ja, wis",
+        "no": "Nee",
+        "pf.delAria": "Verwijder {name}",
+        "done": "Klaar",
+        "pf.manage": "Profielen beheren",
+        "rar.common": "Gewoon",
+        "rar.rare": "Zeldzaam",
+        "rar.epic": "Episch",
+        "rar.legend": "Legendarisch",
+        "player": "Speler",
+        "start": "Start",
+        "mk.catOwned": "<b>{cat}</b> van jou",
+        "mk.inUse": "In gebruik",
+        "mk.owned": "Van jou",
+        "mk.inUseL": "in gebruik",
+        "mk.ownedL": "van jou",
+        "mk.balance": "Jouw saldo <b>{x}</b>",
+        "mk.toGo": "Nog <b>{x} XP</b> te gaan",
+        "mk.after": "Saldo na aankoop",
+        "mk.need": "Nog {x} XP nodig",
+        "mk.sure": "Zeker weten? Koop voor {x} XP",
+        "mk.buy": "Koop voor {x} XP",
+        "mk.unequip": "Uitdoen",
+        "mk.equip": "Gebruiken",
+        "close": "Sluiten",
+        "chest.title": "Schatkist!",
+        "chest.got": "Schatkist! +{x} XP",
+        "h.schatkist": "Schatkist!",
+        "mk.legendBang": "Legendarisch!",
+        "mk.bought": "Gekocht!",
+        "pp.answered": "Sommen beantwoord",
+        "pp.right": "Goed beantwoord",
+        "pp.stars": "Tafelsterren",
+        "pp.streak": "Beste reeks goed",
+        "pp.best": "Beste ronde (XP)",
+        "pp.fast": "Snelste ronde",
+        "pp.cards": "Kaarten verzameld",
+        "pp.earned": "XP verdiend",
+        "pp.days": { one: "Dag op rij", other: "Dagen op rij" },
+        "ev.boost": "Boost",
+        "ev.penalty": "Straf",
+        "ev.need": "Nog {x} XP",
+        "ev.sure": "Zeker weten?",
+        "ev.buy": "Koop",
+        "notFound": "Nog niet gevonden",
+        "ev.market": "Avondmarkt",
+        "ev.isOn": "Staat aan op je profiel",
+        "ev.full": "Je hebt al {n} items aan",
+        "ev.isOff": "Staat uit",
+        "ev.turnOff": "Zet uit",
+        "ev.turnOn": "Zet aan",
+        "ev.bought": "Gekocht",
+        "ev.sub": "{a}/{b} gevonden · {c}/{d} aan",
+        "ev.mystery": "Geheimzinnige waren",
+        "ev.yours": "Jouw avonditems",
+        "ev.onCount": "{a}/{b} aan",
+        "ev.bonusRow": "Avondbonus",
+        "ev.penaltyRow": "Avondstraf",
+        "bx.saved": "Reeks gered!",
+        "bx.unknown": "Onbekend",
+        "new": "NIEUW",
+        "bx.cards": "Boosterkaarten",
+        "bx.ariaPacks": { one: "Boosterkaarten, 1 pakje om te openen", other: "Boosterkaarten, {n} pakjes om te openen" },
+        "bx.none": "Geen pakjes",
+        "packs": { one: "1 pakje", other: "{n} pakjes" },
+        "bx.endgame": "Volgend pakje: {a} / {b} XP<br>⚡ Snelle ronde (onder {s} s) = ook pakjes",
+        "bx.play": "Speel voor pakjes",
+        "bx.earn": "Verdien een ster",
+        "bx.open": "Pakje openen",
+        "bx.find": "Vind deze kaart in een pakje",
+        "bx.had": "Al eens gevonden, nu niet in bezit",
+        "bx.have": { one: "Je hebt 1 kaart", other: "Je hebt {n} kaarten" },
+        "bx.gotIt": "Begrepen!",
+        "bx.toPack": "Naar mijn pakje",
+        "bx.startNone": "Start zonder kaarten",
+        "bx.startWith": { one: "Start met 1 kaart", other: "Start met {n} kaarten" },
+        "bx.left": { one: "Je hebt nog 1 pakje om te openen", other: "Je hebt nog {n} pakjes om te openen" },
+        "bx.pack": "Boosterpakje",
+        "bx.tapPack": "Tik op het pakje om het te openen",
+        "bx.yourCards": "Je kaarten!",
+        "bx.flip": "Tik op de kaart om hem om te draaien ({i}/3)",
+        "bx.newCard": "Nieuwe kaart! {r}. Tik om verder te gaan",
+        "bx.nextCard": "{r}! Tik om verder te gaan",
+        "bx.newCards": "Nieuwe kaarten!",
+        "bx.ready": "Ze staan klaar in je verzameling",
+        "bx.again": "Nog een pakje ({n})",
+        "bn.more": "+{n} meer",
+        "bn.unlocked": "Gefeliciteerd! Je hebt 3 sterren in de tafel van {t} behaald. Je kunt nu een bonusronde starten.",
+        "erase": "Wissen",
+        "confirm": "Bevestigen",
+        "bn.s1": "Lekker bezig!",
+        "bn.s2": "Het gaat hard!",
+        "bn.s3": "Bijna daar!",
+        "bn.s4": "Alles geven!",
+        "bn.stop": "Stop?",
+        "bn.best": "JE BESTE BONUSRONDE TOT NU TOE!",
+        "bn.zero": "Dat was een lastige! Blijf oefenen, dan lukt het straks wel.",
+        "bn.kicker": "Bonusronde · tafel van {t}",
+        "bn.h1": "Razendsnel!",
+        "bn.h2": "Geweldig gedaan!",
+        "bn.h3": "Goed gedaan!",
+        "bn.h0": "Bonusronde voorbij",
+        "bn.faster": "Tik op het scherm om te versnellen",
+        "ch.claimed": "Kampioensbonus opgehaald",
+        "ch.claim": "Pak je bonus (+{x} XP)",
+        "ch.msg": "Alle {n} tafels op 3 sterren: {m} van de {m}! Jij kent de tafels van 1 tot en met {n} door en door. Hartelijk gefeliciteerd!",
+        "ch.tip": "Dit scherm vind je altijd terug door op je 🏆 {m}/{m} te tikken.",
+        "st.rangeWho": "Tot welke tafel oefent {name}?",
+        "st.rangeYou": "Tot welke tafel oefen je?",
+        "st.rangeNote": "Je sterren, pakjes en bonusrondes blijven bewaard. Elke ster levert maar één keer iets op.",
+        "st.lockLeft": { one: "Wisselen kan weer over ongeveer 1 uur.", other: "Wisselen kan weer over ongeveer {n} uur." },
+        "st.wait": "Daarna kun je {n} uur niet wisselen.",
+        "st.to10": "Tot en met 10 oefenen? De tafels van 11 en 12 en alle sommen met 11 of 12 verdwijnen dan uit de vragen, de tafelknoppen en de heatmap. Je sterren, pakjes en bonusrondes blijven bewaard; elke ster levert maar één keer iets op. {wait}",
+        "st.to12": "Tot en met 12 oefenen? De tafels van 11 en 12 en alle sommen met 11 of 12 komen erbij, dus je sterren staan misschien tijdelijk lager. Je pakjes en bonusrondes blijven bewaard; elke ster levert maar één keer iets op. {wait}",
+        "h.instellingen": "Instellingen",
+        "h.tafels_oefenen": "Tafels Oefenen",
+        "h.wie_speelt_er": "Wie speelt er?",
+        "h.hoe_heet_je": "Hoe heet je?",
+        "h.naam": "Naam",
+        "h.kies_je_held": "Kies je held",
+        "h.terug": "Terug",
+        "h.maak_profiel": "Maak profiel",
+        "h.profielen_beheren": "✏️ Profielen beheren",
+        "h.geheim_bonusscherm": "🏆 Geheim bonusscherm 🏆",
+        "h.tafelkampioen": "TAFELKAMPIOEN!",
+        "h.alle_12_tafels_op_3_sterren_36_van_d": "Alle 12 tafels op 3 sterren: 36 van de 36! Jij kent de tafels van 1 tot en met 12 door en door. Hartelijk gefeliciteerd!",
+        "h.pak_je_bonus_5_000_xp": "🎁 Pak je bonus (+5.000 XP)",
+        "h.nog_een_keer": "✨ Nog een keer",
+        "h.dit_scherm_vind_je_altijd_terug_door": "Dit scherm vind je altijd terug door op je 🏆 36/36 te tikken.",
+        "h.terug2": "← Terug",
+        "h.boosters": "📦 Boosters",
+        "h.geen_pakjes": "Geen pakjes",
+        "h.pakje_openen": "Pakje openen",
+        "h.verzameling": "📚 Verzameling",
+        "h.instellingen2": "⚙️ Instellingen",
+        "h.audio": "🔊 Audio",
+        "h.effecten": "Effecten",
+        "h.volume_geluidseffecten": "Volume geluidseffecten",
+        "h.menu": "Menu",
+        "h.volume_menumuziek": "Volume menumuziek",
+        "h.muziek": "Muziek",
+        "h.volume_muziek_tijdens_een_ronde": "Volume muziek tijdens een ronde",
+        "h.effecten2": "✨ Effecten",
+        "h.rustige_modus": "🌿 Rustige modus",
+        "h.alles_hieronder_uit": "Alles hieronder uit",
+        "h.rustige_modus2": "Rustige modus",
+        "h.deeltjes_en_vuurwerk": "Deeltjes en vuurwerk",
+        "h.confetti_munten_edelstenen_vuur": "Confetti, munten, edelstenen, vuur",
+        "h.flitsen_schudden_en_trillen": "Flitsen, schudden en trillen",
+        "h.schermflits_schudden_telefoon_trilt": "Schermflits, schudden, telefoon trilt",
+        "h.bewegende_animaties": "Bewegende animaties",
+        "h.pulserende_knoppen_sterren_randen_na": "Pulserende knoppen, sterren, randen, namen",
+        "h.taal": "🌐 Taal",
+        "h.tafels": "🔢 Tafels",
+        "h.tot_en_met_10": "Tot en met 10",
+        "h.tot_en_met_12": "Tot en met 12",
+        "h.ja_wissel": "Ja, wissel",
+        "h.nee": "Nee",
+        "h.i_over_de_app": "ℹ️ Over de app",
+        "h.versie_van_de_app": "Versie van de app",
+        "h.privacy": "🔒 Privacy",
+        "h.deze_app_verzamelt_geen_gegevens_nam": "Deze app verzamelt geen gegevens. Namen, voortgang en instellingen blijven alleen op dit toestel. Er zijn geen advertenties, geen accounts en niets wordt naar internet gestuurd.",
+        "h.mijn_profiel": "👤 Mijn profiel",
+        "h.statistieken": "📊 Statistieken",
+        "h.naar_de_puntenwinkel": "Naar de puntenwinkel",
+        "h.koop_upgrades": "Koop upgrades",
+        "h.xp_die_je_kunt_besteden": "XP die je kunt besteden",
+        "h.naar_de_avondmarkt": "Naar de avondmarkt",
+        "h.geheimzinnige_waren": "Geheimzinnige waren",
+        "h.andere_speler_kiezen": "Andere speler kiezen",
+        "h.puntenwinkel": "Puntenwinkel",
+        "h.soorten_upgrades": "Soorten upgrades",
+        "h.helden": "Helden",
+        "h.van_jou": "van jou",
+        "h.je_level_blijft_altijd_staan_alleen": "Je level blijft altijd staan. Alleen je te besteden XP gaat eraf.",
+        "h.avondmarkt": "Avondmarkt",
+        "h.nieuwe_waren_over": "Nieuwe waren over",
+        "h.vanavond_te_koop": "Vanavond te koop",
+        "h.jouw_verzameling": "Jouw verzameling",
+        "h.elk_item_geeft_een_boost_en_een_stra": "Elk item geeft een boost én een straf. Op je profiel zet je er maximaal 3 tegelijk aan.",
+        "h.de_avondmarkt": "De avondmarkt",
+        "h.hier_verkopen_schimmige_kooplieden_b": "Hier verkopen schimmige kooplieden bijzondere spullen. Elk item geeft je een boost, maar vraagt er ook iets voor terug.",
+        "h.elke_dag_liggen_er_3_nieuwe_items_ze": "Elke dag liggen er 3 nieuwe items. Ze zijn duur en blijven van jou. Zet ze op je profiel aan of uit, maximaal 3 tegelijk.",
+        "h.naar_binnen": "Naar binnen",
+        "h.boosterkaarten": "Boosterkaarten",
+        "h.overzicht_bekijken": "Overzicht bekijken",
+        "h.overzicht": "Overzicht",
+        "h.volledig_scherm": "Volledig scherm",
+        "h.mijn_profiel2": "Mijn profiel",
+        "h.speler": "Speler",
+        "h.hoe_wil_je_antwoorden": "Hoe wil je antwoorden?",
+        "h.invoermethode": "Invoermethode",
+        "h.meerkeuze": "Meerkeuze",
+        "h.cijfers": "Cijfers",
+        "h.kies_je_tafels": "Kies je tafels",
+        "h.alles": "Alles",
+        "h.niets": "Niets",
+        "h.tafels_1_tot_en_met_12": "Tafels 1 tot en met 12",
+        "h.kies_minimaal_1_tafel_om_de_ronde_te": "Kies minimaal 1 tafel om de ronde te starten.",
+        "h.bonusronde_starten": "Bonusronde starten",
+        "h.bonusronde": "Bonusronde",
+        "h.tafel_van_7": "Tafel van 7",
+        "h.slimme_ronde_oefen_je_zwakke_plekken": "Slimme ronde: oefen je zwakke plekken",
+        "h.slimme_ronde": "Slimme ronde",
+        "h.start": "Start",
+        "h.installeer_app": "Installeer app",
+        "h.ronde_afbreken": "Ronde afbreken",
+        "h.terug_naar_startscherm": "Terug naar startscherm",
+        "h.ervaringsbalk": "Ervaringsbalk",
+        "h.ingezette_kaarten": "Ingezette kaarten",
+        "h.actieve_avonditems": "Actieve avonditems",
+        "h.5_op_een_rij": "🔥 5 OP EEN RIJ!",
+        "h.goed": "Goed!",
+        "h.wissen": "Wissen",
+        "h.bevestigen": "Bevestigen",
+        "h.rondeoverzicht": "Rondeoverzicht",
+        "h.ronde_voltooid": "Ronde voltooid!",
+        "h.sterren_voor_deze_ronde": "Sterren voor deze ronde",
+        "h.tik_om_over_te_slaan": "Tik om over te slaan",
+        "h.home": "Home",
+        "h.statistieken2": "Statistieken",
+        "h.bonusronde_stoppen": "Bonusronde stoppen",
+        "h.sec": "sec",
+        "h.aantal_goed": "Aantal goed",
+        "h.probeer_zoveel_mogelijk_sommen_op_te": "Probeer zoveel mogelijk sommen op te lossen in 1 minuut. Zet 'm op!",
+        "h.start2": "Start!",
+        "h.pauze": "Pauze",
+        "h.de_tijd_staat_stil_klaar_om_verder_t": "De tijd staat stil. Klaar om verder te gaan?",
+        "h.verder": "Verder",
+        "h.tijd": "TIJD!",
+        "h.bonusronde_klaar": "Bonusronde klaar",
+        "h.bonusronde_tafel_van_7": "Bonusronde · tafel van 7",
+        "h.tijd_is_om": "Tijd is om!",
+        "h.sommen_goed": "sommen goed",
+        "h.250_xp": "× 250 XP =",
+        "h.tik_op_het_scherm_om_te_versnellen": "Tik op het scherm om te versnellen",
+        "h.score": "Score",
+        "h.totale_tijd": "Totale tijd",
+        "h.fout_beantwoord_in_deze_ronde": "Fout beantwoord in deze ronde:",
+        "h.1212_heatmap": "12×12 Heatmap",
+        "h.wis_statistieken": "Wis statistieken",
+        "h.alle_statistieken_wissen": "Alle statistieken wissen?",
+        "h.ja_wis": "Ja, wis",
+        "h.nieuw": "Nieuw",
+        "h.snel_goed": "Snel & goed",
+        "h.traag": "Traag",
+        "h.oefenen": "Oefenen",
+        "h.tik_op_een_vakje_in_de_heatmap_voor": "Tik op een vakje in de heatmap voor details.",
+        "h.home2": "🏠 Home",
+        "h.zelfde_ronde_nogmaals": "↻ Zelfde ronde nogmaals",
+        "h.boosterkaarten_inzetten": "Boosterkaarten inzetten",
+        "h.kaarten_inzetten": "📦 Kaarten inzetten?",
+        "h.annuleren": "Annuleren",
+        "h.kies_maximaal_3_kaarten_voor_deze_ro": "Kies maximaal 3 kaarten voor deze ronde. Ingezette kaarten zijn op zodra je de ronde afmaakt.",
+        "h.start_zonder_kaarten": "Start zonder kaarten",
+        "h.uitleg_boosterpakjes": "Uitleg boosterpakjes",
+        "h.je_eerste_boosterpakje": "Je eerste boosterpakje!",
+        "h.voor_elke_tafelster_die_je_verdient": "Voor elke tafelster die je verdient krijg je een pakje met 3 kaarten.",
+        "h.zet_voor_een_ronde_maximaal_3_kaarte": "Zet vóór een ronde maximaal 3 kaarten in voor extra XP en bonussen.",
+        "h.een_ingezette_kaart_is_op_na_een_vol": "Een ingezette kaart is op na een voltooide ronde. Zeldzamere kaarten geven grotere bonussen.",
+        "h.welke_kaarten_je_krijgt_ligt_niet_va": "Welke kaarten je krijgt, ligt niet vast. Zeldzame kaarten zijn lastiger te vinden.",
+        "h.naar_mijn_pakje": "Naar mijn pakje",
+        "h.bonusronde_beschikbaar": "Bonusronde beschikbaar",
+        "h.bonusronde2": "Bonusronde!",
+        "h.later": "Later",
+        "h.avondmarkt_geopend": "Avondmarkt geopend",
+        "h.de_avondmarkt_is_open": "De avondmarkt is open",
+        "h.op_level_20_verschijnt_er_s_avonds_e": "Op level 20 verschijnt er 's avonds een geheimzinnige markt. Kooplieden verkopen er bijzondere items, met een boost én een prijs.",
+        "h.kaart_bekijken": "Kaart bekijken",
+        "h.sluiten": "Sluiten",
+        "h.boosterpakje_openen": "Boosterpakje openen",
+        "h.overslaan": "Overslaan",
+        "h.boosterpakje": "Boosterpakje",
+        "h.tik_op_het_pakje_om_het_te_openen": "Tik op het pakje om het te openen",
+        "h.nog_een_pakje": "Nog een pakje",
+        "h.klaar": "Klaar",
+        "app.title": "Tafels Oefenen"
+    },
+    en: {
+        "app.title": "Times Tables",
+        "music.off": "Off",
+        "days": { one: "{n} day", other: "{n} days" },
+        "vx.correct": "Correct answers",
+        "vx.correctSub": "{a} of {b} correct × 20 XP",
+        "vx.speed": "Speed bonus",
+        "vx.speedSub": "{n}× answered fast · 2.5× XP",
+        "vx.streak": "Streak bonus",
+        "vx.streakSub": "Best streak: {n} in a row",
+        "vx.chests": { one: "Treasure chest", other: "Treasure chests" },
+        "sums": { one: "{n} sum", other: "{n} sums" },
+        "vx.perfect": "Perfect round",
+        "vx.perfectSub": "{a} of {a} correct!",
+        "tableOf": "{t} times table",
+        "vx.newStar": "new table star!",
+        "vx.moreStarsSub": "Your tables keep getting stronger",
+        "vx.moreStars": { one: "1 more table star", other: "{n} more table stars" },
+        "vx.boost": "Booster bonus",
+        "vx.timeSub": "Round in {s} s · {p} on everything",
+        "aria.tables": "Tables 1 to {n}",
+        "vx.sr": "Round complete. Total {x} XP and {s}.",
+        "stars": { one: "{n} star", other: "{n} stars" },
+        "vx.record": "New XP record",
+        "vx.faster": "Faster than last time",
+        "vx.h.perfect": "UNBEATABLE!",
+        "vx.h.great": "Amazing round!",
+        "vx.h.done": "Round complete!",
+        "vx.fastPacks": { one: "⚡ Fast round! Open pack", other: "⚡ Fast round! {n} packs" },
+        "vx.newPacks": { one: "1 new pack! Open", other: "{n} new packs! Open" },
+        "vx.skip": "Tap to skip",
+        "hm.new": "New",
+        "hm.fast": "Fast & right",
+        "hm.slow": "Slow",
+        "hm.hard": "Practise",
+        "hm.notAsked": "Not asked yet",
+        "hm.asked": { one: "Asked 1×", other: "Asked {n}×" },
+        "hm.right": "{n} right",
+        "hm.wrong": "{n} wrong",
+        "hm.avg": "avg.",
+        "aria.cell": "{a} times {b} is {c}",
+        "sum.round": "Round:",
+        "sum.record": "New XP record!",
+        "sum.faster": "Faster than last time!",
+        "sum.level": "Level {n}!",
+        "sum.days": { one: "{n} day in a row", other: "{n} days in a row" },
+        "hm.tip": "Tap a square in the heatmap for details.",
+        "toast.back": "Press back again to exit",
+        "hm.cleared": "Statistics cleared.",
+        "pf.welcome": "Welcome! Create your profile",
+        "pf.who": "Who's playing?",
+        "pf.new": "New profile",
+        "pf.delQ": "Delete everything of {name}?",
+        "yesWipe": "Yes, delete",
+        "no": "No",
+        "pf.delAria": "Delete {name}",
+        "done": "Done",
+        "pf.manage": "Manage profiles",
+        "rar.common": "Common",
+        "rar.rare": "Rare",
+        "rar.epic": "Epic",
+        "rar.legend": "Legendary",
+        "player": "Player",
+        "start": "Start",
+        "mk.catOwned": "<b>{cat}</b> collected",
+        "mk.inUse": "In use",
+        "mk.owned": "Yours",
+        "mk.inUseL": "in use",
+        "mk.ownedL": "yours",
+        "mk.balance": "Your balance <b>{x}</b>",
+        "mk.toGo": "<b>{x} XP</b> to go",
+        "mk.after": "Balance after buying",
+        "mk.need": "{x} more XP needed",
+        "mk.sure": "Sure? Buy for {x} XP",
+        "mk.buy": "Buy for {x} XP",
+        "mk.unequip": "Take off",
+        "mk.equip": "Use",
+        "close": "Close",
+        "chest.title": "Treasure chest!",
+        "chest.got": "Treasure chest! +{x} XP",
+        "h.schatkist": "Treasure chest!",
+        "mk.legendBang": "Legendary!",
+        "mk.bought": "Bought!",
+        "pp.answered": "Sums answered",
+        "pp.right": "Answered correctly",
+        "pp.stars": "Table stars",
+        "pp.streak": "Best streak",
+        "pp.best": "Best round (XP)",
+        "pp.fast": "Fastest round",
+        "pp.cards": "Cards collected",
+        "pp.earned": "XP earned",
+        "pp.days": { one: "Day in a row", other: "Days in a row" },
+        "ev.boost": "Boost",
+        "ev.penalty": "Penalty",
+        "ev.need": "{x} XP to go",
+        "ev.sure": "Sure?",
+        "ev.buy": "Buy",
+        "notFound": "Not found yet",
+        "ev.market": "Night market",
+        "ev.isOn": "On for your profile",
+        "ev.full": "You already have {n} items on",
+        "ev.isOff": "Off",
+        "ev.turnOff": "Turn off",
+        "ev.turnOn": "Turn on",
+        "ev.bought": "Bought",
+        "ev.sub": "{a}/{b} found · {c}/{d} on",
+        "ev.mystery": "Mysterious wares",
+        "ev.yours": "Your night items",
+        "ev.onCount": "{a}/{b} on",
+        "ev.bonusRow": "Night bonus",
+        "ev.penaltyRow": "Night penalty",
+        "bx.saved": "Streak saved!",
+        "bx.unknown": "Unknown",
+        "new": "NEW",
+        "bx.cards": "Booster cards",
+        "bx.ariaPacks": { one: "Booster cards, 1 pack to open", other: "Booster cards, {n} packs to open" },
+        "bx.none": "No packs",
+        "packs": { one: "1 pack", other: "{n} packs" },
+        "bx.endgame": "Next pack: {a} / {b} XP<br>⚡ Fast round (under {s} s) = packs too",
+        "bx.play": "Play for packs",
+        "bx.earn": "Earn a star",
+        "bx.open": "Open pack",
+        "bx.find": "Find this card in a pack",
+        "bx.had": "Found before, not in your hand now",
+        "bx.have": { one: "You have 1 card", other: "You have {n} cards" },
+        "bx.gotIt": "Got it!",
+        "bx.toPack": "To my pack",
+        "bx.startNone": "Start without cards",
+        "bx.startWith": { one: "Start with 1 card", other: "Start with {n} cards" },
+        "bx.left": { one: "You still have 1 pack to open", other: "You still have {n} packs to open" },
+        "bx.pack": "Booster pack",
+        "bx.tapPack": "Tap the pack to open it",
+        "bx.yourCards": "Your cards!",
+        "bx.flip": "Tap the card to flip it ({i}/3)",
+        "bx.newCard": "New card! {r}. Tap to continue",
+        "bx.nextCard": "{r}! Tap to continue",
+        "bx.newCards": "New cards!",
+        "bx.ready": "They are waiting in your collection",
+        "bx.again": "Another pack ({n})",
+        "bn.more": "+{n} more",
+        "bn.unlocked": "Well done! You got 3 stars in the {t} times table. You can now start a bonus round.",
+        "erase": "Delete",
+        "confirm": "Confirm",
+        "bn.s1": "Nice going!",
+        "bn.s2": "You're flying!",
+        "bn.s3": "Almost there!",
+        "bn.s4": "Give it all!",
+        "bn.stop": "Stop?",
+        "bn.best": "YOUR BEST BONUS ROUND SO FAR!",
+        "bn.zero": "That was a tough one! Keep practising and you'll get it soon.",
+        "bn.kicker": "Bonus round · {t} times table",
+        "bn.h1": "Lightning fast!",
+        "bn.h2": "Brilliant!",
+        "bn.h3": "Well done!",
+        "bn.h0": "Bonus round over",
+        "bn.faster": "Tap the screen to speed up",
+        "ch.claimed": "Champion bonus collected",
+        "ch.claim": "Grab your bonus (+{x} XP)",
+        "ch.msg": "All {n} tables at 3 stars: {m} out of {m}! You know your tables from 1 to {n} inside out. Congratulations!",
+        "ch.tip": "You can always come back to this screen by tapping your 🏆 {m}/{m}.",
+        "st.rangeWho": "Up to which table does {name} practise?",
+        "st.rangeYou": "Up to which table do you practise?",
+        "st.rangeNote": "Your stars, packs and bonus rounds are kept. Each star only gives a reward once.",
+        "st.lockLeft": { one: "You can switch again in about 1 hour.", other: "You can switch again in about {n} hours." },
+        "st.wait": "After that you can't switch for {n} hours.",
+        "st.to10": "Practise up to 10? The 11 and 12 times tables and all sums with 11 or 12 then disappear from the questions, the table buttons and the heatmap. Your stars, packs and bonus rounds are kept; each star only gives a reward once. {wait}",
+        "st.to12": "Practise up to 12? The 11 and 12 times tables and all sums with 11 or 12 are added, so your stars may be lower for a while. Your packs and bonus rounds are kept; each star only gives a reward once. {wait}",
+        "h.instellingen": "Settings",
+        "h.tafels_oefenen": "Times Tables",
+        "h.wie_speelt_er": "Who's playing?",
+        "h.hoe_heet_je": "What's your name?",
+        "h.naam": "Name",
+        "h.kies_je_held": "Pick your hero",
+        "h.terug": "Back",
+        "h.maak_profiel": "Create profile",
+        "h.profielen_beheren": "✏️ Manage profiles",
+        "h.geheim_bonusscherm": "🏆 Secret bonus screen 🏆",
+        "h.tafelkampioen": "TIMES TABLE CHAMPION!",
+        "h.alle_12_tafels_op_3_sterren_36_van_d": "All 12 tables at 3 stars: 36 out of 36! You know your tables from 1 to 12 inside out. Congratulations!",
+        "h.pak_je_bonus_5_000_xp": "🎁 Grab your bonus (+5,000 XP)",
+        "h.nog_een_keer": "✨ Once more",
+        "h.dit_scherm_vind_je_altijd_terug_door": "You can always come back to this screen by tapping your 🏆 36/36.",
+        "h.terug2": "← Back",
+        "h.boosters": "📦 Boosters",
+        "h.geen_pakjes": "No packs",
+        "h.pakje_openen": "Open pack",
+        "h.verzameling": "📚 Collection",
+        "h.instellingen2": "⚙️ Settings",
+        "h.audio": "🔊 Audio",
+        "h.effecten": "Effects",
+        "h.volume_geluidseffecten": "Sound effects volume",
+        "h.menu": "Menu",
+        "h.volume_menumuziek": "Menu music volume",
+        "h.muziek": "Music",
+        "h.volume_muziek_tijdens_een_ronde": "Music volume during a round",
+        "h.effecten2": "✨ Effects",
+        "h.rustige_modus": "🌿 Calm mode",
+        "h.alles_hieronder_uit": "Everything below off",
+        "h.rustige_modus2": "Calm mode",
+        "h.deeltjes_en_vuurwerk": "Particles and fireworks",
+        "h.confetti_munten_edelstenen_vuur": "Confetti, coins, gems, fire",
+        "h.flitsen_schudden_en_trillen": "Flashes, shaking and vibration",
+        "h.schermflits_schudden_telefoon_trilt": "Screen flash, shaking, phone vibrates",
+        "h.bewegende_animaties": "Moving animations",
+        "h.pulserende_knoppen_sterren_randen_na": "Pulsing buttons, stars, frames, names",
+        "h.taal": "🌐 Language",
+        "h.tafels": "🔢 Tables",
+        "h.tot_en_met_10": "Up to 10",
+        "h.tot_en_met_12": "Up to 12",
+        "h.ja_wissel": "Yes, switch",
+        "h.nee": "No",
+        "h.i_over_de_app": "ℹ️ About the app",
+        "h.versie_van_de_app": "App version",
+        "h.mijn_profiel": "👤 My profile",
+        "h.statistieken": "📊 Statistics",
+        "h.naar_de_puntenwinkel": "To the points shop",
+        "h.koop_upgrades": "Buy upgrades",
+        "h.xp_die_je_kunt_besteden": "XP you can spend",
+        "h.naar_de_avondmarkt": "To the night market",
+        "h.geheimzinnige_waren": "Mysterious wares",
+        "h.andere_speler_kiezen": "Choose another player",
+        "h.puntenwinkel": "Points shop",
+        "h.soorten_upgrades": "Kinds of upgrades",
+        "h.helden": "Heroes",
+        "h.van_jou": "collected",
+        "h.je_level_blijft_altijd_staan_alleen": "Your level always stays. Only your spendable XP goes down.",
+        "h.avondmarkt": "Night market",
+        "h.nieuwe_waren_over": "New wares in",
+        "h.vanavond_te_koop": "For sale tonight",
+        "h.jouw_verzameling": "Your collection",
+        "h.elk_item_geeft_een_boost_en_een_stra": "Every item gives a boost and a penalty. On your profile you can turn on up to 3 at a time.",
+        "h.de_avondmarkt": "The night market",
+        "h.hier_verkopen_schimmige_kooplieden_b": "Shadowy traders sell special things here. Every item gives you a boost, but asks for something in return.",
+        "h.elke_dag_liggen_er_3_nieuwe_items_ze": "Every day there are 3 new items. They are expensive and stay yours. Turn them on or off on your profile, up to 3 at a time.",
+        "h.naar_binnen": "Step inside",
+        "h.boosterkaarten": "Booster cards",
+        "h.overzicht_bekijken": "View overview",
+        "h.overzicht": "Overview",
+        "h.volledig_scherm": "Full screen",
+        "h.mijn_profiel2": "My profile",
+        "h.speler": "Player",
+        "h.hoe_wil_je_antwoorden": "How do you want to answer?",
+        "h.invoermethode": "Input method",
+        "h.meerkeuze": "Multiple choice",
+        "h.cijfers": "Numbers",
+        "h.kies_je_tafels": "Pick your tables",
+        "h.alles": "All",
+        "h.niets": "None",
+        "h.tafels_1_tot_en_met_12": "Tables 1 to 12",
+        "h.kies_minimaal_1_tafel_om_de_ronde_te": "Pick at least 1 table to start the round.",
+        "h.bonusronde_starten": "Start bonus round",
+        "h.bonusronde": "Bonus round",
+        "h.tafel_van_7": "7 times table",
+        "h.slimme_ronde_oefen_je_zwakke_plekken": "Smart round: practise your weak spots",
+        "h.slimme_ronde": "Smart round",
+        "h.start": "Start",
+        "h.installeer_app": "Install app",
+        "h.ronde_afbreken": "Stop round",
+        "h.terug_naar_startscherm": "Back to start screen",
+        "h.ervaringsbalk": "Experience bar",
+        "h.ingezette_kaarten": "Cards in play",
+        "h.actieve_avonditems": "Active night items",
+        "h.5_op_een_rij": "🔥 5 IN A ROW!",
+        "h.goed": "Correct!",
+        "h.wissen": "Delete",
+        "h.bevestigen": "Confirm",
+        "h.rondeoverzicht": "Round summary",
+        "h.ronde_voltooid": "Round complete!",
+        "h.sterren_voor_deze_ronde": "Stars for this round",
+        "h.tik_om_over_te_slaan": "Tap to skip",
+        "h.home": "Home",
+        "h.statistieken2": "Statistics",
+        "h.bonusronde_stoppen": "Stop bonus round",
+        "h.sec": "sec",
+        "h.aantal_goed": "Number correct",
+        "h.probeer_zoveel_mogelijk_sommen_op_te": "Try to solve as many sums as you can in 1 minute. Go for it!",
+        "h.start2": "Start!",
+        "h.pauze": "Pause",
+        "h.de_tijd_staat_stil_klaar_om_verder_t": "Time stands still. Ready to go on?",
+        "h.verder": "Continue",
+        "h.tijd": "TIME!",
+        "h.bonusronde_klaar": "Bonus round finished",
+        "h.bonusronde_tafel_van_7": "Bonus round · 7 times table",
+        "h.tijd_is_om": "Time's up!",
+        "h.sommen_goed": "sums right",
+        "h.250_xp": "× 250 XP =",
+        "h.tik_op_het_scherm_om_te_versnellen": "Tap the screen to speed up",
+        "h.score": "Score",
+        "h.totale_tijd": "Total time",
+        "h.fout_beantwoord_in_deze_ronde": "Answered wrong this round:",
+        "h.1212_heatmap": "12×12 Heatmap",
+        "h.wis_statistieken": "Clear statistics",
+        "h.alle_statistieken_wissen": "Clear all statistics?",
+        "h.ja_wis": "Yes, clear",
+        "h.nieuw": "New",
+        "h.snel_goed": "Fast & right",
+        "h.traag": "Slow",
+        "h.oefenen": "Practise",
+        "h.tik_op_een_vakje_in_de_heatmap_voor": "Tap a square in the heatmap for details.",
+        "h.home2": "🏠 Home",
+        "h.zelfde_ronde_nogmaals": "↻ Same round again",
+        "h.boosterkaarten_inzetten": "Play booster cards",
+        "h.kaarten_inzetten": "📦 Play cards?",
+        "h.annuleren": "Cancel",
+        "h.kies_maximaal_3_kaarten_voor_deze_ro": "Pick up to 3 cards for this round. Cards you play are used up once you finish the round.",
+        "h.start_zonder_kaarten": "Start without cards",
+        "h.uitleg_boosterpakjes": "About booster packs",
+        "h.je_eerste_boosterpakje": "Your first booster pack!",
+        "h.voor_elke_tafelster_die_je_verdient": "For every table star you earn, you get a pack with 3 cards.",
+        "h.zet_voor_een_ronde_maximaal_3_kaarte": "Before a round, play up to 3 cards for extra XP and bonuses.",
+        "h.een_ingezette_kaart_is_op_na_een_vol": "A card you play is used up after a finished round. Rarer cards give bigger bonuses.",
+        "h.welke_kaarten_je_krijgt_ligt_niet_va": "Which cards you get isn't fixed. Rare cards are harder to find.",
+        "h.naar_mijn_pakje": "To my pack",
+        "h.bonusronde_beschikbaar": "Bonus round available",
+        "h.bonusronde2": "Bonus round!",
+        "h.later": "Later",
+        "h.avondmarkt_geopend": "Night market opened",
+        "h.de_avondmarkt_is_open": "The night market is open",
+        "h.op_level_20_verschijnt_er_s_avonds_e": "At level 20 a mysterious market appears at night. Traders sell special items there, with a boost and a price.",
+        "h.kaart_bekijken": "View card",
+        "h.sluiten": "Close",
+        "h.boosterpakje_openen": "Open booster pack",
+        "h.overslaan": "Skip",
+        "h.boosterpakje": "Booster pack",
+        "h.tik_op_het_pakje_om_het_te_openen": "Tap the pack to open it",
+        "h.nog_een_pakje": "Another pack",
+        "h.deze_app_verzamelt_geen_gegevens_nam": "This app collects no data. Names, progress and settings stay on this device only. There are no ads, no accounts and nothing is sent to the internet.",
+        "h.privacy": "🔒 Privacy",
+        "h.klaar": "Done",
+        "diff.known.name": "Old friends",
+        "diff.known.text": "you already know by heart",
+        "diff.hard.name": "Tricky sums",
+        "diff.hard.text": "that were hard before",
+        "diff.boss.name": "Boss beaten",
+        "diff.boss.text": "you often got wrong",
+        "ctype.xp": "XP boost",
+        "ctype.speed": "Speed",
+        "ctype.hard": "Hard sums",
+        "ctype.streak": "Streak",
+        "ctype.hot": "Streak",
+        "ctype.warm": "Start",
+        "ctype.sprint": "Final sprint",
+        "ctype.mile": "Milestone",
+        "ctype.last": "Finale",
+        "ctype.chain": "Combo",
+        "ctype.chest": "Treasure",
+        "ctype.boss": "Boss",
+        "ctype.comeback": "Comeback",
+        "ctype.shield": "Protection",
+        "ctype.star": "Table star",
+        "ctype.perfect": "Perfect round",
+        "ctype.time": "Time",
+        "ctype.total": "Closer",
+        "ctype.team": "Combo",
+        "ctype.rainbow": "Combo",
+        "ctype.fasthard": "Combo",
+        "ctype.perftime": "Combo",
+        "time.0": "Lightning fast",
+        "time.1": "Comet speed",
+        "time.2": "Light speed",
+        "time.3": "Turbo mode",
+        "time.4": "Smooth ride",
+        "time.5": "Sprinter",
+        "time.6": "Keeps going",
+        "card.xp10.name": "Stardust",
+        "card.xp10.text": "+15% XP on every correct answer",
+        "card.speed50.name": "Quick fingers",
+        "card.speed50.text": "Speed bonus +100%",
+        "card.hard50.name": "Spicy bite",
+        "card.hard50.text": "+75% XP on hard sums",
+        "card.streak100.name": "Little spark",
+        "card.streak100.text": "Streak bonus +150%",
+        "card.warm5.name": "Flying start",
+        "card.warm5.text": "First 8 correct answers: double XP",
+        "card.sprint50.name": "Final sprint",
+        "card.sprint50.text": "Questions 16 to 20: +75% XP",
+        "card.mile.name": "Milestone",
+        "card.mile.text": "Every 5th correct answer: +40 XP",
+        "card.last.name": "Final punch",
+        "card.last.text": "Last question right: +100 XP",
+        "card.xp25.name": "Star shower",
+        "card.xp25.text": "+35% XP on every correct answer",
+        "card.speed100.name": "Turbo fingers",
+        "card.speed100.text": "Speed bonus +200%",
+        "card.hard100.name": "Trial by fire",
+        "card.hard100.text": "+150% XP on hard sums",
+        "card.chest2.name": "Rich treasure",
+        "card.chest2.text": "Treasure chests give 3× as much",
+        "card.comeback.name": "Second chance",
+        "card.comeback.text": "After a mistake: next correct answer +80 XP",
+        "card.shield.name": "Streak shield",
+        "card.shield.text": "Your first mistake doesn't break your streak",
+        "card.star50.name": "Smart student",
+        "card.star50.text": "New table star: +75% star bonus",
+        "card.fasthard.name": "Speedy hero",
+        "card.fasthard.text": "Hard sum and fast: +60 XP extra",
+        "card.chain.name": "Lightning chain",
+        "card.chain.text": "3 fast answers in a row: +80 XP",
+        "card.total12.name": "Final chord",
+        "card.total12.text": "+12% on your total round XP",
+        "card.xp50.name": "Diamond power",
+        "card.xp50.text": "+75% XP on every correct answer",
+        "card.speed200.name": "Lightning bolt",
+        "card.speed200.text": "Speed bonus +350%",
+        "card.hard200.name": "Dragon tamer",
+        "card.hard200.text": "+300% XP on hard sums",
+        "card.chest3.name": "Treasure vault",
+        "card.chest3.text": "Treasure chests give 5× as much",
+        "card.perfect2.name": "Crown bonus",
+        "card.perfect2.text": "Perfect round: +1,000 XP extra",
+        "card.time100.name": "Time master",
+        "card.time100.text": "Time bonus +150%",
+        "card.star100.name": "Mastermind",
+        "card.star100.text": "New table star: +150% star bonus",
+        "card.team.name": "Team spirit",
+        "card.team.text": "Every other card in play: +20% XP on correct answers",
+        "card.boss.name": "Boss breaker",
+        "card.boss.text": "Correct answer on a boss: +150 XP",
+        "card.rainbow.name": "Colour set",
+        "card.rainbow.text": "3 cards of different rarity: +500 XP",
+        "card.perftime.name": "Flawless & fast",
+        "card.perftime.text": "Perfect round with time bonus: +600 XP",
+        "card.xp100.name": "Golden round",
+        "card.xp100.text": "+150% XP on every correct answer",
+        "card.hard300.name": "Boss hunter",
+        "card.hard300.text": "+500% XP on hard sums",
+        "card.chest5.name": "Dragon's hoard",
+        "card.chest5.text": "Treasure chests give 8× as much",
+        "card.speed400.name": "Comet fingers",
+        "card.speed400.text": "Speed bonus +700%",
+        "card.hot.name": "Fire tail",
+        "card.hot.text": "From a streak of 10: +60% XP on correct answers",
+        "card.shield2.name": "Double shield",
+        "card.shield2.text": "Your first 2 mistakes don't break your streak",
+        "card.time300.name": "Time lord",
+        "card.time300.text": "Time bonus +300%",
+        "card.total40.name": "Grand finale",
+        "card.total40.text": "+40% on your total round XP",
+        "ev.ev_kaars.name": "Whispering candle",
+        "ev.ev_kaars.lore": "Its flame whispers what you didn't know yet.",
+        "ev.ev_kaars.b.text": "+50% XP on every correct answer",
+        "ev.ev_kaars.p.text": "Every wrong answer costs 250 XP",
+        "ev.ev_munt.name": "Faceless coin",
+        "ev.ev_munt.lore": "One side shows haste, the other silence.",
+        "ev.ev_munt.b.text": "Speed bonus counts double",
+        "ev.ev_munt.p.text": "Answers after 3 seconds give 50% less",
+        "ev.ev_veer.name": "Ink quill",
+        "ev.ev_veer.lore": "Writes with ink that only shows up later.",
+        "ev.ev_veer.b.text": "+80 XP on every correct answer",
+        "ev.ev_veer.p.text": "The first 5 questions give no XP",
+        "ev.ev_lantaarn.name": "Mist lantern",
+        "ev.ev_lantaarn.lore": "Lights up only what is hidden.",
+        "ev.ev_lantaarn.b.text": "+200% XP on hard sums",
+        "ev.ev_lantaarn.p.text": "Old friend sums give no XP",
+        "ev.ev_mantel.name": "Velvet cloak",
+        "ev.ev_mantel.lore": "Whoever wears it walks unseen, for a price.",
+        "ev.ev_mantel.b.text": "Streak bonus ×7",
+        "ev.ev_mantel.p.text": "After every round you pay 800 XP",
+        "ev.ev_boek.name": "Sealed book",
+        "ev.ev_boek.lore": "Its last pages only open later.",
+        "ev.ev_boek.b.text": "Questions 13 to 20: +200% XP",
+        "ev.ev_boek.p.text": "Every wrong answer costs 20% of your XP from this round",
+        "ev.ev_kompas.name": "Dark compass",
+        "ev.ev_kompas.lore": "Never points north, always to a chest.",
+        "ev.ev_kompas.b.text": "Treasure chests give 10× as much",
+        "ev.ev_kompas.p.text": "Every wrong answer costs 300 XP",
+        "ev.ev_klokje.name": "Forgotten bell",
+        "ev.ev_klokje.lore": "Rings after every round and knows no hurry.",
+        "ev.ev_klokje.b.text": "After every round: +1,500 XP",
+        "ev.ev_klokje.p.text": "No more speed bonus",
+        "ev.ev_masker.name": "Shadow mask",
+        "ev.ev_masker.lore": "Behind this mask nothing may go wrong.",
+        "ev.ev_masker.b.text": "Double XP on every correct answer",
+        "ev.ev_masker.p.text": "Every wrong answer costs 500 XP",
+        "ev.ev_maan.name": "Hidden moon",
+        "ev.ev_maan.lore": "She only comes out once you stop wobbling.",
+        "ev.ev_maan.b.text": "From a streak of 5: +200% XP",
+        "ev.ev_maan.p.text": "The first 7 questions give no XP",
+        "ev.ev_bol.name": "Crystal ball",
+        "ev.ev_bol.lore": "Cloudy at first, then crystal clear.",
+        "ev.ev_bol.b.text": "From question 11: +250% XP",
+        "ev.ev_bol.p.text": "The first 8 questions give no XP",
+        "ev.ev_koets.name": "Night coach",
+        "ev.ev_koets.lore": "Only rides when the road is flawless.",
+        "ev.ev_koets.b.text": "Perfect round: +10,000 XP extra",
+        "ev.ev_koets.p.text": "Every wrong answer costs 20% of your XP from this round",
+        "ev.ev_sleutel.name": "Key without a lock",
+        "ev.ev_sleutel.lore": "Opens every door, but asks for a sacrifice.",
+        "ev.ev_sleutel.b.text": "+150% XP on every correct answer",
+        "ev.ev_sleutel.p.text": "Every wrong answer costs 600 XP",
+        "ev.ev_oog.name": "All-seeing eye",
+        "ev.ev_oog.lore": "It sees everything and does not wait for slow feet.",
+        "ev.ev_oog.b.text": "Speed bonus counts four times",
+        "ev.ev_oog.p.text": "Answers after 3 seconds give 60% less",
+        "ev.ev_ring.name": "Signet ring",
+        "ev.ev_ring.lore": "What it seals is worth three times as much.",
+        "ev.ev_ring.b.text": "Triple XP on every correct answer",
+        "ev.ev_ring.p.text": "Every wrong answer costs 35% of your XP from this round",
+        "shop.avatar": "Heroes",
+        "shop.frame": "Frames",
+        "shop.aura": "Auras",
+        "shop.acc": "Accessories",
+        "shop.name": "Names",
+        "shop.btn": "Buttons",
+        "item.av_frog.name": "Frog",
+        "item.av_frog.desc": "Croaks along happily at every correct answer.",
+        "item.av_bee.name": "Little bee",
+        "item.av_bee.desc": "Buzzes from table to table.",
+        "item.av_penguin.name": "Penguin",
+        "item.av_penguin.desc": "Keeps a cool head, even with the 12 times table.",
+        "item.av_tiger.name": "Tiger",
+        "item.av_tiger.desc": "Fast and sharp, without rushing.",
+        "item.av_lion.name": "Lion",
+        "item.av_lion.desc": "King of the tables.",
+        "item.av_owl.name": "Wise owl",
+        "item.av_owl.desc": "Sees every answer from far away.",
+        "item.av_eagle.name": "Eagle",
+        "item.av_eagle.desc": "Sharp eyes and lightning-fast answers.",
+        "item.av_wolf.name": "Moon wolf",
+        "item.av_wolf.desc": "Howls at the moon and counts in the dark.",
+        "item.av_shark.name": "Maths shark",
+        "item.av_shark.desc": "Smells a tricky sum from miles away.",
+        "item.av_vampire.name": "Count Times",
+        "item.av_vampire.desc": "Survives every round, even the long ones.",
+        "item.av_robot.name": "Maths robot",
+        "item.av_robot.desc": "Beeps happily at every correct answer.",
+        "item.av_ninja.name": "Shadow ninja",
+        "item.av_ninja.desc": "Answers before you see him move.",
+        "item.av_genie.name": "Lamp genie",
+        "item.av_genie.desc": "Your first wish: a perfect round.",
+        "item.av_peacock.name": "Golden peacock",
+        "item.av_peacock.desc": "A collector's piece with a beautiful tail.",
+        "item.av_hero.name": "Maths hero",
+        "item.av_hero.desc": "Flies through every round with a super-fast answer.",
+        "item.av_dragon.name": "Table dragon",
+        "item.av_dragon.desc": "The rarest hero in the whole points shop.",
+        "item.fr_mint.name": "Mint frame",
+        "item.fr_mint.desc": "A fresh, calm ring.",
+        "item.fr_berry.name": "Berry frame",
+        "item.fr_berry.desc": "Sweet pink and purple around your hero.",
+        "item.fr_peach.name": "Peach frame",
+        "item.fr_peach.desc": "Soft as a summer evening.",
+        "item.fr_glow.name": "Soft glow",
+        "item.fr_glow.desc": "A ring that slowly breathes.",
+        "item.fr_ember.name": "Ring of fire",
+        "item.fr_ember.desc": "A glowing ring of smouldering fire.",
+        "item.fr_dusk.name": "Twilight",
+        "item.fr_dusk.desc": "Colours that calmly turn around you.",
+        "item.fr_orbit.name": "Star orbit",
+        "item.fr_orbit.desc": "A little star circles your hero.",
+        "item.fr_crystal.name": "Crystal frame",
+        "item.fr_crystal.desc": "Ice crystals that sparkle and spin against each other.",
+        "item.fr_aurora.name": "Aurora",
+        "item.fr_aurora.desc": "Northern lights as a frame.",
+        "item.fr_sun.name": "Golden sun",
+        "item.fr_sun.desc": "Shining gold with two twirling stars.",
+        "item.fr_royal.name": "Royal wreath",
+        "item.fr_royal.desc": "Gold and purple with two stars chasing each other.",
+        "item.fr_rainbow.name": "Rainbow wreath",
+        "item.fr_rainbow.desc": "All the colours, always on the move.",
+        "item.au_sunrise.name": "Sunrise",
+        "item.au_sunrise.desc": "A warm glow from yellow to pink behind your hero.",
+        "item.au_meadow.name": "Meadow",
+        "item.au_meadow.desc": "Fresh green, like a sunny field.",
+        "item.au_sea.name": "Sea breeze",
+        "item.au_sea.desc": "Cool blue of a calm sea.",
+        "item.au_dusk.name": "Sunset glow",
+        "item.au_dusk.desc": "The sky just after the sun has set.",
+        "item.au_candy.name": "Candy cloud",
+        "item.au_candy.desc": "Pink and lilac clouds slowly drifting by.",
+        "item.au_night.name": "Starry night",
+        "item.au_night.desc": "A dark sky full of twinkling stars.",
+        "item.au_lava.name": "Lava flow",
+        "item.au_lava.desc": "Glowing lava slowly flowing past your hero.",
+        "item.au_crystal.name": "Crystal cave",
+        "item.au_crystal.desc": "Sparkling crystals gently turning round.",
+        "item.au_sunburst.name": "Sunbeams",
+        "item.au_sunburst.desc": "Golden rays turning around your hero like a sun.",
+        "item.au_nebula.name": "Star nebula",
+        "item.au_nebula.desc": "A colourful nebula full of stars, deep in space.",
+        "item.ac_star.name": "Star",
+        "item.ac_star.desc": "A shining star for your hero.",
+        "item.ac_bow.name": "Bow",
+        "item.ac_bow.desc": "A cheerful bow, tilted on the head.",
+        "item.ac_cap.name": "Cap",
+        "item.ac_cap.desc": "Cool and sporty, peak to the front.",
+        "item.ac_flower.name": "Flower",
+        "item.ac_flower.desc": "A blossom behind the ear.",
+        "item.ac_straw.name": "Straw hat",
+        "item.ac_straw.desc": "Perfect for a sunny day full of sums.",
+        "item.ac_hat.name": "Top hat",
+        "item.ac_hat.desc": "For anyone who pulls sums out of a hat.",
+        "item.ac_medal.name": "Gold medal",
+        "item.ac_medal.desc": "For the winner of every round.",
+        "item.ac_grad.name": "Graduation cap",
+        "item.ac_grad.desc": "You're officially a times table professor.",
+        "item.ac_orb.name": "Crystal ball",
+        "item.ac_orb.desc": "Predicts your next correct answer.",
+        "item.ac_halo.name": "Halo",
+        "item.ac_halo.desc": "A soft golden glow above your hero.",
+        "item.ac_crown.name": "Golden crown",
+        "item.ac_crown.desc": "Only for the king or queen of the tables.",
+        "item.ac_gem.name": "Diamond",
+        "item.ac_gem.desc": "A sparkling stone that catches the light.",
+        "item.nm_coral.name": "Coral",
+        "item.nm_coral.desc": "Your name in warm coral pink.",
+        "item.nm_candy.name": "Candy",
+        "item.nm_candy.desc": "Pastel colours from pink to blue.",
+        "item.nm_mint.name": "Mint",
+        "item.nm_mint.desc": "Your name in cool mint green.",
+        "item.nm_sunset.name": "Sunset",
+        "item.nm_sunset.desc": "Colours slowly flowing through your name.",
+        "item.nm_frost.name": "Ice crystal",
+        "item.nm_frost.desc": "Cold blue with a glittering shine.",
+        "item.nm_ocean.name": "Ocean",
+        "item.nm_ocean.desc": "A gentle wave in blue.",
+        "item.nm_gold.name": "Gold shine",
+        "item.nm_gold.desc": "Polished gold with a glint.",
+        "item.nm_fire.name": "Fire letters",
+        "item.nm_fire.desc": "Flaming letters that flicker.",
+        "item.nm_neon.name": "Neon light",
+        "item.nm_neon.desc": "A glowing, breathing neon letter.",
+        "item.nm_rainbow.name": "Rainbow",
+        "item.nm_rainbow.desc": "A flowing rainbow with a glow.",
+        "item.nm_royal.name": "Royal",
+        "item.nm_royal.desc": "Purple and gold, with a shine gliding along your name.",
+        "item.nm_galaxy.name": "Galaxy",
+        "item.nm_galaxy.desc": "Your name as a twinkling galaxy.",
+        "item.bt_lime.name": "Lime",
+        "item.bt_lime.desc": "Start button and table tiles in fresh lime green.",
+        "item.bt_peach.name": "Peach",
+        "item.bt_peach.desc": "Start button and table tiles in soft peach.",
+        "item.bt_grape.name": "Grape",
+        "item.bt_grape.desc": "Deep, soft purple for your buttons.",
+        "item.bt_sea.name": "Sea glass",
+        "item.bt_sea.desc": "Calm blue-green, like sea glass.",
+        "item.bt_rose.name": "Pink cloud",
+        "item.bt_rose.desc": "Fluffy pink for your buttons.",
+        "item.bt_cherry.name": "Cherry red",
+        "item.bt_cherry.desc": "Juicy red, like a ripe cherry.",
+        "item.bt_mint.name": "Ice mint",
+        "item.bt_mint.desc": "Cool and fresh mint green.",
+        "item.bt_gold.name": "Golden hour",
+        "item.bt_gold.desc": "Gold with a soft shine.",
+        "item.bt_neon.name": "Neon purple",
+        "item.bt_neon.desc": "Glowing purple that gently pulses.",
+        "item.bt_ember.name": "Glowing fire",
+        "item.bt_ember.desc": "Buttons like smouldering coals.",
+        "item.bt_aurora.name": "Aurora",
+        "item.bt_aurora.desc": "Colours slowly drifting back and forth.",
+        "item.bt_rainbow.name": "Rainbow",
+        "item.bt_rainbow.desc": "Buttons that turn through all the colours."
+    },
+    de: {
+        "app.title": "Einmaleins üben",
+        "music.off": "Aus",
+        "days": { one: "{n} Tag", other: "{n} Tage" },
+        "vx.correct": "Richtige Antworten",
+        "vx.correctSub": "{a} von {b} richtig × 20 XP",
+        "vx.speed": "Tempobonus",
+        "vx.speedSub": "{n}× schnell geantwortet · 2,5× XP",
+        "vx.streak": "Serienbonus",
+        "vx.streakSub": "Beste Serie: {n} am Stück",
+        "vx.chests": { one: "Schatztruhe", other: "Schatztruhen" },
+        "sums": { one: "{n} Aufgabe", other: "{n} Aufgaben" },
+        "vx.perfect": "Perfekte Runde",
+        "vx.perfectSub": "{a} von {a} richtig!",
+        "tableOf": "{t}er-Reihe",
+        "vx.newStar": "neuer Reihenstern!",
+        "vx.moreStarsSub": "Deine Reihen werden immer stärker",
+        "vx.moreStars": { one: "Noch 1 Reihenstern", other: "Noch {n} Reihensterne" },
+        "vx.boost": "Boosterbonus",
+        "vx.timeSub": "Runde in {s} s · {p} auf alles",
+        "aria.tables": "Reihen 1 bis {n}",
+        "vx.sr": "Runde fertig. Insgesamt {x} XP und {s}.",
+        "stars": { one: "{n} Stern", other: "{n} Sterne" },
+        "vx.record": "Neuer XP-Rekord",
+        "vx.faster": "Schneller als letztes Mal",
+        "vx.h.perfect": "UNSCHLAGBAR!",
+        "vx.h.great": "Super Runde!",
+        "vx.h.done": "Runde geschafft!",
+        "vx.fastPacks": { one: "⚡ Schnelle Runde! Päckchen öffnen", other: "⚡ Schnelle Runde! {n} Päckchen" },
+        "vx.newPacks": { one: "1 neues Päckchen! Öffnen", other: "{n} neue Päckchen! Öffnen" },
+        "vx.skip": "Tippen zum Überspringen",
+        "hm.new": "Neu",
+        "hm.fast": "Schnell & richtig",
+        "hm.slow": "Langsam",
+        "hm.hard": "Üben",
+        "hm.notAsked": "Noch nicht gefragt",
+        "hm.asked": { one: "1× gefragt", other: "{n}× gefragt" },
+        "hm.right": "{n} richtig",
+        "hm.wrong": "{n} falsch",
+        "hm.avg": "Ø",
+        "aria.cell": "{a} mal {b} ist {c}",
+        "sum.round": "Runde:",
+        "sum.record": "Neuer XP-Rekord!",
+        "sum.faster": "Schneller als letztes Mal!",
+        "sum.level": "Level {n}!",
+        "sum.days": { one: "{n} Tag in Folge", other: "{n} Tage in Folge" },
+        "hm.tip": "Tippe auf ein Feld der Heatmap für Details.",
+        "toast.back": "Nochmal Zurück drücken zum Beenden",
+        "hm.cleared": "Statistik gelöscht.",
+        "pf.welcome": "Willkommen! Leg dein Profil an",
+        "pf.who": "Wer spielt?",
+        "pf.new": "Neues Profil",
+        "pf.delQ": "Alles von {name} löschen?",
+        "yesWipe": "Ja, löschen",
+        "no": "Nein",
+        "pf.delAria": "{name} löschen",
+        "done": "Fertig",
+        "pf.manage": "Profile verwalten",
+        "rar.common": "Normal",
+        "rar.rare": "Selten",
+        "rar.epic": "Episch",
+        "rar.legend": "Legendär",
+        "player": "Spieler",
+        "start": "Start",
+        "mk.catOwned": "<b>{cat}</b> gesammelt",
+        "mk.inUse": "Benutzt",
+        "mk.owned": "Gehört dir",
+        "mk.inUseL": "benutzt",
+        "mk.ownedL": "gehört dir",
+        "mk.balance": "Dein Guthaben <b>{x}</b>",
+        "mk.toGo": "Noch <b>{x} XP</b>",
+        "mk.after": "Guthaben nach dem Kauf",
+        "mk.need": "Noch {x} XP nötig",
+        "mk.sure": "Sicher? Für {x} XP kaufen",
+        "mk.buy": "Für {x} XP kaufen",
+        "mk.unequip": "Ablegen",
+        "mk.equip": "Benutzen",
+        "close": "Schließen",
+        "chest.title": "Schatztruhe!",
+        "chest.got": "Schatztruhe! +{x} XP",
+        "h.schatkist": "Schatztruhe!",
+        "mk.legendBang": "Legendär!",
+        "mk.bought": "Gekauft!",
+        "pp.answered": "Aufgaben gelöst",
+        "pp.right": "Richtig beantwortet",
+        "pp.stars": "Reihensterne",
+        "pp.streak": "Beste Serie",
+        "pp.best": "Beste Runde (XP)",
+        "pp.fast": "Schnellste Runde",
+        "pp.cards": "Karten gesammelt",
+        "pp.earned": "XP verdient",
+        "pp.days": { one: "Tag in Folge", other: "Tage in Folge" },
+        "ev.boost": "Boost",
+        "ev.penalty": "Strafe",
+        "ev.need": "Noch {x} XP",
+        "ev.sure": "Sicher?",
+        "ev.buy": "Kaufen",
+        "notFound": "Noch nicht gefunden",
+        "ev.market": "Nachtmarkt",
+        "ev.isOn": "In deinem Profil an",
+        "ev.full": "Du hast schon {n} Items an",
+        "ev.isOff": "Aus",
+        "ev.turnOff": "Ausschalten",
+        "ev.turnOn": "Einschalten",
+        "ev.bought": "Gekauft",
+        "ev.sub": "{a}/{b} gefunden · {c}/{d} an",
+        "ev.mystery": "Geheimnisvolle Waren",
+        "ev.yours": "Deine Nacht-Items",
+        "ev.onCount": "{a}/{b} an",
+        "ev.bonusRow": "Nachtbonus",
+        "ev.penaltyRow": "Nachtstrafe",
+        "bx.saved": "Serie gerettet!",
+        "bx.unknown": "Unbekannt",
+        "new": "NEU",
+        "bx.cards": "Boosterkarten",
+        "bx.ariaPacks": { one: "Boosterkarten, 1 Päckchen zum Öffnen", other: "Boosterkarten, {n} Päckchen zum Öffnen" },
+        "bx.none": "Keine Päckchen",
+        "packs": { one: "1 Päckchen", other: "{n} Päckchen" },
+        "bx.endgame": "Nächstes Päckchen: {a} / {b} XP<br>⚡ Schnelle Runde (unter {s} s) = auch Päckchen",
+        "bx.play": "Spiel für Päckchen",
+        "bx.earn": "Verdien einen Stern",
+        "bx.open": "Päckchen öffnen",
+        "bx.find": "Finde diese Karte in einem Päckchen",
+        "bx.had": "Schon gefunden, gerade nicht im Besitz",
+        "bx.have": { one: "Du hast 1 Karte", other: "Du hast {n} Karten" },
+        "bx.gotIt": "Alles klar!",
+        "bx.toPack": "Zu meinem Päckchen",
+        "bx.startNone": "Ohne Karten starten",
+        "bx.startWith": { one: "Mit 1 Karte starten", other: "Mit {n} Karten starten" },
+        "bx.left": { one: "Du hast noch 1 Päckchen zum Öffnen", other: "Du hast noch {n} Päckchen zum Öffnen" },
+        "bx.pack": "Boosterpäckchen",
+        "bx.tapPack": "Tippe auf das Päckchen, um es zu öffnen",
+        "bx.yourCards": "Deine Karten!",
+        "bx.flip": "Tippe auf die Karte, um sie umzudrehen ({i}/3)",
+        "bx.newCard": "Neue Karte! {r}. Tippen, um weiterzumachen",
+        "bx.nextCard": "{r}! Tippen, um weiterzumachen",
+        "bx.newCards": "Neue Karten!",
+        "bx.ready": "Sie warten in deiner Sammlung",
+        "bx.again": "Noch ein Päckchen ({n})",
+        "bn.more": "+{n} weitere",
+        "bn.unlocked": "Glückwunsch! Du hast 3 Sterne in der {t}er-Reihe. Jetzt kannst du eine Bonusrunde starten.",
+        "erase": "Löschen",
+        "confirm": "Bestätigen",
+        "bn.s1": "Weiter so!",
+        "bn.s2": "Du bist schnell!",
+        "bn.s3": "Fast geschafft!",
+        "bn.s4": "Gib alles!",
+        "bn.stop": "Stopp?",
+        "bn.best": "DEINE BESTE BONUSRUNDE BISHER!",
+        "bn.zero": "Das war knifflig! Übe weiter, dann klappt es bald.",
+        "bn.kicker": "Bonusrunde · {t}er-Reihe",
+        "bn.h1": "Blitzschnell!",
+        "bn.h2": "Großartig!",
+        "bn.h3": "Gut gemacht!",
+        "bn.h0": "Bonusrunde vorbei",
+        "bn.faster": "Tippe auf den Bildschirm, um es zu beschleunigen",
+        "ch.claimed": "Meisterbonus abgeholt",
+        "ch.claim": "Hol dir deinen Bonus (+{x} XP)",
+        "ch.msg": "Alle {n} Reihen mit 3 Sternen: {m} von {m}! Du kannst das Einmaleins von 1 bis {n} in- und auswendig. Herzlichen Glückwunsch!",
+        "ch.tip": "Diesen Bildschirm findest du immer wieder, wenn du auf deine 🏆 {m}/{m} tippst.",
+        "st.rangeWho": "Bis zu welcher Reihe übt {name}?",
+        "st.rangeYou": "Bis zu welcher Reihe übst du?",
+        "st.rangeNote": "Deine Sterne, Päckchen und Bonusrunden bleiben erhalten. Jeder Stern bringt nur einmal etwas.",
+        "st.lockLeft": { one: "Wechseln geht wieder in etwa 1 Stunde.", other: "Wechseln geht wieder in etwa {n} Stunden." },
+        "st.wait": "Danach kannst du {n} Stunden nicht wechseln.",
+        "st.to10": "Bis 10 üben? Die 11er- und 12er-Reihe und alle Aufgaben mit 11 oder 12 verschwinden dann aus den Fragen, den Reihen-Knöpfen und der Heatmap. Deine Sterne, Päckchen und Bonusrunden bleiben erhalten; jeder Stern bringt nur einmal etwas. {wait}",
+        "st.to12": "Bis 12 üben? Die 11er- und 12er-Reihe und alle Aufgaben mit 11 oder 12 kommen dazu, deshalb sind deine Sterne vielleicht eine Weile niedriger. Deine Päckchen und Bonusrunden bleiben erhalten; jeder Stern bringt nur einmal etwas. {wait}",
+        "h.instellingen": "Einstellungen",
+        "h.tafels_oefenen": "Einmaleins üben",
+        "h.wie_speelt_er": "Wer spielt?",
+        "h.hoe_heet_je": "Wie heißt du?",
+        "h.naam": "Name",
+        "h.kies_je_held": "Wähle deinen Helden",
+        "h.terug": "Zurück",
+        "h.maak_profiel": "Profil anlegen",
+        "h.profielen_beheren": "✏️ Profile verwalten",
+        "h.geheim_bonusscherm": "🏆 Geheimer Bonusbildschirm 🏆",
+        "h.tafelkampioen": "EINMALEINS-MEISTER!",
+        "h.alle_12_tafels_op_3_sterren_36_van_d": "Alle 12 Reihen mit 3 Sternen: 36 von 36! Du kannst das Einmaleins von 1 bis 12 in- und auswendig. Herzlichen Glückwunsch!",
+        "h.pak_je_bonus_5_000_xp": "🎁 Hol dir deinen Bonus (+5.000 XP)",
+        "h.nog_een_keer": "✨ Noch einmal",
+        "h.dit_scherm_vind_je_altijd_terug_door": "Diesen Bildschirm findest du immer wieder, wenn du auf deine 🏆 36/36 tippst.",
+        "h.terug2": "← Zurück",
+        "h.boosters": "📦 Booster",
+        "h.geen_pakjes": "Keine Päckchen",
+        "h.pakje_openen": "Päckchen öffnen",
+        "h.verzameling": "📚 Sammlung",
+        "h.instellingen2": "⚙️ Einstellungen",
+        "h.audio": "🔊 Audio",
+        "h.effecten": "Effekte",
+        "h.volume_geluidseffecten": "Lautstärke Soundeffekte",
+        "h.menu": "Menü",
+        "h.volume_menumuziek": "Lautstärke Menümusik",
+        "h.muziek": "Musik",
+        "h.volume_muziek_tijdens_een_ronde": "Lautstärke Musik während einer Runde",
+        "h.effecten2": "✨ Effekte",
+        "h.rustige_modus": "🌿 Ruhiger Modus",
+        "h.alles_hieronder_uit": "Alles darunter aus",
+        "h.rustige_modus2": "Ruhiger Modus",
+        "h.deeltjes_en_vuurwerk": "Partikel und Feuerwerk",
+        "h.confetti_munten_edelstenen_vuur": "Konfetti, Münzen, Edelsteine, Feuer",
+        "h.flitsen_schudden_en_trillen": "Blitze, Wackeln und Vibration",
+        "h.schermflits_schudden_telefoon_trilt": "Bildschirmblitz, Wackeln, Handy vibriert",
+        "h.bewegende_animaties": "Bewegte Animationen",
+        "h.pulserende_knoppen_sterren_randen_na": "Pulsierende Knöpfe, Sterne, Rahmen, Namen",
+        "h.taal": "🌐 Sprache",
+        "h.tafels": "🔢 Reihen",
+        "h.tot_en_met_10": "Bis 10",
+        "h.tot_en_met_12": "Bis 12",
+        "h.ja_wissel": "Ja, wechseln",
+        "h.nee": "Nein",
+        "h.i_over_de_app": "ℹ️ Über die App",
+        "h.versie_van_de_app": "App-Version",
+        "h.mijn_profiel": "👤 Mein Profil",
+        "h.statistieken": "📊 Statistik",
+        "h.naar_de_puntenwinkel": "Zum Punkteladen",
+        "h.koop_upgrades": "Upgrades kaufen",
+        "h.xp_die_je_kunt_besteden": "XP, die du ausgeben kannst",
+        "h.naar_de_avondmarkt": "Zum Nachtmarkt",
+        "h.geheimzinnige_waren": "Geheimnisvolle Waren",
+        "h.andere_speler_kiezen": "Anderen Spieler wählen",
+        "h.puntenwinkel": "Punkteladen",
+        "h.soorten_upgrades": "Arten von Upgrades",
+        "h.helden": "Helden",
+        "h.van_jou": "gesammelt",
+        "h.je_level_blijft_altijd_staan_alleen": "Dein Level bleibt immer. Nur deine ausgebbaren XP gehen weg.",
+        "h.avondmarkt": "Nachtmarkt",
+        "h.nieuwe_waren_over": "Neue Waren in",
+        "h.vanavond_te_koop": "Heute Nacht zu kaufen",
+        "h.jouw_verzameling": "Deine Sammlung",
+        "h.elk_item_geeft_een_boost_en_een_stra": "Jedes Item gibt einen Boost und eine Strafe. In deinem Profil schaltest du höchstens 3 gleichzeitig ein.",
+        "h.de_avondmarkt": "Der Nachtmarkt",
+        "h.hier_verkopen_schimmige_kooplieden_b": "Hier verkaufen geheimnisvolle Händler besondere Dinge. Jedes Item gibt dir einen Boost, verlangt aber auch etwas dafür.",
+        "h.elke_dag_liggen_er_3_nieuwe_items_ze": "Jeden Tag gibt es 3 neue Items. Sie sind teuer und bleiben deine. Schalte sie in deinem Profil ein oder aus, höchstens 3 gleichzeitig.",
+        "h.naar_binnen": "Hinein",
+        "h.boosterkaarten": "Boosterkarten",
+        "h.overzicht_bekijken": "Übersicht ansehen",
+        "h.overzicht": "Übersicht",
+        "h.volledig_scherm": "Vollbild",
+        "h.mijn_profiel2": "Mein Profil",
+        "h.speler": "Spieler",
+        "h.hoe_wil_je_antwoorden": "Wie willst du antworten?",
+        "h.invoermethode": "Eingabeart",
+        "h.meerkeuze": "Auswahl",
+        "h.cijfers": "Zahlen",
+        "h.kies_je_tafels": "Wähle deine Reihen",
+        "h.alles": "Alle",
+        "h.niets": "Keine",
+        "h.tafels_1_tot_en_met_12": "Reihen 1 bis 12",
+        "h.kies_minimaal_1_tafel_om_de_ronde_te": "Wähle mindestens 1 Reihe, um die Runde zu starten.",
+        "h.bonusronde_starten": "Bonusrunde starten",
+        "h.bonusronde": "Bonusrunde",
+        "h.tafel_van_7": "7er-Reihe",
+        "h.slimme_ronde_oefen_je_zwakke_plekken": "Schlaue Runde: übe deine schwachen Stellen",
+        "h.slimme_ronde": "Schlaue Runde",
+        "h.start": "Start",
+        "h.installeer_app": "App installieren",
+        "h.ronde_afbreken": "Runde abbrechen",
+        "h.terug_naar_startscherm": "Zurück zum Startbildschirm",
+        "h.ervaringsbalk": "Erfahrungsleiste",
+        "h.ingezette_kaarten": "Eingesetzte Karten",
+        "h.actieve_avonditems": "Aktive Nacht-Items",
+        "h.5_op_een_rij": "🔥 5 AM STÜCK!",
+        "h.goed": "Richtig!",
+        "h.wissen": "Löschen",
+        "h.bevestigen": "Bestätigen",
+        "h.rondeoverzicht": "Rundenübersicht",
+        "h.ronde_voltooid": "Runde geschafft!",
+        "h.sterren_voor_deze_ronde": "Sterne für diese Runde",
+        "h.tik_om_over_te_slaan": "Tippen zum Überspringen",
+        "h.home": "Home",
+        "h.statistieken2": "Statistik",
+        "h.bonusronde_stoppen": "Bonusrunde beenden",
+        "h.sec": "Sek.",
+        "h.aantal_goed": "Anzahl richtig",
+        "h.probeer_zoveel_mogelijk_sommen_op_te": "Löse in 1 Minute so viele Aufgaben wie möglich. Los geht’s!",
+        "h.start2": "Start!",
+        "h.pauze": "Pause",
+        "h.de_tijd_staat_stil_klaar_om_verder_t": "Die Zeit steht still. Bereit weiterzumachen?",
+        "h.verder": "Weiter",
+        "h.tijd": "ZEIT!",
+        "h.bonusronde_klaar": "Bonusrunde fertig",
+        "h.bonusronde_tafel_van_7": "Bonusrunde · 7er-Reihe",
+        "h.tijd_is_om": "Zeit ist um!",
+        "h.sommen_goed": "Aufgaben richtig",
+        "h.250_xp": "× 250 XP =",
+        "h.tik_op_het_scherm_om_te_versnellen": "Tippe auf den Bildschirm, um es zu beschleunigen",
+        "h.score": "Punkte",
+        "h.totale_tijd": "Gesamtzeit",
+        "h.fout_beantwoord_in_deze_ronde": "Falsch beantwortet in dieser Runde:",
+        "h.1212_heatmap": "12×12 Heatmap",
+        "h.wis_statistieken": "Statistik löschen",
+        "h.alle_statistieken_wissen": "Gesamte Statistik löschen?",
+        "h.ja_wis": "Ja, löschen",
+        "h.nieuw": "Neu",
+        "h.snel_goed": "Schnell & richtig",
+        "h.traag": "Langsam",
+        "h.oefenen": "Üben",
+        "h.tik_op_een_vakje_in_de_heatmap_voor": "Tippe auf ein Feld der Heatmap für Details.",
+        "h.home2": "🏠 Home",
+        "h.zelfde_ronde_nogmaals": "↻ Gleiche Runde nochmal",
+        "h.boosterkaarten_inzetten": "Boosterkarten einsetzen",
+        "h.kaarten_inzetten": "📦 Karten einsetzen?",
+        "h.annuleren": "Abbrechen",
+        "h.kies_maximaal_3_kaarten_voor_deze_ro": "Wähle höchstens 3 Karten für diese Runde. Eingesetzte Karten sind aufgebraucht, sobald du die Runde beendest.",
+        "h.start_zonder_kaarten": "Ohne Karten starten",
+        "h.uitleg_boosterpakjes": "Erklärung Boosterpäckchen",
+        "h.je_eerste_boosterpakje": "Dein erstes Boosterpäckchen!",
+        "h.voor_elke_tafelster_die_je_verdient": "Für jeden Reihenstern, den du verdienst, bekommst du ein Päckchen mit 3 Karten.",
+        "h.zet_voor_een_ronde_maximaal_3_kaarte": "Setze vor einer Runde höchstens 3 Karten ein, für extra XP und Boni.",
+        "h.een_ingezette_kaart_is_op_na_een_vol": "Eine eingesetzte Karte ist nach einer fertigen Runde aufgebraucht. Seltenere Karten geben größere Boni.",
+        "h.welke_kaarten_je_krijgt_ligt_niet_va": "Welche Karten du bekommst, steht nicht fest. Seltene Karten sind schwerer zu finden.",
+        "h.naar_mijn_pakje": "Zu meinem Päckchen",
+        "h.bonusronde_beschikbaar": "Bonusrunde verfügbar",
+        "h.bonusronde2": "Bonusrunde!",
+        "h.later": "Später",
+        "h.avondmarkt_geopend": "Nachtmarkt geöffnet",
+        "h.de_avondmarkt_is_open": "Der Nachtmarkt hat geöffnet",
+        "h.op_level_20_verschijnt_er_s_avonds_e": "Ab Level 20 erscheint nachts ein geheimnisvoller Markt. Händler verkaufen dort besondere Items, mit einem Boost und einem Preis.",
+        "h.kaart_bekijken": "Karte ansehen",
+        "h.sluiten": "Schließen",
+        "h.boosterpakje_openen": "Boosterpäckchen öffnen",
+        "h.overslaan": "Überspringen",
+        "h.boosterpakje": "Boosterpäckchen",
+        "h.tik_op_het_pakje_om_het_te_openen": "Tippe auf das Päckchen, um es zu öffnen",
+        "h.nog_een_pakje": "Noch ein Päckchen",
+        "h.deze_app_verzamelt_geen_gegevens_nam": "Diese App sammelt keine Daten. Namen, Fortschritt und Einstellungen bleiben nur auf diesem Gerät. Es gibt keine Werbung, keine Konten und nichts wird ins Internet geschickt.",
+        "h.privacy": "🔒 Datenschutz",
+        "h.klaar": "Fertig",
+        "diff.known.name": "Alte Bekannte",
+        "diff.known.text": "die du schon im Schlaf kannst",
+        "diff.hard.name": "Knifflige Aufgaben",
+        "diff.hard.text": "die vorher schwer waren",
+        "diff.boss.name": "Endgegner besiegt",
+        "diff.boss.text": "die du oft falsch hattest",
+        "ctype.xp": "XP-Boost",
+        "ctype.speed": "Tempo",
+        "ctype.hard": "Schwere Aufgaben",
+        "ctype.streak": "Serie",
+        "ctype.hot": "Serie",
+        "ctype.warm": "Start",
+        "ctype.sprint": "Endspurt",
+        "ctype.mile": "Meilenstein",
+        "ctype.last": "Finale",
+        "ctype.chain": "Kombo",
+        "ctype.chest": "Schatz",
+        "ctype.boss": "Endgegner",
+        "ctype.comeback": "Comeback",
+        "ctype.shield": "Schutz",
+        "ctype.star": "Reihenstern",
+        "ctype.perfect": "Perfekte Runde",
+        "ctype.time": "Zeit",
+        "ctype.total": "Abschluss",
+        "ctype.team": "Kombo",
+        "ctype.rainbow": "Kombo",
+        "ctype.fasthard": "Kombo",
+        "ctype.perftime": "Kombo",
+        "time.0": "Blitzschnell",
+        "time.1": "Kometentempo",
+        "time.2": "Lichtgeschwindigkeit",
+        "time.3": "Turbogang",
+        "time.4": "Flotte Fahrt",
+        "time.5": "Sprinter",
+        "time.6": "Durchhalter",
+        "card.xp10.name": "Sternenstaub",
+        "card.xp10.text": "+15 % XP auf jede richtige Antwort",
+        "card.speed50.name": "Flinke Finger",
+        "card.speed50.text": "Tempobonus +100 %",
+        "card.hard50.name": "Scharfer Happen",
+        "card.hard50.text": "+75 % XP auf schwere Aufgaben",
+        "card.streak100.name": "Fünkchen",
+        "card.streak100.text": "Serienbonus +150 %",
+        "card.warm5.name": "Fliegender Start",
+        "card.warm5.text": "Erste 8 richtige Antworten: doppelte XP",
+        "card.sprint50.name": "Endspurt",
+        "card.sprint50.text": "Frage 16 bis 20: +75 % XP",
+        "card.mile.name": "Meilenstein",
+        "card.mile.text": "Jede 5. richtige Antwort: +40 XP",
+        "card.last.name": "Schlussschlag",
+        "card.last.text": "Letzte Frage richtig: +100 XP",
+        "card.xp25.name": "Sternenregen",
+        "card.xp25.text": "+35 % XP auf jede richtige Antwort",
+        "card.speed100.name": "Turbofinger",
+        "card.speed100.text": "Tempobonus +200 %",
+        "card.hard100.name": "Feuerprobe",
+        "card.hard100.text": "+150 % XP auf schwere Aufgaben",
+        "card.chest2.name": "Reicher Schatz",
+        "card.chest2.text": "Schatztruhen bringen 3× so viel",
+        "card.comeback.name": "Zweite Chance",
+        "card.comeback.text": "Nach einem Fehler: nächste richtige Antwort +80 XP",
+        "card.shield.name": "Serienschild",
+        "card.shield.text": "Dein erster Fehler beendet deine Serie nicht",
+        "card.star50.name": "Kluger Kopf",
+        "card.star50.text": "Neuer Reihenstern: +75 % Sternbonus",
+        "card.fasthard.name": "Schneller Held",
+        "card.fasthard.text": "Schwere Aufgabe und schnell: +60 XP extra",
+        "card.chain.name": "Blitzkette",
+        "card.chain.text": "3 schnelle Antworten hintereinander: +80 XP",
+        "card.total12.name": "Schlussakkord",
+        "card.total12.text": "+12 % auf deine gesamten Runden-XP",
+        "card.xp50.name": "Diamantkraft",
+        "card.xp50.text": "+75 % XP auf jede richtige Antwort",
+        "card.speed200.name": "Blitzschlag",
+        "card.speed200.text": "Tempobonus +350 %",
+        "card.hard200.name": "Drachenzähmer",
+        "card.hard200.text": "+300 % XP auf schwere Aufgaben",
+        "card.chest3.name": "Schatzkammer",
+        "card.chest3.text": "Schatztruhen bringen 5× so viel",
+        "card.perfect2.name": "Kronenbonus",
+        "card.perfect2.text": "Perfekte Runde: +1.000 XP extra",
+        "card.time100.name": "Zeitmeister",
+        "card.time100.text": "Zeitbonus +150 %",
+        "card.star100.name": "Superhirn",
+        "card.star100.text": "Neuer Reihenstern: +150 % Sternbonus",
+        "card.team.name": "Teamgeist",
+        "card.team.text": "Jede andere eingesetzte Karte: +20 % XP auf richtige Antworten",
+        "card.boss.name": "Endgegnerbrecher",
+        "card.boss.text": "Richtige Antwort bei einem Endgegner: +150 XP",
+        "card.rainbow.name": "Farbset",
+        "card.rainbow.text": "3 Karten verschiedener Seltenheit: +500 XP",
+        "card.perftime.name": "Fehlerlos & flott",
+        "card.perftime.text": "Perfekte Runde mit Zeitbonus: +600 XP",
+        "card.xp100.name": "Goldene Runde",
+        "card.xp100.text": "+150 % XP auf jede richtige Antwort",
+        "card.hard300.name": "Endgegnerjäger",
+        "card.hard300.text": "+500 % XP auf schwere Aufgaben",
+        "card.chest5.name": "Drachenschatz",
+        "card.chest5.text": "Schatztruhen bringen 8× so viel",
+        "card.speed400.name": "Kometenfinger",
+        "card.speed400.text": "Tempobonus +700 %",
+        "card.hot.name": "Feuerschweif",
+        "card.hot.text": "Ab einer Serie von 10: +60 % XP auf richtige Antworten",
+        "card.shield2.name": "Doppelschild",
+        "card.shield2.text": "Deine ersten 2 Fehler beenden deine Serie nicht",
+        "card.time300.name": "Zeitherrscher",
+        "card.time300.text": "Zeitbonus +300 %",
+        "card.total40.name": "Großes Finale",
+        "card.total40.text": "+40 % auf deine gesamten Runden-XP",
+        "ev.ev_kaars.name": "Flüsterkerze",
+        "ev.ev_kaars.lore": "Ihre Flamme flüstert, was du noch nicht wusstest.",
+        "ev.ev_kaars.b.text": "+50 % XP auf jede richtige Antwort",
+        "ev.ev_kaars.p.text": "Jede falsche Antwort kostet 250 XP",
+        "ev.ev_munt.name": "Gesichtslose Münze",
+        "ev.ev_munt.lore": "Eine Seite zeigt Eile, die andere Stille.",
+        "ev.ev_munt.b.text": "Tempobonus zählt doppelt",
+        "ev.ev_munt.p.text": "Antworten nach 3 Sekunden bringen 50 % weniger",
+        "ev.ev_veer.name": "Tintenfeder",
+        "ev.ev_veer.lore": "Schreibt mit Tinte, die erst später sichtbar wird.",
+        "ev.ev_veer.b.text": "+80 XP auf jede richtige Antwort",
+        "ev.ev_veer.p.text": "Die ersten 5 Fragen bringen keine XP",
+        "ev.ev_lantaarn.name": "Nebellaterne",
+        "ev.ev_lantaarn.lore": "Leuchtet nur, was sich verborgen hält.",
+        "ev.ev_lantaarn.b.text": "+200 % XP auf schwere Aufgaben",
+        "ev.ev_lantaarn.p.text": "Alte bekannte Aufgaben bringen keine XP",
+        "ev.ev_mantel.name": "Samtmantel",
+        "ev.ev_mantel.lore": "Wer ihn trägt, geht ungesehen, gegen Bezahlung.",
+        "ev.ev_mantel.b.text": "Serienbonus ×7",
+        "ev.ev_mantel.p.text": "Nach jeder Runde zahlst du 800 XP",
+        "ev.ev_boek.name": "Versiegeltes Buch",
+        "ev.ev_boek.lore": "Seine letzten Seiten öffnen sich erst später.",
+        "ev.ev_boek.b.text": "Frage 13 bis 20: +200 % XP",
+        "ev.ev_boek.p.text": "Jede falsche Antwort kostet 20 % deiner XP aus dieser Runde",
+        "ev.ev_kompas.name": "Dunkler Kompass",
+        "ev.ev_kompas.lore": "Zeigt nie nach Norden, immer zu einer Truhe.",
+        "ev.ev_kompas.b.text": "Schatztruhen bringen 10× so viel",
+        "ev.ev_kompas.p.text": "Jede falsche Antwort kostet 300 XP",
+        "ev.ev_klokje.name": "Vergessenes Glöckchen",
+        "ev.ev_klokje.lore": "Schlägt nach jeder Runde und kennt keine Eile.",
+        "ev.ev_klokje.b.text": "Nach jeder Runde: +1.500 XP",
+        "ev.ev_klokje.p.text": "Kein Tempobonus mehr",
+        "ev.ev_masker.name": "Schattenmaske",
+        "ev.ev_masker.lore": "Hinter dieser Maske darf nichts schiefgehen.",
+        "ev.ev_masker.b.text": "Doppelte XP auf jede richtige Antwort",
+        "ev.ev_masker.p.text": "Jede falsche Antwort kostet 500 XP",
+        "ev.ev_maan.name": "Verborgener Mond",
+        "ev.ev_maan.lore": "Er zeigt sich erst, wenn du nicht mehr wankst.",
+        "ev.ev_maan.b.text": "Ab einer Serie von 5: +200 % XP",
+        "ev.ev_maan.p.text": "Die ersten 7 Fragen bringen keine XP",
+        "ev.ev_bol.name": "Kristallkugel",
+        "ev.ev_bol.lore": "Erst trüb, dann glasklar.",
+        "ev.ev_bol.b.text": "Ab Frage 11: +250 % XP",
+        "ev.ev_bol.p.text": "Die ersten 8 Fragen bringen keine XP",
+        "ev.ev_koets.name": "Nachtkutsche",
+        "ev.ev_koets.lore": "Fährt nur, wenn der Weg fehlerlos ist.",
+        "ev.ev_koets.b.text": "Perfekte Runde: +10.000 XP extra",
+        "ev.ev_koets.p.text": "Jede falsche Antwort kostet 20 % deiner XP aus dieser Runde",
+        "ev.ev_sleutel.name": "Schlüssel ohne Schloss",
+        "ev.ev_sleutel.lore": "Öffnet jede Tür, verlangt aber ein Opfer.",
+        "ev.ev_sleutel.b.text": "+150 % XP auf jede richtige Antwort",
+        "ev.ev_sleutel.p.text": "Jede falsche Antwort kostet 600 XP",
+        "ev.ev_oog.name": "Allsehendes Auge",
+        "ev.ev_oog.lore": "Es sieht alles und wartet nicht auf langsame Füße.",
+        "ev.ev_oog.b.text": "Tempobonus zählt vierfach",
+        "ev.ev_oog.p.text": "Antworten nach 3 Sekunden bringen 60 % weniger",
+        "ev.ev_ring.name": "Siegelring",
+        "ev.ev_ring.lore": "Was er versiegelt, ist dreifach so viel wert.",
+        "ev.ev_ring.b.text": "Dreifache XP auf jede richtige Antwort",
+        "ev.ev_ring.p.text": "Jede falsche Antwort kostet 35 % deiner XP aus dieser Runde",
+        "shop.avatar": "Helden",
+        "shop.frame": "Rahmen",
+        "shop.aura": "Auren",
+        "shop.acc": "Accessoires",
+        "shop.name": "Namen",
+        "shop.btn": "Knöpfe",
+        "item.av_frog.name": "Frosch",
+        "item.av_frog.desc": "Quakt fröhlich mit bei jeder richtigen Antwort.",
+        "item.av_bee.name": "Bienchen",
+        "item.av_bee.desc": "Summt von Reihe zu Reihe.",
+        "item.av_penguin.name": "Pinguin",
+        "item.av_penguin.desc": "Behält einen kühlen Kopf, auch bei der 12er-Reihe.",
+        "item.av_tiger.name": "Tiger",
+        "item.av_tiger.desc": "Schnell und scharf, ohne Hektik.",
+        "item.av_lion.name": "Löwe",
+        "item.av_lion.desc": "König der Reihen.",
+        "item.av_owl.name": "Weise Eule",
+        "item.av_owl.desc": "Sieht jede Antwort schon von Weitem.",
+        "item.av_eagle.name": "Adler",
+        "item.av_eagle.desc": "Scharfe Augen und blitzschnelle Antworten.",
+        "item.av_wolf.name": "Mondwolf",
+        "item.av_wolf.desc": "Heult den Mond an und rechnet im Dunkeln.",
+        "item.av_shark.name": "Rechenhai",
+        "item.av_shark.desc": "Riecht eine knifflige Aufgabe meilenweit.",
+        "item.av_vampire.name": "Graf Einmaleins",
+        "item.av_vampire.desc": "Übersteht jede Runde, auch die lange.",
+        "item.av_robot.name": "Rechenroboter",
+        "item.av_robot.desc": "Piept fröhlich bei jeder richtigen Antwort.",
+        "item.av_ninja.name": "Schattenninja",
+        "item.av_ninja.desc": "Antwortet, bevor du ihn dich bewegen siehst.",
+        "item.av_genie.name": "Flaschengeist",
+        "item.av_genie.desc": "Dein erster Wunsch: eine perfekte Runde.",
+        "item.av_peacock.name": "Goldener Pfau",
+        "item.av_peacock.desc": "Ein Sammlerstück mit einem prächtigen Schwanz.",
+        "item.av_hero.name": "Rechenheld",
+        "item.av_hero.desc": "Fliegt mit superschnellen Antworten durch jede Runde.",
+        "item.av_dragon.name": "Einmaleinsdrache",
+        "item.av_dragon.desc": "Der seltenste Held im ganzen Punkteladen.",
+        "item.fr_mint.name": "Minzrahmen",
+        "item.fr_mint.desc": "Ein frischer, ruhiger Ring.",
+        "item.fr_berry.name": "Beerenrahmen",
+        "item.fr_berry.desc": "Süßes Rosa und Lila rund um deinen Helden.",
+        "item.fr_peach.name": "Pfirsichrahmen",
+        "item.fr_peach.desc": "Sanft wie ein Sommerabend.",
+        "item.fr_glow.name": "Sanftes Leuchten",
+        "item.fr_glow.desc": "Ein Ring, der langsam atmet.",
+        "item.fr_ember.name": "Feuerring",
+        "item.fr_ember.desc": "Ein glühender Ring aus schwelendem Feuer.",
+        "item.fr_dusk.name": "Dämmerung",
+        "item.fr_dusk.desc": "Farben, die sich ruhig um dich drehen.",
+        "item.fr_orbit.name": "Sternenbahn",
+        "item.fr_orbit.desc": "Ein kleiner Stern kreist um deinen Helden.",
+        "item.fr_crystal.name": "Kristallrahmen",
+        "item.fr_crystal.desc": "Eiskristalle, die funkeln und sich gegeneinander drehen.",
+        "item.fr_aurora.name": "Polarlicht",
+        "item.fr_aurora.desc": "Nordlicht als Rahmen.",
+        "item.fr_sun.name": "Goldene Sonne",
+        "item.fr_sun.desc": "Strahlendes Gold mit zwei wirbelnden Sternen.",
+        "item.fr_royal.name": "Königskranz",
+        "item.fr_royal.desc": "Gold und Lila mit zwei Sternen, die sich jagen.",
+        "item.fr_rainbow.name": "Regenbogenkranz",
+        "item.fr_rainbow.desc": "Alle Farben, immer in Bewegung.",
+        "item.au_sunrise.name": "Sonnenaufgang",
+        "item.au_sunrise.desc": "Ein warmes Leuchten von Gelb bis Rosa hinter deinem Helden.",
+        "item.au_meadow.name": "Wiese",
+        "item.au_meadow.desc": "Frisches Grün, wie eine sonnige Wiese.",
+        "item.au_sea.name": "Meeresbrise",
+        "item.au_sea.desc": "Kühles Blau eines ruhigen Meeres.",
+        "item.au_dusk.name": "Abendrot",
+        "item.au_dusk.desc": "Der Himmel kurz nach Sonnenuntergang.",
+        "item.au_candy.name": "Zuckerwolke",
+        "item.au_candy.desc": "Rosa und lila Wölkchen, die langsam vorbeiziehen.",
+        "item.au_night.name": "Sternennacht",
+        "item.au_night.desc": "Ein dunkler Himmel voller funkelnder Sterne.",
+        "item.au_lava.name": "Lavastrom",
+        "item.au_lava.desc": "Glühende Lava, die langsam an deinem Helden vorbeifließt.",
+        "item.au_crystal.name": "Kristallhöhle",
+        "item.au_crystal.desc": "Funkelnde Kristalle, die sich sanft drehen.",
+        "item.au_sunburst.name": "Sonnenstrahlen",
+        "item.au_sunburst.desc": "Goldene Strahlen, die sich wie eine Sonne um deinen Helden drehen.",
+        "item.au_nebula.name": "Sternennebel",
+        "item.au_nebula.desc": "Ein bunter Nebel voller Sterne, mitten im Weltall.",
+        "item.ac_star.name": "Stern",
+        "item.ac_star.desc": "Ein strahlender Stern für deinen Helden.",
+        "item.ac_bow.name": "Schleife",
+        "item.ac_bow.desc": "Eine fröhliche Schleife, schräg auf dem Kopf.",
+        "item.ac_cap.name": "Kappe",
+        "item.ac_cap.desc": "Cool und sportlich, mit dem Schirm nach vorn.",
+        "item.ac_flower.name": "Blume",
+        "item.ac_flower.desc": "Eine Blüte hinter dem Ohr.",
+        "item.ac_straw.name": "Strohhut",
+        "item.ac_straw.desc": "Perfekt für einen sonnigen Tag voller Aufgaben.",
+        "item.ac_hat.name": "Zylinder",
+        "item.ac_hat.desc": "Für alle, die Aufgaben aus dem Hut zaubern.",
+        "item.ac_medal.name": "Goldmedaille",
+        "item.ac_medal.desc": "Für den Gewinner jeder Runde.",
+        "item.ac_grad.name": "Doktorhut",
+        "item.ac_grad.desc": "Du bist offiziell Einmaleins-Professor.",
+        "item.ac_orb.name": "Kristallkugel",
+        "item.ac_orb.desc": "Sagt deine nächste richtige Antwort voraus.",
+        "item.ac_halo.name": "Heiligenschein",
+        "item.ac_halo.desc": "Ein sanftes goldenes Leuchten über deinem Helden.",
+        "item.ac_crown.name": "Goldene Krone",
+        "item.ac_crown.desc": "Nur für den König oder die Königin der Reihen.",
+        "item.ac_gem.name": "Diamant",
+        "item.ac_gem.desc": "Ein funkelnder Stein, der das Licht einfängt.",
+        "item.nm_coral.name": "Koralle",
+        "item.nm_coral.desc": "Dein Name in warmem Korallenrosa.",
+        "item.nm_candy.name": "Bonbon",
+        "item.nm_candy.desc": "Pastellfarben von Rosa bis Blau.",
+        "item.nm_mint.name": "Minze",
+        "item.nm_mint.desc": "Dein Name in kühlem Minzgrün.",
+        "item.nm_sunset.name": "Sonnenuntergang",
+        "item.nm_sunset.desc": "Farben, die langsam durch deinen Namen fließen.",
+        "item.nm_frost.name": "Eiskristall",
+        "item.nm_frost.desc": "Kaltes Blau mit glitzerndem Glanz.",
+        "item.nm_ocean.name": "Ozean",
+        "item.nm_ocean.desc": "Eine sanfte Welle in Blau.",
+        "item.nm_gold.name": "Goldglanz",
+        "item.nm_gold.desc": "Poliertes Gold mit einem Funkeln.",
+        "item.nm_fire.name": "Feuerbuchstaben",
+        "item.nm_fire.desc": "Flammende Buchstaben, die flackern.",
+        "item.nm_neon.name": "Neonlicht",
+        "item.nm_neon.desc": "Ein leuchtender, atmender Neonbuchstabe.",
+        "item.nm_rainbow.name": "Regenbogen",
+        "item.nm_rainbow.desc": "Ein fließender Regenbogen mit Leuchten.",
+        "item.nm_royal.name": "Königlich",
+        "item.nm_royal.desc": "Lila und Gold, mit einem Glanz, der über deinen Namen gleitet.",
+        "item.nm_galaxy.name": "Galaxie",
+        "item.nm_galaxy.desc": "Dein Name als funkelnde Galaxie.",
+        "item.bt_lime.name": "Limette",
+        "item.bt_lime.desc": "Startknopf und Reihen-Kacheln in frischem Limettengrün.",
+        "item.bt_peach.name": "Pfirsich",
+        "item.bt_peach.desc": "Startknopf und Reihen-Kacheln in sanftem Pfirsich.",
+        "item.bt_grape.name": "Traube",
+        "item.bt_grape.desc": "Tiefes, sanftes Lila für deine Knöpfe.",
+        "item.bt_sea.name": "Meerglas",
+        "item.bt_sea.desc": "Ruhiges Blaugrün, wie Meerglas.",
+        "item.bt_rose.name": "Rosa Wolke",
+        "item.bt_rose.desc": "Flauschiges Rosa für deine Knöpfe.",
+        "item.bt_cherry.name": "Kirschrot",
+        "item.bt_cherry.desc": "Saftiges Rot, wie eine reife Kirsche.",
+        "item.bt_mint.name": "Eisminze",
+        "item.bt_mint.desc": "Kühles, frisches Minzgrün.",
+        "item.bt_gold.name": "Goldene Stunde",
+        "item.bt_gold.desc": "Gold, das sanft glänzt.",
+        "item.bt_neon.name": "Neonlila",
+        "item.bt_neon.desc": "Leuchtendes Lila, das sanft pulsiert.",
+        "item.bt_ember.name": "Glühendes Feuer",
+        "item.bt_ember.desc": "Knöpfe wie glühende Kohlen.",
+        "item.bt_aurora.name": "Polarlicht",
+        "item.bt_aurora.desc": "Farben, die langsam hin und her schweben.",
+        "item.bt_rainbow.name": "Regenbogen",
+        "item.bt_rainbow.desc": "Knöpfe, die durch alle Farben laufen."
+    }
+    };
+    (function () {
+        var SUP = ['nl', 'en', 'de'], KEY = 'tafels_lang_v1';
+        function detect() {
+            var ls = [];
+            try { ls = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || '']; } catch (e) {}
+            for (var i = 0; i < ls.length; i++) {
+                var c = String(ls[i] || '').slice(0, 2).toLowerCase();
+                if (SUP.indexOf(c) >= 0) return c;
+            }
+            return 'en';
+        }
+        var lang;
+        try { lang = localStorage.getItem(KEY); } catch (e) {}
+        if (SUP.indexOf(lang) < 0) lang = detect();
+        var LOC = { nl: 'nl-NL', en: 'en-GB', de: 'de-DE' }[lang];
+        var D = I18N_DICT[lang], F = I18N_DICT.nl;
+        var pr;
+        try { pr = new Intl.PluralRules(LOC); } catch (e) { pr = { select: function (n) { return n === 1 ? 'one' : 'other'; } }; }
+        var nf = new Intl.NumberFormat(LOC);
+        window._n = function (x) { return nf.format(Math.round(Number(x) || 0)); };
+        window._d = function (x, min, max) {
+            return Number(x).toLocaleString(LOC, { minimumFractionDigits: min || 0, maximumFractionDigits: max == null ? 3 : max });
+        };
+        window._has = function (k) { return D[k] != null; };
+        window._t = function (k, v) {
+            var s = D[k];
+            if (s == null) s = F[k];
+            if (s == null) return k;
+            if (typeof s === 'object') s = s[pr.select(v && v.n != null ? Number(v.n) : 0)] || s.other;
+            if (v) s = s.replace(/\{(\w+)\}/g, function (m, x) { return v[x] != null ? String(v[x]) : m; });
+            return s;
+        };
+        // vaste gegevens aanvullen: lijst met id's (velden mogen 'b.text' zijn), object op sleutel, of plat object
+        function setPath(o, path, val) { var p = path.split('.'); for (var i = 0; i < p.length - 1; i++) { o = o[p[i]]; if (!o) return; } o[p[p.length - 1]] = val; }
+        window._loc = function (list, pre, fields) {
+            if (lang === 'nl') return;
+            list.forEach(function (it) { fields.forEach(function (f) { var k = pre + '.' + it.id + '.' + f; if (D[k] != null) setPath(it, f, D[k]); }); });
+        };
+        window._locMap = function (obj, pre, fields) {
+            if (lang === 'nl') return;
+            Object.keys(obj).forEach(function (id) { fields.forEach(function (f) { var k = pre + '.' + id + '.' + f; if (D[k] != null) obj[id][f] = D[k]; }); });
+        };
+        window._locFlat = function (obj, pre) {
+            if (lang === 'nl') return;
+            Object.keys(obj).forEach(function (id) { var k = pre + '.' + id; if (D[k] != null) obj[id] = D[k]; });
+        };
+        window._locShop = function (shop) {
+            if (lang === 'nl') return;
+            Object.keys(shop).forEach(function (cat) {
+                if (D['shop.' + cat] != null) shop[cat].label = D['shop.' + cat];
+                window._loc(shop[cat].items, 'item', ['name', 'desc']);
+            });
+        };
+        // vaste HTML: tekst en aria-label/title/placeholder vertalen door de Nederlandse tekst op te zoeken
+        var rev = null;
+        function norm(s) { return String(s).replace(/\s+/g, ' ').trim(); }
+        window._applyI18n = function (root) {
+            if (lang === 'nl' || !root) return;
+            if (!rev) { rev = {}; Object.keys(F).forEach(function (k) { if (k.indexOf('h.') === 0 && D[k] != null) rev[norm(F[k])] = D[k]; }); }
+            var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, todo = [];
+            while ((n = w.nextNode())) {
+                var p = n.parentNode && n.parentNode.nodeName;
+                if (p === 'SCRIPT' || p === 'STYLE') continue;
+                var key = norm(n.nodeValue);
+                if (key && rev[key] != null) todo.push([n, rev[key]]);
+            }
+            todo.forEach(function (x) {
+                var m = /^(\s*)[\s\S]*?(\s*)$/.exec(x[0].nodeValue);
+                x[0].nodeValue = m[1] + x[1] + m[2];
+            });
+            ['aria-label', 'title', 'placeholder'].forEach(function (a) {
+                root.querySelectorAll('[' + a + ']').forEach(function (el) { var v = rev[norm(el.getAttribute(a))]; if (v != null) el.setAttribute(a, v); });
+            });
+        };
+        window.I18N = {
+            lang: lang, locale: LOC, langs: SUP,
+            set: function (l) {
+                if (SUP.indexOf(l) < 0) return;
+                try { localStorage.setItem(KEY, l); sessionStorage.setItem('tafels_nosplash', '1'); sessionStorage.setItem('tafels_resume', 'settings'); } catch (e) {}
+                location.reload();
+            }
+        };
+        var de = document.documentElement;
+        de.lang = lang;
+        if (lang !== 'nl') {
+            document.title = window._t('app.title');
+            de.style.setProperty('--t-new', JSON.stringify(window._t('new')));
+        }
+    })();
+    </script>
 </head>
 <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo-mark" viewBox="0 0 512 512"><defs>
@@ -3948,6 +5684,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             replay();
             timers.push(setTimeout(end, 450));
         }
+        try { if (sessionStorage.getItem('tafels_nosplash')) { sessionStorage.removeItem('tafels_nosplash'); skipped = true; api.skipped = true; end(); return; } } catch (e) {}
         s.addEventListener('pointerdown', skip);
         // de animatie en de tijd hieronder starten bij het eerste getekende beeld, ook als het laden even duurt
         function begin(ts) {
@@ -4146,6 +5883,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             <button type="button" id="st-vfx-motion" class="st-sw" role="switch" aria-checked="true" data-st="motion" aria-label="Bewegende animaties"><i></i></button>
                         </div>
                     </div>
+                    <div class="st-card">
+                        <h3 class="st-h">🌐 Taal</h3>
+                        <div id="st-lang" class="st-chips">
+                            <button type="button" class="st-chip" data-lang="nl" lang="nl">Nederlands</button>
+                            <button type="button" class="st-chip" data-lang="en" lang="en">English</button>
+                            <button type="button" class="st-chip" data-lang="de" lang="de">Deutsch</button>
+                        </div>
+                    </div>
                     <div id="st-range-card" class="st-card hidden">
                         <h3 class="st-h">🔢 Tafels</h3>
                         <div id="st-range-who" class="st-sub"></div>
@@ -4237,7 +5982,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     <div id="mk-wallet" class="mk-wallet" title="XP die je kunt besteden"><span class="mk-coin" aria-hidden="true"></span><span id="mk-xp">0</span><small>XP</small></div>
                 </div>
                 <div id="mk-tabs" class="mk-tabs" role="tablist" aria-label="Soorten upgrades"></div>
-                <div class="mk-prog-row"><span><b id="mk-cat-name">Helden</b> van jou</span><i class="mk-pbar" aria-hidden="true"><i id="mk-cat-bar"></i></i><b id="mk-cat-count">0/0</b></div>
+                <div class="mk-prog-row"><span id="mk-cat-lab"><b>Helden</b> van jou</span><i class="mk-pbar" aria-hidden="true"><i id="mk-cat-bar"></i></i><b id="mk-cat-count">0/0</b></div>
                 <div class="mk-scroll" id="mk-scroll"><div id="mk-grid" class="mk-grid"></div></div>
                 <div class="mk-hint">Je level blijft altijd staan. Alleen je te besteden XP gaat eraf.</div>
             </div>
@@ -5130,7 +6875,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             musicLabel() {
-                if (this.musicTheme === 'off') return 'Uit';
+                if (this.musicTheme === 'off') return _t('music.off');
                 if (this.musicTheme === 'mix') return 'Mix';
                 return MUSIC_TRACKS[this.musicTheme].name.split(' ')[0];
             }
@@ -9259,6 +11004,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
          * ============================================================================
          */
         document.addEventListener('DOMContentLoaded', () => {
+            _applyI18n(document.body);
             const TOTAL_QUESTIONS = 20;
             const CHEST_XP = 50;
             // Moeilijkheid per som, op basis van eerdere antwoorden (zelfde kleuren als de heatmap)
@@ -9267,6 +11013,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 hard:  { mult: 2,   icon: '🌶️', name: 'Pittige sommen', text: 'die eerder lastig waren' },
                 boss:  { mult: 3,   icon: '🐉', name: 'Eindbaas verslagen', text: 'die je vaak fout had' }
             };
+            _locMap(DIFF_TIERS, 'diff', ['name', 'text']);
             const DIFF_ORDER = ['boss', 'hard', 'known'];
             const classifySum = (st) => {
                 if (!st) return 'new';
@@ -9280,10 +11027,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             // ===== BOOSTERKAARTEN: kaartenset en vaste pakje-samenstelling =====
             const BX_RARITY = {
-                common: { name: 'Gewoon', rank: 0 },
-                rare:   { name: 'Zeldzaam', rank: 1 },
-                epic:   { name: 'Episch', rank: 2 },
-                legend: { name: 'Legendarisch', rank: 3 }
+                common: { name: _t('rar.common'), rank: 0 },
+                rare:   { name: _t('rar.rare'), rank: 1 },
+                epic:   { name: _t('rar.epic'), rank: 2 },
+                legend: { name: _t('rar.legend'), rank: 3 }
             };
             // Let op: de id's blijven gelijk (ze staan in opgeslagen verzamelingen); alleen namen, teksten en waarden zijn aangepast
             // <<CSV:BX_CARDS (gegenereerd uit items.csv; pas de csv aan en niet deze regels)
@@ -9346,9 +11093,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 { id: 'ev_ring', r: 'legend', icon: '💍', name: 'Zegelring', lore: 'Wat hij verzegelt, is driedubbel waard.', price: 250000, b: { k: 'xp', v: 2, text: 'Driedubbele XP op elk goed antwoord' }, p: { k: 'wrongpct', v: 0.35, text: 'Elk fout antwoord kost 35% van je XP uit deze ronde' } }
             ];
             // CSV:EV_ITEMS>>
+            // Namen en teksten in de gekozen taal (Nederlands staat hierboven; zie _loc in het taalscript)
+            _loc(BX_CARDS, 'card', ['name', 'text']);
+            _loc(EV_ITEMS, 'ev', ['name', 'lore', 'b.text', 'p.text']);
             // Uiterlijk en soort per effect
             const BX_TYPE = { xp: 'xp', speed: 'speed', hard: 'hard', streak: 'streak', hot: 'streak', warm: 'timing', sprint: 'timing', mile: 'timing', last: 'timing', chain: 'timing', chest: 'treasure', boss: 'treasure', comeback: 'guard', shield: 'guard', star: 'star', perfect: 'combo', time: 'combo', total: 'combo', team: 'combo', rainbow: 'combo', fasthard: 'combo', perftime: 'combo' };
             const BX_TYPE_LABEL = { xp: 'XP-boost', speed: 'Snelheid', hard: 'Moeilijke sommen', streak: 'Reeks', hot: 'Reeks', warm: 'Start', sprint: 'Eindsprint', mile: 'Mijlpaal', last: 'Finale', chain: 'Combo', chest: 'Schatkist', boss: 'Eindbaas', comeback: 'Herstel', shield: 'Bescherming', star: 'Tafelster', perfect: 'Perfecte ronde', time: 'Tijd', total: 'Afsluiter', team: 'Combo', rainbow: 'Combo', fasthard: 'Combo', perftime: 'Combo' };
+            _locFlat(BX_TYPE_LABEL, 'ctype');
             const BX_BY_ID = {};
             BX_CARDS.forEach((c) => { BX_BY_ID[c.id] = c; });
             const BX_MAX = 3;
@@ -9363,6 +11114,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 { max: 180, mult: 1.05,  icon: '👟', name: 'Sprinter' },
                 { max: 300, mult: 1.025, icon: '🐢', name: 'Doorzetter' }
             ];
+            TIME_TIERS.forEach((x, i) => { if (_has(`time.${i}`)) x.name = _t(`time.${i}`); });
             const store = new StatsStore();
             const ALL_TABLES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
             // Bereik: tafels én factoren lopen van 1 t/m state.maxN (10 of 12). Dat is een instelling per speler.
@@ -9737,7 +11489,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const m = document.getElementById('mastery-total');
                 if (m) {
                     const full = total >= 3 * nMax;
-                    m.textContent = `${full ? '🏆' : '⭐'} ${total}/${3 * nMax}` + (ds > 0 ? ` · 🔥 ${ds} ${ds === 1 ? 'dag' : 'dagen'}` : '');
+                    m.textContent = `${full ? '🏆' : '⭐'} ${total}/${3 * nMax}` + (ds > 0 ? ` · 🔥 ${_t('days', { n: ds })}` : '');
                     m.classList.toggle('champ-on', full);
                     if (full) m.setAttribute('role', 'button'); else m.removeAttribute('role');
                 }
@@ -9825,33 +11577,33 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 rangeBump();
 
                 const t = state.tally;
-                const rows = [{ icon: '🎯', label: 'Goede antwoorden', sub: `${t.correct} van ${TOTAL_QUESTIONS} goed × 20 XP`, value: t.base }];
-                if (t.speedXP > 0) rows.push({ icon: '⚡', label: 'Snelheidsbonus', sub: `${t.fastCount}× snel beantwoord · 2,5× XP`, value: t.speedXP });
-                if (t.streakXP > 0) rows.push({ icon: '🔥', label: 'Reeksbonus', sub: `Beste reeks: ${state.bestStreak} op een rij`, value: t.streakXP });
-                if (t.chests > 0) rows.push({ icon: '🎁', label: t.chests === 1 ? 'Schatkist' : 'Schatkisten', sub: `${t.chests} × ${CHEST_XP} XP`, value: t.chestXP });
+                const rows = [{ icon: '🎯', label: _t('vx.correct'), sub: _t('vx.correctSub', { a: t.correct, b: TOTAL_QUESTIONS }), value: t.base }];
+                if (t.speedXP > 0) rows.push({ icon: '⚡', label: _t('vx.speed'), sub: _t('vx.speedSub', { n: t.fastCount }), value: t.speedXP });
+                if (t.streakXP > 0) rows.push({ icon: '🔥', label: _t('vx.streak'), sub: _t('vx.streakSub', { n: state.bestStreak }), value: t.streakXP });
+                if (t.chests > 0) rows.push({ icon: '🎁', label: _t('vx.chests', { n: t.chests }), sub: `${t.chests} × ${CHEST_XP} XP`, value: t.chestXP });
                 DIFF_ORDER.forEach((k) => {
                     const d = t.diff[k];
                     const dt = DIFF_TIERS[k];
                     if (d.n > 0 && d.xp !== 0) {
-                        const mTxt = String(dt.mult).replace('.', ',');
-                        rows.push({ icon: dt.icon, label: `${dt.name} ×${mTxt}`, sub: `${d.n} ${d.n === 1 ? 'som' : 'sommen'} ${dt.text}`, value: d.xp, big: k === 'boss' });
+                        const mTxt = _d(dt.mult);
+                        rows.push({ icon: dt.icon, label: `${dt.name} ×${mTxt}`, sub: `${_t('sums', { n: d.n })} ${dt.text}`, value: d.xp, big: k === 'boss' });
                     }
                 });
-                if (perfect) rows.push({ icon: '👑', label: 'Perfecte ronde', sub: `${TOTAL_QUESTIONS} van ${TOTAL_QUESTIONS} goed!`, value: bonus, big: true });
+                if (perfect) rows.push({ icon: '👑', label: _t('vx.perfect'), sub: _t('vx.perfectSub', { a: TOTAL_QUESTIONS }), value: bonus, big: true });
                 newStars.slice(0, 3).forEach((ns) => {
-                    rows.push({ icon: '⭐', label: `Tafel van ${ns.t}`, sub: `${'★'.repeat(ns.n)}${'☆'.repeat(3 - ns.n)} · nieuwe tafelster!`, value: ns.xp, big: true, ns: true });
+                    rows.push({ icon: '⭐', label: _t('tableOf', { t: ns.t }), sub: `${'★'.repeat(ns.n)}${'☆'.repeat(3 - ns.n)} · ${_t('vx.newStar')}`, value: ns.xp, big: true, ns: true });
                 });
                 if (newStars.length > 3) {
                     const rest = newStars.slice(3);
-                    rows.push({ icon: '⭐', label: rest.length === 1 ? 'Nog 1 tafelster' : `Nog ${rest.length} tafelsterren`, sub: 'Je tafels worden steeds sterker', value: rest.reduce((a, x) => a + x.xp, 0), big: true });
+                    rows.push({ icon: '⭐', label: _t('vx.moreStars', { n: rest.length }), sub: _t('vx.moreStarsSub'), value: rest.reduce((a, x) => a + x.xp, 0), big: true });
                 }
                 if (usedCards.length && state.boost.total > 0) {
-                    rows.push({ icon: '📦', label: 'Boosterbonus', sub: usedCards.map((id) => BX_BY_ID[id].name).join(', '), value: state.boost.total, boost: true });
+                    rows.push({ icon: '📦', label: _t('vx.boost'), sub: usedCards.map((id) => BX_BY_ID[id].name).join(', '), value: state.boost.total, boost: true });
                 }
                 evSummaryRows(rows);
                 if (tier && timeExtra > 0) {
-                    const pTxt = `+${String(Math.round((tier.mult - 1) * 1000) / 10).replace('.', ',')}%`;
-                    rows.push({ icon: tier.icon, label: `${tier.name} ${pTxt}`, sub: `Ronde in ${secs} s · ${pTxt} op alles`, value: timeExtra, big: tier.mult >= 1.25 });
+                    const pTxt = `+${_d(Math.round((tier.mult - 1) * 1000) / 10)}%`;
+                    rows.push({ icon: tier.icon, label: `${tier.name} ${pTxt}`, sub: _t('vx.timeSub', { s: secs, p: pTxt }), value: timeExtra, big: tier.mult >= 1.25 });
                 }
 
                 state.roundSummary = {
@@ -9873,7 +11625,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.body.classList.toggle('r10', n === 10);
                 els.tableButtons.forEach((btn) => btn.classList.toggle('out', Number(btn.dataset.table) > n));
                 const grid = document.getElementById('tables-grid');
-                if (grid) grid.setAttribute('aria-label', `Tafels 1 tot en met ${n}`);
+                if (grid) grid.setAttribute('aria-label', _t('aria.tables', { n }));
                 if (activeSelected().length === 0) activeTables().forEach((t) => state.selectedTables.add(t));
             }
 
@@ -10069,12 +11821,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 els.chestBanner.classList.remove('open');
                 els.chestBanner.classList.add('active');
                 els.chestIco.textContent = '🎁';
-                els.chestText.textContent = 'Schatkist!';
+                els.chestText.textContent = _t('chest.title');
                 buzz([30, 60, 30]);
                 setTimeout(() => {
                     els.chestBanner.classList.add('open');
                     els.chestIco.textContent = '✨';
-                    els.chestText.textContent = `Schatkist! +${XP} XP`;
+                    els.chestText.textContent = _t('chest.got', { x: XP });
                     audio.playBonusChest();
                     fx.spawnCoinFountain(fx.width * 0.5, fx.height * 0.32, 26, 1);
                     fx.spawnConfetti(fx.width * 0.5, fx.height * 0.25, 34);
@@ -10536,8 +12288,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
              * samenvallen: breken, anker, opbouw, klimax, rust.
              * ========================================================================
              */
-            const vxNF = new Intl.NumberFormat('nl-NL');
-            const fmtN = (n) => vxNF.format(Math.round(Number(n)));
+            const fmtN = (n) => _n(n);
 
             // Korte animatieklasse die zichzelf weer opruimt (anders speelt hij opnieuw af zodra het scherm terugkomt)
             function flashEl(el, cls, ms) {
@@ -11280,7 +13031,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 d.stage.classList.add('vx-done');
                 const rs = d.rs;
                 const sr = document.getElementById('vx-sr');
-                if (sr) sr.textContent = `Ronde klaar. Totaal ${fmtN(rs.total)} XP en ${rs.stars} ${rs.stars === 1 ? 'ster' : 'sterren'}.`;
+                if (sr) sr.textContent = _t('vx.sr', { x: fmtN(rs.total), s: _t('stars', { n: rs.stars }) });
             }
 
             /** Alles meteen op de eindstand zetten (overslaan) */
@@ -11479,7 +13230,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const stage = els.victoryStage;
                 const rowsData = rs.rows;
                 const n = rowsData.length;
-                const recordText = rs.newRecord ? 'Nieuw XP-record' : (rs.faster ? 'Sneller dan vorige keer' : '');
+                const recordText = rs.newRecord ? _t('vx.record') : (rs.faster ? _t('vx.faster') : '');
                 const levelUp = rs.levelAfter > rs.levelBefore;
                 const lvl = vxLevelOf({
                     perfect: rs.perfect, record: rs.newRecord, bigStar: rs.newStars.some((s) => s.n >= 3),
@@ -11513,7 +13264,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     return row;
                 });
                 const heading = els.victoryHeading;
-                heading.textContent = rs.perfect ? 'ONVERSLAANBAAR!' : (state.score >= 16 ? 'Geweldige ronde!' : 'Ronde voltooid!');
+                heading.textContent = rs.perfect ? _t('vx.h.perfect') : (state.score >= 16 ? _t('vx.h.great') : _t('vx.h.done'));
                 const kicker = els.victoryKicker;
                 kicker.textContent = recordText;
                 const totBox = document.getElementById('loot-total-val');
@@ -11536,8 +13287,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const packsBtn = document.getElementById('victory-packs');
                 if (rs.newPacks) {
                     document.getElementById('vp-txt').textContent = rs.fastPack
-                        ? (rs.newPacks === 1 ? '⚡ Snelle ronde! Pakje openen' : `⚡ Snelle ronde! ${rs.newPacks} pakjes`)
-                        : (rs.newPacks === 1 ? '1 nieuw pakje! Openen' : `${rs.newPacks} nieuwe pakjes! Openen`);
+                        ? _t('vx.fastPacks', { n: rs.newPacks })
+                        : _t('vx.newPacks', { n: rs.newPacks });
                     packsBtn.classList.remove('hidden');
                     packsBtn.classList.add('vx-off');
                 } else {
@@ -11557,7 +13308,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 arc.setAttribute('stroke-dasharray', '0 100');
                 arcG.setAttribute('stroke-dasharray', '0 100');
                 dot.style.opacity = '0';
-                els.victoryHint.textContent = 'Tik om over te slaan';
+                els.victoryHint.textContent = _t('vx.skip');
 
                 const d = {
                     rs, plan, stage, n, rowsData, rowEls, fracs, nsRows, recordText,
@@ -11655,34 +13406,34 @@ body.no-motion .xp-hud.level-up::after { display: none; }
              * ========================================================================
              */
             function getCellInfo(stats) {
-                if (!stats) return { cls: '', label: 'Nieuw' };
+                if (!stats) return { cls: '', label: _t('hm.new') };
                 // Groen: >= 75% goed EN gemiddeld <= 5,5s
                 if (stats.accuracy >= 0.75 && stats.avgTime <= 5.5) {
-                    return { cls: 'fast', label: 'Snel & goed' };
+                    return { cls: 'fast', label: _t('hm.fast') };
                 }
                 // Geel: >= 50% goed EN gemiddeld <= 10,0s
                 if (stats.accuracy >= 0.50 && stats.avgTime <= 10.0) {
-                    return { cls: 'slow', label: 'Traag' };
+                    return { cls: 'slow', label: _t('hm.slow') };
                 }
                 // Rood: < 50% goed OF gemiddeld > 10,0s
-                return { cls: 'hard', label: 'Oefenen' };
+                return { cls: 'hard', label: _t('hm.hard') };
             }
 
             function updateHeatmapDetail(detailEl, factor, table) {
                 const stats = store.get(factor, table);
                 const prod = factor * table;
                 if (!stats) {
-                    detailEl.innerHTML = `<span class="hd-title"><strong>${factor} × ${table} = ${prod}</strong></span><span class="hd-line">Nog niet gevraagd</span>`;
+                    detailEl.innerHTML = `<span class="hd-title"><strong>${factor} × ${table} = ${prod}</strong></span><span class="hd-line">${_t('hm.notAsked')}</span>`;
                     return;
                 }
                 const info = getCellInfo(stats);
                 const accPct = Math.round(stats.accuracy * 100);
-                const avgStr = stats.avgTime.toFixed(1).replace('.', ',');
+                const avgStr = _d(stats.avgTime, 1, 1);
                 const wrong = stats.attempts - stats.correct;
-                const times = stats.attempts === 1 ? '1× gevraagd' : `${stats.attempts}× gevraagd`;
+                const times = _t('hm.asked', { n: stats.attempts });
                 detailEl.innerHTML = `<span class="hd-title"><strong>${factor} × ${table} = ${prod}</strong> (${info.label})</span>`
-                    + `<span class="hd-line"><strong class="hd-count">${times}</strong> · ${stats.correct} goed`
-                    + `${wrong > 0 ? `, ${wrong} fout` : ''} · ${accPct}% · gem. <strong class="hd-time">${avgStr} s</strong></span>`;
+                    + `<span class="hd-line"><strong class="hd-count">${times}</strong> · ${_t('hm.right', { n: stats.correct })}`
+                    + `${wrong > 0 ? `, ${_t('hm.wrong', { n: wrong })}` : ''} · ${accPct}% · ${_t('hm.avg')} <strong class="hd-time">${avgStr} s</strong></span>`;
             }
 
             function renderHeatmapMatrix(gridEl, detailEl) {
@@ -11716,7 +13467,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         cell.type = 'button';
                         cell.className = `hm-cell ${info.cls}`.trim();
                         cell.textContent = String(f * t);
-                        cell.setAttribute('aria-label', `${f} keer ${t} is ${f * t}`);
+                        cell.setAttribute('aria-label', _t('aria.cell', { a: f, b: t, c: f * t }));
 
                         const selectCell = () => {
                             gridEl.querySelectorAll('.active-cell').forEach((c) => c.classList.remove('active-cell'));
@@ -11734,18 +13485,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function showSummaryScreen() {
                 const rs = state.roundSummary || { stars: 0, newStars: [], total: state.roundXP };
                 els.finalScore.textContent = String(state.score);
-                els.finalTime.textContent = `${state.roundElapsedSec.toFixed(1).replace('.', ',')} s`;
-                document.getElementById('final-xp').textContent = `+${Math.round(rs.total).toLocaleString('nl-NL')}`;
+                els.finalTime.textContent = `${_d(state.roundElapsedSec, 1, 1)} s`;
+                document.getElementById('final-xp').textContent = `+${_n(rs.total)}`;
 
                 const perfect = state.score === TOTAL_QUESTIONS;
 
                 const chips = [];
-                if (rs.stars > 0) chips.push(`Ronde: ${'★'.repeat(rs.stars)}${'☆'.repeat(3 - rs.stars)}`);
-                if (rs.newRecord) chips.push('🏆 Nieuw XP-record!');
-                if (rs.faster) chips.push('⏱️ Sneller dan vorige keer!');
-                if (rs.levelAfter > rs.levelBefore) chips.push(`⬆️ Level ${rs.levelAfter}!`);
-                rs.newStars.forEach((ns) => chips.push(`⭐ Tafel van ${ns.t}: ${'★'.repeat(ns.n)}`));
-                if (rs.dayStreak >= 1) chips.push(`🔥 ${rs.dayStreak} ${rs.dayStreak === 1 ? 'dag' : 'dagen'} op rij`);
+                if (rs.stars > 0) chips.push(`${_t('sum.round')} ${'★'.repeat(rs.stars)}${'☆'.repeat(3 - rs.stars)}`);
+                if (rs.newRecord) chips.push('🏆 ' + _t('sum.record'));
+                if (rs.faster) chips.push('⏱️ ' + _t('sum.faster'));
+                if (rs.levelAfter > rs.levelBefore) chips.push(`⬆️ ${_t('sum.level', { n: rs.levelAfter })}`);
+                rs.newStars.forEach((ns) => chips.push(`⭐ ${_t('tableOf', { t: ns.t })}: ${'★'.repeat(ns.n)}`));
+                if (rs.dayStreak >= 1) chips.push(`🔥 ${_t('sum.days', { n: rs.dayStreak })}`);
                 const exEl = document.getElementById('summary-extras');
                 exEl.innerHTML = chips.map((c) => `<span class="extra-chip">${c}</span>`).join('');
                 exEl.classList.toggle('hidden', chips.length === 0);
@@ -11764,7 +13515,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 }
 
                 els.resetConfirmBar.classList.add('hidden');
-                els.heatmapDetail.innerHTML = '<span>Tik op een vakje in de heatmap voor details.</span>';
+                els.heatmapDetail.innerHTML = `<span>${_t('hm.tip')}</span>`;
                 renderHeatmapMatrix(els.heatmapGrid, els.heatmapDetail);
                 showScreen('summary');
             }
@@ -11822,7 +13573,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     lastBackAt = Date.now();
                     history.pushState({ tafels: 1 }, '');
                     const toast = document.createElement('div');
-                    toast.textContent = 'Druk nogmaals op terug om af te sluiten';
+                    toast.textContent = _t('toast.back');
                     toast.style.cssText = 'position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1e1b4b;color:#fff;padding:9px 16px;border-radius:999px;font-size:.8rem;font-weight:700;z-index:70;box-shadow:0 8px 20px rgba(0,0,0,.3);pointer-events:none;';
                     document.body.appendChild(toast);
                     setTimeout(() => toast.remove(), 2000);
@@ -11870,13 +13621,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 store.clearStats();
                 els.resetConfirmBar.classList.add('hidden');
                 renderHeatmapMatrix(els.heatmapGrid, els.heatmapDetail);
-                els.heatmapDetail.innerHTML = '<span style="color:#059669;font-weight:700;">Statistieken gewist.</span>';
+                els.heatmapDetail.innerHTML = `<span style="color:#059669;font-weight:700;">${_t('hm.cleared')}</span>`;
             });
 
             // Losse Heatmap Modal vanaf startscherm
             bindFastTap(els.btnOpenHeatmap, () => {
                 els.modalResetConfirm.classList.add('hidden');
-                els.modalHeatmapDetail.innerHTML = '<span>Tik op een vakje in de heatmap voor details.</span>';
+                els.modalHeatmapDetail.innerHTML = `<span>${_t('hm.tip')}</span>`;
                 renderHeatmapMatrix(els.modalHeatmapGrid, els.modalHeatmapDetail);
                 els.modalHeatmap.classList.remove('hidden');
             });
@@ -11892,7 +13643,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 renderMastery();
                 els.modalResetConfirm.classList.add('hidden');
                 renderHeatmapMatrix(els.modalHeatmapGrid, els.modalHeatmapDetail);
-                els.modalHeatmapDetail.innerHTML = '<span style="color:#059669;font-weight:700;">Statistieken gewist.</span>';
+                els.modalHeatmapDetail.innerHTML = `<span style="color:#059669;font-weight:700;">${_t('hm.cleared')}</span>`;
             });
 
             // Startknop: één rustige puls per maat van de menumuziek (valt de muziek weg, dan elke 2,5 s)
@@ -11998,30 +13749,30 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             function renderProfiles() {
                 const list = profilesData.list;
-                pfEl.heading.textContent = list.length === 0 ? 'Welkom! Maak je profiel' : 'Wie speelt er?';
+                pfEl.heading.textContent = list.length === 0 ? _t('pf.welcome') : _t('pf.who');
                 let html = '';
                 for (let i = 0; i < MAX_PROFILES; i++) {
                     const pr = list[i];
                     if (!pr) {
-                        html += `<button type="button" class="pf-card pf-empty" data-act="new"><span class="pf-plus">＋</span><span class="pf-name">Nieuw profiel</span></button>`;
+                        html += `<button type="button" class="pf-card pf-empty" data-act="new"><span class="pf-plus">＋</span><span class="pf-name">${_t('pf.new')}</span></button>`;
                     } else if (pfPendingDelete === pr.id) {
-                        html += `<div class="pf-card pf-confirm"><span class="pf-conf-text">Alles van ${escapeHtml(pr.name)} wissen?</span><button type="button" class="pf-btn pf-btn-del" data-act="del-yes" data-id="${pr.id}">Ja, wis</button><button type="button" class="pf-btn pf-btn-ghost" data-act="del-no">Nee</button></div>`;
+                        html += `<div class="pf-card pf-confirm"><span class="pf-conf-text">${_t('pf.delQ', { name: escapeHtml(pr.name) })}</span><button type="button" class="pf-btn pf-btn-del" data-act="del-yes" data-id="${pr.id}">${_t('yesWipe')}</button><button type="button" class="pf-btn pf-btn-ghost" data-act="del-no">${_t('no')}</button></div>`;
                     } else {
                         const sm = profileSummary(pr.id);
                         const cv = cosView(pr);
-                        html += `<div class="pf-card${pfManaging ? ' managing' : ''}"><button type="button" class="pf-main" data-act="pick" data-id="${pr.id}"><span class="pf-avatar av"${avAttrs(cv.frame, cv.aura)}>${avInner(cv.emoji, cv.aura, cv.acc)}</span><span class="pf-info"><span class="pf-name ${cv.nameCls}">${escapeHtml(pr.name)}</span><span class="pf-meta">LVL ${sm.level} · ⭐ ${sm.stars}/${sm.max}</span></span><span class="pf-go">▶</span></button>${pfManaging ? `<button type="button" class="pf-trash" aria-label="Verwijder ${escapeHtml(pr.name)}" data-act="del" data-id="${pr.id}">🗑</button>` : ''}</div>`;
+                        html += `<div class="pf-card${pfManaging ? ' managing' : ''}"><button type="button" class="pf-main" data-act="pick" data-id="${pr.id}"><span class="pf-avatar av"${avAttrs(cv.frame, cv.aura)}>${avInner(cv.emoji, cv.aura, cv.acc)}</span><span class="pf-info"><span class="pf-name ${cv.nameCls}">${escapeHtml(pr.name)}</span><span class="pf-meta">LVL ${sm.level} · ⭐ ${sm.stars}/${sm.max}</span></span><span class="pf-go">▶</span></button>${pfManaging ? `<button type="button" class="pf-trash" aria-label="${_t('pf.delAria', { name: escapeHtml(pr.name) })}" data-act="del" data-id="${pr.id}">🗑</button>` : ''}</div>`;
                     }
                 }
                 pfEl.list.innerHTML = html;
                 pfEl.manage.classList.toggle('hidden', list.length === 0);
-                pfEl.manage.textContent = pfManaging ? '✔ Klaar' : '✏️ Profielen beheren';
+                pfEl.manage.textContent = pfManaging ? '✔ ' + _t('done') : '✏️ ' + _t('pf.manage');
             }
 
             function showProfileCreate() {
                 pfEl.list.classList.add('hidden');
                 pfEl.manage.classList.add('hidden');
                 pfEl.create.classList.remove('hidden');
-                pfEl.heading.textContent = profilesData.list.length === 0 ? 'Welkom! Maak je profiel' : 'Nieuw profiel';
+                pfEl.heading.textContent = profilesData.list.length === 0 ? _t('pf.welcome') : _t('pf.new');
                 const used = new Set(profilesData.list.map((p) => p.avatar));
                 pfAvatar = AVATARS.find((a) => !used.has(a)) || AVATARS[0];
                 renderAvatarPicker();
@@ -12149,7 +13900,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ================================================================
             // PUNTENWINKEL: cosmetica kopen met XP (vaste prijzen, niets willekeurigs)
             // ================================================================
-            const RARITIES = { common: 'Gewoon', rare: 'Zeldzaam', epic: 'Episch', legendary: 'Legendarisch' };
+            const RARITIES = { common: _t('rar.common'), rare: _t('rar.rare'), epic: _t('rar.epic'), legendary: _t('rar.legend') };
             const TIER = { common: 0, rare: 1, epic: 2, legendary: 3 };
             const SHOP = {
                 avatar: { label: 'Helden', icon: '🦊', items: [
@@ -12239,9 +13990,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     { id: 'bt_rainbow', name: 'Regenboog', r: 'legendary', price: 52000, desc: 'Knoppen die door alle kleuren draaien.' }
                 ] }
             };
+            _locShop(SHOP);
             const ITEM = {};
             Object.entries(SHOP).forEach(([cat, c]) => c.items.forEach((it) => { it.cat = cat; ITEM[it.id] = it; }));
-            const fmtXP = (n) => Math.round(n).toLocaleString('nl-NL');
+            const fmtXP = (n) => _n(n);
 
             function loadCos(id) {
                 const d = readJSON(`tafels_${id}_cos`, null) || {};
@@ -12296,7 +14048,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const v = pr ? cosView(pr) : { emoji: '🦊', frame: null, aura: null, acc: null, nameCls: '', btn: null };
                 setAv(av, v);
                 nm.className = `hp-name ${v.nameCls}`.trim();
-                nm.textContent = pr ? pr.name : 'Speler';
+                nm.textContent = pr ? pr.name : _t('player');
                 if (v.btn) document.body.setAttribute('data-btn', v.btn); else document.body.removeAttribute('data-btn');
             }
 
@@ -12307,7 +14059,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const mkScroll = document.getElementById('mk-scroll');
             mkTabs.innerHTML = Object.entries(SHOP).map(([k, c]) => `<button type="button" class="mk-tab" role="tab" data-tab="${k}"><span class="mk-ti" aria-hidden="true">${c.icon}</span>${c.label}</button>`).join('');
 
-            function mkProfile() { return profilesData.list.find((p) => p.id === mk.id) || { id: mk.id, name: 'Speler', avatar: '🦊' }; }
+            function mkProfile() { return profilesData.list.find((p) => p.id === mk.id) || { id: mk.id, name: _t('player'), avatar: '🦊' }; }
 
             // Het saldo telt rustig af of op, zodat je ziet wat een aankoop kost
             function mkSetWallet(v, animate) {
@@ -12338,7 +14090,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (it.cat === 'aura') return av({ emoji, frame: eq.frame, aura: it.id, acc: eq.acc });
                 if (it.cat === 'acc') return av({ emoji, frame: eq.frame, aura: eq.aura, acc: it.id });
                 if (it.cat === 'name') return `<span class="mk-nm nm-fx ${it.id}">${escapeHtml(pr.name)}</span>`;
-                return `<span class="mk-btnprev" data-btn="${it.id}"><span class="btn-start mk-sample"><span class="bs-main">Start</span></span><span class="table-btn selected mk-tile">7</span></span>`;
+                return `<span class="mk-btnprev" data-btn="${it.id}"><span class="btn-start mk-sample"><span class="bs-main">${_t('start')}</span></span><span class="table-btn selected mk-tile">7</span></span>`;
             }
 
             function mkRender(animWallet) {
@@ -12354,7 +14106,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const cat = SHOP[mk.tab];
                 const items = cat.items.slice().sort((a, b) => TIER[a.r] - TIER[b.r] || a.price - b.price);
                 const have = items.filter((it) => cos.owned.includes(it.id)).length;
-                document.getElementById('mk-cat-name').textContent = cat.label;
+                document.getElementById('mk-cat-lab').innerHTML = _t('mk.catOwned', { cat: cat.label });
                 document.getElementById('mk-cat-count').textContent = `${have}/${items.length}`;
                 document.getElementById('mk-cat-bar').style.setProperty('--p', `${Math.round((have / items.length) * 100)}%`);
                 mkGrid.innerHTML = items.map((it, i) => {
@@ -12362,8 +14114,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     const eq = cos.eq[it.cat] === it.id;
                     const poor = !owned && wallet < it.price;
                     const pct = Math.max(4, Math.min(100, Math.round((wallet / it.price) * 100)));
-                    const foot = eq ? '<i class="mk-ok">★</i>In gebruik' : (owned ? '<i class="mk-ok">✓</i>Van jou' : `<i class="mk-coin sm" aria-hidden="true"></i>${fmtXP(it.price)}`);
-                    const label = `${it.name}, ${RARITIES[it.r]}, ${eq ? 'in gebruik' : (owned ? 'van jou' : `${fmtXP(it.price)} XP`)}`;
+                    const foot = eq ? '<i class="mk-ok">★</i>' + _t('mk.inUse') : (owned ? '<i class="mk-ok">✓</i>' + _t('mk.owned') : `<i class="mk-coin sm" aria-hidden="true"></i>${fmtXP(it.price)}`);
+                    const label = `${it.name}, ${RARITIES[it.r]}, ${eq ? _t('mk.inUseL') : (owned ? _t('mk.ownedL') : `${fmtXP(it.price)} XP`)}`;
                     return `<button type="button" class="mk-card r-${it.r}${owned ? ' owned' : ''}${eq ? ' equipped' : ''}${poor ? ' poor' : ''}" data-id="${it.id}" style="--i:${i}" aria-label="${label}"><span class="mk-rar"><i class="mk-gem"></i>${RARITIES[it.r]}</span><span class="mk-stage"><span class="mk-prev">${previewHTML(it, pr, cos, it.cat === 'avatar')}</span></span><span class="mk-card-name">${it.name}</span><span class="mk-card-foot">${foot}${poor ? `<b class="mk-prog" style="--p:${pct}%"></b>` : ''}</span></button>`;
                 }).join('');
             }
@@ -12411,18 +14163,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!owned) {
                     const short = it.price - wallet;
                     const pct = Math.max(3, Math.min(100, Math.round((wallet / it.price) * 100)));
-                    info = `<div class="mk-p-money"><div class="mk-p-line"><span class="mk-p-price"><i class="mk-coin" aria-hidden="true"></i>${fmtXP(it.price)}</span><span>Jouw saldo <b>${fmtXP(wallet)}</b></span></div>${short > 0
-                        ? `<div class="mk-p-bar"><i style="--p:${pct}%"></i></div><div class="mk-p-line"><span>Nog <b>${fmtXP(short)} XP</b> te gaan</span><span>${pct}%</span></div>`
-                        : `<div class="mk-p-line"><span>Saldo na aankoop</span><b>${fmtXP(wallet - it.price)} XP</b></div>`}</div>`;
-                    if (short > 0) btns = `<button type="button" class="mk-b" disabled>Nog ${fmtXP(short)} XP nodig</button>`;
-                    else if (mk.confirm) btns = `<button type="button" class="mk-b sure" data-do="buy">Zeker weten? Koop voor ${fmtXP(it.price)} XP</button>`;
-                    else btns = `<button type="button" class="mk-b" data-do="buy">Koop voor ${fmtXP(it.price)} XP</button>`;
+                    info = `<div class="mk-p-money"><div class="mk-p-line"><span class="mk-p-price"><i class="mk-coin" aria-hidden="true"></i>${fmtXP(it.price)}</span><span>${_t('mk.balance', { x: fmtXP(wallet) })}</span></div>${short > 0
+                        ? `<div class="mk-p-bar"><i style="--p:${pct}%"></i></div><div class="mk-p-line"><span>${_t('mk.toGo', { x: fmtXP(short) })}</span><span>${pct}%</span></div>`
+                        : `<div class="mk-p-line"><span>${_t('mk.after')}</span><b>${fmtXP(wallet - it.price)} XP</b></div>`}</div>`;
+                    if (short > 0) btns = `<button type="button" class="mk-b" disabled>${_t('mk.need', { x: fmtXP(short) })}</button>`;
+                    else if (mk.confirm) btns = `<button type="button" class="mk-b sure" data-do="buy">${_t('mk.sure', { x: fmtXP(it.price) })}</button>`;
+                    else btns = `<button type="button" class="mk-b" data-do="buy">${_t('mk.buy', { x: fmtXP(it.price) })}</button>`;
                 } else {
-                    info = eq ? `<span class="mk-p-state eq${fresh ? ' fresh' : ''}">★ In gebruik</span>` : `<span class="mk-p-state${fresh ? ' fresh' : ''}">✓ Van jou</span>`;
-                    btns = eq ? '<button type="button" class="mk-b ghost" data-do="unequip">Uitdoen</button>' : '<button type="button" class="mk-b use" data-do="equip">Gebruiken</button>';
+                    info = eq ? `<span class="mk-p-state eq${fresh ? ' fresh' : ''}">★ ${_t('mk.inUse')}</span>` : `<span class="mk-p-state${fresh ? ' fresh' : ''}">✓ ${_t('mk.owned')}</span>`;
+                    btns = eq ? `<button type="button" class="mk-b ghost" data-do="unequip">${_t('mk.unequip')}</button>` : `<button type="button" class="mk-b use" data-do="equip">${_t('mk.equip')}</button>`;
                 }
                 mkSheetEl.setAttribute('aria-label', it.name);
-                mkSheetEl.innerHTML = `<div class="mk-panel r-${it.r}${again || fresh ? ' still' : ''}"><button type="button" class="mk-x" data-do="close" aria-label="Sluiten">✕</button><span class="mk-p-rar"><i class="mk-gem"></i>${RARITIES[it.r]} · ${SHOP[it.cat].label}</span><span class="mk-p-stage"><span class="mk-prev">${previewHTML(it, pr, cos, false)}</span></span><span class="mk-p-name">${it.name}</span><span class="mk-p-desc">${it.desc}</span><div class="mk-p-info">${info}</div><div class="mk-p-btns">${btns}</div></div>`;
+                mkSheetEl.innerHTML = `<div class="mk-panel r-${it.r}${again || fresh ? ' still' : ''}"><button type="button" class="mk-x" data-do="close" aria-label="${_t('close')}">✕</button><span class="mk-p-rar"><i class="mk-gem"></i>${RARITIES[it.r]} · ${SHOP[it.cat].label}</span><span class="mk-p-stage"><span class="mk-prev">${previewHTML(it, pr, cos, false)}</span></span><span class="mk-p-name">${it.name}</span><span class="mk-p-desc">${it.desc}</span><div class="mk-p-info">${info}</div><div class="mk-p-btns">${btns}</div></div>`;
                 mkSheetEl.classList.remove('hidden');
             }
 
@@ -12461,7 +14213,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     setTimeout(() => fx.spawnFirework(x - 100, y - 40), 240);
                     setTimeout(() => fx.spawnFirework(x + 100, y - 55), 420);
                 }
-                fx.spawnFloatingText(x, y - 74, t >= 3 ? '✨ Legendarisch!' : 'Gekocht!', col, 1.2);
+                fx.spawnFloatingText(x, y - 74, t >= 3 ? '✨ ' + _t('mk.legendBang') : _t('mk.bought'), col, 1.2);
             }
 
             function mkDo(act) {
@@ -12559,15 +14311,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const found = Object.values(bxLoad().got).filter((n) => n > 0).length;
                 const dash = '–';
                 return [
-                    { ico: '🧮', val: fmtXP(att), lab: 'Sommen beantwoord', empty: att < 1 },
-                    { ico: '🎯', val: att ? `${Math.round((cor / att) * 100)}%` : dash, lab: 'Goed beantwoord', empty: att < 1 },
-                    { ico: '⭐', val: `${stars}/${smr.max}`, lab: 'Tafelsterren', empty: stars < 1 },
-                    { ico: '📅', val: days > 0 ? String(days) : dash, lab: days === 1 ? 'Dag op rij' : 'Dagen op rij', empty: days < 1 },
-                    { ico: '🔥', val: rec.streak ? String(rec.streak) : dash, lab: 'Beste reeks goed', empty: !rec.streak },
-                    { ico: '🏆', val: best.xp ? fmtXP(best.xp) : dash, lab: 'Beste ronde (XP)', empty: !best.xp },
-                    { ico: '⏱️', val: rec.fast ? `${Math.round(rec.fast)} s` : dash, lab: 'Snelste ronde', empty: !rec.fast },
-                    { ico: '📚', val: `${found}/${BX_CARDS.length}`, lab: 'Kaarten verzameld', empty: found < 1 },
-                    { ico: '💰', val: fmtXP(lifetimeXP(pr.id)), lab: 'XP verdiend', empty: false }
+                    { ico: '🧮', val: fmtXP(att), lab: _t('pp.answered'), empty: att < 1 },
+                    { ico: '🎯', val: att ? `${Math.round((cor / att) * 100)}%` : dash, lab: _t('pp.right'), empty: att < 1 },
+                    { ico: '⭐', val: `${stars}/${smr.max}`, lab: _t('pp.stars'), empty: stars < 1 },
+                    { ico: '📅', val: days > 0 ? String(days) : dash, lab: _t('pp.days', { n: days }), empty: days < 1 },
+                    { ico: '🔥', val: rec.streak ? String(rec.streak) : dash, lab: _t('pp.streak'), empty: !rec.streak },
+                    { ico: '🏆', val: best.xp ? fmtXP(best.xp) : dash, lab: _t('pp.best'), empty: !best.xp },
+                    { ico: '⏱️', val: rec.fast ? `${Math.round(rec.fast)} s` : dash, lab: _t('pp.fast'), empty: !rec.fast },
+                    { ico: '📚', val: `${found}/${BX_CARDS.length}`, lab: _t('pp.cards'), empty: found < 1 },
+                    { ico: '💰', val: fmtXP(lifetimeXP(pr.id)), lab: _t('pp.earned'), empty: false }
                 ];
             }
             function renderProfilePage() {
@@ -12671,23 +14423,23 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             };
 
             // ----- weergave -----
-            const evFx = (it) => `<div class="ev-fx"><span class="ev-tag gain">Boost</span><span>${it.b.text}</span></div><div class="ev-fx"><span class="ev-tag loss">Straf</span><span>${it.p.text}</span></div>`;
+            const evFx = (it) => `<div class="ev-fx"><span class="ev-tag gain">${_t('ev.boost')}</span><span>${it.b.text}</span></div><div class="ev-fx"><span class="ev-tag loss">${_t('ev.penalty')}</span><span>${it.p.text}</span></div>`;
             function evOfferHTML(it, d, wallet) {
                 const own = d.owned.includes(it.id);
                 let buy;
                 if (own) {
-                    buy = '<span class="ev-owned">✓ Van jou</span>';
+                    buy = `<span class="ev-owned">✓ ${_t('mk.owned')}</span>`;
                 } else {
                     const short = it.price - wallet;
                     const price = `<span class="ev-price"><i class="mk-coin" aria-hidden="true"></i>${fmtXP(it.price)}<small>XP</small></span>`;
-                    if (short > 0) buy = `${price}<button type="button" class="ev-btn" disabled>Nog ${fmtXP(short)} XP</button>`;
-                    else if (evU.confirm === it.id) buy = `${price}<button type="button" class="ev-btn confirm" data-do="buy" data-id="${it.id}">Zeker weten?</button>`;
-                    else buy = `${price}<button type="button" class="ev-btn" data-do="buy" data-id="${it.id}">Koop</button>`;
+                    if (short > 0) buy = `${price}<button type="button" class="ev-btn" disabled>${_t('ev.need', { x: fmtXP(short) })}</button>`;
+                    else if (evU.confirm === it.id) buy = `${price}<button type="button" class="ev-btn confirm" data-do="buy" data-id="${it.id}">${_t('ev.sure')}</button>`;
+                    else buy = `${price}<button type="button" class="ev-btn" data-do="buy" data-id="${it.id}">${_t('ev.buy')}</button>`;
                 }
                 return `<div class="ev-offer r-${it.r}${own ? ' own' : ''}" data-id="${it.id}"><span class="ev-orb" aria-hidden="true">${it.icon}</span><div class="ev-info"><span class="ev-name">${it.name}</span><span class="ev-rar">${BX_RARITY[it.r].name}</span>${it.lore ? `<span class="ev-lore">${it.lore}</span>` : ''}${evFx(it)}</div><div class="ev-buy">${buy}</div></div>`;
             }
             function evTileHTML(it, d) {
-                if (!d.owned.includes(it.id)) return '<span class="ev-tile lock" aria-label="Nog niet gevonden">?</span>';
+                if (!d.owned.includes(it.id)) return `<span class="ev-tile lock" aria-label="${_t('notFound')}">?</span>`;
                 const on = d.on.includes(it.id);
                 const fresh = !d.seen[it.id];
                 return `<button type="button" class="ev-tile r-${it.r}${on ? ' on' : ''}${fresh ? ' fresh' : ''}" data-id="${it.id}" aria-label="${it.name}">${it.icon}</button>`;
@@ -12715,7 +14467,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const on = d.on.includes(id);
                 const full = !on && d.on.length >= EV_MAX_ON;
                 evEl.sheet.setAttribute('aria-label', it.name);
-                evEl.sheet.innerHTML = `<div class="ev-panel r-${it.r}${still ? ' still' : ''}"><button type="button" class="ev-x" data-do="close" aria-label="Sluiten">✕</button><span class="ev-orb" aria-hidden="true">${it.icon}</span><span class="ev-name">${it.name}</span><span class="ev-rar">${BX_RARITY[it.r].name} · Avondmarkt</span>${it.lore ? `<span class="ev-lore">${it.lore}</span>` : ''}${evFx(it)}<span class="ev-state${on ? ' on' : ''}">${on ? '🌙 Staat aan op je profiel' : (full ? `Je hebt al ${EV_MAX_ON} items aan` : 'Staat uit')}</span><button type="button" class="ev-btn${full ? ' ghost' : (on ? ' off' : '')}" data-do="toggle">${on ? 'Zet uit' : 'Zet aan'}</button></div>`;
+                evEl.sheet.innerHTML = `<div class="ev-panel r-${it.r}${still ? ' still' : ''}"><button type="button" class="ev-x" data-do="close" aria-label="${_t('close')}">✕</button><span class="ev-orb" aria-hidden="true">${it.icon}</span><span class="ev-name">${it.name}</span><span class="ev-rar">${BX_RARITY[it.r].name} · ${_t('ev.market')}</span>${it.lore ? `<span class="ev-lore">${it.lore}</span>` : ''}${evFx(it)}<span class="ev-state${on ? ' on' : ''}">${on ? '🌙 ' + _t('ev.isOn') : (full ? _t('ev.full', { n: EV_MAX_ON }) : _t('ev.isOff'))}</span><button type="button" class="ev-btn${full ? ' ghost' : (on ? ' off' : '')}" data-do="toggle">${on ? _t('ev.turnOff') : _t('ev.turnOn')}</button></div>`;
                 evEl.sheet.classList.remove('hidden');
             }
 
@@ -12733,7 +14485,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 fx.spawnSparkles(x, y, 10 + t * 6, null, 1);
                 if (t >= 2) fx.spawnConfetti(x, y - 10, 14 + t * 8);
                 if (t >= 3) fx.spawnFirework(x, y - 80);
-                fx.spawnFloatingText(x, y - 60, t >= 3 ? '🌙 Legendarisch!' : '🌙 Gekocht', col, 1.15);
+                fx.spawnFloatingText(x, y - 60, '🌙 ' + (t >= 3 ? _t('mk.legendBang') : _t('ev.bought')), col, 1.15);
             }
             function evBuy(id) {
                 const it = EV_BY_ID[id];
@@ -12826,10 +14578,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!open) return;
                 const d = evLoad();
                 document.getElementById('pp-evening').classList.toggle('is-new', !d.entered);
-                document.getElementById('pp-ev-sub').textContent = d.owned.length ? `${d.owned.length}/${EV_ITEMS.length} gevonden · ${d.on.length}/${EV_MAX_ON} aan` : 'Geheimzinnige waren';
+                document.getElementById('pp-ev-sub').textContent = d.owned.length ? _t('ev.sub', { a: d.owned.length, b: EV_ITEMS.length, c: d.on.length, d: EV_MAX_ON }) : _t('ev.mystery');
                 const list = document.getElementById('pp-eve-list');
                 list.classList.toggle('hidden', !d.owned.length);
-                list.innerHTML = `<div class="pe-top"><b>Jouw avonditems</b><span class="pe-count" id="pe-count">${d.on.length}/${EV_MAX_ON} aan</span></div>`
+                list.innerHTML = `<div class="pe-top"><b>${_t('ev.yours')}</b><span class="pe-count" id="pe-count">${_t('ev.onCount', { a: d.on.length, b: EV_MAX_ON })}</span></div>`
                     + EV_ITEMS.filter((it) => d.owned.includes(it.id)).map((it) => {
                         const on = d.on.includes(it.id);
                         return `<div class="pe-row r-${it.r}${on ? ' on' : ''}"><span class="ev-orb" aria-hidden="true">${it.icon}</span><div class="ev-info"><span class="ev-name">${it.name}</span>${evFx(it)}</div><button type="button" class="ev-sw" role="switch" aria-checked="${on}" aria-label="${it.name}" data-do="sw" data-id="${it.id}"></button></div>`;
@@ -13020,8 +14772,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function evSummaryRows(rows) {
                 const e = state.ev;
                 const names = (k) => e.ids.filter((id) => (e.log[id] || {})[k] > 0).map((id) => EV_BY_ID[id].name).join(', ');
-                if (e.gain > 0) rows.push({ icon: '🌙', label: 'Avondbonus', sub: names('g'), value: e.gain, boost: true });
-                if (e.loss > 0) rows.push({ icon: '🌘', label: 'Avondstraf', sub: names('l'), value: -e.loss });
+                if (e.gain > 0) rows.push({ icon: '🌙', label: _t('ev.bonusRow'), sub: names('g'), value: e.gain, boost: true });
+                if (e.loss > 0) rows.push({ icon: '🌘', label: _t('ev.penaltyRow'), sub: names('l'), value: -e.loss });
             }
 
             // ================================================================
@@ -13183,7 +14935,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     if (hud) hud.style.opacity = '0.35';
                 }
                 audio.playBoostPing();
-                fx.spawnFloatingText(ox, oy - 40, '🛡️ Reeks gered!', '#7dd3fc', 1.1);
+                fx.spawnFloatingText(ox, oy - 40, '🛡️ ' + _t('bx.saved'), '#7dd3fc', 1.1);
                 return true;
             }
             function bxShowGain(bx, ox, oy) {
@@ -13216,11 +14968,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     + `<span class="bx-tick" aria-hidden="true">✓</span>`
                     + `<span class="bx-ico" aria-hidden="true">${lock ? '❔' : c.icon}</span>`
                     + `<span class="bx-name">${lock ? '???' : c.name}</span>`
-                    + (o.big ? `<span class="bx-type">${lock ? 'Onbekend' : (BX_TYPE_LABEL[c.k] || '')}</span>` : '')
-                    + `<span class="bx-text">${lock ? 'Nog niet gevonden' : c.text}</span>`
+                    + (o.big ? `<span class="bx-type">${lock ? _t('bx.unknown') : (BX_TYPE_LABEL[c.k] || '')}</span>` : '')
+                    + `<span class="bx-text">${lock ? _t('notFound') : c.text}</span>`
                     + `<span class="bx-rar">${BX_RARITY[c.r].name}</span>`
                     + `${o.count > 1 ? `<span class="bx-count">×${o.count}</span>` : ''}`
-                    + `${fresh ? '<span class="bx-new">NIEUW</span>' : ''}</${tag}>`;
+                    + `${fresh ? `<span class="bx-new">${_t('new')}</span>` : ''}</${tag}>`;
             };
             function bxRefreshBadge() {
                 const badge = document.getElementById('boost-badge');
@@ -13230,11 +14982,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const n = bxUnopened(d);
                 // Eerste keer dat er een pakje is: 'NIEUW' (tot het boosterscherm voor het eerst is bezocht); daarna het aantal
                 const isNew = n > 0 && !d.btnSeen && !(d.opened > 0);
-                badge.textContent = isNew ? 'NIEUW' : String(n);
+                badge.textContent = isNew ? _t('new') : String(n);
                 badge.classList.toggle('is-new', isNew);
                 badge.classList.toggle('hidden', n < 1);
                 btn.classList.toggle('has-packs', n > 0);
-                btn.setAttribute('aria-label', n > 0 ? `Boosterkaarten, ${n} ${n === 1 ? 'pakje' : 'pakjes'} om te openen` : 'Boosterkaarten');
+                btn.setAttribute('aria-label', n > 0 ? _t('bx.ariaPacks', { n }) : _t('bx.cards'));
             }
             function bxMarkBtnSeen() {
                 if (!state.profileId) return;
@@ -13246,17 +14998,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function bxRenderScreen() {
                 const d = bxSync();
                 const un = bxUnopened(d);
-                document.getElementById('bxs-count').textContent = un < 1 ? 'Geen pakjes' : (un === 1 ? '1 pakje' : `${un} pakjes`);
-                document.getElementById('bxs-hint').textContent = '⭐ = 1 pakje';
+                document.getElementById('bxs-count').textContent = un < 1 ? _t('bx.none') : _t('packs', { n: un });
+                document.getElementById('bxs-hint').textContent = '⭐ = ' + _t('packs', { n: 1 });
                 const endgame = bxStarTotal() >= bxStarsMax();
                 document.getElementById('bxs-end').classList.toggle('hidden', !endgame);
                 if (endgame) {
                     document.getElementById('bxs-bar-fill').style.width = `${Math.min(100, (d.xpAcc / BX_ENDGAME_XP) * 100)}%`;
-                    document.getElementById('bxs-end-txt').innerHTML = `Volgend pakje: ${d.xpAcc.toLocaleString('nl-NL')} / ${BX_ENDGAME_XP.toLocaleString('nl-NL')} XP<br>⚡ Snelle ronde (onder ${BX_FAST_SECS} s) = ook pakjes`;
+                    document.getElementById('bxs-end-txt').innerHTML = _t('bx.endgame', { a: _n(d.xpAcc), b: _n(BX_ENDGAME_XP), s: BX_FAST_SECS });
                 }
                 const open = document.getElementById('bxs-open');
                 open.disabled = un < 1;
-                open.textContent = un < 1 ? (endgame ? 'Speel voor pakjes' : 'Verdien een ster') : 'Pakje openen';
+                open.textContent = un < 1 ? (endgame ? _t('bx.play') : _t('bx.earn')) : _t('bx.open');
                 const found = BX_CARDS.filter((c) => (d.got[c.id] || 0) > 0).length;
                 document.getElementById('bxs-found').textContent = `${found}/${BX_CARDS.length}`;
                 document.getElementById('bxs-grid').innerHTML = BX_CARDS.map((c) => bxCardHTML(c, { tag: 'button', mini: true, lock: !(d.got[c.id] > 0), count: d.have[c.id] || 0, fresh: bxIsNew(d, c.id), cls: (d.have[c.id] || 0) < 1 && d.got[c.id] > 0 ? 'dim' : '' })).join('');
@@ -13275,7 +15027,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 vcard.className = `bxv-card${lock ? ' lock' : ` r-${c.r}`}`;
                 vcard.innerHTML = bxCardHTML(c, { big: true, lock, fresh });
                 if (fresh) { d.seen[id] = 1; bxSave(d); }
-                document.getElementById('bxv-own').textContent = lock ? 'Vind deze kaart in een pakje' : (have > 0 ? `Je hebt ${have === 1 ? '1 kaart' : have + ' kaarten'}` : 'Al eens gevonden, nu niet in bezit');
+                document.getElementById('bxv-own').textContent = lock ? _t('bx.find') : (have > 0 ? _t('bx.have', { n: have }) : _t('bx.had'));
                 bxViewEl.classList.remove('hidden');
                 const rank = BX_RARITY[c.r].rank;
                 if (!lock && rank >= 2) audio.playBoostPing(); else audio.playTap();
@@ -13297,7 +15049,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (d.intro || bxUnopened(d) < 1) return;
                 d.intro = true;
                 bxSave(d);
-                document.getElementById('bxi-go').textContent = currentScreen === 'boost' ? 'Begrepen!' : 'Naar mijn pakje';
+                document.getElementById('bxi-go').textContent = currentScreen === 'boost' ? _t('bx.gotIt') : _t('bx.toPack');
                 bxIntroEl.classList.remove('hidden');
                 audio.playBoostPing();
             }
@@ -13339,11 +15091,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     return bxCardHTML(c, { tag: 'button', count: d.have[c.id], cls: `pickable${on ? ' sel' : ''}${on && bxPick.pop === c.id ? ' pop' : ''}${full && !on ? ' dim' : ''}` });
                 }).join('');
                 const n = bxPick.sel.length;
-                document.getElementById('bxp-go').textContent = n === 0 ? 'Start zonder kaarten' : (n === 1 ? 'Start met 1 kaart' : `Start met ${n} kaarten`);
+                document.getElementById('bxp-go').textContent = n === 0 ? _t('bx.startNone') : _t('bx.startWith', { n });
                 const un = bxUnopened(d);
                 const link = document.getElementById('bxp-packs');
                 link.classList.toggle('hidden', un < 1);
-                link.textContent = un === 1 ? '📦 Je hebt nog 1 pakje om te openen' : `📦 Je hebt nog ${un} pakjes om te openen`;
+                link.textContent = '📦 ' + _t('bx.left', { n: un });
             }
             function bxPickClose() { clearTimeout(bxPickGuard); bxPickEl.classList.remove('fresh'); bxPickEl.classList.add('hidden'); }
             document.getElementById('bxp-grid').addEventListener('click', (e) => {
@@ -13415,9 +15167,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 bxo.res = res;
                 bxo.i = 0;
                 bxo.phase = 'pack';
-                document.getElementById('bxo-title').textContent = 'Boosterpakje';
+                document.getElementById('bxo-title').textContent = _t('bx.pack');
                 document.getElementById('bxo-num').textContent = `#${res.n}`;
-                bxoHint.textContent = 'Tik op het pakje om het te openen';
+                bxoHint.textContent = _t('bx.tapPack');
                 bxoEl.classList.remove('done');
                 bxoPack.classList.remove('tearing', 'hidden');
                 bxoAura.classList.remove('tearing', 'hidden');
@@ -13466,7 +15218,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     bxoPackBurst();
                     bxoPack.classList.add('hidden');
                     bxoAura.classList.add('hidden');
-                    document.getElementById('bxo-title').textContent = 'Je kaarten!';
+                    document.getElementById('bxo-title').textContent = _t('bx.yourCards');
                     bxoShowBack();
                 });
             }
@@ -13480,7 +15232,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     bxoHint.textContent = '';
                     bxoLater(650, bxoFlip);
                 } else {
-                    bxoHint.textContent = `Tik op de kaart om hem om te draaien (${bxo.i + 1}/3)`;
+                    bxoHint.textContent = _t('bx.flip', { i: bxo.i + 1 });
                 }
             }
             function bxoFlip() {
@@ -13499,7 +15251,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 }
                 bxoLater(900, () => {
                     bxo.phase = 'shown';
-                    bxoHint.textContent = isNew ? `✨ Nieuwe kaart! ${BX_RARITY[c.r].name}. Tik om verder te gaan` : `${BX_RARITY[c.r].name}! Tik om verder te gaan`;
+                    bxoHint.textContent = isNew ? '✨ ' + _t('bx.newCard', { r: BX_RARITY[c.r].name }) : _t('bx.nextCard', { r: BX_RARITY[c.r].name });
                 });
             }
             // Gouden extraatje voor een kaart die je nog nooit had: glans, belletje en een gouden schokgolf
@@ -13523,8 +15275,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 bxo.phase = 'done';
                 bxoEl.classList.add('done');
                 bxoBig.className = 'bxo-big hidden';
-                document.getElementById('bxo-title').textContent = 'Nieuwe kaarten!';
-                bxoHint.textContent = 'Ze staan klaar in je verzameling';
+                document.getElementById('bxo-title').textContent = _t('bx.newCards');
+                bxoHint.textContent = _t('bx.ready');
                 bxoActionsShow();
                 audio.playPackDone();
                 bxoFinale();
@@ -13543,10 +15295,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const left = bxUnopened(bxLoad());
                 const again = document.getElementById('bxo-again');
                 again.classList.toggle('hidden', left < 1);
-                again.textContent = `Nog een pakje (${left})`;
+                again.textContent = _t('bx.again', { n: left });
                 const close = document.getElementById('bxo-close');
                 close.classList.remove('hidden');
-                close.textContent = 'Klaar';
+                close.textContent = _t('done');
                 document.getElementById('bxo-skip').classList.add('hidden');
             }
             function bxoSkip() {
@@ -13652,7 +15404,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 bnBtn.classList.toggle('hidden', !t);
                 if (t) {
                     const more = pend.length - 1;
-                    $b('bb-sub').textContent = `Tafel van ${t}` + (more > 0 ? ` · +${more} meer` : '');
+                    $b('bb-sub').textContent = _t('tableOf', { t }) + (more > 0 ? ' · ' + _t('bn.more', { n: more }) : '');
                 }
             }
             function bnMaybeAnnounce() {
@@ -13663,7 +15415,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 d.ann.push(t);
                 bnSave(d);
                 bnMsgTable = t;
-                $b('bn-msg-text').textContent = `Gefeliciteerd! Je hebt 3 sterren in de tafel van ${t} behaald. Je kunt nu een bonusronde starten.`;
+                $b('bn-msg-text').textContent = _t('bn.unlocked', { t });
                 bnMsgEl.classList.remove('hidden');
                 audio.playBoostPing();
                 buzz([20, 40, 20]);
@@ -13689,8 +15441,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             (function bnBuildPad() {
                 const pad = $b('bn-pad');
                 pad.innerHTML = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'back', '0', 'ok'].map((k) => (k === 'back'
-                    ? '<button type="button" class="bn-key back" data-k="back" aria-label="Wissen">⌫</button>'
-                    : (k === 'ok' ? '<button type="button" class="bn-key ok" data-k="ok" aria-label="Bevestigen">✓ OK</button>'
+                    ? `<button type="button" class="bn-key back" data-k="back" aria-label="${_t('erase')}">⌫</button>`
+                    : (k === 'ok' ? `<button type="button" class="bn-key ok" data-k="ok" aria-label="${_t('confirm')}">✓ OK</button>`
                         : `<button type="button" class="bn-key" data-k="${k}">${k}</button>`))).join('');
                 pad.querySelectorAll('.bn-key').forEach((b) => bindFastTap(b, () => bnKey(b.dataset.k), 0));
             })();
@@ -13717,8 +15469,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 bnSetClasses(0, false, false, false, false);
                 bnSetIntensity(0);
                 bnOrbs.forEach((o) => o.classList.toggle('on', Number(o.dataset.l) <= 1));
-                $b('bn-tag').textContent = `Tafel van ${t}`;
-                $b('bn-intro-t').textContent = `Tafel van ${t}`;
+                $b('bn-tag').textContent = _t('tableOf', { t });
+                $b('bn-intro-t').textContent = _t('tableOf', { t });
                 $b('bn-q').textContent = `? × ${t} = ?`;
                 $b('bn-count').textContent = '0';
                 $b('bn-xp').textContent = '0';
@@ -13812,7 +15564,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 buzz([20, 40, 20]);
                 const cx = fx.width * 0.5;
                 fx.spawnShockwave(cx, fx.height * 0.36, '#fde047', 150 + n * 40);
-                fx.spawnFloatingText(cx, fx.height * 0.2, ['', '🔥 Lekker bezig!', '⚡ Het gaat hard!', '🚀 Bijna daar!', '🌟 Alles geven!'][n], '#fde047', 1.3);
+                fx.spawnFloatingText(cx, fx.height * 0.2, ['', '🔥 ' + _t('bn.s1'), '⚡ ' + _t('bn.s2'), '🚀 ' + _t('bn.s3'), '🌟 ' + _t('bn.s4')][n], '#fde047', 1.3);
                 if (n >= 2) fx.spawnFirework(fx.width * 0.25, fx.height * 0.24);
                 if (n >= 3) fx.spawnFirework(fx.width * 0.75, fx.height * 0.22);
                 if (n >= 4) fx.spawnConfetti(cx, fx.height * 0.3, 40);
@@ -13971,7 +15723,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (bn.quitAt && now - bn.quitAt < 2500) { bnFinish('quit'); return; }
                 bn.quitAt = now;
                 bnQuit.classList.add('armed');
-                bnQuit.textContent = 'Stop?';
+                bnQuit.textContent = _t('bn.stop');
                 bnLater(2500, bnQuitDisarm);
             }
             bindFastTap(bnQuit, bnQuitPress);
@@ -14054,9 +15806,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function bvNoteHTML() {
                 const fl = bvFlags();
                 const lines = [];
-                if (fl.record) lines.push('🏆 JE BESTE BONUSRONDE TOT NU TOE!');
+                if (fl.record) lines.push('🏆 ' + _t('bn.best'));
                 if (fl.levelUp) lines.push(`LEVEL UP! → LVL ${state.level} 🎉`);
-                if (bv.n === 0) lines.push('Dat was een lastige! Blijf oefenen, dan lukt het straks wel.');
+                if (bv.n === 0) lines.push(_t('bn.zero'));
                 return lines.map((l) => `<div>${l}</div>`).join('');
             }
             // Eindstand van het scherm (ook voor tikken om te versnellen)
@@ -14081,8 +15833,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const ring = $b('bv-ring');
                 const xpBox = $b('bv-xp');
                 const xpN = $b('bv-xp-n');
-                $b('bv-kicker').textContent = `Bonusronde · tafel van ${bn.table}`;
-                $b('bv-head').textContent = n >= 25 ? 'Razendsnel!' : (n >= 15 ? 'Geweldig gedaan!' : (n >= 1 ? 'Goed gedaan!' : 'Bonusronde voorbij'));
+                $b('bv-kicker').textContent = _t('bn.kicker', { t: bn.table });
+                $b('bv-head').textContent = n >= 25 ? _t('bn.h1') : (n >= 15 ? _t('bn.h2') : (n >= 1 ? _t('bn.h3') : _t('bn.h0')));
                 numEl.textContent = '0';
                 numEl.classList.remove('pop', 'slam');
                 stage.classList.remove('charge');
@@ -14092,7 +15844,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 xpBox.classList.remove('show');
                 xpN.textContent = '0';
                 $b('bv-note').innerHTML = '';
-                $b('bv-hint').textContent = n > 0 ? 'Tik op het scherm om te versnellen' : '';
+                $b('bv-hint').textContent = n > 0 ? _t('bn.faster') : '';
                 stage.onpointerdown = (e) => {
                     if (e.target.closest('button') || bv.done) return;
                     bvClear();
@@ -14201,13 +15953,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const claim = chEl('ch-claim');
                 const done = champLoad().claimed;
                 claim.disabled = done;
-                claim.textContent = done ? '✅ Kampioensbonus opgehaald' : `🎁 Pak je bonus (+${CHAMP_XP.toLocaleString('nl-NL')} XP)`;
+                claim.textContent = done ? '✅ ' + _t('ch.claimed') : '🎁 ' + _t('ch.claim', { x: _n(CHAMP_XP) });
             }
             function champReset() {
                 const n = state.maxN;
                 chEl('ch-tiles').classList.toggle('n10', n === 10);
-                chEl('ch-msg').textContent = `Alle ${n} tafels op 3 sterren: ${3 * n} van de ${3 * n}! Jij kent de tafels van 1 tot en met ${n} door en door. Hartelijk gefeliciteerd!`;
-                chEl('ch-tip').textContent = `Dit scherm vind je altijd terug door op je 🏆 ${3 * n}/${3 * n} te tikken.`;
+                chEl('ch-msg').textContent = _t('ch.msg', { n, m: 3 * n });
+                chEl('ch-tip').textContent = _t('ch.tip', { m: 3 * n });
                 chEl('ch-tiles').innerHTML = Array.from({ length: n }, (_, i) => `<div class="ch-tile"><b>${i + 1}</b><span>★★★</span></div>`).join('');
                 ['ch-title', 'ch-trophy', 'ch-msg', 'ch-actions'].forEach((id) => chEl(id).classList.remove('show'));
                 champSyncButtons();
@@ -14259,7 +16011,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 champSyncButtons();
                 audio.playBuy(3);
                 if (vfx.particles) { fx.spawnCoinFountain(fx.width * 0.5, fx.height * 0.7, 40, 1.2); fx.spawnFirework(); }
-                fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.6, `+${CHAMP_XP.toLocaleString('nl-NL')} XP`, '#fde047', 1.4);
+                fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.6, `+${_n(CHAMP_XP)} XP`, '#fde047', 1.4);
             }
             chEl('screen-champ').addEventListener('click', (e) => {
                 if (chPhase === 'playing' && !e.target.closest('button')) { chTimers.forEach(clearTimeout); chTimers.length = 0; champFinalState(); }
@@ -14290,7 +16042,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '49';
+            const APP_VERSION = '50';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
@@ -14368,7 +16120,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 card.classList.toggle('hidden', !show);
                 if (!show) { state.rangePending = 0; return; }
                 const pr = profilesData.list.find((p) => p.id === state.profileId);
-                document.getElementById('st-range-who').textContent = pr ? `Tot welke tafel oefent ${pr.name}?` : 'Tot welke tafel oefen je?';
+                document.getElementById('st-range-who').textContent = pr ? _t('st.rangeWho', { name: pr.name }) : _t('st.rangeYou');
                 const left = rangeLockLeft();
                 card.querySelectorAll('[data-range]').forEach((b) => {
                     b.classList.toggle('on', Number(b.dataset.range) === state.maxN);
@@ -14376,15 +16128,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
                 const hrs = Math.max(1, Math.ceil(left / 3600000));
                 document.getElementById('st-range-note').textContent = left > 0
-                    ? `Wisselen kan weer over ongeveer ${hrs} uur.`
-                    : 'Je sterren, pakjes en bonusrondes blijven bewaard. Elke ster levert maar één keer iets op.';
+                    ? _t('st.lockLeft', { n: hrs })
+                    : _t('st.rangeNote');
                 const target = state.rangePending;
                 document.getElementById('st-range-confirm').classList.toggle('hidden', !target);
                 if (target) {
-                    const wacht = `Daarna kun je ${Math.round(RANGE_COOLDOWN_MS / 3600000)} uur niet wisselen.`;
+                    const wacht = _t('st.wait', { n: Math.round(RANGE_COOLDOWN_MS / 3600000) });
                     document.getElementById('st-range-confirm-txt').textContent = target === 10
-                        ? `Tot en met 10 oefenen? De tafels van 11 en 12 en alle sommen met 11 of 12 verdwijnen dan uit de vragen, de tafelknoppen en de heatmap. Je sterren, pakjes en bonusrondes blijven bewaard; elke ster levert maar één keer iets op. ${wacht}`
-                        : `Tot en met 12 oefenen? De tafels van 11 en 12 en alle sommen met 11 of 12 komen erbij, dus je sterren staan misschien tijdelijk lager. Je pakjes en bonusrondes blijven bewaard; elke ster levert maar één keer iets op. ${wacht}`;
+                        ? _t('st.to10', { wait: wacht })
+                        : _t('st.to12', { wait: wacht });
                 }
             }
             function setRange(n) {
@@ -14431,9 +16183,27 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             document.addEventListener('pointerdown', () => { if (!document.hidden) audio.unlock(); }, true);
 
             applyVfx();
+            // Taalkeuze: opslaan en de app opnieuw laden in de nieuwe taal (zonder splash, terug naar de instellingen)
+            const langBox = document.getElementById('st-lang');
+            const syncLang = () => langBox.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('on', b.dataset.lang === I18N.lang));
+            syncLang();
+            langBox.addEventListener('click', (e) => {
+                const b = e.target.closest('[data-lang]');
+                if (!b || b.dataset.lang === I18N.lang) return;
+                langBox.querySelectorAll('[data-lang]').forEach((x) => x.classList.toggle('on', x === b));
+                setTimeout(() => I18N.set(b.dataset.lang), 160);
+            });
+
             // Initiële staat toepassen: eerst kiezen wie er speelt
             syncSoundUI();
             openProfiles();
+            try {
+                if (sessionStorage.getItem('tafels_resume') === 'settings') {
+                    sessionStorage.removeItem('tafels_resume');
+                    state.settingsFrom = 'profiles';
+                    showScreen('settings');
+                }
+            } catch (e) {}
         });
     </script>
 </body>

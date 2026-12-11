@@ -6,7 +6,7 @@
 
 ## Nederlands
 
-**Tafels Oefenen** is een app waarmee kinderen de tafels van 1 t/m 12 (of t/m 10) oefenen, verpakt als een spel. Goede antwoorden leveren XP en schatkisten op. Oefenen moet aanvoelen als spelen: **alle beloningen zijn verdiend**.
+**Tafels Oefenen** is een app waarmee kinderen de tafels van 1 t/m 12 (of t/m 10) oefenen, verpakt als een spel, in het Nederlands, Engels en Duits. Goede antwoorden leveren XP en schatkisten op. Oefenen moet aanvoelen als spelen: **alle beloningen zijn verdiend**.
 
 De app is één HTML-bestand (geen framework, geen build-stap) en een installeerbare webapp (PWA) die na de eerste keer **volledig offline** werkt. Alles blijft op het apparaat: geen account, geen server, geen tracking.
 
@@ -16,6 +16,7 @@ De app is één HTML-bestand (geen framework, geen build-stap) en een installeer
 - **Spel:** XP, levels, reeksen, sterren per tafel en een overwinningsscherm dat alle beloningen optelt. Sommen die je al goed kent leveren minder op dan lastige. Geluid, muziek en effecten groeien mee met je prestaties en gaan aan of uit in de instellingen (rustige modus).
 - **Boosterkaarten:** tafelsterren leveren pakjes op met kaarten van verschillende zeldzaamheid. Zet kaarten in voor extra XP. Heb je alle sterren, dan blijf je pakjes verdienen door door te spelen en met snelle, goede rondes.
 - **Meer:** een bonusronde voor elke tafel met alle sterren, een geheim bonusscherm voor wie alles onder de knie heeft, een geheimzinnige avondmarkt op een hoog level (elk item geeft een voordeel én vraagt er iets voor terug) en meerdere profielen met eigen voortgang en een puntenwinkel voor cosmetische spullen.
+- **Talen:** Nederlands, Engels en Duits. De app volgt de taal van het apparaat (anders Engels); in de instellingen kies je zelf een taal.
 - **Als app:** werkt offline, start in volledig scherm, houdt het scherm aan tijdens een ronde, en de Android-terugknop gaat stap voor stap terug.
 
 ### Installeren
@@ -37,11 +38,11 @@ De app moet via **https** worden aangeboden, anders installeert Android hem niet
 
 | Bestand | Doel |
 | --- | --- |
-| `index.html` | de hele app (HTML, CSS en JavaScript) |
+| `index.html` | de hele app (HTML, CSS en JavaScript), met bovenin de woordenboeken voor de drie talen |
 | `sw.js` | service worker: zorgt dat de app offline werkt |
 | `manifest.webmanifest`, `icons/` | naam, kleuren en iconen van de app |
 | `CHANGELOG.md` | versiegeschiedenis (Engels) |
-| `privacy.html` | privacyverklaring (voor de Play Store) |
+| `privacy.html` | privacyverklaring in drie talen (voor de Play Store) |
 
 ### Opslag en privacy
 
@@ -51,7 +52,7 @@ Alles staat lokaal in de browser (`localStorage`): profielen, statistieken, XP, 
 
 ## English
 
-**Tafels Oefenen** ("Practice the Tables") is an app that helps kids practise the multiplication tables from 1 to 12 (or up to 10), wrapped in a game. Correct answers earn XP and treasure chests. Practising should feel like playing: **all rewards are earned**.
+**Tafels Oefenen** ("Practice the Tables") is an app that helps kids practise the multiplication tables from 1 to 12 (or up to 10), wrapped in a game, in Dutch, English and German. Correct answers earn XP and treasure chests. Practising should feel like playing: **all rewards are earned**.
 
 The app is a single HTML file (no framework, no build step) and an installable web app (PWA) that works **fully offline** after the first visit. Everything stays on the device: no account, no server, no tracking.
 
@@ -61,6 +62,7 @@ The app is a single HTML file (no framework, no build step) and an installable w
 - **Game:** XP, levels, streaks, stars per table and a victory screen that adds up every reward. Sums you already know well earn less than difficult ones. Sound, music and effects grow with your performance. In the settings, sound and music each have a volume slider and effects can be switched off (calm mode).
 - **Booster cards:** table stars earn packs with cards of different rarity. Play cards for extra XP. Once you have all the stars, you keep earning packs by playing on and with fast, accurate rounds.
 - **More:** a bonus round for every table with all stars, a secret bonus screen for anyone who has mastered everything, a mysterious evening market at a high level (every item gives an advantage and asks something in return), and several profiles, each with its own progress and a points shop for cosmetic items.
+- **Languages:** Dutch, English and German. The app follows the device language (English otherwise); you can pick a language yourself in the settings.
 - **As an app:** works offline, starts full screen, keeps the screen awake during a round, and the Android back button steps back through the app.
 
 ### Installation
@@ -82,11 +84,11 @@ The app must be served over **https**, otherwise Android will not install it.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | the whole app (HTML, CSS and JavaScript) |
+| `index.html` | the whole app (HTML, CSS and JavaScript), with the dictionaries for the three languages at the top |
 | `sw.js` | service worker: makes the app work offline |
 | `manifest.webmanifest`, `icons/` | the app's name, colours and icons |
 | `CHANGELOG.md` | version history (English) |
-| `privacy.html` | privacy policy (for the Play Store) |
+| `privacy.html` | privacy policy in three languages (for the Play Store) |
 
 ### Storage and privacy
 
