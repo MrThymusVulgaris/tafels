@@ -2380,7 +2380,7 @@
         .st-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid #f59e0b; }
         .st-sec { display: flex; flex-direction: column; gap: 8px; }
         .st-sec + .st-sec { padding-top: 10px; border-top: 1px solid rgba(124, 117, 240, 0.22); }
-        .st-sec.off .st-slider-row, .st-sec.off .st-chips { opacity: 0.4; pointer-events: none; }
+        .st-sec.off .st-chips { opacity: 0.4; pointer-events: none; }
         .st-chips { display: flex; flex-wrap: wrap; gap: 6px; }
         .st-chip { height: 34px; padding: 0 12px; border-radius: 999px; font-weight: 800; font-size: 0.8rem; color: #c7d2fe; background: rgba(15, 12, 58, 0.6); border: 1.5px solid rgba(124, 117, 240, 0.45); }
         .st-chip.on { color: #422006; background: linear-gradient(180deg, #fde047, #f59e0b); border-color: #fff3b0; }
@@ -4097,7 +4097,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         <div id="st-sec-sfx" class="st-sec">
                             <div class="st-row">
                                 <span class="st-label">Effecten</span>
-                                <button type="button" id="st-sfx-on" class="st-sw" role="switch" aria-checked="true" data-st="sfx-on" aria-label="Geluidseffecten aan of uit"><i></i></button>
                             </div>
                             <div class="st-row st-slider-row">
                                 <span class="st-ico" aria-hidden="true">🔈</span>
@@ -4118,7 +4117,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         <div id="st-sec-music" class="st-sec">
                             <div class="st-row">
                                 <span class="st-label">Muziek</span>
-                                <button type="button" id="st-music-on" class="st-sw" role="switch" aria-checked="true" data-st="music-on" aria-label="Muziek aan of uit"><i></i></button>
                             </div>
                             <div class="st-row st-slider-row">
                                 <span class="st-ico" aria-hidden="true">🔈</span>
@@ -5116,15 +5114,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.noiseBuf = c.createBuffer(1, nlen, c.sampleRate);
                 const nd = this.noiseBuf.getChannelData(0);
                 for (let i = 0; i < nlen; i++) nd[i] = Math.random() * 2 - 1;
-            }
-
-            toggle() {
-                this.enabled = !this.enabled;
-                if (this.enabled) {
-                    this.unlock();
-                    this.playPling(1);
-                }
-                return this.enabled;
             }
 
             cycleMusic() {
@@ -6336,12 +6325,25 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.sfxVol = num(p.sfxVol, 1);
                 // Menumuziek: eigen volume. Nog niets bewaard (eerste keer, of een app van vóór deze schuif)? Dan 80% van de overige muziek.
                 this.menuVol = num(p.menuVol, Math.round(this.musicVol * 0.8 * 20) / 20);
-                if (this.musicTheme === 'off') { this.musicTheme = 'mix'; this.musicEnabled = false; }
-                else this.musicEnabled = p.musicOn !== false;
+                // Er zijn geen aan/uit-schakelaars meer: een schuif op 0% is uit. Stond een schakelaar eerder uit (of muziek op 'Uit'),
+                // dan zetten we de bijbehorende schuiven eenmalig op 0%, zodat het geluid na de update niet ineens aangaat.
+                const musicOff = this.musicTheme === 'off' || p.musicOn === false;
+                if (this.musicTheme === 'off') this.musicTheme = 'mix';
+                if (musicOff) { this.musicVol = 0; this.menuVol = 0; }
+                if (p.sound === false) this.sfxVol = 0;
+                this.enabled = this.sfxVol > 0.001;
+                this.musicEnabled = this.musicVol > 0.001 || this.menuVol > 0.001;
+            }
+
+            // Muziek staat aan zolang de menumuziek of de muziek tijdens een ronde boven 0% staat
+            syncMusicOn() {
+                const on = this.musicVol > 0.001 || this.menuVol > 0.001;
+                if (on !== this.musicEnabled) this.setMusicEnabled(on);
             }
 
             setMusicVol(v) {
                 this.musicVol = v;
+                this.syncMusicOn();
                 const e = this.engine;
                 if (e && e.playing && e.trackKey !== 'menu') this.rampMusic(0.05);
                 if (this.bonus) this.bonus.bus.gain.value = 0.55 * v;
@@ -6349,6 +6351,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             setMenuVol(v) {
                 this.menuVol = v;
+                this.syncMusicOn();
                 const e = this.engine;
                 if (e && e.playing && e.trackKey === 'menu') this.rampMusic(0.05);
                 // Klinkt er een proefnummer terwijl je de menumuziek instelt? Dan terug naar de menumuziek, zodat je hoort wat je instelt
@@ -6357,6 +6360,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             setSfxVol(v) {
                 this.sfxVol = v;
+                this.enabled = v > 0.001;
                 if (this.sfxBus) this.sfxBus.gain.setTargetAtTime(v, this.ctx.currentTime, 0.02);
             }
 
@@ -6431,7 +6435,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             // Korte proef van een spelnummer in het instellingenmenu
             previewTrack(key) {
-                if (!this.musicEnabled) return;
+                if (!this.musicEnabled || this.musicVol <= 0.001) return;
                 this.unlock();
                 if (!this.ctx || !this.master) return;
                 clearTimeout(this._smTimer);
@@ -14285,19 +14289,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '45';
+            const APP_VERSION = '46';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
             function syncSettingsUI() {
-                setSw('st-music-on', audio.musicEnabled);
-                setSw('st-sfx-on', audio.enabled);
                 setSlider('st-menu-vol', 'st-menu-val', audio.menuVol);
                 setSlider('st-music-vol', 'st-music-val', audio.musicVol);
                 setSlider('st-sfx-vol', 'st-sfx-val', audio.sfxVol);
-                document.getElementById('st-sec-sfx').classList.toggle('off', !audio.enabled);
-                document.getElementById('st-sec-menu').classList.toggle('off', !audio.musicEnabled);
-                document.getElementById('st-sec-music').classList.toggle('off', !audio.musicEnabled);
+                // Muziek tijdens een ronde op 0%: de nummerkeuze doet dan niets, dus die wordt grijs
+                document.getElementById('st-sec-music').classList.toggle('off', audio.musicVol <= 0.001);
                 document.getElementById('st-tracks').innerHTML = TRACK_CHIPS.map((k) => `<button type="button" class="st-chip${k === audio.musicTheme ? ' on' : ''}" data-track="${k}">${k === 'mix' ? 'Mix' : MUSIC_TRACKS[k].name.split(' ')[0]}</button>`).join('');
                 setSw('st-vfx-particles', vfx.particles);
                 setSw('st-vfx-shake', vfx.shake);
@@ -14316,9 +14317,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const b = e.target.closest('[data-st]');
                 if (!b) return;
                 const a = b.dataset.st;
-                if (a === 'music-on') audio.setMusicEnabled(!audio.musicEnabled);
-                else if (a === 'sfx-on') audio.toggle();
-                else if (a === 'calm') {
+                if (a === 'calm') {
                     const calm = !vfx.particles && !vfx.shake && !vfx.motion;
                     vfx.particles = vfx.shake = vfx.motion = calm;
                     applyVfx(); saveVfx();
@@ -14339,6 +14338,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             document.getElementById('st-music-vol').addEventListener('input', (e) => {
                 audio.setMusicVol(Number(e.target.value) / 100);
                 setSlider('st-music-vol', 'st-music-val', audio.musicVol);
+                document.getElementById('st-sec-music').classList.toggle('off', audio.musicVol <= 0.001);
             });
             document.getElementById('st-music-vol').addEventListener('change', () => { persistAudio(); audio.previewTrack(audio.musicTheme); });
             document.getElementById('st-sfx-vol').addEventListener('input', (e) => {

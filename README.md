@@ -57,7 +57,7 @@ The app is a single HTML file (no framework, no build step) and an installable w
 ### Features
 
 - **Practice:** pick tables and answer with the number keypad (default) or multiple choice. Prefer to stop at 10? Choose the range in the settings; your progress is kept. A smart round mainly practises the difficult sums, and the heatmap and statistics show how each sum is going.
-- **Game:** XP, levels, streaks, stars per table and a victory screen that adds up every reward. Sums you already know well earn less than difficult ones. Sound, music and effects grow with your performance and can be switched on or off in the settings (calm mode).
+- **Game:** XP, levels, streaks, stars per table and a victory screen that adds up every reward. Sums you already know well earn less than difficult ones. Sound, music and effects grow with your performance. In the settings, sound and music each have a volume slider and effects can be switched off (calm mode).
 - **Booster cards:** table stars earn packs with cards of different rarity. Play cards for extra XP. Once you have all the stars, you keep earning packs by playing on and with fast, accurate rounds.
 - **More:** a bonus round for every table with all stars, a secret bonus screen for anyone who has mastered everything, a mysterious evening market at a high level (every item gives an advantage and asks something in return), and several profiles, each with its own progress and a points shop for cosmetic items.
 - **As an app:** works offline, starts full screen, keeps the screen awake during a round, and the Android back button steps back through the app.

@@ -2,6 +2,10 @@
 
 Changes to Tafels Oefenen, newest first. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-11
+
+- **v46** – The separate on/off switches for sound are gone: the volume sliders now do it all, and a slider all the way down means off. Sound that was switched off before stays off after the update.
+
 ## 2026-12-10
 
 - **v45** – Visual polish: the golden borders of the most special shop items and the bonus-round card now rotate smoothly, bonus-round colours blend between parts, the round summary shows the score and XP clearly, profile stats and settings slide in in order, and the shine on buttons runs more smoothly on phones.
