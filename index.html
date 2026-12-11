@@ -11808,13 +11808,47 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             // Sterren per tafel: 1★ = 4 sommen goed gekend, 2★ = 8, 3★ = alle sommen van het bereik (n = 10 of 12)
             const starLevel = (m, n) => (m >= n ? 3 : (m >= 8 ? 2 : (m >= 4 ? 1 : 0)));
-            function starsForTable(t, n = state.maxN) {
+            function starsRaw(t, n = state.maxN) {
                 let m = 0;
                 for (let f = 1; f <= n; f++) {
                     const g = store.get(f, t);
                     if (g && g.attempts >= 2 && g.accuracy >= 0.8) m++;
                 }
                 return starLevel(m, n);
+            }
+            // Sterrenplafond: per ronde kan er hoogstens één ster bij komen. starcap = per tafel het aantal sterren
+            // dat je al "verdiend" hebt; de getoonde sterren zijn nooit meer dan dat. Bestaande profielen houden wat ze hebben.
+            let starCapCache = null, starCapFor = null;
+            function starCapLoad() {
+                if (starCapCache && starCapFor === state.profileId) return starCapCache;
+                let d = readJSON(pk('starcap'), null);
+                if (!d || typeof d !== 'object') {
+                    d = {};
+                    for (let t = 1; t <= 12; t++) { const v = Math.max(starsRaw(t, 10), starsRaw(t, 12)); if (v > 0) d[t] = v; }
+                    try { if (state.profileId) safeStorage.set(pk('starcap'), JSON.stringify(d)); } catch (e) {}
+                }
+                starCapCache = d; starCapFor = state.profileId;
+                return d;
+            }
+            function starCapReset() {
+                starCapCache = {}; starCapFor = state.profileId;
+                try { if (state.profileId) safeStorage.set(pk('starcap'), '{}'); } catch (e) {}
+            }
+            function starsForTable(t, n = state.maxN) {
+                return Math.min(starsRaw(t, n), Math.floor(Number(starCapLoad()[t]) || 0));
+            }
+            // Na een ronde: één ster erbij voor de tafel uit deze ronde die het verst achterloopt (gelijk: laagste tafel)
+            function starCapAdvance(asked) {
+                const cap = starCapLoad();
+                let best = 0, gap = 0;
+                asked.forEach((t) => {
+                    if (t > state.maxN) return;
+                    const g = starsRaw(t) - (Math.floor(Number(cap[t]) || 0));
+                    if (g > gap || (g === gap && g > 0 && t < best)) { gap = g; best = t; }
+                });
+                if (!best) return;
+                cap[best] = (Math.floor(Number(cap[best]) || 0)) + 1;
+                try { if (state.profileId) safeStorage.set(pk('starcap'), JSON.stringify(cap)); } catch (e) {}
             }
 
             function starSnapshot(n = state.maxN) {
@@ -11883,8 +11917,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
                 // Nieuwe tafelsterren (met bonus-XP): alleen wat het grootboek nog niet kent, en alleen voor tafels uit deze ronde
                 const before = state.starsBefore || {};
+                const askedT = new Set(state.questions.map((q) => q.table));
+                starCapAdvance(askedT);
                 const now = starSnapshot();
-                const { newStars, starXP } = settleStars(now, new Set(state.questions.map((q) => q.table)));
+                const { newStars, starXP } = settleStars(now, askedT);
 
                 // Een tafel die voor het eerst 3 sterren heeft, geeft een bonusronde
                 bnGrant(newStars);
@@ -14002,6 +14038,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             bindFastTap(els.btnCancelReset, () => els.resetConfirmBar.classList.add('hidden'));
             bindFastTap(els.btnConfirmReset, () => {
                 store.clearStats();
+                starCapReset();
                 els.resetConfirmBar.classList.add('hidden');
                 renderHeatmapMatrix(els.heatmapGrid, els.heatmapDetail);
                 els.heatmapDetail.innerHTML = `<span style="color:#059669;font-weight:700;">${_t('hm.cleared')}</span>`;
@@ -14023,6 +14060,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             bindFastTap(els.btnModalConfirmNo, () => els.modalResetConfirm.classList.add('hidden'));
             bindFastTap(els.btnModalConfirmYes, () => {
                 store.clearStats();
+                starCapReset();
                 renderMastery();
                 els.modalResetConfirm.classList.add('hidden');
                 renderHeatmapMatrix(els.modalHeatmapGrid, els.modalHeatmapDetail);
@@ -14116,6 +14154,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const xp = readJSON(`tafels_${id}_xp`, {});
                 const data = readJSON(`tafels_${id}_heatmap`, {});
                 const n = rangeOf(id);
+                const cap = readJSON(`tafels_${id}_starcap`, null);
                 let stars = 0;
                 for (let t = 1; t <= n; t++) {
                     let m = 0;
@@ -14125,7 +14164,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         const c = typeof e.correct === 'number' ? e.correct : Math.max(0, e.attempts - (e.wrong || 0));
                         if (e.attempts >= 2 && c / e.attempts >= 0.8) m++;
                     }
-                    stars += starLevel(m, n);
+                    const lv = starLevel(m, n);
+                    stars += cap && typeof cap === 'object' ? Math.min(lv, Math.floor(Number(cap[t]) || 0)) : lv;
                 }
                 return { level: Number(xp.level) || 1, stars, max: 3 * n };
             }
@@ -14204,7 +14244,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             function deleteProfile(id) {
-                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ', 'rec', 'eve', 'bonus', 'range', 'paid'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
+                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ', 'rec', 'eve', 'bonus', 'range', 'paid', 'starcap'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
                 profilesData.list = profilesData.list.filter((p) => p.id !== id);
                 if (profilesData.last === id) profilesData.last = null;
                 saveProfiles();
@@ -14217,6 +14257,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 store.useProfile(id);
                 state.maxN = rangeOf(id);
                 paidLoad();   // profielen van vóór het bereik krijgen hier hun grootboek, vóór er een ronde gespeeld wordt
+                starCapLoad();
                 const p = store.loadPrefs();
                 const tables = Array.isArray(p.tables) ? p.tables.filter((t) => t >= 1 && t <= 12) : ALL_TABLES;
                 state.selectedTables = new Set(tables.length ? tables : ALL_TABLES);
@@ -15218,7 +15259,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!d || typeof d !== 'object') {
                     // Eerste keer (profiel van vóór het bereik): wat je nu al hebt is al uitbetaald
                     d = {};
-                    const snap = starSnapshot(12);
+                    const snap = {};
+                    for (let t = 1; t <= 12; t++) snap[t] = starsRaw(t, 12);
                     Object.keys(snap).forEach((t) => { if (snap[t] > 0) d[t] = snap[t]; });
                     paidSave(d);
                 }
@@ -16877,7 +16919,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '57';
+            const APP_VERSION = '58';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
