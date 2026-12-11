@@ -2389,6 +2389,9 @@
         .st-chips { display: flex; flex-wrap: wrap; gap: 6px; }
         .st-chip { height: 34px; padding: 0 12px; border-radius: 999px; font-weight: 800; font-size: 0.8rem; color: #c7d2fe; background: rgba(15, 12, 58, 0.6); border: 1.5px solid rgba(124, 117, 240, 0.45); }
         .st-chip.on { color: #422006; background: linear-gradient(180deg, #fde047, #f59e0b); border-color: #fff3b0; }
+        .lang-chip { display: inline-flex; align-items: center; gap: 7px; }
+        .lang-chip .flag { width: 21px; height: 14px; border-radius: 3px; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
+        .pf-lang { justify-content: center; flex-wrap: wrap; flex-shrink: 0; }
         .st-chip:disabled { opacity: 0.45; }
         .st-range-confirm { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(251, 191, 36, 0.1); border: 1.5px solid rgba(252, 211, 77, 0.45); }
         .st-range-confirm .st-sub { color: #fde68a; line-height: 1.35; }
@@ -3901,6 +3904,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Uitdoen",
         "mk.equip": "Gebruiken",
         "close": "Sluiten",
+        "h.taal_aria": "Taal",
         "chest.title": "Schatkist!",
         "chest.got": "Schatkist! +{x} XP",
         "h.schatkist": "Schatkist!",
@@ -4232,6 +4236,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Take off",
         "mk.equip": "Use",
         "close": "Close",
+        "h.taal_aria": "Language",
         "chest.title": "Treasure chest!",
         "chest.got": "Treasure chest! +{x} XP",
         "h.schatkist": "Treasure chest!",
@@ -4885,6 +4890,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Ablegen",
         "mk.equip": "Benutzen",
         "close": "Schließen",
+        "h.taal_aria": "Sprache",
         "chest.title": "Schatztruhe!",
         "chest.got": "Schatztruhe! +{x} XP",
         "h.schatkist": "Schatztruhe!",
@@ -5537,9 +5543,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         };
         window.I18N = {
             lang: lang, locale: LOC, langs: SUP,
-            set: function (l) {
+            set: function (l, toSettings) {
                 if (SUP.indexOf(l) < 0) return;
-                try { localStorage.setItem(KEY, l); sessionStorage.setItem('tafels_nosplash', '1'); sessionStorage.setItem('tafels_resume', 'settings'); } catch (e) {}
+                try { localStorage.setItem(KEY, l); sessionStorage.setItem('tafels_nosplash', '1'); if (toSettings) sessionStorage.setItem('tafels_resume', 'settings'); } catch (e) {}
                 location.reload();
             }
         };
@@ -5577,6 +5583,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 </g></symbol></svg>
 
     <!-- Splashscreen: logo met veer, lichtringen, glans en vonken (max. 2 s, geen tekst; alles in CSS, zie sectie 17) -->
+    <!-- Vlaggen voor de taalkeuze (zelf getekend, zodat ze ook werken waar vlag-emoji ontbreken) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="fl-nl" viewBox="0 0 30 20"><rect width="30" height="20" fill="#21468b"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#ae1c28"/></symbol>
+        <symbol id="fl-de" viewBox="0 0 30 20"><rect width="30" height="20" fill="#ffce00"/><rect width="30" height="13.33" fill="#dd0000"/><rect width="30" height="6.67" fill="#000"/></symbol>
+        <symbol id="fl-en" viewBox="0 0 60 40"><clipPath id="fl-en-c"><rect width="60" height="40"/></clipPath><clipPath id="fl-en-t"><path d="M30,20 h30 v20 z v20 h-30 z h-30 v-20 z v-20 h30 z"/></clipPath><g clip-path="url(#fl-en-c)"><rect width="60" height="40" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="8"/><path d="M0,0 L60,40 M60,0 L0,40" clip-path="url(#fl-en-t)" stroke="#c8102e" stroke-width="5"/><path d="M30,0 v40 M0,20 h60" stroke="#fff" stroke-width="12"/><path d="M30,0 v40 M0,20 h60" stroke="#c8102e" stroke-width="7"/></g></symbol>
+    </svg>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="sp-star" viewBox="0 0 100 100"><path d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z" fill="currentColor"/></symbol></svg>
     <div id="splash" class="splash" aria-hidden="true">
         <div class="sp-back">
@@ -5749,6 +5761,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     <svg class="brand-icon" viewBox="0 0 512 512" aria-hidden="true"><use href="#logo-mark"/></svg>
                     <h1 class="brand-title">Tafels Oefenen</h1>
                 </div>
+                <div id="pf-lang" class="st-chips pf-lang hidden" role="group" aria-label="Taal">
+                    <button type="button" class="st-chip lang-chip" data-lang="nl" lang="nl"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#fl-nl"/></svg>Nederlands</button>
+                    <button type="button" class="st-chip lang-chip" data-lang="en" lang="en"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#fl-en"/></svg>English</button>
+                    <button type="button" class="st-chip lang-chip" data-lang="de" lang="de"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#fl-de"/></svg>Deutsch</button>
+                </div>
                 <h2 id="pf-heading" class="pf-heading">Wie speelt er?</h2>
 
                 <div id="pf-list" class="pf-list"></div>
@@ -5886,9 +5903,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     <div class="st-card">
                         <h3 class="st-h">🌐 Taal</h3>
                         <div id="st-lang" class="st-chips">
-                            <button type="button" class="st-chip" data-lang="nl" lang="nl">Nederlands</button>
-                            <button type="button" class="st-chip" data-lang="en" lang="en">English</button>
-                            <button type="button" class="st-chip" data-lang="de" lang="de">Deutsch</button>
+                            <button type="button" class="st-chip lang-chip" data-lang="nl" lang="nl"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#fl-nl"/></svg>Nederlands</button>
+                            <button type="button" class="st-chip lang-chip" data-lang="en" lang="en"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#fl-en"/></svg>English</button>
+                            <button type="button" class="st-chip lang-chip" data-lang="de" lang="de"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#fl-de"/></svg>Deutsch</button>
                         </div>
                     </div>
                     <div id="st-range-card" class="st-card hidden">
@@ -13750,6 +13767,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function renderProfiles() {
                 const list = profilesData.list;
                 pfEl.heading.textContent = list.length === 0 ? _t('pf.welcome') : _t('pf.who');
+                document.getElementById('pf-lang').classList.toggle('hidden', list.length > 0);
                 let html = '';
                 for (let i = 0; i < MAX_PROFILES; i++) {
                     const pr = list[i];
@@ -13773,6 +13791,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 pfEl.manage.classList.add('hidden');
                 pfEl.create.classList.remove('hidden');
                 pfEl.heading.textContent = profilesData.list.length === 0 ? _t('pf.welcome') : _t('pf.new');
+                document.getElementById('pf-lang').classList.toggle('hidden', profilesData.list.length > 0);
                 const used = new Set(profilesData.list.map((p) => p.avatar));
                 pfAvatar = AVATARS.find((a) => !used.has(a)) || AVATARS[0];
                 renderAvatarPicker();
@@ -16042,7 +16061,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '50';
+            const APP_VERSION = '51';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
@@ -16184,14 +16203,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             applyVfx();
             // Taalkeuze: opslaan en de app opnieuw laden in de nieuwe taal (zonder splash, terug naar de instellingen)
-            const langBox = document.getElementById('st-lang');
-            const syncLang = () => langBox.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('on', b.dataset.lang === I18N.lang));
-            syncLang();
-            langBox.addEventListener('click', (e) => {
-                const b = e.target.closest('[data-lang]');
-                if (!b || b.dataset.lang === I18N.lang) return;
-                langBox.querySelectorAll('[data-lang]').forEach((x) => x.classList.toggle('on', x === b));
-                setTimeout(() => I18N.set(b.dataset.lang), 160);
+            // Taalkeuze staat in Instellingen en, zolang er nog geen profiel is, ook op het eerste scherm (voorgeselecteerd op de taal van de telefoon)
+            ['st-lang', 'pf-lang'].forEach((id) => {
+                const box = document.getElementById(id);
+                box.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('on', b.dataset.lang === I18N.lang));
+                box.addEventListener('click', (e) => {
+                    const b = e.target.closest('[data-lang]');
+                    if (!b || b.dataset.lang === I18N.lang) return;
+                    box.querySelectorAll('[data-lang]').forEach((x) => x.classList.toggle('on', x === b));
+                    setTimeout(() => I18N.set(b.dataset.lang, id === 'st-lang'), 160);
+                });
             });
 
             // Initiële staat toepassen: eerst kiezen wie er speelt
