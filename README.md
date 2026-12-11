@@ -41,6 +41,7 @@ De app moet via **https** worden aangeboden, anders installeert Android hem niet
 | `sw.js` | service worker: zorgt dat de app offline werkt |
 | `manifest.webmanifest`, `icons/` | naam, kleuren en iconen van de app |
 | `CHANGELOG.md` | versiegeschiedenis (Engels) |
+| `privacy.html` | privacyverklaring (voor de Play Store) |
 
 ### Opslag en privacy
 
@@ -85,6 +86,7 @@ The app must be served over **https**, otherwise Android will not install it.
 | `sw.js` | service worker: makes the app work offline |
 | `manifest.webmanifest`, `icons/` | the app's name, colours and icons |
 | `CHANGELOG.md` | version history (English) |
+| `privacy.html` | privacy policy (for the Play Store) |
 
 ### Storage and privacy
 

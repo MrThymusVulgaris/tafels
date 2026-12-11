@@ -2365,6 +2365,8 @@
         .st-label { font-weight: 800; font-size: 0.92rem; color: #fff; display: flex; flex-direction: column; line-height: 1.15; }
         .st-label small { font-size: 0.68rem; font-weight: 600; color: #a5a3e6; margin-top: 2px; }
         .st-sub { font-size: 0.74rem; font-weight: 700; color: #a5a3e6; }
+        .st-privacy { flex-direction: column; align-items: flex-start; gap: 4px; }
+        .st-privacy .st-sub { line-height: 1.4; }
         .st-sw { flex-shrink: 0; width: 52px; height: 30px; border-radius: 999px; position: relative; background: rgba(0, 0, 0, 0.4); border: 2px solid #4c47a8; transition: background 0.15s; }
         .st-sw i { position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #a5a3e6; transition: transform 0.15s, background 0.15s; }
         .st-sw.on { background: #16a34a; border-color: #86efac; }
@@ -4166,6 +4168,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         <div class="st-row">
                             <span class="st-label">Versie van de app</span>
                             <span id="st-ver" class="st-val-txt"></span>
+                        </div>
+                        <div class="st-row st-privacy">
+                            <span class="st-label">🔒 Privacy</span>
+                            <span class="st-sub">Deze app verzamelt geen gegevens. Namen, voortgang en instellingen blijven alleen op dit toestel. Er zijn geen advertenties, geen accounts en niets wordt naar internet gestuurd.</span>
                         </div>
                     </div>
                 </div>
@@ -14289,7 +14295,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '46';
+            const APP_VERSION = '47';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
