@@ -3226,6 +3226,26 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .ch-row .bx-btn { flex: 1; min-width: 0; white-space: nowrap; font-size: 0.9rem; padding: 0 8px; }
         .ch-tip { font-size: 0.7rem; font-weight: 700; color: #c7d2fe; }
         .mastery-total.champ-on { color: #422006 !important; background: linear-gradient(180deg, #fde047, #f59e0b); border-radius: 999px; padding: 1px 8px; cursor: pointer; box-shadow: 0 0 10px rgba(251, 191, 36, 0.8); animation: bxBadge 1.8s ease-in-out infinite; }
+        /* langere, grotere opbouw: eerst donker, dan tegels één voor één, een gouden golf, en dan de trofee met een klap */
+        #screen-champ::before { content: ''; position: absolute; inset: 0; z-index: 1; background: #05031a; opacity: 0; pointer-events: none; transition: opacity 0.8s ease; }
+        #screen-champ.ch-dark::before { opacity: 0.72; }
+        #screen-champ.ch-dark .ch-rays { opacity: 0; }
+        .ch-rays { transition: opacity 1.6s ease; }
+        #screen-champ.ch-build .ch-rays { opacity: 1; animation-duration: 12s; }
+        #screen-champ.ch-boom .ch-rays { animation-duration: 18s; background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.2) 0 7deg, transparent 7deg 18deg); }
+        .ch-glow { position: absolute; left: 50%; top: 46%; width: 120vmin; height: 120vmin; margin: -60vmin 0 0 -60vmin; border-radius: 50%; background: radial-gradient(circle, rgba(253, 224, 71, 0.55) 0%, rgba(251, 146, 60, 0.18) 35%, transparent 65%); opacity: 0; transform: scale(0.3); pointer-events: none; z-index: 1; }
+        #screen-champ.ch-boom .ch-glow { opacity: 1; transform: scale(1); transition: opacity 0.4s ease, transform 1.2s cubic-bezier(0.2, 0.9, 0.3, 1); animation: chGlow 2.4s ease-in-out 1.2s infinite; }
+        @keyframes chGlow { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+        .ch-kicker { opacity: 1; transition: opacity 0.8s ease; }
+        #screen-champ.ch-dark .ch-kicker.pre { opacity: 0; }
+        .ch-tiles.wave .ch-tile { animation: chWave 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--k) * 70ms) both; }
+        @keyframes chWave { 0% { transform: none; } 45% { transform: translateY(-9px) scale(1.14); box-shadow: 0 0 26px rgba(255, 247, 194, 1); background: linear-gradient(180deg, rgba(255, 247, 194, 0.85), rgba(251, 191, 36, 0.6)); } 100% { transform: none; } }
+        .ch-tiles.charge .ch-tile.lit { animation: chCharge 0.26s ease-in-out infinite alternate; }
+        @keyframes chCharge { from { box-shadow: 0 0 10px rgba(251, 191, 36, 0.6); } to { box-shadow: 0 0 24px rgba(255, 247, 194, 1); } }
+        .ch-trophy.slam { transform: scale(1); animation: chSlam 1.1s cubic-bezier(0.2, 1.3, 0.3, 1) both, chFloat 2.6s ease-in-out 1.1s infinite; }
+        @keyframes chSlam { 0% { transform: scale(4) rotate(-200deg); opacity: 0; filter: brightness(3) drop-shadow(0 0 40px #fff); } 45% { opacity: 1; } 70% { transform: scale(0.88) rotate(6deg); } 100% { transform: scale(1) rotate(0); filter: drop-shadow(0 6px 14px rgba(251, 191, 36, 0.8)); } }
+        body.no-motion .ch-glow, body.no-motion .ch-tiles.wave .ch-tile, body.no-motion .ch-tiles.charge .ch-tile, body.no-motion .ch-trophy.slam { animation: none !important; }
+        @media (prefers-reduced-motion: reduce) { .ch-glow, .ch-tiles.wave .ch-tile, .ch-tiles.charge .ch-tile, .ch-trophy.slam { animation: none !important; } }
         body.no-motion .ch-rays, body.no-motion .ch-title, body.no-motion .ch-trophy.show, body.no-motion .mastery-total.champ-on { animation: none !important; }
         @media (max-height: 680px) { .ch-trophy { font-size: 3.6rem; } .ch-wrap { gap: 7px; padding-top: 8px; } }
 
@@ -3939,7 +3959,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "notFound": "Nog niet gevonden",
         "ev.market": "Avondmarkt",
         "ev.isOn": "Staat aan op je profiel",
-        "ev.full": "Je hebt al {n} items aan",
+        "ev.full": { one: "Je hebt al een item aan", other: "Je hebt al {n} items aan" },
+        "pk.title": "Zo verdien je nu pakjes",
+        "pk.l1": "Je hebt alle sterren. Nieuwe pakjes verdien je nu door te blijven spelen.",
+        "pk.l2": "Elke {x} XP die je in rondes verdient, levert een pakje op.",
+        "pk.l3": "Een snelle ronde levert ook pakjes op: onder {a} seconden 1 pakje, onder {b} seconden 2. Daarvoor heb je minstens {m} goed nodig, met minstens {t} tafels of een slimme ronde.",
+        "pk.l4": "Hoe ver je bent, zie je bij je pakjes onder \"Volgend pakje\".",
+        "pk.go": "Naar mijn pakjes",
+        "h.uitleg_pakjes_verdienen": "Uitleg pakjes verdienen",
         "ev.isOff": "Staat uit",
         "ev.turnOff": "Zet uit",
         "ev.turnOn": "Zet aan",
@@ -4071,10 +4098,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.nieuwe_waren_over": "Nieuwe waren over",
         "h.vanavond_te_koop": "Vanavond te koop",
         "h.jouw_verzameling": "Jouw verzameling",
-        "h.elk_item_geeft_een_boost_en_een_stra": "Elk item geeft een boost én een straf. Op je profiel zet je er maximaal 3 tegelijk aan.",
+        "h.elk_item_geeft_een_boost_en_een_stra": "Elk item geeft een boost én een straf. Op je profiel zet je er één tegelijk aan.",
         "h.de_avondmarkt": "De avondmarkt",
         "h.hier_verkopen_schimmige_kooplieden_b": "Hier verkopen schimmige kooplieden bijzondere spullen. Elk item geeft je een boost, maar vraagt er ook iets voor terug.",
-        "h.elke_dag_liggen_er_3_nieuwe_items_ze": "Elke dag liggen er 3 nieuwe items. Ze zijn duur en blijven van jou. Zet ze op je profiel aan of uit, maximaal 3 tegelijk.",
+        "h.elke_dag_liggen_er_3_nieuwe_items_ze": "Elke dag liggen er 3 nieuwe items. Ze zijn duur en blijven van jou. Zet ze op je profiel aan of uit, één tegelijk.",
         "h.naar_binnen": "Naar binnen",
         "h.boosterkaarten": "Boosterkaarten",
         "h.overzicht_bekijken": "Overzicht bekijken",
@@ -4277,7 +4304,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "notFound": "Not found yet",
         "ev.market": "Night market",
         "ev.isOn": "On for your profile",
-        "ev.full": "You already have {n} items on",
+        "ev.full": { one: "You already have an item on", other: "You already have {n} items on" },
+        "pk.title": "How you earn packs now",
+        "pk.l1": "You have all the stars. You now earn new packs by playing on.",
+        "pk.l2": "Every {x} XP you earn in rounds gives you a pack.",
+        "pk.l3": "A fast round earns packs too: under {a} seconds 1 pack, under {b} seconds 2. You need at least {m} correct, with at least {t} tables or a smart round.",
+        "pk.l4": "You can see how far along you are with your packs, under \"Next pack\".",
+        "pk.go": "To my packs",
+        "h.uitleg_pakjes_verdienen": "How to earn packs",
         "ev.isOff": "Off",
         "ev.turnOff": "Turn off",
         "ev.turnOn": "Turn on",
@@ -4407,10 +4441,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.nieuwe_waren_over": "New wares in",
         "h.vanavond_te_koop": "For sale tonight",
         "h.jouw_verzameling": "Your collection",
-        "h.elk_item_geeft_een_boost_en_een_stra": "Every item gives a boost and a penalty. On your profile you can turn on up to 3 at a time.",
+        "h.elk_item_geeft_een_boost_en_een_stra": "Every item gives a boost and a penalty. On your profile you can turn on one at a time.",
         "h.de_avondmarkt": "The night market",
         "h.hier_verkopen_schimmige_kooplieden_b": "Shadowy traders sell special things here. Every item gives you a boost, but asks for something in return.",
-        "h.elke_dag_liggen_er_3_nieuwe_items_ze": "Every day there are 3 new items. They are expensive and stay yours. Turn them on or off on your profile, up to 3 at a time.",
+        "h.elke_dag_liggen_er_3_nieuwe_items_ze": "Every day there are 3 new items. They are expensive and stay yours. Turn them on or off on your profile, one at a time.",
         "h.naar_binnen": "Step inside",
         "h.boosterkaarten": "Booster cards",
         "h.overzicht_bekijken": "View overview",
@@ -4937,7 +4971,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "notFound": "Noch nicht gefunden",
         "ev.market": "Nachtmarkt",
         "ev.isOn": "In deinem Profil an",
-        "ev.full": "Du hast schon {n} Items an",
+        "ev.full": { one: "Du hast schon ein Item an", other: "Du hast schon {n} Items an" },
+        "pk.title": "So verdienst du jetzt Päckchen",
+        "pk.l1": "Du hast alle Sterne. Neue Päckchen verdienst du jetzt, indem du weiterspielst.",
+        "pk.l2": "Alle {x} XP, die du in Runden verdienst, bekommst du ein Päckchen.",
+        "pk.l3": "Eine schnelle Runde bringt auch Päckchen: unter {a} Sekunden 1 Päckchen, unter {b} Sekunden 2. Dafür brauchst du mindestens {m} richtige Antworten, mit mindestens {t} Reihen oder einer schlauen Runde.",
+        "pk.l4": "Wie weit du bist, siehst du bei deinen Päckchen unter „Nächstes Päckchen“.",
+        "pk.go": "Zu meinen Päckchen",
+        "h.uitleg_pakjes_verdienen": "Päckchen verdienen erklärt",
         "ev.isOff": "Aus",
         "ev.turnOff": "Ausschalten",
         "ev.turnOn": "Einschalten",
@@ -5067,10 +5108,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.nieuwe_waren_over": "Neue Waren in",
         "h.vanavond_te_koop": "Heute Nacht zu kaufen",
         "h.jouw_verzameling": "Deine Sammlung",
-        "h.elk_item_geeft_een_boost_en_een_stra": "Jedes Item gibt einen Boost und eine Strafe. In deinem Profil schaltest du höchstens 3 gleichzeitig ein.",
+        "h.elk_item_geeft_een_boost_en_een_stra": "Jedes Item gibt einen Boost und eine Strafe. In deinem Profil schaltest du immer nur eins ein.",
         "h.de_avondmarkt": "Der Nachtmarkt",
         "h.hier_verkopen_schimmige_kooplieden_b": "Hier verkaufen geheimnisvolle Händler besondere Dinge. Jedes Item gibt dir einen Boost, verlangt aber auch etwas dafür.",
-        "h.elke_dag_liggen_er_3_nieuwe_items_ze": "Jeden Tag gibt es 3 neue Items. Sie sind teuer und bleiben deine. Schalte sie in deinem Profil ein oder aus, höchstens 3 gleichzeitig.",
+        "h.elke_dag_liggen_er_3_nieuwe_items_ze": "Jeden Tag gibt es 3 neue Items. Sie sind teuer und bleiben deine. Schalte sie in deinem Profil ein oder aus, immer nur eins.",
         "h.naar_binnen": "Hinein",
         "h.boosterkaarten": "Boosterkarten",
         "h.overzicht_bekijken": "Übersicht ansehen",
@@ -5819,6 +5860,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
              ==================================================================== -->
         <section id="screen-champ" class="screen hidden">
             <div class="ch-rays" aria-hidden="true"></div>
+            <div class="ch-glow" aria-hidden="true"></div>
             <div class="ch-wrap">
                 <div class="ch-kicker">🏆 Geheim bonusscherm 🏆</div>
                 <h2 id="ch-title" class="ch-title">TAFELKAMPIOEN!</h2>
@@ -5828,7 +5870,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 <div id="ch-actions" class="ch-actions">
                     <button type="button" id="ch-claim" class="bx-btn go">🎁 Pak je bonus (+5.000 XP)</button>
                     <div class="ch-row">
-                        <button type="button" id="ch-replay" class="bx-btn ghost">✨ Nog een keer</button>
                         <button type="button" id="ch-back" class="bx-btn ghost">Terug</button>
                     </div>
                     <p id="ch-tip" class="ch-tip">Dit scherm vind je altijd terug door op je 🏆 36/36 te tikken.</p>
@@ -6060,7 +6101,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     <div class="ev-sec"><span>Jouw verzameling</span><b id="ev-found">0/0</b></div>
                     <div id="ev-grid" class="ev-grid"></div>
                 </div>
-                <div class="ev-hint">Elk item geeft een boost én een straf. Op je profiel zet je er maximaal 3 tegelijk aan.</div>
+                <div class="ev-hint">Elk item geeft een boost én een straf. Op je profiel zet je er één tegelijk aan.</div>
             </div>
             <div id="ev-sheet" class="ev-sheet hidden"></div>
             <div id="ev-intro" class="ev-intro hidden">
@@ -6068,7 +6109,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     <div class="ev-orb" aria-hidden="true" style="--ev-rgb: 251, 191, 36">🌙</div>
                     <h3>De avondmarkt</h3>
                     <p>Hier verkopen schimmige kooplieden bijzondere spullen. Elk item geeft je een boost, maar vraagt er ook iets voor terug.</p>
-                    <p>Elke dag liggen er 3 nieuwe items. Ze zijn duur en blijven van jou. Zet ze op je profiel aan of uit, maximaal 3 tegelijk.</p>
+                    <p>Elke dag liggen er 3 nieuwe items. Ze zijn duur en blijven van jou. Zet ze op je profiel aan of uit, één tegelijk.</p>
                     <button type="button" id="ev-intro-go" class="ev-btn" style="--ev-rgb: 168, 120, 255">Naar binnen</button>
                 </div>
             </div>
@@ -6558,6 +6599,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             <p class="sh-msg-text">Je hebt al flink wat XP verdiend. Met die XP kun je in de puntenwinkel je profiel versieren. Tik bovenaan op je profielfoto om naar je profiel te gaan.</p>
             <button type="button" id="sh-msg-go" class="bx-btn go">Naar mijn profiel</button>
             <button type="button" id="sh-msg-later" class="bx-btn ghost">Later</button>
+        </div>
+    </div>
+
+    <!-- Uitleg pakjes verdienen met alle sterren (na het kampioensscherm) -->
+    <div id="pk-tip" class="bx-modal hidden" role="dialog" aria-modal="true" aria-label="Uitleg pakjes verdienen">
+        <div class="bx-sheet bx-intro">
+            <div class="bx-pack sm" aria-hidden="true"><span class="bxp-ico">✨</span><span class="bxp-txt">BOOSTER</span></div>
+            <h3 id="pk-tip-h" class="bx-h"></h3>
+            <ul id="pk-tip-list" class="bx-list"></ul>
+            <button type="button" id="pk-tip-go" class="bx-btn go"></button>
+            <button type="button" id="pk-tip-later" class="bx-btn ghost">Later</button>
         </div>
     </div>
 
@@ -11461,6 +11513,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (name === 'boost') bxMarkBtnSeen();
                 if (name === 'start' || name === 'boost') { bxRefreshBadge(); if (name === 'boost') bxRenderScreen(); setTimeout(() => { if (!(name === 'start' && champAutoCheck())) bxMaybeIntro(); }, 400); }
                 if (name === 'champ') champPlay(); else champStop();
+                if (prevScreen === 'champ' && name === 'start') setTimeout(pkTipMaybe, 350);
                 Object.entries(screens).forEach(([key, sec]) => {
                     sec.classList.toggle('hidden', key !== name);
                 });
@@ -14414,7 +14467,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // De waren staan in items.csv (soort 'avondmarkt'); hieronder staat alleen de werking.
             // ================================================================
             const EV_MIN_LEVEL = 20;     // vanaf dit level bestaat de avondmarkt
-            const EV_MAX_ON = 3;         // zoveel items kunnen tegelijk aan
+            const EV_MAX_ON = 1;         // zoveel items kunnen tegelijk aan
             const EV_PER_DAY = 3;        // zoveel items liggen er per dag te koop
             const EV_RESET_HOUR = 0;     // lokale tijd waarop de nieuwe waren komen (0 = middernacht)
             const EV_SLOW_SEC = 4;       // 'langzaam' = zo veel seconden of meer (kan per item in de csv met straf_drempel)
@@ -14927,7 +14980,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const bxUnopened = (d) => Math.max(0, d.earned + (d.extra || 0) - d.opened);
             // Endgame (alle sterren van je bereik: 30 of 36): pakjes via gespeelde XP en via snelle, goede rondes
             const bxStarsMax = () => 3 * state.maxN;
-            const BX_ENDGAME_XP = 10000;   // XP uit rondes per extra pakje
+            const BX_ENDGAME_XP = 20000;   // XP uit rondes per extra pakje
             const BX_FAST_SECS = 50;       // snelle ronde: sneller dan dit (zelfde grens als Komeetvaart)
             const BX_FAST_PACKS = [[40, 2], [50, 1]];   // [sneller dan (s), aantal pakjes]
             const bxFastPacks = (secs) => { const t = BX_FAST_PACKS.find((x) => secs < x[0]); return t ? t[1] : 0; };
@@ -15420,11 +15473,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             document.getElementById('bxo-close').addEventListener('click', () => { audio.playTap(); bxoClose(); });
             document.getElementById('bxo-again').addEventListener('click', () => { bxoOpen(); bxRenderScreen(); });
             function bxOverlaysClosed() {
-                return bxoEl.classList.contains('hidden') && bxPickEl.classList.contains('hidden') && bxIntroEl.classList.contains('hidden') && bxViewEl.classList.contains('hidden');
+                return bxoEl.classList.contains('hidden') && bxPickEl.classList.contains('hidden') && bxIntroEl.classList.contains('hidden') && bxViewEl.classList.contains('hidden') && document.getElementById('pk-tip').classList.contains('hidden');
             }
             function bxCloseTopLayer() {
                 if (!evEl.msg.classList.contains('hidden')) { evMsgClose(); return true; }
                 if (!shMsgEl.classList.contains('hidden')) { shMsgClose(); return true; }
+                if (!document.getElementById('pk-tip').classList.contains('hidden')) { document.getElementById('pk-tip').classList.add('hidden'); return true; }
                 if (!bxViewEl.classList.contains('hidden')) { bxViewClose(); return true; }
                 if (!bxoEl.classList.contains('hidden')) { bxoClose(); return true; }
                 if (!bxPickEl.classList.contains('hidden')) { bxPickClose(); return true; }
@@ -16024,7 +16078,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ================================================================
             const CHAMP_XP = 5000;
             // seen = scherm gezien voor tafels t/m 12 (zo heette het altijd), seen10 = voor tafels t/m 10; de bonus kan maar één keer
-            const champLoad = () => { const d = readJSON(pk('champ'), null) || {}; return { seen: !!d.seen, seen10: !!d.seen10, claimed: !!d.claimed }; };
+            const champLoad = () => { const d = readJSON(pk('champ'), null) || {}; return { seen: !!d.seen, seen10: !!d.seen10, claimed: !!d.claimed, packTip: !!d.packTip }; };
             const champSeen = (d) => (state.maxN === 12 ? d.seen : (d.seen || d.seen10));
             // Na een wissel van bereik opent het kampioensscherm pas na minstens één gespeelde ronde in dat bereik (geen bonus zonder te spelen)
             const champEligible = () => { const r = readJSON(pk('range'), null); return !r || (Number(r.played) || 0) >= 1; };
@@ -16053,9 +16107,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 chEl('ch-tip').textContent = _t('ch.tip', { m: 3 * n });
                 chEl('ch-tiles').innerHTML = Array.from({ length: n }, (_, i) => `<div class="ch-tile"><b>${i + 1}</b><span>★★★</span></div>`).join('');
                 ['ch-title', 'ch-trophy', 'ch-msg', 'ch-actions'].forEach((id) => chEl(id).classList.remove('show'));
+                chEl('ch-trophy').classList.remove('slam');
+                chEl('screen-champ').classList.remove('ch-dark', 'ch-build', 'ch-boom');
                 champSyncButtons();
             }
             function champFinalState() {
+                const scr = chEl('screen-champ');
+                scr.classList.remove('ch-dark', 'ch-build');
+                scr.classList.add('ch-boom');
+                scr.querySelector('.ch-kicker').classList.remove('pre');
+                chEl('ch-tiles').classList.remove('wave', 'charge');
                 chEl('ch-tiles').querySelectorAll('.ch-tile').forEach((t) => t.classList.add('lit'));
                 ['ch-title', 'ch-trophy', 'ch-msg', 'ch-actions'].forEach((id) => chEl(id).classList.add('show'));
                 champSyncButtons();
@@ -16069,25 +16130,74 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 champStop();
                 champReset();
                 const d = champLoad();
-                if (state.maxN === 12 ? !d.seen : !d.seen10) { if (state.maxN === 12) d.seen = true; else d.seen10 = true; champSave(d); }
+                // De animatie speelt maar één keer; daarna opent het scherm meteen in de eindstand
+                if (champSeen(d)) { champFinalState(); return; }
+                if (state.maxN === 12) d.seen = true; else d.seen10 = true;
+                champSave(d);
                 chPhase = 'playing';
-                const tiles = chEl('ch-tiles').querySelectorAll('.ch-tile');
-                tiles.forEach((tile, i) => chLater(600 + i * 180, () => {
+                const scr = chEl('screen-champ');
+                const kick = scr.querySelector('.ch-kicker');
+                const tilesEl = chEl('ch-tiles');
+                const tiles = tilesEl.querySelectorAll('.ch-tile');
+                tiles.forEach((tile, i) => tile.style.setProperty('--k', i));
+                // 1. Stilte en donker, dan verschijnt "geheim bonusscherm"
+                scr.classList.add('ch-dark');
+                kick.classList.add('pre');
+                chLater(500, () => kick.classList.remove('pre'));
+                // 2. Tegels één voor één, steeds een toon hoger
+                const T0 = 1300, STEP = 340;
+                tiles.forEach((tile, i) => chLater(T0 + i * STEP, () => {
                     tile.classList.add('lit');
                     audio.playChampPing(i);
-                    if (vfx.particles) { const r = tile.getBoundingClientRect(); fx.spawnShockwave(r.left + r.width / 2, r.top + r.height / 2, '#fbbf24', 55); }
+                    if (vfx.particles) {
+                        const r = tile.getBoundingClientRect();
+                        fx.spawnShockwave(r.left + r.width / 2, r.top + r.height / 2, '#fbbf24', 55 + i * 4);
+                        fx.spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, 6 + i, ['#fde047', '#fbbf24', '#ffffff'], 0.8);
+                    }
+                    if (i === tiles.length - 1) buzz(30);
                 }));
-                const t1 = 600 + state.maxN * 180 + 350;
-                chLater(t1, () => {
-                    chEl('ch-trophy').classList.add('show');
-                    audio.playChampFanfare();
-                    triggerFlash(); triggerMicroShake(); buzz([40, 40, 40, 40, 200]);
-                    if (vfx.particles) { fx.spawnConfetti(fx.width * 0.5, fx.height * 0.4, 90); fx.spawnCoinFountain(fx.width * 0.5, fx.height * 0.55, 30, 1); }
+                // 3. Alles brandt: een gouden golf, de stralen komen op en de spanning stijgt
+                const tW = T0 + tiles.length * STEP + 250;
+                chLater(tW, () => {
+                    scr.classList.remove('ch-dark');
+                    scr.classList.add('ch-build');
+                    tilesEl.classList.add('wave');
+                    audio.playStar(2);
+                    if (vfx.particles) { const r = tilesEl.getBoundingClientRect(); fx.spawnShockwave(r.left + r.width / 2, r.top + r.height / 2, '#fff7c2', 220); }
                 });
-                for (let k = 0; k < 7; k++) chLater(t1 + 200 + k * 800, champFirework);
-                chLater(t1 + 350, () => chEl('ch-title').classList.add('show'));
-                chLater(t1 + 1000, () => chEl('ch-msg').classList.add('show'));
-                chLater(t1 + 1700, () => { chEl('ch-actions').classList.add('show'); chPhase = 'done'; });
+                chLater(tW + 1000, () => { tilesEl.classList.remove('wave'); tilesEl.classList.add('charge'); audio.playChestAnticipation(1.8); buzz([15, 60, 15, 60, 15, 60, 15]); });
+                chLater(tW + 1900, triggerMicroShake);
+                // 4. De klap: trofee, fanfare, flits, alles tegelijk
+                const t1 = tW + 2900;
+                chLater(t1, () => {
+                    tilesEl.classList.remove('charge');
+                    scr.classList.remove('ch-build');
+                    scr.classList.add('ch-boom');
+                    chEl('ch-trophy').classList.add('show', 'slam');
+                    audio.playChampFanfare();
+                    triggerFlash(); triggerMicroShake(); buzz([60, 40, 60, 40, 300]);
+                    if (vfx.particles) {
+                        const r = chEl('ch-trophy').getBoundingClientRect();
+                        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+                        fx.spawnShockwave(cx, cy, '#fde047', 260);
+                        chLater(160, () => fx.spawnShockwave(cx, cy, '#ffffff', 340));
+                        fx.spawnConfetti(fx.width * 0.5, fx.height * 0.4, 130);
+                        fx.spawnCoinFountain(fx.width * 0.5, fx.height * 0.55, 40, 1.2);
+                    }
+                });
+                chLater(t1 + 450, () => chEl('ch-title').classList.add('show'));
+                // 5. Vuurwerkshow
+                for (let k = 0; k < 16; k++) chLater(t1 + 300 + k * 620, () => { champFirework(); if (k % 3 === 2 && currentScreen === 'champ') audio.playFirework(); });
+                chLater(t1 + 2100, () => {
+                    audio.playLevelUp();
+                    if (vfx.particles) { fx.spawnConfetti(fx.width * 0.1, fx.height * 0.55, 60); fx.spawnConfetti(fx.width * 0.9, fx.height * 0.55, 60); }
+                });
+                chLater(t1 + 2600, () => chEl('ch-msg').classList.add('show'));
+                chLater(t1 + 3900, () => {
+                    audio.playStar(2);
+                    if (vfx.particles) fx.spawnCoinFountain(fx.width * 0.5, fx.height * 0.6, 30, 1);
+                });
+                chLater(t1 + 4400, () => { chEl('ch-actions').classList.add('show'); chPhase = 'done'; });
             }
             function champClaim() {
                 const d = champLoad();
@@ -16108,7 +16218,32 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (chPhase === 'playing' && !e.target.closest('button')) { chTimers.forEach(clearTimeout); chTimers.length = 0; champFinalState(); }
             });
             chEl('ch-claim').addEventListener('click', champClaim);
-            chEl('ch-replay').addEventListener('click', () => { audio.playTap(); champPlay(); });
+            // Eenmalige uitleg na het kampioensscherm: met alle sterren verdien je pakjes door te spelen
+            const pkTipEl = document.getElementById('pk-tip');
+            function pkTipClose() { pkTipEl.classList.add('hidden'); }
+            function pkTipMaybe() {
+                if (!state.profileId || currentScreen !== 'start' || bxStarTotal() < bxStarsMax()) return;
+                if (!bxOverlaysClosed() || !bnMsgEl.classList.contains('hidden') || !evEl.msg.classList.contains('hidden') || !shMsgEl.classList.contains('hidden')) return;
+                const d = champLoad();
+                if (d.packTip) return;
+                d.packTip = true;
+                champSave(d);
+                chEl('pk-tip-h').textContent = _t('pk.title');
+                const fast = BX_FAST_PACKS.slice().sort((a, b) => b[0] - a[0]);
+                const li = [
+                    ['🏆', _t('pk.l1')],
+                    ['📈', _t('pk.l2', { x: _n(BX_ENDGAME_XP) })],
+                    ['⚡', _t('pk.l3', { a: fast[0][0], b: fast[1][0], m: BX_FAST_MIN, t: BX_FAST_TABLES })],
+                    ['📦', _t('pk.l4')]
+                ];
+                chEl('pk-tip-list').innerHTML = li.map((x) => `<li><span aria-hidden="true">${x[0]}</span><span>${x[1]}</span></li>`).join('');
+                chEl('pk-tip-go').textContent = _t('pk.go');
+                pkTipEl.classList.remove('hidden');
+                audio.playBoostPing();
+                buzz([20, 40, 20]);
+            }
+            chEl('pk-tip-go').addEventListener('click', () => { audio.playTap(); pkTipClose(); showScreen('boost'); });
+            chEl('pk-tip-later').addEventListener('click', () => { audio.playTap(); pkTipClose(); setTimeout(() => { bnMaybeAnnounce(); evMaybeAnnounce(); shMaybeAnnounce(); }, 350); });
             chEl('ch-back').addEventListener('click', () => { audio.playTap(); showScreen('start'); });
             document.getElementById('mastery-total').addEventListener('click', (e) => {
                 if (e.currentTarget.classList.contains('champ-on') && champEligible()) { audio.playTap(); showScreen('champ'); }
@@ -16133,7 +16268,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '52';
+            const APP_VERSION = '53';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
