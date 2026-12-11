@@ -4,6 +4,7 @@ Changes to Tafels Oefenen, newest first. The version (`v1.N`) is shown in the ap
 
 ## 2026-12-11
 
+- **v52** – A one-time tip shows where to spend your XP on decorating your profile, and rounds where you type every answer yourself earn an extra typing bonus.
 - **v51** – Flags next to the languages, and on first start (before there is a profile) the language choice is right on the welcome screen.
 - **v50** – The app now speaks Dutch, English and German. It follows the language of the device and can be switched in the settings; progress, profiles and cards stay the same in every language. The privacy policy page is now in all three languages too.
 - **v49** – The treasure chest bonus during a round now shows a gift that wiggles and pops open, instead of spinning symbols.

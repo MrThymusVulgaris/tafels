@@ -2562,6 +2562,16 @@
         .ev-msg-moon { font-size: 3.2rem; line-height: 1; filter: drop-shadow(0 0 16px rgba(255, 230, 150, 0.85)); animation: evMoon 3.2s ease-in-out infinite alternate; }
         .ev-msg-text { font-size: 1rem; font-weight: 800; line-height: 1.4; color: #efe4ff; }
         .ev-msgsheet .bx-btn { width: 100%; }
+        .sh-msgsheet { align-items: center; text-align: center; border-color: rgba(253, 211, 77, 0.85); background: linear-gradient(180deg, #2a1f6e, #120b3a); box-shadow: 0 0 40px rgba(253, 211, 77, 0.35), 0 20px 50px rgba(0, 0, 0, 0.6); }
+        .sh-msg-ico { font-size: 3.2rem; line-height: 1; filter: drop-shadow(0 0 16px rgba(253, 211, 77, 0.85)); animation: bnBolt 1.4s ease-in-out infinite; }
+        .sh-msg-text { font-size: 1rem; font-weight: 800; line-height: 1.4; color: #fff7e0; }
+        .sh-msgsheet .bx-btn { width: 100%; }
+        .sh-msgsheet .bx-btn.go { color: #3b1d54; background: linear-gradient(180deg, #fff3c4, #fcd34d 58%, #f59e0b); border-color: #fef3c7; box-shadow: 0 4px 0 #b45309; }
+        /* wijst even naar je profielfoto of de winkelknop na de melding */
+        .sh-hint { animation: shHint 0.9s ease-in-out 4; }
+        @keyframes shHint { 0%, 100% { box-shadow: 0 0 0 0 rgba(253, 211, 77, 0); } 50% { box-shadow: 0 0 0 4px rgba(253, 211, 77, 0.9), 0 0 22px 6px rgba(253, 211, 77, 0.6); } }
+        body.no-motion .sh-msg-ico, body.no-motion .sh-hint { animation: none !important; }
+        @media (prefers-reduced-motion: reduce) { .sh-msg-ico, .sh-hint { animation: none !important; } }
         .ev-msgsheet .bx-btn.go { color: #1e0b3a; background: linear-gradient(180deg, #fde68a, #f59e0b); border-color: #fef3c7; box-shadow: 0 4px 0 #b45309; }
 
         @media (max-height: 700px) {
@@ -3840,6 +3850,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "sums": { one: "{n} som", other: "{n} sommen" },
         "vx.perfect": "Perfecte ronde",
         "vx.perfectSub": "{a} van {a} goed!",
+        "vx.typed": "Typbonus",
+        "vx.typedSub": "Alles zelf getypt, uit je hoofd",
         "tableOf": "Tafel van {t}",
         "vx.newStar": "nieuwe tafelster!",
         "vx.moreStarsSub": "Je tafels worden steeds sterker",
@@ -4148,6 +4160,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.avondmarkt_geopend": "Avondmarkt geopend",
         "h.de_avondmarkt_is_open": "De avondmarkt is open",
         "h.op_level_20_verschijnt_er_s_avonds_e": "Op level 20 verschijnt er 's avonds een geheimzinnige markt. Kooplieden verkopen er bijzondere items, met een boost én een prijs.",
+        "h.puntenwinkel_uitgelegd": "Puntenwinkel uitgelegd",
+        "h.versier_je_profiel": "Versier je profiel!",
+        "h.je_hebt_al_flink_wat_xp_verdiend": "Je hebt al flink wat XP verdiend. Met die XP kun je in de puntenwinkel je profiel versieren. Tik bovenaan op je profielfoto om naar je profiel te gaan.",
+        "h.naar_mijn_profiel": "Naar mijn profiel",
         "h.kaart_bekijken": "Kaart bekijken",
         "h.sluiten": "Sluiten",
         "h.boosterpakje_openen": "Boosterpakje openen",
@@ -4172,6 +4188,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "sums": { one: "{n} sum", other: "{n} sums" },
         "vx.perfect": "Perfect round",
         "vx.perfectSub": "{a} of {a} correct!",
+        "vx.typed": "Typing bonus",
+        "vx.typedSub": "You typed every answer yourself",
         "tableOf": "{t} times table",
         "vx.newStar": "new table star!",
         "vx.moreStarsSub": "Your tables keep getting stronger",
@@ -4478,6 +4496,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.avondmarkt_geopend": "Night market opened",
         "h.de_avondmarkt_is_open": "The night market is open",
         "h.op_level_20_verschijnt_er_s_avonds_e": "At level 20 a mysterious market appears at night. Traders sell special items there, with a boost and a price.",
+        "h.puntenwinkel_uitgelegd": "Points shop explained",
+        "h.versier_je_profiel": "Decorate your profile!",
+        "h.je_hebt_al_flink_wat_xp_verdiend": "You have earned quite a lot of XP. You can spend it in the points shop to decorate your profile. Tap your profile picture at the top to go to your profile.",
+        "h.naar_mijn_profiel": "To my profile",
         "h.kaart_bekijken": "View card",
         "h.sluiten": "Close",
         "h.boosterpakje_openen": "Open booster pack",
@@ -4826,6 +4848,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "sums": { one: "{n} Aufgabe", other: "{n} Aufgaben" },
         "vx.perfect": "Perfekte Runde",
         "vx.perfectSub": "{a} von {a} richtig!",
+        "vx.typed": "Tippbonus",
+        "vx.typedSub": "Alles selbst getippt, aus dem Kopf",
         "tableOf": "{t}er-Reihe",
         "vx.newStar": "neuer Reihenstern!",
         "vx.moreStarsSub": "Deine Reihen werden immer stärker",
@@ -5132,6 +5156,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.avondmarkt_geopend": "Nachtmarkt geöffnet",
         "h.de_avondmarkt_is_open": "Der Nachtmarkt hat geöffnet",
         "h.op_level_20_verschijnt_er_s_avonds_e": "Ab Level 20 erscheint nachts ein geheimnisvoller Markt. Händler verkaufen dort besondere Items, mit einem Boost und einem Preis.",
+        "h.puntenwinkel_uitgelegd": "Punkteladen erklärt",
+        "h.versier_je_profiel": "Verschönere dein Profil!",
+        "h.je_hebt_al_flink_wat_xp_verdiend": "Du hast schon ordentlich XP verdient. Damit kannst du im Punkteladen dein Profil verschönern. Tippe oben auf dein Profilbild, um zu deinem Profil zu kommen.",
+        "h.naar_mijn_profiel": "Zu meinem Profil",
         "h.kaart_bekijken": "Karte ansehen",
         "h.sluiten": "Schließen",
         "h.boosterpakje_openen": "Boosterpäckchen öffnen",
@@ -6519,6 +6547,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             <p class="ev-msg-text">Op level 20 verschijnt er 's avonds een geheimzinnige markt. Kooplieden verkopen er bijzondere items, met een boost én een prijs.</p>
             <button type="button" id="ev-msg-go" class="bx-btn go">Naar de avondmarkt</button>
             <button type="button" id="ev-msg-later" class="bx-btn ghost">Later</button>
+        </div>
+    </div>
+
+    <!-- Puntenwinkel uitgelegd (level 3) -->
+    <div id="sh-msg" class="bx-modal hidden" role="dialog" aria-modal="true" aria-label="Puntenwinkel uitgelegd">
+        <div class="bx-sheet bx-intro sh-msgsheet">
+            <div class="sh-msg-ico" aria-hidden="true">🛍️</div>
+            <h3 class="bx-h">Versier je profiel!</h3>
+            <p class="sh-msg-text">Je hebt al flink wat XP verdiend. Met die XP kun je in de puntenwinkel je profiel versieren. Tik bovenaan op je profielfoto om naar je profiel te gaan.</p>
+            <button type="button" id="sh-msg-go" class="bx-btn go">Naar mijn profiel</button>
+            <button type="button" id="sh-msg-later" class="bx-btn ghost">Later</button>
         </div>
     </div>
 
@@ -11023,6 +11062,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         document.addEventListener('DOMContentLoaded', () => {
             _applyI18n(document.body);
             const TOTAL_QUESTIONS = 20;
+            const TYPE_XP = 100;   // bonus voor een ronde waarin je alle antwoorden zelf typt
+            const TYPE_MIN = 10;   // ... mits minstens zoveel goed
             const CHEST_XP = 50;
             // Moeilijkheid per som, op basis van eerdere antwoorden (zelfde kleuren als de heatmap)
             const DIFF_TIERS = {
@@ -11410,7 +11451,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.body.classList.toggle('bonus-live', name === 'bonus');
                 document.body.classList.toggle('ev-night', name === 'evening');
                 sbSync(name);
-                if (name === 'start') { renderMastery(); bnRenderBanner(); setTimeout(() => { bnMaybeAnnounce(); evMaybeAnnounce(); }, 700); }
+                if (name === 'start') { renderMastery(); bnRenderBanner(); setTimeout(() => { bnMaybeAnnounce(); evMaybeAnnounce(); shMaybeAnnounce(); }, 700); }
                 if (prevScreen === 'evening' && name !== 'evening') evLeave();
                 if (name === 'profiles') renderProfiles();
                 if (name === 'profile') renderProfilePage();
@@ -11515,6 +11556,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function computeRoundResults() {
                 const perfect = state.score === TOTAL_QUESTIONS;
                 const bonus = perfect ? 500 : 0;
+                // Typbonus: alles zelf getypt (uit je hoofd) en minstens TYPE_MIN goed
+                const typeXP = (state.roundNum && state.score >= TYPE_MIN) ? TYPE_XP : 0;
                 const stars = state.score >= 18 ? 3 : (state.score >= 14 ? 2 : (state.score >= 10 ? 1 : 0));
 
                 // Nieuwe tafelsterren (met bonus-XP): alleen wat het grootboek nog niet kent, en alleen voor tafels uit deze ronde
@@ -11538,9 +11581,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     else if (c.k === 'perftime' && perfect && tier) bxEndAdd(c.id, c.v);
                     else if (c.k === 'rainbow' && usedC.length === 3 && new Set(usedC.map((x) => x.r)).size === 3) bxEndAdd(c.id, c.v);
                 });
-                const preTotal = state.roundXP + bonus + starXP + bxEnd;
+                const preTotal = state.roundXP + bonus + typeXP + starXP + bxEnd;
                 usedC.forEach((c) => { if (c.k === 'total') bxEndAdd(c.id, preTotal * c.v); });
-                const subtotal = state.roundXP + bonus + starXP + bxEnd;
+                const subtotal = state.roundXP + bonus + typeXP + starXP + bxEnd;
                 const timeExtra = tier && subtotal > 0 ? Math.round(subtotal * (tier.mult - 1)) : 0;
                 let timeBoost = 0;
                 BX_CARDS.forEach((c) => {
@@ -11550,7 +11593,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const evEnd = evEndBonus(perfect, starXP);
                 let total = subtotal + timeExtra + timeBoost + evEnd;
 
-                state.xp += bonus + starXP + bxEnd + timeExtra + timeBoost + evEnd;
+                state.xp += bonus + typeXP + starXP + bxEnd + timeExtra + timeBoost + evEnd;
                 while (state.xp >= xpNeededForLevel(state.level)) {
                     state.xp -= xpNeededForLevel(state.level);
                     state.level += 1;
@@ -11607,6 +11650,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     }
                 });
                 if (perfect) rows.push({ icon: '👑', label: _t('vx.perfect'), sub: _t('vx.perfectSub', { a: TOTAL_QUESTIONS }), value: bonus, big: true });
+                if (typeXP > 0) rows.push({ icon: '⌨️', label: _t('vx.typed'), sub: _t('vx.typedSub'), value: typeXP });
                 newStars.slice(0, 3).forEach((ns) => {
                     rows.push({ icon: '⭐', label: _t('tableOf', { t: ns.t }), sub: `${'★'.repeat(ns.n)}${'☆'.repeat(3 - ns.n)} · ${_t('vx.newStar')}`, value: ns.xp, big: true, ns: true });
                 });
@@ -12097,6 +12141,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 els.chestBanner.classList.remove('active', 'open');
 
                 const isNum = state.inputMode === 'num';
+                state.roundNum = isNum;
                 els.mcContainer.classList.toggle('hidden', isNum);
                 els.numContainer.classList.toggle('hidden', !isNum);
 
@@ -14637,6 +14682,32 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             document.getElementById('ev-msg-go').addEventListener('click', () => { evMsgClose(); openEvening(); });
             document.getElementById('ev-msg-later').addEventListener('click', () => { audio.playTap(); evMsgClose(); });
 
+            // ----- eenmalige melding bij level 3: met je XP kun je je profiel versieren -----
+            const SH_MIN_LEVEL = 3;
+            const shMsgEl = document.getElementById('sh-msg');
+            function shMsgClose() { shMsgEl.classList.add('hidden'); }
+            function shHint(el) {
+                if (!el) return;
+                el.classList.remove('sh-hint');
+                void el.offsetWidth;
+                el.classList.add('sh-hint');
+                setTimeout(() => el.classList.remove('sh-hint'), 3800);
+            }
+            function shMaybeAnnounce() {
+                if (!state.profileId || currentScreen !== 'start' || state.level < SH_MIN_LEVEL) return;
+                if (!bxOverlaysClosed() || !bnMsgEl.classList.contains('hidden') || !evEl.msg.classList.contains('hidden') || !shMsgEl.classList.contains('hidden')) return;
+                if (safeStorage.get(pk('shopann'))) return;
+                safeStorage.set(pk('shopann'), '1');
+                shMsgEl.classList.remove('hidden');
+                audio.playBoostPing();
+                buzz([20, 40, 20]);
+            }
+            document.getElementById('sh-msg-go').addEventListener('click', () => {
+                audio.playTap(); shMsgClose(); showScreen('profile');
+                setTimeout(() => shHint(document.getElementById('pp-market')), 450);
+            });
+            document.getElementById('sh-msg-later').addEventListener('click', () => { audio.playTap(); shMsgClose(); shHint(document.getElementById('hero-profile')); });
+
             // ----- in de ronde -----
             const evNewRound = (ids) => ({ ids: ids.slice(), gain: 0, loss: 0, log: {}, afterWrong: false });
             function evAdd(id, kind, x) {
@@ -15353,6 +15424,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             function bxCloseTopLayer() {
                 if (!evEl.msg.classList.contains('hidden')) { evMsgClose(); return true; }
+                if (!shMsgEl.classList.contains('hidden')) { shMsgClose(); return true; }
                 if (!bxViewEl.classList.contains('hidden')) { bxViewClose(); return true; }
                 if (!bxoEl.classList.contains('hidden')) { bxoClose(); return true; }
                 if (!bxPickEl.classList.contains('hidden')) { bxPickClose(); return true; }
@@ -16061,7 +16133,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '51';
+            const APP_VERSION = '52';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
