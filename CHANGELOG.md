@@ -2,6 +2,10 @@
 
 Changes to Tafels Oefenen, newest first. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-12
+
+- **v60** – Frames and glows from the points shop stand out more, on your profile picture as well as in the shop.
+
 ## 2026-12-11
 
 - **v59** – Clearer heatmap: green now means a sum is known, and a sum needs a bit more practice before it counts as known.
