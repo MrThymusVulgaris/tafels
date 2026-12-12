@@ -2703,6 +2703,146 @@
         .pp-name { max-width: 100%; padding: 0 4px; font-size: 1.7rem; font-weight: 900; line-height: 1.2; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
         .pp-name.nm-fx { text-shadow: none; }
         .pp-lvlrow { display: flex; align-items: center; gap: 10px; }
+        /* ---- PRESTIGE: badge om "LVL" die per prestigeniveau rijker wordt (1 t/m 5) ----
+           Nachtblauwe pil met gouden letters; ringen in box-shadow, sieraden (ster, lint, lauwertakjes, kroon) als SVG op ::before.
+           Glans (.pr-sh) en fonkels (.pr-tw) bewegen alleen met transform/opacity; rustige modus staat stil. */
+        .hp-lvl[data-pr] {
+            position: relative; isolation: isolate;
+            background: linear-gradient(135deg, #312e81, #1e1b4b 60%, #0f0a2e); color: #fde68a;
+            text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 0 1.5px #fbbf24, 0 0 0 2.5px #78350f, 0 2px 6px rgba(251, 191, 36, 0.35);
+        }
+        .hp-lvl[data-pr]::before { content: ''; position: absolute; pointer-events: none; z-index: -1; background-repeat: no-repeat; }
+        .hp-lvl[data-pr="1"]::before {
+            inset: -7px -7px auto auto; width: 12px; height: 12px; z-index: 1;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .3l1.3 3.2 3.4.2-2.6 2.2.8 3.4L5 7.5 2.1 9.3l.8-3.4L.3 3.7l3.4-.2z' fill='%23fde047' stroke='%2378350f' stroke-width='.7'/%3E%3C/svg%3E");
+            background-size: 100% 100%;
+        }
+        .hp-lvl[data-pr="2"], .hp-lvl[data-pr="3"], .hp-lvl[data-pr="4"] {
+            box-shadow: 0 0 0 1.5px #fff3b0, 0 0 0 3px #b45309, 0 0 0 4.5px #fbbf24, 0 2px 8px rgba(251, 191, 36, 0.45);
+        }
+        /* lint (twee rode slipjes) onder de pil, ster rechtsboven */
+        .hp-lvl[data-pr="2"]::before {
+            inset: -8px -8px -9px 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .3l1.3 3.2 3.4.2-2.6 2.2.8 3.4L5 7.5 2.1 9.3l.8-3.4L.3 3.7l3.4-.2z' fill='%23fde047' stroke='%2378350f' stroke-width='.7'/%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 11'%3E%3Cpath d='M7 0h5L9 11 7.4 8.2 4.6 9.6z' fill='%23dc2626' stroke='%237f1d1d' stroke-width='.8'/%3E%3Cpath d='M12 0h5l2.4 9.6-2.8-1.4L15 11z' fill='%23ef4444' stroke='%237f1d1d' stroke-width='.8'/%3E%3C/svg%3E");
+            background-size: 12px 12px, 22px 10px;
+            background-position: right top, calc(50% + 4px) bottom;
+        }
+        /* lauwertakjes links en rechts */
+        .hp-lvl[data-pr="3"], .hp-lvl[data-pr="4"], .hp-lvl[data-pr="5"] { margin-left: 13px; margin-right: 12px; }
+        .hp-lvl[data-pr="3"]::before, .hp-lvl[data-pr="4"]::before, .hp-lvl[data-pr="5"]::before {
+            inset: -9px -15px -10px -15px;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 11'%3E%3Cpath d='M7 0h5L9 11 7.4 8.2 4.6 9.6z' fill='%23dc2626' stroke='%237f1d1d' stroke-width='.8'/%3E%3Cpath d='M12 0h5l2.4 9.6-2.8-1.4L15 11z' fill='%23ef4444' stroke='%237f1d1d' stroke-width='.8'/%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 28'%3E%3Cpath d='M10 27C3 22 1.5 13 5 2' fill='none' stroke='%23a16207' stroke-width='1.2' stroke-linecap='round'/%3E%3Cg fill='%23facc15' stroke='%2378350f' stroke-width='.5'%3E%3Cellipse cx='4.2' cy='5' rx='1.6' ry='3.2' transform='rotate(-20 4.2 5)'/%3E%3Cellipse cx='2.8' cy='11' rx='1.6' ry='3.2' transform='rotate(-35 2.8 11)'/%3E%3Cellipse cx='3' cy='17' rx='1.6' ry='3.2' transform='rotate(-55 3 17)'/%3E%3Cellipse cx='5.4' cy='22.4' rx='1.6' ry='3.2' transform='rotate(-70 5.4 22.4)'/%3E%3Cellipse cx='7.6' cy='8.4' rx='1.3' ry='2.8' transform='rotate(25 7.6 8.4)'/%3E%3Cellipse cx='7.2' cy='14.6' rx='1.3' ry='2.8' transform='rotate(10 7.2 14.6)'/%3E%3Cellipse cx='9' cy='20' rx='1.3' ry='2.8' transform='rotate(-10 9 20)'/%3E%3C/g%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 28'%3E%3Cg transform='matrix(-1 0 0 1 12 0)'%3E%3Cpath d='M10 27C3 22 1.5 13 5 2' fill='none' stroke='%23a16207' stroke-width='1.2' stroke-linecap='round'/%3E%3Cg fill='%23facc15' stroke='%2378350f' stroke-width='.5'%3E%3Cellipse cx='4.2' cy='5' rx='1.6' ry='3.2' transform='rotate(-20 4.2 5)'/%3E%3Cellipse cx='2.8' cy='11' rx='1.6' ry='3.2' transform='rotate(-35 2.8 11)'/%3E%3Cellipse cx='3' cy='17' rx='1.6' ry='3.2' transform='rotate(-55 3 17)'/%3E%3Cellipse cx='5.4' cy='22.4' rx='1.6' ry='3.2' transform='rotate(-70 5.4 22.4)'/%3E%3Cellipse cx='7.6' cy='8.4' rx='1.3' ry='2.8' transform='rotate(25 7.6 8.4)'/%3E%3Cellipse cx='7.2' cy='14.6' rx='1.3' ry='2.8' transform='rotate(10 7.2 14.6)'/%3E%3Cellipse cx='9' cy='20' rx='1.3' ry='2.8' transform='rotate(-10 9 20)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background-size: 22px 10px, 11px 100%, 11px 100%;
+            background-position: 50% bottom, left center, right center;
+        }
+        /* kroontje bovenop (4 en 5) */
+        .hp-lvl[data-pr="4"]::before, .hp-lvl[data-pr="5"]::before {
+            inset: -14px -15px -10px -15px;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 11'%3E%3Cpath d='M1.5 10L.5 2.6l4.3 3.2L9 .6l4.2 5.2 4.3-3.2-1 7.4z' fill='%23fde047' stroke='%2378350f' stroke-width='.8' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='7.2' r='1.2' fill='%23ef4444'/%3E%3Ccircle cx='4.6' cy='7.8' r='.8' fill='%2360a5fa'/%3E%3Ccircle cx='13.4' cy='7.8' r='.8' fill='%2360a5fa'/%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 11'%3E%3Cpath d='M7 0h5L9 11 7.4 8.2 4.6 9.6z' fill='%23dc2626' stroke='%237f1d1d' stroke-width='.8'/%3E%3Cpath d='M12 0h5l2.4 9.6-2.8-1.4L15 11z' fill='%23ef4444' stroke='%237f1d1d' stroke-width='.8'/%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 28'%3E%3Cpath d='M10 27C3 22 1.5 13 5 2' fill='none' stroke='%23a16207' stroke-width='1.2' stroke-linecap='round'/%3E%3Cg fill='%23facc15' stroke='%2378350f' stroke-width='.5'%3E%3Cellipse cx='4.2' cy='5' rx='1.6' ry='3.2' transform='rotate(-20 4.2 5)'/%3E%3Cellipse cx='2.8' cy='11' rx='1.6' ry='3.2' transform='rotate(-35 2.8 11)'/%3E%3Cellipse cx='3' cy='17' rx='1.6' ry='3.2' transform='rotate(-55 3 17)'/%3E%3Cellipse cx='5.4' cy='22.4' rx='1.6' ry='3.2' transform='rotate(-70 5.4 22.4)'/%3E%3Cellipse cx='7.6' cy='8.4' rx='1.3' ry='2.8' transform='rotate(25 7.6 8.4)'/%3E%3Cellipse cx='7.2' cy='14.6' rx='1.3' ry='2.8' transform='rotate(10 7.2 14.6)'/%3E%3Cellipse cx='9' cy='20' rx='1.3' ry='2.8' transform='rotate(-10 9 20)'/%3E%3C/g%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 28'%3E%3Cg transform='matrix(-1 0 0 1 12 0)'%3E%3Cpath d='M10 27C3 22 1.5 13 5 2' fill='none' stroke='%23a16207' stroke-width='1.2' stroke-linecap='round'/%3E%3Cg fill='%23facc15' stroke='%2378350f' stroke-width='.5'%3E%3Cellipse cx='4.2' cy='5' rx='1.6' ry='3.2' transform='rotate(-20 4.2 5)'/%3E%3Cellipse cx='2.8' cy='11' rx='1.6' ry='3.2' transform='rotate(-35 2.8 11)'/%3E%3Cellipse cx='3' cy='17' rx='1.6' ry='3.2' transform='rotate(-55 3 17)'/%3E%3Cellipse cx='5.4' cy='22.4' rx='1.6' ry='3.2' transform='rotate(-70 5.4 22.4)'/%3E%3Cellipse cx='7.6' cy='8.4' rx='1.3' ry='2.8' transform='rotate(25 7.6 8.4)'/%3E%3Cellipse cx='7.2' cy='14.6' rx='1.3' ry='2.8' transform='rotate(10 7.2 14.6)'/%3E%3Cellipse cx='9' cy='20' rx='1.3' ry='2.8' transform='rotate(-10 9 20)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background-size: 16px 10px, 22px 10px, 11px calc(100% - 4px), 11px calc(100% - 4px);
+            background-position: 50% top, 50% bottom, left bottom, right bottom;
+        }
+        /* 5: regenboogrand in plaats van goud, met fonkelende sterretjes */
+        .hp-lvl[data-pr="5"] {
+            border: 2px solid transparent; padding: 1px 7px;
+            background: linear-gradient(135deg, #312e81, #1e1b4b 60%, #0f0a2e) padding-box, linear-gradient(90deg, #f87171, #fbbf24, #a3e635, #22d3ee, #818cf8, #e879f9) border-box;
+            box-shadow: 0 0 0 1px #fff7c2, 0 0 10px rgba(255, 255, 255, 0.45), 0 2px 8px rgba(232, 121, 249, 0.45);
+        }
+        /* glans: een schuin lichtbandje loopt over de pil (alleen transform, geknipt door .pr-sh) */
+        .pr-sh, .pr-tw { display: none; position: absolute; pointer-events: none; }
+        .hp-lvl[data-pr="4"] .pr-sh, .hp-lvl[data-pr="5"] .pr-sh { display: block; inset: 0; border-radius: inherit; overflow: hidden; z-index: 1; }
+        .pr-sh::before { content: ''; position: absolute; top: -2px; bottom: -2px; left: 0; width: 40%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 247, 194, 0.75), rgba(255, 255, 255, 0)); transform: translateX(-120%); will-change: transform; animation: prShine 3.4s ease-in-out infinite; }
+        @keyframes prShine { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(300%); } }
+        .hp-lvl[data-pr="5"] .pr-tw { display: block; inset: -12px -20px; z-index: 2; }
+        .pr-tw::before, .pr-tw::after { content: '✦'; position: absolute; font-size: 9px; line-height: 1; color: #fff; text-shadow: 0 0 4px #fde047, 0 0 8px #e879f9; will-change: opacity, transform; animation: prTwinkle 1.8s ease-in-out infinite; }
+        .pr-tw::before { left: 0; top: 2px; }
+        .pr-tw::after { right: 0; bottom: 0; animation-delay: -0.9s; }
+        @keyframes prTwinkle { 0%, 100% { opacity: 0.15; transform: scale(0.6); } 50% { opacity: 1; transform: scale(1.15); } }
+        body.no-motion .pr-sh, body.no-motion .pr-sh::before { display: none; }
+        body.no-motion .pr-tw::before, body.no-motion .pr-tw::after { animation: none; opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) { .pr-sh, .pr-sh::before { display: none !important; } .pr-tw::before, .pr-tw::after { animation: none !important; opacity: 1; } }
+        /* grote badge in het profiel, het uitlegscherm en het feestje */
+        .pp-lvlrow .hp-lvl[data-pr] { margin-top: 6px; }
+        .hp-lvl.pr-big { display: inline-block; transform: scale(1.5); }
+        /* kleine medaille op profielkaarten en het overwinningsscherm */
+        .pr-mini { display: inline-flex; align-items: center; gap: 1px; padding: 0 6px 0 4px; margin-right: 4px; border-radius: 999px; font-size: 0.72rem; font-weight: 900; line-height: 1.5; color: #fde68a; background: linear-gradient(135deg, #312e81, #1e1b4b); box-shadow: 0 0 0 1.5px #fbbf24; vertical-align: 1px; }
+        .pr-mini[data-pr="5"] { box-shadow: 0 0 0 1.5px #fff7c2, 0 0 6px rgba(232, 121, 249, 0.7); }
+        .pr-mini.hidden { display: none; }
+        .vx-lvl .pr-mini { flex: 0 0 auto; margin-right: 0; }
+        /* profielpagina: prestige-kaart */
+        .pp-prest.hidden { display: none; }
+        .pr-start { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 16px 14px; border-radius: 18px; border: 2px solid #fbbf24; color: #fff; text-align: left; font: inherit; cursor: pointer; background: linear-gradient(135deg, #3b2f8f, #1e1b4b 70%); box-shadow: 0 0 0 1px #78350f inset, 0 6px 18px rgba(251, 191, 36, 0.25); }
+        .pr-start .hp-lvl { flex: 0 0 auto; }
+        .pr-l-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .pr-l-txt b { font-size: 1rem; font-weight: 900; color: #fde68a; }
+        .pr-l-txt small { font-size: 0.8rem; font-weight: 700; color: #c7d2fe; }
+        .pr-info { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; background: rgba(30, 27, 75, 0.7); border: 1.5px solid rgba(251, 191, 36, 0.5); }
+        .pr-undo { width: 100%; padding: 14px 16px; border-radius: 18px; border: 1.5px dashed rgba(253, 230, 138, 0.7); background: rgba(30, 27, 75, 0.7); color: #fff; font: inherit; display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer; }
+        .pr-undo .pr-u-ico { font-size: 1.4rem; }
+        /* uitlegscherm */
+        .bx-sheet.pr-sheet { border-color: #fbbf24; background: linear-gradient(180deg, #2b2370, #120d3d); overflow-y: auto; gap: 12px; }
+        .pr-prev { display: flex; justify-content: center; padding: 18px 0 14px; }
+        .pr-intro, .pr-again { margin: 0; text-align: center; font-weight: 800; color: #e0e7ff; font-size: 0.92rem; }
+        .pr-again { font-size: 0.82rem; color: #c7d2fe; font-weight: 700; }
+        .pr-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .pr-col { padding: 10px; border-radius: 14px; }
+        .pr-col.keep { background: rgba(34, 197, 94, 0.14); border: 1.5px solid rgba(134, 239, 172, 0.45); }
+        .pr-col.lose { background: rgba(239, 68, 68, 0.14); border: 1.5px solid rgba(252, 165, 165, 0.45); }
+        .pr-col > b { display: block; font-size: 0.86rem; font-weight: 900; margin-bottom: 6px; color: #fff; }
+        .pr-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+        .pr-col li { display: flex; gap: 6px; align-items: flex-start; font-size: 0.8rem; font-weight: 700; color: #f1f5f9; line-height: 1.25; }
+        .pr-mk { font-style: normal; font-weight: 900; flex: 0 0 auto; width: 1.2em; height: 1.2em; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; color: #fff; }
+        .pr-mk.ok { background: #16a34a; }
+        .pr-mk.no { background: #dc2626; }
+        @media (max-width: 360px) { .pr-cols { grid-template-columns: 1fr; } }
+        /* vasthoudknop: een gouden balk loopt vol zolang je drukt */
+        .pr-hold { position: relative; overflow: hidden; width: 100%; padding: 16px 12px; border-radius: 16px; border: 2px solid #fbbf24; border-bottom-width: 4px; border-bottom-color: #b45309; background: #1e1b4b; color: #fde68a; font: inherit; font-size: 1.05rem; font-weight: 900; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+        .pr-hold-fill { position: absolute; inset: 0; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, #b45309, #f59e0b, #fde047); }
+        .pr-hold span { position: relative; z-index: 1; }
+        .pr-hold.on span { color: #1e1b4b; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4); }
+        .pr-hold.back .pr-hold-fill { transition: transform 0.25s ease-out; }
+        /* feestje */
+        .bx-modal.pr-party { z-index: 60; background: radial-gradient(circle at 50% 40%, rgba(76, 29, 149, 0.92), rgba(8, 5, 40, 0.96) 70%); }
+        .pr-party-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 420px; text-align: center; }
+        .pr-p-title { margin: 0; font-size: 2.1rem; font-weight: 900; letter-spacing: 0.04em; color: #fde68a; text-shadow: 0 3px 0 #78350f, 0 0 18px rgba(251, 191, 36, 0.7); }
+        .pr-p-badge { padding: 40px 0 34px; }
+        .pr-p-badge .hp-lvl.pr-big { transform: scale(2.3); }
+        .pr-p-badge.pop .hp-lvl { animation: prPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes prPop { 0% { transform: scale(1.2); } 60% { transform: scale(2.8); } 100% { transform: scale(2.3); } }
+        .pr-p-msg { margin: 0; font-weight: 800; color: #e0e7ff; }
+        .pr-p-frame { margin: 0; font-weight: 800; color: #fde68a; font-size: 0.9rem; }
+        .pr-party .bx-btn { width: 100%; max-width: 320px; }
+        .pr-fly { position: fixed; left: 0; top: 0; z-index: 61; font-style: normal; font-size: 18px; color: #fde047; text-shadow: 0 0 6px rgba(251, 191, 36, 0.9); pointer-events: none; will-change: transform, opacity; }
+        body.no-motion .pr-p-badge.pop .hp-lvl { animation: none; }
+        /* exclusieve prestigeranden (winkel, categorie Randen) */
+        .av[data-frame="fr_p1"]::before { background: conic-gradient(#1e1b4b, #fbbf24, #fff3b0, #fbbf24, #1e1b4b 50%, #fbbf24, #fff3b0, #fbbf24, #1e1b4b); animation: frSpin 9s linear infinite; }
+        .av[data-frame="fr_p2"]::before { background: conic-gradient(#fbbf24, #1e1b4b, #fbbf24, #fff7c2, #fbbf24, #1e1b4b, #fbbf24, #fff7c2, #fbbf24); animation: frSpin 7s linear infinite; }
+        .av[data-frame="fr_p2"]::after { background: radial-gradient(circle at 50% 3px, #fff 0 2px, rgba(255, 255, 255, 0) 4px); animation: frSpin 3s linear infinite; }
+        .av[data-frame="fr_p3"]::before { background: conic-gradient(#facc15, #65a30d, #fde047, #a16207, #facc15, #65a30d, #fde047, #a16207, #facc15); animation: frSpin 8s linear infinite; }
+        .av[data-frame="fr_p3"]::after { background: radial-gradient(circle at 50% 3px, #fef9c3 0 2px, rgba(254, 249, 195, 0) 4px), radial-gradient(circle at 50% calc(100% - 3px), #fef9c3 0 2px, rgba(254, 249, 195, 0) 4px); animation: frSpin 4s linear infinite reverse; }
+        .av[data-frame="fr_p4"]::before { background: conic-gradient(#fde047, #4c1d95, #fbbf24, #1e1b4b, #fde047, #4c1d95, #fbbf24, #1e1b4b, #fde047); animation: frSpin 6s linear infinite; }
+        .av[data-frame="fr_p4"]::after { background: radial-gradient(circle at 50% 3px, #fff 0 2px, rgba(255, 255, 255, 0) 4px), radial-gradient(circle at 50% calc(100% - 3px), #fde047 0 2px, rgba(253, 224, 71, 0) 4px), radial-gradient(circle at 3px 50%, #f87171 0 1.6px, rgba(248, 113, 113, 0) 3.5px); animation: frSpin 2.6s linear infinite; }
+        .av[data-frame="fr_p5"]::before { background: conic-gradient(#fde047, #f87171, #fbbf24, #a3e635, #fde047, #22d3ee, #fbbf24, #818cf8, #fde047, #e879f9, #fde047); animation: frSpin 4s linear infinite; }
+        .av[data-frame="fr_p5"]::after { background: radial-gradient(circle at 50% 3px, #fff 0 2.2px, rgba(255, 255, 255, 0) 4.5px), radial-gradient(circle at 50% calc(100% - 3px), #fff7c2 0 2px, rgba(255, 247, 194, 0) 4px), radial-gradient(circle at 3px 50%, #fff 0 1.6px, rgba(255, 255, 255, 0) 3.5px), radial-gradient(circle at calc(100% - 3px) 50%, #fde047 0 1.6px, rgba(253, 224, 71, 0) 3.5px); animation: frSpin 2.2s linear infinite reverse; }
+        .av[data-frame="fr_p1"], .av[data-frame="fr_p2"] { --glow: 251, 191, 36; --gl-t: 2.8s; }
+        .av[data-frame="fr_p3"] { --glow: 250, 204, 21; --gl-t: 2.4s; }
+        .av[data-frame="fr_p4"] { --glow: 167, 139, 250; --gl-t: 2.2s; }
+        .av[data-frame="fr_p5"] { --glow: 255, 255, 255; --gl-t: 2s; }
+        .av[data-frame="fr_p1"], .av[data-frame="fr_p2"], .av[data-frame="fr_p3"], .av[data-frame="fr_p4"], .av[data-frame="fr_p5"] { --ring: 4px; }
+        .av[data-frame="fr_p1"] .av-gl, .av[data-frame="fr_p2"] .av-gl, .av[data-frame="fr_p3"] .av-gl, .av[data-frame="fr_p4"] .av-gl, .av[data-frame="fr_p5"] .av-gl {
+            display: block; will-change: opacity;
+            box-shadow: 0 0 clamp(4px, 0.16em, 8px) clamp(1px, 0.04em, 3px) rgba(var(--glow), 0.95), 0 0 clamp(10px, 0.46em, 24px) clamp(2px, 0.1em, 6px) rgba(var(--glow), 0.75);
+            animation: frGlow var(--gl-t, 2.6s) ease-in-out infinite;
+        }
         .pp-xp { font-size: 0.82rem; font-weight: 800; color: #e0f2fe; }
         .pp-bar { width: 100%; max-width: 280px; height: 12px; border-radius: 999px; background: rgba(0, 0, 0, 0.45); overflow: hidden; }
         .pp-fill { height: 100%; width: 100%; border-radius: 999px; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, #06b6d4, #38bdf8, #a78bfa); box-shadow: 0 0 8px rgba(56, 189, 248, 0.8); transition: transform 0.5s ease-out; }
@@ -4054,6 +4194,35 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Uitdoen",
         "mk.equip": "Gebruiken",
         "close": "Sluiten",
+        "pr.title": "Prestige {n}",
+        "pr.start": "🏅 Prestige {n} starten",
+        "pr.startSub": "Begin opnieuw, met een gouden rand om je level",
+        "pr.have": "Prestige {n} van {m}",
+        "pr.haveSub": "Haal weer alle sterren voor de volgende",
+        "pr.maxSub": "Hoogste prestige gehaald!",
+        "pr.undo": "Prestige terugdraaien",
+        "pr.undoSub": "Kan tot je volgende ronde",
+        "pr.undone": "Prestige teruggedraaid",
+        "pr.intro": "Je hebt alle sterren! Wil je opnieuw beginnen voor een gouden rand om je level?",
+        "pr.keep": "Dit houd je",
+        "pr.lose": "Dit begint opnieuw",
+        "pr.k1": "Alles uit de puntenwinkel",
+        "pr.k2": "Je kaarten en pakjes",
+        "pr.k3": "Je XP om uit te geven",
+        "pr.k4": "De avondmarkt",
+        "pr.k5": "Nieuwe rand: {name}",
+        "pr.l1": "Alle sterren",
+        "pr.l2": "Je level (terug naar 1)",
+        "pr.l3": "Het overzicht van je sommen",
+        "pr.again": "Sterren, pakjes en bonusrondes kun je allemaal opnieuw verdienen.",
+        "pr.hold": "Houd 3 tellen vast om te starten",
+        "pr.holding": "Blijf vasthouden…",
+        "pr.no": "Nee, toch niet",
+        "pr.party": "PRESTIGE {n}!",
+        "pr.partyMsg": "Je begint weer bij level 1, nu met een gouden rand om je level. Haal alle sterren nog een keer!",
+        "pr.frameNew": "Nieuw in de winkel: {name}",
+        "pr.go": "Aan de slag!",
+        "pr.only": "Alleen met prestige {n}",
         "h.taal_aria": "Taal",
         "chest.title": "Schatkist!",
         "chest.got": "Schatkist! +{x} XP",
@@ -4401,6 +4570,45 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Take off",
         "mk.equip": "Use",
         "close": "Close",
+        "pr.title": "Prestige {n}",
+        "pr.start": "🏅 Start prestige {n}",
+        "pr.startSub": "Start again, with a golden border around your level",
+        "pr.have": "Prestige {n} of {m}",
+        "pr.haveSub": "Collect all the stars again for the next one",
+        "pr.maxSub": "Highest prestige reached!",
+        "pr.undo": "Undo prestige",
+        "pr.undoSub": "Possible until your next round",
+        "pr.undone": "Prestige undone",
+        "pr.intro": "You have all the stars! Want to start again for a golden border around your level?",
+        "pr.keep": "You keep",
+        "pr.lose": "This starts over",
+        "pr.k1": "Everything from the points shop",
+        "pr.k2": "Your cards and packs",
+        "pr.k3": "Your XP to spend",
+        "pr.k4": "The night market",
+        "pr.k5": "New frame: {name}",
+        "pr.l1": "All stars",
+        "pr.l2": "Your level (back to 1)",
+        "pr.l3": "The overview of your sums",
+        "pr.again": "You can earn stars, packs and bonus rounds all over again.",
+        "pr.hold": "Hold for 3 seconds to start",
+        "pr.holding": "Keep holding…",
+        "pr.no": "No, not now",
+        "pr.party": "PRESTIGE {n}!",
+        "pr.partyMsg": "You start again at level 1, now with a golden border around your level. Collect all the stars once more!",
+        "pr.frameNew": "New in the shop: {name}",
+        "pr.go": "Let's go!",
+        "pr.only": "Only with prestige {n}",
+        "item.fr_p1.name": "Ribbon of honour",
+        "item.fr_p1.desc": "Gold and midnight blue, for your first prestige.",
+        "item.fr_p2.name": "Double gold",
+        "item.fr_p2.desc": "Golden bands and a star that turns along.",
+        "item.fr_p3.name": "Laurel wreath",
+        "item.fr_p3.desc": "Golden leaves all around, like a true champion.",
+        "item.fr_p4.name": "Crown frame",
+        "item.fr_p4.desc": "Royal purple and gold with sparkling gems.",
+        "item.fr_p5.name": "Star crown",
+        "item.fr_p5.desc": "The richest frame of all, for the highest prestige.",
         "h.taal_aria": "Language",
         "chest.title": "Treasure chest!",
         "chest.got": "Treasure chest! +{x} XP",
@@ -5070,6 +5278,45 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Ablegen",
         "mk.equip": "Benutzen",
         "close": "Schließen",
+        "pr.title": "Prestige {n}",
+        "pr.start": "🏅 Prestige {n} starten",
+        "pr.startSub": "Fang neu an, mit einem goldenen Rand um dein Level",
+        "pr.have": "Prestige {n} von {m}",
+        "pr.haveSub": "Hol dir wieder alle Sterne für das nächste",
+        "pr.maxSub": "Höchstes Prestige erreicht!",
+        "pr.undo": "Prestige rückgängig machen",
+        "pr.undoSub": "Geht bis zu deiner nächsten Runde",
+        "pr.undone": "Prestige rückgängig gemacht",
+        "pr.intro": "Du hast alle Sterne! Willst du neu anfangen, für einen goldenen Rand um dein Level?",
+        "pr.keep": "Das behältst du",
+        "pr.lose": "Das fängt neu an",
+        "pr.k1": "Alles aus dem Punkteladen",
+        "pr.k2": "Deine Karten und Päckchen",
+        "pr.k3": "Deine XP zum Ausgeben",
+        "pr.k4": "Den Nachtmarkt",
+        "pr.k5": "Neuer Rahmen: {name}",
+        "pr.l1": "Alle Sterne",
+        "pr.l2": "Dein Level (zurück auf 1)",
+        "pr.l3": "Die Übersicht deiner Aufgaben",
+        "pr.again": "Sterne, Päckchen und Bonusrunden kannst du alle neu verdienen.",
+        "pr.hold": "3 Sekunden gedrückt halten zum Starten",
+        "pr.holding": "Weiter halten…",
+        "pr.no": "Nein, lieber nicht",
+        "pr.party": "PRESTIGE {n}!",
+        "pr.partyMsg": "Du fängst wieder bei Level 1 an, jetzt mit einem goldenen Rand um dein Level. Hol dir alle Sterne noch einmal!",
+        "pr.frameNew": "Neu im Laden: {name}",
+        "pr.go": "Los geht's!",
+        "pr.only": "Nur mit Prestige {n}",
+        "item.fr_p1.name": "Ehrenband",
+        "item.fr_p1.desc": "Gold und Nachtblau, für dein erstes Prestige.",
+        "item.fr_p2.name": "Doppelgold",
+        "item.fr_p2.desc": "Goldene Bahnen und ein Stern, der mitkreist.",
+        "item.fr_p3.name": "Lorbeerkranz",
+        "item.fr_p3.desc": "Goldene Blätter rundherum, wie bei einem echten Champion.",
+        "item.fr_p4.name": "Kronenrand",
+        "item.fr_p4.desc": "Königliches Lila und Gold mit funkelnden Steinen.",
+        "item.fr_p5.name": "Sternenkrone",
+        "item.fr_p5.desc": "Der prächtigste Rahmen von allen, für das höchste Prestige.",
         "h.taal_aria": "Sprache",
         "chest.title": "Schatztruhe!",
         "chest.got": "Schatztruhe! +{x} XP",
@@ -5995,6 +6242,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     <button type="button" id="ch-claim" class="bx-btn go">🎁 Pak je bonus (+5.000 XP)</button>
                     <div class="ch-row">
                         <button type="button" id="ch-back" class="bx-btn ghost">Terug</button>
+                        <button type="button" id="ch-prest" class="bx-btn go hidden">🏅 Prestige</button>
                     </div>
                     <p id="ch-tip" class="ch-tip">Dit scherm vind je altijd terug door op je 🏆 36/36 te tikken.</p>
                 </div>
@@ -6156,6 +6404,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         </button>
                         <div id="pp-eve-list" class="st-card pp-eve-list hidden"></div>
                     </div>
+                    <div id="pp-prest" class="pp-prest hidden"></div>
                     <div class="st-card pp-menu">
                         <button type="button" id="pp-settings" class="pp-link"><span class="pp-l-ico" aria-hidden="true">⚙️</span><span>Instellingen</span><span class="pp-l-go" aria-hidden="true">›</span></button>
                         <button type="button" id="pp-switch" class="pp-link"><span class="pp-l-ico" aria-hidden="true">⇄</span><span>Andere speler kiezen</span><span class="pp-l-go" aria-hidden="true">›</span></button>
@@ -6480,6 +6729,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         <span class="vx-star"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0.00 -11.00 L2.76 -3.80 L10.46 -3.40 L4.47 1.45 L6.47 8.90 L0.00 4.70 L-6.47 8.90 L-4.47 1.45 L-10.46 -3.40 L-2.76 -3.80 Z"/></svg></span>
                     </div>
                     <div id="level-line" class="vx-lvl">
+                        <span id="level-pr" class="pr-mini hidden" aria-hidden="true"></span>
                         <span id="level-text" class="vx-lvl-text">LVL 1</span>
                         <div class="vx-lvl-track"><div id="level-fill" class="vx-lvl-fill"></div></div>
                         <span id="level-up" class="vx-lvl-up">LEVEL UP!</span>
@@ -6727,6 +6977,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             <button type="button" id="pk-tip-later" class="bx-btn ghost">Later</button>
         </div>
     </div>
+
+    <!-- Prestige: uitleg met vasthoudknop, en het feestje daarna (inhoud komt uit JS, in de taal van de app) -->
+    <div id="pr-modal" class="bx-modal hidden" role="dialog" aria-modal="true"><div id="pr-sheet" class="bx-sheet pr-sheet"></div></div>
+    <div id="pr-party" class="bx-modal pr-party hidden" role="dialog" aria-modal="true"><div id="pr-party-wrap" class="pr-party-wrap"></div></div>
 
     <!-- Profielfoto groot bekijken -->
     <div id="av-view" class="bx-modal hidden" role="dialog" aria-modal="true" aria-label="Profielfoto bekijken">
@@ -11520,6 +11774,26 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const activeTables = () => ALL_TABLES.filter((t) => t <= state.maxN);
             const activeSelected = () => [...state.selectedTables].filter((t) => t >= 1 && t <= state.maxN);
             const saveXP = () => { try { if (state.profileId) safeStorage.set(pk('xp'), JSON.stringify({ xp: state.xp, level: state.level })); } catch (e) {} };
+            // Prestige per speler: n = aantal keer (max PR_MAX), bank = XP van vóór de prestige (blijft uit te geven),
+            // top = hoogste level ooit (avondmarkt blijft open). prhm = oude overzichten, pundo = terugzetpunt tot de volgende ronde.
+            const PR_MAX = 5;
+            function prLoad(id = state.profileId) {
+                const d = readJSON(`tafels_${id}_prest`, null) || {};
+                return { n: Math.max(0, Math.min(PR_MAX, Math.floor(Number(d.n) || 0))), bank: Math.max(0, Number(d.bank) || 0), top: Math.max(0, Number(d.top) || 0) };
+            }
+            const prLevel = (id) => prLoad(id).n;
+            const prChipTxt = (n) => (n > 1 ? `🏅${n}` : '🏅');
+            const prChip = (n) => (n > 0 ? `<span class="pr-mini" data-pr="${n}" aria-label="Prestige ${n}">${prChipTxt(n)}</span>` : '');
+            // De LVL-badge met de versiering van je prestigeniveau (glans en fonkels zijn losse laagjes)
+            function prBadge(el, lvl, n = prLevel()) {
+                if (!el) return;
+                el.textContent = `LVL ${lvl}`;
+                if (n > 0) {
+                    el.setAttribute('data-pr', String(n));
+                    el.setAttribute('aria-label', `LVL ${lvl}, Prestige ${n}`);
+                    if (n >= 4) el.insertAdjacentHTML('beforeend', '<i class="pr-sh" aria-hidden="true"></i><i class="pr-tw" aria-hidden="true"></i>');
+                } else { el.removeAttribute('data-pr'); el.removeAttribute('aria-label'); }
+            }
 
             const state = {
                 roundKind: 'normal',
@@ -11924,7 +12198,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const hpL = document.getElementById('hp-lvl');
                 if (hpL) {
                     const need = xpNeededForLevel(state.level);
-                    hpL.textContent = `LVL ${state.level}`;
+                    prBadge(hpL, state.level);
                     setFill(document.getElementById('hp-fill'), Math.min(100, (state.xp / need) * 100));
                     document.getElementById('hp-xp').textContent = `${state.xp} / ${need} XP`;
                 }
@@ -12493,6 +12767,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
              * Ronde verloop (20 vragen met bulletproof overgang)
              */
             function beginRound(kind, boostIds) {
+                prUndoDrop();
                 // bindFastTap geeft een event mee; alleen de string 'smart' telt
                 state.roundKind = kind === 'smart' ? 'smart' : (kind === 'replay' ? (state.roundKind || 'normal') : 'normal');
                 if (state.roundKind !== 'smart' && activeSelected().length === 0) return;
@@ -13730,6 +14005,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const fB = vxClamp((rs.xpBefore || 0) / needB, 0, 1);
                 const fA = vxClamp((rs.xpAfter || 0) / needA, 0, 1);
                 lvlText.textContent = `LVL ${rs.levelBefore}`;
+                const lvPr = document.getElementById('level-pr');
+                const pn = prLevel();
+                lvPr.classList.toggle('hidden', !pn);
+                if (pn) { lvPr.setAttribute('data-pr', String(pn)); lvPr.textContent = prChipTxt(pn); }
                 lvFill.style.transform = `translateX(${(fB - 1) * 100}%)`;
                 lvl$.classList.remove('show');
                 const packsBtn = document.getElementById('victory-packs');
@@ -14217,7 +14496,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     } else {
                         const sm = profileSummary(pr.id);
                         const cv = cosView(pr);
-                        html += `<div class="pf-card${pfManaging ? ' managing' : ''}"><button type="button" class="pf-main" data-act="pick" data-id="${pr.id}"><span class="pf-avatar av"${avAttrs(cv.frame, cv.aura)}>${avInner(cv.emoji, cv.aura, cv.acc)}</span><span class="pf-info"><span class="pf-name ${cv.nameCls}">${escapeHtml(pr.name)}</span><span class="pf-meta">LVL ${sm.level} · ⭐ ${sm.stars}/${sm.max}</span></span><span class="pf-go">▶</span></button>${pfManaging ? `<button type="button" class="pf-trash" aria-label="${_t('pf.delAria', { name: escapeHtml(pr.name) })}" data-act="del" data-id="${pr.id}">🗑</button>` : ''}</div>`;
+                        html += `<div class="pf-card${pfManaging ? ' managing' : ''}"><button type="button" class="pf-main" data-act="pick" data-id="${pr.id}"><span class="pf-avatar av"${avAttrs(cv.frame, cv.aura)}>${avInner(cv.emoji, cv.aura, cv.acc)}</span><span class="pf-info"><span class="pf-name ${cv.nameCls}">${escapeHtml(pr.name)}</span><span class="pf-meta">${prChip(prLevel(pr.id))}LVL ${sm.level} · ⭐ ${sm.stars}/${sm.max}</span></span><span class="pf-go">▶</span></button>${pfManaging ? `<button type="button" class="pf-trash" aria-label="${_t('pf.delAria', { name: escapeHtml(pr.name) })}" data-act="del" data-id="${pr.id}">🗑</button>` : ''}</div>`;
                     }
                 }
                 pfEl.list.innerHTML = html;
@@ -14277,7 +14556,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             function deleteProfile(id) {
-                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ', 'rec', 'eve', 'bonus', 'range', 'paid', 'starcap', 'known2'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
+                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ', 'rec', 'eve', 'bonus', 'range', 'paid', 'starcap', 'known2', 'prest', 'prhm', 'pundo'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
                 profilesData.list = profilesData.list.filter((p) => p.id !== id);
                 if (profilesData.last === id) profilesData.last = null;
                 saveProfiles();
@@ -14393,7 +14672,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     { id: 'fr_aurora', name: 'Aurora', r: 'epic', price: 18000, desc: 'Noorderlicht als lijst.' },
                     { id: 'fr_sun', name: 'Gouden zon', r: 'legendary', price: 38000, desc: 'Stralend goud met twee dwarrelende sterren.' },
                     { id: 'fr_royal', name: 'Koningskrans', r: 'legendary', price: 44000, desc: 'Goud en paars met twee sterren die elkaar achterna zitten.' },
-                    { id: 'fr_rainbow', name: 'Regenboogkrans', r: 'legendary', price: 48000, desc: 'Alle kleuren, altijd in beweging.' }
+                    { id: 'fr_rainbow', name: 'Regenboogkrans', r: 'legendary', price: 48000, desc: 'Alle kleuren, altijd in beweging.' },
+                    // Niet te koop: je krijgt ze bij prestige 1 t/m 5
+                    { id: 'fr_p1', name: 'Erelint', r: 'legendary', price: 0, pr: 1, desc: 'Goud en nachtblauw, voor je eerste prestige.' },
+                    { id: 'fr_p2', name: 'Dubbel goud', r: 'legendary', price: 0, pr: 2, desc: 'Gouden banen en een ster die meedraait.' },
+                    { id: 'fr_p3', name: 'Lauwerkrans', r: 'legendary', price: 0, pr: 3, desc: 'Gouden blaadjes rondom, als een echte kampioen.' },
+                    { id: 'fr_p4', name: 'Kroonrand', r: 'legendary', price: 0, pr: 4, desc: 'Koninklijk paars en goud met fonkelende stenen.' },
+                    { id: 'fr_p5', name: 'Sterrenkroon', r: 'legendary', price: 0, pr: 5, desc: 'De rijkste rand van allemaal, voor de hoogste prestige.' }
                 ] },
                 aura: { label: "Aura's", icon: '🌈', items: [
                     { id: 'au_sunrise', name: 'Zonsopgang', r: 'common', price: 2200, desc: 'Een warme gloed van geel naar roze achter je held.' },
@@ -14463,7 +14748,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 return { owned, eq, spent: Math.max(0, Number(d.spent) || 0) };
             }
             const saveCos = (id, c) => safeStorage.set(`tafels_${id}_cos`, JSON.stringify(c));
-            function lifetimeXP(id) {
+            function lifetimeXP(id) { return levelXP(id) + prLoad(id).bank; }
+            function levelXP(id) {
                 const sx = readJSON(`tafels_${id}_xp`, {});
                 const lvl = Math.max(1, Number(sx.level) || 1);
                 let total = Number(sx.xp) || 0;
@@ -14564,7 +14850,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     b.setAttribute('aria-selected', on ? 'true' : 'false');
                 });
                 const cat = SHOP[mk.tab];
-                const items = cat.items.slice().sort((a, b) => TIER[a.r] - TIER[b.r] || a.price - b.price);
+                const items = cat.items.slice().sort((a, b) => (a.pr || 0) - (b.pr || 0) || TIER[a.r] - TIER[b.r] || a.price - b.price);
                 const have = items.filter((it) => cos.owned.includes(it.id)).length;
                 document.getElementById('mk-cat-lab').innerHTML = _t('mk.catOwned', { cat: cat.label });
                 document.getElementById('mk-cat-count').textContent = `${have}/${items.length}`;
@@ -14572,11 +14858,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 mkGrid.innerHTML = items.map((it, i) => {
                     const owned = cos.owned.includes(it.id);
                     const eq = cos.eq[it.cat] === it.id;
-                    const poor = !owned && wallet < it.price;
-                    const pct = Math.max(4, Math.min(100, Math.round((wallet / it.price) * 100)));
-                    const foot = eq ? '<i class="mk-ok">★</i>' + _t('mk.inUse') : (owned ? '<i class="mk-ok">✓</i>' + _t('mk.owned') : `<i class="mk-coin sm" aria-hidden="true"></i>${fmtXP(it.price)}`);
-                    const label = `${it.name}, ${RARITIES[it.r]}, ${eq ? _t('mk.inUseL') : (owned ? _t('mk.ownedL') : `${fmtXP(it.price)} XP`)}`;
-                    return `<button type="button" class="mk-card r-${it.r}${owned ? ' owned' : ''}${eq ? ' equipped' : ''}${poor ? ' poor' : ''}" data-id="${it.id}" style="--i:${i}" aria-label="${label}"><span class="mk-rar"><i class="mk-gem"></i>${RARITIES[it.r]}</span><span class="mk-stage"><span class="mk-prev">${previewHTML(it, pr, cos, it.cat === 'avatar')}</span></span><span class="mk-card-name">${it.name}</span><span class="mk-card-foot">${foot}${poor ? `<b class="mk-prog" style="--p:${pct}%"></b>` : ''}</span></button>`;
+                    const lock = !owned && !!it.pr;
+                    const poor = !owned && (lock || wallet < it.price);
+                    const pct = lock ? 0 : Math.max(4, Math.min(100, Math.round((wallet / it.price) * 100)));
+                    const rar = it.pr ? `Prestige ${it.pr}` : RARITIES[it.r];
+                    const foot = eq ? '<i class="mk-ok">★</i>' + _t('mk.inUse') : (owned ? '<i class="mk-ok">✓</i>' + _t('mk.owned') : (lock ? `🔒 Prestige ${it.pr}` : `<i class="mk-coin sm" aria-hidden="true"></i>${fmtXP(it.price)}`));
+                    const label = `${it.name}, ${rar}, ${eq ? _t('mk.inUseL') : (owned ? _t('mk.ownedL') : (lock ? _t('pr.only', { n: it.pr }) : `${fmtXP(it.price)} XP`))}`;
+                    return `<button type="button" class="mk-card r-${it.r}${owned ? ' owned' : ''}${eq ? ' equipped' : ''}${poor ? ' poor' : ''}" data-id="${it.id}" style="--i:${i}" aria-label="${label}"><span class="mk-rar"><i class="mk-gem"></i>${rar}</span><span class="mk-stage"><span class="mk-prev">${previewHTML(it, pr, cos, it.cat === 'avatar')}</span></span><span class="mk-card-name">${it.name}</span><span class="mk-card-foot">${foot}${poor && !lock ? `<b class="mk-prog" style="--p:${pct}%"></b>` : ''}</span></button>`;
                 }).join('');
             }
 
@@ -14620,7 +14908,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const eq = cos.eq[it.cat] === id;
                 let btns;
                 let info;
-                if (!owned) {
+                if (!owned && it.pr) {
+                    info = `<span class="mk-p-state">🏅 ${_t('pr.only', { n: it.pr })}</span>`;
+                    btns = `<button type="button" class="mk-b" disabled>${_t('pr.only', { n: it.pr })}</button>`;
+                } else if (!owned) {
                     const short = it.price - wallet;
                     const pct = Math.max(3, Math.min(100, Math.round((wallet / it.price) * 100)));
                     info = `<div class="mk-p-money"><div class="mk-p-line"><span class="mk-p-price"><i class="mk-coin" aria-hidden="true"></i>${fmtXP(it.price)}</span><span>${_t('mk.balance', { x: fmtXP(wallet) })}</span></div>${short > 0
@@ -14634,7 +14925,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     btns = eq ? `<button type="button" class="mk-b ghost" data-do="unequip">${_t('mk.unequip')}</button>` : `<button type="button" class="mk-b use" data-do="equip">${_t('mk.equip')}</button>`;
                 }
                 mkSheetEl.setAttribute('aria-label', it.name);
-                mkSheetEl.innerHTML = `<div class="mk-panel r-${it.r}${again || fresh ? ' still' : ''}"><button type="button" class="mk-x" data-do="close" aria-label="${_t('close')}">✕</button><span class="mk-p-rar"><i class="mk-gem"></i>${RARITIES[it.r]} · ${SHOP[it.cat].label}</span><span class="mk-p-stage"><span class="mk-prev">${previewHTML(it, pr, cos, false)}</span></span><span class="mk-p-name">${it.name}</span><span class="mk-p-desc">${it.desc}</span><div class="mk-p-info">${info}</div><div class="mk-p-btns">${btns}</div></div>`;
+                mkSheetEl.innerHTML = `<div class="mk-panel r-${it.r}${again || fresh ? ' still' : ''}"><button type="button" class="mk-x" data-do="close" aria-label="${_t('close')}">✕</button><span class="mk-p-rar"><i class="mk-gem"></i>${it.pr ? `Prestige ${it.pr}` : RARITIES[it.r]} · ${SHOP[it.cat].label}</span><span class="mk-p-stage"><span class="mk-prev">${previewHTML(it, pr, cos, false)}</span></span><span class="mk-p-name">${it.name}</span><span class="mk-p-desc">${it.desc}</span><div class="mk-p-info">${info}</div><div class="mk-p-btns">${btns}</div></div>`;
                 mkSheetEl.classList.remove('hidden');
             }
 
@@ -14682,7 +14973,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!it) return;
                 const cos = loadCos(mk.id);
                 if (act === 'buy') {
-                    if (cos.owned.includes(it.id)) return;
+                    if (cos.owned.includes(it.id) || it.pr) return;
                     if (walletFor(mk.id) < it.price) { openSheet(it.id); return; }
                     if (!mk.confirm) {
                         mk.confirm = true;
@@ -14758,11 +15049,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             };
             function ppStatTiles(pr) {
                 let att = 0, cor = 0;
-                Object.values(store.data || {}).forEach((e) => {
+                const arch = readJSON(pk('prhm'), []);
+                [store.data || {}].concat(Array.isArray(arch) ? arch : []).forEach((hm) => Object.values(hm || {}).forEach((e) => {
                     if (!e || !e.attempts) return;
                     att += e.attempts;
                     cor += typeof e.correct === 'number' ? e.correct : Math.max(0, e.attempts - (e.wrong || 0));
-                });
+                }));
                 const smr = profileSummary(pr.id);
                 const stars = smr.stars;
                 const days = readDayStreak();
@@ -14792,7 +15084,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const nm = document.getElementById('avv-name');
                 nm.className = `pp-name avv-name ${v.nameCls}`.trim();
                 nm.textContent = pr.name;
-                document.getElementById('avv-lvl').textContent = `LVL ${state.level}`;
+                prBadge(document.getElementById('avv-lvl'), state.level);
                 avvEl.classList.remove('hidden');
                 audio.playCardReveal(1);
                 if (vfx.particles) fx.spawnSparkles(fx.width / 2, fx.height * 0.4, 18, null, 1);
@@ -14809,7 +15101,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 ppEl.name.className = `pp-name ${v.nameCls}`.trim();
                 ppEl.name.textContent = pr.name;
                 const need = xpNeededForLevel(state.level);
-                ppEl.lvl.textContent = `LVL ${state.level}`;
+                prBadge(ppEl.lvl, state.level);
+                prRenderProfile();
                 ppEl.xp.textContent = `${fmtXP(state.xp)} / ${fmtXP(need)} XP`;
                 setFill(ppEl.fill, Math.min(100, (state.xp / need) * 100));
                 ppEl.wallet.textContent = fmtXP(walletFor(pr.id));
@@ -14829,6 +15122,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // De waren staan in items.csv (soort 'avondmarkt'); hieronder staat alleen de werking.
             // ================================================================
             const EV_MIN_LEVEL = 20;     // vanaf dit level bestaat de avondmarkt
+            const evLvlOk = () => state.level >= EV_MIN_LEVEL || prLoad().top >= EV_MIN_LEVEL;   // na prestige blijft hij open
             const EV_MAX_ON = 1;         // zoveel items kunnen tegelijk aan
             const EV_PER_DAY = 3;        // zoveel items liggen er per dag te koop
             const EV_RESET_HOUR = 0;     // lokale tijd waarop de nieuwe waren komen (0 = middernacht)
@@ -14894,7 +15188,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 return true;
             }
             function evFresh() { const d = evLoad(); if (evRoll(d, Date.now())) evSave(d); return d; }
-            const evActiveIds = () => (state.level >= EV_MIN_LEVEL ? evLoad().on.slice() : []);
+            const evActiveIds = () => (evLvlOk() ? evLoad().on.slice() : []);
             const evFmtLeft = (ms) => {
                 const t = Math.max(0, Math.ceil(ms / 1000));
                 const p = (n) => String(n).padStart(2, '0');
@@ -15034,7 +15328,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 evEl.intro.classList.add('hidden');
             }
             function openEvening() {
-                if (!state.profileId || state.level < EV_MIN_LEVEL) return;
+                if (!state.profileId || !evLvlOk()) return;
                 const d = evFresh();
                 const first = !d.intro;
                 d.entered = true;
@@ -15052,7 +15346,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ----- profielpagina: de weg naar de markt en de schakelaars -----
             function evRenderProfile() {
                 const box = document.getElementById('pp-eve');
-                const open = state.level >= EV_MIN_LEVEL;
+                const open = evLvlOk();
                 box.classList.toggle('hidden', !open);
                 if (!open) return;
                 const d = evLoad();
@@ -15084,7 +15378,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ----- aankondiging bij level 20 -----
             function evMsgClose() { evEl.msg.classList.add('hidden'); }
             function evMaybeAnnounce() {
-                if (!state.profileId || currentScreen !== 'start' || state.level < EV_MIN_LEVEL) return;
+                if (!state.profileId || currentScreen !== 'start' || !evLvlOk()) return;
                 if (!bxOverlaysClosed() || !bnMsgEl.classList.contains('hidden') || !evEl.msg.classList.contains('hidden')) return;
                 const d = evLoad();
                 if (d.ann) return;
@@ -15328,7 +15622,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 // 'seen' = kaarten die je al hebt bekeken; profielen van vóór deze functie hebben alles wat ze al vonden als gezien
                 let seen = d.seen;
                 if (!seen || typeof seen !== 'object') { seen = {}; Object.keys(got).forEach((id) => { if (got[id] > 0) seen[id] = 1; }); }
-                return { earned: d.earned || 0, opened: d.opened || 0, extra: d.extra || 0, xpAcc: d.xpAcc || 0, have: d.have || {}, got, seen, intro: !!d.intro, btnSeen: !!d.btnSeen };
+                return { pbase: d.pbase || 0, earned: d.earned || 0, opened: d.opened || 0, extra: d.extra || 0, xpAcc: d.xpAcc || 0, have: d.have || {}, got, seen, intro: !!d.intro, btnSeen: !!d.btnSeen };
             };
             const bxIsNew = (d, id) => (d.got[id] || 0) > 0 && !d.seen[id];
             const bxSave = (d) => { try { if (state.profileId) safeStorage.set(pk('boost'), JSON.stringify(d)); } catch (e) {} };
@@ -15336,7 +15630,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // Pakjes uit sterren: één per uitbetaald sterniveau (grootboek); opnieuw verdienen of wisselen van bereik geeft niets dubbel
             function bxSync() {
                 const d = bxLoad();
-                const st = paidTotal();
+                const st = (d.pbase || 0) + paidTotal();
                 if (st > d.earned) { d.earned = st; bxSave(d); }
                 return d;
             }
@@ -15836,9 +16130,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             document.getElementById('bxo-close').addEventListener('click', () => { audio.playTap(); bxoClose(); });
             document.getElementById('bxo-again').addEventListener('click', () => { bxoOpen(); bxRenderScreen(); });
             function bxOverlaysClosed() {
-                return bxoEl.classList.contains('hidden') && bxPickEl.classList.contains('hidden') && bxIntroEl.classList.contains('hidden') && bxViewEl.classList.contains('hidden') && document.getElementById('pk-tip').classList.contains('hidden');
+                return bxoEl.classList.contains('hidden') && bxPickEl.classList.contains('hidden') && bxIntroEl.classList.contains('hidden') && bxViewEl.classList.contains('hidden') && document.getElementById('pk-tip').classList.contains('hidden') && document.getElementById('pr-modal').classList.contains('hidden') && document.getElementById('pr-party').classList.contains('hidden');
             }
             function bxCloseTopLayer() {
+                if (!document.getElementById('pr-party').classList.contains('hidden')) { prPartyDone(); return true; }
+                if (!document.getElementById('pr-modal').classList.contains('hidden')) { prClose(); return true; }
                 if (!evEl.msg.classList.contains('hidden')) { evMsgClose(); return true; }
                 if (!shMsgEl.classList.contains('hidden')) { shMsgClose(); return true; }
                 if (!document.getElementById('av-view').classList.contains('hidden')) { document.getElementById('av-view').classList.add('hidden'); return true; }
@@ -15896,7 +16192,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 let changed = false;
                 newStars.forEach((ns) => {
                     const t = Number(ns.t);
-                    if (ns.n === 3 && t >= 1 && t <= 12 && !d.got.includes(t)) { d.got.push(t); d.pend.push(t); changed = true; }
+                    if (ns.n === 3 && t >= 1 && t <= 12 && !d.got.includes(t)) { d.got.push(t); if (!d.pend.includes(t)) d.pend.push(t); changed = true; }
                 });
                 if (changed) bnSave(d);
             }
@@ -16002,6 +16298,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             function bnOpen(t) {
                 if (!t || t > state.maxN || !bnLoad().pend.includes(t)) return;
+                prUndoDrop();
                 audio.unlock();
                 requestFullscreenSafe();
                 bnMsgClose();
@@ -16468,6 +16765,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const done = champLoad().claimed;
                 claim.disabled = done;
                 claim.textContent = done ? '✅ ' + _t('ch.claimed') : '🎁 ' + _t('ch.claim', { x: _n(CHAMP_XP) });
+                chEl('ch-prest').classList.toggle('hidden', !prCan());
             }
             function champReset() {
                 const n = state.maxN;
@@ -16587,6 +16885,244 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (chPhase === 'playing' && !e.target.closest('button')) { chTimers.forEach(clearTimeout); chTimers.length = 0; champFinalState(); }
             });
             chEl('ch-claim').addEventListener('click', champClaim);
+            chEl('ch-prest').addEventListener('click', () => { audio.playTap(); prOpen(); });
+            // ================================================================
+            // PRESTIGE: met alle sterren van je bereik kun je zelf kiezen om opnieuw te beginnen.
+            // Opnieuw: level, sterren, grootboek (dus ster-XP, pakjes en bonusrondes), kampioensscherm en het overzicht
+            // (het oude overzicht blijft bewaard in prhm). Blijft: cosmetica, kaarten en pakjes, XP-saldo (bank),
+            // avondmarkt (top), records en instellingen. Tot de eerste ronde daarna kun je het terugzetten (pundo).
+            // ================================================================
+            const PR_KEYS = ['heatmap', 'xp', 'starcap', 'paid', 'known2', 'champ', 'bonus', 'prest', 'prhm'];
+            const PR_HOLD_MS = 3000;
+            const prModalEl = document.getElementById('pr-modal');
+            const prSheetEl = document.getElementById('pr-sheet');
+            const prPartyEl = document.getElementById('pr-party');
+            const prPartyWrap = document.getElementById('pr-party-wrap');
+            const prShine = (n) => (n >= 4 ? '<i class="pr-sh" aria-hidden="true"></i><i class="pr-tw" aria-hidden="true"></i>' : '');
+            const prBadgeHTML = (n, lvl, cls) => `<span class="hp-lvl ${cls || ''}" data-pr="${n}">LVL ${lvl}${prShine(n)}</span>`;
+            function prCan() {
+                if (!state.profileId || prLevel() >= PR_MAX) return false;
+                return bxStarTotal() >= bxStarsMax() && champSeen(champLoad());
+            }
+            const prUndoData = () => { const u = readJSON(pk('pundo'), null); return u && u.keys ? u : null; };
+            function prUndoDrop() { try { if (state.profileId) safeStorage.remove(pk('pundo')); } catch (e) {} }
+
+            function prDo() {
+                if (!prCan()) return 0;
+                const id = state.profileId;
+                const keys = {};
+                PR_KEYS.forEach((k) => { keys[k] = safeStorage.get(pk(k)); });   // null = bestond nog niet
+                const bx = bxSync();
+                const p = prLoad();
+                const n = p.n + 1;
+                const frame = `fr_p${n}`;
+                const cos = loadCos(id);
+                const addFrame = !!ITEM[frame] && !cos.owned.includes(frame);
+                safeStorage.set(pk('pundo'), JSON.stringify({ n, keys, pbase: bx.pbase || 0, frame: addFrame ? frame : null }));
+                // Het oude overzicht bewaren; de profielstatistieken tellen het mee
+                const arch = readJSON(pk('prhm'), []);
+                const list = Array.isArray(arch) ? arch : [];
+                list.push(store.data || {});
+                safeStorage.set(pk('prhm'), JSON.stringify(list));
+                // XP van de levels gaat naar de bank (eerst lezen, dan het level terugzetten)
+                safeStorage.set(pk('prest'), JSON.stringify({ n, bank: p.bank + levelXP(id), top: Math.max(p.top, state.level) }));
+                state.xp = 0; state.level = 1; state.shownLevel = 1; state.roundXP = 0;
+                saveXP();
+                store.clearStats();
+                starCapReset();
+                knownOld = new Set(); knownOldFor = id;
+                safeStorage.set(pk('known2'), '[]');
+                paidSave({});
+                const ch = champLoad();
+                champSave({ seen: false, seen10: false, claimed: false, packTip: ch.packTip });
+                const bn = bnLoad();
+                bn.got = []; bn.ann = [];
+                bnSave(bn);
+                bx.pbase = bx.earned;
+                bxSave(bx);
+                if (addFrame) { cos.owned.push(frame); saveCos(id, cos); }
+                return n;
+            }
+
+            function prUndo() {
+                const u = prUndoData();
+                if (!u) return;
+                const id = state.profileId;
+                Object.keys(u.keys).forEach((k) => { if (!PR_KEYS.includes(k)) return; const v = u.keys[k]; if (v == null) safeStorage.remove(pk(k)); else safeStorage.set(pk(k), v); });
+                const bx = bxLoad();
+                bx.pbase = Math.max(0, Number(u.pbase) || 0);
+                bxSave(bx);
+                if (u.frame) {
+                    const cos = loadCos(id);
+                    cos.owned = cos.owned.filter((x) => x !== u.frame);
+                    if (cos.eq.frame === u.frame) cos.eq.frame = null;
+                    saveCos(id, cos);
+                }
+                prUndoDrop();
+                knownOld = null; knownOldFor = null; starCapCache = null; starCapFor = null;
+                loadProfile(id);
+                renderMastery();
+            }
+
+            // ----- profielpagina: starten, stand of terugzetten -----
+            function prRenderProfile() {
+                const prProfEl = document.getElementById('pp-prest');
+                const p = prLoad();
+                const undo = prUndoData();
+                let html = '';
+                if (undo) {
+                    html = `<button type="button" class="pr-undo" data-pr-do="undo"><span class="pr-u-ico" aria-hidden="true">↩️</span><span class="pr-l-txt"><b>${_t('pr.undo')}</b><small>${_t('pr.undoSub')}</small></span></button>`;
+                } else if (prCan()) {
+                    html = `<button type="button" class="pr-start" data-pr-do="start">${prBadgeHTML(p.n + 1, 1)}<span class="pr-l-txt"><b>${_t('pr.start', { n: p.n + 1 })}</b><small>${_t('pr.startSub')}</small></span></button>`;
+                } else if (p.n > 0) {
+                    html = `<div class="pr-info">${prBadgeHTML(p.n, state.level)}<span class="pr-l-txt"><b>${_t('pr.have', { n: p.n, m: PR_MAX })}</b><small>${p.n >= PR_MAX ? _t('pr.maxSub') : _t('pr.haveSub')}</small></span></div>`;
+                }
+                prProfEl.innerHTML = html;
+                prProfEl.classList.toggle('hidden', !html);
+            }
+            document.getElementById('pp-prest').addEventListener('click', (e) => {
+                const b = e.target.closest('[data-pr-do]');
+                if (!b) return;
+                audio.playTap();
+                if (b.dataset.prDo === 'start') prOpen();
+                else if (b.dataset.prDo === 'undo') { prUndo(); renderProfilePage(); fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.4, _t('pr.undone'), '#c7d2fe', 1.1); }
+            });
+
+            // ----- uitlegscherm met vasthoudknop -----
+            let prHoldAt = 0, prHoldRaf = 0, prHoldBeat = 0;
+            function prOpen() {
+                if (!prCan()) return;
+                const n = prLevel() + 1;
+                const fr = ITEM[`fr_p${n}`];
+                const keep = [['🛍️', _t('pr.k1')], ['🃏', _t('pr.k2')], ['💰', _t('pr.k3')]];
+                if (evLvlOk()) keep.push(['🌙', _t('pr.k4')]);
+                if (fr) keep.push(['🎁', _t('pr.k5', { name: fr.name })]);
+                const lose = [['⭐', _t('pr.l1')], ['📈', _t('pr.l2')], ['🔥', _t('pr.l3')]];
+                const li = (arr, ok) => arr.map(([ico, txt]) => `<li><i class="pr-mk ${ok ? 'ok' : 'no'}" aria-hidden="true">${ok ? '✓' : '✗'}</i><span>${ico} ${txt}</span></li>`).join('');
+                prSheetEl.innerHTML = `<h3 class="bx-h">🏅 ${_t('pr.title', { n })}</h3>
+                    <div class="pr-prev">${prBadgeHTML(n, 1, 'pr-big')}</div>
+                    <p class="pr-intro">${_t('pr.intro')}</p>
+                    <div class="pr-cols"><div class="pr-col keep"><b>${_t('pr.keep')}</b><ul>${li(keep, true)}</ul></div><div class="pr-col lose"><b>${_t('pr.lose')}</b><ul>${li(lose, false)}</ul></div></div>
+                    <p class="pr-again">${_t('pr.again')}</p>
+                    <button type="button" id="pr-hold" class="pr-hold"><i class="pr-hold-fill" aria-hidden="true"></i><span>${_t('pr.hold')}</span></button>
+                    <button type="button" id="pr-no" class="bx-btn ghost">${_t('pr.no')}</button>`;
+                prModalEl.setAttribute('aria-label', _t('pr.title', { n }));
+                prModalEl.classList.remove('hidden');
+                prSheetEl.scrollTop = 0;
+                const hold = document.getElementById('pr-hold');
+                hold.addEventListener('pointerdown', prHoldStart);
+                ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => hold.addEventListener(ev, prHoldStop));
+                hold.addEventListener('contextmenu', (e) => e.preventDefault());
+                hold.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) prHoldStart(e); });
+                hold.addEventListener('keyup', (e) => { if (e.key === 'Enter' || e.key === ' ') prHoldStop(); });
+                document.getElementById('pr-no').addEventListener('click', () => { audio.playTap(); prClose(); });
+            }
+            function prClose() { prHoldStop(); prModalEl.classList.add('hidden'); prSheetEl.innerHTML = ''; }
+            function prHoldStart(e) {
+                if (e && e.preventDefault) e.preventDefault();
+                if (prHoldAt) return;
+                const btn = document.getElementById('pr-hold');
+                if (!btn) return;
+                prHoldAt = performance.now(); prHoldBeat = 0;
+                btn.classList.add('on'); btn.classList.remove('back');
+                btn.querySelector('span').textContent = _t('pr.holding');
+                audio.playTap();
+                buzz(15);
+                const fill = btn.querySelector('.pr-hold-fill');
+                const step = (now) => {
+                    if (!prHoldAt) return;
+                    const f = Math.min(1, (now - prHoldAt) / PR_HOLD_MS);
+                    fill.style.transform = `scaleX(${f})`;
+                    const beat = Math.floor(f * 3);
+                    if (beat > prHoldBeat && f < 1) { prHoldBeat = beat; audio.playStar(beat - 1); buzz(20); }
+                    if (f >= 1) { prHoldAt = 0; prHoldDone(); return; }
+                    prHoldRaf = requestAnimationFrame(step);
+                };
+                prHoldRaf = requestAnimationFrame(step);
+            }
+            function prHoldStop() {
+                if (!prHoldAt) return;
+                prHoldAt = 0;
+                cancelAnimationFrame(prHoldRaf);
+                const btn = document.getElementById('pr-hold');
+                if (!btn) return;
+                btn.classList.remove('on'); btn.classList.add('back');
+                btn.querySelector('.pr-hold-fill').style.transform = 'scaleX(0)';
+                btn.querySelector('span').textContent = _t('pr.hold');
+            }
+            function prHoldDone() {
+                const n = prDo();
+                prClose();
+                if (!n) return;
+                prParty(n);
+            }
+
+            // ----- feestje: alle sterren vliegen de nieuwe badge in -----
+            function prParty(n) {
+                const fr = ITEM[`fr_p${n}`];
+                prPartyWrap.innerHTML = `<h2 class="pr-p-title">${_t('pr.party', { n })}</h2>
+                    <div class="pr-p-badge" id="pr-p-badge">${prBadgeHTML(n, 1, 'pr-big')}</div>
+                    <p class="pr-p-msg">${_t('pr.partyMsg')}</p>
+                    ${fr ? `<p class="pr-p-frame">🎁 ${_t('pr.frameNew', { name: fr.name })}</p>` : ''}
+                    <button type="button" id="pr-p-go" class="bx-btn go">${_t('pr.go')}</button>
+                    <button type="button" id="pr-p-undo" class="bx-btn ghost">↩️ ${_t('pr.undo')}</button>`;
+                prPartyEl.setAttribute('aria-label', _t('pr.party', { n }));
+                prPartyEl.classList.remove('hidden');
+                document.getElementById('pr-p-go').addEventListener('click', () => { audio.playTap(); prPartyDone(); });
+                document.getElementById('pr-p-undo').addEventListener('click', () => {
+                    audio.playTap();
+                    prUndo();
+                    prPartyDone();
+                    fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.4, _t('pr.undone'), '#c7d2fe', 1.1);
+                });
+                audio.playLevelUp();
+                buzz([20, 40, 20, 40, 80]);
+                const badge = document.getElementById('pr-p-badge');
+                const r = badge.getBoundingClientRect();
+                const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+                const stars = 3 * state.maxN;
+                const still = reduceMotion || !vfx.motion;
+                const land = still ? 0 : 900 + stars * 28;
+                if (!still) {
+                    for (let i = 0; i < stars; i++) {
+                        const a = (i / stars) * Math.PI * 2 + Math.random() * 0.3;
+                        const d = Math.max(fx.width, fx.height) * (0.55 + Math.random() * 0.2);
+                        const sx = cx + Math.cos(a) * d, sy = cy + Math.sin(a) * d;
+                        const el = document.createElement('i');
+                        el.className = 'pr-fly';
+                        el.textContent = '★';
+                        prPartyEl.appendChild(el);
+                        const anim = el.animate([
+                            { transform: `translate(${sx - 9}px, ${sy - 9}px) scale(1.2)`, opacity: 0 },
+                            { transform: `translate(${sx - 9}px, ${sy - 9}px) scale(1.2)`, opacity: 1, offset: 0.15 },
+                            { transform: `translate(${cx - 9}px, ${cy - 9}px) scale(0.4)`, opacity: 0.9 }
+                        ], { duration: 900, delay: i * 28, easing: 'cubic-bezier(0.55, 0, 0.85, 0.5)', fill: 'forwards' });
+                        anim.onfinish = () => el.remove();
+                        if (i % 6 === 5) setTimeout(() => { if (!prPartyEl.classList.contains('hidden')) audio.playStar(Math.min(2, Math.floor(i / 12))); }, 900 + i * 28);
+                    }
+                }
+                setTimeout(() => {
+                    if (prPartyEl.classList.contains('hidden')) return;
+                    badge.classList.add('pop');
+                    audio.playBuy(3);
+                    if (vfx.particles) {
+                        fx.spawnShockwave(cx, cy, '#fde047', 170);
+                        fx.spawnSparkles(cx, cy, 26, null, 1.1);
+                        fx.spawnConfetti(cx, cy - 20, 40);
+                        fx.spawnFirework(cx - 110, cy - 120);
+                        setTimeout(() => fx.spawnFirework(cx + 110, cy - 140), 260);
+                    }
+                }, land);
+            }
+            function prPartyDone() {
+                prPartyEl.classList.add('hidden');
+                prPartyEl.querySelectorAll('.pr-fly').forEach((el) => el.remove());
+                prPartyWrap.innerHTML = '';
+                const pr = profilesData.list.find((x) => x.id === state.profileId);
+                applyHeroCosmetics(pr);
+                if (currentScreen === 'start') renderMastery(); else showScreen('start');
+            }
+
             // Eenmalige uitleg na het kampioensscherm: met alle sterren verdien je pakjes door te spelen
             const pkTipEl = document.getElementById('pk-tip');
             function pkTipClose() { pkTipEl.classList.add('hidden'); }
@@ -16953,7 +17489,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '60';
+            const APP_VERSION = '61';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
