@@ -10210,6 +10210,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
         };
 
+        // Muziek wordt MUSIC_AHEAD s vooruit klaargezet en elke MUSIC_TICK_MS ms bijgevuld. Hoe verder vooruit, hoe langer de
+        // telefoon mag vastlopen zonder dat de muziek hapert (vroeger 0,2 s / 30 ms)
+        const MUSIC_AHEAD = 0.4;
+        const MUSIC_TICK_MS = 50;
         class MusicEngine {
             constructor(audio) {
                 this.audio = audio;
@@ -10218,6 +10222,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.timer = null;
                 this.step = 0;
                 this.nextTime = 0;
+                this.srcs = [];
                 this.intensity = 0;
                 this.streak = 0;
                 this.track = MUSIC_TRACKS.arcade;
@@ -10278,8 +10283,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             // --- hulpfuncties ---
+            // Elke klank onthouden met zijn starttijd: bij stoppen kunnen klanken die al klaarstonden, maar die vroeger
+            // (met 0,2 s vooruitplannen) nog niet gepland zouden zijn, weer worden geschrapt
+            reg(node) {
+                const st = node.start;
+                node.start = (t, ...r) => { this.srcs.push([t || 0, node]); return st.call(node, t, ...r); };
+                return node;
+            }
             noiseSrc(t, dur) {
-                const src = this.ctx.createBufferSource();
+                const src = this.reg(this.ctx.createBufferSource());
                 src.buffer = this.audio.noiseBuf;
                 const off = Math.random() * Math.max(0, this.audio.noiseBuf.duration - dur - 0.05);
                 src.start(t, off);
@@ -10296,7 +10308,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             osc(type, freq, t, dur, detune = 0) {
-                const o = this.ctx.createOscillator();
+                const o = this.reg(this.ctx.createOscillator());
                 o.type = type;
                 o.frequency.setValueAtTime(freq, t);
                 o.detune.value = detune;
@@ -10308,7 +10320,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // --- drums ---
             kick(t, vel = 1) {
                 const c = this.ctx;
-                const o = c.createOscillator();
+                const o = this.reg(c.createOscillator());
                 const g = c.createGain();
                 o.type = 'sine';
                 o.frequency.setValueAtTime(190, t);
@@ -10351,7 +10363,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 n.connect(bp);
                 bp.connect(g);
                 g.connect(this.drumBus);
-                const o = c.createOscillator();
+                const o = this.reg(c.createOscillator());
                 const og = c.createGain();
                 o.type = 'triangle';
                 o.frequency.setValueAtTime(230, t);
@@ -10387,7 +10399,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             tom(t, vel = 1, p = 1) {
                 const c = this.ctx;
                 const f0 = [210, 150, 105][p] || 150;
-                const o = c.createOscillator();
+                const o = this.reg(c.createOscillator());
                 const g = c.createGain();
                 o.type = 'sine';
                 o.frequency.setValueAtTime(f0 * 1.7, t);
@@ -10413,7 +10425,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             rim(t, vel = 1) {
                 const c = this.ctx;
-                const o = c.createOscillator();
+                const o = this.reg(c.createOscillator());
                 const g = c.createGain();
                 o.type = 'triangle';
                 o.frequency.setValueAtTime(520, t);
@@ -10830,7 +10842,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // Verre hartslag: twee zachte doffe stoten (lub-dub), met een tikje erbij zodat het ook op een telefoon te horen is
             heart(t, vel = 1) {
                 const c = this.ctx;
-                const o = c.createOscillator();
+                const o = this.reg(c.createOscillator());
                 const g = c.createGain();
                 o.type = 'sine';
                 o.frequency.setValueAtTime(175, t);
@@ -10858,7 +10870,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // Wind: ruis door een draaiend filter, zwelt een hele maat aan en valt op de volgende eerste tel weg
             wind(t, dur, level = 1) {
                 const c = this.ctx;
-                const src = c.createBufferSource();
+                const src = this.reg(c.createBufferSource());
                 src.buffer = this.audio.noiseBuf;
                 src.loop = true;
                 src.start(t, Math.random() * 1.5);
@@ -10908,7 +10920,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!this.playing) return;
                 const c = this.ctx;
                 const t = c.currentTime + 0.02;
-                const o = c.createOscillator();
+                const o = this.reg(c.createOscillator());
                 const g = c.createGain();
                 o.type = 'sine';
                 o.frequency.setValueAtTime(90, t);
@@ -10971,22 +10983,32 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.pump.gain.cancelScheduledValues(this.ctx.currentTime);
                 this.pump.gain.setValueAtTime(1, this.ctx.currentTime);
                 this.setIntensity(this.streak);
-                this.timer = setInterval(() => this.tick(), 30);
+                this.timer = setInterval(() => this.tick(), MUSIC_TICK_MS);
             }
 
-            stop() {
+            // cut = false: het nummer stopt zelf op de afgesproken overgangsmaat (alles wat al klaarstaat hoort erbij)
+            stop(cut = true) {
                 if (!this.playing) return;
                 this.playing = false;
                 clearInterval(this.timer);
                 this.timer = null;
+                if (cut) {
+                    // Zelfde staart als vroeger: alleen wat binnen 0,2 s na nu begint, klinkt nog (onder de uitfade)
+                    const lim = this.ctx.currentTime + 0.2;
+                    for (const [t, n] of this.srcs) if (t > lim) { try { n.stop(0); } catch (e) {} }
+                }
+                this.srcs = [];
             }
 
             tick() {
                 if (!this.playing) return;
                 let guard = 0;
-                while (this.nextTime < this.ctx.currentTime + 0.2 && guard++ < 12) {
+                const now = this.ctx.currentTime;
+                // Klanken die al begonnen zijn, hoeven niet meer onthouden te worden
+                if (this.srcs.length > 64) this.srcs = this.srcs.filter((e) => e[0] > now);
+                while (this.nextTime < now + MUSIC_AHEAD && guard++ < 12) {
                     // Bij een overgang speelt het oude nummer door tot de afgesproken maat en stopt dan zelf
-                    if (this.endAt && this.nextTime >= this.endAt) { this.stop(); return; }
+                    if (this.endAt && this.nextTime >= this.endAt) { this.stop(false); return; }
                     const sd = 60 / this.bpm / 4;
                     const s = this.step % 16;
                     const swingDelay = (s % 2 === 1) ? this.track.swing * sd : 0;
@@ -17818,7 +17840,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '67.0';
+            const APP_VERSION = '67.1';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
