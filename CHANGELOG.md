@@ -11,6 +11,9 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
   - Night market split into two tabs: the unchanged market and a collection of item cards that are switched on by tapping, like picking cards for a round; picking another item swaps it.
   - An info button on each card opens an enlarged view with a synthesised wind gust while the music's low-pass filter briefly closes and wavers.
   - The profile shows the night-market button and the active item (picture and name) on one tile; the switches and the on-count are gone.
+  - The night-market enlarged view keeps its sound going while it is open: looping wind layers with slow filter and volume modulation, and an LFO on the music low-pass filter; closing the view fades both out and reopens the filter.
+  - Start screen: stars and day streak sit under the table-picker title, the star help became a third pill next to All and None, and the "pick at least one table" message keeps its space while hidden (`visibility` instead of `display`), so the buttons no longer shift.
+  - The heatmap detail box reserves room for four lines, so the overview no longer jumps when the "more right answers needed" line appears.
 - **v67**
   - Smoother on slower phones, with unchanged visuals.
   - The effects canvas stops its animation-frame loop when there is nothing to draw and wakes when an effect starts.
