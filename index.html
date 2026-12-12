@@ -11703,6 +11703,41 @@ body.no-motion .xp-hud.level-up::after { display: none; }
          * 4. PERSISTENTE HEATMAP & VOORKEUREN STORE
          * ============================================================================
          */
+        // Per som bewaren we de laatste RECENT_N antwoorden ('1' = goed, '0' = fout) in entry.h.
+        // "Gekend" en de kleuren in de heatmap kijken alleen naar die laatste pogingen.
+        const RECENT_N = 8;
+        // Oude sommen (van vóór entry.h): schat de laatste pogingen uit het totaal, fouten het oudst.
+        // Wie onder de oude regel gekend was (≥ 80%), blijft dat ook onder de nieuwe.
+        function recentSeed(attempts, correct) {
+            const n = Math.min(attempts, RECENT_N);
+            if (n <= 0) return '';
+            const acc = attempts > 0 ? correct / attempts : 0;
+            let c = Math.round(acc * n);
+            if (acc >= 0.8) c = Math.max(c, Math.ceil(0.8 * n - 1e-9));
+            c = Math.min(n, Math.max(0, c));
+            return '0'.repeat(n - c) + '1'.repeat(c);
+        }
+        function summarizeEntry(entry) {
+            if (!entry || !entry.attempts) return null;
+            const correctCount = typeof entry.correct === 'number'
+                ? entry.correct
+                : Math.max(0, entry.attempts - (entry.wrong || 0));
+            const h = (typeof entry.h === 'string' && /^[01]+$/.test(entry.h))
+                ? entry.h.slice(-RECENT_N)
+                : recentSeed(entry.attempts, correctCount);
+            const rc = h.split('1').length - 1;
+            return {
+                attempts: entry.attempts,
+                correct: correctCount,
+                accuracy: correctCount / entry.attempts,
+                avgTime: (entry.totalTime || 0) / entry.attempts,
+                h,
+                rn: h.length,
+                rc,
+                racc: h.length ? rc / h.length : 0
+            };
+        }
+
         class StatsStore {
             constructor() {
                 this.statsKey = null;
@@ -11749,6 +11784,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!this.data[key]) {
                     this.data[key] = { attempts: 0, correct: 0, totalTime: 0 };
                 }
+                const prev = summarizeEntry(this.data[key]);
+                this.data[key].h = ((prev ? prev.h : '') + (isCorrect ? '1' : '0')).slice(-RECENT_N);
                 this.data[key].attempts += 1;
                 if (isCorrect) this.data[key].correct = (this.data[key].correct || 0) + 1;
                 this.data[key].totalTime += Math.min(Math.max(durationSec, 0.1), 25);
@@ -11756,18 +11793,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             get(factor, table) {
-                const entry = this.data[`${factor}x${table}`];
-                if (!entry || entry.attempts === 0) return null;
-                const correctCount = typeof entry.correct === 'number'
-                    ? entry.correct
-                    : Math.max(0, entry.attempts - (entry.wrong || 0));
-                const accuracy = correctCount / entry.attempts;
-                return {
-                    attempts: entry.attempts,
-                    correct: correctCount,
-                    accuracy,
-                    avgTime: entry.totalTime / entry.attempts
-                };
+                return summarizeEntry(this.data[`${factor}x${table}`]);
             }
 
             clearStats() {
@@ -12229,7 +12255,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             // Sterren per tafel: 1★ = 4 sommen goed gekend, 2★ = 8, 3★ = alle sommen van het bereik (n = 10 of 12)
-            // "Gekend" (groen in de heatmap, telt voor sterren): minstens KNOWN_MIN keer gevraagd en minstens 80% goed.
+            // "Gekend" (groen in de heatmap, telt voor sterren): minstens KNOWN_MIN keer gevraagd en minstens 80% goed
+            // van de laatste RECENT_N pogingen (oude fouten tellen na een tijdje niet meer mee).
             // Sommen die vóór v59 al gekend waren (toen was 2 keer genoeg), blijven onder de oude regel meetellen.
             const KNOWN_MIN = 4, KNOWN_ACC = 0.8;
             let knownOld = null, knownOldFor = null;
@@ -12244,11 +12271,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 knownOld = new Set(d); knownOldFor = state.profileId;
                 return knownOld;
             }
-            const isKnownStat = (g, key, old) => !!g && g.accuracy >= KNOWN_ACC && (g.attempts >= KNOWN_MIN || (g.attempts >= 2 && !!old && old.has(key)));
+            const isKnownStat = (g, key, old) => !!g && g.racc >= KNOWN_ACC - 1e-9 && (g.attempts >= KNOWN_MIN || (g.attempts >= 2 && !!old && old.has(key)));
             const isKnown = (f, t) => isKnownStat(store.get(f, t), `${f}x${t}`, knownOldLoad());
             // Hoe vaak nog goed (zonder fout) tot gekend
             function knownNeed(g) {
-                for (let k = 0; k < 200; k++) if (g.attempts + k >= KNOWN_MIN && (g.correct + k) / (g.attempts + k) >= KNOWN_ACC) return k;
+                for (let k = 0; k <= RECENT_N + KNOWN_MIN; k++) {
+                    const h = (g.h + '1'.repeat(k)).slice(-RECENT_N);
+                    if (g.attempts + k >= KNOWN_MIN && (h.split('1').length - 1) / h.length >= KNOWN_ACC - 1e-9) return k;
+                }
                 return 0;
             }
             const starLevel = (m, n) => (m >= n ? 3 : (m >= 8 ? 2 : (m >= 4 ? 1 : 0)));
@@ -12773,9 +12803,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         order.push(it);
                     }
                 };
-                const wrongness = (it) => (1 - it.st.accuracy) * 10 + Math.min(it.st.avgTime, 10) / 10 + Math.random() * 0.01;
+                const wrongness = (it) => (1 - it.st.racc) * 10 + Math.min(it.st.avgTime, 10) / 10 + Math.random() * 0.01;
                 // 1. echte fouten uit het verleden en trage sommen, ergste eerst
-                const weak = asked.filter((it) => it.st.accuracy < 0.9 || it.st.avgTime > 5.5)
+                const weak = asked.filter((it) => it.st.racc < 0.9 || it.st.avgTime > 5.5)
                     .sort((a, b) => wrongness(b) - wrongness(a));
                 take(weak.slice(0, 14));
                 // 2. verwante, al eerder gevraagde sommen: zelfde tafel of zelfde getal als een zwakke som, of de omgedraaide som
@@ -12814,6 +12844,36 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 }));
             }
 
+            // Gewone ronde: alleen sommen uit de gekozen tafels. Past alles in de ronde, dan komt eerst elke som één keer;
+            // de overige plekken gaan vooral naar sommen die je de laatste tijd fout had of nog niet kent.
+            // Hoogstens SUM_MAX_REP keer dezelfde som per ronde en nooit twee keer direct achter elkaar.
+            const SUM_MAX_REP = 3;
+            const sumKey = (it) => `${it.factor}x${it.table}`;
+            function sumWeight(it) {
+                const st = store.get(it.factor, it.table);
+                if (!st) return 1;
+                return 1 + 2 * (st.rn - st.rc) + (isKnown(it.factor, it.table) ? 0 : 1);
+            }
+            function spreadOrder(items) {
+                // willekeurige volgorde waarin dezelfde som liefst niet binnen 3 vragen terugkomt (en nooit direct)
+                const left = shuffle(items);
+                const out = [];
+                while (left.length) {
+                    const recent = (d) => out.slice(-d).map(sumKey);
+                    let i = left.findIndex((it) => !recent(2).includes(sumKey(it)));
+                    if (i < 0) i = left.findIndex((it) => !recent(1).includes(sumKey(it)));
+                    if (i < 0) {
+                        // alleen nog dezelfde som over: zet hem ergens tussen twee andere sommen
+                        const it = left.shift();
+                        let p = 1;
+                        while (p < out.length && (sumKey(out[p - 1]) === sumKey(it) || sumKey(out[p]) === sumKey(it))) p++;
+                        out.splice(p, 0, it);
+                        continue;
+                    }
+                    out.push(left.splice(i, 1)[0]);
+                }
+                return out;
+            }
             function generateQuestions() {
                 if (state.roundKind === 'smart') return generateSmartQuestions();
                 const tables = activeSelected();
@@ -12823,27 +12883,55 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         pool.push({ factor, table, answer: factor * table });
                     }
                 }
-
-                const result = [];
-                let bag = shuffle(pool);
-
-                while (result.length < TOTAL_QUESTIONS) {
-                    if (bag.length === 0) bag = shuffle(pool);
-                    const item = bag.pop();
-                    const prev = result[result.length - 1];
-
-                    if (prev && pool.length > 1 && prev.factor === item.factor && prev.table === item.table) {
-                        bag.unshift(item);
-                        continue;
-                    }
-
-                    result.push({
-                        ...item,
-                        options: createDistractors(item.factor, item.table, item.answer)
-                    });
+                const w = new Map(pool.map((it) => [sumKey(it), sumWeight(it)]));
+                const cnt = new Map();
+                const list = [];
+                const add = (it) => { list.push(it); cnt.set(sumKey(it), (cnt.get(sumKey(it)) || 0) + 1); };
+                const maxRep = pool.length >= TOTAL_QUESTIONS ? 1 : SUM_MAX_REP;
+                if (pool.length <= TOTAL_QUESTIONS) pool.forEach(add);
+                while (list.length < TOTAL_QUESTIONS) {
+                    let cand = pool.filter((it) => (cnt.get(sumKey(it)) || 0) < maxRep);
+                    if (!cand.length) cand = pool;
+                    let r = Math.random() * cand.reduce((n, it) => n + w.get(sumKey(it)), 0);
+                    let pick = cand[cand.length - 1];
+                    for (const it of cand) { r -= w.get(sumKey(it)); if (r < 0) { pick = it; break; } }
+                    add(pick);
                 }
+                return spreadOrder(list).map((it) => ({
+                    ...it,
+                    options: createDistractors(it.factor, it.table, it.answer)
+                }));
+            }
 
-                return result;
+            // Fout in een gewone ronde: de som komt een paar vragen later nog één keer terug (als hij niet al terugkomt).
+            // Hij neemt de plek in van een som die vaker in de ronde zit, of anders van een som die je al kent.
+            function requeueWrong(idx) {
+                const qs = state.questions;
+                const q = qs[idx];
+                if (!q || state.roundKind !== 'normal') return;
+                const k = sumKey(q);
+                const later = qs.findIndex((x, j) => j > idx && sumKey(x) === k);
+                if (later >= 0 && later <= idx + 5) return;
+                if (later >= 0) {
+                    // komt pas veel later terug: haal hem naar voren door te ruilen met een vraag een paar plekken verder
+                    const clash = (j, key) => (qs[j - 1] && j - 1 !== later && sumKey(qs[j - 1]) === key) || (qs[j + 1] && j + 1 !== later && sumKey(qs[j + 1]) === key);
+                    for (const p of [idx + 3, idx + 4, idx + 5, idx + 2]) {
+                        if (p >= later || sumKey(qs[p]) === k || clash(later, sumKey(qs[p]))) continue;
+                        [qs[p], qs[later]] = [qs[later], qs[p]];
+                        return;
+                    }
+                    return;
+                }
+                const count = (x) => qs.filter((y) => sumKey(y) === sumKey(x)).length;
+                const spots = [];
+                for (let p = idx + 3; p < qs.length; p++) spots.push(p);
+                if (idx + 2 < qs.length) spots.push(idx + 2);
+                const near = spots.filter((p) => p <= idx + 5);
+                const okDup = (p) => count(qs[p]) > 1;
+                const okKnown = (p) => isKnown(qs[p].factor, qs[p].table);
+                const p = near.find(okDup) ?? near.find(okKnown) ?? spots.find(okDup) ?? spots.find(okKnown);
+                if (p === undefined) return;
+                qs[p] = { factor: q.factor, table: q.table, answer: q.answer, options: createDistractors(q.factor, q.table, q.answer) };
             }
 
             /**
@@ -13000,6 +13088,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
                     const diffCat = classifySum(store.get(q.factor, q.table));
                     store.record(q.factor, q.table, correct, durationSec);
+                    if (!correct) requeueWrong(state.currentIndex);
 
                     if (isNum) {
                         setNumpadDisabled(true);
@@ -14276,8 +14365,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!stats) return { cls: '', label: _t('hm.new') };
                 // Groen: gekend (zelfde regel als de sterren)
                 if (known) return { cls: 'fast', label: _t('hm.fast') };
-                // Geel: op weg (minstens de helft goed); rood: vaker fout dan goed
-                if (stats.accuracy >= 0.5) return { cls: 'slow', label: _t('hm.slow') };
+                // Geel: op weg (laatste pogingen minstens de helft goed); rood: vaker fout dan goed
+                if (stats.racc >= 0.5) return { cls: 'slow', label: _t('hm.slow') };
                 return { cls: 'hard', label: _t('hm.hard') };
             }
 
@@ -14613,8 +14702,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     for (let f = 1; f <= n; f++) {
                         const e = data[`${f}x${t}`];
                         if (!e || !e.attempts) continue;
-                        const c = typeof e.correct === 'number' ? e.correct : Math.max(0, e.attempts - (e.wrong || 0));
-                        if (isKnownStat({ attempts: e.attempts, accuracy: c / e.attempts }, `${f}x${t}`, old || { has: () => true })) m++;
+                        if (isKnownStat(summarizeEntry(e), `${f}x${t}`, old || { has: () => true })) m++;
                     }
                     const lv = starLevel(m, n);
                     stars += cap && typeof cap === 'object' ? Math.min(lv, Math.floor(Number(cap[t]) || 0)) : lv;
@@ -17686,7 +17774,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '64.0';
+            const APP_VERSION = '65.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
