@@ -4233,7 +4233,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "pr.k1": "Alles uit de puntenwinkel",
         "pr.k2": "Je kaarten en pakjes",
         "pr.k3": "Je XP om uit te geven",
-        "pr.k4": "De avondmarkt",
+        "pr.k4": "Je spullen van de avondmarkt",
+        "pr.l4": "Toegang tot de avondmarkt (terug vanaf level {n})",
         "pr.k5": "Nieuwe rand: {name}",
         "pr.l1": "Alle sterren",
         "pr.l2": "Je level (terug naar 1)",
@@ -4617,7 +4618,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "pr.k1": "Everything from the points shop",
         "pr.k2": "Your cards and packs",
         "pr.k3": "Your XP to spend",
-        "pr.k4": "The night market",
+        "pr.k4": "Your night market items",
+        "pr.l4": "Access to the night market (back from level {n})",
         "pr.k5": "New frame: {name}",
         "pr.l1": "All stars",
         "pr.l2": "Your level (back to 1)",
@@ -5333,7 +5335,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "pr.k1": "Alles aus dem Punkteladen",
         "pr.k2": "Deine Karten und Päckchen",
         "pr.k3": "Deine XP zum Ausgeben",
-        "pr.k4": "Den Nachtmarkt",
+        "pr.k4": "Deine Sachen vom Nachtmarkt",
+        "pr.l4": "Zugang zum Nachtmarkt (wieder ab Level {n})",
         "pr.k5": "Neuer Rahmen: {name}",
         "pr.l1": "Alle Sterne",
         "pr.l2": "Dein Level (zurück auf 1)",
@@ -15163,7 +15166,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // De waren staan in items.csv (soort 'avondmarkt'); hieronder staat alleen de werking.
             // ================================================================
             const EV_MIN_LEVEL = 20;     // vanaf dit level bestaat de avondmarkt
-            const evLvlOk = () => state.level >= EV_MIN_LEVEL || prLoad().top >= EV_MIN_LEVEL;   // na prestige blijft hij open
+            const evLvlOk = () => state.level >= EV_MIN_LEVEL;   // na prestige dicht tot je weer level 20 bent (je spullen blijven)
             const EV_MAX_ON = 1;         // zoveel items kunnen tegelijk aan
             const EV_PER_DAY = 3;        // zoveel items liggen er per dag te koop
             const EV_RESET_HOUR = 0;     // lokale tijd waarop de nieuwe waren komen (0 = middernacht)
@@ -16985,7 +16988,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // (het oude overzicht blijft bewaard in prhm). Blijft: cosmetica, kaarten en pakjes, XP-saldo (bank),
             // avondmarkt (top), records en instellingen. Tot de eerste ronde daarna kun je het terugzetten (pundo).
             // ================================================================
-            const PR_KEYS = ['heatmap', 'xp', 'starcap', 'paid', 'known2', 'champ', 'bonus', 'prest', 'prhm'];
+            const PR_KEYS = ['heatmap', 'xp', 'starcap', 'paid', 'known2', 'champ', 'bonus', 'prest', 'prhm', 'eve'];
             const PR_HOLD_MS = 3000;
             const prModalEl = document.getElementById('pr-modal');
             const prSheetEl = document.getElementById('pr-sheet');
@@ -17034,6 +17037,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 bx.pbase = bx.earned;
                 bxSave(bx);
                 if (addFrame) { cos.owned.push(frame); saveCos(id, cos); }
+                // Avondmarkt: dicht tot level 20; dan komt de melding nog een keer
+                const ev = evLoad();
+                if (ev.ann) { ev.ann = false; evSave(ev); }
                 return n;
             }
 
@@ -17088,9 +17094,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const n = prLevel() + 1;
                 const fr = ITEM[`fr_p${n}`];
                 const keep = [['🛍️', _t('pr.k1')], ['🃏', _t('pr.k2')], ['💰', _t('pr.k3')]];
-                if (evLvlOk()) keep.push(['🌙', _t('pr.k4')]);
+                const eve = evLvlOk() || evLoad().owned.length > 0;
+                if (eve) keep.push(['🌙', _t('pr.k4')]);
                 if (fr) keep.push(['🎁', _t('pr.k5', { name: fr.name })]);
                 const lose = [['⭐', _t('pr.l1')], ['📈', _t('pr.l2')], ['🔥', _t('pr.l3')]];
+                if (eve) lose.push(['🌙', _t('pr.l4', { n: EV_MIN_LEVEL })]);
                 const li = (arr, ok) => arr.map(([ico, txt]) => `<li><i class="pr-mk ${ok ? 'ok' : 'no'}" aria-hidden="true">${ok ? '✓' : '✗'}</i><span>${ico} ${txt}</span></li>`).join('');
                 prSheetEl.innerHTML = `<h3 class="bx-h">🏅 ${_t('pr.title', { n })}</h3>
                     <div class="pr-prev">${prBadgeHTML(n, 1, 'pr-big')}</div>
