@@ -4,6 +4,11 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 ## 2026-12-12
 
+- **v70**
+  - New end-of-round penalty type for night market items: the first mistake marks the round, and when the round ends a share of that round's total (after the time bonus) is removed. Only XP from the round itself can be lost; the level and XP from before the round are never touched, so a level gained during the round can be undone.
+  - Items that used fixed or running penalties per mistake, or a fixed fee after each round, now use this end-of-round penalty. Item values are milder overall.
+  - A seal badge with the active item's name on the question card (mirroring the streak badge) reminds the player that the round is at stake, without showing amounts. On the first mistake it cracks with a shake, a drawn SVG crack and its own sound effect, then stays red; the result is only revealed on the summary screen. Its glow only animates opacity on a pseudo-element; reduced-motion mode shows the static states.
+  - The night penalty row moved to the bottom of the round summary, below the time bonus.
 - **v69**
   - Bigger heatmap cells: the header row and the table-number column use a narrow fixed track instead of a full grid track, the nested panel chrome and double padding in the overview are removed, and cell numbers use a larger font.
   - The "more right answers needed" hint moved onto the title line of the detail box, which now reserves three lines instead of four.
