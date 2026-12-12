@@ -4,6 +4,8 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 ## 2026-12-12
 
+- **v69**
+  - The night-market enlarged view keeps its sound going while it is open: looping wind layers with slow filter and volume modulation, and an LFO on the music low-pass filter; closing the view fades both out and reopens the filter.
 - **v68**
   - The changelog is written as a list of changes per version and shown in the app as nested lists.
   - The "What's new" entry in the settings is now a full-width row aligned with the other settings rows.
