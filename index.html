@@ -3435,6 +3435,31 @@ body.no-motion .bxo-rays { animation: none !important; }
         @keyframes numOk { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
         .streak-pill-badge.bump { animation: pillBump 0.45s var(--spring); }
         @keyframes pillBump { 0% { transform: scale(1); } 40% { transform: scale(1.4) rotate(-6deg); } 100% { transform: scale(1); } }
+
+        /* Avondzegel op de sommenkaart (v70): wat je met één fout kwijtraakt; spiegelbeeld van de reeksbadge */
+        .ev-stake { position: absolute; top: -14px; left: 14px; z-index: 3; display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 2px; border-radius: 999px; border: 2px solid #fde68a; background: linear-gradient(135deg, #43218c, #170a3a); color: #fef3c7; font-weight: 900; line-height: 1; white-space: nowrap; box-shadow: 0 3px 10px rgba(46, 16, 101, 0.55); transform: scale(0); transform-origin: 30% 50%; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s, border-color 0.3s; pointer-events: none; }
+        .ev-stake.on { transform: scale(1); }
+        .ev-stake::after { content: ''; position: absolute; inset: -2px; border-radius: inherit; box-shadow: 0 0 12px 2px rgba(253, 224, 138, 0.75); opacity: 0.25; animation: esBreath 2.6s ease-in-out infinite alternate; pointer-events: none; }
+        @keyframes esBreath { to { opacity: 0.9; } }
+        .es-seal { position: relative; display: grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #f87171, #b91c1c 55%, #6b0f14); box-shadow: inset 0 0 0 1.5px rgba(127, 29, 29, 0.9), inset 0 -2px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.45); font-style: normal; }
+        .es-seal b { font-size: 0.72rem; line-height: 1; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.4)); }
+        .es-num { font-size: 0.8rem; color: #fde68a; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+        .es-lbl { font-size: 0.6rem; font-weight: 800; color: #ddd6fe; opacity: 0.9; letter-spacing: 0.02em; }
+        .es-crack { position: absolute; left: 0; top: -3px; width: 26px; height: 30px; overflow: visible; opacity: 0; pointer-events: none; }
+        .es-crack path { fill: none; stroke: #ffe4e6; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 2px rgba(251, 113, 133, 0.9)); }
+        .ev-stake.grow .es-num { display: inline-block; animation: esGrow 0.42s var(--spring); }
+        @keyframes esGrow { 40% { transform: scale(1.25); } }
+        .ev-stake.broken { border-color: #fb7185; background: linear-gradient(135deg, #5b0f22, #1f050c); box-shadow: 0 3px 10px rgba(127, 29, 29, 0.6); }
+        .ev-stake.broken::after { display: none; }
+        .ev-stake.broken .es-seal { background: radial-gradient(circle at 34% 30%, #9ca3af, #57534e 60%, #292524); }
+        .ev-stake.broken .es-seal b { filter: grayscale(1) brightness(0.8); opacity: 0.75; }
+        .ev-stake.broken .es-crack { opacity: 1; }
+        .ev-stake.broken .es-num { color: #fda4af; }
+        .ev-stake.broken .es-lbl { color: #fecdd3; }
+        .ev-stake.crack { animation: esCrack 0.6s ease-out; }
+        .ev-stake.crack .es-crack path { stroke-dasharray: 60; animation: esDraw 0.35s ease-out 0.12s backwards; }
+        @keyframes esCrack { 0% { transform: scale(1); } 15% { transform: scale(1.22) rotate(-4deg); } 30% { transform: translateX(-5px) rotate(3deg); } 45% { transform: translateX(4px) rotate(-2deg); } 60% { transform: translateX(-3px); } 80% { transform: translateX(1px); } 100% { transform: scale(1); } }
+        @keyframes esDraw { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
         .fever-strip.tick { animation: feverTick 0.45s var(--spring); }
         @keyframes feverTick { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
         .feedback-line.visible.err { animation: feedIn 0.4s var(--spring); }
@@ -3489,6 +3514,10 @@ body.no-motion .mc-btn.wrong,
 body.no-motion .mc-btn.reveal,
 body.no-motion .num-display.correct,
 body.no-motion .streak-pill-badge.bump,
+body.no-motion .ev-stake::after,
+body.no-motion .ev-stake.crack,
+body.no-motion .ev-stake.grow .es-num,
+body.no-motion .ev-stake.crack .es-crack path,
 body.no-motion .fever-strip.tick,
 body.no-motion .feedback-line.visible.err,
 body.no-motion .modal-backdrop:not(.hidden),
@@ -3522,6 +3551,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 .mc-btn.reveal,
 .num-display.correct,
 .streak-pill-badge.bump,
+.ev-stake::after,
+.ev-stake.crack,
+.ev-stake.grow .es-num,
+.ev-stake.crack .es-crack path,
 .fever-strip.tick,
 .feedback-line.visible.err,
 .modal-backdrop:not(.hidden),
@@ -4430,6 +4463,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ev.onCount": "{a}/{b} aan",
         "ev.bonusRow": "Avondbonus",
         "ev.penaltyRow": "Avondstraf",
+        "ev.stake": "op het spel",
+        "ev.stakeLost": "aan het eind",
+        "ev.stakeAria": "Op het spel bij een fout: {n} XP",
         "bx.saved": "Reeks gered!",
         "bx.unknown": "Onbekend",
         "new": "NIEUW",
@@ -4865,6 +4901,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ev.onCount": "{a}/{b} on",
         "ev.bonusRow": "Night bonus",
         "ev.penaltyRow": "Night penalty",
+        "ev.stake": "at stake",
+        "ev.stakeLost": "at the end",
+        "ev.stakeAria": "At stake if you make a mistake: {n} XP",
         "bx.saved": "Streak saved!",
         "bx.unknown": "Unknown",
         "new": "NEW",
@@ -5200,11 +5239,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ev.ev_kaars.name": "Whispering candle",
         "ev.ev_kaars.lore": "Its flame whispers what you didn't know yet.",
         "ev.ev_kaars.b.text": "+50% XP on every correct answer",
-        "ev.ev_kaars.p.text": "Every wrong answer costs 250 XP",
+        "ev.ev_kaars.p.text": "Any mistake: at the end you lose 30% of this round's XP",
         "ev.ev_munt.name": "Faceless coin",
         "ev.ev_munt.lore": "One side shows haste, the other silence.",
         "ev.ev_munt.b.text": "Speed bonus counts double",
-        "ev.ev_munt.p.text": "Answers after 3 seconds give 50% less",
+        "ev.ev_munt.p.text": "Answers after 3 seconds give 60% less",
         "ev.ev_veer.name": "Ink quill",
         "ev.ev_veer.lore": "Writes with ink that only shows up later.",
         "ev.ev_veer.b.text": "+80 XP on every correct answer",
@@ -5216,23 +5255,23 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ev.ev_mantel.name": "Velvet cloak",
         "ev.ev_mantel.lore": "Whoever wears it walks unseen, for a price.",
         "ev.ev_mantel.b.text": "Streak bonus ×7",
-        "ev.ev_mantel.p.text": "After every round you pay 800 XP",
+        "ev.ev_mantel.p.text": "Any mistake: at the end you lose 50% of this round's XP",
         "ev.ev_boek.name": "Sealed book",
         "ev.ev_boek.lore": "Its last pages only open later.",
         "ev.ev_boek.b.text": "Questions 13 to 20: +200% XP",
-        "ev.ev_boek.p.text": "Every wrong answer costs 20% of your XP from this round",
+        "ev.ev_boek.p.text": "Any mistake: at the end you lose 50% of this round's XP",
         "ev.ev_kompas.name": "Dark compass",
         "ev.ev_kompas.lore": "Never points north, always to a chest.",
         "ev.ev_kompas.b.text": "Treasure chests give 10× as much",
-        "ev.ev_kompas.p.text": "Every wrong answer costs 300 XP",
+        "ev.ev_kompas.p.text": "Any mistake: at the end you lose 40% of this round's XP",
         "ev.ev_klokje.name": "Forgotten bell",
         "ev.ev_klokje.lore": "Rings after every round and knows no hurry.",
-        "ev.ev_klokje.b.text": "After every round: +1,500 XP",
+        "ev.ev_klokje.b.text": "After every round: +1,200 XP",
         "ev.ev_klokje.p.text": "No more speed bonus",
         "ev.ev_masker.name": "Shadow mask",
         "ev.ev_masker.lore": "Behind this mask nothing may go wrong.",
         "ev.ev_masker.b.text": "Double XP on every correct answer",
-        "ev.ev_masker.p.text": "Every wrong answer costs 500 XP",
+        "ev.ev_masker.p.text": "Any mistake: at the end you lose 65% of this round's XP",
         "ev.ev_maan.name": "Hidden moon",
         "ev.ev_maan.lore": "She only comes out once you stop wobbling.",
         "ev.ev_maan.b.text": "From a streak of 5: +200% XP",
@@ -5243,12 +5282,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ev.ev_bol.p.text": "The first 8 questions give no XP",
         "ev.ev_koets.name": "Night coach",
         "ev.ev_koets.lore": "Only rides when the road is flawless.",
-        "ev.ev_koets.b.text": "Perfect round: +10,000 XP extra",
-        "ev.ev_koets.p.text": "Every wrong answer costs 20% of your XP from this round",
+        "ev.ev_koets.b.text": "Perfect round: +5,000 XP extra",
+        "ev.ev_koets.p.text": "Any mistake: at the end you lose 80% of this round's XP",
         "ev.ev_sleutel.name": "Key without a lock",
         "ev.ev_sleutel.lore": "Opens every door, but asks for a sacrifice.",
         "ev.ev_sleutel.b.text": "+150% XP on every correct answer",
-        "ev.ev_sleutel.p.text": "Every wrong answer costs 600 XP",
+        "ev.ev_sleutel.p.text": "Any mistake: at the end you lose 70% of this round's XP",
         "ev.ev_oog.name": "All-seeing eye",
         "ev.ev_oog.lore": "It sees everything and does not wait for slow feet.",
         "ev.ev_oog.b.text": "Speed bonus counts four times",
@@ -5256,7 +5295,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ev.ev_ring.name": "Signet ring",
         "ev.ev_ring.lore": "What it seals is worth three times as much.",
         "ev.ev_ring.b.text": "Triple XP on every correct answer",
-        "ev.ev_ring.p.text": "Every wrong answer costs 35% of your XP from this round",
+        "ev.ev_ring.p.text": "Any mistake: at the end you lose 80% of this round's XP",
         "shop.avatar": "Heroes",
         "shop.frame": "Frames",
         "shop.aura": "Auras",
@@ -5622,6 +5661,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ev.onCount": "{a}/{b} an",
         "ev.bonusRow": "Nachtbonus",
         "ev.penaltyRow": "Nachtstrafe",
+        "ev.stake": "auf dem Spiel",
+        "ev.stakeLost": "am Ende",
+        "ev.stakeAria": "Bei einem Fehler auf dem Spiel: {n} XP",
         "bx.saved": "Serie gerettet!",
         "bx.unknown": "Unbekannt",
         "new": "NEU",
@@ -5957,11 +5999,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ev.ev_kaars.name": "Flüsterkerze",
         "ev.ev_kaars.lore": "Ihre Flamme flüstert, was du noch nicht wusstest.",
         "ev.ev_kaars.b.text": "+50 % XP auf jede richtige Antwort",
-        "ev.ev_kaars.p.text": "Jede falsche Antwort kostet 250 XP",
+        "ev.ev_kaars.p.text": "Ein Fehler? Dann sind am Ende 30 % der XP dieser Runde weg",
         "ev.ev_munt.name": "Gesichtslose Münze",
         "ev.ev_munt.lore": "Eine Seite zeigt Eile, die andere Stille.",
         "ev.ev_munt.b.text": "Tempobonus zählt doppelt",
-        "ev.ev_munt.p.text": "Antworten nach 3 Sekunden bringen 50 % weniger",
+        "ev.ev_munt.p.text": "Antworten nach 3 Sekunden bringen 60 % weniger",
         "ev.ev_veer.name": "Tintenfeder",
         "ev.ev_veer.lore": "Schreibt mit Tinte, die erst später sichtbar wird.",
         "ev.ev_veer.b.text": "+80 XP auf jede richtige Antwort",
@@ -5973,23 +6015,23 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ev.ev_mantel.name": "Samtmantel",
         "ev.ev_mantel.lore": "Wer ihn trägt, geht ungesehen, gegen Bezahlung.",
         "ev.ev_mantel.b.text": "Serienbonus ×7",
-        "ev.ev_mantel.p.text": "Nach jeder Runde zahlst du 800 XP",
+        "ev.ev_mantel.p.text": "Ein Fehler? Dann sind am Ende 50 % der XP dieser Runde weg",
         "ev.ev_boek.name": "Versiegeltes Buch",
         "ev.ev_boek.lore": "Seine letzten Seiten öffnen sich erst später.",
         "ev.ev_boek.b.text": "Frage 13 bis 20: +200 % XP",
-        "ev.ev_boek.p.text": "Jede falsche Antwort kostet 20 % deiner XP aus dieser Runde",
+        "ev.ev_boek.p.text": "Ein Fehler? Dann sind am Ende 50 % der XP dieser Runde weg",
         "ev.ev_kompas.name": "Dunkler Kompass",
         "ev.ev_kompas.lore": "Zeigt nie nach Norden, immer zu einer Truhe.",
         "ev.ev_kompas.b.text": "Schatztruhen bringen 10× so viel",
-        "ev.ev_kompas.p.text": "Jede falsche Antwort kostet 300 XP",
+        "ev.ev_kompas.p.text": "Ein Fehler? Dann sind am Ende 40 % der XP dieser Runde weg",
         "ev.ev_klokje.name": "Vergessenes Glöckchen",
         "ev.ev_klokje.lore": "Schlägt nach jeder Runde und kennt keine Eile.",
-        "ev.ev_klokje.b.text": "Nach jeder Runde: +1.500 XP",
+        "ev.ev_klokje.b.text": "Nach jeder Runde: +1.200 XP",
         "ev.ev_klokje.p.text": "Kein Tempobonus mehr",
         "ev.ev_masker.name": "Schattenmaske",
         "ev.ev_masker.lore": "Hinter dieser Maske darf nichts schiefgehen.",
         "ev.ev_masker.b.text": "Doppelte XP auf jede richtige Antwort",
-        "ev.ev_masker.p.text": "Jede falsche Antwort kostet 500 XP",
+        "ev.ev_masker.p.text": "Ein Fehler? Dann sind am Ende 65 % der XP dieser Runde weg",
         "ev.ev_maan.name": "Verborgener Mond",
         "ev.ev_maan.lore": "Er zeigt sich erst, wenn du nicht mehr wankst.",
         "ev.ev_maan.b.text": "Ab einer Serie von 5: +200 % XP",
@@ -6000,12 +6042,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ev.ev_bol.p.text": "Die ersten 8 Fragen bringen keine XP",
         "ev.ev_koets.name": "Nachtkutsche",
         "ev.ev_koets.lore": "Fährt nur, wenn der Weg fehlerlos ist.",
-        "ev.ev_koets.b.text": "Perfekte Runde: +10.000 XP extra",
-        "ev.ev_koets.p.text": "Jede falsche Antwort kostet 20 % deiner XP aus dieser Runde",
+        "ev.ev_koets.b.text": "Perfekte Runde: +5.000 XP extra",
+        "ev.ev_koets.p.text": "Ein Fehler? Dann sind am Ende 80 % der XP dieser Runde weg",
         "ev.ev_sleutel.name": "Schlüssel ohne Schloss",
         "ev.ev_sleutel.lore": "Öffnet jede Tür, verlangt aber ein Opfer.",
         "ev.ev_sleutel.b.text": "+150 % XP auf jede richtige Antwort",
-        "ev.ev_sleutel.p.text": "Jede falsche Antwort kostet 600 XP",
+        "ev.ev_sleutel.p.text": "Ein Fehler? Dann sind am Ende 70 % der XP dieser Runde weg",
         "ev.ev_oog.name": "Allsehendes Auge",
         "ev.ev_oog.lore": "Es sieht alles und wartet nicht auf langsame Füße.",
         "ev.ev_oog.b.text": "Tempobonus zählt vierfach",
@@ -6013,7 +6055,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ev.ev_ring.name": "Siegelring",
         "ev.ev_ring.lore": "Was er versiegelt, ist dreifach so viel wert.",
         "ev.ev_ring.b.text": "Dreifache XP auf jede richtige Antwort",
-        "ev.ev_ring.p.text": "Jede falsche Antwort kostet 35 % deiner XP aus dieser Runde",
+        "ev.ev_ring.p.text": "Ein Fehler? Dann sind am Ende 80 % der XP dieser Runde weg",
         "shop.avatar": "Helden",
         "shop.frame": "Rahmen",
         "shop.aura": "Auren",
@@ -6912,6 +6954,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             <!-- Sommenvenster (met opbouwende streak-effecten en brandende randen) -->
             <div id="question-card" class="question-card">
                 <div id="streak-pill-badge" class="streak-pill-badge">🔥 5 OP EEN RIJ!</div>
+                <div id="ev-stake" class="ev-stake" role="status"></div>
                 
                 <div id="question-text" class="question-math">7 × 8 = ?</div>
                 <div id="feedback-banner" class="feedback-line">Goed!</div>
@@ -7447,7 +7490,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             playBonusChest: 0.593, playStar: 0.969, playRecord: 0.523, playCountRoll: 0.418,
             playLevelUp: 0.467, playFireIgnite: 0.715, playFirework: 0.419, playWrong: 0.747,
             playChestAnticipation: 0.49, playBeamEscalate: 0.688, playVictoryScore: 0.272, playVictoryX: 0.62, playBonusWin: 0.62,
-            playEveEnter: 0.33, playEveBuy: 0.47, playEveGain: 1.0, playEveLoss: 1.0, playEveToggle: 0.7, playEveFresh: 0.6, playEveDeny: 1.75, playEveLook: 1.0,
+            playEveEnter: 0.33, playEveBuy: 0.47, playEveGain: 1.0, playEveLoss: 1.0, playEveCrack: 0.55, playEveToggle: 0.7, playEveFresh: 0.6, playEveDeny: 1.75, playEveLook: 1.0,
             playGag: 1.0, playTitleGag: 1.0
         };
         // Hoe de muziek wegzakt tijdens een geluid: [seconden, diepte]
@@ -8093,6 +8136,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.tone(103.83, now, 0.5, 'triangle', 0.1, 70);
                 this.tone(196, now + 0.02, 0.3, 'sawtooth', 0.025, 130);
                 this.noise(now, 0.22, 380, 'lowpass', 0.06);
+            }
+            // Het zegel breekt (eerste fout met een item met eindkorting): twee droge tikken, een doffe klap en zakkende glasscherfjes
+            playEveCrack() {
+                if (!this.ready()) return;
+                const now = this.ctx.currentTime;
+                this.noise(now, 0.035, 3200, 'highpass', 0.16);
+                this.noise(now + 0.075, 0.05, 2400, 'highpass', 0.12);
+                this.tone(92.5, now + 0.07, 0.55, 'sine', 0.16, 58);
+                this.noise(now + 0.07, 0.3, 300, 'lowpass', 0.07);
+                const sh = [1661.22, 1396.91, 1174.66, 932.33];
+                sh.forEach((f, i) => this.bell(f, now + 0.16 + i * 0.075, 0.5, 0.035, i % 2 ? 0.3 : -0.3));
             }
             // Item aan of uit: aan = twee bellen omhoog, uit = één lage klok
             playEveToggle(on) {
@@ -12201,21 +12255,21 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // CSV:BX_CARDS>>
             // <<CSV:EV_ITEMS (gegenereerd uit items.csv; pas de csv aan en niet deze regels)
             const EV_ITEMS = [
-                { id: 'ev_kaars', r: 'common', icon: '🕯️', name: 'Fluisterkaars', lore: 'Haar vlam fluistert wat je nog niet wist.', price: 75000, b: { k: 'xp', v: 0.5, text: '+50% XP op elk goed antwoord' }, p: { k: 'wrong', v: 250, text: 'Elk fout antwoord kost 250 XP' } },
-                { id: 'ev_munt', r: 'common', icon: '🪙', name: 'Gezichtloze munt', lore: 'Eén kant toont haast, de andere stilte.', price: 80000, b: { k: 'speed', v: 1, text: 'Snelheidsbonus telt dubbel' }, p: { k: 'slow', v: 0.5, t: 3, text: 'Antwoorden na 3 seconden leveren 50% minder op' } },
+                { id: 'ev_kaars', r: 'common', icon: '🕯️', name: 'Fluisterkaars', lore: 'Haar vlam fluistert wat je nog niet wist.', price: 75000, b: { k: 'xp', v: 0.5, text: '+50% XP op elk goed antwoord' }, p: { k: 'endcut', v: 0.3, text: 'Een fout? Dan gaat aan het eind 30% van je ronde-XP weg' } },
+                { id: 'ev_munt', r: 'common', icon: '🪙', name: 'Gezichtloze munt', lore: 'Eén kant toont haast, de andere stilte.', price: 80000, b: { k: 'speed', v: 1, text: 'Snelheidsbonus telt dubbel' }, p: { k: 'slow', v: 0.6, t: 3, text: 'Antwoorden na 3 seconden leveren 60% minder op' } },
                 { id: 'ev_veer', r: 'common', icon: '🪶', name: 'Inktveer', lore: 'Schrijft met inkt die pas later zichtbaar wordt.', price: 85000, b: { k: 'flat', v: 80, text: '+80 XP op elk goed antwoord' }, p: { k: 'cold', v: 5, text: 'De eerste 5 vragen leveren geen XP op' } },
                 { id: 'ev_lantaarn', r: 'common', icon: '🏮', name: 'Mistlantaarn', lore: 'Verlicht alleen wat zich verborgen houdt.', price: 95000, b: { k: 'hard', v: 2, text: '+200% XP op moeilijke sommen' }, p: { k: 'easy', v: 1, text: 'Oude bekende sommen leveren geen XP op' } },
-                { id: 'ev_mantel', r: 'rare', icon: '🧥', name: 'Fluwelen mantel', lore: 'Wie hem draagt, loopt ongezien, tegen betaling.', price: 105000, b: { k: 'streak', v: 6, text: 'Reeksbonus ×7' }, p: { k: 'fee', v: 800, text: 'Na elke ronde betaal je 800 XP' } },
-                { id: 'ev_boek', r: 'rare', icon: '📖', name: 'Verzegeld boek', lore: 'Zijn laatste bladzijden openen zich pas later.', price: 115000, b: { k: 'late', v: 2, t: 13, text: 'Vraag 13 t/m 20: +200% XP' }, p: { k: 'wrongpct', v: 0.2, text: 'Elk fout antwoord kost 20% van je XP uit deze ronde' } },
-                { id: 'ev_kompas', r: 'rare', icon: '🧭', name: 'Duister kompas', lore: 'Wijst nooit naar het noorden, altijd naar een kist.', price: 120000, b: { k: 'chest', v: 10, text: 'Schatkisten leveren 10× zoveel op' }, p: { k: 'wrong', v: 300, text: 'Elk fout antwoord kost 300 XP' } },
-                { id: 'ev_klokje', r: 'rare', icon: '🔔', name: 'Vergeten klokje', lore: 'Slaat na elke ronde en kent geen haast.', price: 130000, b: { k: 'round', v: 1500, text: 'Na elke ronde: +1.500 XP' }, p: { k: 'nospeed', v: 1, text: 'Geen snelheidsbonus meer' } },
-                { id: 'ev_masker', r: 'epic', icon: '🎭', name: 'Schaduwmasker', lore: 'Achter dit masker mag niets misgaan.', price: 150000, b: { k: 'xp', v: 1, text: 'Dubbele XP op elk goed antwoord' }, p: { k: 'wrong', v: 500, text: 'Elk fout antwoord kost 500 XP' } },
+                { id: 'ev_mantel', r: 'rare', icon: '🧥', name: 'Fluwelen mantel', lore: 'Wie hem draagt, loopt ongezien, tegen betaling.', price: 105000, b: { k: 'streak', v: 6, text: 'Reeksbonus ×7' }, p: { k: 'endcut', v: 0.5, text: 'Een fout? Dan gaat aan het eind 50% van je ronde-XP weg' } },
+                { id: 'ev_boek', r: 'rare', icon: '📖', name: 'Verzegeld boek', lore: 'Zijn laatste bladzijden openen zich pas later.', price: 115000, b: { k: 'late', v: 2, t: 13, text: 'Vraag 13 t/m 20: +200% XP' }, p: { k: 'endcut', v: 0.5, text: 'Een fout? Dan gaat aan het eind 50% van je ronde-XP weg' } },
+                { id: 'ev_kompas', r: 'rare', icon: '🧭', name: 'Duister kompas', lore: 'Wijst nooit naar het noorden, altijd naar een kist.', price: 120000, b: { k: 'chest', v: 10, text: 'Schatkisten leveren 10× zoveel op' }, p: { k: 'endcut', v: 0.4, text: 'Een fout? Dan gaat aan het eind 40% van je ronde-XP weg' } },
+                { id: 'ev_klokje', r: 'rare', icon: '🔔', name: 'Vergeten klokje', lore: 'Slaat na elke ronde en kent geen haast.', price: 130000, b: { k: 'round', v: 1200, text: 'Na elke ronde: +1.200 XP' }, p: { k: 'nospeed', v: 1, text: 'Geen snelheidsbonus meer' } },
+                { id: 'ev_masker', r: 'epic', icon: '🎭', name: 'Schaduwmasker', lore: 'Achter dit masker mag niets misgaan.', price: 150000, b: { k: 'xp', v: 1, text: 'Dubbele XP op elk goed antwoord' }, p: { k: 'endcut', v: 0.65, text: 'Een fout? Dan gaat aan het eind 65% van je ronde-XP weg' } },
                 { id: 'ev_maan', r: 'epic', icon: '🌑', name: 'Verborgen maan', lore: 'Ze komt pas tevoorschijn als je niet meer wankelt.', price: 160000, b: { k: 'hot', v: 2, t: 5, text: 'Vanaf een reeks van 5: +200% XP' }, p: { k: 'cold', v: 7, text: 'De eerste 7 vragen leveren geen XP op' } },
                 { id: 'ev_bol', r: 'epic', icon: '🔮', name: 'Kristallen bol', lore: 'Eerst troebel, dan glashelder.', price: 170000, b: { k: 'late', v: 2.5, t: 11, text: 'Vanaf vraag 11: +250% XP' }, p: { k: 'cold', v: 8, text: 'De eerste 8 vragen leveren geen XP op' } },
-                { id: 'ev_koets', r: 'epic', icon: '🐎', name: 'Nachtkoets', lore: 'Rijdt alleen als de weg foutloos is.', price: 180000, b: { k: 'perfectflat', v: 10000, text: 'Perfecte ronde: +10.000 XP extra' }, p: { k: 'wrongpct', v: 0.2, text: 'Elk fout antwoord kost 20% van je XP uit deze ronde' } },
-                { id: 'ev_sleutel', r: 'legend', icon: '🗝️', name: 'Sleutel zonder slot', lore: 'Opent elke deur, maar vraagt om een offer.', price: 220000, b: { k: 'xp', v: 1.5, text: '+150% XP op elk goed antwoord' }, p: { k: 'wrong', v: 600, text: 'Elk fout antwoord kost 600 XP' } },
+                { id: 'ev_koets', r: 'epic', icon: '🐎', name: 'Nachtkoets', lore: 'Rijdt alleen als de weg foutloos is.', price: 180000, b: { k: 'perfectflat', v: 5000, text: 'Perfecte ronde: +5.000 XP extra' }, p: { k: 'endcut', v: 0.8, text: 'Een fout? Dan gaat aan het eind 80% van je ronde-XP weg' } },
+                { id: 'ev_sleutel', r: 'legend', icon: '🗝️', name: 'Sleutel zonder slot', lore: 'Opent elke deur, maar vraagt om een offer.', price: 220000, b: { k: 'xp', v: 1.5, text: '+150% XP op elk goed antwoord' }, p: { k: 'endcut', v: 0.7, text: 'Een fout? Dan gaat aan het eind 70% van je ronde-XP weg' } },
                 { id: 'ev_oog', r: 'legend', icon: '👁️', name: 'Alziend oog', lore: 'Het ziet alles en wacht niet op trage voeten.', price: 235000, b: { k: 'speed', v: 3, text: 'Snelheidsbonus telt viervoudig' }, p: { k: 'slow', v: 0.6, t: 3, text: 'Antwoorden na 3 seconden leveren 60% minder op' } },
-                { id: 'ev_ring', r: 'legend', icon: '💍', name: 'Zegelring', lore: 'Wat hij verzegelt, is driedubbel waard.', price: 250000, b: { k: 'xp', v: 2, text: 'Driedubbele XP op elk goed antwoord' }, p: { k: 'wrongpct', v: 0.35, text: 'Elk fout antwoord kost 35% van je XP uit deze ronde' } }
+                { id: 'ev_ring', r: 'legend', icon: '💍', name: 'Zegelring', lore: 'Wat hij verzegelt, is driedubbel waard.', price: 250000, b: { k: 'xp', v: 2, text: 'Driedubbele XP op elk goed antwoord' }, p: { k: 'endcut', v: 0.8, text: 'Een fout? Dan gaat aan het eind 80% van je ronde-XP weg' } }
             ];
             // CSV:EV_ITEMS>>
             // Namen en teksten in de gekozen taal (Nederlands staat hierboven; zie _loc in het taalscript)
@@ -12775,6 +12829,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 }
                 // ... en de rekening achteraf (kan je ronde nooit onder 0 XP brengen of je level laten zakken)
                 total -= evEndFee(total);
+                total -= evEndCut(total);
                 saveXP();
 
                 // Ingezette kaarten zijn nu op; nieuwe sterren geven nieuwe pakjes
@@ -12841,6 +12896,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     const pTxt = `+${_d(Math.round((tier.mult - 1) * 1000) / 10)}%`;
                     rows.push({ icon: tier.icon, label: `${tier.name} ${pTxt}`, sub: _t('vx.timeSub', { s: secs, p: pTxt }), value: timeExtra, big: tier.mult >= 1.25 });
                 }
+                evSummaryLoss(rows);
 
                 state.roundSummary = {
                     rows,
@@ -12962,6 +13018,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 els.lvlBadge.textContent = `LVL ${state.level}`;
                 setFill(els.xpBarFill, pct);
                 els.xpText.textContent = `${state.roundXP} XP`;
+                evStakeUpdate();
 
                 els.xpHud.classList.add('pulse');
                 setTimeout(() => els.xpHud.classList.remove('pulse'), 180);
@@ -13368,6 +13425,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 bxRenderHud();
                 state.ev = evNewRound(evActiveIds());
                 evRenderHud();
+                evStakeReset();
 
                 setFill(els.xpBarFill, (state.xp / xpNeededForLevel(state.level)) * 100);
                 els.lvlBadge.textContent = `LVL ${state.level}`;
@@ -16060,7 +16118,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             document.getElementById('sh-msg-later').addEventListener('click', () => { audio.playTap(); shMsgClose(); shHint(document.getElementById('hero-profile')); });
 
             // ----- in de ronde -----
-            const evNewRound = (ids) => ({ ids: ids.slice(), gain: 0, loss: 0, log: {}, afterWrong: false });
+            const evNewRound = (ids) => ({ ids: ids.slice(), gain: 0, loss: 0, log: {}, afterWrong: false, broken: false, shown: -1 });
             function evAdd(id, kind, x) {
                 const e = state.ev;
                 const l = e.log[id] || (e.log[id] = { g: 0, l: 0 });
@@ -16148,6 +16206,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const e = state.ev;
                 e.afterWrong = true;
                 if (!e.ids.length) return;
+                // De eerste fout breekt het zegel: de eindkorting staat nu vast (er gaat nu nog niets af)
+                if (!e.broken && evCutFrac() > 0) { e.broken = true; evStakeCrack(); }
                 const parts = [];
                 let raw = 0;
                 e.ids.forEach((id) => {
@@ -16210,11 +16270,89 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 evSplit(parts, fee, raw);
                 return fee;
             }
+            // ----- eindkorting ('endcut'): één fout en aan het eind gaat een deel van de ronde weg -----
+            // Alleen XP uit deze ronde: nooit onder je XP en level van vóór de ronde.
+            function evCutFrac() {
+                let keep = 1;
+                (state.ev ? state.ev.ids : []).forEach((id) => { const p = EV_BY_ID[id].p; if (p.k === 'endcut' && p.v > 0) keep *= 1 - Math.min(1, p.v); });
+                return 1 - keep;
+            }
+            function evEndCut(total) {
+                const e = state.ev;
+                if (!e.broken) return 0;
+                const frac = evCutFrac();
+                const lvB = state.levelBefore || state.level;
+                let gained = state.xp - (state.xpBefore || 0);
+                for (let l = lvB; l < state.level; l++) gained += xpNeededForLevel(l);
+                const cut = Math.min(Math.round(Math.max(0, total) * frac), Math.max(0, Math.floor(gained)));
+                if (cut <= 0) return 0;
+                state.xp -= cut;
+                while (state.xp < 0 && state.level > lvB) { state.level -= 1; state.xp += xpNeededForLevel(state.level); }
+                if (state.xp < 0) state.xp = 0;
+                state.shownLevel = Math.min(state.shownLevel, state.level);
+                const parts = e.ids.filter((id) => EV_BY_ID[id].p.k === 'endcut').map((id) => [id, EV_BY_ID[id].p.v]);
+                evSplit(parts, cut, parts.reduce((a, x) => a + x[1], 0));
+                return cut;
+            }
+            // ----- het zegel op de sommenkaart: wat je met één fout kwijtraakt (alleen bij items met eindkorting) -----
+            const evStakeEl = () => document.getElementById('ev-stake');
+            function evStakeItem() { return (state.ev ? state.ev.ids : []).map((id) => EV_BY_ID[id]).find((it) => it.p.k === 'endcut') || null; }
+            function evStakeAmount() {
+                const e = state.ev;
+                const frac = evCutFrac();
+                let x = Math.round(Math.max(0, state.roundXP) * frac);
+                if (!e.broken) e.ids.forEach((id) => { const b = EV_BY_ID[id].b; if (b.k === 'perfectflat') x += b.v; });
+                return x;
+            }
+            function evStakeReset() {
+                const el = evStakeEl();
+                const it = evStakeItem();
+                el.className = 'ev-stake';
+                if (!it) { el.innerHTML = ''; return; }
+                el.innerHTML = `<i class="es-seal" aria-hidden="true"><b>${it.icon}</b></i><span class="es-num"></span><small class="es-lbl"></small><svg class="es-crack" viewBox="0 0 26 30" aria-hidden="true"><path d="M15 1 L11 9 L16 13 L10 20 L13 29 M16 13 L22 14 M10 20 L5 22"/></svg>`;
+                el.classList.add('r-' + it.r);
+                state.ev.shown = -1;
+                evStakeUpdate();
+                el.classList.add('on');
+            }
+            function evStakeUpdate() {
+                const e = state.ev;
+                const el = evStakeEl();
+                if (!e || !el || !el.firstChild || !evStakeItem()) return;
+                const x = evStakeAmount();
+                if (x === e.shown) return;
+                const up = e.shown >= 0 && x > e.shown;
+                e.shown = x;
+                el.querySelector('.es-num').textContent = e.broken ? `−${_n(x)}` : _n(x);
+                el.querySelector('.es-lbl').textContent = _t(e.broken ? 'ev.stakeLost' : 'ev.stake');
+                el.setAttribute('aria-label', _t('ev.stakeAria', { n: x }));
+                if (up) flashEl(el, 'grow', 420);
+            }
+            function evStakeCrack() {
+                const el = evStakeEl();
+                if (!el || !evStakeItem()) return;
+                el.classList.remove('grow');
+                el.classList.add('broken', 'crack');
+                setTimeout(() => el.classList.remove('crack'), 900);
+                state.ev.shown = -2;
+                evStakeUpdate();
+                setTimeout(() => audio.playEveCrack(), 140);
+                const r = el.getBoundingClientRect();
+                const pct = Math.round(evCutFrac() * 100);
+                if (r.width) setTimeout(() => fx.spawnFloatingText(r.left + r.width / 2, r.bottom + 30, `💔 −${pct}%`, '#fb7185', 1.0), 260);
+            }
             function evSummaryRows(rows) {
                 const e = state.ev;
                 const names = (k) => e.ids.filter((id) => (e.log[id] || {})[k] > 0).map((id) => EV_BY_ID[id].name).join(', ');
                 if (e.gain > 0) rows.push({ icon: '🌙', label: _t('ev.bonusRow'), sub: names('g'), value: e.gain, boost: true });
-                if (e.loss > 0) rows.push({ icon: '🌘', label: _t('ev.penaltyRow'), sub: names('l'), value: -e.loss });
+            }
+            // De straf komt als laatste rij: de eindkorting gaat over alles hierboven, ook de tijdbonus
+            function evSummaryLoss(rows) {
+                const e = state.ev;
+                if (!(e.loss > 0)) return;
+                const pct = e.broken ? ` · −${Math.round(evCutFrac() * 100)}%` : '';
+                const sub = e.ids.filter((id) => (e.log[id] || {}).l > 0).map((id) => EV_BY_ID[id].name).join(', ') + pct;
+                rows.push({ icon: '🌘', label: _t('ev.penaltyRow'), sub, value: -e.loss });
             }
 
             // ================================================================
@@ -18212,7 +18350,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '69.1';
+            const APP_VERSION = '70.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
