@@ -4234,7 +4234,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "pr.k2": "Je kaarten en pakjes",
         "pr.k3": "Je XP om uit te geven",
         "pr.k4": "Je spullen van de avondmarkt",
-        "pr.l4": "Toegang tot de avondmarkt (terug vanaf level {n})",
+        "pr.l4": "Toegang tot de avondmarkt",
         "pr.k5": "Nieuwe rand: {name}",
         "pr.l1": "Alle sterren",
         "pr.l2": "Je level (terug naar 1)",
@@ -4619,7 +4619,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "pr.k2": "Your cards and packs",
         "pr.k3": "Your XP to spend",
         "pr.k4": "Your night market items",
-        "pr.l4": "Access to the night market (back from level {n})",
+        "pr.l4": "Access to the night market",
         "pr.k5": "New frame: {name}",
         "pr.l1": "All stars",
         "pr.l2": "Your level (back to 1)",
@@ -5336,7 +5336,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "pr.k2": "Deine Karten und Päckchen",
         "pr.k3": "Deine XP zum Ausgeben",
         "pr.k4": "Deine Sachen vom Nachtmarkt",
-        "pr.l4": "Zugang zum Nachtmarkt (wieder ab Level {n})",
+        "pr.l4": "Zugang zum Nachtmarkt",
         "pr.k5": "Neuer Rahmen: {name}",
         "pr.l1": "Alle Sterne",
         "pr.l2": "Dein Level (zurück auf 1)",
@@ -17098,7 +17098,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (eve) keep.push(['🌙', _t('pr.k4')]);
                 if (fr) keep.push(['🎁', _t('pr.k5', { name: fr.name })]);
                 const lose = [['⭐', _t('pr.l1')], ['📈', _t('pr.l2')], ['🔥', _t('pr.l3')]];
-                if (eve) lose.push(['🌙', _t('pr.l4', { n: EV_MIN_LEVEL })]);
+                if (eve) lose.push(['🌙', _t('pr.l4')]);
                 const li = (arr, ok) => arr.map(([ico, txt]) => `<li><i class="pr-mk ${ok ? 'ok' : 'no'}" aria-hidden="true">${ok ? '✓' : '✗'}</i><span>${ico} ${txt}</span></li>`).join('');
                 prSheetEl.innerHTML = `<h3 class="bx-h">🏅 ${_t('pr.title', { n })}</h3>
                     <div class="pr-prev">${prBadgeHTML(n, 1, 'pr-big')}</div>
