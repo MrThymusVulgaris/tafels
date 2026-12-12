@@ -4,6 +4,10 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 ## 2026-12-12
 
+- **v69**
+  - Bigger heatmap cells: the header row and the table-number column use a narrow fixed track instead of a full grid track, the nested panel chrome and double padding in the overview are removed, and cell numbers use a larger font.
+  - The "more right answers needed" hint moved onto the title line of the detail box, which now reserves three lines instead of four.
+  - Table stars on the start-screen tiles are twice the font size, slightly smaller on short or narrow screens.
 - **v68**
   - The changelog is written as a list of changes per version and shown in the app as nested lists.
   - The "What's new" entry in the settings is now a full-width row aligned with the other settings rows.
