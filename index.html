@@ -1535,6 +1535,13 @@
         .start-footer { flex-wrap: wrap; justify-content: flex-end; }
         @media (display-mode: standalone) { #btn-fullscreen { display: none; } }
         .table-btn.mastered { border-color: #f59e0b; box-shadow: 0 0 12px rgba(245, 158, 11, 0.55); }
+        .st-help { display: inline-flex; align-items: center; justify-content: center; vertical-align: 1px; width: 22px; height: 22px; margin-left: 6px; padding: 0; border-radius: 50%; border: 2px solid rgba(253, 224, 71, 0.75); background: rgba(253, 224, 71, 0.14); color: #fde047; font-size: 0.75rem; font-weight: 900; line-height: 1; cursor: pointer; touch-action: manipulation; position: relative; }
+        .st-help::after { content: ''; position: absolute; inset: -10px; }
+        .st-help:active { transform: scale(0.9); }
+        .st-tip-stars { font-size: 2rem; letter-spacing: 6px; color: #fde047; text-shadow: 0 0 12px rgba(253, 224, 71, 0.7); line-height: 1; margin-bottom: 4px; }
+        .bx-list.st-tip-list li { grid-template-columns: 44px 1fr; }
+        .st-tip-list .st-ic { color: #fde047; font-size: 0.78rem; letter-spacing: 0; white-space: nowrap; text-align: center; }
+        .tables-heading { white-space: nowrap; }
         .mastery-total { font-size: 0.72rem; font-weight: 800; color: var(--warning-dark); margin-left: 6px; white-space: nowrap; }
         
         
@@ -2487,6 +2494,18 @@
         .st-range-confirm .st-sub { color: #fde68a; line-height: 1.35; }
         .bk-intro { line-height: 1.4; margin-bottom: 10px; }
         .bk-btns { margin-bottom: 4px; }
+        .cl-btns { margin-top: 8px; }
+        .cl-sheet { height: 100%; max-height: 640px; }
+        .cl-note { font-size: 0.74rem; font-weight: 700; color: #a5b4fc; text-align: center; margin-top: -4px; }
+        .cl-note:empty { display: none; }
+        .cl-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 4px 6px 4px 2px; color: #e0e7ff; font-size: 0.8rem; line-height: 1.4; text-align: left; }
+        .cl-body h4 { margin: 12px 0 6px; font-size: 0.78rem; font-weight: 900; color: #fde047; letter-spacing: 0.02em; }
+        .cl-body h4:first-child { margin-top: 0; }
+        .cl-body p { margin: 0 0 8px; color: #c7d2fe; }
+        .cl-body ul { margin: 0; padding: 0 0 0 16px; display: flex; flex-direction: column; gap: 7px; }
+        .cl-body li::marker { color: #a78bfa; }
+        .cl-body strong { color: #ffffff; font-weight: 900; }
+        .cl-body code { font-size: 0.92em; padding: 0 3px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); }
         #bk-confirm { margin-top: 8px; }
         .bk-msg { margin-top: 8px; line-height: 1.35; font-weight: 700; }
         .bk-msg.ok { color: #86efac; }
@@ -4223,6 +4242,19 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Uitdoen",
         "mk.equip": "Gebruiken",
         "close": "Sluiten",
+        "cl.btn": "📜 Wat is er nieuw?",
+        "cl.title": "📜 Wat is er nieuw",
+        "cl.note": "De lijst met veranderingen is in het Engels.",
+        "cl.fail": "De lijst kon nu niet geladen worden. Probeer het later nog eens.",
+        "st.title": "Zo verdien je sterren",
+        "st.l1": "Ken 4 sommen van een tafel",
+        "st.l2": "Ken 8 sommen van een tafel",
+        "st.l3": "Ken alle sommen van een tafel!",
+        "st.known": "Je kent een som als je hem minstens 4 keer goed hebt gedaan, met hooguit 1 foutje in de laatste 8 keer. In het overzicht wordt hij dan groen.",
+        "st.round": "Na elke ronde kan er één nieuwe ster bijkomen.",
+        "st.keep": "Een ster die je hebt verdiend, houd je altijd.",
+        "st.help": "Uitleg sterren",
+        "st.ok": "Oké!",
         "bk.title": "💾 Back-up",
         "bk.intro": "Bewaar alle profielen en hun voortgang in een bestand. Zo kun je verder spelen op een andere telefoon, of in de app uit de Play Store als je eerst in Chrome speelde.",
         "bk.save": "💾 Bewaar back-up",
@@ -4625,6 +4657,19 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Take off",
         "mk.equip": "Use",
         "close": "Close",
+        "cl.btn": "📜 What's new?",
+        "cl.title": "📜 What's new",
+        "cl.note": "",
+        "cl.fail": "The list could not be loaded right now. Please try again later.",
+        "st.title": "How to earn stars",
+        "st.l1": "Know 4 sums of a times table",
+        "st.l2": "Know 8 sums of a times table",
+        "st.l3": "Know all sums of a times table!",
+        "st.known": "You know a sum when you have answered it right at least 4 times, with at most 1 mistake in the last 8 tries. It then turns green in the overview.",
+        "st.round": "After each round, one new star can be added.",
+        "st.keep": "A star you have earned is yours to keep.",
+        "st.help": "About stars",
+        "st.ok": "OK!",
         "bk.title": "💾 Backup",
         "bk.intro": "Save all profiles and their progress to a file. That way you can keep playing on another phone, or in the Play Store app if you played in Chrome first.",
         "bk.save": "💾 Save backup",
@@ -5359,6 +5404,19 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Ablegen",
         "mk.equip": "Benutzen",
         "close": "Schließen",
+        "cl.btn": "📜 Was ist neu?",
+        "cl.title": "📜 Was ist neu",
+        "cl.note": "Die Liste der Änderungen ist auf Englisch.",
+        "cl.fail": "Die Liste konnte gerade nicht geladen werden. Versuch es später noch einmal.",
+        "st.title": "So verdienst du Sterne",
+        "st.l1": "Kenne 4 Aufgaben einer Reihe",
+        "st.l2": "Kenne 8 Aufgaben einer Reihe",
+        "st.l3": "Kenne alle Aufgaben einer Reihe!",
+        "st.known": "Du kannst eine Aufgabe, wenn du sie mindestens 4-mal richtig hattest, mit höchstens 1 Fehler bei den letzten 8 Versuchen. In der Übersicht wird sie dann grün.",
+        "st.round": "Nach jeder Runde kann ein neuer Stern dazukommen.",
+        "st.keep": "Einen Stern, den du verdient hast, behältst du immer.",
+        "st.help": "Erklärung Sterne",
+        "st.ok": "Okay!",
         "bk.title": "💾 Sicherung",
         "bk.intro": "Speichere alle Profile und ihren Fortschritt in einer Datei. So kannst du auf einem anderen Handy weiterspielen, oder in der App aus dem Play Store, wenn du vorher in Chrome gespielt hast.",
         "bk.save": "💾 Sicherung speichern",
@@ -6488,6 +6546,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             <span class="st-label">Versie van de app</span>
                             <span id="st-ver" class="st-val-txt"></span>
                         </div>
+                        <div class="st-chips cl-btns">
+                            <button type="button" id="cl-open" class="st-chip" aria-haspopup="dialog"></button>
+                        </div>
                         <div class="st-row st-privacy">
                             <span class="st-label">🔒 Privacy</span>
                             <span class="st-sub">Deze app verzamelt geen gegevens. Namen, voortgang en instellingen blijven alleen op dit toestel. Er zijn geen advertenties, geen accounts en niets wordt naar internet gestuurd.</span>
@@ -6657,7 +6718,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 </div>
 
                 <div class="tables-toolbar">
-                    <span class="tables-heading">Kies je tafels<span id="mastery-total" class="mastery-total"></span></span>
+                    <span class="tables-heading">Kies je tafels<span id="mastery-total" class="mastery-total"></span><button type="button" id="st-help" class="st-help" aria-haspopup="dialog">?</button></span>
                     <div class="pill-group">
                         <button type="button" id="btn-select-all" class="btn-pill btn-pill-primary">Alles</button>
                         <button type="button" id="btn-select-none" class="btn-pill">Niets</button>
@@ -7090,6 +7151,26 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             <p class="sh-msg-text">Je hebt al flink wat XP verdiend. Met die XP kun je in de puntenwinkel je profiel versieren. Tik bovenaan op je profielfoto om naar je profiel te gaan.</p>
             <button type="button" id="sh-msg-go" class="bx-btn go">Naar mijn profiel</button>
             <button type="button" id="sh-msg-later" class="bx-btn ghost">Later</button>
+        </div>
+    </div>
+
+    <!-- Changelog in de app (knop in de instellingen, "Over de app") -->
+    <div id="cl-modal" class="bx-modal hidden" role="dialog" aria-modal="true" aria-labelledby="cl-h">
+        <div class="bx-sheet cl-sheet">
+            <h3 id="cl-h" class="bx-h"></h3>
+            <div id="cl-note" class="cl-note"></div>
+            <div id="cl-body" class="cl-body" tabindex="0"></div>
+            <button type="button" id="cl-close" class="bx-btn go"></button>
+        </div>
+    </div>
+
+    <!-- Uitleg sterren per tafel (?-knopje bij "Kies je tafels") -->
+    <div id="st-tip" class="bx-modal hidden" role="dialog" aria-modal="true" aria-labelledby="st-tip-h">
+        <div class="bx-sheet bx-intro">
+            <div class="st-tip-stars" aria-hidden="true">★★★</div>
+            <h3 id="st-tip-h" class="bx-h"></h3>
+            <ul id="st-tip-list" class="bx-list st-tip-list"></ul>
+            <button type="button" id="st-tip-ok" class="bx-btn go"></button>
         </div>
     </div>
 
@@ -12305,10 +12386,36 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             function starCapReset() {
                 starCapCache = {}; starCapFor = state.profileId;
+                starKeepCache = { 10: {}, 12: {} }; starKeepFor = state.profileId;
                 try { if (state.profileId) safeStorage.set(pk('starcap'), '{}'); } catch (e) {}
+                try { if (state.profileId) safeStorage.set(pk('starkeep'), JSON.stringify(starKeepCache)); } catch (e) {}
+            }
+            // Verdiende sterren blijven: per bereik (10/12) onthouden we per tafel de hoogste getoonde sterren (starkeep).
+            // Een som die weer fout gaat, kleurt in het overzicht terug, maar de ster gaat niet meer weg.
+            // Alleen bewust opnieuw beginnen (statistieken wissen, prestige) zet dit terug via starCapReset.
+            let starKeepCache = null, starKeepFor = null;
+            function starKeepRead(id) {
+                const d = readJSON(`tafels_${id}_starkeep`, null);
+                const o = (d && typeof d === 'object') ? d : {};
+                if (!o[10] || typeof o[10] !== 'object') o[10] = {};
+                if (!o[12] || typeof o[12] !== 'object') o[12] = {};
+                return o;
+            }
+            function starKeepLoad() {
+                if (starKeepCache && starKeepFor === state.profileId) return starKeepCache;
+                starKeepCache = starKeepRead(state.profileId); starKeepFor = state.profileId;
+                return starKeepCache;
             }
             function starsForTable(t, n = state.maxN) {
-                return Math.min(starsRaw(t, n), Math.floor(Number(starCapLoad()[t]) || 0));
+                const now = Math.min(starsRaw(t, n), Math.floor(Number(starCapLoad()[t]) || 0));
+                const keep = starKeepLoad(), r = n === 10 ? 10 : 12;
+                const had = Math.min(3, Math.floor(Number(keep[r][t]) || 0));
+                if (now > had) {
+                    keep[r][t] = now;
+                    try { if (state.profileId) safeStorage.set(pk('starkeep'), JSON.stringify(keep)); } catch (e) {}
+                    return now;
+                }
+                return had;
             }
             // Na een ronde: één ster erbij voor de tafel uit deze ronde die het verst achterloopt (gelijk: laagste tafel)
             function starCapAdvance(asked) {
@@ -14695,6 +14802,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const n = rangeOf(id);
                 const cap = readJSON(`tafels_${id}_starcap`, null);
                 const oldK = readJSON(`tafels_${id}_known2`, null);
+                const keep = starKeepRead(id);
                 const old = Array.isArray(oldK) ? new Set(oldK) : null;
                 let stars = 0;
                 for (let t = 1; t <= n; t++) {
@@ -14705,7 +14813,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         if (isKnownStat(summarizeEntry(e), `${f}x${t}`, old || { has: () => true })) m++;
                     }
                     const lv = starLevel(m, n);
-                    stars += cap && typeof cap === 'object' ? Math.min(lv, Math.floor(Number(cap[t]) || 0)) : lv;
+                    const now = cap && typeof cap === 'object' ? Math.min(lv, Math.floor(Number(cap[t]) || 0)) : lv;
+                    stars += Math.max(now, Math.min(3, Math.floor(Number(keep[n][t]) || 0)));
                 }
                 return { level: Number(xp.level) || 1, stars, max: 3 * n };
             }
@@ -14784,7 +14893,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             function deleteProfile(id) {
-                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ', 'rec', 'eve', 'bonus', 'range', 'paid', 'starcap', 'known2', 'prest', 'prhm', 'pundo'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
+                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ', 'rec', 'eve', 'bonus', 'range', 'paid', 'starcap', 'starkeep', 'known2', 'prest', 'prhm', 'pundo'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
                 profilesData.list = profilesData.list.filter((p) => p.id !== id);
                 if (profilesData.last === id) profilesData.last = null;
                 saveProfiles();
@@ -16358,7 +16467,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             document.getElementById('bxo-close').addEventListener('click', () => { audio.playTap(); bxoClose(); });
             document.getElementById('bxo-again').addEventListener('click', () => { bxoOpen(); bxRenderScreen(); });
             function bxOverlaysClosed() {
-                return bxoEl.classList.contains('hidden') && bxPickEl.classList.contains('hidden') && bxIntroEl.classList.contains('hidden') && bxViewEl.classList.contains('hidden') && document.getElementById('pk-tip').classList.contains('hidden') && document.getElementById('pr-modal').classList.contains('hidden') && document.getElementById('pr-party').classList.contains('hidden');
+                return bxoEl.classList.contains('hidden') && bxPickEl.classList.contains('hidden') && bxIntroEl.classList.contains('hidden') && bxViewEl.classList.contains('hidden') && document.getElementById('pk-tip').classList.contains('hidden') && document.getElementById('st-tip').classList.contains('hidden') && document.getElementById('cl-modal').classList.contains('hidden') && document.getElementById('pr-modal').classList.contains('hidden') && document.getElementById('pr-party').classList.contains('hidden');
             }
             function bxCloseTopLayer() {
                 if (!document.getElementById('pr-party').classList.contains('hidden')) { prPartyDone(); return true; }
@@ -16367,6 +16476,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!shMsgEl.classList.contains('hidden')) { shMsgClose(); return true; }
                 if (!document.getElementById('av-view').classList.contains('hidden')) { document.getElementById('av-view').classList.add('hidden'); return true; }
                 if (!document.getElementById('pk-tip').classList.contains('hidden')) { document.getElementById('pk-tip').classList.add('hidden'); return true; }
+                if (!document.getElementById('st-tip').classList.contains('hidden')) { document.getElementById('st-tip').classList.add('hidden'); return true; }
+                if (!document.getElementById('cl-modal').classList.contains('hidden')) { document.getElementById('cl-modal').classList.add('hidden'); return true; }
                 if (!bxViewEl.classList.contains('hidden')) { bxViewClose(); return true; }
                 if (!bxoEl.classList.contains('hidden')) { bxoClose(); return true; }
                 if (!bxPickEl.classList.contains('hidden')) { bxPickClose(); return true; }
@@ -17172,7 +17283,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // (het oude overzicht blijft bewaard in prhm). Blijft: cosmetica, kaarten en pakjes, XP-saldo (bank),
             // avondmarkt (top), records en instellingen. Tot de eerste ronde daarna kun je het terugzetten (pundo).
             // ================================================================
-            const PR_KEYS = ['heatmap', 'xp', 'starcap', 'paid', 'known2', 'champ', 'bonus', 'prest', 'prhm', 'eve'];
+            const PR_KEYS = ['heatmap', 'xp', 'starcap', 'starkeep', 'paid', 'known2', 'champ', 'bonus', 'prest', 'prhm', 'eve'];
             const PR_HOLD_MS = 3000;
             const prModalEl = document.getElementById('pr-modal');
             const prSheetEl = document.getElementById('pr-sheet');
@@ -17242,7 +17353,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     saveCos(id, cos);
                 }
                 prUndoDrop();
-                knownOld = null; knownOldFor = null; starCapCache = null; starCapFor = null;
+                knownOld = null; knownOldFor = null; starCapCache = null; starCapFor = null; starKeepCache = null; starKeepFor = null;
                 loadProfile(id);
                 renderMastery();
             }
@@ -17435,6 +17546,28 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             chEl('pk-tip-go').addEventListener('click', () => { audio.playTap(); pkTipClose(); showScreen('boost'); });
             chEl('pk-tip-later').addEventListener('click', () => { audio.playTap(); pkTipClose(); setTimeout(() => { bnMaybeAnnounce(); evMaybeAnnounce(); shMaybeAnnounce(); }, 350); });
             chEl('ch-back').addEventListener('click', () => { audio.playTap(); showScreen('start'); });
+            // Uitleg sterren per tafel: ?-knopje naast "Kies je tafels"
+            const stTipEl = document.getElementById('st-tip');
+            chEl('st-help').setAttribute('aria-label', _t('st.help'));
+            chEl('st-help').addEventListener('click', (e) => {
+                e.stopPropagation();
+                audio.playTap();
+                chEl('st-tip-h').textContent = _t('st.title');
+                const li = [
+                    ['★', _t('st.l1')],
+                    ['★★', _t('st.l2')],
+                    ['★★★', _t('st.l3')],
+                    ['✅', _t('st.known')],
+                    ['🔁', _t('st.round')],
+                    ['💛', _t('st.keep')]
+                ];
+                chEl('st-tip-list').innerHTML = li.map((x) => `<li><span class="st-ic" aria-hidden="true">${x[0]}</span><span>${x[1]}</span></li>`).join('');
+                chEl('st-tip-ok').textContent = _t('st.ok');
+                stTipEl.classList.remove('hidden');
+                chEl('st-tip-ok').focus();
+            });
+            chEl('st-tip-ok').addEventListener('click', () => { audio.playTap(); stTipEl.classList.add('hidden'); });
+            stTipEl.addEventListener('click', (e) => { if (e.target === stTipEl) stTipEl.classList.add('hidden'); });
             // ================================================================
             // GRAPJES BIJ HET LOGO: tik op de gele X en er gebeurt iets geks (tien verschillende, in willekeurige volgorde)
             // ================================================================
@@ -17774,10 +17907,47 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '65.0';
+            const APP_VERSION = '66.2';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
+            // Changelog in de app: CHANGELOG.md komt via de service worker mee in de cache (ook offline).
+            // Eenvoudige weergave van de eigen opmaak: - regels, **vet** en `code`; ## datumkoppen worden overgeslagen.
+            (function changelogView() {
+                const el = document.getElementById('cl-modal'), body = document.getElementById('cl-body');
+                const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+                const inline = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+                function render(md) {
+                    let html = '', list = false;
+                    const close = () => { if (list) { html += '</ul>'; list = false; } };
+                    md.replace(/\r/g, '').split('\n').forEach((ln) => {
+                        const line = ln.trim();
+                        if (!line || /^# /.test(line)) return;
+                        if (/^#{2,} /.test(line)) return;   // datumkoppen tonen we niet: één doorlopende lijst
+                        if (/^[-*] /.test(line)) { if (!list) { html += '<ul>'; list = true; } html += `<li>${inline(line.slice(2))}</li>`; return; }
+                        close(); html += `<p>${inline(line)}</p>`;
+                    });
+                    close();
+                    return html;
+                }
+                let loaded = false;
+                function open() {
+                    document.getElementById('cl-h').textContent = _t('cl.title');
+                    document.getElementById('cl-note').textContent = _t('cl.note');
+                    document.getElementById('cl-close').textContent = _t('close');
+                    el.classList.remove('hidden');
+                    if (loaded) { body.scrollTop = 0; return; }
+                    body.innerHTML = '';
+                    fetch('./CHANGELOG.md').then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+                        .then((md) => { body.innerHTML = render(md); body.scrollTop = 0; loaded = true; })
+                        .catch(() => { body.innerHTML = `<p>${esc(_t('cl.fail'))}</p>`; });
+                }
+                const btn = document.getElementById('cl-open');
+                btn.textContent = _t('cl.btn');
+                btn.addEventListener('click', () => { audio.playTap(); open(); });
+                document.getElementById('cl-close').addEventListener('click', () => { audio.playTap(); el.classList.add('hidden'); });
+                el.addEventListener('click', (e) => { if (e.target === el) el.classList.add('hidden'); });
+            })();
             function syncSettingsUI() {
                 setSlider('st-menu-vol', 'st-menu-val', audio.menuVol);
                 setSlider('st-music-vol', 'st-music-val', audio.musicVol);
