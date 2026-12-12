@@ -2494,7 +2494,9 @@
         .st-range-confirm .st-sub { color: #fde68a; line-height: 1.35; }
         .bk-intro { line-height: 1.4; margin-bottom: 10px; }
         .bk-btns { margin-bottom: 4px; }
-        .cl-btns { margin-top: 8px; }
+        .cl-row { width: 100%; padding: 0; background: none; border: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+        .cl-row:active .st-label { opacity: 0.7; }
+        .cl-chev { font-size: 1.5rem; font-weight: 900; line-height: 1; color: #fde68a; padding-right: 2px; }
         .cl-sheet { height: 100%; max-height: 640px; }
         .cl-note { font-size: 0.74rem; font-weight: 700; color: #a5b4fc; text-align: center; margin-top: -4px; }
         .cl-note:empty { display: none; }
@@ -6552,9 +6554,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             <span class="st-label">Versie van de app</span>
                             <span id="st-ver" class="st-val-txt"></span>
                         </div>
-                        <div class="st-chips cl-btns">
-                            <button type="button" id="cl-open" class="st-chip" aria-haspopup="dialog"></button>
-                        </div>
+                        <button type="button" id="cl-open" class="st-row cl-row" aria-haspopup="dialog"><span id="cl-open-txt" class="st-label"></span><span class="cl-chev" aria-hidden="true">›</span></button>
                         <div class="st-row st-privacy">
                             <span class="st-label">🔒 Privacy</span>
                             <span class="st-sub">Deze app verzamelt geen gegevens. Namen, voortgang en instellingen blijven alleen op dit toestel. Er zijn geen advertenties, geen accounts en niets wordt naar internet gestuurd.</span>
@@ -17973,7 +17973,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '68.0';
+            const APP_VERSION = '68.1';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
@@ -18019,7 +18019,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         .catch(() => { body.innerHTML = `<p>${esc(_t('cl.fail'))}</p>`; });
                 }
                 const btn = document.getElementById('cl-open');
-                btn.textContent = _t('cl.btn');
+                document.getElementById('cl-open-txt').textContent = _t('cl.btn');
                 btn.addEventListener('click', () => { audio.playTap(); open(); });
                 document.getElementById('cl-close').addEventListener('click', () => { audio.playTap(); el.classList.add('hidden'); });
                 el.addEventListener('click', (e) => { if (e.target === el) el.classList.add('hidden'); });
