@@ -2494,6 +2494,18 @@
         .st-range-confirm .st-sub { color: #fde68a; line-height: 1.35; }
         .bk-intro { line-height: 1.4; margin-bottom: 10px; }
         .bk-btns { margin-bottom: 4px; }
+        .cl-btns { margin-top: 8px; }
+        .cl-sheet { height: 100%; max-height: 640px; }
+        .cl-note { font-size: 0.74rem; font-weight: 700; color: #a5b4fc; text-align: center; margin-top: -4px; }
+        .cl-note:empty { display: none; }
+        .cl-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 4px 6px 4px 2px; color: #e0e7ff; font-size: 0.8rem; line-height: 1.4; text-align: left; }
+        .cl-body h4 { margin: 12px 0 6px; font-size: 0.78rem; font-weight: 900; color: #fde047; letter-spacing: 0.02em; }
+        .cl-body h4:first-child { margin-top: 0; }
+        .cl-body p { margin: 0 0 8px; color: #c7d2fe; }
+        .cl-body ul { margin: 0; padding: 0 0 0 16px; display: flex; flex-direction: column; gap: 7px; }
+        .cl-body li::marker { color: #a78bfa; }
+        .cl-body strong { color: #ffffff; font-weight: 900; }
+        .cl-body code { font-size: 0.92em; padding: 0 3px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); }
         #bk-confirm { margin-top: 8px; }
         .bk-msg { margin-top: 8px; line-height: 1.35; font-weight: 700; }
         .bk-msg.ok { color: #86efac; }
@@ -4230,6 +4242,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Uitdoen",
         "mk.equip": "Gebruiken",
         "close": "Sluiten",
+        "cl.btn": "📜 Wat is er nieuw?",
+        "cl.title": "📜 Wat is er nieuw",
+        "cl.note": "De lijst met veranderingen is in het Engels.",
+        "cl.fail": "De lijst kon nu niet geladen worden. Probeer het later nog eens.",
         "st.title": "Zo verdien je sterren",
         "st.l1": "Ken 4 sommen van een tafel",
         "st.l2": "Ken 8 sommen van een tafel",
@@ -4641,6 +4657,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Take off",
         "mk.equip": "Use",
         "close": "Close",
+        "cl.btn": "📜 What's new?",
+        "cl.title": "📜 What's new",
+        "cl.note": "",
+        "cl.fail": "The list could not be loaded right now. Please try again later.",
         "st.title": "How to earn stars",
         "st.l1": "Know 4 sums of a times table",
         "st.l2": "Know 8 sums of a times table",
@@ -5384,6 +5404,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Ablegen",
         "mk.equip": "Benutzen",
         "close": "Schließen",
+        "cl.btn": "📜 Was ist neu?",
+        "cl.title": "📜 Was ist neu",
+        "cl.note": "Die Liste der Änderungen ist auf Englisch.",
+        "cl.fail": "Die Liste konnte gerade nicht geladen werden. Versuch es später noch einmal.",
         "st.title": "So verdienst du Sterne",
         "st.l1": "Kenne 4 Aufgaben einer Reihe",
         "st.l2": "Kenne 8 Aufgaben einer Reihe",
@@ -6522,6 +6546,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             <span class="st-label">Versie van de app</span>
                             <span id="st-ver" class="st-val-txt"></span>
                         </div>
+                        <div class="st-chips cl-btns">
+                            <button type="button" id="cl-open" class="st-chip" aria-haspopup="dialog"></button>
+                        </div>
                         <div class="st-row st-privacy">
                             <span class="st-label">🔒 Privacy</span>
                             <span class="st-sub">Deze app verzamelt geen gegevens. Namen, voortgang en instellingen blijven alleen op dit toestel. Er zijn geen advertenties, geen accounts en niets wordt naar internet gestuurd.</span>
@@ -7124,6 +7151,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             <p class="sh-msg-text">Je hebt al flink wat XP verdiend. Met die XP kun je in de puntenwinkel je profiel versieren. Tik bovenaan op je profielfoto om naar je profiel te gaan.</p>
             <button type="button" id="sh-msg-go" class="bx-btn go">Naar mijn profiel</button>
             <button type="button" id="sh-msg-later" class="bx-btn ghost">Later</button>
+        </div>
+    </div>
+
+    <!-- Changelog in de app (knop in de instellingen, "Over de app") -->
+    <div id="cl-modal" class="bx-modal hidden" role="dialog" aria-modal="true" aria-labelledby="cl-h">
+        <div class="bx-sheet cl-sheet">
+            <h3 id="cl-h" class="bx-h"></h3>
+            <div id="cl-note" class="cl-note"></div>
+            <div id="cl-body" class="cl-body" tabindex="0"></div>
+            <button type="button" id="cl-close" class="bx-btn go"></button>
         </div>
     </div>
 
@@ -16430,7 +16467,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             document.getElementById('bxo-close').addEventListener('click', () => { audio.playTap(); bxoClose(); });
             document.getElementById('bxo-again').addEventListener('click', () => { bxoOpen(); bxRenderScreen(); });
             function bxOverlaysClosed() {
-                return bxoEl.classList.contains('hidden') && bxPickEl.classList.contains('hidden') && bxIntroEl.classList.contains('hidden') && bxViewEl.classList.contains('hidden') && document.getElementById('pk-tip').classList.contains('hidden') && document.getElementById('st-tip').classList.contains('hidden') && document.getElementById('pr-modal').classList.contains('hidden') && document.getElementById('pr-party').classList.contains('hidden');
+                return bxoEl.classList.contains('hidden') && bxPickEl.classList.contains('hidden') && bxIntroEl.classList.contains('hidden') && bxViewEl.classList.contains('hidden') && document.getElementById('pk-tip').classList.contains('hidden') && document.getElementById('st-tip').classList.contains('hidden') && document.getElementById('cl-modal').classList.contains('hidden') && document.getElementById('pr-modal').classList.contains('hidden') && document.getElementById('pr-party').classList.contains('hidden');
             }
             function bxCloseTopLayer() {
                 if (!document.getElementById('pr-party').classList.contains('hidden')) { prPartyDone(); return true; }
@@ -16440,6 +16477,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!document.getElementById('av-view').classList.contains('hidden')) { document.getElementById('av-view').classList.add('hidden'); return true; }
                 if (!document.getElementById('pk-tip').classList.contains('hidden')) { document.getElementById('pk-tip').classList.add('hidden'); return true; }
                 if (!document.getElementById('st-tip').classList.contains('hidden')) { document.getElementById('st-tip').classList.add('hidden'); return true; }
+                if (!document.getElementById('cl-modal').classList.contains('hidden')) { document.getElementById('cl-modal').classList.add('hidden'); return true; }
                 if (!bxViewEl.classList.contains('hidden')) { bxViewClose(); return true; }
                 if (!bxoEl.classList.contains('hidden')) { bxoClose(); return true; }
                 if (!bxPickEl.classList.contains('hidden')) { bxPickClose(); return true; }
@@ -17869,10 +17907,47 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '66.0';
+            const APP_VERSION = '66.1';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
+            // Changelog in de app: CHANGELOG.md komt via de service worker mee in de cache (ook offline).
+            // Eenvoudige weergave van de eigen opmaak: ## datum, - regels, **vet** en `code`.
+            (function changelogView() {
+                const el = document.getElementById('cl-modal'), body = document.getElementById('cl-body');
+                const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+                const inline = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+                function render(md) {
+                    let html = '', list = false;
+                    const close = () => { if (list) { html += '</ul>'; list = false; } };
+                    md.replace(/\r/g, '').split('\n').forEach((ln) => {
+                        const line = ln.trim();
+                        if (!line || /^# /.test(line)) { close(); return; }
+                        if (/^#{2,} /.test(line)) { close(); html += `<h4>${inline(line.replace(/^#+ /, ''))}</h4>`; return; }
+                        if (/^[-*] /.test(line)) { if (!list) { html += '<ul>'; list = true; } html += `<li>${inline(line.slice(2))}</li>`; return; }
+                        close(); html += `<p>${inline(line)}</p>`;
+                    });
+                    close();
+                    return html;
+                }
+                let loaded = false;
+                function open() {
+                    document.getElementById('cl-h').textContent = _t('cl.title');
+                    document.getElementById('cl-note').textContent = _t('cl.note');
+                    document.getElementById('cl-close').textContent = _t('close');
+                    el.classList.remove('hidden');
+                    if (loaded) { body.scrollTop = 0; return; }
+                    body.innerHTML = '';
+                    fetch('./CHANGELOG.md').then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+                        .then((md) => { body.innerHTML = render(md); body.scrollTop = 0; loaded = true; })
+                        .catch(() => { body.innerHTML = `<p>${esc(_t('cl.fail'))}</p>`; });
+                }
+                const btn = document.getElementById('cl-open');
+                btn.textContent = _t('cl.btn');
+                btn.addEventListener('click', () => { audio.playTap(); open(); });
+                document.getElementById('cl-close').addEventListener('click', () => { audio.playTap(); el.classList.add('hidden'); });
+                el.addEventListener('click', (e) => { if (e.target === el) el.classList.add('hidden'); });
+            })();
             function syncSettingsUI() {
                 setSlider('st-menu-vol', 'st-menu-val', audio.menuVol);
                 setSlider('st-music-vol', 'st-music-val', audio.musicVol);
