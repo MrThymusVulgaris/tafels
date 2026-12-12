@@ -1,6 +1,6 @@
 // Offline-first service worker: alles wordt bij de eerste keer gecachet,
 // daarna start de app direct en ververst op de achtergrond (stale-while-revalidate).
-const CACHE = 'tafels-v67.1';
+const CACHE = 'tafels-v68.4';
 const ASSETS = [
   './',
   './index.html',

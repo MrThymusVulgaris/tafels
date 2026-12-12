@@ -2493,16 +2493,20 @@
         .st-range-confirm { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(251, 191, 36, 0.1); border: 1.5px solid rgba(252, 211, 77, 0.45); }
         .st-range-confirm .st-sub { color: #fde68a; line-height: 1.35; }
         .bk-intro { line-height: 1.4; margin-bottom: 10px; }
-        .bk-btns { margin-bottom: 4px; }
-        .cl-btns { margin-top: 8px; }
+        .bk-btns { margin-bottom: 4px; flex-wrap: nowrap; }
+        .bk-btns .st-chip { flex: 1 1 auto; min-width: 0; padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        @media (max-width: 340px) { .bk-btns { gap: 4px; } .bk-btns .st-chip { padding: 0 6px; font-size: 0.74rem; } }
+        .cl-row { width: 100%; padding: 0; background: none; border: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+        .cl-row:active .st-label { opacity: 0.7; }
+        .cl-chev { font-size: 1.5rem; font-weight: 900; line-height: 1; color: #fde68a; padding-right: 2px; }
         .cl-sheet { height: 100%; max-height: 640px; }
         .cl-note { font-size: 0.74rem; font-weight: 700; color: #a5b4fc; text-align: center; margin-top: -4px; }
         .cl-note:empty { display: none; }
         .cl-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 4px 6px 4px 2px; color: #e0e7ff; font-size: 0.8rem; line-height: 1.4; text-align: left; }
-        .cl-body h4 { margin: 12px 0 6px; font-size: 0.78rem; font-weight: 900; color: #fde047; letter-spacing: 0.02em; }
+        .cl-body h4 { margin: 14px 0 5px; font-size: 0.78rem; font-weight: 900; color: #fde047; letter-spacing: 0.02em; }
         .cl-body h4:first-child { margin-top: 0; }
         .cl-body p { margin: 0 0 8px; color: #c7d2fe; }
-        .cl-body ul { margin: 0; padding: 0 0 0 16px; display: flex; flex-direction: column; gap: 7px; }
+        .cl-body ul { margin: 0 0 4px; padding: 0 0 0 16px; display: flex; flex-direction: column; gap: 5px; }
         .cl-body li::marker { color: #a78bfa; }
         .cl-body strong { color: #ffffff; font-weight: 900; }
         .cl-body code { font-size: 0.92em; padding: 0 3px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); }
@@ -2655,6 +2659,46 @@
         .pp-evening .pp-m-txt small { color: #b9a3e6; }
         .pp-evening.is-new::after { content: var(--t-new, 'NIEUW'); position: absolute; right: 10px; top: 8px; padding: 2px 7px; border-radius: 7px; font-size: 0.6rem; font-weight: 900; letter-spacing: 0.06em; color: #422006; background: #fde047; animation: evPulse 0.9s ease-in-out infinite alternate; }
         .pp-eve { flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; }
+        /* v68: knop en items samen op één tegel */
+        .pp-eve { position: relative; overflow: hidden; gap: 0; border-radius: 20px; background: linear-gradient(160deg, #2a1650, #0f0820); border: 1.5px solid rgba(190, 160, 255, 0.5); border-bottom-width: 4px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 18px rgba(150, 110, 255, 0.25); }
+        .pp-eve .pp-evening { background: none; border: 0; border-radius: 0; box-shadow: none; }
+        .pp-eve .pp-evening:active { transform: none; border-bottom-width: 0; background: rgba(255, 255, 255, 0.05); }
+        .pp-ev-go { margin-left: auto; font-size: 1.5rem; font-weight: 900; line-height: 1; color: #d8c6ff; }
+        .pp-evening.is-new .pp-ev-go { visibility: hidden; }
+        .pe-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 6px; padding: 4px 10px 12px; border-top: 1px solid rgba(190, 160, 255, 0.18); margin: 0 2px; padding-top: 12px; }
+        .pe-grid.hidden { display: none; }
+        .pe-item { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; padding: 0; background: none; border: 0; color: #f3e8ff; -webkit-tap-highlight-color: transparent; }
+        .pe-item .ev-orb { width: 50px; height: 50px; font-size: 1.6rem; border-width: 1.5px; animation: none; transition: transform 0.14s var(--spring); }
+        .pe-item:active .ev-orb { transform: scale(0.92); }
+        .pe-item.on .ev-orb { box-shadow: 0 0 18px rgba(var(--ev-rgb), 0.7), inset 0 0 14px rgba(0, 0, 0, 0.65); }
+        .pe-item.on::after { content: '🌙'; position: absolute; top: -4px; right: calc(50% - 32px); font-size: 0.85rem; filter: drop-shadow(0 0 4px rgba(255, 230, 150, 0.9)); }
+        .pe-name { max-width: 100%; overflow-wrap: anywhere; hyphens: auto; font-size: 0.66rem; font-weight: 800; line-height: 1.15; text-align: center; color: #e9dcff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .ev-tabs { flex-shrink: 0; position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 18px; background: rgba(0, 0, 0, 0.42); border: 1.5px solid rgba(255, 120, 108, 0.22); }
+        .ev-tabb { display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: 14px; border: 0; background: none; font-weight: 900; font-size: 0.86rem; color: #f1c9c2; transition: background 0.2s, color 0.2s; }
+        .ev-tabb b { font-size: 0.72rem; font-weight: 900; padding: 1px 6px; border-radius: 8px; background: rgba(255, 255, 255, 0.1); color: #ffe9e4; }
+        .ev-tabb.on { color: #fff; background: linear-gradient(180deg, rgba(255, 90, 78, 0.5), rgba(150, 20, 40, 0.55)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 14px rgba(255, 80, 64, 0.25); }
+        .ev-pane { display: flex; flex-direction: column; gap: 10px; }
+        .ev-pane.hidden, .ev-timer.hidden { display: none; }
+        .ev-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 6px 0 4px; }
+        .ev-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 12px 6px 10px; border-radius: 18px; color: #ffe9e4; background: radial-gradient(circle at 50% 22%, rgba(var(--ev-rgb), 0.22), rgba(16, 4, 7, 0.96) 70%); border: 1.5px solid rgba(var(--ev-rgb), 0.45); border-bottom-width: 4px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); transition: transform 0.16s var(--spring), border-color 0.2s, box-shadow 0.2s; -webkit-tap-highlight-color: transparent; }
+        .ev-card:active { transform: scale(0.95); }
+        .ev-card .ev-orb { width: 52px; height: 52px; font-size: 1.7rem; border-width: 1.5px; animation: none; }
+        .ev-card .ev-cn { max-width: 100%; font-size: 0.72rem; font-weight: 900; line-height: 1.15; text-align: center; overflow-wrap: anywhere; hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .ev-card .ev-cs { font-size: 0.6rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 205, 196, 0.5); }
+        .ev-card.sel { border-color: rgb(var(--ev-rgb)); box-shadow: 0 0 0 2px rgba(var(--ev-rgb), 0.55), 0 0 22px rgba(var(--ev-rgb), 0.45), 0 4px 10px rgba(0, 0, 0, 0.5); transform: translateY(-2px); }
+        .ev-card.sel .ev-cs { color: #fde68a; }
+        .ev-card.pop { animation: evCardPop 0.42s var(--spring); }
+        @keyframes evCardPop { 0% { transform: scale(0.9); } 60% { transform: scale(1.07) translateY(-2px); } 100% { transform: translateY(-2px); } }
+        .ev-card.fresh::before { content: var(--t-new, 'NIEUW'); position: absolute; left: 8px; top: -7px; padding: 1px 5px; border-radius: 6px; font-size: 0.5rem; font-weight: 900; letter-spacing: 0.06em; color: #422006; background: #fde047; }
+        .ev-card.lock { justify-content: center; min-height: 118px; border: 1.5px dashed rgba(255, 150, 140, 0.2); border-bottom-width: 1.5px; box-shadow: none; background: rgba(0, 0, 0, 0.35); color: rgba(255, 150, 140, 0.3); font-size: 1.4rem; font-weight: 900; }
+        .ev-ci { position: absolute; right: 5px; top: 5px; width: 24px; height: 24px; padding: 0; border-radius: 50%; display: grid; place-items: center; font-size: 0.72rem; font-weight: 900; font-style: italic; font-family: Georgia, serif; color: #ffe9e4; background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.22); }
+        .ev-ci::after { content: ''; position: absolute; inset: -8px; }
+        body.no-motion .ev-card.pop { animation: none; }
+        .pe-one { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px 12px; background: none; border: 0; border-top: 1px solid rgba(190, 160, 255, 0.18); color: #f3e8ff; text-align: left; -webkit-tap-highlight-color: transparent; }
+        .pe-one:active { background: rgba(255, 255, 255, 0.05); }
+        .pe-one .ev-orb { flex-shrink: 0; width: 46px; height: 46px; font-size: 1.5rem; border-width: 1.5px; animation: none; box-shadow: 0 0 16px rgba(var(--ev-rgb), 0.55), inset 0 0 14px rgba(0, 0, 0, 0.65); }
+        .pe-one .ev-name { font-size: 1rem; }
+        #ev-sheet { position: fixed; z-index: 60; }
         .pp-eve.hidden { display: none; }
         .pp-eve-list { gap: 8px; background: linear-gradient(170deg, rgba(58, 12, 22, 0.86), rgba(14, 4, 7, 0.92)); border-color: rgba(255, 120, 108, 0.32); }
         .pe-top { display: flex; align-items: baseline; justify-content: space-between; }
@@ -4248,6 +4292,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Uitdoen",
         "mk.equip": "Gebruiken",
         "close": "Sluiten",
+        "ev.found": "{a}/{b} gevonden",
+        "ev.hintMarket": "Elk item geeft een boost én een straf. In je collectie zet je er één tegelijk aan.",
+        "ev.hintColl": "Tik op een item om het aan of uit te zetten. Er kan er één tegelijk aan. Met i lees je wat het doet.",
+        "ev.on": "Aan",
+        "ev.off": "Uit",
+        "ev.info": "Uitleg",
+        "ev.toMarket": "Naar de avondmarkt",
+        "ev.tabMarket": "Avondmarkt",
+        "ev.tabColl": "Collectie",
+        "ev.price": "Kost {x} XP",
         "cl.btn": "📜 Wat is er nieuw?",
         "cl.title": "📜 Wat is er nieuw",
         "cl.note": "De lijst met veranderingen is in het Engels.",
@@ -4263,9 +4317,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.ok": "Oké!",
         "bk.title": "💾 Back-up",
         "bk.intro": "Bewaar alle profielen en hun voortgang in een bestand. Zo kun je verder spelen op een andere telefoon, of in de app uit de Play Store als je eerst in Chrome speelde.",
-        "bk.save": "💾 Bewaar back-up",
+        "bk.save": "💾 Bewaren",
         "bk.share": "📤 Delen",
-        "bk.load": "📂 Back-up terugzetten",
+        "bk.load": "📂 Terugzetten",
         "bk.saved": "Back-up bewaard als {file}. Je vindt hem bij Downloads.",
         "bk.shared": "Back-up gedeeld.",
         "bk.none": "Er is nog geen voortgang om te bewaren.",
@@ -4481,7 +4535,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.elk_item_geeft_een_boost_en_een_stra": "Elk item geeft een boost én een straf. Op je profiel zet je er één tegelijk aan.",
         "h.de_avondmarkt": "De avondmarkt",
         "h.hier_verkopen_schimmige_kooplieden_b": "Hier verkopen schimmige kooplieden bijzondere spullen. Elk item geeft je een boost, maar vraagt er ook iets voor terug.",
-        "h.elke_dag_liggen_er_3_nieuwe_items_ze": "Elke dag liggen er 3 nieuwe items. Ze zijn duur en blijven van jou. Zet ze op je profiel aan of uit, één tegelijk.",
+        "h.elke_dag_liggen_er_3_nieuwe_items_ze": "Elke dag liggen er 3 nieuwe items. Ze zijn duur en blijven van jou. Zet ze in je collectie aan of uit, één tegelijk.",
         "h.naar_binnen": "Naar binnen",
         "h.boosterkaarten": "Boosterkaarten",
         "h.overzicht_bekijken": "Overzicht bekijken",
@@ -4663,6 +4717,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Take off",
         "mk.equip": "Use",
         "close": "Close",
+        "ev.found": "{a}/{b} found",
+        "ev.hintMarket": "Every item gives a boost and a penalty. Turn on one at a time in your collection.",
+        "ev.hintColl": "Tap an item to turn it on or off. One can be on at a time. Tap i to read what it does.",
+        "ev.on": "On",
+        "ev.off": "Off",
+        "ev.info": "Details",
+        "ev.toMarket": "To the night market",
+        "ev.tabMarket": "Night market",
+        "ev.tabColl": "Collection",
+        "ev.price": "Costs {x} XP",
         "cl.btn": "📜 What's new?",
         "cl.title": "📜 What's new",
         "cl.note": "",
@@ -4678,9 +4742,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.ok": "OK!",
         "bk.title": "💾 Backup",
         "bk.intro": "Save all profiles and their progress to a file. That way you can keep playing on another phone, or in the Play Store app if you played in Chrome first.",
-        "bk.save": "💾 Save backup",
+        "bk.save": "💾 Save",
         "bk.share": "📤 Share",
-        "bk.load": "📂 Restore backup",
+        "bk.load": "📂 Restore",
         "bk.saved": "Backup saved as {file}. You can find it in Downloads.",
         "bk.shared": "Backup shared.",
         "bk.none": "There is no progress to save yet.",
@@ -4904,7 +4968,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.elk_item_geeft_een_boost_en_een_stra": "Every item gives a boost and a penalty. On your profile you can turn on one at a time.",
         "h.de_avondmarkt": "The night market",
         "h.hier_verkopen_schimmige_kooplieden_b": "Shadowy traders sell special things here. Every item gives you a boost, but asks for something in return.",
-        "h.elke_dag_liggen_er_3_nieuwe_items_ze": "Every day there are 3 new items. They are expensive and stay yours. Turn them on or off on your profile, one at a time.",
+        "h.elke_dag_liggen_er_3_nieuwe_items_ze": "Every day there are 3 new items. They are expensive and stay yours. Turn them on or off in your collection, one at a time.",
         "h.naar_binnen": "Step inside",
         "h.boosterkaarten": "Booster cards",
         "h.overzicht_bekijken": "View overview",
@@ -5410,6 +5474,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Ablegen",
         "mk.equip": "Benutzen",
         "close": "Schließen",
+        "ev.found": "{a}/{b} gefunden",
+        "ev.hintMarket": "Jedes Item gibt einen Boost und eine Strafe. In deiner Sammlung schaltest du immer nur eins ein.",
+        "ev.hintColl": "Tippe auf ein Item, um es ein- oder auszuschalten. Es kann immer nur eins an sein. Mit i liest du, was es macht.",
+        "ev.on": "An",
+        "ev.off": "Aus",
+        "ev.info": "Erklärung",
+        "ev.toMarket": "Zum Nachtmarkt",
+        "ev.tabMarket": "Nachtmarkt",
+        "ev.tabColl": "Sammlung",
+        "ev.price": "Kostet {x} XP",
         "cl.btn": "📜 Was ist neu?",
         "cl.title": "📜 Was ist neu",
         "cl.note": "Die Liste der Änderungen ist auf Englisch.",
@@ -5425,9 +5499,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.ok": "Okay!",
         "bk.title": "💾 Sicherung",
         "bk.intro": "Speichere alle Profile und ihren Fortschritt in einer Datei. So kannst du auf einem anderen Handy weiterspielen, oder in der App aus dem Play Store, wenn du vorher in Chrome gespielt hast.",
-        "bk.save": "💾 Sicherung speichern",
+        "bk.save": "💾 Speichern",
         "bk.share": "📤 Teilen",
-        "bk.load": "📂 Sicherung zurückholen",
+        "bk.load": "📂 Laden",
         "bk.saved": "Sicherung als {file} gespeichert. Du findest sie unter Downloads.",
         "bk.shared": "Sicherung geteilt.",
         "bk.none": "Es gibt noch keinen Fortschritt zum Speichern.",
@@ -5651,7 +5725,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.elk_item_geeft_een_boost_en_een_stra": "Jedes Item gibt einen Boost und eine Strafe. In deinem Profil schaltest du immer nur eins ein.",
         "h.de_avondmarkt": "Der Nachtmarkt",
         "h.hier_verkopen_schimmige_kooplieden_b": "Hier verkaufen geheimnisvolle Händler besondere Dinge. Jedes Item gibt dir einen Boost, verlangt aber auch etwas dafür.",
-        "h.elke_dag_liggen_er_3_nieuwe_items_ze": "Jeden Tag gibt es 3 neue Items. Sie sind teuer und bleiben deine. Schalte sie in deinem Profil ein oder aus, immer nur eins.",
+        "h.elke_dag_liggen_er_3_nieuwe_items_ze": "Jeden Tag gibt es 3 neue Items. Sie sind teuer und bleiben deine. Schalte sie in deiner Sammlung ein oder aus, immer nur eins.",
         "h.naar_binnen": "Hinein",
         "h.boosterkaarten": "Boosterkarten",
         "h.overzicht_bekijken": "Übersicht ansehen",
@@ -6552,9 +6626,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             <span class="st-label">Versie van de app</span>
                             <span id="st-ver" class="st-val-txt"></span>
                         </div>
-                        <div class="st-chips cl-btns">
-                            <button type="button" id="cl-open" class="st-chip" aria-haspopup="dialog"></button>
-                        </div>
+                        <button type="button" id="cl-open" class="st-row cl-row" aria-haspopup="dialog"><span id="cl-open-txt" class="st-label"></span><span class="cl-chev" aria-hidden="true">›</span></button>
                         <div class="st-row st-privacy">
                             <span class="st-label">🔒 Privacy</span>
                             <span class="st-sub">Deze app verzamelt geen gegevens. Namen, voortgang en instellingen blijven alleen op dit toestel. Er zijn geen advertenties, geen accounts en niets wordt naar internet gestuurd.</span>
@@ -6594,8 +6666,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         <button type="button" id="pp-evening" class="pp-evening">
                             <span class="pp-m-ico" aria-hidden="true">🌙</span>
                             <span class="pp-m-txt"><b>Naar de avondmarkt</b><small id="pp-ev-sub">Geheimzinnige waren</small></span>
+                            <span class="pp-ev-go" aria-hidden="true">›</span>
                         </button>
-                        <div id="pp-eve-list" class="st-card pp-eve-list hidden"></div>
+                        <div id="pp-eve-list" class="hidden"></div>
                     </div>
                     <div id="pp-prest" class="pp-prest hidden"></div>
                     <div class="st-card pp-menu">
@@ -6651,22 +6724,29 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     <h2 class="ev-title">Avondmarkt</h2>
                     <div id="ev-wallet" class="ev-wallet" title="XP die je kunt besteden"><span class="mk-coin" aria-hidden="true"></span><span id="ev-xp">0</span><small>XP</small></div>
                 </div>
+                <div id="ev-tabs" class="ev-tabs" role="tablist">
+                    <button type="button" class="ev-tabb on" role="tab" aria-selected="true" data-tab="market"><span aria-hidden="true">🌙</span><span id="ev-tab-m"></span></button>
+                    <button type="button" class="ev-tabb" role="tab" aria-selected="false" data-tab="coll"><span aria-hidden="true">✨</span><span id="ev-tab-c"></span><b id="ev-found">0/0</b></button>
+                </div>
                 <div id="ev-timer" class="ev-timer"><span aria-hidden="true">🌙</span><span>Nieuwe waren over</span><b id="ev-count">--:--:--</b></div>
                 <div class="ev-scroll" id="ev-scroll">
-                    <div class="ev-sec"><span>Vanavond te koop</span></div>
-                    <div id="ev-offers" class="ev-offers"></div>
-                    <div class="ev-sec"><span>Jouw verzameling</span><b id="ev-found">0/0</b></div>
-                    <div id="ev-grid" class="ev-grid"></div>
+                    <div id="ev-pane-market" class="ev-pane">
+                        <div class="ev-sec"><span>Vanavond te koop</span></div>
+                        <div id="ev-offers" class="ev-offers"></div>
+                    </div>
+                    <div id="ev-pane-coll" class="ev-pane hidden">
+                        <div class="ev-sec"><span>Jouw verzameling</span></div>
+                        <div id="ev-grid" class="ev-cards"></div>
+                    </div>
                 </div>
-                <div class="ev-hint">Elk item geeft een boost én een straf. Op je profiel zet je er één tegelijk aan.</div>
+                <div id="ev-hint" class="ev-hint"></div>
             </div>
-            <div id="ev-sheet" class="ev-sheet hidden"></div>
             <div id="ev-intro" class="ev-intro hidden">
                 <div class="ev-panel">
                     <div class="ev-orb" aria-hidden="true" style="--ev-rgb: 251, 191, 36">🌙</div>
                     <h3>De avondmarkt</h3>
                     <p>Hier verkopen schimmige kooplieden bijzondere spullen. Elk item geeft je een boost, maar vraagt er ook iets voor terug.</p>
-                    <p>Elke dag liggen er 3 nieuwe items. Ze zijn duur en blijven van jou. Zet ze op je profiel aan of uit, één tegelijk.</p>
+                    <p>Elke dag liggen er 3 nieuwe items. Ze zijn duur en blijven van jou. Zet ze in je collectie aan of uit, één tegelijk.</p>
                     <button type="button" id="ev-intro-go" class="ev-btn" style="--ev-rgb: 168, 120, 255">Naar binnen</button>
                 </div>
             </div>
@@ -7160,6 +7240,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         </div>
     </div>
 
+    <!-- Vergroting van een avondmarktitem (markt, collectie en profiel) -->
+    <div id="ev-sheet" class="ev-sheet hidden" role="dialog" aria-modal="true"></div>
+
     <!-- Changelog in de app (knop in de instellingen, "Over de app") -->
     <div id="cl-modal" class="bx-modal hidden" role="dialog" aria-modal="true" aria-labelledby="cl-h">
         <div class="bx-sheet cl-sheet">
@@ -7344,7 +7427,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             playBonusChest: 0.593, playStar: 0.969, playRecord: 0.523, playCountRoll: 0.418,
             playLevelUp: 0.467, playFireIgnite: 0.715, playFirework: 0.419, playWrong: 0.747,
             playChestAnticipation: 0.49, playBeamEscalate: 0.688, playVictoryScore: 0.272, playVictoryX: 0.62, playBonusWin: 0.62,
-            playEveEnter: 0.33, playEveBuy: 0.47, playEveGain: 1.0, playEveLoss: 1.0, playEveToggle: 0.7, playEveFresh: 0.6, playEveDeny: 1.75,
+            playEveEnter: 0.33, playEveBuy: 0.47, playEveGain: 1.0, playEveLoss: 1.0, playEveToggle: 0.7, playEveFresh: 0.6, playEveDeny: 1.75, playEveLook: 1.0,
             playGag: 1.0, playTitleGag: 1.0
         };
         // Hoe de muziek wegzakt tijdens een geluid: [seconden, diepte]
@@ -8002,6 +8085,26 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 } else {
                     this.bell(293.66, now, 0.8, 0.08);
                     this.tone(82.41, now, 0.4, 'sine', 0.09, 70);
+                }
+            }
+            // Item bekijken (vergroting): een vlaag wind en de muziek klinkt even gedempt en golvend, alsof door de avondmist
+            playEveLook() {
+                if (!this.ready()) return;
+                const c = this.ctx, now = c.currentTime;
+                this.sweep(now, 0.55, 380, 1150, 0.05);
+                this.sweep(now + 0.5, 0.7, 1150, 520, 0.035);
+                this.bell(587.33, now + 0.32, 1.1, 0.045, 0.3);
+                this.tone(73.42, now, 0.9, 'sine', 0.06, 69);
+                if (this.musicLP && this.engine && this.engine.playing) {
+                    try {
+                        const f = this.musicLP.frequency;
+                        f.cancelScheduledValues(now);
+                        f.setValueAtTime(Math.min(20000, Math.max(400, f.value)), now);
+                        f.exponentialRampToValueAtTime(650, now + 0.22);
+                        f.exponentialRampToValueAtTime(1600, now + 0.5);
+                        f.exponentialRampToValueAtTime(800, now + 0.8);
+                        f.exponentialRampToValueAtTime(20000, now + 1.7);
+                    } catch (e) {}
                 }
             }
             // Nieuwe waren: drie kille belletjes
@@ -14682,7 +14785,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     if (!mkSheetEl.classList.contains('hidden')) closeSheet(); else showScreen('profile');
                     history.pushState({ tafels: 1 }, '');
                 } else if (currentScreen === 'profile') {
-                    showScreen('start');
+                    if (!evEl.sheet.classList.contains('hidden')) evCloseSheet(); else showScreen('start');
                     history.pushState({ tafels: 1 }, '');
                 } else if (currentScreen === 'bonus') {
                     bnBack();
@@ -15532,7 +15635,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const EV_SLOW_SEC = 4;       // 'langzaam' = zo veel seconden of meer (kan per item in de csv met straf_drempel)
             const EV_BY_ID = {};
             EV_ITEMS.forEach((it) => { EV_BY_ID[it.id] = it; });
-            const evU = { sel: null, confirm: null, timer: 0, tick: 0, next: 0 };
+            const evU = { sel: null, from: 'market', tab: 'market', confirm: null, timer: 0, tick: 0, next: 0 };
             const evEl = {
                 scroll: document.getElementById('ev-scroll'),
                 offers: document.getElementById('ev-offers'),
@@ -15544,7 +15647,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 timer: document.getElementById('ev-timer'),
                 sheet: document.getElementById('ev-sheet'),
                 intro: document.getElementById('ev-intro'),
-                msg: document.getElementById('ev-msg')
+                msg: document.getElementById('ev-msg'),
+                tabs: document.getElementById('ev-tabs'),
+                hint: document.getElementById('ev-hint'),
+                paneM: document.getElementById('ev-pane-market'),
+                paneC: document.getElementById('ev-pane-coll')
             };
 
             // ----- opslag per profiel -----
@@ -15615,36 +15722,68 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 return `<div class="ev-offer r-${it.r}${own ? ' own' : ''}" data-id="${it.id}"><span class="ev-orb" aria-hidden="true">${it.icon}</span><div class="ev-info"><span class="ev-name">${it.name}</span><span class="ev-rar">${BX_RARITY[it.r].name}</span>${it.lore ? `<span class="ev-lore">${it.lore}</span>` : ''}${evFx(it)}</div><div class="ev-buy">${buy}</div></div>`;
             }
             function evTileHTML(it, d) {
-                if (!d.owned.includes(it.id)) return `<span class="ev-tile lock" aria-label="${_t('notFound')}">?</span>`;
+                if (!d.owned.includes(it.id)) return `<span class="ev-card lock" aria-label="${_t('notFound')}">?</span>`;
                 const on = d.on.includes(it.id);
                 const fresh = !d.seen[it.id];
-                return `<button type="button" class="ev-tile r-${it.r}${on ? ' on' : ''}${fresh ? ' fresh' : ''}" data-id="${it.id}" aria-label="${it.name}">${it.icon}</button>`;
+                return `<div class="ev-card r-${it.r}${on ? ' sel' : ''}${on && evU.pop === it.id ? ' pop' : ''}${fresh ? ' fresh' : ''}" data-id="${it.id}" role="switch" aria-checked="${on}" aria-label="${it.name}" tabindex="0"><span class="ev-orb" aria-hidden="true">${it.icon}</span><span class="ev-cn">${it.name}</span><span class="ev-cs">${on ? '🌙 ' + _t('ev.on') : _t('ev.off')}</span><button type="button" class="ev-ci" data-info="${it.id}" aria-label="${_t('ev.info')}">i</button></div>`;
             }
             function evRender(anim) {
                 const d = evLoad();
                 const wallet = walletFor(state.profileId);
                 evEl.xp.textContent = fmtXP(wallet);
                 evEl.offers.innerHTML = d.offers.map((id) => evOfferHTML(EV_BY_ID[id], d, wallet)).join('');
-                evEl.grid.innerHTML = EV_ITEMS.map((it) => evTileHTML(it, d)).join('');
+                evEl.grid.innerHTML = EV_ITEMS.filter((it) => d.owned.includes(it.id)).concat(EV_ITEMS.filter((it) => !d.owned.includes(it.id))).map((it) => evTileHTML(it, d)).join('');   // eerst wat je hebt
                 evEl.found.textContent = `${d.owned.length}/${EV_ITEMS.length}`;
                 if (anim) flashEl(evEl.offers, 'in', 1000);
             }
+            // Twee tabbladen: de markt (aanbod van vandaag) en je collectie (alles wat je hebt; hier zet je items aan of uit)
+            function evSetTab(tab) {
+                evU.tab = tab === 'coll' ? 'coll' : 'market';
+                const coll = evU.tab === 'coll';
+                evEl.tabs.querySelectorAll('.ev-tabb').forEach((b) => { const on = b.dataset.tab === evU.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
+                evEl.paneM.classList.toggle('hidden', coll);
+                evEl.paneC.classList.toggle('hidden', !coll);
+                evEl.timer.classList.toggle('hidden', coll);
+                evEl.hint.textContent = _t(coll ? 'ev.hintColl' : 'ev.hintMarket');
+                evEl.scroll.scrollTop = 0;
+            }
+            document.getElementById('ev-tab-m').textContent = _t('ev.tabMarket');
+            document.getElementById('ev-tab-c').textContent = _t('ev.tabColl');
             function evCloseSheet() {
                 evEl.sheet.classList.add('hidden');
                 evEl.sheet.innerHTML = '';
                 evU.sel = null;
             }
-            function evOpenSheet(id, still) {
+            // Vergroting van een item. from: 'market' (aanbod, kopen), 'coll' (aan/uit) of 'profile' (alleen bekijken).
+            // still = opnieuw tekenen zonder animatie en geluid (na een tik op een knop in de vergroting).
+            function evOpenSheet(id, still, from) {
                 const it = EV_BY_ID[id];
                 const d = evLoad();
-                if (!it || !d.owned.includes(id)) return;
-                if (!d.seen[id]) { d.seen[id] = 1; evSave(d); evRender(false); }
+                if (!it) return;
+                const own = d.owned.includes(id);
+                if (!own && !d.offers.includes(id)) return;
+                if (from) evU.from = from;
+                if (own && !d.seen[id]) { d.seen[id] = 1; evSave(d); if (currentScreen === 'evening') evRender(false); else evRenderProfile(); }
                 evU.sel = id;
-                const on = d.on.includes(id);
-                const full = !on && d.on.length >= EV_MAX_ON;
+                const on = own && d.on.includes(id);
+                let foot;
+                if (!own) {
+                    const wallet = walletFor(state.profileId);
+                    const short = it.price - wallet;
+                    const st = `<span class="ev-state">${_t('ev.price', { x: fmtXP(it.price) })}</span>`;
+                    if (short > 0) foot = `${st}<button type="button" class="ev-btn ghost" disabled>${_t('ev.need', { x: fmtXP(short) })}</button>`;
+                    else if (evU.confirm === id) foot = `${st}<button type="button" class="ev-btn confirm" data-do="buy">${_t('ev.sure')}</button>`;
+                    else foot = `${st}<button type="button" class="ev-btn" data-do="buy">${_t('ev.buy')}</button>`;
+                } else if (evU.from === 'profile') {
+                    foot = `<span class="ev-state${on ? ' on' : ''}">${on ? '🌙 ' + _t('ev.isOn') : _t('ev.isOff')}</span><button type="button" class="ev-btn" data-do="go">${_t('ev.toMarket')}</button>`;
+                } else {
+                    const full = false;   // aanzetten wisselt het item dat aan staat
+                    foot = `<span class="ev-state${on ? ' on' : ''}">${on ? '🌙 ' + _t('ev.isOn') : (full ? _t('ev.full', { n: EV_MAX_ON }) : _t('ev.isOff'))}</span><button type="button" class="ev-btn${full ? ' ghost' : (on ? ' off' : '')}" data-do="toggle">${on ? _t('ev.turnOff') : _t('ev.turnOn')}</button>`;
+                }
                 evEl.sheet.setAttribute('aria-label', it.name);
-                evEl.sheet.innerHTML = `<div class="ev-panel r-${it.r}${still ? ' still' : ''}"><button type="button" class="ev-x" data-do="close" aria-label="${_t('close')}">✕</button><span class="ev-orb" aria-hidden="true">${it.icon}</span><span class="ev-name">${it.name}</span><span class="ev-rar">${BX_RARITY[it.r].name} · ${_t('ev.market')}</span>${it.lore ? `<span class="ev-lore">${it.lore}</span>` : ''}${evFx(it)}<span class="ev-state${on ? ' on' : ''}">${on ? '🌙 ' + _t('ev.isOn') : (full ? _t('ev.full', { n: EV_MAX_ON }) : _t('ev.isOff'))}</span><button type="button" class="ev-btn${full ? ' ghost' : (on ? ' off' : '')}" data-do="toggle">${on ? _t('ev.turnOff') : _t('ev.turnOn')}</button></div>`;
+                evEl.sheet.innerHTML = `<div class="ev-panel r-${it.r}${still ? ' still' : ''}"><button type="button" class="ev-x" data-do="close" aria-label="${_t('close')}">✕</button><span class="ev-orb" aria-hidden="true">${it.icon}</span><span class="ev-name">${it.name}</span><span class="ev-rar">${BX_RARITY[it.r].name} · ${_t('ev.market')}</span>${it.lore ? `<span class="ev-lore">${it.lore}</span>` : ''}${evFx(it)}${foot}</div>`;
                 evEl.sheet.classList.remove('hidden');
+                if (!still) audio.playEveLook();
             }
 
             // ----- kopen en aan/uitzetten -----
@@ -15667,17 +15806,19 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const it = EV_BY_ID[id];
                 const d = evFresh();
                 if (!it || d.owned.includes(id) || !d.offers.includes(id)) return;
-                if (walletFor(state.profileId) < it.price) { audio.playEveDeny(); evRender(false); return; }
+                if (walletFor(state.profileId) < it.price) { audio.playEveDeny(); evRender(false); if (evU.sel === id) evOpenSheet(id, true); return; }
                 if (evU.confirm !== id) {
                     evU.confirm = id;
                     audio.playTap();
                     clearTimeout(evU.timer);
-                    evU.timer = setTimeout(() => { evU.confirm = null; if (currentScreen === 'evening') evRender(false); }, 4000);
+                    evU.timer = setTimeout(() => { evU.confirm = null; if (currentScreen === 'evening') { evRender(false); if (evU.sel === id) evOpenSheet(id, true); } }, 4000);
                     evRender(false);
+                    if (evU.sel === id) evOpenSheet(id, true);
                     return;
                 }
                 clearTimeout(evU.timer);
                 evU.confirm = null;
+                if (evU.sel) evCloseSheet();
                 const cos = loadCos(state.profileId);
                 cos.spent += it.price;
                 saveCos(state.profileId, cos);
@@ -15705,10 +15846,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (act === 'close') { evCloseSheet(); return; }
                 if (act === 'toggle' && evU.sel) {
                     const id = evU.sel;
+                    const d = evLoad();
+                    if (!d.on.includes(id) && d.on.length >= EV_MAX_ON) { d.on = []; evSave(d); }   // wisselen, net als in de collectie
                     evToggle(id);
                     evOpenSheet(id, true);
                     evRender(false);
                 }
+                if (act === 'buy' && evU.sel) evBuy(evU.sel);
+                if (act === 'go') { audio.playTap(); evCloseSheet(); openEvening('coll'); }
             }
 
             // ----- het scherm zelf -----
@@ -15730,7 +15875,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 evCloseSheet();
                 evEl.intro.classList.add('hidden');
             }
-            function openEvening() {
+            function openEvening(tab) {
                 if (!state.profileId || !evLvlOk()) return;
                 const d = evFresh();
                 const first = !d.intro;
@@ -15740,7 +15885,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 evU.confirm = null;
                 evCloseSheet();
                 evRender(true);
-                evEl.scroll.scrollTop = 0;
+                evSetTab(tab === 'coll' ? 'coll' : 'market');
                 evEl.intro.classList.toggle('hidden', !first);
                 showScreen('evening');
                 evStartTick();
@@ -15754,25 +15899,42 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!open) return;
                 const d = evLoad();
                 document.getElementById('pp-evening').classList.toggle('is-new', !d.entered);
-                document.getElementById('pp-ev-sub').textContent = d.owned.length ? _t('ev.sub', { a: d.owned.length, b: EV_ITEMS.length, c: d.on.length, d: EV_MAX_ON }) : _t('ev.mystery');
+                document.getElementById('pp-ev-sub').textContent = d.owned.length ? _t('ev.found', { a: d.owned.length, b: EV_ITEMS.length }) : _t('ev.mystery');
+                // Op het profiel alleen het item dat aan staat: plaatje en naam; tik voor de vergroting. Aanzetten gaat in de collectie.
                 const list = document.getElementById('pp-eve-list');
-                list.classList.toggle('hidden', !d.owned.length);
-                list.innerHTML = `<div class="pe-top"><b>${_t('ev.yours')}</b><span class="pe-count" id="pe-count">${_t('ev.onCount', { a: d.on.length, b: EV_MAX_ON })}</span></div>`
-                    + EV_ITEMS.filter((it) => d.owned.includes(it.id)).map((it) => {
-                        const on = d.on.includes(it.id);
-                        return `<div class="pe-row r-${it.r}${on ? ' on' : ''}"><span class="ev-orb" aria-hidden="true">${it.icon}</span><div class="ev-info"><span class="ev-name">${it.name}</span>${evFx(it)}</div><button type="button" class="ev-sw" role="switch" aria-checked="${on}" aria-label="${it.name}" data-do="sw" data-id="${it.id}"></button></div>`;
-                    }).join('');
+                const act = d.on.map((id) => EV_BY_ID[id]).filter(Boolean);
+                list.classList.toggle('hidden', !act.length);
+                list.innerHTML = act.map((it) => `<button type="button" class="pe-one r-${it.r}" data-id="${it.id}"><span class="ev-orb" aria-hidden="true">${it.icon}</span><span class="ev-name">${it.name}</span></button>`).join('');
             }
             document.getElementById('pp-evening').addEventListener('click', () => openEvening());
             document.getElementById('pp-eve-list').addEventListener('click', (e) => {
-                const b = e.target.closest('[data-do="sw"]');
-                if (!b) return;
-                if (evToggle(b.dataset.id) === null) { const c = document.getElementById('pe-count'); if (c) flashEl(c, 'shake', 450); } else evRenderProfile();
+                const b = e.target.closest('.pe-one');
+                if (b) evOpenSheet(b.dataset.id, false, 'profile');
+            });
+            evEl.tabs.addEventListener('click', (e) => {
+                const b = e.target.closest('.ev-tabb');
+                if (!b || b.dataset.tab === evU.tab) return;
+                audio.playTap();
+                evSetTab(b.dataset.tab);
             });
             document.getElementById('ev-back').addEventListener('click', () => { audio.playTap(); showScreen('profile'); });
             document.getElementById('ev-intro-go').addEventListener('click', () => { audio.playTap(); evEl.intro.classList.add('hidden'); });
             evEl.offers.addEventListener('click', (e) => { const b = e.target.closest('[data-do="buy"]'); if (b) evBuy(b.dataset.id); });
-            evEl.grid.addEventListener('click', (e) => { const b = e.target.closest('button[data-id]'); if (!b) return; audio.playTap(); evOpenSheet(b.dataset.id); });
+            // Collectie: tik op een item = aan/uit (zoals een kaart kiezen voor een ronde); er kan er één aan, een ander kiezen wisselt.
+            // Het i-knopje opent de vergroting met de uitleg.
+            evEl.grid.addEventListener('click', (e) => {
+                const info = e.target.closest('[data-info]');
+                if (info) { e.stopPropagation(); evOpenSheet(info.dataset.info, false, 'coll'); return; }
+                const b = e.target.closest('.ev-card[data-id]');
+                if (!b) return;
+                const id = b.dataset.id, d = evLoad();
+                if (!d.seen[id]) { d.seen[id] = 1; evSave(d); }
+                if (!d.on.includes(id) && d.on.length >= EV_MAX_ON) { d.on = []; evSave(d); }
+                const on = evToggle(id);
+                evU.pop = on ? id : '';
+                evRender(false);
+                evU.pop = '';
+            });
             evEl.sheet.addEventListener('click', (e) => {
                 const b = e.target.closest('[data-do]');
                 if (b) { evDo(b.dataset.do); return; }
@@ -17973,7 +18135,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '67.1';
+            const APP_VERSION = '68.4';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
@@ -17983,17 +18145,27 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const el = document.getElementById('cl-modal'), body = document.getElementById('cl-body');
                 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
                 const inline = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+                // Per versie: "- **vNN**" met ingesprongen "  - wijziging" eronder → versiekop met een lijstje.
                 function render(md) {
-                    let html = '', list = false;
-                    const close = () => { if (list) { html += '</ul>'; list = false; } };
+                    let html = '', sub = false;
+                    const closeSub = () => { if (sub) { html += '</ul>'; sub = false; } };
                     md.replace(/\r/g, '').split('\n').forEach((ln) => {
                         const line = ln.trim();
-                        if (!line || /^# /.test(line)) return;
-                        if (/^#{2,} /.test(line)) return;   // datumkoppen tonen we niet: één doorlopende lijst
-                        if (/^[-*] /.test(line)) { if (!list) { html += '<ul>'; list = true; } html += `<li>${inline(line.slice(2))}</li>`; return; }
-                        close(); html += `<p>${inline(line)}</p>`;
+                        if (!line || /^#+ /.test(line)) return;   // titel en datumkoppen tonen we niet
+                        if (/^[-*] /.test(line) && /^\s{2,}/.test(ln)) {
+                            if (!sub) { html += '<ul>'; sub = true; }
+                            html += `<li>${inline(line.slice(2))}</li>`;
+                            return;
+                        }
+                        closeSub();
+                        if (/^[-*] /.test(line)) {
+                            const m = /^\*\*(.+?)\*\*\s*(?:[–-]\s*)?(.*)$/.exec(line.slice(2));
+                            html += m ? `<h4>${esc(m[1].replace(/^v(\d+)$/, 'v1.$1'))}</h4>${m[2] ? `<p>${inline(m[2])}</p>` : ''}` : `<p>${inline(line.slice(2))}</p>`;
+                            return;
+                        }
+                        html += `<p class="cl-intro">${inline(line)}</p>`;
                     });
-                    close();
+                    closeSub();
                     return html;
                 }
                 let loaded = false;
@@ -18009,7 +18181,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         .catch(() => { body.innerHTML = `<p>${esc(_t('cl.fail'))}</p>`; });
                 }
                 const btn = document.getElementById('cl-open');
-                btn.textContent = _t('cl.btn');
+                document.getElementById('cl-open-txt').textContent = _t('cl.btn');
                 btn.addEventListener('click', () => { audio.playTap(); open(); });
                 document.getElementById('cl-close').addEventListener('click', () => { audio.playTap(); el.classList.add('hidden'); });
                 el.addEventListener('click', (e) => { if (e.target === el) el.classList.add('hidden'); });
