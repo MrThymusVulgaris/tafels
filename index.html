@@ -11012,16 +11012,30 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
                 this.resize();
                 window.addEventListener('resize', () => this.resize());
+                // Na de achtergrond kan de telefoon het canvas opnieuw opbouwen: dan maat en schaal opnieuw zetten
+                canvas.addEventListener('contextrestored', () => this.resize());
+                document.addEventListener('visibilitychange', () => { if (!document.hidden) this.clean = false; });
                 requestAnimationFrame((t) => this.loop(t));
             }
 
             resize() {
                 const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+                this.dpr = dpr;
                 this.width = window.innerWidth;
                 this.height = window.innerHeight;
                 this.canvas.width = Math.floor(this.width * dpr);
                 this.canvas.height = Math.floor(this.height * dpr);
                 this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                this.clean = false;
+            }
+
+            // Het hele canvas wissen in echte beeldpunten (zonder schaal). Sommige telefoons (o.a. Samsung) wisten
+            // anders maar een deel van het beeld, waardoor vallende munten sporen achterlieten.
+            wipe() {
+                const ctx = this.ctx;
+                ctx.setTransform(1, 0, 0, 1, 0, 0);
+                ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
             }
 
             // Aantal deeltjes, aangepast aan wat de telefoon aankan
@@ -11312,7 +11326,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const ctx = this.ctx;
                 if (!busy) {
                     // Niets te tekenen: één keer wissen en daarna het canvas met rust laten
-                    if (!this.clean) { ctx.clearRect(0, 0, this.width, this.height); this.clean = true; }
+                    if (!this.clean) { this.wipe(); this.clean = true; }
                     requestAnimationFrame((t) => this.loop(t));
                     return;
                 }
@@ -11324,7 +11338,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     if (this.ft > 26) this.q = Math.max(0.5, this.q - 0.1);
                     else if (this.ft < 19) this.q = Math.min(1, this.q + 0.05);
                 }
-                ctx.clearRect(0, 0, this.width, this.height);
+                this.wipe();
 
                 // 1. Schokgolven
                 for (let i = this.shockwaves.length - 1; i >= 0; i--) {
@@ -17590,7 +17604,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '61.3';
+            const APP_VERSION = '62.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
