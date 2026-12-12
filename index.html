@@ -2244,7 +2244,7 @@
         .mk-head { flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
         .mk-back { white-space: nowrap; height: 36px; padding: 0 12px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; color: #fff1e0; background: rgba(255, 255, 255, 0.12); border: 1.5px solid rgba(255, 255, 255, 0.28); transition: transform 0.15s var(--spring); }
         .mk-back:active { transform: scale(0.93); }
-        .mk-title { flex: 1; text-align: center; font-size: 1.12rem; font-weight: 900; letter-spacing: 0.01em; color: #fff; background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.95) 50%, rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #fffbeb 0%, #fde047 50%, #f59e0b 100%); background-size: 260% 100%, 100% 100%; background-position: 150% 0, 0 0; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; filter: drop-shadow(0 2px 6px rgba(40, 10, 50, 0.55)); animation: bxShine 4.6s linear 1s infinite; }
+        .mk-title { flex: 1; text-align: center; font-size: 1.12rem; font-weight: 900; letter-spacing: 0.01em; color: #fff; background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.95) 50%, rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #fffbeb 0%, #fde047 50%, #f59e0b 100%); background-size: 260% 100%, 100% 100%; background-position: 150% 0, 0 0; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; filter: drop-shadow(0 2px 6px rgba(40, 10, 50, 0.55)); animation: bxShineW 4.6s linear 1s infinite; }
         .mk-wallet { min-width: 36px; height: 36px; padding: 0 12px 0 9px; border-radius: 999px; display: flex; align-items: center; gap: 6px; font-weight: 900; font-size: 0.9rem; color: #ffe2a8; background: rgba(20, 10, 45, 0.55); border: 1.5px solid rgba(255, 216, 155, 0.5); white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 14px rgba(251, 191, 36, 0.14); }
         .mk-wallet small { font-size: 0.62rem; font-weight: 900; color: #e7c98f; margin-left: -2px; }
         .mk-wallet.spend { animation: mkSpend 0.8s var(--spring); }
@@ -2560,7 +2560,7 @@
         .ev-head { flex-shrink: 0; position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; }
         .ev-back { white-space: nowrap; height: 36px; padding: 0 12px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; color: #ffe9e4; background: rgba(255, 90, 78, 0.1); border: 1.5px solid rgba(255, 130, 118, 0.3); transition: transform 0.15s var(--spring); }
         .ev-back:active { transform: scale(0.93); }
-        .ev-title { flex: 1; min-width: 0; overflow: hidden; text-align: center; font-size: 1.12rem; font-weight: 900; letter-spacing: 0.01em; white-space: nowrap; color: transparent; background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #fff1e8 0%, #ff9a86 45%, #ef3b4a 100%); background-size: 260% 100%, 100% 100%; background-position: 150% 0, 0 0; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 10px rgba(255, 60, 50, 0.3)); animation: bxShine 4.6s linear 1s infinite; }
+        .ev-title { flex: 1; min-width: 0; overflow: hidden; text-align: center; font-size: 1.12rem; font-weight: 900; letter-spacing: 0.01em; white-space: nowrap; color: transparent; background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #fff1e8 0%, #ff9a86 45%, #ef3b4a 100%); background-size: 260% 100%, 100% 100%; background-position: 150% 0, 0 0; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 10px rgba(255, 60, 50, 0.3)); animation: bxShineW 4.6s linear 1s infinite; }
         .ev-wallet { min-width: 36px; height: 36px; padding: 0 12px 0 9px; border-radius: 999px; display: flex; align-items: center; gap: 6px; font-weight: 900; font-size: 0.9rem; color: #ffe2a8; white-space: nowrap; background: rgba(22, 6, 9, 0.72); border: 1.5px solid rgba(255, 216, 155, 0.45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 14px rgba(251, 191, 36, 0.12); }
         .ev-wallet small { font-size: 0.62rem; font-weight: 900; color: #e7c98f; margin-left: -2px; }
         .ev-wallet.spend { animation: mkSpend 0.8s var(--spring); }
@@ -3051,6 +3051,9 @@ body.no-motion .input-zone-bg { animation: none !important; }
         body.no-motion .bx-new, body.no-motion .bx-new::after, body.no-motion .bxo-big::before, body.no-motion .bxo-big::after, body.no-motion .bxv-card::before { animation: none !important; }
         body.no-motion .bxo-front .bx-new, body.no-motion .bx-card.big .bx-new { opacity: 1; transform: translateX(-50%) rotate(-4deg); }
         @keyframes bxShine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+        /* bxShine voor brede titels: zelfde snelheid en tijden, maar stil zolang de glans helemaal naast de titel staat
+           (titel minstens 2x zo breed als hoog), zodat er dan niets opnieuw getekend hoeft te worden */
+        @keyframes bxShineW { 0%, 19.5% { background-position: 101.25% 0; } 61%, 100% { background-position: -2.5% 0; } }
         .bx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
         .bx-scroll { overflow-y: auto; min-height: 0; flex: 1; padding: 4px 2px; overscroll-behavior: contain; align-content: start; grid-auto-rows: max-content; }
         .bx-scroll .bx-card { flex-shrink: 0; }
@@ -3353,7 +3356,10 @@ body.no-motion .bxo-rays { animation: none !important; }
         .progress-fill::after,
 .hp-fill::after,
 .pp-fill::after,
-#xp-bar-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%) 150% 0 / 260% 100% no-repeat; animation: bxShine 2.8s linear infinite; pointer-events: none; }
+#xp-bar-fill::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 260%; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%); transform: translateX(-92.3077%); animation: barShine 2.8s linear infinite; pointer-events: none; }
+        /* Zelfde glans als bxShine (achtergrond 260% breed, positie 150% -> -100%), maar als verschuiving van een 260% brede laag:
+           die beweegt de grafische chip zonder dat de telefoon elk beeld opnieuw hoeft te tekenen */
+        @keyframes barShine { from { transform: translateX(-92.3077%); } to { transform: translateX(61.5385%); } }
 
         /* speelscherm: som en antwoorden veren binnen, goed en fout krijgen elk hun eigen reactie */
         .question-math.q-in { animation: qMath 0.45s var(--spring); }
@@ -8957,6 +8963,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const steps = (t - e.nextTime) / sd + e.step;
                 return (((steps % 16) + 16) % 16) / 16;
             }
+            // Lengte van één maat van het menunummer in ms (bij menuBarPhase)
+            menuBarMs() { const e = this.engine; return e && e.bpm ? 240000 / e.bpm : 0; }
 
             // Nummerwissel: het oude nummer sluit af op een tel (laatste 0,3 s uitfaden), daarna begint het nieuwe nummer
             // schoon op diezelfde tel. De twee nummers klinken dus nooit tegelijk (anders botsen tempo en toonsoort).
@@ -10283,6 +10291,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
         };
 
+        // Muziek wordt MUSIC_AHEAD s vooruit klaargezet en elke MUSIC_TICK_MS ms bijgevuld. Hoe verder vooruit, hoe langer de
+        // telefoon mag vastlopen zonder dat de muziek hapert (vroeger 0,2 s / 30 ms)
+        const MUSIC_AHEAD = 0.4;
+        const MUSIC_TICK_MS = 50;
         class MusicEngine {
             constructor(audio) {
                 this.audio = audio;
@@ -10291,6 +10303,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.timer = null;
                 this.step = 0;
                 this.nextTime = 0;
+                this.srcs = [];
                 this.intensity = 0;
                 this.streak = 0;
                 this.track = MUSIC_TRACKS.arcade;
@@ -10351,8 +10364,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             // --- hulpfuncties ---
+            // Elke klank onthouden met zijn starttijd: bij stoppen kunnen klanken die al klaarstonden, maar die vroeger
+            // (met 0,2 s vooruitplannen) nog niet gepland zouden zijn, weer worden geschrapt
+            reg(node) {
+                const st = node.start;
+                node.start = (t, ...r) => { this.srcs.push([t || 0, node]); return st.call(node, t, ...r); };
+                return node;
+            }
             noiseSrc(t, dur) {
-                const src = this.ctx.createBufferSource();
+                const src = this.reg(this.ctx.createBufferSource());
                 src.buffer = this.audio.noiseBuf;
                 const off = Math.random() * Math.max(0, this.audio.noiseBuf.duration - dur - 0.05);
                 src.start(t, off);
@@ -10369,7 +10389,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             osc(type, freq, t, dur, detune = 0) {
-                const o = this.ctx.createOscillator();
+                const o = this.reg(this.ctx.createOscillator());
                 o.type = type;
                 o.frequency.setValueAtTime(freq, t);
                 o.detune.value = detune;
@@ -10381,7 +10401,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // --- drums ---
             kick(t, vel = 1) {
                 const c = this.ctx;
-                const o = c.createOscillator();
+                const o = this.reg(c.createOscillator());
                 const g = c.createGain();
                 o.type = 'sine';
                 o.frequency.setValueAtTime(190, t);
@@ -10424,7 +10444,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 n.connect(bp);
                 bp.connect(g);
                 g.connect(this.drumBus);
-                const o = c.createOscillator();
+                const o = this.reg(c.createOscillator());
                 const og = c.createGain();
                 o.type = 'triangle';
                 o.frequency.setValueAtTime(230, t);
@@ -10460,7 +10480,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             tom(t, vel = 1, p = 1) {
                 const c = this.ctx;
                 const f0 = [210, 150, 105][p] || 150;
-                const o = c.createOscillator();
+                const o = this.reg(c.createOscillator());
                 const g = c.createGain();
                 o.type = 'sine';
                 o.frequency.setValueAtTime(f0 * 1.7, t);
@@ -10486,7 +10506,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             rim(t, vel = 1) {
                 const c = this.ctx;
-                const o = c.createOscillator();
+                const o = this.reg(c.createOscillator());
                 const g = c.createGain();
                 o.type = 'triangle';
                 o.frequency.setValueAtTime(520, t);
@@ -10903,7 +10923,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // Verre hartslag: twee zachte doffe stoten (lub-dub), met een tikje erbij zodat het ook op een telefoon te horen is
             heart(t, vel = 1) {
                 const c = this.ctx;
-                const o = c.createOscillator();
+                const o = this.reg(c.createOscillator());
                 const g = c.createGain();
                 o.type = 'sine';
                 o.frequency.setValueAtTime(175, t);
@@ -10931,7 +10951,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // Wind: ruis door een draaiend filter, zwelt een hele maat aan en valt op de volgende eerste tel weg
             wind(t, dur, level = 1) {
                 const c = this.ctx;
-                const src = c.createBufferSource();
+                const src = this.reg(c.createBufferSource());
                 src.buffer = this.audio.noiseBuf;
                 src.loop = true;
                 src.start(t, Math.random() * 1.5);
@@ -10981,7 +11001,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!this.playing) return;
                 const c = this.ctx;
                 const t = c.currentTime + 0.02;
-                const o = c.createOscillator();
+                const o = this.reg(c.createOscillator());
                 const g = c.createGain();
                 o.type = 'sine';
                 o.frequency.setValueAtTime(90, t);
@@ -11044,22 +11064,32 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.pump.gain.cancelScheduledValues(this.ctx.currentTime);
                 this.pump.gain.setValueAtTime(1, this.ctx.currentTime);
                 this.setIntensity(this.streak);
-                this.timer = setInterval(() => this.tick(), 30);
+                this.timer = setInterval(() => this.tick(), MUSIC_TICK_MS);
             }
 
-            stop() {
+            // cut = false: het nummer stopt zelf op de afgesproken overgangsmaat (alles wat al klaarstaat hoort erbij)
+            stop(cut = true) {
                 if (!this.playing) return;
                 this.playing = false;
                 clearInterval(this.timer);
                 this.timer = null;
+                if (cut) {
+                    // Zelfde staart als vroeger: alleen wat binnen 0,2 s na nu begint, klinkt nog (onder de uitfade)
+                    const lim = this.ctx.currentTime + 0.2;
+                    for (const [t, n] of this.srcs) if (t > lim) { try { n.stop(0); } catch (e) {} }
+                }
+                this.srcs = [];
             }
 
             tick() {
                 if (!this.playing) return;
                 let guard = 0;
-                while (this.nextTime < this.ctx.currentTime + 0.2 && guard++ < 12) {
+                const now = this.ctx.currentTime;
+                // Klanken die al begonnen zijn, hoeven niet meer onthouden te worden
+                if (this.srcs.length > 64) this.srcs = this.srcs.filter((e) => e[0] > now);
+                while (this.nextTime < now + MUSIC_AHEAD && guard++ < 12) {
                     // Bij een overgang speelt het oude nummer door tot de afgesproken maat en stopt dan zelf
-                    if (this.endAt && this.nextTime >= this.endAt) { this.stop(); return; }
+                    if (this.endAt && this.nextTime >= this.endAt) { this.stop(false); return; }
                     const sd = 60 / this.bpm / 4;
                     const s = this.step % 16;
                     const swingDelay = (s % 2 === 1) ? this.track.swing * sd : 0;
@@ -11160,11 +11190,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.floatingTexts = [];
                 this.shockwaves = [];
                 this.ribbons = [];
-                this.fireEmitterEl = null;
-                this.sparkRainActive = false;
+                this._fire = null;
+                this._rain = false;
                 this.particlesOn = true;
-                this.frozen = false;
-                this.lastFrame = performance.now();
+                this._frozen = false;
+                this.lastFrame = -1;
+                this.raf = 0;
                 // Zuinig met tekenen: een leeg canvas wordt maar één keer gewist (daarna hoeft de telefoon niets te doen),
                 // en haalt de telefoon het tempo niet, dan komen er tijdelijk wat minder deeltjes (q = 0,5 .. 1)
                 this.clean = false;
@@ -11177,9 +11208,23 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 window.addEventListener('resize', () => this.resize());
                 // Na de achtergrond kan de telefoon het canvas opnieuw opbouwen: dan maat en schaal opnieuw zetten
                 canvas.addEventListener('contextrestored', () => this.resize());
-                document.addEventListener('visibilitychange', () => { if (!document.hidden) this.clean = false; });
-                requestAnimationFrame((t) => this.loop(t));
+                document.addEventListener('visibilitychange', () => { if (!document.hidden) { this.clean = false; this.wake(); } });
+                this.wake();
             }
+
+            // De tekenlus slaapt als er niets te tekenen valt (geen beeldjes meer per seconde op een stilstaand scherm);
+            // alles wat iets toevoegt of een bron aanzet, maakt hem weer wakker
+            wake() {
+                if (this.raf) return;
+                this.lastFrame = -1;
+                this.raf = requestAnimationFrame((t) => this.loop(t));
+            }
+            get fireEmitterEl() { return this._fire; }
+            set fireEmitterEl(v) { this._fire = v; if (v) this.wake(); }
+            get sparkRainActive() { return this._rain; }
+            set sparkRainActive(v) { this._rain = v; if (v) this.wake(); }
+            get frozen() { return this._frozen; }
+            set frozen(v) { this._frozen = v; if (!v) this.wake(); }
 
             resize() {
                 const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
@@ -11190,6 +11235,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.canvas.height = Math.floor(this.height * dpr);
                 this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 this.clean = false;
+                this.wake();
             }
 
             // Het hele canvas wissen in echte beeldpunten (zonder schaal). Sommige telefoons (o.a. Samsung) wisten
@@ -11214,6 +11260,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             spawnShockwave(x, y, color = '#38bdf8', maxRadius = 110) {
+                this.wake();
                 if (!this.particlesOn) return;
                 this.shockwaves.push({
                     x, y,
@@ -11225,6 +11272,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             spawnFloatingText(x, y, text, color = '#fde047', scale = 1) {
+                this.wake();
                 const halfW = Math.min(this.width / 2 - 8, text.length * 5.2 * scale + 14);
                 x = Math.max(halfW + 8, Math.min(this.width - halfW - 8, x));
                 for (let k = 0; k < 4; k++) {
@@ -11248,6 +11296,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
              * Magnetische XP-edelstenen die eerst uitspatten en daarna in de XP-balk vliegen
              */
             spawnMagneticGems(originX, originY, targetEl, count = 8, rainbow = false, onArrive = null, opts = null) {
+                this.wake();
                 if (!this.particlesOn) { if (onArrive) setTimeout(onArrive, 300); return; }
                 const rect = targetEl ? targetEl.getBoundingClientRect() : { left: this.width * 0.5, top: 24, width: 60, height: 20 };
                 const tx = rect.left + rect.width * 0.5;
@@ -11283,6 +11332,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
              * Gouden muntenfontein (bij Lucky Crit, Jackpot & Schatkist opening)
              */
             spawnCoinFountain(originX, originY, count = 24, spreadPower = 1) {
+                this.wake();
                 if (!this.particlesOn) return;
                 count = this.n(count);
                 for (let i = 0; i < count; i++) {
@@ -11308,6 +11358,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
              * Confetti-kanon
              */
             spawnConfetti(originX, originY, count = 45) {
+                this.wake();
                 if (!this.particlesOn) return;
                 const colors = ['#f43f5e', '#f59e0b', '#10b981', '#3b82f6', '#a855f7', '#fde047'];
                 count = this.n(count);
@@ -11339,6 +11390,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
              * Vuurwerk-explosie op willekeurige of opgegeven positie
              */
             spawnFirework(x = null, y = null) {
+                this.wake();
                 if (!this.particlesOn) return;
                 const fx = x !== null ? x : this.width * (0.2 + Math.random() * 0.6);
                 const fy = y !== null ? y : this.height * (0.16 + Math.random() * 0.34);
@@ -11377,6 +11429,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
              * Twinkelende vierpuntssterren die uitwaaieren en krimpen
              */
             spawnSparkles(x, y, count = 10, palette = null, power = 1) {
+                this.wake();
                 if (!this.particlesOn) return;
                 const pal = palette || ['#fff7c2', '#fde047', '#ffffff'];
                 count = this.n(count);
@@ -11404,6 +11457,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
              * Spiraalvormige energielinten rond de schatkist
              */
             spawnSpiralRibbons(cx, cy, count = 6) {
+                this.wake();
                 if (!this.particlesOn) return;
                 const colors = ['#fde047', '#38bdf8', '#f43f5e', '#a855f7', '#34d399', '#fb923c'];
                 for (let i = 0; i < count; i++) {
@@ -11473,9 +11527,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             loop(now) {
+                this.raf = -1; // loopt nu: wake() plant tijdens deze beurt geen tweede lus in
+                if (this.lastFrame < 0) this.lastFrame = now - 16.7;
                 if (document.hidden || this.frozen) {
                     this.lastFrame = now;
-                    requestAnimationFrame((t) => this.loop(t));
+                    // Stilgezet: alleen doorlopen als er nog iets op het canvas staat (wordt weer gewekt bij verder gaan)
+                    if (this.shockwaves.length || this.ribbons.length || this.particles.length || this.floatingTexts.length || this._fire || this._rain) this.raf = requestAnimationFrame((t) => this.loop(t));
+                    else this.raf = 0;
                     return;
                 }
                 const rawMs = now - this.lastFrame;
@@ -11490,7 +11548,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!busy) {
                     // Niets te tekenen: één keer wissen en daarna het canvas met rust laten
                     if (!this.clean) { this.wipe(); this.clean = true; }
-                    requestAnimationFrame((t) => this.loop(t));
+                    // Een bron die nog aan staat of iets dat net is toegevoegd, houdt de lus gaande
+                    if (this._fire || this._rain || this.particles.length || this.shockwaves.length || this.ribbons.length || this.floatingTexts.length) this.raf = requestAnimationFrame((t) => this.loop(t));
+                    else this.raf = 0;
                     return;
                 }
                 this.clean = false;
@@ -11775,7 +11835,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     ctx.restore();
                 }
 
-                requestAnimationFrame((t) => this.loop(t));
+                this.raf = requestAnimationFrame((t) => this.loop(t));
             }
         }
 
@@ -14726,14 +14786,20 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 ], { duration: 900, easing: 'ease-out' });
                 sbS.anim.onfinish = () => { sbS.anim = null; };
             }
+            // Geen controle elk beeld: een timer kijkt opnieuw vlak na het begin van de volgende maat
+            // (en minstens elke 0,6 s, voor als de muziek begint of stopt)
             function sbLoop() {
-                sbS.raf = requestAnimationFrame(sbLoop);
-                if (document.hidden || document.body.classList.contains('no-motion')) return;
-                let ph = audio.menuBarPhase();
-                if (ph === null) ph = (performance.now() % SB_BAR_MS) / SB_BAR_MS;
-                // Een nieuwe maat begint zodra de fase terugspringt
-                if (sbS.last >= 0 && ph < sbS.last - 0.5) sbPulse(els.btnStart);
-                sbS.last = ph;
+                let wait = 250;
+                if (!document.hidden && !document.body.classList.contains('no-motion')) {
+                    let ph = audio.menuBarPhase(), bar = SB_BAR_MS;
+                    if (ph === null) ph = (performance.now() % SB_BAR_MS) / SB_BAR_MS;
+                    else bar = audio.menuBarMs() || SB_BAR_MS;
+                    // Een nieuwe maat begint zodra de fase terugspringt
+                    if (sbS.last >= 0 && ph < sbS.last - 0.5) sbPulse(els.btnStart);
+                    sbS.last = ph;
+                    wait = Math.min(600, (1 - ph) * bar + 6);
+                }
+                sbS.raf = setTimeout(sbLoop, Math.max(6, wait));
             }
             function sbSync(name) {
                 if (!sbS) {
@@ -14741,9 +14807,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     els.btnStart.addEventListener('pointerdown', () => { if (sbS.anim) { sbS.anim.cancel(); sbS.anim = null; } });
                 }
                 if (name === 'start') {
-                    if (!sbS.raf) { sbS.last = -1; sbS.raf = requestAnimationFrame(sbLoop); }
+                    if (!sbS.raf) { sbS.last = -1; sbS.raf = setTimeout(sbLoop, 0); }
                 } else if (sbS.raf) {
-                    cancelAnimationFrame(sbS.raf);
+                    clearTimeout(sbS.raf);
                     sbS.raf = 0;
                     if (sbS.anim) { sbS.anim.cancel(); sbS.anim = null; }
                 }
@@ -17907,7 +17973,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '66.2';
+            const APP_VERSION = '67.1';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
