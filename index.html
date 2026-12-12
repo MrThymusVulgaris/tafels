@@ -3090,7 +3090,6 @@ body.no-motion .input-zone-bg { animation: none !important; }
         @keyframes bxSpin { to { transform: rotate(360deg); } }
         /* Draaiende stralen: precies groot genoeg om tijdens het draaien het hele scherm te bedekken (scheelt veel geheugen en tekenwerk) */
         @supports (width: hypot(1px, 1px)) {
-            .bb-rays { --rr: calc(hypot(50vw, 66vh) + 6px); width: calc(var(--rr) * 2); height: calc(var(--rr) * 2); margin: calc(var(--rr) * -1) 0 0 calc(var(--rr) * -1); }
             .bxo-rays { --rr: calc(hypot(50vw, 60vh) + 6px); width: calc(var(--rr) * 2); height: calc(var(--rr) * 2); margin: calc(var(--rr) * -1) 0 0 calc(var(--rr) * -1); }
         }
         .bxo-skip { position: absolute; top: calc(8px + env(safe-area-inset-top)); right: 10px; z-index: 3; font-size: 0.74rem; font-weight: 800; color: #c7d2fe; padding: 6px 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.35); }
@@ -3619,17 +3618,25 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
         /* geregistreerd, zodat de kleurwissel tussen de delen echt in 1,4 s overvloeit in plaats van te springen */
         @property --bh { syntax: '<number>'; inherits: true; initial-value: 265; }
-        .bonus-bg { display: none; position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; --bi: 0; --bh: 265; transition: --bh 1.4s ease; }
+        .bonus-bg { display: none; position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; --bi: 0; --bh: 265; transition: --bh 1.4s steps(6, jump-end); }
         body.bonus-live .bonus-bg { display: block; animation: fadeIn2 0.5s ease; }
         .bonus-bg.bp1 { --bh: 265; } .bonus-bg.bp2 { --bh: 214; } .bonus-bg.bp3 { --bh: 292; } .bonus-bg.bp4 { --bh: 330; } .bonus-bg.bp5 { --bh: 402; }
+        /* --bray = kleur voor de grote draaiende lagen. Niet geregistreerd, dus geen overgang: anders moeten die lagen 1,4 s lang elk beeld opnieuw getekend worden
+           en lieten sommige telefoons (OnePlus) stukken van het scherm flitsend wegvallen. */
+        .bonus-bg, #screen-bonus { --bray: 265; } .bonus-bg.bp2, #screen-bonus.bp2 { --bray: 214; } .bonus-bg.bp3, #screen-bonus.bp3 { --bray: 292; } .bonus-bg.bp4, #screen-bonus.bp4 { --bray: 330; } .bonus-bg.bp5, #screen-bonus.bp5 { --bray: 402; }
         .bb-base { position: absolute; inset: 0; background:
             radial-gradient(110% 60% at 50% 6%, hsl(var(--bh) 85% calc(28% + 16% * var(--bi)) / 0.95), transparent 66%),
             radial-gradient(90% 50% at 50% 108%, hsl(calc(var(--bh) + 55) 80% calc(22% + 14% * var(--bi)) / 0.9), transparent 70%),
             linear-gradient(180deg, hsl(var(--bh) 60% 11%), hsl(calc(var(--bh) + 20) 65% 7%)); }
         .bb-rays { position: absolute; left: 50%; top: 34%; width: 190vmax; height: 190vmax; margin: -95vmax 0 0 -95vmax; will-change: transform; visibility: hidden; opacity: 0; transition: opacity 1.2s ease, visibility 0s linear 1.2s; }
-        .bb-rays.r1 { background: repeating-conic-gradient(from 0deg, hsl(var(--bh) 90% 70% / 0.55) 0 6deg, transparent 6deg 24deg); animation: bxSpin 46s linear infinite; }
-        .bb-rays.r2 { background: repeating-conic-gradient(from 8deg, hsl(calc(var(--bh) + 40) 95% 65% / 0.55) 0 4deg, transparent 4deg 16deg); animation: bxSpin 22s linear infinite reverse; }
-        .bb-rays.r3 { background: repeating-conic-gradient(from 0deg, hsl(calc(var(--bh) - 30) 100% 75% / 0.6) 0 3deg, transparent 3deg 10deg); animation: bxSpin 9s linear infinite; }
+        .bb-rays.r1 { background: repeating-conic-gradient(from 0deg, hsl(var(--bray) 90% 70% / 0.55) 0 6deg, transparent 6deg 24deg); animation: bxSpin 46s linear infinite; }
+        .bb-rays.r2 { background: repeating-conic-gradient(from 8deg, hsl(calc(var(--bray) + 40) 95% 65% / 0.55) 0 4deg, transparent 4deg 16deg); animation: bxSpin 22s linear infinite reverse; }
+        .bb-rays.r3 { background: repeating-conic-gradient(from 0deg, hsl(calc(var(--bray) - 30) 100% 75% / 0.6) 0 3deg, transparent 3deg 10deg); animation: bxSpin 9s linear infinite; }
+        /* Precies groot genoeg om tijdens het draaien het hele scherm te bedekken. Moet ná de regel hierboven staan, anders wint 190vmax
+           (dat waren drie lagen van elk ruim 100 MB op een scherm met dpr 3). */
+        @supports (width: hypot(1px, 1px)) {
+            .bb-rays { --rr: calc(hypot(50vw, 66vh) + 6px); width: calc(var(--rr) * 2); height: calc(var(--rr) * 2); margin: calc(var(--rr) * -1) 0 0 calc(var(--rr) * -1); }
+        }
         .bonus-bg.bp1 .r1 { visibility: visible; opacity: 0.1; transition: opacity 1.2s ease, visibility 0s; }
         .bonus-bg.bp2 .r1 { visibility: visible; opacity: 0.16; transition: opacity 1.2s ease, visibility 0s; }
         .bonus-bg.bp3 .r1 { visibility: visible; opacity: 0.2; transition: opacity 1.2s ease, visibility 0s; }
@@ -3639,7 +3646,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .bonus-bg.bp4 .r2, .bonus-bg.bp5 .r2 { visibility: visible; opacity: 0.24; transition: opacity 1.2s ease, visibility 0s; }
         .bonus-bg.bp4 .r3 { visibility: visible; opacity: 0.14; transition: opacity 1.2s ease, visibility 0s; }
         .bonus-bg.bp5 .r3 { visibility: visible; opacity: 0.28; transition: opacity 1.2s ease, visibility 0s; }
-        .bb-glow { position: absolute; left: 50%; top: 30%; width: 130vmin; height: 130vmin; margin: -65vmin 0 0 -65vmin; border-radius: 50%; background: radial-gradient(circle, hsl(var(--bh) 100% 65% / 0.48), transparent 68%); opacity: calc(0.25 + 0.75 * var(--bi)); will-change: transform, opacity; }
+        .bb-glow { position: absolute; left: 50%; top: 30%; width: 130vmin; height: 130vmin; margin: -65vmin 0 0 -65vmin; border-radius: 50%; background: radial-gradient(circle, hsl(var(--bray) 100% 65% / 0.48), transparent 68%); opacity: calc(0.25 + 0.75 * var(--bi)); will-change: transform, opacity; }
         .bonus-bg.live .bb-glow { animation: bnBeat 0.416667s cubic-bezier(0.2, 0.7, 0.3, 1) infinite; }
         @keyframes bnBeat { 0% { transform: scale(1.07); } 100% { transform: scale(0.95); } }
         .bb-orbs { position: absolute; inset: 0; }
@@ -3654,7 +3661,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         @keyframes bnLate { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
 
         /* ----- het spelscherm zelf ----- */
-        #screen-bonus { position: relative; overflow: visible; color: #fff; --bi: 0; --bh: 265; transition: --bh 1.4s ease; gap: clamp(6px, 1.2vh, 12px); }
+        #screen-bonus { position: relative; overflow: visible; color: #fff; --bi: 0; --bh: 265; transition: --bh 1.4s steps(6, jump-end); gap: clamp(6px, 1.2vh, 12px); }
         #screen-bonus.bp1 { --bh: 265; } #screen-bonus.bp2 { --bh: 214; } #screen-bonus.bp3 { --bh: 292; } #screen-bonus.bp4 { --bh: 330; } #screen-bonus.bp5 { --bh: 402; }
         .bn-top { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 8px; flex-shrink: 0; }
         .bn-quit { width: 40px; height: 40px; font-size: 1.5rem; font-weight: 900; }
@@ -3684,7 +3691,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             background: none;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 calc(8px + 44px * var(--bi)) hsl(var(--bh) 100% 62% / calc(0.25 + 0.45 * var(--bi))); }
         .bn-card::before { content: ''; position: absolute; z-index: -2; left: 50%; top: 50%; width: 125%; aspect-ratio: 1; margin: 0; transform: translate(-50%, -50%);
-            background: conic-gradient(hsl(var(--bh) 100% 65%), hsl(calc(var(--bh) + 70) 100% 70%), #fde047, hsl(calc(var(--bh) - 50) 100% 65%), hsl(var(--bh) 100% 65%));
+            background: conic-gradient(hsl(var(--bray) 100% 65%), hsl(calc(var(--bray) + 70) 100% 70%), #fde047, hsl(calc(var(--bray) - 50) 100% 65%), hsl(var(--bray) 100% 65%));
             animation: bnAng 6s linear infinite; will-change: transform; }
         .bn-card::after { content: ''; position: absolute; z-index: -1; inset: 4px; border-radius: 24px; background: linear-gradient(180deg, hsl(var(--bh) 55% 18% / 0.94), hsl(calc(var(--bh) + 14) 60% 10% / 0.96)); }
         @keyframes bnAng { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
@@ -17604,7 +17611,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '62.0';
+            const APP_VERSION = '63.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
