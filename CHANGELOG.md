@@ -4,6 +4,7 @@ Changes to Tafels Oefenen, newest first. The version (`v1.N`) is shown in the ap
 
 ## 2026-12-12
 
+- **v64** – New backup in the settings: save all profiles and their progress to a file, and restore it on another phone or in the Play Store app.
 - **v63** – The bonus round runs more calmly on some phones: no more flickering screen parts when the round speeds up.
 - **v62** – Falling coins and other effects no longer leave trails across the screen on some phones.
 - **v61** – Prestige: with all the stars you can choose to start again from level 1, keeping your shop items, cards and XP to spend, and earn a golden border around your level that grows richer each time, plus exclusive frames. The champion screen now also shows your own champion card with your name and how you got there, ready for a screenshot.
