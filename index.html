@@ -2679,8 +2679,25 @@
         .ev-tabb.on { color: #fff; background: linear-gradient(180deg, rgba(255, 90, 78, 0.5), rgba(150, 20, 40, 0.55)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 14px rgba(255, 80, 64, 0.25); }
         .ev-pane { display: flex; flex-direction: column; gap: 10px; }
         .ev-pane.hidden, .ev-timer.hidden { display: none; }
-        .ev-offer { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        .ev-offer:active:not(:has(.ev-btn:active)) { transform: scale(0.985); }
+        .ev-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 6px 0 4px; }
+        .ev-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 12px 6px 10px; border-radius: 18px; color: #ffe9e4; background: radial-gradient(circle at 50% 22%, rgba(var(--ev-rgb), 0.22), rgba(16, 4, 7, 0.96) 70%); border: 1.5px solid rgba(var(--ev-rgb), 0.45); border-bottom-width: 4px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); transition: transform 0.16s var(--spring), border-color 0.2s, box-shadow 0.2s; -webkit-tap-highlight-color: transparent; }
+        .ev-card:active { transform: scale(0.95); }
+        .ev-card .ev-orb { width: 52px; height: 52px; font-size: 1.7rem; border-width: 1.5px; animation: none; }
+        .ev-card .ev-cn { max-width: 100%; font-size: 0.72rem; font-weight: 900; line-height: 1.15; text-align: center; overflow-wrap: anywhere; hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .ev-card .ev-cs { font-size: 0.6rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 205, 196, 0.5); }
+        .ev-card.sel { border-color: rgb(var(--ev-rgb)); box-shadow: 0 0 0 2px rgba(var(--ev-rgb), 0.55), 0 0 22px rgba(var(--ev-rgb), 0.45), 0 4px 10px rgba(0, 0, 0, 0.5); transform: translateY(-2px); }
+        .ev-card.sel .ev-cs { color: #fde68a; }
+        .ev-card.pop { animation: evCardPop 0.42s var(--spring); }
+        @keyframes evCardPop { 0% { transform: scale(0.9); } 60% { transform: scale(1.07) translateY(-2px); } 100% { transform: translateY(-2px); } }
+        .ev-card.fresh::before { content: var(--t-new, 'NIEUW'); position: absolute; left: 8px; top: -7px; padding: 1px 5px; border-radius: 6px; font-size: 0.5rem; font-weight: 900; letter-spacing: 0.06em; color: #422006; background: #fde047; }
+        .ev-card.lock { justify-content: center; min-height: 118px; border: 1.5px dashed rgba(255, 150, 140, 0.2); border-bottom-width: 1.5px; box-shadow: none; background: rgba(0, 0, 0, 0.35); color: rgba(255, 150, 140, 0.3); font-size: 1.4rem; font-weight: 900; }
+        .ev-ci { position: absolute; right: 5px; top: 5px; width: 24px; height: 24px; padding: 0; border-radius: 50%; display: grid; place-items: center; font-size: 0.72rem; font-weight: 900; font-style: italic; font-family: Georgia, serif; color: #ffe9e4; background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.22); }
+        .ev-ci::after { content: ''; position: absolute; inset: -8px; }
+        body.no-motion .ev-card.pop { animation: none; }
+        .pe-one { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px 12px; background: none; border: 0; border-top: 1px solid rgba(190, 160, 255, 0.18); color: #f3e8ff; text-align: left; -webkit-tap-highlight-color: transparent; }
+        .pe-one:active { background: rgba(255, 255, 255, 0.05); }
+        .pe-one .ev-orb { flex-shrink: 0; width: 46px; height: 46px; font-size: 1.5rem; border-width: 1.5px; animation: none; box-shadow: 0 0 16px rgba(var(--ev-rgb), 0.55), inset 0 0 14px rgba(0, 0, 0, 0.65); }
+        .pe-one .ev-name { font-size: 1rem; }
         #ev-sheet { position: fixed; z-index: 60; }
         .pp-eve.hidden { display: none; }
         .pp-eve-list { gap: 8px; background: linear-gradient(170deg, rgba(58, 12, 22, 0.86), rgba(14, 4, 7, 0.92)); border-color: rgba(255, 120, 108, 0.32); }
@@ -4276,8 +4293,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.equip": "Gebruiken",
         "close": "Sluiten",
         "ev.found": "{a}/{b} gevonden",
-        "ev.hintMarket": "Elk item geeft een boost én een straf. Tik op een item om het te bekijken.",
-        "ev.hintColl": "Tik op een item om het te bekijken. Je kunt er één tegelijk aanzetten.",
+        "ev.hintMarket": "Elk item geeft een boost én een straf. In je collectie zet je er één tegelijk aan.",
+        "ev.hintColl": "Tik op een item om het aan of uit te zetten. Er kan er één tegelijk aan. Met i lees je wat het doet.",
+        "ev.on": "Aan",
+        "ev.off": "Uit",
+        "ev.info": "Uitleg",
         "ev.toMarket": "Naar de avondmarkt",
         "ev.tabMarket": "Avondmarkt",
         "ev.tabColl": "Collectie",
@@ -4698,8 +4718,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.equip": "Use",
         "close": "Close",
         "ev.found": "{a}/{b} found",
-        "ev.hintMarket": "Every item gives a boost and a penalty. Tap an item to take a look.",
-        "ev.hintColl": "Tap an item to take a look. You can turn on one at a time.",
+        "ev.hintMarket": "Every item gives a boost and a penalty. Turn on one at a time in your collection.",
+        "ev.hintColl": "Tap an item to turn it on or off. One can be on at a time. Tap i to read what it does.",
+        "ev.on": "On",
+        "ev.off": "Off",
+        "ev.info": "Details",
         "ev.toMarket": "To the night market",
         "ev.tabMarket": "Night market",
         "ev.tabColl": "Collection",
@@ -5452,8 +5475,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.equip": "Benutzen",
         "close": "Schließen",
         "ev.found": "{a}/{b} gefunden",
-        "ev.hintMarket": "Jedes Item gibt einen Boost und eine Strafe. Tippe auf ein Item, um es anzusehen.",
-        "ev.hintColl": "Tippe auf ein Item, um es anzusehen. Du kannst immer nur eins einschalten.",
+        "ev.hintMarket": "Jedes Item gibt einen Boost und eine Strafe. In deiner Sammlung schaltest du immer nur eins ein.",
+        "ev.hintColl": "Tippe auf ein Item, um es ein- oder auszuschalten. Es kann immer nur eins an sein. Mit i liest du, was es macht.",
+        "ev.on": "An",
+        "ev.off": "Aus",
+        "ev.info": "Erklärung",
         "ev.toMarket": "Zum Nachtmarkt",
         "ev.tabMarket": "Nachtmarkt",
         "ev.tabColl": "Sammlung",
@@ -6642,7 +6668,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             <span class="pp-m-txt"><b>Naar de avondmarkt</b><small id="pp-ev-sub">Geheimzinnige waren</small></span>
                             <span class="pp-ev-go" aria-hidden="true">›</span>
                         </button>
-                        <div id="pp-eve-list" class="pe-grid hidden"></div>
+                        <div id="pp-eve-list" class="hidden"></div>
                     </div>
                     <div id="pp-prest" class="pp-prest hidden"></div>
                     <div class="st-card pp-menu">
@@ -6710,7 +6736,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     </div>
                     <div id="ev-pane-coll" class="ev-pane hidden">
                         <div class="ev-sec"><span>Jouw verzameling</span></div>
-                        <div id="ev-grid" class="ev-grid"></div>
+                        <div id="ev-grid" class="ev-cards"></div>
                     </div>
                 </div>
                 <div id="ev-hint" class="ev-hint"></div>
@@ -15696,17 +15722,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 return `<div class="ev-offer r-${it.r}${own ? ' own' : ''}" data-id="${it.id}"><span class="ev-orb" aria-hidden="true">${it.icon}</span><div class="ev-info"><span class="ev-name">${it.name}</span><span class="ev-rar">${BX_RARITY[it.r].name}</span>${it.lore ? `<span class="ev-lore">${it.lore}</span>` : ''}${evFx(it)}</div><div class="ev-buy">${buy}</div></div>`;
             }
             function evTileHTML(it, d) {
-                if (!d.owned.includes(it.id)) return `<span class="ev-tile lock" aria-label="${_t('notFound')}">?</span>`;
+                if (!d.owned.includes(it.id)) return `<span class="ev-card lock" aria-label="${_t('notFound')}">?</span>`;
                 const on = d.on.includes(it.id);
                 const fresh = !d.seen[it.id];
-                return `<button type="button" class="ev-tile r-${it.r}${on ? ' on' : ''}${fresh ? ' fresh' : ''}" data-id="${it.id}" aria-label="${it.name}">${it.icon}</button>`;
+                return `<div class="ev-card r-${it.r}${on ? ' sel' : ''}${on && evU.pop === it.id ? ' pop' : ''}${fresh ? ' fresh' : ''}" data-id="${it.id}" role="switch" aria-checked="${on}" aria-label="${it.name}" tabindex="0"><span class="ev-orb" aria-hidden="true">${it.icon}</span><span class="ev-cn">${it.name}</span><span class="ev-cs">${on ? '🌙 ' + _t('ev.on') : _t('ev.off')}</span><button type="button" class="ev-ci" data-info="${it.id}" aria-label="${_t('ev.info')}">i</button></div>`;
             }
             function evRender(anim) {
                 const d = evLoad();
                 const wallet = walletFor(state.profileId);
                 evEl.xp.textContent = fmtXP(wallet);
                 evEl.offers.innerHTML = d.offers.map((id) => evOfferHTML(EV_BY_ID[id], d, wallet)).join('');
-                evEl.grid.innerHTML = EV_ITEMS.map((it) => evTileHTML(it, d)).join('');
+                evEl.grid.innerHTML = EV_ITEMS.filter((it) => d.owned.includes(it.id)).concat(EV_ITEMS.filter((it) => !d.owned.includes(it.id))).map((it) => evTileHTML(it, d)).join('');   // eerst wat je hebt
                 evEl.found.textContent = `${d.owned.length}/${EV_ITEMS.length}`;
                 if (anim) flashEl(evEl.offers, 'in', 1000);
             }
@@ -15751,7 +15777,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 } else if (evU.from === 'profile') {
                     foot = `<span class="ev-state${on ? ' on' : ''}">${on ? '🌙 ' + _t('ev.isOn') : _t('ev.isOff')}</span><button type="button" class="ev-btn" data-do="go">${_t('ev.toMarket')}</button>`;
                 } else {
-                    const full = !on && d.on.length >= EV_MAX_ON;
+                    const full = false;   // aanzetten wisselt het item dat aan staat
                     foot = `<span class="ev-state${on ? ' on' : ''}">${on ? '🌙 ' + _t('ev.isOn') : (full ? _t('ev.full', { n: EV_MAX_ON }) : _t('ev.isOff'))}</span><button type="button" class="ev-btn${full ? ' ghost' : (on ? ' off' : '')}" data-do="toggle">${on ? _t('ev.turnOff') : _t('ev.turnOn')}</button>`;
                 }
                 evEl.sheet.setAttribute('aria-label', it.name);
@@ -15820,6 +15846,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (act === 'close') { evCloseSheet(); return; }
                 if (act === 'toggle' && evU.sel) {
                     const id = evU.sel;
+                    const d = evLoad();
+                    if (!d.on.includes(id) && d.on.length >= EV_MAX_ON) { d.on = []; evSave(d); }   // wisselen, net als in de collectie
                     evToggle(id);
                     evOpenSheet(id, true);
                     evRender(false);
@@ -15872,17 +15900,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const d = evLoad();
                 document.getElementById('pp-evening').classList.toggle('is-new', !d.entered);
                 document.getElementById('pp-ev-sub').textContent = d.owned.length ? _t('ev.found', { a: d.owned.length, b: EV_ITEMS.length }) : _t('ev.mystery');
-                // Op het profiel alleen plaatje en naam; tik voor de vergroting. Aan- en uitzetten gaat in de avondmarkt.
+                // Op het profiel alleen het item dat aan staat: plaatje en naam; tik voor de vergroting. Aanzetten gaat in de collectie.
                 const list = document.getElementById('pp-eve-list');
-                list.classList.toggle('hidden', !d.owned.length);
-                list.innerHTML = EV_ITEMS.filter((it) => d.owned.includes(it.id)).map((it) => {
-                    const on = d.on.includes(it.id);
-                    return `<button type="button" class="pe-item r-${it.r}${on ? ' on' : ''}" data-id="${it.id}"><span class="ev-orb" aria-hidden="true">${it.icon}</span><span class="pe-name">${it.name}</span></button>`;
-                }).join('');
+                const act = d.on.map((id) => EV_BY_ID[id]).filter(Boolean);
+                list.classList.toggle('hidden', !act.length);
+                list.innerHTML = act.map((it) => `<button type="button" class="pe-one r-${it.r}" data-id="${it.id}"><span class="ev-orb" aria-hidden="true">${it.icon}</span><span class="ev-name">${it.name}</span></button>`).join('');
             }
             document.getElementById('pp-evening').addEventListener('click', () => openEvening());
             document.getElementById('pp-eve-list').addEventListener('click', (e) => {
-                const b = e.target.closest('.pe-item');
+                const b = e.target.closest('.pe-one');
                 if (b) evOpenSheet(b.dataset.id, false, 'profile');
             });
             evEl.tabs.addEventListener('click', (e) => {
@@ -15893,14 +15919,22 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             });
             document.getElementById('ev-back').addEventListener('click', () => { audio.playTap(); showScreen('profile'); });
             document.getElementById('ev-intro-go').addEventListener('click', () => { audio.playTap(); evEl.intro.classList.add('hidden'); });
-            evEl.offers.addEventListener('click', (e) => {
-                const b = e.target.closest('[data-do="buy"]');
-                if (b) { evBuy(b.dataset.id); return; }
-                if (e.target.closest('.ev-btn')) return;
-                const o = e.target.closest('.ev-offer[data-id]');
-                if (o) evOpenSheet(o.dataset.id, false, 'market');
+            evEl.offers.addEventListener('click', (e) => { const b = e.target.closest('[data-do="buy"]'); if (b) evBuy(b.dataset.id); });
+            // Collectie: tik op een item = aan/uit (zoals een kaart kiezen voor een ronde); er kan er één aan, een ander kiezen wisselt.
+            // Het i-knopje opent de vergroting met de uitleg.
+            evEl.grid.addEventListener('click', (e) => {
+                const info = e.target.closest('[data-info]');
+                if (info) { e.stopPropagation(); evOpenSheet(info.dataset.info, false, 'coll'); return; }
+                const b = e.target.closest('.ev-card[data-id]');
+                if (!b) return;
+                const id = b.dataset.id, d = evLoad();
+                if (!d.seen[id]) { d.seen[id] = 1; evSave(d); }
+                if (!d.on.includes(id) && d.on.length >= EV_MAX_ON) { d.on = []; evSave(d); }
+                const on = evToggle(id);
+                evU.pop = on ? id : '';
+                evRender(false);
+                evU.pop = '';
             });
-            evEl.grid.addEventListener('click', (e) => { const b = e.target.closest('button[data-id]'); if (!b) return; evOpenSheet(b.dataset.id, false, 'coll'); });
             evEl.sheet.addEventListener('click', (e) => {
                 const b = e.target.closest('[data-do]');
                 if (b) { evDo(b.dataset.do); return; }
@@ -18101,7 +18135,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '68.3';
+            const APP_VERSION = '68.4';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;

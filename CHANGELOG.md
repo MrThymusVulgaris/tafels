@@ -8,9 +8,9 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
   - The changelog is written as a list of changes per version and shown in the app as nested lists.
   - The "What's new" entry in the settings is now a full-width row aligned with the other settings rows.
   - Backup buttons have shorter labels and stay on one row, with tighter spacing on narrow screens.
-  - Night market split into two tabs, the market and the collection; items can be turned on or off in the collection.
-  - Night-market items open an enlarged view from the market, the collection and the profile, with a synthesised wind gust while the music's low-pass filter briefly closes and wavers.
-  - The profile shows the night-market button and the owned items on one tile, with only picture and name; the on/off switches and the on-count moved to the market.
+  - Night market split into two tabs: the unchanged market and a collection of item cards that are switched on by tapping, like picking cards for a round; picking another item swaps it.
+  - An info button on each card opens an enlarged view with a synthesised wind gust while the music's low-pass filter briefly closes and wavers.
+  - The profile shows the night-market button and the active item (picture and name) on one tile; the switches and the on-count are gone.
 - **v67**
   - Smoother on slower phones, with unchanged visuals.
   - The effects canvas stops its animation-frame loop when there is nothing to draw and wakes when an effect starts.
