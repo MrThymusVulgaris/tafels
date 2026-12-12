@@ -2499,10 +2499,10 @@
         .cl-note { font-size: 0.74rem; font-weight: 700; color: #a5b4fc; text-align: center; margin-top: -4px; }
         .cl-note:empty { display: none; }
         .cl-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 4px 6px 4px 2px; color: #e0e7ff; font-size: 0.8rem; line-height: 1.4; text-align: left; }
-        .cl-body h4 { margin: 12px 0 6px; font-size: 0.78rem; font-weight: 900; color: #fde047; letter-spacing: 0.02em; }
+        .cl-body h4 { margin: 14px 0 5px; font-size: 0.78rem; font-weight: 900; color: #fde047; letter-spacing: 0.02em; }
         .cl-body h4:first-child { margin-top: 0; }
         .cl-body p { margin: 0 0 8px; color: #c7d2fe; }
-        .cl-body ul { margin: 0; padding: 0 0 0 16px; display: flex; flex-direction: column; gap: 7px; }
+        .cl-body ul { margin: 0 0 4px; padding: 0 0 0 16px; display: flex; flex-direction: column; gap: 5px; }
         .cl-body li::marker { color: #a78bfa; }
         .cl-body strong { color: #ffffff; font-weight: 900; }
         .cl-body code { font-size: 0.92em; padding: 0 3px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); }
@@ -17973,7 +17973,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '67.1';
+            const APP_VERSION = '68.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
@@ -17983,17 +17983,27 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const el = document.getElementById('cl-modal'), body = document.getElementById('cl-body');
                 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
                 const inline = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+                // Per versie: "- **vNN**" met ingesprongen "  - wijziging" eronder → versiekop met een lijstje.
                 function render(md) {
-                    let html = '', list = false;
-                    const close = () => { if (list) { html += '</ul>'; list = false; } };
+                    let html = '', sub = false;
+                    const closeSub = () => { if (sub) { html += '</ul>'; sub = false; } };
                     md.replace(/\r/g, '').split('\n').forEach((ln) => {
                         const line = ln.trim();
-                        if (!line || /^# /.test(line)) return;
-                        if (/^#{2,} /.test(line)) return;   // datumkoppen tonen we niet: één doorlopende lijst
-                        if (/^[-*] /.test(line)) { if (!list) { html += '<ul>'; list = true; } html += `<li>${inline(line.slice(2))}</li>`; return; }
-                        close(); html += `<p>${inline(line)}</p>`;
+                        if (!line || /^#+ /.test(line)) return;   // titel en datumkoppen tonen we niet
+                        if (/^[-*] /.test(line) && /^\s{2,}/.test(ln)) {
+                            if (!sub) { html += '<ul>'; sub = true; }
+                            html += `<li>${inline(line.slice(2))}</li>`;
+                            return;
+                        }
+                        closeSub();
+                        if (/^[-*] /.test(line)) {
+                            const m = /^\*\*(.+?)\*\*\s*(?:[–-]\s*)?(.*)$/.exec(line.slice(2));
+                            html += m ? `<h4>${esc(m[1].replace(/^v(\d+)$/, 'v1.$1'))}</h4>${m[2] ? `<p>${inline(m[2])}</p>` : ''}` : `<p>${inline(line.slice(2))}</p>`;
+                            return;
+                        }
+                        html += `<p class="cl-intro">${inline(line)}</p>`;
                     });
-                    close();
+                    closeSub();
                     return html;
                 }
                 let loaded = false;
