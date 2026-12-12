@@ -1,76 +1,77 @@
 # Changelog
 
-Changes to Tafels Oefenen, newest first. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
+Changes to Tafels Oefenen, newest first, with a short technical note per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
 ## 2026-12-12
 
-- **v63** – The bonus round runs more calmly on some phones: no more flickering screen parts when the round speeds up.
-- **v62** – Falling coins and other effects no longer leave trails across the screen on some phones.
-- **v61** – Prestige: with all the stars you can choose to start again from level 1, keeping your shop items, cards and XP to spend, and earn a golden border around your level that grows richer each time, plus exclusive frames. The champion screen now also shows your own champion card with your name and how you got there, ready for a screenshot.
-- **v60** – Frames and glows from the points shop stand out more, on your profile picture as well as in the shop.
+- **v65** – Per-sum answer history (a short rolling window stored in the heatmap entry) now drives the "known" rule, heatmap colours and the smart round, so old mistakes stop counting once a sum is answered well again; existing entries get a history estimated from their totals. Normal rounds draw sums from the selected tables with extra weight for recent mistakes and unknown sums, spread repeats apart, and bring a wrongly answered sum back a few questions later.
+- **v63** – Bonus round: ray, glow and card-border layers no longer inherit the animated hue transition, the ray size is computed with `hypot()` again, and the background colour change is stepped, so the compositor stops repainting full-screen layers on every frame during phase changes.
+- **v62** – Effects canvas: the clear now runs in device pixels with the transform reset, and the scale is reapplied every frame, also after the canvas is rebuilt, so falling coins no longer leave trails.
+- **v61** – Prestige mode: a per-profile prestige record (count, banked XP, best run), archived heatmaps and a one-step undo point; the wallet is calculated from level XP plus banked XP minus spending, and prestige adds level borders and exclusive frames. New champion card rendered from profile data for sharing.
+- **v60** – Shop frames and glows: the glow moved to its own layer that only animates opacity (no more animated `box-shadow`), scales with the avatar size and stays static at full strength in calm mode.
 
 ## 2026-12-11
 
-- **v59** – Clearer heatmap: green now means a sum is known, and a sum needs a bit more practice before it counts as known.
-- **v58** – Table stars now arrive one round at a time, so every star takes a little more practice.
-- **v57** – Smoother on older phones, especially in the bonus round and when opening packs: the same effects, but drawn more efficiently.
-- **v56** – A tidier audio panel in the settings, tap your profile picture to see it big, and the letters of the title now play notes and get up to mischief when you tap them.
-- **v55** – Tap the yellow X logo for a surprise: a handful of silly little animations, each with its own sound.
-- **v54** – In calm mode, upgrades that normally move now show their full colours and glow standing still, so the rainbow buttons show the whole spectrum.
-- **v53** – The table champion celebration is longer and grander and plays only once; afterwards a short explanation shows how you keep earning packs. Only one night market item can be on at a time, and new packs after all the stars take more play.
-- **v52** – A one-time tip shows where to spend your XP on decorating your profile, and rounds where you type every answer yourself earn an extra typing bonus.
-- **v51** – Flags next to the languages, and on first start (before there is a profile) the language choice is right on the welcome screen.
-- **v50** – The app now speaks Dutch, English and German. It follows the language of the device and can be switched in the settings; progress, profiles and cards stay the same in every language. The privacy policy page is now in all three languages too.
-- **v49** – The treasure chest bonus during a round now shows a gift that wiggles and pops open, instead of spinning symbols.
-- **v48** – The app icon now fills the whole square, so phones and stores no longer show white corners around it.
-- **v47** – A short privacy note under "About the app" in the settings, and a separate privacy policy page for the store listing.
-- **v46** – The separate on/off switches for sound are gone: the volume sliders now do it all, and a slider all the way down means off. Sound that was switched off before stays off after the update.
+- **v59** – New "known" rule for sums (shared by the heatmap and the table stars), with a per-profile list so sums that were known under the old rule keep counting; the heatmap detail shows how many more correct answers are needed.
+- **v58** – Per-table star cap stored per profile: after each round only the table furthest behind among the practised tables can gain one star; existing profiles are initialised from their current stars.
+- **v57** – Performance on older phones: bonus-round and pack-opening effects redrawn with fewer layers and compositor-friendly animations (`transform`/`opacity`), same visuals.
+- **v56** – Audio settings tile condensed, profile picture opens in a full-size viewer, and the title is split into per-letter elements, each with its own gradient, so letters can play notes and run small animations.
+- **v55** – Tapping the header logo plays short logo animations via the Web Animations API on a separate layer, each with a sound effect whose level is calibrated by offline rendering.
+- **v54** – Calm mode (`body.no-motion` and `prefers-reduced-motion`) gets static versions of every moving cosmetic, keeping full colour and glow.
+- **v53** – Champion celebration stored as seen per profile so it plays once, followed by a one-time pack tip; night-market items are mutually exclusive and endgame packs need more XP.
+- **v52** – One-time points-shop hint stored per profile, and an XP bonus for rounds answered entirely on the number keypad.
+- **v51** – Inline SVG flags on the language chips, and a language picker on the welcome screen before any profile exists, preselected from the device language.
+- **v50** – Internationalisation: Dutch, English and German dictionaries with plural forms and localised number formatting, language from `navigator.languages` or the saved choice; profiles and progress are language independent. Privacy page translated.
+- **v49** – The treasure-chest bonus animation is now a gift box that wiggles and opens instead of a rotating symbol strip.
+- **v48** – App icons regenerated as full-bleed squares (maskable), so launchers and stores show no white corners.
+- **v47** – Privacy note in the settings and a standalone privacy policy page for the store listing.
+- **v46** – Audio on/off toggles removed; the volume sliders are the single control and zero means muted. Saved "off" states are migrated to zero volume.
 
 ## 2026-12-10
 
-- **v45** – Visual polish: the golden borders of the most special shop items and the bonus-round card now rotate smoothly, bonus-round colours blend between parts, the round summary shows the score and XP clearly, profile stats and settings slide in in order, and the shine on buttons runs more smoothly on phones.
-- **v44** – Consistent Dutch wording throughout the app: the same name for the same bonus everywhere, sentence-case item names, clearer labels and spelling fixes.
-- **v43** – All sound settings now sit on one "Audio" tile: effects first, then menu, then music. "Mellow" is the new menu music and no longer plays during rounds; the splash sound was retuned to match it. "Inferno" is gone, and a saved choice of either track falls back to the mix. The tables tile now sits right above "About the app".
-- **v42** – The splash screen now has a soft sound that follows the animation and leads into the menu music. The menu music has its own volume slider in the settings, set a little lower than the round music by default. Fix: the volume sliders in the settings showed 100% after a restart instead of the saved value.
-- **v41** – Splash screen with the logo, no text and over in under two seconds: the logo pops in with rings of light, a glint and sparks, then flies to its place on the profile screen. Tap to skip; calm mode and reduced-motion get a short, soft fade instead.
-- **v40** – Tables up to 10 or up to 12, chosen per player in the settings; progress is kept. Table-star rewards are paid out once only, also after switching or clearing statistics. Fixes: stars refresh right after clearing statistics; deleting a player also removes bonus-round data.
+- **v45** – Animated custom properties registered with `@property` so conic borders rotate smoothly and bonus-round hues interpolate; button shine moved from `left` to `transform` (no layout per frame); duplicate `@keyframes` removed; summary score and XP formatting fixed.
+- **v44** – Dutch UI strings made consistent: one name per bonus, sentence-case item names, spelling fixes.
+- **v43** – All sound settings merged into one audio tile; the menu track no longer plays during rounds, the splash sound was retuned to it, one music track was removed and saved choices for removed tracks fall back to the mix.
+- **v42** – Splash sound synthesised to follow the logo animation and hand over to the menu music; separate menu-music gain with its own persisted slider. Fix: sliders now restore their saved value after a restart.
+- **v41** – Splash screen: logo intro built from CSS/canvas effects that hands the logo over to its place on the profile screen; tap to skip, and a short fade in calm or reduced-motion mode.
+- **v40** – Per-profile table range setting (short or full range) with all progress kept when switching, plus a per-profile ledger so star rewards, bonus rounds and packs are paid out only once, also after switching or clearing statistics. Fixes: stars refresh after clearing statistics; deleting a player removes bonus-round data.
 
 ## 2026-12-09
 
-- **v39** – Evening market: new items, a darker look and new mysterious music.
-- **v38** – Evening market opens at a high level; treasure chest back on the victory screen; new victory music after a bonus round.
-- **v37** – Slower, steadier count-up on the victory screen; booster-card question restored; Overview button.
-- **v36** – New victory screen with built-up tension, hit-stop pauses and layered sound.
-- **v35** – Full-width XP bar; calmer start button that pulses with the menu music.
-- **v34** – Bonus round with keypad and confirm button; pack counter pill; larger profile.
-- **v33** – Bonus round: a timed race for every table with all stars.
-- **v32** – Points shop revamped with more upgrades and lower prices; start-button glow no longer clipped.
+- **v39** – Night market restyled (dark theme, lantern string) with new items and a new synthesised music track.
+- **v38** – Night market gated behind a higher level; treasure chest back on the victory screen; bonus round ends with the victory music.
+- **v37** – Victory screen count-up switched to a slower linear tween; booster-card prompt restored; Overview button added.
+- **v36** – New victory screen sequence with tension build-up, hit-stop pauses and layered sound.
+- **v35** – XP bar spans the full width; the start button pulse is synced to the menu-music tempo.
+- **v34** – Bonus round uses the number keypad with a confirm button; pack counter pill; larger profile header.
+- **v33** – Bonus round: a timed race unlocked per table once it has all its stars.
+- **v32** – Points shop rebuilt with more upgrades and lower prices; start-button glow no longer clipped by its container.
 
 ## 2026-12-08
 
-- **v31** – Modern animations; pack counter without the "ready" label; table glow only with all stars.
-- **v30** – Dutch language fixes; richer booster animations.
-- **v29** – Profile page without "My upgrades"; market button between statistics and settings.
-- **v28** – Profile page; NEW badge on unseen cards; version shown in the settings.
-- **v27** – Compliment banner removed from statistics; booster button with red count/NEW; consistent Dutch wording for packs ("pakje").
-- **v26** – Faster rounds earn more packs.
-- **v25** – Extra speed-bonus tier; fast-round packs rescaled; heatmap and summary in the night theme; smart round only uses sums asked before.
-- **v24** – Cleaner track changes without overlap; sounds no longer tied to the music key; softer tap on navigation buttons.
-- **v23** – Audio: limiter against clipping, even levels, tap sound on all buttons, music matched in key and beat with crossfades.
-- **v22** – Version number moved to the bottom of the profile screen.
-- **v21** – Version number and offline-cache check in the settings.
-- **v20** – Card shine runs over the card text again.
-- **v19** – Booster cards easier to read.
-- **v18** – New symmetric logo (header, favicon, app icon); neutral look for locked cards.
-- **v17** – After all stars, packs keep coming through playing on and fast rounds.
-- **v16** – Simpler explainer when opening the first pack.
-- **v15** – Compact card collection with large preview; unique card designs, more cards and combination types; higher rewards; first card turns automatically; number keypad is the default.
+- **v31** – Animations rebuilt with spring easing; pack counter simplified; table glow only on fully starred tables.
+- **v30** – Dutch text fixes and richer booster-card animations.
+- **v29** – Profile page without the upgrades list; shop button placed between statistics and settings.
+- **v28** – Profile page; per-card "new" flag for unseen cards; version shown in the settings.
+- **v27** – Compliment banner removed from statistics; booster button with a badge for new cards; "pakje" used consistently for packs.
+- **v26** – Pack rewards for fast rounds rescaled.
+- **v25** – Extra speed-bonus tier and rescaled fast-round packs; heatmap and round summary in the night theme; the smart round only picks sums that were asked before.
+- **v24** – Music track changes without overlap; sound effects no longer transposed to the music key; softer tap sound for navigation buttons.
+- **v23** – Audio chain: master limiter against clipping, normalised effect levels, tap sound on all buttons, music matched in key and tempo with crossfades.
+- **v22** – Version label moved to the bottom of the profile screen.
+- **v21** – Version label and an offline-cache check (service worker) in the settings.
+- **v20** – Card shine layer moved above the card text again.
+- **v19** – Booster-card readability: text panel behind the text, background pattern fades out, text shadow.
+- **v18** – New symmetric logo as inline SVG for the header, favicon and app icon; neutral style for locked cards.
+- **v17** – After all stars, packs keep coming from XP earned and fast rounds.
+- **v16** – Simpler explainer when the first pack is opened.
+- **v15** – Card collection as a compact grid with a large preview; unique card designs, more cards and combination types; higher rewards; first card flips automatically; number keypad is the default input.
 
 ## 2026-12-07
 
-- **v14** – Music ducking follows the volume; keypad without delay; secret bonus screen for full mastery.
-- **v13** – Booster packs with cards.
-- **v12** – Rewards rebalanced (smaller time bonus, bigger difficulty and speed bonus); tidier victory screen.
+- **v14** – Music ducking follows the volume setting; keypad input without delay; hidden bonus screen for full mastery.
+- **v13** – Booster packs that bundle cards.
+- **v12** – Reward formula rebalanced (smaller time bonus, bigger difficulty and speed bonus); tidier victory screen.
 - **v11** – Booster cards.
-- **v10** – Settings menu, menu music, calm mode, Start button.
-- **Before v10** – First versions: offline app with rounds, XP, levels, streaks, statistics and heatmap; number keypad; smart round; several music tracks; lantern market (points shop) for avatars, frames, name effects and button themes.
+- **v10** – Settings menu, menu music, calm mode and a Start button.
+- **Before v10** – Single-file offline PWA (service worker cache, `localStorage` per profile) with rounds, XP, levels, streaks, statistics and heatmap; number keypad; smart round; synthesised music tracks; points shop for avatars, frames, name effects and button themes.
