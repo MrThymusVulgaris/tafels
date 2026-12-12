@@ -2493,7 +2493,9 @@
         .st-range-confirm { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(251, 191, 36, 0.1); border: 1.5px solid rgba(252, 211, 77, 0.45); }
         .st-range-confirm .st-sub { color: #fde68a; line-height: 1.35; }
         .bk-intro { line-height: 1.4; margin-bottom: 10px; }
-        .bk-btns { margin-bottom: 4px; }
+        .bk-btns { margin-bottom: 4px; flex-wrap: nowrap; }
+        .bk-btns .st-chip { flex: 1 1 auto; min-width: 0; padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        @media (max-width: 340px) { .bk-btns { gap: 4px; } .bk-btns .st-chip { padding: 0 6px; font-size: 0.74rem; } }
         .cl-row { width: 100%; padding: 0; background: none; border: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
         .cl-row:active .st-label { opacity: 0.7; }
         .cl-chev { font-size: 1.5rem; font-weight: 900; line-height: 1; color: #fde68a; padding-right: 2px; }
@@ -4265,9 +4267,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.ok": "Oké!",
         "bk.title": "💾 Back-up",
         "bk.intro": "Bewaar alle profielen en hun voortgang in een bestand. Zo kun je verder spelen op een andere telefoon, of in de app uit de Play Store als je eerst in Chrome speelde.",
-        "bk.save": "💾 Bewaar back-up",
+        "bk.save": "💾 Bewaren",
         "bk.share": "📤 Delen",
-        "bk.load": "📂 Back-up terugzetten",
+        "bk.load": "📂 Terugzetten",
         "bk.saved": "Back-up bewaard als {file}. Je vindt hem bij Downloads.",
         "bk.shared": "Back-up gedeeld.",
         "bk.none": "Er is nog geen voortgang om te bewaren.",
@@ -4680,9 +4682,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.ok": "OK!",
         "bk.title": "💾 Backup",
         "bk.intro": "Save all profiles and their progress to a file. That way you can keep playing on another phone, or in the Play Store app if you played in Chrome first.",
-        "bk.save": "💾 Save backup",
+        "bk.save": "💾 Save",
         "bk.share": "📤 Share",
-        "bk.load": "📂 Restore backup",
+        "bk.load": "📂 Restore",
         "bk.saved": "Backup saved as {file}. You can find it in Downloads.",
         "bk.shared": "Backup shared.",
         "bk.none": "There is no progress to save yet.",
@@ -5427,9 +5429,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.ok": "Okay!",
         "bk.title": "💾 Sicherung",
         "bk.intro": "Speichere alle Profile und ihren Fortschritt in einer Datei. So kannst du auf einem anderen Handy weiterspielen, oder in der App aus dem Play Store, wenn du vorher in Chrome gespielt hast.",
-        "bk.save": "💾 Sicherung speichern",
+        "bk.save": "💾 Speichern",
         "bk.share": "📤 Teilen",
-        "bk.load": "📂 Sicherung zurückholen",
+        "bk.load": "📂 Laden",
         "bk.saved": "Sicherung als {file} gespeichert. Du findest sie unter Downloads.",
         "bk.shared": "Sicherung geteilt.",
         "bk.none": "Es gibt noch keinen Fortschritt zum Speichern.",
@@ -17973,7 +17975,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '68.1';
+            const APP_VERSION = '68.2';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;

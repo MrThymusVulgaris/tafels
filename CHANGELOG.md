@@ -6,6 +6,8 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 - **v68**
   - The changelog is written as a list of changes per version and shown in the app as nested lists.
+  - The "What's new" entry in the settings is now a full-width row aligned with the other settings rows.
+  - Backup buttons have shorter labels and stay on one row, with tighter spacing on narrow screens.
 - **v67**
   - Smoother on slower phones, with unchanged visuals.
   - The effects canvas stops its animation-frame loop when there is nothing to draw and wakes when an effect starts.
