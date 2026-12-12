@@ -3646,6 +3646,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             box-shadow: 0 0 26px rgba(124, 117, 240, 0.22), 0 14px 34px rgba(5, 3, 30, 0.5);
         }
         #screen-heatmap.modal-backdrop { background: rgba(8, 5, 40, 0.72); }
+        /* v69: meer ruimte voor de vakjes: koprij en kolom met tafelnummers smal, minder dubbele marges, legenda naast de titel */
+        .heatmap-grid { grid-template-columns: 16px repeat(var(--hm-c, 12), minmax(0, 1fr)); grid-template-rows: 16px repeat(var(--hm-c, 12), minmax(0, 1fr)); }
+        #screen-heatmap.modal-backdrop { padding: clamp(4px, 1vh, 10px) 6px; }
+        #screen-heatmap .modal-card { padding: 7px; gap: 7px; }
+        #screen-heatmap .heatmap-panel { padding: 2px 1px 3px; gap: 6px; background: none; border: 0; }
+        #screen-heatmap .heatmap-detail { padding: 5px 9px; min-height: calc(3 * 1.3em + 2px + 12px); }
+        .hm-cell { font-size: clamp(0.6rem, 2.9vw, 0.8rem); }
+        .hm-head { font-size: clamp(0.6rem, 2.7vw, 0.75rem); }
+        .heatmap-detail .hd-need { color: #fcd34d; font-weight: 800; }
         #screen-heatmap .modal-card { background: linear-gradient(180deg, #221d60, #0f0c3a); }
         #screen-summary .end-title { color: #ffffff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
         #screen-summary .end-badge { background: linear-gradient(180deg, #fde047, #f59e0b); border: 2px solid #fff3b0; box-shadow: 0 3px 0 #b45309; }
@@ -14718,16 +14727,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const avgStr = _d(stats.avgTime, 1, 1);
                 const wrong = stats.attempts - stats.correct;
                 const times = _t('hm.asked', { n: stats.attempts });
-                detailEl.innerHTML = `<span class="hd-title"><strong>${factor} × ${table} = ${prod}</strong> (${info.label})</span>`
+                // v69: "nog N× goed voor gekend" staat achter de titel, zodat het vak drie regels nodig heeft in plaats van vier
+                detailEl.innerHTML = `<span class="hd-title"><strong>${factor} × ${table} = ${prod}</strong> (${info.label})${need > 0 ? ` · <span class="hd-need">${_t('hm.need', { n: need })}</span>` : ''}</span>`
                     + `<span class="hd-line"><strong class="hd-count">${times}</strong> · ${_t('hm.right', { n: stats.correct })}`
-                    + `${wrong > 0 ? `, ${_t('hm.wrong', { n: wrong })}` : ''} · ${accPct}% · ${_t('hm.avg')} <strong class="hd-time">${avgStr} s</strong></span>`
-                    + (need > 0 ? `<span class="hd-line">${_t('hm.need', { n: need })}</span>` : '');
+                    + `${wrong > 0 ? `, ${_t('hm.wrong', { n: wrong })}` : ''} · ${accPct}% · ${_t('hm.avg')} <strong class="hd-time">${avgStr} s</strong></span>`;
             }
 
             function renderHeatmapMatrix(gridEl, detailEl) {
                 const nMax = state.maxN;
                 gridEl.innerHTML = '';
                 gridEl.style.setProperty('--hm-n', String(nMax + 1));
+                gridEl.style.setProperty('--hm-c', String(nMax));
                 document.querySelectorAll('.hm-title-n').forEach((el) => { el.textContent = `${nMax}×${nMax} Heatmap`; });
 
                 const corner = document.createElement('div');
@@ -18200,7 +18210,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '68.7';
+            const APP_VERSION = '69.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
