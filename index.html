@@ -17907,12 +17907,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '66.1';
+            const APP_VERSION = '66.2';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
             // Changelog in de app: CHANGELOG.md komt via de service worker mee in de cache (ook offline).
-            // Eenvoudige weergave van de eigen opmaak: ## datum, - regels, **vet** en `code`.
+            // Eenvoudige weergave van de eigen opmaak: - regels, **vet** en `code`; ## datumkoppen worden overgeslagen.
             (function changelogView() {
                 const el = document.getElementById('cl-modal'), body = document.getElementById('cl-body');
                 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -17922,8 +17922,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     const close = () => { if (list) { html += '</ul>'; list = false; } };
                     md.replace(/\r/g, '').split('\n').forEach((ln) => {
                         const line = ln.trim();
-                        if (!line || /^# /.test(line)) { close(); return; }
-                        if (/^#{2,} /.test(line)) { close(); html += `<h4>${inline(line.replace(/^#+ /, ''))}</h4>`; return; }
+                        if (!line || /^# /.test(line)) return;
+                        if (/^#{2,} /.test(line)) return;   // datumkoppen tonen we niet: één doorlopende lijst
                         if (/^[-*] /.test(line)) { if (!list) { html += '<ul>'; list = true; } html += `<li>${inline(line.slice(2))}</li>`; return; }
                         close(); html += `<p>${inline(line)}</p>`;
                     });
