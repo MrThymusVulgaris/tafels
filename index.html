@@ -3474,6 +3474,22 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         @keyframes chFloat { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
         .ch-msg { max-width: 340px; font-size: 0.92rem; font-weight: 800; line-height: 1.35; color: #fff7ed; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); opacity: 0; transition: opacity 0.6s; }
         .ch-msg.show { opacity: 1; }
+        .ch-msg.hidden, .ch-card.hidden { display: none; }
+        /* kampioenskaart: om te screenshotten en mee op te scheppen */
+        .ch-card { width: 100%; max-width: 360px; padding: 14px 14px 12px; border-radius: 20px; text-align: left; background: linear-gradient(160deg, rgba(76, 29, 149, 0.92), rgba(30, 27, 75, 0.95)); border: 2px solid #fbbf24; box-shadow: 0 0 0 1px #78350f inset, 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(251, 191, 36, 0.3); opacity: 0; transform: translateY(12px); transition: opacity 0.6s, transform 0.6s; }
+        .ch-card.show { opacity: 1; transform: none; }
+        .chc-head { display: flex; align-items: center; gap: 12px; }
+        .chc-av.av { flex: 0 0 auto; width: 54px; height: 54px; font-size: 2.1rem; background: rgba(15, 12, 58, 0.7); --ring: 3px; --ring-in: -2px; }
+        .chc-who { display: flex; flex-direction: column; min-width: 0; }
+        .chc-name { font-size: 1.25rem; font-weight: 900; color: #fff; line-height: 1.15; overflow-wrap: anywhere; }
+        .chc-line { font-size: 1rem; font-weight: 900; color: #fde68a; line-height: 1.2; }
+        .chc-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+        .chc-t { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 3px 6px; border-radius: 12px; background: rgba(15, 12, 58, 0.55); border: 1px solid rgba(251, 191, 36, 0.3); text-align: center; }
+        .chc-i { font-size: 1rem; line-height: 1.1; }
+        .chc-t b { font-size: 0.95rem; font-weight: 900; color: #fff; white-space: nowrap; }
+        .chc-t small { font-size: 0.62rem; font-weight: 800; color: #c7d2fe; line-height: 1.15; }
+        .chc-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin-top: 10px; font-size: 0.72rem; font-weight: 800; color: #fde68a; }
+        .chc-foot .pr-mini { margin-right: 0; }
         .ch-actions { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 8px; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.5s; }
         .ch-actions.show { opacity: 1; pointer-events: auto; }
         .ch-actions .bx-btn { width: 100%; }
@@ -4194,6 +4210,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Uitdoen",
         "mk.equip": "Gebruiken",
         "close": "Sluiten",
+        "chc.title": "je bent een tafelkampioen!",
+        "chc.time": "van start tot kampioen",
+        "chc.practice": "oefentijd",
+        "chc.level": "jouw level",
+        "chc.hours": { one: "{n} uur", other: "{n} uur" },
+        "chc.hm": "{h} u {m} min",
+        "chc.min": "{m} min",
+        "chc.foot": "Tafels 1 t/m {n} · {m}/{m} ⭐",
         "pr.title": "Prestige {n}",
         "pr.start": "🏅 Prestige {n} starten",
         "pr.startSub": "Begin opnieuw, met een gouden rand om je level",
@@ -4570,6 +4594,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Take off",
         "mk.equip": "Use",
         "close": "Close",
+        "chc.title": "you are a times table champion!",
+        "chc.time": "from start to champion",
+        "chc.practice": "practice time",
+        "chc.level": "your level",
+        "chc.hours": { one: "{n} hour", other: "{n} hours" },
+        "chc.hm": "{h} h {m} min",
+        "chc.min": "{m} min",
+        "chc.foot": "Times tables 1 to {n} · {m}/{m} ⭐",
         "pr.title": "Prestige {n}",
         "pr.start": "🏅 Start prestige {n}",
         "pr.startSub": "Start again, with a golden border around your level",
@@ -5278,6 +5310,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Ablegen",
         "mk.equip": "Benutzen",
         "close": "Schließen",
+        "chc.title": "du bist ein Einmaleins-Meister!",
+        "chc.time": "vom Start bis zum Meister",
+        "chc.practice": "Übungszeit",
+        "chc.level": "dein Level",
+        "chc.hours": { one: "{n} Stunde", other: "{n} Stunden" },
+        "chc.hm": "{h} Std. {m} Min.",
+        "chc.min": "{m} Min.",
+        "chc.foot": "Reihen 1 bis {n} · {m}/{m} ⭐",
         "pr.title": "Prestige {n}",
         "pr.start": "🏅 Prestige {n} starten",
         "pr.startSub": "Fang neu an, mit einem goldenen Rand um dein Level",
@@ -6238,6 +6278,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 <div id="ch-tiles" class="ch-tiles" aria-hidden="true"></div>
                 <div id="ch-trophy" class="ch-trophy" aria-hidden="true">🏆</div>
                 <p id="ch-msg" class="ch-msg">Alle 12 tafels op 3 sterren: 36 van de 36! Jij kent de tafels van 1 tot en met 12 door en door. Hartelijk gefeliciteerd!</p>
+                <div id="ch-card" class="ch-card hidden"></div>
                 <div id="ch-actions" class="ch-actions">
                     <button type="button" id="ch-claim" class="bx-btn go">🎁 Pak je bonus (+5.000 XP)</button>
                     <div class="ch-row">
@@ -11779,7 +11820,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const PR_MAX = 5;
             function prLoad(id = state.profileId) {
                 const d = readJSON(`tafels_${id}_prest`, null) || {};
-                return { n: Math.max(0, Math.min(PR_MAX, Math.floor(Number(d.n) || 0))), bank: Math.max(0, Number(d.bank) || 0), top: Math.max(0, Number(d.top) || 0) };
+                return { n: Math.max(0, Math.min(PR_MAX, Math.floor(Number(d.n) || 0))), bank: Math.max(0, Number(d.bank) || 0), top: Math.max(0, Number(d.top) || 0), at: Math.max(0, Number(d.at) || 0) };
             }
             const prLevel = (id) => prLoad(id).n;
             const prChipTxt = (n) => (n > 1 ? `🏅${n}` : '🏅');
@@ -16744,7 +16785,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ================================================================
             const CHAMP_XP = 5000;
             // seen = scherm gezien voor tafels t/m 12 (zo heette het altijd), seen10 = voor tafels t/m 10; de bonus kan maar één keer
-            const champLoad = () => { const d = readJSON(pk('champ'), null) || {}; return { seen: !!d.seen, seen10: !!d.seen10, claimed: !!d.claimed, packTip: !!d.packTip }; };
+            const champLoad = () => { const d = readJSON(pk('champ'), null) || {}; return { seen: !!d.seen, seen10: !!d.seen10, claimed: !!d.claimed, packTip: !!d.packTip, card: (d.card && typeof d.card === 'object') ? d.card : null }; };
             const champSeen = (d) => (state.maxN === 12 ? d.seen : (d.seen || d.seen10));
             // Na een wissel van bereik opent het kampioensscherm pas na minstens één gespeelde ronde in dat bereik (geen bonus zonder te spelen)
             const champEligible = () => { const r = readJSON(pk('range'), null); return !r || (Number(r.played) || 0) >= 1; };
@@ -16773,7 +16814,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 chEl('ch-msg').textContent = _t('ch.msg', { n, m: 3 * n });
                 chEl('ch-tip').textContent = _t('ch.tip', { m: 3 * n });
                 chEl('ch-tiles').innerHTML = Array.from({ length: n }, (_, i) => `<div class="ch-tile"><b>${i + 1}</b><span>★★★</span></div>`).join('');
-                ['ch-title', 'ch-trophy', 'ch-msg', 'ch-actions'].forEach((id) => chEl(id).classList.remove('show'));
+                ['ch-title', 'ch-trophy', 'ch-msg', 'ch-card', 'ch-actions'].forEach((id) => chEl(id).classList.remove('show'));
                 chEl('ch-trophy').classList.remove('slam');
                 chEl('screen-champ').classList.remove('ch-dark', 'ch-build', 'ch-boom');
                 champSyncButtons();
@@ -16785,7 +16826,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 scr.querySelector('.ch-kicker').classList.remove('pre');
                 chEl('ch-tiles').classList.remove('wave', 'charge');
                 chEl('ch-tiles').querySelectorAll('.ch-tile').forEach((t) => t.classList.add('lit'));
-                ['ch-title', 'ch-trophy', 'ch-msg', 'ch-actions'].forEach((id) => chEl(id).classList.add('show'));
+                ['ch-title', 'ch-trophy', 'ch-msg', 'ch-card', 'ch-actions'].forEach((id) => chEl(id).classList.add('show'));
                 champSyncButtons();
                 chPhase = 'done';
             }
@@ -16793,10 +16834,62 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (currentScreen !== 'champ' || !vfx.particles) return;
                 fx.spawnFirework(fx.width * (0.15 + Math.random() * 0.7), fx.height * (0.12 + Math.random() * 0.3));
             }
+            // Begin van de speler: het moment van de prestige, anders het aanmaken van het profiel (zit in de id: 'p' + tijd)
+            function champStartAt() {
+                const p = prLoad();
+                if (p.n > 0) return p.at;
+                const t = parseInt(String(state.profileId || '').slice(1), 36);
+                return t > 1.5e12 && t < Date.now() + 864e5 ? t : 0;
+            }
+            function champCardSnap(first) {
+                let sums = 0, cor = 0, secs = 0;
+                Object.values(store.data || {}).forEach((e) => {
+                    if (!e || !e.attempts) return;
+                    sums += e.attempts;
+                    cor += typeof e.correct === 'number' ? e.correct : Math.max(0, e.attempts - (e.wrong || 0));
+                    secs += Number(e.totalTime) || 0;
+                });
+                const rec = readJSON(pk('rec'), {});
+                return { n: state.maxN, at: first ? Date.now() : 0, start: first ? champStartAt() : 0, sums, cor, secs: Math.round(secs), lvl: state.level, streak: rec.streak || 0, pr: prLevel() };
+            }
+            function champDur(ms) {
+                const days = Math.floor(ms / 864e5);
+                if (days >= 1) return _t('days', { n: days });
+                return _t('chc.hours', { n: Math.max(1, Math.round(ms / 36e5)) });
+            }
+            function champPractice(secs) {
+                const m = Math.max(1, Math.round(secs / 60));
+                return m >= 60 ? _t('chc.hm', { h: Math.floor(m / 60), m: m % 60 }) : _t('chc.min', { m });
+            }
+            function champCardRender(c) {
+                const el = chEl('ch-card');
+                const pr = profilesData.list.find((x) => x.id === state.profileId);
+                if (!c || !pr) { el.innerHTML = ''; el.classList.add('hidden'); chEl('ch-msg').classList.remove('hidden'); return; }
+                const v = cosView(pr);
+                const tiles = [
+                    ['🧮', _n(c.sums), _t('pp.answered')],
+                    ['🎯', c.sums ? `${Math.round((c.cor / c.sums) * 100)}%` : '–', _t('pp.right')]
+                ];
+                if (c.at && c.start && c.at > c.start) tiles.push(['📅', champDur(c.at - c.start), _t('chc.time')]);
+                tiles.push(['⏱️', champPractice(c.secs || 0), _t('chc.practice')]);
+                tiles.push(['📈', `LVL ${c.lvl}`, _t('chc.level')]);
+                if (c.streak) tiles.push(['🔥', String(c.streak), _t('pp.streak')]);
+                const date = c.at ? new Date(c.at).toLocaleDateString(I18N.lang, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+                el.innerHTML = `<div class="chc-head"><span class="av chc-av"${avAttrs(v.frame, v.aura)}>${avInner(v.emoji, v.aura, v.acc)}</span><div class="chc-who"><b class="chc-name ${v.nameCls}">${escapeHtml(pr.name)},</b><span class="chc-line">${_t('chc.title')}</span></div></div>
+                    <div class="chc-stats">${tiles.map((t) => `<div class="chc-t"><span class="chc-i" aria-hidden="true">${t[0]}</span><b>${t[1]}</b><small>${t[2]}</small></div>`).join('')}</div>
+                    <div class="chc-foot">${c.pr ? prChip(c.pr) : ''}<span>🏆 ${_t('chc.foot', { n: c.n, m: 3 * c.n })}</span>${date ? `<span>· ${date}</span>` : ''}</div>`;
+                el.classList.remove('hidden');
+                chEl('ch-msg').classList.add('hidden');
+            }
             function champPlay() {
                 champStop();
                 champReset();
                 const d = champLoad();
+                const first = !champSeen(d);
+                // Kampioenskaart: de stand op het moment dat je kampioen werd. Wie al kampioen was vóór deze versie,
+                // krijgt de stand van nu, zonder datum en zonder 'van start tot kampioen' (dat moment is niet bewaard).
+                if (!d.card || d.card.n !== state.maxN) { d.card = champCardSnap(first); champSave(d); }
+                champCardRender(d.card);
                 // De animatie speelt maar één keer; daarna opent het scherm meteen in de eindstand
                 if (champSeen(d)) { champFinalState(); return; }
                 if (state.maxN === 12) d.seen = true; else d.seen10 = true;
@@ -16859,7 +16952,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     audio.playLevelUp();
                     if (vfx.particles) { fx.spawnConfetti(fx.width * 0.1, fx.height * 0.55, 60); fx.spawnConfetti(fx.width * 0.9, fx.height * 0.55, 60); }
                 });
-                chLater(t1 + 2600, () => chEl('ch-msg').classList.add('show'));
+                chLater(t1 + 2600, () => { chEl('ch-msg').classList.add('show'); chEl('ch-card').classList.add('show'); });
                 chLater(t1 + 3900, () => {
                     audio.playStar(2);
                     if (vfx.particles) fx.spawnCoinFountain(fx.width * 0.5, fx.height * 0.6, 30, 1);
@@ -16925,7 +17018,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 list.push(store.data || {});
                 safeStorage.set(pk('prhm'), JSON.stringify(list));
                 // XP van de levels gaat naar de bank (eerst lezen, dan het level terugzetten)
-                safeStorage.set(pk('prest'), JSON.stringify({ n, bank: p.bank + levelXP(id), top: Math.max(p.top, state.level) }));
+                safeStorage.set(pk('prest'), JSON.stringify({ n, bank: p.bank + levelXP(id), top: Math.max(p.top, state.level), at: Date.now() }));
                 state.xp = 0; state.level = 1; state.shownLevel = 1; state.roundXP = 0;
                 saveXP();
                 store.clearStats();
