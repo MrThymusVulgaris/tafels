@@ -4,6 +4,8 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 ## 2026-12-13
 
+- **v81**
+  - Balancing: the round time bonus table has lower multipliers, most of all in the fastest tiers, so the steps between tiers are smaller. Faster rounds still earn more. The time bonus cards build on the new values, and the same tiers are highlighted in the round summary.
 - **v79**
   - The label on the question card for a spicy sum shows one short word instead of two.
   - The boss sound effect is fuller and louder: a double drum hit, a rising growl, a low brass stab and the two bells, with a deeper dip in the music.

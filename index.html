@@ -12553,11 +12553,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const newTally = () => ({ correct: 0, base: 0, streakXP: 0, speedXP: 0, fastCount: 0, chests: 0, chestXP: 0, diff: { known: { n: 0, xp: 0 }, hard: { n: 0, xp: 0 }, boss: { n: 0, xp: 0 } } });
             // Tijdbonus (seconden voor de hele ronde van 20 vragen); makkelijk aan te passen
             const TIME_TIERS = [
-                { max: 40,  mult: 1.75,  icon: '⚡', name: 'Bliksemsnel' },
-                { max: 50,  mult: 1.5,   icon: '☄️', name: 'Komeetvaart' },
-                { max: 60,  mult: 1.3,   icon: '🚀', name: 'Lichtsnelheid' },
-                { max: 75,  mult: 1.2,   icon: '🏎️', name: 'Turbostand' },
-                { max: 90,  mult: 1.125, icon: '🚴', name: 'Vlotte vaart' },
+                { max: 40,  mult: 1.4,   icon: '⚡', name: 'Bliksemsnel' },
+                { max: 50,  mult: 1.3,   icon: '☄️', name: 'Komeetvaart' },
+                { max: 60,  mult: 1.2,   icon: '🚀', name: 'Lichtsnelheid' },
+                { max: 75,  mult: 1.15,  icon: '🏎️', name: 'Turbostand' },
+                { max: 90,  mult: 1.1,   icon: '🚴', name: 'Vlotte vaart' },
                 { max: 180, mult: 1.05,  icon: '👟', name: 'Sprinter' },
                 { max: 300, mult: 1.025, icon: '🐢', name: 'Doorzetter' }
             ];
@@ -13169,7 +13169,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 evSummaryRows(rows);
                 if (tier && timeExtra > 0) {
                     const pTxt = `+${_d(Math.round((tier.mult - 1) * 1000) / 10)}%`;
-                    rows.push({ icon: tier.icon, label: `${tier.name} ${pTxt}`, sub: _t('vx.timeSub', { s: secs, p: pTxt }), value: timeExtra, big: tier.mult >= 1.25 });
+                    rows.push({ icon: tier.icon, label: `${tier.name} ${pTxt}`, sub: _t('vx.timeSub', { s: secs, p: pTxt }), value: timeExtra, big: tier.mult >= 1.2 });
                 }
                 evSummaryLoss(rows);
 
@@ -18846,7 +18846,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '79.3';
+            const APP_VERSION = '81.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
