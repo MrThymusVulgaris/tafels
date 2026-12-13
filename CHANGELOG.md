@@ -2,6 +2,14 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-13
+
+- **v71**
+  - Longer build-up on the champion screen: a low rumble with a heartbeat in the dark, tiles that light up faster and louder one after another while a counter fills up, a charge phase with a riser, trembling tiles and growing shakes, then a short inhale where everything is pulled inward before the impact.
+  - New sound effects for the rumble, riser, inhale and impact, built from swelling oscillators and looping filtered noise; the music dips during the build-up and returns at the impact. Skipping the animation stops the scheduled sounds and restores the music.
+  - Charge glow on the tiles now animates opacity on a pseudo-element instead of box-shadow; the counter and glow only use transform and opacity.
+  - Removed the small heading and the hint text from the champion screen.
+
 ## 2026-12-12
 
 - **v70**
