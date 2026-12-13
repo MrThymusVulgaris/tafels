@@ -7604,7 +7604,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         // Hoe de muziek wegzakt tijdens een geluid: [seconden, diepte]
         const SFX_DUCK = {
             playPackTear: [1.2, 0.5], playChampFanfare: [2.4, 0.35], playRecord: [1.5, 0.45], playStar: [0.9, 0.55],
-            playCardReveal: (a) => ((a[0] || 0) >= 2 ? [1.5, 0.45] : null), playFirework: [0.6, 0.65], playBossAppear: [1.3, 0.45], playSpicyAppear: [0.6, 0.7]
+            playCardReveal: (a) => ((a[0] || 0) >= 2 ? [1.5, 0.45] : null), playFirework: [0.6, 0.65], playBossAppear: [2.4, 0.45], playSpicyAppear: [0.6, 0.7]
         };
 
         /**
@@ -8395,16 +8395,32 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.noise(t, 0.035, 1800, 'bandpass', 0.16 * k);
                 this.tone(820, t, 0.04, 'triangle', 0.05 * k, 560, { pan, attack: 0.001 });
             }
-            // Er verschijnt een eindbaas (v80.1): een oosterse oorlogstrom in het tempo van Thijmens voorbeelden.
-            // DON ... DON-DON ... ka DOOON (een kwart, twee achtsten, en een zware slotslag)
+            // Bouwsteen: slag op een kleine, strak gespannen trom (shime-daiko): hoog en droog, houdt het ritme bij
+            shimeHit(t, k = 1, pan = 0) {
+                this.tone(560, t, 0.07, 'triangle', 0.05 * k, 430, { pan, attack: 0.001 });
+                this.noise(t, 0.05, 1500, 'bandpass', 0.22 * k);
+                this.noise(t, 0.09, 650, 'bandpass', 0.18 * k);
+            }
+            // Er verschijnt een eindbaas (v82.2): een taikogroep, opgebouwd zoals taikoritmes worden uitgesproken (kuchi shoga):
+            // DON = volle slag, do-ko = twee snelle slagen, ka = rand. Eronder houdt een shime-daiko de zestienden bij (ji-uchi)
+            // die aanzwellen naar de slotslag. Grote trom: DON . do-ko DON . do-ko DON-DON ka-ka DOOON
             playBossAppear() {
                 if (!this.ready()) return;
                 const now = this.ctx.currentTime;
-                this.taikoHit(now, 0.8, -0.1);
-                this.taikoHit(now + 0.4, 0.65, 0.1);
-                this.taikoHit(now + 0.6, 0.7, -0.05);
-                this.taikoRim(now + 0.88, 0.6, 0.2);
-                this.taikoHit(now + 1.0, 1, 0);
+                const S = 0.1;   // een zestiende (150 bpm)
+                // ji-uchi: shime-daiko in zestienden, zacht beginnen en aanzwellen, om en om links en rechts
+                for (let i = 0; i < 13; i++) {
+                    const acc = i % 2 === 0 ? 1 : 0.6;
+                    this.shimeHit(now + i * S, (0.35 + 0.5 * i / 12) * acc, i % 2 ? 0.3 : -0.3);
+                }
+                // grote trom
+                const big = [[0, 0.85], [3, 0.45], [4, 0.5], [5, 0.75], [7, 0.45], [8, 0.5], [9, 0.8], [10, 0.85]];
+                big.forEach(([n, k], i) => this.taikoHit(now + n * S, k, i % 2 ? 0.12 : -0.12));
+                this.taikoRim(now + 11 * S, 0.7, -0.25);
+                this.taikoRim(now + 11.5 * S, 0.8, 0.25);
+                // slotslag: twee grote trommen tegelijk, iets uit elkaar gepand
+                this.taikoHit(now + 13 * S, 1, -0.15);
+                this.taikoHit(now + 13 * S + 0.012, 0.8, 0.15);
             }
             // Bouwsteen: één klik van castagnetten: hard hout op hout, een korte houtige toon met een droge ruistik
             castClick(t, k = 1, pan = 0) {
@@ -18879,7 +18895,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '82.1';
+            const APP_VERSION = '82.2';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;

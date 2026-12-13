@@ -6,7 +6,8 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 - **v82**
   - The boss sound effect is now a war drum pattern without a fixed pitch, so it fits any key of the music: deep drum hits with a skin slap and a low rumble, plus short rim clicks, built from new drum helpers.
-  - The war drum hits are retuned after comparing with reference recordings: most energy now sits in the range a phone speaker can play, with a stronger skin slap and body, a quick pitch drop on impact and a second drum a few milliseconds later; the rhythm follows a slower, heavier pattern.
+  - The war drum hits are retuned after comparing with reference recordings: most energy now sits in the range a phone speaker can play, with a stronger skin slap and body, a quick pitch drop on impact and a second drum a few milliseconds later; the rhythm follows a heavier pattern.
+  - The boss pattern is fuller, built like a taiko ensemble: a small high drum keeps a growing sixteenth-note base rhythm, while the big drum plays full strokes, quick double strokes and rim clicks towards a doubled final hit.
   - The spicy sum sound effect is now a castanet roll with two accents before the short guitar strum, built from very short wooden clicks instead of the sustained shaker noise.
   - The spicy question card stands out more: a warmer gradient, a red border with a fixed glow and two chili watermarks. When it appears, the chilies pop in and the label shakes once, using one-shot transform animations; calm mode and reduced motion show the still card.
 - **v81**
