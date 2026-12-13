@@ -3464,9 +3464,21 @@ body.no-motion .bxo-rays { animation: none !important; }
         .question-card[data-diff] .qc-wm { display: block; }
         .qc-wm::before, .qc-wm::after { position: absolute; line-height: 1; }
         .question-card[data-diff] .question-math { position: relative; z-index: 1; }
-        .question-card[data-diff="hard"] { background: linear-gradient(180deg, #fff1e6, #ffd7c2); border-color: #ea580c; border-bottom-color: #9a3412; animation: none; }
-        .question-card[data-diff="hard"]::before { border-color: rgba(194, 65, 12, 0.4); }
-        .question-card[data-diff="hard"] .qc-wm::before { content: "🌶️"; right: -6px; bottom: -12px; font-size: 4.6rem; opacity: 0.18; transform: rotate(-14deg); }
+        /* v80: pittig is opvallender: warmer verloop, rode rand met vaste gloed en twee pepers (groot rechts, klein links) */
+        .question-card[data-diff="hard"] { background: radial-gradient(120% 130% at 50% 0%, #fff4e8 0%, #ffd2b0 62%, #fdba8c 100%); border-color: #dc2626; border-bottom-color: #991b1b; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.28), 0 0 20px rgba(249, 115, 22, 0.5), 0 12px 26px rgba(0, 0, 0, 0.35); animation: none; }
+        .question-card[data-diff="hard"]::before { border-color: rgba(220, 38, 38, 0.45); }
+        .question-card[data-diff="hard"] .qc-wm::before { content: "🌶️"; right: -4px; bottom: -10px; font-size: 5.2rem; opacity: 0.3; transform: rotate(-14deg); }
+        .question-card[data-diff="hard"] .qc-wm::after { content: "🌶️"; left: -6px; top: -8px; font-size: 3rem; opacity: 0.2; transform: scaleX(-1) rotate(-20deg); }
+        .question-card[data-diff="hard"] .qc-tag { font-size: 0.8rem; padding: 3px 5px 3px 9px; }
+        /* eenmalig bij het verschijnen: de pepers springen erin en het label schudt kort (castagnetten) */
+        .question-card[data-diff="hard"] .qc-wm.pop::before { animation: wmPopR 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .question-card[data-diff="hard"] .qc-wm.pop::after { animation: wmPopL 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s backwards; }
+        .question-card[data-diff="hard"] .qc-tag.on.shake { animation: qtShake 0.5s ease-out 0.15s; }
+        .question-card:has(.ev-stake.on)[data-diff="hard"] .qc-tag.on.shake { animation-name: qtShakeR; }
+        @keyframes wmPopR { from { transform: scale(0.4) rotate(-40deg); opacity: 0; } }
+        @keyframes wmPopL { from { transform: scaleX(-1) scale(0.4) rotate(10deg); opacity: 0; } }
+        @keyframes qtShake { 0%, 100% { transform: translateX(-50%) scale(1); } 20% { transform: translateX(-50%) scale(1.12) rotate(-6deg); } 40% { transform: translateX(-50%) scale(1.12) rotate(5deg); } 60% { transform: translateX(-50%) scale(1.06) rotate(-3deg); } 80% { transform: translateX(-50%) scale(1.02) rotate(1deg); } }
+        @keyframes qtShakeR { 0%, 100% { transform: scale(1); } 20% { transform: scale(1.12) rotate(-6deg); } 40% { transform: scale(1.12) rotate(5deg); } 60% { transform: scale(1.06) rotate(-3deg); } 80% { transform: scale(1.02) rotate(1deg); } }
         .question-card[data-diff="boss"] { background: radial-gradient(120% 140% at 50% 0%, #5b1428 0%, #2a0a1e 70%); border-color: #f59e0b; border-bottom-color: #7c2d12; box-shadow: 0 0 0 3px #7f1d1d, 0 12px 26px rgba(0, 0, 0, 0.45), inset 0 0 22px rgba(0, 0, 0, 0.35); animation: none; }
         .question-card[data-diff="boss"]::before { border-color: rgba(252, 211, 77, 0.35); }
         .question-card[data-diff="boss"] .qc-wm::before { content: "🐉"; right: -10px; bottom: -28px; font-size: 7.2rem; opacity: 0.16; transform: rotate(-12deg); }
@@ -3478,8 +3490,8 @@ body.no-motion .bxo-rays { animation: none !important; }
         .question-card:has(.ev-stake.on) .qc-tag { left: auto; right: 84px; transform: scale(0); }
         .question-card:has(.ev-stake.on) .qc-tag.on { transform: scale(1); }
         .question-card:has(.ev-stake.on) .qc-tag .qt-nm { display: none; }
-        body.no-motion .qc-tag { transition: none; }
-        @media (prefers-reduced-motion: reduce) { .qc-tag { transition: none; } }
+        body.no-motion .qc-tag, body.no-motion .qc-wm::before, body.no-motion .qc-wm::after { transition: none; animation: none !important; }
+        @media (prefers-reduced-motion: reduce) { .qc-tag, .qc-wm::before, .qc-wm::after { transition: none; animation: none !important; } }
         .ev-stake::after { content: ''; position: absolute; inset: -2px; border-radius: inherit; box-shadow: 0 0 12px 2px rgba(253, 224, 138, 0.75); opacity: 0.25; animation: esBreath 2.6s ease-in-out infinite alternate; pointer-events: none; }
         @keyframes esBreath { to { opacity: 0.9; } }
         .es-seal { position: relative; display: grid; place-items: center; flex: none; width: 2.35em; height: 2.35em; margin: -0.62em 0.05em -0.62em -0.75em; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #f87171, #b91c1c 55%, #6b0f14); box-shadow: 0 0 0 2px #fde68a, inset 0 0 0 1.5px rgba(127, 29, 29, 0.9), inset 0 -2px 3px rgba(0, 0, 0, 0.35), 0 3px 8px rgba(67, 33, 140, 0.4); font-style: normal; }
@@ -7586,13 +7598,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             playBonusChest: 0.593, playStar: 0.969, playRecord: 0.523, playCountRoll: 0.418,
             playLevelUp: 0.467, playFireIgnite: 0.715, playFirework: 0.419, playWrong: 0.747,
             playChestAnticipation: 0.49, playBeamEscalate: 0.688, playVictoryScore: 0.272, playVictoryX: 0.62, playBonusWin: 0.62,
-            playEveEnter: 0.33, playEveBuy: 0.47, playEveGain: 1.0, playEveLoss: 1.0, playEveCrack: 0.55, playEveToggle: 0.7, playEveFresh: 0.6, playEveDeny: 1.75, playEveLook: 1.0, playBossAppear: 1.0, playSpicyAppear: 1.15,
+            playEveEnter: 0.33, playEveBuy: 0.47, playEveGain: 1.0, playEveLoss: 1.0, playEveCrack: 0.55, playEveToggle: 0.7, playEveFresh: 0.6, playEveDeny: 1.75, playEveLook: 1.0, playBossAppear: 0.85, playSpicyAppear: 1.1,
             playGag: 1.0, playTitleGag: 1.0
         };
         // Hoe de muziek wegzakt tijdens een geluid: [seconden, diepte]
         const SFX_DUCK = {
             playPackTear: [1.2, 0.5], playChampFanfare: [2.4, 0.35], playRecord: [1.5, 0.45], playStar: [0.9, 0.55],
-            playCardReveal: (a) => ((a[0] || 0) >= 2 ? [1.5, 0.45] : null), playFirework: [0.6, 0.65], playBossAppear: [1.3, 0.45], playSpicyAppear: [0.6, 0.7]
+            playCardReveal: (a) => ((a[0] || 0) >= 2 ? [1.5, 0.45] : null), playFirework: [0.6, 0.65], playBossAppear: [3.0, 0.45], playSpicyAppear: [0.6, 0.7]
         };
 
         /**
@@ -8361,44 +8373,79 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const sh = [1661.22, 1396.91, 1174.66, 932.33];
                 sh.forEach((f, i) => this.bell(f, now + 0.16 + i * 0.075, 0.5, 0.035, i % 2 ? 0.3 : -0.3));
             }
-            // Er verschijnt een eindbaas (v79.1, voller): twee zware trommelslagen (da-DOEM), een aanzwellend drakengebrul dat omhoog
-            // trekt, een lage koperachtige stoot en twee onheilspellende klokken een halve toon uit elkaar
+            // Bouwsteen: één slag op een grote (taiko-achtige) trom (v80.1, naar Thijmens voorbeelden gemeten).
+            // De energie zit tussen 80 en 250 Hz (hoorbaar op een telefoonspeaker), met een vel-klap rond 300 tot 900 Hz en een stoktik.
+            // Twee trommen een paar ms na elkaar maken het voller, zoals een groep. Geen vaste toonhoogte. k = kracht 0..1
+            taikoHit(t, k = 1, pan = 0) {
+                // v82.3: groter en minder schel: lager gestemd, langer uitklinkend, minder hoge vel-klap
+                const o = { pan, attack: 0.003 };
+                this.tone(140, t, 0.09, 'sine', 0.16 * k, 86, o);                     // inslag: toon die snel zakt
+                this.tone(84, t + 0.01, 0.8 + 0.5 * k, 'sine', 0.17 * k, 70, o);      // romp van de trom
+                this.tone(84, t + 0.01, 0.6 + 0.3 * k, 'triangle', 0.09 * k, 72, o);  // romp, met boventonen (hoorbaar op een telefoon)
+                this.tone(158, t, 0.9, 'sine', 0.12 * k, 136, o);                     // tweede vel-modus
+                this.tone(236, t, 0.5, 'triangle', 0.05 * k, 205, o);                 // houtige boventoon, zachter
+                // tweede trom van de groep: alleen de inslag, iets later en anders gestemd (voller zonder zweving)
+                this.tone(128, t + 0.016, 0.1, 'sine', 0.1 * k, 78, { pan: -pan * 0.8 + 0.2, attack: 0.003 });
+                this.noise(t + 0.016, 0.14, 300, 'bandpass', 0.14 * k);
+                this.noise(t, 0.8, 230, 'bandpass', 1.4 * k);     // vel-klap met nagalm van de ketel, lager
+                this.noise(t, 0.2, 520, 'bandpass', 0.3 * k);
+                this.tone(55, t, 0.7, 'sine', 0.07 * k, 44);      // diepte eronder
+            }
+            // Bouwsteen: tik op de rand van de trom (ka)
+            taikoRim(t, k = 1, pan = 0) {
+                this.noise(t, 0.035, 1800, 'bandpass', 0.16 * k);
+                this.tone(820, t, 0.04, 'triangle', 0.05 * k, 560, { pan, attack: 0.001 });
+            }
+            // Bouwsteen: slag op een kleine, strak gespannen trom (shime-daiko): hoog en droog, houdt het ritme bij
+            shimeHit(t, k = 1, pan = 0) {
+                this.tone(560, t, 0.07, 'triangle', 0.05 * k, 430, { pan, attack: 0.001 });
+                this.noise(t, 0.05, 1500, 'bandpass', 0.22 * k);
+                this.noise(t, 0.09, 650, 'bandpass', 0.18 * k);
+            }
+            // Er verschijnt een eindbaas (v82.2): een taikogroep, opgebouwd zoals taikoritmes worden uitgesproken (kuchi shoga):
+            // DON = volle slag, do-ko = twee snelle slagen, ka = rand. Eronder houdt een shime-daiko de zestienden bij (ji-uchi)
+            // die aanzwellen naar de slotslag. Grote trom: DON . do-ko DON . do-ko DON-DON ka-ka DOOON
             playBossAppear() {
                 if (!this.ready()) return;
                 const now = this.ctx.currentTime;
-                // da-DOEM
-                this.tone(70, now, 0.3, 'sine', 0.14, 48);
-                this.noise(now, 0.08, 260, 'lowpass', 0.07);
-                this.tone(55, now + 0.16, 0.8, 'sine', 0.24, 36);
-                this.noise(now + 0.16, 0.16, 200, 'lowpass', 0.11);
-                // gebrul: twee ontstemde zaagtanden die aanzwellen en omhoog trekken, met ruis eronder
-                this.tone(61.74, now + 0.18, 0.75, 'sawtooth', 0.05, 98, { attack: 0.22 });
-                this.tone(65.41, now + 0.2, 0.72, 'sawtooth', 0.045, 92.5, { attack: 0.24 });
-                this.tone(123.47, now + 0.2, 0.6, 'square', 0.014, 185, { attack: 0.22 });
-                this.noise(now + 0.18, 0.7, 700, 'lowpass', 0.07);
-                // koperstoot op het hoogtepunt
-                this.tone(73.42, now + 0.42, 0.55, 'sawtooth', 0.04, 69.3);
-                this.tone(110, now + 0.42, 0.5, 'sawtooth', 0.025, 103.8);
-                // klokken
-                this.bell(146.83, now + 0.24, 0.6, 0.08, -0.25);
-                this.bell(138.59, now + 0.5, 0.9, 0.08, 0.25);
+                const S = 0.13;  // een zestiende (v82.4: 30% trager, ca. 115 bpm)
+                // ji-uchi: shime-daiko in zestienden, zacht beginnen en aanzwellen, om en om links en rechts
+                for (let i = 0; i < 13; i++) {
+                    const acc = i % 2 === 0 ? 1 : 0.6;
+                    this.shimeHit(now + i * S, (0.35 + 0.5 * i / 12) * acc, i % 2 ? 0.3 : -0.3);
+                }
+                // grote trom
+                const big = [[0, 0.85], [3, 0.45], [4, 0.5], [5, 0.75], [7, 0.45], [8, 0.5], [9, 0.8], [10, 0.85]];
+                big.forEach(([n, k], i) => this.taikoHit(now + n * S, k, i % 2 ? 0.12 : -0.12));
+                this.taikoRim(now + 11 * S, 0.7, -0.25);
+                this.taikoRim(now + 11.5 * S, 0.8, 0.25);
+                // slotslag: twee grote trommen tegelijk, iets uit elkaar gepand
+                this.taikoHit(now + 13 * S, 1, -0.15);
+                this.taikoHit(now + 13 * S + 0.012, 0.8, 0.15);
             }
-            // Er verschijnt een pittige som: een vlug maracasritme (chk-chk-chk) en een korte Spaanse gitaarslag (E-akkoord, frygisch)
+            // Bouwsteen: één klik van castagnetten: hard hout op hout, een korte houtige toon met een droge ruistik
+            castClick(t, k = 1, pan = 0) {
+                this.noise(t, 0.022, 3200, 'bandpass', 0.2 * k);
+                this.tone(2150 * (0.96 + 0.08 * Math.random()), t, 0.03, 'sine', 0.07 * k, 1500, { pan, attack: 0.001 });
+                this.tone(1180, t, 0.025, 'triangle', 0.045 * k, 900, { pan, attack: 0.001 });
+            }
+            // Er verschijnt een pittige som (v80): een flamencoroffel op castagnetten (trrr-ra-TA) en een korte Spaanse gitaarslag
             playSpicyAppear() {
                 if (!this.ready()) return;
                 const now = this.ctx.currentTime;
-                // maracas: korte hoge ruisstootjes, de laatste iets langer
-                [0, 0.075, 0.15].forEach((d, i) => this.noise(now + d, i === 2 ? 0.09 : 0.045, 6500, 'highpass', i === 1 ? 0.06 : 0.09));
-                // gitaarslag: snaren vlak na elkaar aangeslagen, getokkeld (driehoek + zachte zaagtand, snel uitklinkend)
+                // roffel: vier snelle klikjes, dan twee accenten
+                [0, 0.038, 0.076, 0.114].forEach((d, i) => this.castClick(now + d, 0.45 + i * 0.08, -0.2));
+                this.castClick(now + 0.2, 0.85, 0.15);
+                this.castClick(now + 0.32, 1, 0);
+                // gitaarslag (E-akkoord, frygisch), zachter dan de castagnetten
                 const strum = [82.41, 123.47, 164.81, 207.65, 246.94, 329.63];
                 strum.forEach((f, i) => {
-                    const t = now + 0.17 + i * 0.016;
+                    const t = now + 0.33 + i * 0.014;
                     const pan = -0.3 + i * 0.12;
-                    this.tone(f, t, 0.55, 'triangle', 0.06, null, { pan, attack: 0.004 });
-                    this.tone(f * 2, t, 0.22, 'sawtooth', 0.012, null, { pan, attack: 0.003 });
+                    this.tone(f, t, 0.5, 'triangle', 0.045, null, { pan, attack: 0.004 });
+                    this.tone(f * 2, t, 0.2, 'sawtooth', 0.009, null, { pan, attack: 0.003 });
                 });
-                // en de F erboven: de typische halve toon
-                this.tone(349.23, now + 0.3, 0.4, 'triangle', 0.045, null, { pan: 0.25, attack: 0.004 });
+                this.tone(349.23, now + 0.45, 0.35, 'triangle', 0.035, null, { pan: 0.25, attack: 0.004 });
             }
             // Item aan of uit: aan = twee bellen omhoog, uit = één lage klok
             playEveToggle(on) {
@@ -13731,8 +13778,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 tag.querySelector('.qt-nm').textContent = _t('qc.' + k);
                 tag.querySelector('.qt-x').textContent = '×' + DIFF_TIERS[k].mult;
                 tag.removeAttribute('aria-hidden');
+                const wm = card.querySelector('.qc-wm');
+                wm.classList.remove('pop'); tag.classList.remove('shake');
                 void tag.offsetWidth;
                 tag.classList.add('on');
+                if (k === 'hard') { wm.classList.add('pop'); tag.classList.add('shake'); }
                 if (k === 'boss') audio.playBossAppear();
                 else audio.playSpicyAppear();
             }
@@ -18846,7 +18896,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '81.0';
+            const APP_VERSION = '82.4';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
