@@ -12444,7 +12444,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const BX_CARDS = [
                 { id: 'xp10', r: 'common', icon: '🌟', name: 'Sterrenstof', text: '+15% XP op elk goed antwoord', k: 'xp', v: 0.15 },
                 { id: 'speed50', r: 'common', icon: '👟', name: 'Vlotte vingers', text: 'Snelheidsbonus +100%', k: 'speed', v: 1 },
-                { id: 'hard50', r: 'common', icon: '🌶️', name: 'Pittige hap', text: '+75% XP op moeilijke sommen', k: 'hard', v: 0.75 },
+                { id: 'hard50', r: 'common', icon: '🌶️', name: 'Pittige hap', text: '+75% XP op pittige sommen en eindbazen', k: 'hard', v: 0.75 },
                 { id: 'streak100', r: 'common', icon: '🔥', name: 'Vonkje', text: 'Reeksbonus +150%', k: 'streak', v: 1.5 },
                 { id: 'warm5', r: 'common', icon: '🏁', name: 'Vliegende start', text: 'Eerste 8 goede antwoorden: dubbele XP', k: 'warm', v: 8 },
                 { id: 'sprint50', r: 'common', icon: '🏃', name: 'Eindsprint', text: 'Vraag 16 t/m 20: +75% XP', k: 'sprint', v: 0.75 },
@@ -12452,17 +12452,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 { id: 'last', r: 'common', icon: '🥊', name: 'Slotstoot', text: 'Laatste vraag goed: +100 XP', k: 'last', v: 100 },
                 { id: 'xp25', r: 'rare', icon: '💫', name: 'Sterrenregen', text: '+35% XP op elk goed antwoord', k: 'xp', v: 0.35 },
                 { id: 'speed100', r: 'rare', icon: '🏎️', name: 'Turbovingers', text: 'Snelheidsbonus +200%', k: 'speed', v: 2 },
-                { id: 'hard100', r: 'rare', icon: '🌋', name: 'Vuurproef', text: '+150% XP op moeilijke sommen', k: 'hard', v: 1.5 },
+                { id: 'hard100', r: 'rare', icon: '🌋', name: 'Vuurproef', text: '+150% XP op pittige sommen en eindbazen', k: 'hard', v: 1.5 },
                 { id: 'chest2', r: 'rare', icon: '🎁', name: 'Rijke schat', text: 'Schatkisten leveren 3× zoveel op', k: 'chest', v: 3 },
                 { id: 'comeback', r: 'rare', icon: '💪', name: 'Tweede kans', text: 'Na een foutje: volgend goed antwoord +80 XP', k: 'comeback', v: 80 },
                 { id: 'shield', r: 'rare', icon: '🛡️', name: 'Reeksschild', text: 'Je eerste fout verbreekt je reeks niet', k: 'shield', v: 1 },
                 { id: 'star50', r: 'rare', icon: '🎓', name: 'Slimme leerling', text: 'Nieuwe tafelster: +75% sterbonus', k: 'star', v: 0.75 },
-                { id: 'fasthard', r: 'rare', icon: '🦸', name: 'Snelle held', text: 'Moeilijke som én snel: +60 XP extra', k: 'fasthard', v: 60 },
+                { id: 'fasthard', r: 'rare', icon: '🦸', name: 'Snelle held', text: 'Pittige som of eindbaas én snel: +60 XP extra', k: 'fasthard', v: 60 },
                 { id: 'chain', r: 'rare', icon: '⛓️', name: 'Bliksemketting', text: '3 snelle antwoorden achter elkaar: +80 XP', k: 'chain', v: 80 },
                 { id: 'total12', r: 'rare', icon: '🎼', name: 'Slotakkoord', text: '+12% op je totale ronde-XP', k: 'total', v: 0.12 },
                 { id: 'xp50', r: 'epic', icon: '💎', name: 'Diamantkracht', text: '+75% XP op elk goed antwoord', k: 'xp', v: 0.75 },
                 { id: 'speed200', r: 'epic', icon: '🌩️', name: 'Bliksemschicht', text: 'Snelheidsbonus +350%', k: 'speed', v: 3.5 },
-                { id: 'hard200', r: 'epic', icon: '🐲', name: 'Drakentemmer', text: '+300% XP op moeilijke sommen', k: 'hard', v: 3 },
+                { id: 'hard200', r: 'epic', icon: '🐲', name: 'Drakentemmer', text: '+300% XP op pittige sommen en eindbazen', k: 'hard', v: 3 },
                 { id: 'chest3', r: 'epic', icon: '💰', name: 'Schatkamer', text: 'Schatkisten leveren 5× zoveel op', k: 'chest', v: 5 },
                 { id: 'perfect2', r: 'epic', icon: '👑', name: 'Kroonbonus', text: 'Perfecte ronde: +1.000 XP extra', k: 'perfect', v: 2 },
                 { id: 'time100', r: 'epic', icon: '⏱️', name: 'Tijdmeester', text: 'Tijdbonus +150%', k: 'time', v: 1.5 },
@@ -12472,7 +12472,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 { id: 'rainbow', r: 'epic', icon: '🎨', name: 'Kleurenset', text: '3 kaarten van verschillende zeldzaamheid: +500 XP', k: 'rainbow', v: 500 },
                 { id: 'perftime', r: 'epic', icon: '💯', name: 'Vlekkeloos & vlot', text: 'Perfecte ronde mét tijdbonus: +600 XP', k: 'perftime', v: 600 },
                 { id: 'xp100', r: 'legend', icon: '☀️', name: 'Gouden ronde', text: '+150% XP op elk goed antwoord', k: 'xp', v: 1.5 },
-                { id: 'hard300', r: 'legend', icon: '🗡️', name: 'Eindbazenjager', text: '+500% XP op moeilijke sommen', k: 'hard', v: 5 },
+                { id: 'hard300', r: 'legend', icon: '🗡️', name: 'Eindbazenjager', text: '+500% XP op pittige sommen en eindbazen', k: 'hard', v: 5 },
                 { id: 'chest5', r: 'legend', icon: '🏰', name: 'Drakenschat', text: 'Schatkisten leveren 8× zoveel op', k: 'chest', v: 8 },
                 { id: 'speed400', r: 'legend', icon: '🌠', name: 'Komeetvingers', text: 'Snelheidsbonus +700%', k: 'speed', v: 7 },
                 { id: 'hot', r: 'legend', icon: '☄️', name: 'Vuurstaart', text: 'Vanaf een reeks van 10: +60% XP op goede antwoorden', k: 'hot', v: 0.6, t: 10 },
@@ -12486,7 +12486,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 { id: 'ev_kaars', r: 'common', icon: '🕯️', name: 'Fluisterkaars', lore: 'Haar vlam fluistert wat je nog niet wist.', price: 75000, b: { k: 'xp', v: 0.5, text: '+50% XP op elk goed antwoord' }, p: { k: 'endcut', v: 0.3, text: 'Een fout? Dan gaat aan het eind 30% van je ronde-XP weg' } },
                 { id: 'ev_munt', r: 'common', icon: '🪙', name: 'Gezichtloze munt', lore: 'Eén kant toont haast, de andere stilte.', price: 80000, b: { k: 'speed', v: 1, text: 'Snelheidsbonus telt dubbel' }, p: { k: 'slow', v: 0.6, t: 3, text: 'Antwoorden na 3 seconden leveren 60% minder op' } },
                 { id: 'ev_veer', r: 'common', icon: '🪶', name: 'Inktveer', lore: 'Schrijft met inkt die pas later zichtbaar wordt.', price: 85000, b: { k: 'flat', v: 80, text: '+80 XP op elk goed antwoord' }, p: { k: 'cold', v: 5, text: 'De eerste 5 vragen leveren geen XP op' } },
-                { id: 'ev_lantaarn', r: 'common', icon: '🏮', name: 'Mistlantaarn', lore: 'Verlicht alleen wat zich verborgen houdt.', price: 95000, b: { k: 'hard', v: 2, text: '+200% XP op moeilijke sommen' }, p: { k: 'easy', v: 1, text: 'Oude bekende sommen leveren geen XP op' } },
+                { id: 'ev_lantaarn', r: 'common', icon: '🏮', name: 'Mistlantaarn', lore: 'Verlicht alleen wat zich verborgen houdt.', price: 95000, b: { k: 'hard', v: 2, text: '+200% XP op pittige sommen en eindbazen' }, p: { k: 'easy', v: 1, text: 'Oude bekende sommen leveren geen XP op' } },
                 { id: 'ev_mantel', r: 'rare', icon: '🧥', name: 'Fluwelen mantel', lore: 'Wie hem draagt, loopt ongezien, tegen betaling.', price: 105000, b: { k: 'streak', v: 6, text: 'Reeksbonus ×7' }, p: { k: 'endcut', v: 0.5, text: 'Een fout? Dan gaat aan het eind 50% van je ronde-XP weg' } },
                 { id: 'ev_boek', r: 'rare', icon: '📖', name: 'Verzegeld boek', lore: 'Zijn laatste bladzijden openen zich pas later.', price: 115000, b: { k: 'late', v: 2, t: 13, text: 'Vraag 13 t/m 20: +200% XP' }, p: { k: 'endcut', v: 0.5, text: 'Een fout? Dan gaat aan het eind 50% van je ronde-XP weg' } },
                 { id: 'ev_kompas', r: 'rare', icon: '🧭', name: 'Duister kompas', lore: 'Wijst nooit naar het noorden, altijd naar een kist.', price: 120000, b: { k: 'chest', v: 10, text: 'Schatkisten leveren 10× zoveel op' }, p: { k: 'endcut', v: 0.4, text: 'Een fout? Dan gaat aan het eind 40% van je ronde-XP weg' } },
@@ -12505,7 +12505,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             _loc(EV_ITEMS, 'ev', ['name', 'lore', 'b.text', 'p.text']);
             // Uiterlijk en soort per effect
             const BX_TYPE = { xp: 'xp', speed: 'speed', hard: 'hard', streak: 'streak', hot: 'streak', warm: 'timing', sprint: 'timing', mile: 'timing', last: 'timing', chain: 'timing', chest: 'treasure', boss: 'treasure', comeback: 'guard', shield: 'guard', star: 'star', perfect: 'combo', time: 'combo', total: 'combo', team: 'combo', rainbow: 'combo', fasthard: 'combo', perftime: 'combo' };
-            const BX_TYPE_LABEL = { xp: 'XP-boost', speed: 'Snelheid', hard: 'Moeilijke sommen', streak: 'Reeks', hot: 'Reeks', warm: 'Start', sprint: 'Eindsprint', mile: 'Mijlpaal', last: 'Finale', chain: 'Combo', chest: 'Schatkist', boss: 'Eindbaas', comeback: 'Herstel', shield: 'Bescherming', star: 'Tafelster', perfect: 'Perfecte ronde', time: 'Tijd', total: 'Afsluiter', team: 'Combo', rainbow: 'Combo', fasthard: 'Combo', perftime: 'Combo' };
+            const BX_TYPE_LABEL = { xp: 'XP-boost', speed: 'Snelheid', hard: 'Pittige sommen en eindbazen', streak: 'Reeks', hot: 'Reeks', warm: 'Start', sprint: 'Eindsprint', mile: 'Mijlpaal', last: 'Finale', chain: 'Combo', chest: 'Schatkist', boss: 'Eindbaas', comeback: 'Herstel', shield: 'Bescherming', star: 'Tafelster', perfect: 'Perfecte ronde', time: 'Tijd', total: 'Afsluiter', team: 'Combo', rainbow: 'Combo', fasthard: 'Combo', perftime: 'Combo' };
             _locFlat(BX_TYPE_LABEL, 'ctype');
             const BX_BY_ID = {};
             BX_CARDS.forEach((c) => { BX_BY_ID[c.id] = c; });
@@ -18805,7 +18805,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '78.0';
+            const APP_VERSION = '78.1';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
