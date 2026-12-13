@@ -4,6 +4,10 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 ## 2026-12-13
 
+- **v74**
+  - Tricky sums and bosses are now recognisable while the sum is on screen: the question card takes on a matching look (a warm card for tricky sums, a dark dragon card for bosses) with a label on its top edge that shows the XP multiplier. The label uses the same classification as the XP awarded for the answer. The themed card takes precedence over the streak colours; calm mode shows the label without its pop-in.
+  - A short low sound effect plays when a boss appears: a drum hit, a growl and two bells a semitone apart, levelled with the other effects.
+  - The heatmap marks tricky sums and bosses with a small icon in the cell corner (bosses also get a gold ring), adds both to the legend, and names them with their multiplier in the cell details.
 - **v73**
   - A running bonus round is stored in local storage while it is played (on every answer, every second, on pause and when the page is hidden). After a crash or a closed app the start screen offers to resume it with the same score and remaining time, paused until the player continues; the bonus music then starts at the matching point.
   - The rotating rays behind the bonus round are drawn once per phase on a small canvas that the compositor only scales up, instead of three full-resolution conic-gradient layers. This cuts the graphics memory of the bonus round, which may help when the phone changes its refresh rate mid-round. The rays are redrawn when the canvas context is restored.
