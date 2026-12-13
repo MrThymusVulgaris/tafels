@@ -7604,7 +7604,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         // Hoe de muziek wegzakt tijdens een geluid: [seconden, diepte]
         const SFX_DUCK = {
             playPackTear: [1.2, 0.5], playChampFanfare: [2.4, 0.35], playRecord: [1.5, 0.45], playStar: [0.9, 0.55],
-            playCardReveal: (a) => ((a[0] || 0) >= 2 ? [1.5, 0.45] : null), playFirework: [0.6, 0.65], playBossAppear: [2.4, 0.45], playSpicyAppear: [0.6, 0.7]
+            playCardReveal: (a) => ((a[0] || 0) >= 2 ? [1.5, 0.45] : null), playFirework: [0.6, 0.65], playBossAppear: [3.0, 0.45], playSpicyAppear: [0.6, 0.7]
         };
 
         /**
@@ -8408,7 +8408,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             playBossAppear() {
                 if (!this.ready()) return;
                 const now = this.ctx.currentTime;
-                const S = 0.1;   // een zestiende (150 bpm)
+                const S = 0.13;  // een zestiende (v82.4: 30% trager, ca. 115 bpm)
                 // ji-uchi: shime-daiko in zestienden, zacht beginnen en aanzwellen, om en om links en rechts
                 for (let i = 0; i < 13; i++) {
                     const acc = i % 2 === 0 ? 1 : 0.6;
@@ -18896,7 +18896,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '82.3';
+            const APP_VERSION = '82.4';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
