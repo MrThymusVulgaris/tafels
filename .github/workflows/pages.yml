@@ -5,18 +5,21 @@
 # Na de deploy staat de link bovenaan de PR-tekst.
 # Vereist: Settings > Pages > Build and deployment > Source = "GitHub Actions".
 #
-# pull_request_target draait met de workflow en scripts van main en geldt als branch main,
-# zodat het mag deployen naar github-pages. Er wordt geen code uit de PR uitgevoerd: de
-# PR-bestanden worden alleen gekopieerd, en alleen van branches in deze repo (geen forks).
+# Draait alleen op main (push of workflow_dispatch), want alleen main mag naar github-pages
+# deployen. PR-wijzigingen starten deze workflow via pr-preview.yml. Er wordt geen code uit
+# een PR uitgevoerd: de PR-bestanden worden alleen gekopieerd, en alleen van branches in
+# deze repo (geen forks).
 name: Pages en PR-previews
 
 on:
   push:
     branches: [main]
-  pull_request_target:
-    branches: [main]
-    types: [opened, reopened, synchronize, closed]
   workflow_dispatch:
+    inputs:
+      closed_pr:
+        description: 'Nummer van een PR die net dicht is (zet een melding in de PR-tekst)'
+        required: false
+        default: ''
 
 permissions: {}
 
@@ -69,6 +72,7 @@ jobs:
         env:
           PREVIEWS: ${{ needs.build.outputs.previews }}
           SITE: ${{ needs.deploy.outputs.page_url }}
+          CLOSED_PR: ${{ inputs.closed_pr }}
         with:
           script: |
             // Zet de previewlink bovenaan de PR-tekst (na de regels "Requested by"), zodat je
@@ -104,10 +108,11 @@ jobs:
               ].join('\n'), false);
             }
 
-            if (context.eventName === 'pull_request_target' && context.payload.action === 'closed') {
-              await setBlock(context.payload.pull_request.number, [
+            const closed = Number(process.env.CLOSED_PR || 0);
+            if (closed) {
+              await setBlock(closed, [
                 START,
-                '📱 De preview van deze PR is weggehaald, omdat de PR dicht is.',
+                `📱 De preview van PR ${closed} is weggehaald, omdat de PR dicht is.`,
                 END,
               ].join('\n'), true);
             }
