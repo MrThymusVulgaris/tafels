@@ -2493,7 +2493,6 @@
         .st-chip:disabled { opacity: 0.45; }
         .st-range-confirm { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(251, 191, 36, 0.1); border: 1.5px solid rgba(252, 211, 77, 0.45); }
         .st-range-confirm .st-sub { color: #fde68a; line-height: 1.35; }
-        .bk-intro { line-height: 1.4; margin-bottom: 10px; }
         .bk-btns { margin-bottom: 4px; flex-wrap: nowrap; }
         .bk-btns .st-chip { flex: 1 1 auto; min-width: 0; padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         @media (max-width: 340px) { .bk-btns { gap: 4px; } .bk-btns .st-chip { padding: 0 6px; font-size: 0.74rem; } }
@@ -3432,6 +3431,33 @@ body.no-motion .bxo-rays { animation: none !important; }
         /* Avondzegel op de sommenkaart (v70): wat je met één fout kwijtraakt; spiegelbeeld van de reeksbadge */
         .ev-stake { position: absolute; top: -14px; left: 20px; z-index: 3; display: flex; align-items: center; gap: 5px; padding: 3px 11px 3px 3px; border-radius: 999px; border: 2px solid #fde68a; background: linear-gradient(135deg, #43218c, #170a3a); color: #fef3c7; font-size: 0.74rem; font-weight: 900; letter-spacing: 0.04em; white-space: nowrap; box-shadow: 0 3px 8px rgba(67, 33, 140, 0.4); transform: scale(0); transform-origin: 30% 50%; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s, border-color 0.3s; pointer-events: none; }
         .ev-stake.on { transform: scale(1); }
+        /* Pittige som en eindbaas: label op de bovenrand en een sommenvenster in thema (gaat voor op de reekskleuren) */
+        .qc-tag { position: absolute; top: -14px; left: 50%; z-index: 3; display: flex; align-items: center; gap: 5px; padding: 2px 4px 2px 8px; border-radius: 999px; border: 2px solid #fff7ed; color: #fff; font-size: 0.74rem; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; transform: translateX(-50%) scale(0); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; }
+        .qc-tag.on { transform: translateX(-50%) scale(1); }
+        .qc-tag .qt-ic { font-size: 0.95rem; line-height: 1; }
+        .qc-tag .qt-x { padding: 0 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); }
+        .question-card[data-diff="hard"] .qc-tag { background: linear-gradient(135deg, #fb923c, #dc2626); box-shadow: 0 3px 8px rgba(220, 38, 38, 0.45); }
+        .question-card[data-diff="boss"] .qc-tag { background: linear-gradient(135deg, #7f1d1d, #3b0764); border-color: #fcd34d; color: #fef3c7; box-shadow: 0 3px 10px rgba(127, 29, 29, 0.55); }
+        .qc-wm { position: absolute; inset: 0; border-radius: 23px; overflow: hidden; pointer-events: none; display: none; }
+        .question-card[data-diff] .qc-wm { display: block; }
+        .qc-wm::before, .qc-wm::after { position: absolute; line-height: 1; }
+        .question-card[data-diff] .question-math { position: relative; z-index: 1; }
+        .question-card[data-diff="hard"] { background: linear-gradient(180deg, #fff1e6, #ffd7c2); border-color: #ea580c; border-bottom-color: #9a3412; animation: none; }
+        .question-card[data-diff="hard"]::before { border-color: rgba(194, 65, 12, 0.4); }
+        .question-card[data-diff="hard"] .qc-wm::before { content: "🌶️"; right: -6px; bottom: -12px; font-size: 4.6rem; opacity: 0.18; transform: rotate(-14deg); }
+        .question-card[data-diff="boss"] { background: radial-gradient(120% 140% at 50% 0%, #5b1428 0%, #2a0a1e 70%); border-color: #f59e0b; border-bottom-color: #7c2d12; box-shadow: 0 0 0 3px #7f1d1d, 0 12px 26px rgba(0, 0, 0, 0.45), inset 0 0 22px rgba(0, 0, 0, 0.35); animation: none; }
+        .question-card[data-diff="boss"]::before { border-color: rgba(252, 211, 77, 0.35); }
+        .question-card[data-diff="boss"] .qc-wm::before { content: "🐉"; right: -10px; bottom: -28px; font-size: 7.2rem; opacity: 0.16; transform: rotate(-12deg); }
+        .question-card[data-diff="boss"] .qc-wm::after { content: "🔥"; left: -12px; top: -22px; font-size: 3.8rem; opacity: 0.1; transform: scaleX(-1) rotate(-12deg); }
+        .question-card[data-diff="boss"] .question-math { color: #fef3c7; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.7), 0 0 14px rgba(245, 158, 11, 0.35); }
+        .question-card[data-diff="boss"] .feedback-line.ok { color: #6ee7b7; }
+        .question-card[data-diff="boss"] .feedback-line.err { color: #fda4af; }
+        /* Met een avondzegel links en de reeks rechts: alleen icoon en vermenigvuldiger, tussen beide in */
+        .question-card:has(.ev-stake.on) .qc-tag { left: auto; right: 84px; transform: scale(0); }
+        .question-card:has(.ev-stake.on) .qc-tag.on { transform: scale(1); }
+        .question-card:has(.ev-stake.on) .qc-tag .qt-nm { display: none; }
+        body.no-motion .qc-tag { transition: none; }
+        @media (prefers-reduced-motion: reduce) { .qc-tag { transition: none; } }
         .ev-stake::after { content: ''; position: absolute; inset: -2px; border-radius: inherit; box-shadow: 0 0 12px 2px rgba(253, 224, 138, 0.75); opacity: 0.25; animation: esBreath 2.6s ease-in-out infinite alternate; pointer-events: none; }
         @keyframes esBreath { to { opacity: 0.9; } }
         .es-seal { position: relative; display: grid; place-items: center; flex: none; width: 2.35em; height: 2.35em; margin: -0.62em 0.05em -0.62em -0.75em; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #f87171, #b91c1c 55%, #6b0f14); box-shadow: 0 0 0 2px #fde68a, inset 0 0 0 1.5px rgba(127, 29, 29, 0.9), inset 0 -2px 3px rgba(0, 0, 0, 0.35), 0 3px 8px rgba(67, 33, 140, 0.4); font-style: normal; }
@@ -3733,9 +3759,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .hm-head { color: #8d8ad6; }
         .hm-head.col { color: #c7d2fe; }
         .hm-cell { background: var(--panel); border: 0; border-bottom: 3px solid var(--panel-edge); border-radius: 6px; color: #a5a3e6; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+        .hm-cell.dt-boss { position: relative; }
+        .hm-dt { position: absolute; top: 4px; right: 4px; font-size: 0.7em; font-style: normal; line-height: 1; text-shadow: none; pointer-events: none; }
+        .hd-dt { font-weight: 800; white-space: nowrap; }
         .hm-cell.fast { background: linear-gradient(180deg, #34d399, #059669); border-bottom-color: #065f46; color: #ffffff; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
         .hm-cell.slow { background: linear-gradient(180deg, #fcd34d, #f59e0b); border-bottom-color: #b45309; color: #422006; }
         .hm-cell.hard { background: linear-gradient(180deg, #fb7185, #e11d48); border-bottom-color: #9f1239; color: #ffffff; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
+        .hm-cell.dt-boss { box-shadow: inset 0 0 0 2px #fcd34d; }
         .hm-cell.active-cell { outline: 2.5px solid #ffffff; outline-offset: -1px; box-shadow: 0 0 10px rgba(255, 255, 255, 0.55); }
         .heatmap-detail { background: rgba(15, 12, 58, 0.7); border: 1.5px solid var(--panel-line); color: #c7d2fe; }
         .heatmap-detail strong { color: #ffffff; }
@@ -4330,6 +4360,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "hm.slow": "Bijna",
         "hm.need": { one: "nog 1× goed voor gekend", other: "nog {n}× goed voor gekend" },
         "hm.hard": "Oefenen",
+        "qc.hard": "Pittige som",
+        "qc.boss": "Eindbaas",
         "hm.notAsked": "Nog niet gevraagd",
         "hm.asked": { one: "1× gevraagd", other: "{n}× gevraagd" },
         "hm.right": "{n} goed",
@@ -4397,7 +4429,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.help": "Uitleg sterren",
         "st.ok": "Oké!",
         "bk.title": "💾 Back-up",
-        "bk.intro": "Bewaar alle profielen en hun voortgang in een bestand. Zo kun je verder spelen op een andere telefoon, of in de app uit de Play Store als je eerst in Chrome speelde.",
+        "bk.askOne": "Back-up van {name} van {date} terugzetten? De voortgang van {here} op dit toestel wordt vervangen. De andere profielen blijven staan. Dit kun je niet ongedaan maken.",
+        "bk.askAdd": "{name} uit de back-up van {date} toevoegen aan dit toestel? De andere profielen blijven staan.",
+        "bk.max": "Er staan al {n} profielen op dit toestel. Verwijder eerst een profiel en probeer het opnieuw.",
         "bk.save": "💾 Bewaren",
         "bk.share": "📤 Delen",
         "bk.load": "📂 Terugzetten",
@@ -4754,6 +4788,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "hm.slow": "Almost",
         "hm.need": { one: "1 more right to be known", other: "{n} more right to be known" },
         "hm.hard": "Practise",
+        "qc.hard": "Tricky sum",
+        "qc.boss": "Boss",
         "hm.notAsked": "Not asked yet",
         "hm.asked": { one: "Asked 1×", other: "Asked {n}×" },
         "hm.right": "{n} right",
@@ -4821,7 +4857,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.help": "About stars",
         "st.ok": "OK!",
         "bk.title": "💾 Backup",
-        "bk.intro": "Save all profiles and their progress to a file. That way you can keep playing on another phone, or in the Play Store app if you played in Chrome first.",
+        "bk.askOne": "Restore {name}'s backup from {date}? The progress of {here} on this device will be replaced. Other profiles stay as they are. This can't be undone.",
+        "bk.askAdd": "Add {name} from the backup of {date} to this device? Other profiles stay as they are.",
+        "bk.max": "There are already {n} profiles on this device. Delete a profile first and try again.",
         "bk.save": "💾 Save",
         "bk.share": "📤 Share",
         "bk.load": "📂 Restore",
@@ -5510,6 +5548,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "hm.slow": "Fast geschafft",
         "hm.need": { one: "noch 1× richtig bis gekonnt", other: "noch {n}× richtig bis gekonnt" },
         "hm.hard": "Üben",
+        "qc.hard": "Knifflig",
+        "qc.boss": "Endgegner",
         "hm.notAsked": "Noch nicht gefragt",
         "hm.asked": { one: "1× gefragt", other: "{n}× gefragt" },
         "hm.right": "{n} richtig",
@@ -5577,7 +5617,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.help": "Erklärung Sterne",
         "st.ok": "Okay!",
         "bk.title": "💾 Sicherung",
-        "bk.intro": "Speichere alle Profile und ihren Fortschritt in einer Datei. So kannst du auf einem anderen Handy weiterspielen, oder in der App aus dem Play Store, wenn du vorher in Chrome gespielt hast.",
+        "bk.askOne": "Sicherung von {name} vom {date} zurückholen? Der Fortschritt von {here} auf diesem Gerät wird ersetzt. Andere Profile bleiben erhalten. Das kann man nicht rückgängig machen.",
+        "bk.askAdd": "{name} aus der Sicherung vom {date} zu diesem Gerät hinzufügen? Andere Profile bleiben erhalten.",
+        "bk.max": "Auf diesem Gerät sind schon {n} Profile. Lösche zuerst ein Profil und versuche es noch einmal.",
         "bk.save": "💾 Speichern",
         "bk.share": "📤 Teilen",
         "bk.load": "📂 Laden",
@@ -6683,7 +6725,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     </div>
                     <div id="st-backup" class="st-card">
                         <h3 class="st-h" id="bk-h"></h3>
-                        <div id="bk-intro" class="st-sub bk-intro"></div>
                         <div class="st-chips bk-btns">
                             <button type="button" id="bk-save" class="st-chip"></button>
                             <button type="button" id="bk-share" class="st-chip hidden"></button>
@@ -6973,6 +7014,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             <div id="question-card" class="question-card">
                 <div id="streak-pill-badge" class="streak-pill-badge">🔥 5 OP EEN RIJ!</div>
                 <div id="ev-stake" class="ev-stake" role="status"></div>
+                <div class="qc-wm" aria-hidden="true"></div>
+                <div id="qc-tag" class="qc-tag" role="status"><span class="qt-ic" aria-hidden="true"></span><span class="qt-nm"></span><span class="qt-x"></span></div>
                 
                 <div id="question-text" class="question-math">7 × 8 = ?</div>
                 <div id="feedback-banner" class="feedback-line">Goed!</div>
@@ -7507,13 +7550,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             playBonusChest: 0.593, playStar: 0.969, playRecord: 0.523, playCountRoll: 0.418,
             playLevelUp: 0.467, playFireIgnite: 0.715, playFirework: 0.419, playWrong: 0.747,
             playChestAnticipation: 0.49, playBeamEscalate: 0.688, playVictoryScore: 0.272, playVictoryX: 0.62, playBonusWin: 0.62,
-            playEveEnter: 0.33, playEveBuy: 0.47, playEveGain: 1.0, playEveLoss: 1.0, playEveCrack: 0.55, playEveToggle: 0.7, playEveFresh: 0.6, playEveDeny: 1.75, playEveLook: 1.0,
+            playEveEnter: 0.33, playEveBuy: 0.47, playEveGain: 1.0, playEveLoss: 1.0, playEveCrack: 0.55, playEveToggle: 0.7, playEveFresh: 0.6, playEveDeny: 1.75, playEveLook: 1.0, playBossAppear: 0.7,
             playGag: 1.0, playTitleGag: 1.0
         };
         // Hoe de muziek wegzakt tijdens een geluid: [seconden, diepte]
         const SFX_DUCK = {
             playPackTear: [1.2, 0.5], playChampFanfare: [2.4, 0.35], playRecord: [1.5, 0.45], playStar: [0.9, 0.55],
-            playCardReveal: (a) => ((a[0] || 0) >= 2 ? [1.5, 0.45] : null), playFirework: [0.6, 0.65]
+            playCardReveal: (a) => ((a[0] || 0) >= 2 ? [1.5, 0.45] : null), playFirework: [0.6, 0.65], playBossAppear: [0.8, 0.6]
         };
 
         /**
@@ -8281,6 +8324,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.noise(now + 0.07, 0.3, 300, 'lowpass', 0.07);
                 const sh = [1661.22, 1396.91, 1174.66, 932.33];
                 sh.forEach((f, i) => this.bell(f, now + 0.16 + i * 0.075, 0.5, 0.035, i % 2 ? 0.3 : -0.3));
+            }
+            // Er verschijnt een eindbaas: een doffe trommelklap, een kort laag drakengegrom en twee onheilspellende klokken (halve toon omlaag)
+            playBossAppear() {
+                if (!this.ready()) return;
+                const now = this.ctx.currentTime;
+                this.tone(58, now, 0.65, 'sine', 0.2, 40);
+                this.noise(now, 0.12, 220, 'lowpass', 0.09);
+                this.tone(73.42, now + 0.03, 0.55, 'sawtooth', 0.035, 55, { attack: 0.09 });
+                this.tone(77.78, now + 0.05, 0.5, 'sawtooth', 0.03, 52, { attack: 0.1 });
+                this.noise(now + 0.04, 0.45, 520, 'lowpass', 0.05);
+                this.bell(146.83, now + 0.08, 0.55, 0.07, -0.2);
+                this.bell(138.59, now + 0.3, 0.75, 0.07, 0.2);
             }
             // Item aan of uit: aan = twee bellen omhoog, uit = één lage klok
             playEveToggle(on) {
@@ -12564,6 +12619,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 feverStatus: document.getElementById('fever-status'),
                 feverGoal: document.getElementById('fever-goal'),
                 questionCard: document.getElementById('question-card'),
+                qcTag: document.getElementById('qc-tag'),
                 streakPillBadge: document.getElementById('streak-pill-badge'),
                 questionText: document.getElementById('question-text'),
                 feedbackBanner: document.getElementById('feedback-banner'),
@@ -12738,6 +12794,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             const musicKeyFor = (name) => (name === 'evening' ? 'evening' : name === 'market' ? 'market' : (['profiles', 'profile', 'settings', 'start', 'summary', 'boost'].includes(name) ? 'menu' : (name === 'champ' ? 'booster' : null)));
 
+            let bkOnShow = () => {};   // back-upkaart bijwerken als de instellingen openen (gezet in het BACK-UP-blok)
             function showScreen(name) {
                 const prevScreen = currentScreen;
                 currentScreen = name;
@@ -12753,7 +12810,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (name === 'profile') renderProfilePage();
                 // Menumuziek loopt door over profielen, instellingen, tafelkeuze en statistieken; de puntenwinkel heeft een eigen nummer
                 audio.setScreenMusic(musicKeyFor(name));
-                if (name === 'settings') syncSettingsUI();
+                if (name === 'settings') { syncSettingsUI(); bkOnShow(); }
                 if (name === 'boost') bxMarkBtnSeen();
                 if (name === 'start' || name === 'boost') { bxRefreshBadge(); if (name === 'boost') bxRenderScreen(); setTimeout(() => { if (!(name === 'start' && champAutoCheck())) bxMaybeIntro(); }, 400); }
                 if (name === 'champ') champPlay(); else champStop();
@@ -13598,6 +13655,24 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 state.roundStartTime = performance.now();
             }
 
+            // Pittige som of eindbaas: het sommenvenster kleurt mee en krijgt een label met de vermenigvuldiger.
+            // Zelfde indeling als bij het antwoord (classifySum vóór store.record), dus label en XP kloppen altijd.
+            // Staat op data-diff, omdat updateStreakVisuals de className van de kaart steeds opnieuw zet.
+            function showDiffLook(cat) {
+                const card = els.questionCard, tag = els.qcTag;
+                const k = cat === 'boss' || cat === 'hard' ? cat : '';
+                tag.classList.remove('on');
+                if (!k) { delete card.dataset.diff; tag.setAttribute('aria-hidden', 'true'); return; }
+                card.dataset.diff = k;
+                tag.querySelector('.qt-ic').textContent = DIFF_TIERS[k].icon;
+                tag.querySelector('.qt-nm').textContent = _t('qc.' + k);
+                tag.querySelector('.qt-x').textContent = '×' + DIFF_TIERS[k].mult;
+                tag.removeAttribute('aria-hidden');
+                void tag.offsetWidth;
+                tag.classList.add('on');
+                if (k === 'boss') audio.playBossAppear();
+            }
+
             function renderQuestion() {
                 // Vergrendeling altijd als eerste resetten zodat vragen nooit vastlopen
                 state.isAnswering = true;
@@ -13610,6 +13685,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 els.questionText.textContent = `${q.factor} × ${q.table} = ?`;
                 flashEl(els.questionText, 'q-in', 520);
                 els.feedbackBanner.className = 'feedback-line';
+                showDiffLook(classifySum(store.get(q.factor, q.table)));
 
                 state.questionStartTime = performance.now();
 
@@ -14938,7 +15014,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const wrong = stats.attempts - stats.correct;
                 const times = _t('hm.asked', { n: stats.attempts });
                 // v69: "nog N× goed voor gekend" staat achter de titel, zodat het vak drie regels nodig heeft in plaats van vier
-                detailEl.innerHTML = `<span class="hd-title"><strong>${factor} × ${table} = ${prod}</strong> (${info.label})${need > 0 ? ` · <span class="hd-need">${_t('hm.need', { n: need })}</span>` : ''}</span>`
+                const dk = classifySum(stats);
+                const dtx = dk === 'boss' || dk === 'hard' ? `, <span class="hd-dt">${DIFF_TIERS[dk].icon} ${_t('qc.' + dk)} ×${DIFF_TIERS[dk].mult}</span>` : '';
+                detailEl.innerHTML = `<span class="hd-title"><strong>${factor} × ${table} = ${prod}</strong> (${info.label}${dtx})${need > 0 ? ` · <span class="hd-need">${_t('hm.need', { n: need })}</span>` : ''}</span>`
                     + `<span class="hd-line"><strong class="hd-count">${times}</strong> · ${_t('hm.right', { n: stats.correct })}`
                     + `${wrong > 0 ? `, ${_t('hm.wrong', { n: wrong })}` : ''} · ${accPct}% · ${_t('hm.avg')} <strong class="hd-time">${avgStr} s</strong></span>`;
             }
@@ -14975,6 +15053,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         cell.type = 'button';
                         cell.className = `hm-cell ${info.cls}`.trim();
                         cell.textContent = String(f * t);
+                        // Eindbazen (zelfde indeling als in de ronde) krijgen een gouden rand en een draakje in de hoek;
+                        // pittige sommen staan alleen in het detailvak, anders wordt het rooster te onrustig
+                        const dk = classifySum(stats);
+                        if (dk === 'boss') {
+                            cell.classList.add('dt-' + dk);
+                            const mk = document.createElement('i');
+                            mk.className = 'hm-dt';
+                            mk.setAttribute('aria-hidden', 'true');
+                            mk.textContent = DIFF_TIERS[dk].icon;
+                            cell.appendChild(mk);
+                        }
                         cell.setAttribute('aria-label', _t('aria.cell', { a: f, b: t, c: f * t }));
 
                         const selectCell = () => {
@@ -18823,10 +18912,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ================================================================
             // BACK-UP (v64): alle profielen en hun voortgang naar een bestand, en terug.
             // Bestand = tekst met JSON { app, v, ver, at, data: { tafels_*: string } }.
+            // v74: de export bevat alleen het huidige profiel (v: 2, met profile = de regel uit de profielenlijst en
+            // data = alleen tafels_<id>_*). Terugzetten vervangt alleen dat profiel (zelfde id, anders zelfde naam)
+            // of voegt het toe; de andere profielen en de toestelinstellingen blijven staan. v1-bestanden (alle profielen) werken nog.
             // .txt omdat Android dat overal kan delen en openen. De taalkeuze blijft van dit toestel.
             // ================================================================
             {
-                const BK_APP = 'tafels-oefenen', BK_V = 1, BK_KEEP = 'tafels_lang_v1';
+                const BK_APP = 'tafels-oefenen', BK_V = 2, BK_KEEP = 'tafels_lang_v1';
                 const bkEl = (id) => document.getElementById(id);
                 const bkKeys = () => {
                     const out = [];
@@ -18847,9 +18939,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     m.textContent = txt || '';
                     m.className = 'st-sub bk-msg' + (txt ? ' ' + (kind || 'ok') : ' hidden');
                 }
+                // Het huidige profiel: wie nu speelt, anders wie het laatst speelde
+                const bkCur = () => {
+                    const l = profilesData.list;
+                    return l.find((p) => p.id === state.profileId) || l.find((p) => p.id === profilesData.last) || (l.length === 1 ? l[0] : null);
+                };
+                const bkPrefix = (id) => `tafels_${id}_`;
+                const bkSame = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
                 function bkSync() {
                     bkEl('bk-h').textContent = _t('bk.title');
-                    bkEl('bk-intro').textContent = _t('bk.intro');
                     bkEl('bk-save').textContent = _t('bk.save');
                     bkEl('bk-share').textContent = _t('bk.share');
                     bkEl('bk-load').textContent = _t('bk.load');
@@ -18858,21 +18956,36 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     bkEl('bk-confirm').classList.toggle('hidden', !bkPending);
                 }
                 function bkBuild() {
-                    const keys = bkKeys();
+                    const cur = bkCur();
+                    if (!cur) return null;
+                    const pre = bkPrefix(cur.id);
                     const data = {};
-                    keys.forEach((k) => { const v = safeStorage.get(k); if (v != null) data[k] = v; });
-                    if (!bkNames(data.tafels_profiles_v1 || '').length) return null;
+                    bkKeys().forEach((k) => { if (k.indexOf(pre) === 0) { const v = safeStorage.get(k); if (v != null) data[k] = v; } });
                     const now = new Date();
                     const pad = (x) => String(x).padStart(2, '0');
                     const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-                    const text = JSON.stringify({ app: BK_APP, v: BK_V, ver: APP_VERSION, at: now.toISOString(), data });
-                    return { text, name: `tafels-backup-${stamp}.txt` };
+                    const text = JSON.stringify({ app: BK_APP, v: BK_V, ver: APP_VERSION, at: now.toISOString(), profile: cur, data });
+                    const fn = String(cur.name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase();
+                    return { text, name: `tafels-backup-${fn ? fn + '-' : ''}${stamp}.txt` };
                 }
                 function bkParse(text) {
                     let o;
                     try { o = JSON.parse(text); } catch (e) { return null; }
                     if (!o || o.app !== BK_APP || typeof o.v !== 'number' || o.v > BK_V || !o.data || typeof o.data !== 'object' || Array.isArray(o.data)) return null;
+                    const at = new Date(o.at);
                     const data = {};
+                    if (o.v >= 2) {
+                        // Eén profiel: alleen sleutels van dat profiel
+                        const p = o.profile;
+                        if (!p || typeof p !== 'object' || typeof p.id !== 'string' || !/^[A-Za-z0-9]{1,40}$/.test(p.id) || typeof p.name !== 'string' || !p.name.trim()) return null;
+                        const pre = bkPrefix(p.id);
+                        for (const k of Object.keys(o.data)) {
+                            const v = o.data[k];
+                            if (k.indexOf(pre) !== 0 || typeof v !== 'string') return null;
+                            data[k] = v;
+                        }
+                        return { one: true, profile: p, data, names: [p.name], at: isNaN(at) ? null : at };
+                    }
                     for (const k of Object.keys(o.data)) {
                         const v = o.data[k];
                         if (k.indexOf('tafels_') !== 0 || k === BK_KEEP || typeof v !== 'string') return null;
@@ -18880,7 +18993,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     }
                     const names = bkNames(data.tafels_profiles_v1 || '');
                     if (!names.length) return null;
-                    const at = new Date(o.at);
                     return { data, names, at: isNaN(at) ? null : at };
                 }
                 function bkRestore(data) {
@@ -18893,6 +19005,37 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     } catch (e) {
                         try {
                             bkKeys().forEach((k) => localStorage.removeItem(k));
+                            Object.keys(old).forEach((k) => { if (old[k] != null) localStorage.setItem(k, old[k]); });
+                        } catch (e2) {}
+                        return false;
+                    }
+                    try { sessionStorage.setItem('tafels_nosplash', '1'); sessionStorage.setItem('tafels_resume', 'settings'); sessionStorage.setItem('tafels_bkdone', '1'); } catch (e) {}
+                    location.reload();
+                    return true;
+                }
+                // Eén profiel terugzetten: vervangt het profiel met dezelfde id (anders dezelfde naam) of voegt het toe.
+                // Lukt het schrijven niet (vol), dan komt de oude stand van dat profiel en de profielenlijst terug.
+                function bkTarget(p) {
+                    const l = profilesData.list;
+                    return l.find((x) => x.id === p.id) || l.find((x) => bkSame(x.name, p.name)) || null;
+                }
+                function bkRestoreOne(b) {
+                    const p = b.profile, tgt = bkTarget(p);
+                    const touched = bkKeys().filter((k) => k === 'tafels_profiles_v1' || k.indexOf(bkPrefix(p.id)) === 0 || (tgt && k.indexOf(bkPrefix(tgt.id)) === 0));
+                    const old = {};
+                    touched.forEach((k) => { old[k] = safeStorage.get(k); });
+                    const entry = Object.assign({}, p);
+                    const list = profilesData.list.slice();
+                    const i = tgt ? list.indexOf(tgt) : -1;
+                    if (i >= 0) list[i] = entry; else list.push(entry);
+                    const prof = Object.assign({}, profilesData, { list, last: p.id });
+                    try {
+                        touched.forEach((k) => { if (k !== 'tafels_profiles_v1') localStorage.removeItem(k); });
+                        Object.keys(b.data).forEach((k) => localStorage.setItem(k, b.data[k]));
+                        localStorage.setItem('tafels_profiles_v1', JSON.stringify(prof));
+                    } catch (e) {
+                        try {
+                            Object.keys(b.data).forEach((k) => localStorage.removeItem(k));
                             Object.keys(old).forEach((k) => { if (old[k] != null) localStorage.setItem(k, old[k]); });
                         } catch (e2) {}
                         return false;
@@ -18944,9 +19087,21 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     rd.onload = () => {
                         const b = bkParse(String(rd.result || ''));
                         if (!b) { bkMsg(_t('bk.bad'), 'err'); return; }
+                        const date = b.at ? b.at.toLocaleDateString(I18N.locale, { day: 'numeric', month: 'long', year: 'numeric' }) : '?';
+                        if (b.one) {
+                            const tgt = bkTarget(b.profile);
+                            if (!tgt && profilesData.list.length >= MAX_PROFILES) { bkMsg(_t('bk.max', { n: MAX_PROFILES }), 'err'); return; }
+                            bkPending = b;
+                            bkEl('bk-confirm-txt').textContent = tgt
+                                ? _t('bk.askOne', { name: b.profile.name, date, here: tgt.name })
+                                : _t('bk.askAdd', { name: b.profile.name, date });
+                            bkMsg('');
+                            bkSync();
+                            bkEl('bk-confirm').scrollIntoView({ block: 'nearest' });
+                            return;
+                        }
                         bkPending = b;
                         const here = bkNames(safeStorage.get('tafels_profiles_v1') || '');
-                        const date = b.at ? b.at.toLocaleDateString(I18N.locale, { day: 'numeric', month: 'long', year: 'numeric' }) : '?';
                         bkEl('bk-confirm-txt').textContent = here.length
                             ? _t('bk.ask', { date, names: bkList(b.names), here: bkList(here) })
                             : _t('bk.askEmpty', { date, names: bkList(b.names) });
@@ -18960,9 +19115,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 bkEl('bk-yes').addEventListener('click', () => {
                     const b = bkPending;
                     bkPending = null; bkSync();
-                    if (!b || !bkRestore(b.data)) bkMsg(_t('bk.full'), 'err');
+                    if (!b || !(b.one ? bkRestoreOne(b) : bkRestore(b.data))) bkMsg(_t('bk.full'), 'err');
                 });
                 bkSync();
+                bkOnShow = () => bkSync();
                 try {
                     if (sessionStorage.getItem('tafels_bkdone')) {
                         sessionStorage.removeItem('tafels_bkdone');
