@@ -98,7 +98,7 @@ jobs:
             for (const { nr, sha } of JSON.parse(process.env.PREVIEWS || '[]')) {
               await setBlock(nr, [
                 START,
-                `### 📱 [Open de app van deze PR](${site}preview/pr-${nr}/)`,
+                `### 📱 [Open de app van PR ${nr}](${site}preview/pr-${nr}/)`,
                 `Versie \`${sha.slice(0, 7)}\`, met eigen opslag: begint met een kopie van de echte app en raakt die niet. Na een update de app één keer helemaal sluiten en opnieuw openen.`,
                 END,
               ].join('\n'), false);
