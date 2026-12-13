@@ -16388,13 +16388,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const bxHaveCount = (d) => Object.values(d.have).reduce((a, b) => a + (b > 0 ? b : 0), 0);
             // Willekeurige pakjes: elke kaart krijgt zijn eigen zeldzaamheid volgens vaste kansen (in %)
             const BX_ODDS = [['common', 60], ['rare', 28], ['epic', 9], ['legend', 3]];
-            // Per prestigeronde worden rare/epic/legend elk 10% (relatief) waarschijnlijker; common krijgt de rest. Niet in de app vermeld.
-            const BX_PR_BOOST = 0.1;
+            // Per prestigeronde vaker zeldzame kaarten; de stap wordt elke ronde groter (prestige 5: legend 20%). Niet in de app vermeld.
+            // [common, rare, epic, legend] in %, per prestigeniveau 0..5
+            const BX_PR_ODDS = [[60, 28, 9, 3], [55, 29, 11, 5], [49, 30, 13, 8], [44, 30, 15, 11], [38, 30, 17, 15], [30, 30, 20, 20]];
             function bxOdds() {
-                const f = 1 + BX_PR_BOOST * prLevel();
-                const odds = BX_ODDS.map(([k, w]) => [k, k === 'common' ? 0 : w * f]);
-                odds[0][1] = Math.max(0, 100 - odds.reduce((a, o) => a + o[1], 0));
-                return odds;
+                const row = BX_PR_ODDS[Math.max(0, Math.min(BX_PR_ODDS.length - 1, prLevel()))];
+                return BX_ODDS.map(([k], i) => [k, row[i]]);
             }
             function bxRollRarity() {
                 let r = Math.random() * 100;
@@ -18320,7 +18319,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '72.1';
+            const APP_VERSION = '72.2';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
