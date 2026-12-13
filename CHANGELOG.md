@@ -8,6 +8,7 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
   - The label on the question card for a spicy sum shows one short word instead of two.
   - The boss sound effect is fuller and louder: a double drum hit, a rising growl, a low brass stab and the two bells, with a deeper dip in the music.
   - New sound effect when a spicy sum appears: a quick shaker rhythm followed by a short Spanish-style guitar strum, built from filtered noise and plucked oscillators.
+  - German wording for spicy sums follows the pepper theme in the label, the cell details, the round summary and the item text.
 - **v78**
   - The sheen on special shop cards and night market offers moves with a composited transform instead of an animated background-position. It now makes one clean sweep per cycle instead of stopping halfway across the card.
   - The flicker around night market item icons is a fixed glow on its own layer that only animates opacity, instead of an animated box-shadow.
