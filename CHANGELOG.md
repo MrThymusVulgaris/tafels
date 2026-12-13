@@ -4,6 +4,11 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 ## 2026-12-13
 
+- **v84**
+  - A pack that is drawn but not fully revealed is kept as a pending pack with the same cards, so leaving the opening screen with the back gesture or the back button, or closing the app halfway, no longer loses it. Its cards join the collection once the reveal is finished or skipped.
+  - The pack opening screen has a back button in the top corner, like the profile screen.
+  - The overview has the same back button in its header instead of the large close button at the bottom, which leaves more room for the grid.
+  - The first time the menu music starts, it comes in with a soft intro without kick and snare: the level swells, a low-pass filter opens, the electric piano plays broken chords and a walking bass leads into the first bar of the loop. Phones that only allow sound after the first tap start the intro at that tap.
 - **v82**
   - The boss sound effect is now a war drum pattern without a fixed pitch, so it fits any key of the music: deep drum hits with a skin slap and a low rumble, plus short rim clicks, built from new drum helpers.
   - The war drum hits are retuned after comparing with reference recordings: most energy now sits in the range a phone speaker can play, with a stronger skin slap and body, a quick pitch drop on impact and a second drum a few milliseconds later; the rhythm follows a heavier pattern.
