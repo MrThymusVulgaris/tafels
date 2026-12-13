@@ -2279,12 +2279,15 @@
         .mk-card:active { transform: scale(0.96); }
         .mk-card.r-rare { --rc: #8fc8ff; }
         .mk-card.r-epic { --rc: #d3a8ff; box-shadow: 0 8px 18px rgba(10, 5, 30, 0.35), 0 0 16px rgba(190, 140, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
-        .mk-card.r-legendary { --rc: #ffd24d; border-color: transparent; background: linear-gradient(180deg, #4e3270, #35224f) padding-box, conic-gradient(from var(--ang, 0deg), #fde047, #f59e0b, #fff7c2, #f472b6, #fde047) border-box; box-shadow: 0 8px 18px rgba(10, 5, 30, 0.4), 0 0 20px rgba(253, 210, 77, 0.3); animation: mkAng 5s linear infinite; }
+        .mk-card.r-legendary { --rc: #ffd24d; border-width: 0; padding: 25px 9px 11px; isolation: isolate; background: linear-gradient(180deg, #4e3270, #35224f); box-shadow: 0 8px 18px rgba(10, 5, 30, 0.4), 0 0 20px rgba(253, 210, 77, 0.3); }
+        .mk-card.r-legendary .mk-rar { top: 9px; left: 9px; right: 9px; }
+        /* v78: de gouden rand: in .mk-rg (achter de inhoud) draait een conic-verloop met transform, een vlak in de kaartkleur met een doorzichtige rand van 1,5 px dekt het midden af (een rand wordt net zo afgerond als de oude rand; een inset van 1,5 px gaf ongelijke diktes); vroeger draaide --ang en werd de hele kaart elk beeld opnieuw getekend */
+        .mk-rg { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; pointer-events: none; }
+        .mk-rg::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 1.5px solid transparent; background: linear-gradient(180deg, #4e3270, #35224f) padding-box; }
+        .mk-rg::before { content: ''; position: absolute; left: 50%; top: 50%; width: 160%; aspect-ratio: 1; translate: -50% -50%; background: conic-gradient(#fde047, #f59e0b, #fff7c2, #f472b6, #fde047); animation: mkRgSpin 5s linear infinite; }
+        @keyframes mkRgSpin { to { transform: rotate(360deg); } }
+        body.no-motion .mk-rg::before { animation: none; }
         
-        /* geregistreerd, anders animeert de browser --ang niet vloeiend maar springt hij halverwege van 0 naar 360 graden */
-        @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-        @keyframes mkAng { to { --ang: 360deg; } }
-        .mk-grid.in .mk-card.r-legendary { animation: riseIn 0.5s var(--spring) backwards, mkAng 5s linear infinite; animation-delay: calc(var(--i, 0) * 40ms), 0s; }
         .mk-card.r-epic::after, .mk-card.r-legendary::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 24%, rgba(255, 255, 255, 0.15) 50%, transparent 76%); transform: translateX(-128%); animation: mkSheen 5s ease-in-out infinite; }
         /* v78: glans schuift met transform (composited) in plaats van background-position (elk beeld opnieuw tekenen); zelfde baan en timing, maar zonder de herhaalde tweede glans die halverwege bleef stilstaan */
         @keyframes mkSheen { 0% { transform: translateX(-128%); } 55%, 100% { transform: translateX(288%); } }
@@ -3013,12 +3016,17 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .t-star { --t1: #7e22ce; --t2: #2e0a4f; --pat: radial-gradient(circle, rgba(244, 114, 182, 0.45) 2px, transparent 2.6px); --pat-size: 17px 17px; }
         .t-combo { --t1: #9d174d; --t2: #2a0a4a; --pat: repeating-conic-gradient(from 0deg at 50% 38%, rgba(255, 255, 255, 0.14) 0 9deg, transparent 9deg 18deg); }
         .r-common.bx-card { border-color: #64748b; }
-        .r-rare.bx-card::after { background: linear-gradient(115deg, transparent 40%, rgba(186, 230, 253, 0.3) 50%, transparent 60%); background-size: 260% 100%; background-position: 115% 0; }
+        /* v78: glans = laag zo breed als één verlooptegel, verschoven met transform (was background-position: elk beeld opnieuw tekenen). Ruststand = oude background-position. */
+        .r-rare.bx-card::after { inset: 0 auto 0 0; width: 260%; background: linear-gradient(115deg, transparent 40%, rgba(186, 230, 253, 0.3) 50%, transparent 60%); transform: translateX(-70.77%); }
         .r-epic.bx-card { box-shadow: 0 0 14px -2px var(--rg), inset 0 0 12px rgba(192, 132, 252, 0.35); }
-        .r-epic.bx-card::after { background: linear-gradient(115deg, transparent 15%, rgba(244, 114, 182, 0.2) 30%, rgba(103, 232, 249, 0.2) 45%, rgba(253, 224, 71, 0.18) 60%, transparent 75%); background-size: 300% 100%; background-position: 40% 0; mix-blend-mode: screen; }
+        .r-epic.bx-card::after { background: linear-gradient(115deg, transparent 15%, rgba(244, 114, 182, 0.2) 30%, rgba(103, 232, 249, 0.2) 45%, rgba(253, 224, 71, 0.18) 60%, transparent 75%); inset: 0 auto 0 0; width: 300%; transform: translateX(-26.67%); mix-blend-mode: screen; }
         .r-legend.bx-card { border: 3px solid transparent; background: linear-gradient(180deg, rgba(6, 4, 32, 0) 30%, rgba(6, 4, 32, 0.62) 100%) padding-box, linear-gradient(165deg, var(--t1), var(--t2)) padding-box, linear-gradient(140deg, #fff3b0, #f59e0b 30%, #b45309 55%, #fde68a 80%, #f59e0b) border-box; box-shadow: 0 0 18px -1px var(--rg), inset 0 0 14px rgba(251, 191, 36, 0.3); }
-        .r-legend.bx-card::after { background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.42) 50%, transparent 65%); background-size: 250% 100%; animation: bxShine 3s linear infinite; }
-        .bx-card.big.r-rare::after, .bx-card.big.r-epic::after, .bxo-front .r-rare.bx-card::after, .bxo-front .r-epic.bx-card::after { animation: bxShine 3.6s linear infinite; }
+        .r-legend.bx-card::after { inset: 0 auto 0 0; width: 250%; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.42) 50%, transparent 65%); animation: bxShineL 3s linear infinite; }
+        @keyframes bxShineL { from { transform: translateX(-90%); } to { transform: translateX(60%); } }
+        @keyframes bxShineR { from { transform: translateX(-92.31%); } to { transform: translateX(61.54%); } }
+        @keyframes bxShineE { from { transform: translateX(-100%); } to { transform: translateX(66.67%); } }
+        .bx-card.big.r-rare::after, .bxo-front .r-rare.bx-card::after { animation: bxShineR 3.6s linear infinite; }
+        .bx-card.big.r-epic::after, .bxo-front .r-epic.bx-card::after { animation: bxShineE 3.6s linear infinite; }
         .bx-ico { display: grid; place-items: center; width: 1.45em; height: 1.45em; font-size: 1.9rem; line-height: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.24), transparent 70%); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45)); }
         .r-rare .bx-ico { background: radial-gradient(circle, rgba(125, 211, 252, 0.4), transparent 70%); }
         .r-epic .bx-ico { background: radial-gradient(circle, rgba(240, 171, 252, 0.5), transparent 70%); }
@@ -3269,9 +3277,14 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .bxo.done .bxo-slots .bx-card:nth-child(2) { --d: 0.16s; }
         .bxo.done .bxo-slots .bx-card:nth-child(3) { --d: 0.32s; }
         .bxo.done .bxo-slots .bx-card.is-new { animation: bxListIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards, bxNewGlow 1.7s ease-in-out calc(var(--d, 0s) + 0.5s) infinite; }
-        .bxo.done .bxo-slots .bx-card.r-rare:not(.is-new), .bxo.done .bxo-slots .bx-card.r-epic:not(.is-new), .bxo.done .bxo-slots .bx-card.r-legend:not(.is-new) { animation: bxListIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards, bxGlowRow 2.2s ease-in-out calc(var(--d, 0s) + 0.6s) infinite; }
+        .bxo.done .bxo-slots .bx-card.r-rare:not(.is-new) { animation: bxListIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards, bxGlowR 2.2s ease-in-out calc(var(--d, 0s) + 0.6s) infinite; }
+        .bxo.done .bxo-slots .bx-card.r-epic:not(.is-new) { animation: bxListIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards, bxGlowE 2.2s ease-in-out calc(var(--d, 0s) + 0.6s) infinite; }
+        .bxo.done .bxo-slots .bx-card.r-legend:not(.is-new) { animation: bxListIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards, bxGlowL 2.2s ease-in-out calc(var(--d, 0s) + 0.6s) infinite; }
         @keyframes bxListIn { from { transform: translateX(-60px) scale(0.85); opacity: 0; } to { transform: none; opacity: 1; } }
-        @keyframes bxGlowRow { 0%, 100% { box-shadow: 0 0 8px -1px var(--rg); } 50% { box-shadow: 0 0 22px 3px var(--rg); } }
+        /* v78: de gloed ademt met filter: drop-shadow (geen hertekening per beeld) bovenop de vaste rand-gloed; vaste kleuren, want var() in keyframes kan niet buiten de hoofdthread */
+        @keyframes bxGlowR { 0%, 100% { filter: drop-shadow(0 0 0 rgba(56, 189, 248, 0)); } 50% { filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.75)); } }
+        @keyframes bxGlowE { 0%, 100% { filter: drop-shadow(0 0 0 rgba(192, 132, 252, 0)); } 50% { filter: drop-shadow(0 0 7px rgba(192, 132, 252, 0.85)); } }
+        @keyframes bxGlowL { 0%, 100% { filter: drop-shadow(0 0 0 rgba(251, 191, 36, 0)); } 50% { filter: drop-shadow(0 0 7px rgba(251, 191, 36, 0.9)); } }
         .bxo.done .bxo-actions .bx-btn:not(.hidden) { animation: bxBtnIn 0.45s ease-out 0.6s backwards; }
         @keyframes bxBtnIn { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
 
@@ -3289,8 +3302,8 @@ body.no-motion .input-zone-bg { animation: none !important; }
         /* verzameling en kaartkeuze: epic en legendarisch gloeien rustig, tikken voelt als indrukken */
         #bxs-grid .bx-card.mini { transition: transform 0.12s ease; }
         #bxs-grid .bx-card.mini:active, .bx-card.pickable:active { transform: scale(0.94); }
-        #bxs-grid .bx-card.mini.r-epic:not(.lock):not(.dim):not(.is-new) { animation: bxGlowRow 3s ease-in-out infinite; }
-        #bxs-grid .bx-card.mini.r-legend:not(.lock):not(.dim):not(.is-new) { animation: bxGlowRow 2.4s ease-in-out infinite; }
+        #bxs-grid .bx-card.mini.r-epic:not(.lock):not(.dim):not(.is-new) { animation: bxGlowE 3s ease-in-out infinite; }
+        #bxs-grid .bx-card.mini.r-legend:not(.lock):not(.dim):not(.is-new) { animation: bxGlowL 2.4s ease-in-out infinite; }
         #bxs-grid .bx-card.mini:nth-child(3n + 2) { animation-delay: -0.9s; }
         #bxs-grid .bx-card.mini:nth-child(3n) { animation-delay: -1.7s; }
         .bx-card.sel.pop { animation: bxSelPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -15807,7 +15820,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     const rar = it.pr ? `Prestige ${it.pr}` : RARITIES[it.r];
                     const foot = eq ? '<i class="mk-ok">★</i>' + _t('mk.inUse') : (owned ? '<i class="mk-ok">✓</i>' + _t('mk.owned') : (lock ? `🔒 Prestige ${it.pr}` : `<i class="mk-coin sm" aria-hidden="true"></i>${fmtXP(it.price)}`));
                     const label = `${it.name}, ${rar}, ${eq ? _t('mk.inUseL') : (owned ? _t('mk.ownedL') : (lock ? _t('pr.only', { n: it.pr }) : `${fmtXP(it.price)} XP`))}`;
-                    return `<button type="button" class="mk-card r-${it.r}${owned ? ' owned' : ''}${eq ? ' equipped' : ''}${poor ? ' poor' : ''}" data-id="${it.id}" style="--i:${i}" aria-label="${label}"><span class="mk-rar"><i class="mk-gem"></i>${rar}</span><span class="mk-stage"><span class="mk-prev">${previewHTML(it, pr, cos, it.cat === 'avatar')}</span></span><span class="mk-card-name">${it.name}</span><span class="mk-card-foot">${foot}${poor && !lock ? `<b class="mk-prog" style="--p:${pct}%"></b>` : ''}</span></button>`;
+                    return `<button type="button" class="mk-card r-${it.r}${owned ? ' owned' : ''}${eq ? ' equipped' : ''}${poor ? ' poor' : ''}" data-id="${it.id}" style="--i:${i}" aria-label="${label}">${it.r === 'legendary' ? '<i class="mk-rg" aria-hidden="true"></i>' : ''}<span class="mk-rar"><i class="mk-gem"></i>${rar}</span><span class="mk-stage"><span class="mk-prev">${previewHTML(it, pr, cos, it.cat === 'avatar')}</span></span><span class="mk-card-name">${it.name}</span><span class="mk-card-foot">${foot}${poor && !lock ? `<b class="mk-prog" style="--p:${pct}%"></b>` : ''}</span></button>`;
                 }).join('');
             }
 
@@ -18805,7 +18818,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '78.1';
+            const APP_VERSION = '78.2';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;

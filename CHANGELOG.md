@@ -13,6 +13,8 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
   - The night market title uses a slightly smaller font on narrow screens, so its last letter is no longer cut off next to a large balance.
   - Wording: the Dutch collection heading in the night market matches its tab, a Dutch item description uses the spicy sum term, and a few German and English texts got grammar and consistency fixes.
   - Dutch card and item texts that apply to both spicy sums and bosses now name both, instead of a general term for hard sums.
+  - The rotating border of the highest shop tier is a separate layer that turns with a composited transform, instead of a conic gradient driven by an animated registered custom property.
+  - The pulsing glow around special cards in the pack collection uses a filter drop-shadow instead of an animated box-shadow, and the sheen on those cards moves with a composited transform instead of an animated background-position.
 - **v77**
   - The spicy sum and boss sentence in the heatmap cell details uses the regular detail text style instead of bold coloured text.
   - The clear statistics button shows the hold instruction while it is being held and its normal label otherwise.
