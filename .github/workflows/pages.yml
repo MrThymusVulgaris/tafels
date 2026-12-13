@@ -1,0 +1,103 @@
+# GitHub Pages met een preview per PR.
+#   https://mrthymusvulgaris.github.io/tafels/               = main (de echte app)
+#   https://mrthymusvulgaris.github.io/tafels/preview/pr-N/  = open PR nummer N
+# Elke run bouwt alles opnieuw (main + alle open PR's), dus een gesloten PR verdwijnt vanzelf.
+# Vereist: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+#
+# pull_request_target draait met de workflow en scripts van main en geldt als branch main,
+# zodat het mag deployen naar github-pages. Er wordt geen code uit de PR uitgevoerd: de
+# PR-bestanden worden alleen gekopieerd, en alleen van branches in deze repo (geen forks).
+name: Pages en PR-previews
+
+on:
+  push:
+    branches: [main, claude/project-thread-omllw7]  # TIJDELIJK: test van de bouwstap
+  pull_request_target:
+    branches: [main, claude/project-thread-omllw7]  # TIJDELIJK: test van de bouwstap
+    types: [opened, reopened, synchronize, closed]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      previews: ${{ steps.site.outputs.previews }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Site bouwen (main + previews)
+        id: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/pages/build.sh _site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  comment:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/github-script@v9
+        env:
+          PREVIEWS: ${{ needs.build.outputs.previews }}
+          SITE: ${{ needs.deploy.outputs.page_url }}
+        with:
+          script: |
+            const MARK = '<!-- tafels-preview -->';
+            const { owner, repo } = context.repo;
+            const site = (process.env.SITE || `https://${owner.toLowerCase()}.github.io/${repo}/`).replace(/\/?$/, '/');
+
+            // Eén reactie per PR, die bij elke nieuwe versie wordt bijgewerkt (geen nieuwe meldingen).
+            async function upsert(nr, body, create) {
+              const all = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: nr, per_page: 100 });
+              const old = all.find((c) => c.user && c.user.type === 'Bot' && (c.body || '').includes(MARK));
+              if (!old) { if (create) await github.rest.issues.createComment({ owner, repo, issue_number: nr, body }); }
+              else if (old.body !== body) await github.rest.issues.updateComment({ owner, repo, comment_id: old.id, body });
+            }
+
+            for (const { nr, sha } of JSON.parse(process.env.PREVIEWS || '[]')) {
+              const url = `${site}preview/pr-${nr}/`;
+              await upsert(nr, [
+                MARK,
+                `📱 **Preview van deze PR:** ${url}`,
+                '',
+                `Versie \`${sha.slice(0, 7)}\`. Na elke push wordt de preview binnen een paar minuten bijgewerkt; sluit de app daarna één keer helemaal en open hem opnieuw.`,
+                '',
+                `De preview heeft eigen opslag: bij de eerste keer openen krijgt hij een kopie van de gegevens uit de echte app, en wat je in de preview doet raakt de echte app niet. Via het rode lipje "PR ${nr}" aan de linkerrand kun je opnieuw kopiëren of leeg beginnen.`,
+              ].join('\n'), true);
+            }
+
+            if (context.eventName === 'pull_request_target' && context.payload.action === 'closed') {
+              await upsert(context.payload.pull_request.number, [
+                MARK,
+                '📱 De preview van deze PR is weggehaald, omdat de PR dicht is.',
+              ].join('\n'), false);
+            }
