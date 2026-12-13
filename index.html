@@ -3777,9 +3777,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             radial-gradient(90% 50% at 50% 108%, hsl(calc(var(--bh) + 55) 80% calc(22% + 14% * var(--bi)) / 0.9), transparent 70%),
             linear-gradient(180deg, hsl(var(--bh) 60% 11%), hsl(calc(var(--bh) + 20) 65% 7%)); }
         .bb-rays { position: absolute; left: 50%; top: 34%; width: 190vmax; height: 190vmax; margin: -95vmax 0 0 -95vmax; will-change: transform; visibility: hidden; opacity: 0; transition: opacity 1.2s ease, visibility 0s linear 1.2s; }
-        .bb-rays.r1 { background: repeating-conic-gradient(from 0deg, hsl(var(--bray) 90% 70% / 0.55) 0 6deg, transparent 6deg 24deg); animation: bxSpin 46s linear infinite; }
-        .bb-rays.r2 { background: repeating-conic-gradient(from 8deg, hsl(calc(var(--bray) + 40) 95% 65% / 0.55) 0 4deg, transparent 4deg 16deg); animation: bxSpin 22s linear infinite reverse; }
-        .bb-rays.r3 { background: repeating-conic-gradient(from 0deg, hsl(calc(var(--bray) - 30) 100% 75% / 0.6) 0 3deg, transparent 3deg 10deg); animation: bxSpin 9s linear infinite; }
+        /* De stralen zelf tekent bbDrawRays op een klein canvas dat de telefoon alleen uitvergroot: als CSS-verloop was elke laag
+           een GPU-laag op schermresolutie (tientallen MB per laag), wat bij een wissel van verversingssnelheid te veel kan zijn. */
+        .bb-rays { display: block; }
+        .bb-rays.r1 { animation: bxSpin 46s linear infinite; }
+        .bb-rays.r2 { animation: bxSpin 22s linear infinite reverse; }
+        .bb-rays.r3 { animation: bxSpin 9s linear infinite; }
         /* Precies groot genoeg om tijdens het draaien het hele scherm te bedekken. Moet ná de regel hierboven staan, anders wint 190vmax
            (dat waren drie lagen van elk ruim 100 MB op een scherm met dpr 3). */
         @supports (width: hypot(1px, 1px)) {
@@ -3966,6 +3969,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         /* pauze en afronden van het aftellen */
         #screen-bonus.paused, #screen-bonus.paused *, #screen-bonus.paused *::before, #screen-bonus.paused *::after,
         .bonus-bg.paused, .bonus-bg.paused * { animation-play-state: paused !important; }
+        /* behalve het pauzevenster zelf: anders bleef het op het eerste beeld van sheetIn staan (onzichtbaar) en zag je alleen een donker scherm */
+        #screen-bonus.paused .bn-pausebox, #screen-bonus.paused .bn-pausebox * { animation-play-state: running !important; }
         .bn-cdown.go { background: transparent; pointer-events: none; }
     
 
@@ -4513,6 +4518,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "bx.ready": "Ze staan klaar in je verzameling",
         "bx.again": "Nog een pakje ({n})",
         "bn.more": "+{n} meer",
+        "bn.resume": "Hervatten · tafel van {t} · nog {s} s",
+        "bn.saved": "Je bonusronde is bewaard. Klaar om verder te gaan?",
         "bn.unlocked": "Gefeliciteerd! Je hebt 3 sterren in de tafel van {t} behaald. Je kunt nu een bonusronde starten.",
         "erase": "Wissen",
         "confirm": "Bevestigen",
@@ -4945,6 +4952,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "bx.ready": "They are waiting in your collection",
         "bx.again": "Another pack ({n})",
         "bn.more": "+{n} more",
+        "bn.resume": "Resume · {t} times table · {s} s left",
+        "bn.saved": "Your bonus round was saved. Ready to carry on?",
         "bn.unlocked": "Well done! You got 3 stars in the {t} times table. You can now start a bonus round.",
         "erase": "Delete",
         "confirm": "Confirm",
@@ -5699,6 +5708,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "bx.ready": "Sie warten in deiner Sammlung",
         "bx.again": "Noch ein Päckchen ({n})",
         "bn.more": "+{n} weitere",
+        "bn.resume": "Fortsetzen · {t}er-Reihe · noch {s} s",
+        "bn.saved": "Deine Bonusrunde wurde gespeichert. Bereit weiterzumachen?",
         "bn.unlocked": "Glückwunsch! Du hast 3 Sterne in der {t}er-Reihe. Jetzt kannst du eine Bonusrunde starten.",
         "erase": "Löschen",
         "confirm": "Bestätigen",
@@ -6477,9 +6488,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
     <!-- Bonusronde: schermvullende achtergrond (tussen de sterren en de app) -->
     <div id="bonus-bg" class="bonus-bg" aria-hidden="true">
         <div class="bb-base"></div>
-        <div class="bb-rays r1"></div>
-        <div class="bb-rays r2"></div>
-        <div class="bb-rays r3"></div>
+        <canvas class="bb-rays r1" width="1" height="1"></canvas>
+        <canvas class="bb-rays r2" width="1" height="1"></canvas>
+        <canvas class="bb-rays r3" width="1" height="1"></canvas>
         <div class="bb-glow"></div>
         <div id="bb-orbs" class="bb-orbs"></div>
         <div class="bb-vig"></div>
@@ -9552,7 +9563,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             /* ---------- Bonusronde: eigen muziek van 60 seconden en bijbehorende geluidjes ---------- */
-            startBonusMusic() {
+            // from = seconden die al gespeeld zijn (hervatte bonusronde)
+            startBonusMusic(from) {
                 if (!this.musicEnabled) return false;
                 this.unlock();
                 if (!this.ctx || !this.master || !this.noiseBuf) return false;
@@ -9564,7 +9576,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     bus.connect(this.master);
                     const sc = new BonusScore(c, bus, this.noiseBuf);
                     this.bonus = { sc, bus };
-                    sc.begin(c.currentTime + 0.06);
+                    sc.begin(c.currentTime + 0.06 - Math.max(0, Number(from) || 0));
                     sc.run();
                     return true;
                 } catch (e) { this.bonus = null; return false; }
@@ -10362,17 +10374,32 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             /* ---------- afspelen ---------- */
             // Volume en filter groeien mee met de vijf delen
+            // T0 mag in het verleden liggen (hervatte bonusronde): dan begint alles midden in het stuk
             begin(T0) {
                 const t = this.T0 = T0;
-                const D = 60;
-                const g = this.out.gain;
-                g.setValueAtTime(0.5, t);
-                [[13.33, 0.62], [26.67, 0.74], [40, 0.87], [53.33, 1], [D, 1.06]].forEach((p) => g.linearRampToValueAtTime(p[1], t + p[0]));
-                const f = this.fil.frequency;
-                f.setValueAtTime(800, t);
-                [[13.33, 2400], [26.67, 5200], [40, 10000], [53.33, 17000]].forEach((p) => f.exponentialRampToValueAtTime(p[1], t + p[0]));
-                f.setValueAtTime(17000, t + 53.34);
-                [this.padBus, this.arpBus].forEach((b) => b.gain.setValueAtTime(1, t));
+                const now = this.c.currentTime;
+                // Lijn van punten [tijd, waarde]; wat al voorbij is, wordt overgeslagen en de huidige waarde berekend
+                const line = (param, pts, exp) => {
+                    const e = now - t;
+                    if (e <= 0) {
+                        param.setValueAtTime(pts[0][1], t);
+                        for (let i = 1; i < pts.length; i++) param[exp ? 'exponentialRampToValueAtTime' : 'linearRampToValueAtTime'](pts[i][1], t + pts[i][0]);
+                        return;
+                    }
+                    let i = 1;
+                    while (i < pts.length && pts[i][0] <= e) i++;
+                    let v = pts[pts.length - 1][1];
+                    if (i < pts.length) {
+                        const a = pts[i - 1], b = pts[i], k = (e - a[0]) / (b[0] - a[0]);
+                        v = exp ? a[1] * Math.pow(b[1] / a[1], k) : a[1] + (b[1] - a[1]) * k;
+                    }
+                    param.setValueAtTime(v, now);
+                    for (; i < pts.length; i++) param[exp ? 'exponentialRampToValueAtTime' : 'linearRampToValueAtTime'](pts[i][1], t + pts[i][0]);
+                };
+                line(this.out.gain, [[0, 0.5], [13.33, 0.62], [26.67, 0.74], [40, 0.87], [53.33, 1], [60, 1.06]], false);
+                line(this.fil.frequency, [[0, 800], [13.33, 2400], [26.67, 5200], [40, 10000], [53.33, 17000]], true);
+                if (t + 53.34 > now) this.fil.frequency.setValueAtTime(17000, t + 53.34);
+                [this.padBus, this.arpBus].forEach((b) => b.gain.setValueAtTime(1, Math.max(t, now)));
                 this.next = 0;
             }
 
@@ -17071,6 +17098,23 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 return { got: bnArr(d.got), pend: bnArr(d.pend), ann: bnArr(d.ann), rec: (d.rec && typeof d.rec === 'object') ? d.rec : {} };
             }
             function bnSave(d) { try { if (state.profileId) safeStorage.set(pk('bonus'), JSON.stringify(d)); } catch (e) {} }
+            // ----- lopende bonusronde: tussentijds bewaard (elke seconde, elke som, bij pauze en wegklikken),
+            // zodat een crash of een afgesloten app hem niet kost. De XP per som staat al vast; dit bewaart de stand. -----
+            function bnRunLoad() {
+                const r = readJSON(pk('bnrun'), null);
+                if (!r || typeof r !== 'object') return null;
+                const t = Number(r.t);
+                if (!(t >= 1 && t <= 12)) return null;
+                const num = (x) => Math.max(0, Math.floor(Number(x) || 0));
+                return { t, c: num(r.c), w: num(r.w), xp: num(r.xp), el: Math.min(BN_SECONDS, Math.max(0, Number(r.el) || 0)), lv: Math.max(1, num(r.lv)) };
+            }
+            function bnRunSave() {
+                if (!state.profileId || (bn.phase !== 'play' && bn.phase !== 'pause')) return;
+                const el = Math.max(0, ((bn.phase === 'pause' ? bn.pausedAt : performance.now()) - bn.t0) / 1000);
+                try { safeStorage.set(pk('bnrun'), JSON.stringify({ t: bn.table, c: bn.correct, w: bn.wrong, xp: bn.xp, el: Math.round(el * 10) / 10, lv: bn.lvlBefore })); } catch (e) {}
+            }
+            function bnRunClear() { try { safeStorage.remove(pk('bnrun')); } catch (e) {} }
+            window.addEventListener('pagehide', bnRunSave);
             // Een tafel die nu voor het eerst 3 sterren heeft, levert één bonusronde op
             function bnGrant(newStars) {
                 const d = bnLoad();
@@ -17087,6 +17131,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const bnMsgEl = $b('bn-msg');
             let bnMsgTable = 0;
             function bnRenderBanner() {
+                // Een onderbroken bonusronde gaat voor: die kun je hervatten
+                const run = bnRunLoad();
+                bnBtn.classList.toggle('resume', !!run);
+                if (run) {
+                    bnBtn.classList.remove('hidden');
+                    $b('bb-sub').textContent = _t('bn.resume', { t: run.t, s: Math.max(1, Math.ceil(BN_SECONDS - run.el)) });
+                    return;
+                }
                 const d = bnLoad();
                 // Bonusrondes van tafels buiten je bereik wachten tot je daar weer bent
                 const pend = d.pend.filter((x) => x <= state.maxN);
@@ -17099,6 +17151,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             function bnMaybeAnnounce() {
                 if (!state.profileId || currentScreen !== 'start' || !bxOverlaysClosed() || !bnMsgEl.classList.contains('hidden')) return;
+                // Eerst de onderbroken bonusronde afmaken; de melding komt daarna
+                if (bnRunLoad()) return;
                 const d = bnLoad();
                 const t = d.pend.find((x) => x <= state.maxN && !d.ann.includes(x));
                 if (!t) return;
@@ -17114,7 +17168,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function bnMsgClose() { bnMsgEl.classList.add('hidden'); }
             $b('bn-msg-go').addEventListener('click', () => { bnMsgClose(); bnOpen(bnMsgTable); });
             $b('bn-msg-later').addEventListener('click', () => { audio.playTap(); bnMsgClose(); setTimeout(bnMaybeAnnounce, 350); });
-            bindFastTap(bnBtn, () => { const t = bnLoad().pend.find((x) => x <= state.maxN); if (t) bnOpen(t); });
+            bindFastTap(bnBtn, () => {
+                const run = bnRunLoad();
+                if (run) { bnContinue(run); return; }
+                const t = bnLoad().pend.find((x) => x <= state.maxN);
+                if (t) bnOpen(t);
+            });
 
             // ----- scherm voorbereiden -----
             const bnOrbs = [];
@@ -17147,7 +17206,43 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 bnScreen.style.setProperty('--bi', s);
                 bnBg.style.setProperty('--bi', s);
             }
+            // Stralen: zelfde patroon als de vroegere repeating-conic-gradient (vanaf 'from' elke 'per' graden een streep van 'on' graden)
+            const BB_RAY_HUE = [265, 214, 292, 330, 402];
+            const BB_RAYS = [
+                { from: 0, on: 6, per: 24, dh: 0, sat: 90, lig: 70, a: 0.55 },
+                { from: 8, on: 4, per: 16, dh: 40, sat: 95, lig: 65, a: 0.55 },
+                { from: 0, on: 3, per: 10, dh: -30, sat: 100, lig: 75, a: 0.6 }
+            ];
+            const bbRayEls = Array.from(document.querySelectorAll('#bonus-bg .bb-rays'));
+            let bbRayHue = -1;
+            function bbDrawRays(h, force) {
+                if (h === bbRayHue && !force) return;
+                bbRayHue = h;
+                const N = 1024;
+                bbRayEls.forEach((c, i) => {
+                    const r = BB_RAYS[i];
+                    if (!r || !c.getContext) return;
+                    if (c.width !== N) { c.width = N; c.height = N; }
+                    const g = c.getContext('2d');
+                    if (!g) return;
+                    g.clearRect(0, 0, N, N);
+                    g.fillStyle = `hsl(${h + r.dh} ${r.sat}% ${r.lig}% / ${r.a})`;
+                    const m = N / 2, R = N * 0.75, rad = Math.PI / 180;
+                    for (let d = 0; d < 360; d += r.per) {
+                        // 0deg in CSS = boven, met de klok mee; op het canvas is 0 = rechts
+                        const a0 = (r.from + d - 90) * rad, a1 = (r.from + Math.min(d + r.on, 360) - 90) * rad;
+                        g.beginPath();
+                        g.moveTo(m, m);
+                        g.arc(m, m, R, a0, a1);
+                        g.closePath();
+                        g.fill();
+                    }
+                });
+            }
+            // Na een verloren tekenvlak (GPU-herstart) is het canvas leeg: opnieuw tekenen
+            bbRayEls.forEach((c) => c.addEventListener('contextrestored', () => { if (bbRayHue >= 0) bbDrawRays(bbRayHue, true); }));
             function bnSetClasses(stage, live, late, late5, paused) {
+                bbDrawRays(BB_RAY_HUE[stage] || BB_RAY_HUE[0]);
                 [bnScreen, bnBg].forEach((e) => {
                     ['bp1', 'bp2', 'bp3', 'bp4', 'bp5'].forEach((c) => e.classList.remove(c));
                     e.classList.add(`bp${stage + 1}`);
@@ -17188,6 +17283,37 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 requestFullscreenSafe();
                 bnMsgClose();
                 bnReset(t);
+                showScreen('bonus');
+            }
+            // Een bewaarde bonusronde weer openen: zelfde stand, zelfde resterende tijd, gepauzeerd tot je 'Verder' tikt
+            function bnContinue(run) {
+                if (!run) return;
+                prUndoDrop();
+                audio.unlock();
+                requestFullscreenSafe();
+                bnMsgClose();
+                bnReset(run.t);
+                Object.assign(bn, { correct: run.c, wrong: run.w, xp: run.xp, lvlBefore: run.lv });
+                $b('bn-count').textContent = String(run.c);
+                $b('bn-xp').textContent = fmtN(run.xp);
+                $b('bn-intro').classList.add('hidden');
+                const now = performance.now();
+                bn.t0 = now - run.el * 1000;
+                bn.pausedAt = now;
+                bn.uiAt = 0;
+                const rem = BN_SECONDS - run.el;
+                bn.sec = Math.max(0, Math.ceil(rem));
+                bnSecsEl.textContent = String(bn.sec);
+                setFill(bnClock, (rem / BN_SECONDS) * 100);
+                let st = 0;
+                for (let i = 1; i < BN_PART.length; i++) if (run.el >= BN_PART[i]) st = i;
+                bn.stage = st;
+                bnSetClasses(st, true, bn.sec <= 10, bn.sec <= 5, true);
+                bnOrbs.forEach((o) => o.classList.toggle('on', Number(o.dataset.l) <= st + 1));
+                bnSetIntensity(Math.pow(run.el / BN_SECONDS, 1.15));
+                bn.phase = 'pause';
+                $b('bn-pause').querySelector('.bn-intro-msg').textContent = _t('bn.saved');
+                $b('bn-pause').classList.remove('hidden');
                 showScreen('bonus');
             }
             // Alles opruimen zodra het spelscherm wordt verlaten
@@ -17247,6 +17373,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 bnSetClasses(0, true, false, false, false);
                 audio.startBonusMusic();
                 bnNextQ();
+                bnRunSave();
                 bn.raf = requestAnimationFrame(bnFrame);
             }
 
@@ -17275,6 +17402,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (sec !== bn.sec) {
                     bn.sec = sec;
                     bnSecsEl.textContent = String(sec);
+                    bnRunSave();
                     if (sec <= 10) {
                         if (sec === 10) { bnScreen.classList.add('late'); bnBg.classList.add('late'); }
                         if (sec === 5) { bnScreen.classList.add('late5'); bnBg.classList.add('late5'); }
@@ -17404,6 +17532,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     bn.fbTimer = setTimeout(() => fb.classList.remove('show'), 1400);
                     bnLater(240, bnNextQ);
                 }
+                bnRunSave();
             }
 
             // ----- stoppen, pauzeren, einde -----
@@ -17429,9 +17558,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (bn.phase !== 'play') return;
                 bn.phase = 'pause';
                 bn.pausedAt = performance.now();
+                bnRunSave();
                 cancelAnimationFrame(bn.raf);
                 bnScreen.classList.add('paused');
                 bnBg.classList.add('paused');
+                $b('bn-pause').querySelector('.bn-intro-msg').textContent = _t('h.de_tijd_staat_stil_klaar_om_verder_t');
                 $b('bn-pause').classList.remove('hidden');
             }
             function bnResume() {
@@ -17442,6 +17573,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 bnBg.classList.remove('paused');
                 $b('bn-pause').classList.add('hidden');
                 audio.resumeIfNeeded();
+                // Hervatte ronde (na een crash of herstart): de muziek begint op de plek waar de tijd staat
+                if (!audio.bonusMusicOn()) audio.startBonusMusic(bnElapsed());
+                bnRunSave();
                 bn.raf = requestAnimationFrame(bnFrame);
                 // pauze viel precies tussen twee sommen: de volgende kwam dan niet meer
                 if (!bn.answering) bnNextQ();
@@ -17464,6 +17598,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const d = bnLoad();
                 d.rec[bn.table] = { n: bn.correct, xp: bn.xp };
                 bnSave(d);
+                bnRunClear();
                 if (why === 'time') {
                     $b('bn-timeup').classList.remove('hidden');
                     triggerFlash();
@@ -18514,7 +18649,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '72.3';
+            const APP_VERSION = '73.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
