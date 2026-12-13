@@ -1,0 +1,113 @@
+# GitHub Pages met een preview per PR.
+#   https://mrthymusvulgaris.github.io/tafels/               = main (de echte app)
+#   https://mrthymusvulgaris.github.io/tafels/preview/pr-N/  = open PR nummer N
+# Elke run bouwt alles opnieuw (main + alle open PR's), dus een gesloten PR verdwijnt vanzelf.
+# Na de deploy staat de link bovenaan de PR-tekst.
+# Vereist: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+#
+# pull_request_target draait met de workflow en scripts van main en geldt als branch main,
+# zodat het mag deployen naar github-pages. Er wordt geen code uit de PR uitgevoerd: de
+# PR-bestanden worden alleen gekopieerd, en alleen van branches in deze repo (geen forks).
+name: Pages en PR-previews
+
+on:
+  push:
+    branches: [main]
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, closed]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      previews: ${{ steps.site.outputs.previews }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Site bouwen (main + previews)
+        id: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/pages/build.sh _site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  pr-link:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/github-script@v9
+        env:
+          PREVIEWS: ${{ needs.build.outputs.previews }}
+          SITE: ${{ needs.deploy.outputs.page_url }}
+        with:
+          script: |
+            // Zet de previewlink bovenaan de PR-tekst (na de regels "Requested by"), zodat je
+            // meteen kunt doorklikken. Bij een nieuwe versie wordt alleen dat blok vervangen.
+            const START = '<!-- tafels-preview -->', END = '<!-- /tafels-preview -->';
+            const { owner, repo } = context.repo;
+            const site = (process.env.SITE || `https://${owner.toLowerCase()}.github.io/${repo}/`).replace(/\/?$/, '/');
+
+            function withBlock(body, block) {
+              body = (body || '').replace(/\r\n/g, '\n');
+              const old = new RegExp(`${START}[\\s\\S]*?${END}\\n*`);
+              if (old.test(body)) return body.replace(old, () => block + '\n\n');
+              const lines = body.split('\n');
+              let i = 0;
+              while (i < lines.length && (/^<!-- claude-projects-attribution/.test(lines[i]) || /^_Requested by /.test(lines[i]))) i++;
+              const top = lines.slice(0, i).join('\n');
+              const rest = lines.slice(i).join('\n').replace(/^\n+/, '');
+              return (top ? top + '\n\n' : '') + block + (rest ? '\n\n' + rest : '\n');
+            }
+            async function setBlock(nr, block, onlyIfPresent) {
+              const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: nr });
+              if (onlyIfPresent && !(pr.body || '').includes(START)) return;
+              const body = withBlock(pr.body, block);
+              if (body !== (pr.body || '').replace(/\r\n/g, '\n')) await github.rest.pulls.update({ owner, repo, pull_number: nr, body });
+            }
+
+            for (const { nr, sha } of JSON.parse(process.env.PREVIEWS || '[]')) {
+              await setBlock(nr, [
+                START,
+                `### 📱 [Open de app van deze PR](${site}preview/pr-${nr}/)`,
+                `Versie \`${sha.slice(0, 7)}\`, met eigen opslag: begint met een kopie van de echte app en raakt die niet. Na een update de app één keer helemaal sluiten en opnieuw openen.`,
+                END,
+              ].join('\n'), false);
+            }
+
+            if (context.eventName === 'pull_request_target' && context.payload.action === 'closed') {
+              await setBlock(context.payload.pull_request.number, [
+                START,
+                '📱 De preview van deze PR is weggehaald, omdat de PR dicht is.',
+                END,
+              ].join('\n'), true);
+            }
