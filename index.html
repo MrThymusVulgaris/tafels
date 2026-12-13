@@ -504,16 +504,7 @@
             box-shadow: 0 0 24px rgba(253, 224, 71, 0.95);
         }
 
-        .lvl-badge {
-            background: linear-gradient(135deg, #f59e0b, #eab308);
-            color: #0f172a;
-            font-size: 0.72rem;
-            font-weight: 900;
-            padding: 2px 7px;
-            border-radius: 7px;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
+        .lvl-badge { flex-shrink: 0; }   /* opmaak komt van .hp-lvl (zelfde pil als op het tafelscherm) */
 
         .xp-bar-track {
             flex: 1;
@@ -4145,6 +4136,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .vx-lvl { position: relative; display: flex; align-items: center; gap: 8px; width: min(100%, 320px); height: 22px; flex: 0 0 auto; opacity: 0; transition: opacity 0.3s ease-out; }
         .vx-lvl.show { opacity: 1; }
         .vx-lvl-text { font-size: 0.74rem; font-weight: 900; letter-spacing: 0.06em; color: var(--a2); white-space: nowrap; min-width: 3.5em; transform-origin: left center; }
+        .vx-lvl-text.hp-lvl { color: #422006; letter-spacing: 0; min-width: 0; flex: 0 0 auto; }
+        .vx-lvl-text.hp-lvl[data-pr] { color: #fde68a; }
+        .pf-meta:has(.pf-lvl) { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+        .pf-meta .pf-lvl { display: inline-block; font-size: 0.7rem; padding: 2px 8px; }
+        .pf-meta .pf-lvl[data-pr="5"] { padding: 0 6px; }
+        .pf-meta .pf-lvl[data-pr="2"], .pf-meta .pf-lvl[data-pr="3"] { margin-top: 2px; margin-bottom: 8px; }
+        .pf-meta .pf-lvl[data-pr="4"], .pf-meta .pf-lvl[data-pr="5"] { margin-top: 10px; margin-bottom: 8px; }
+        /* in de bovenbalk van de ronde is weinig hoogte (en overflow hidden): sieraden kleiner */
+        #lvl-badge.hp-lvl[data-pr]::before { transform: scale(0.7); }
+        #lvl-badge.hp-lvl[data-pr="3"], #lvl-badge.hp-lvl[data-pr="4"], #lvl-badge.hp-lvl[data-pr="5"] { margin-left: 9px; margin-right: 9px; }
+        #lvl-badge.hp-lvl[data-pr="3"]::before { left: -27px; right: -27px; }
+        #lvl-badge.hp-lvl[data-pr="4"]::before, #lvl-badge.hp-lvl[data-pr="5"]::before { left: -27px; right: -27px; }
         .vx-lvl-track { position: relative; flex: 1; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
         .vx-lvl-fill { position: absolute; inset: 0; border-radius: 99px; transform: translateX(-100%); background: linear-gradient(90deg, rgba(var(--a-rgb), 0.5), var(--a)); box-shadow: 0 0 8px rgba(var(--a-rgb), 0.7); }
         .vx-lvl-fill::after { content: none !important; }
@@ -6942,7 +6945,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
                 <!-- Magnetische LVL / XP-balk -->
                 <div id="xp-hud" class="xp-hud" aria-label="Ervaringsbalk">
-                    <span id="lvl-badge" class="lvl-badge">LVL 1</span>
+                    <span id="lvl-badge" class="hp-lvl lvl-badge">LVL 1</span>
                     <div class="xp-bar-track">
                         <div id="xp-bar-fill" class="xp-bar-fill"></div>
                     </div>
@@ -7080,8 +7083,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         <span class="vx-star"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0.00 -11.00 L2.76 -3.80 L10.46 -3.40 L4.47 1.45 L6.47 8.90 L0.00 4.70 L-6.47 8.90 L-4.47 1.45 L-10.46 -3.40 L-2.76 -3.80 Z"/></svg></span>
                     </div>
                     <div id="level-line" class="vx-lvl">
-                        <span id="level-pr" class="pr-mini hidden" aria-hidden="true"></span>
-                        <span id="level-text" class="vx-lvl-text">LVL 1</span>
+                        <span id="level-text" class="vx-lvl-text hp-lvl">LVL 1</span>
                         <div class="vx-lvl-track"><div id="level-fill" class="vx-lvl-fill"></div></div>
                         <span id="level-up" class="vx-lvl-up">LEVEL UP!</span>
                     </div>
@@ -12481,6 +12483,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     el.insertAdjacentHTML('beforeend', '<i class="pr-rg" aria-hidden="true"></i>' + (n >= 4 ? '<i class="pr-sh" aria-hidden="true"></i>' : ''));
                 } else { el.removeAttribute('data-pr'); el.removeAttribute('aria-label'); }
             }
+            // Dezelfde pil als HTML (profielkaarten)
+            function prPill(n, lvl, cls) {
+                const extra = n > 0 ? '<i class="pr-rg" aria-hidden="true"></i>' + (n >= 4 ? '<i class="pr-sh" aria-hidden="true"></i>' : '') : '';
+                return `<span class="hp-lvl${cls ? ' ' + cls : ''}"${n > 0 ? ` data-pr="${n}" aria-label="LVL ${lvl}, Prestige ${n}"` : ''}>LVL ${lvl}${extra}</span>`;
+            }
 
             const state = {
                 roundKind: 'normal',
@@ -13163,7 +13170,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
                 const needed = xpNeededForLevel(state.level);
                 const pct = Math.min(100, (state.xp / needed) * 100);
-                els.lvlBadge.textContent = `LVL ${state.level}`;
+                prBadge(els.lvlBadge, state.level);
                 setFill(els.xpBarFill, pct);
                 els.xpText.textContent = `${state.roundXP} XP`;
 
@@ -13575,7 +13582,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 evStakeReset();
 
                 setFill(els.xpBarFill, (state.xp / xpNeededForLevel(state.level)) * 100);
-                els.lvlBadge.textContent = `LVL ${state.level}`;
+                prBadge(els.lvlBadge, state.level);
                 els.xpText.textContent = '0 XP';
                 els.chestBanner.classList.remove('active', 'open');
 
@@ -14499,7 +14506,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             function vxLevelUp(d) {
                 const rs = d.rs;
-                d.lvlText.textContent = `LVL ${rs.levelAfter}`;
+                prBadge(d.lvlText, rs.levelAfter);
                 vxAnim(d.lvlText, [{ transform: 'scale(1)' }, { transform: 'scale(1.7)', offset: 0.35 }, { transform: 'scale(1)' }], { duration: 480, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
                 vxAnim(d.lvlUp, [
                     { opacity: 0, transform: 'scale(1.8)' },
@@ -14567,7 +14574,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 d.starEls.forEach((el, k) => el.classList.toggle('on', k < rs.stars));
                 if (d.recordText) d.kicker.classList.add('on');
                 d.lvl.classList.add('show');
-                d.lvlText.textContent = `LVL ${rs.levelAfter}`;
+                prBadge(d.lvlText, rs.levelAfter);
                 d.lvFill.style.transform = `translateX(${(d.fA - 1) * 100}%)`;
                 d.lvAnim = false;
                 if (rs.newPacks) d.packsBtn.classList.remove('vx-off');
@@ -14783,11 +14790,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const lvFill = document.getElementById('level-fill');
                 const fB = vxClamp((rs.xpBefore || 0) / needB, 0, 1);
                 const fA = vxClamp((rs.xpAfter || 0) / needA, 0, 1);
-                lvlText.textContent = `LVL ${rs.levelBefore}`;
-                const lvPr = document.getElementById('level-pr');
-                const pn = prLevel();
-                lvPr.classList.toggle('hidden', !pn);
-                if (pn) { lvPr.setAttribute('data-pr', String(pn)); lvPr.textContent = prChipTxt(pn); }
+                prBadge(lvlText, rs.levelBefore);
                 lvFill.style.transform = `translateX(${(fB - 1) * 100}%)`;
                 lvl$.classList.remove('show');
                 const packsBtn = document.getElementById('victory-packs');
@@ -15283,7 +15286,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     } else {
                         const sm = profileSummary(pr.id);
                         const cv = cosView(pr);
-                        html += `<div class="pf-card${pfManaging ? ' managing' : ''}"><button type="button" class="pf-main" data-act="pick" data-id="${pr.id}"><span class="pf-avatar av"${avAttrs(cv.frame, cv.aura)}>${avInner(cv.emoji, cv.aura, cv.acc)}</span><span class="pf-info"><span class="pf-name ${cv.nameCls}">${escapeHtml(pr.name)}</span><span class="pf-meta">${prChip(prLevel(pr.id))}LVL ${sm.level} · ⭐ ${sm.stars}/${sm.max}</span></span><span class="pf-go">▶</span></button>${pfManaging ? `<button type="button" class="pf-trash" aria-label="${_t('pf.delAria', { name: escapeHtml(pr.name) })}" data-act="del" data-id="${pr.id}">🗑</button>` : ''}</div>`;
+                        html += `<div class="pf-card${pfManaging ? ' managing' : ''}"><button type="button" class="pf-main" data-act="pick" data-id="${pr.id}"><span class="pf-avatar av"${avAttrs(cv.frame, cv.aura)}>${avInner(cv.emoji, cv.aura, cv.acc)}</span><span class="pf-info"><span class="pf-name ${cv.nameCls}">${escapeHtml(pr.name)}</span><span class="pf-meta">${prPill(prLevel(pr.id), sm.level, 'pf-lvl')} ⭐ ${sm.stars}/${sm.max}</span></span><span class="pf-go">▶</span></button>${pfManaging ? `<button type="button" class="pf-trash" aria-label="${_t('pf.delAria', { name: escapeHtml(pr.name) })}" data-act="del" data-id="${pr.id}">🗑</button>` : ''}</div>`;
                     }
                 }
                 pfEl.list.innerHTML = html;
@@ -18649,7 +18652,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '73.0';
+            const APP_VERSION = '75.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;

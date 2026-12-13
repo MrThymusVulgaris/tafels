@@ -4,6 +4,9 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 ## 2026-12-13
 
+- **v75**
+  - One level pill everywhere: the round's top bar, the player selection cards and the round summary now use the same pill as the tables screen, including the prestige decoration.
+  - In the round's top bar the decorations are drawn smaller so they fit the bar's height.
 - **v73**
   - A running bonus round is stored in local storage while it is played (on every answer, every second, on pause and when the page is hidden). After a crash or a closed app the start screen offers to resume it with the same score and remaining time, paused until the player continues; the bonus music then starts at the matching point.
   - The rotating rays behind the bonus round are drawn once per phase on a small canvas that the compositor only scales up, instead of three full-resolution conic-gradient layers. This cuts the graphics memory of the bonus round, which may help when the phone changes its refresh rate mid-round. The rays are redrawn when the canvas context is restored.
