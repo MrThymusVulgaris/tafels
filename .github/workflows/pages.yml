@@ -2,6 +2,7 @@
 #   https://mrthymusvulgaris.github.io/tafels/               = main (de echte app)
 #   https://mrthymusvulgaris.github.io/tafels/preview/pr-N/  = open PR nummer N
 # Elke run bouwt alles opnieuw (main + alle open PR's), dus een gesloten PR verdwijnt vanzelf.
+# Na de deploy staat de link bovenaan de PR-tekst.
 # Vereist: Settings > Pages > Build and deployment > Source = "GitHub Actions".
 #
 # pull_request_target draait met de workflow en scripts van main en geldt als branch main,
@@ -11,9 +12,9 @@ name: Pages en PR-previews
 
 on:
   push:
-    branches: [main, claude/project-thread-omllw7]  # TIJDELIJK: test van de bouwstap
+    branches: [main]
   pull_request_target:
-    branches: [main, claude/project-thread-omllw7]  # TIJDELIJK: test van de bouwstap
+    branches: [main]
     types: [opened, reopened, synchronize, closed]
   workflow_dispatch:
 
@@ -58,11 +59,10 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
 
-  comment:
+  pr-link:
     needs: [build, deploy]
     runs-on: ubuntu-latest
     permissions:
-      issues: write
       pull-requests: write
     steps:
       - uses: actions/github-script@v9
@@ -71,33 +71,43 @@ jobs:
           SITE: ${{ needs.deploy.outputs.page_url }}
         with:
           script: |
-            const MARK = '<!-- tafels-preview -->';
+            // Zet de previewlink bovenaan de PR-tekst (na de regels "Requested by"), zodat je
+            // meteen kunt doorklikken. Bij een nieuwe versie wordt alleen dat blok vervangen.
+            const START = '<!-- tafels-preview -->', END = '<!-- /tafels-preview -->';
             const { owner, repo } = context.repo;
             const site = (process.env.SITE || `https://${owner.toLowerCase()}.github.io/${repo}/`).replace(/\/?$/, '/');
 
-            // Eén reactie per PR, die bij elke nieuwe versie wordt bijgewerkt (geen nieuwe meldingen).
-            async function upsert(nr, body, create) {
-              const all = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: nr, per_page: 100 });
-              const old = all.find((c) => c.user && c.user.type === 'Bot' && (c.body || '').includes(MARK));
-              if (!old) { if (create) await github.rest.issues.createComment({ owner, repo, issue_number: nr, body }); }
-              else if (old.body !== body) await github.rest.issues.updateComment({ owner, repo, comment_id: old.id, body });
+            function withBlock(body, block) {
+              body = (body || '').replace(/\r\n/g, '\n');
+              const old = new RegExp(`${START}[\\s\\S]*?${END}\\n*`);
+              if (old.test(body)) return body.replace(old, () => block + '\n\n');
+              const lines = body.split('\n');
+              let i = 0;
+              while (i < lines.length && (/^<!-- claude-projects-attribution/.test(lines[i]) || /^_Requested by /.test(lines[i]))) i++;
+              const top = lines.slice(0, i).join('\n');
+              const rest = lines.slice(i).join('\n').replace(/^\n+/, '');
+              return (top ? top + '\n\n' : '') + block + (rest ? '\n\n' + rest : '\n');
+            }
+            async function setBlock(nr, block, onlyIfPresent) {
+              const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: nr });
+              if (onlyIfPresent && !(pr.body || '').includes(START)) return;
+              const body = withBlock(pr.body, block);
+              if (body !== (pr.body || '').replace(/\r\n/g, '\n')) await github.rest.pulls.update({ owner, repo, pull_number: nr, body });
             }
 
             for (const { nr, sha } of JSON.parse(process.env.PREVIEWS || '[]')) {
-              const url = `${site}preview/pr-${nr}/`;
-              await upsert(nr, [
-                MARK,
-                `📱 **Preview van deze PR:** ${url}`,
-                '',
-                `Versie \`${sha.slice(0, 7)}\`. Na elke push wordt de preview binnen een paar minuten bijgewerkt; sluit de app daarna één keer helemaal en open hem opnieuw.`,
-                '',
-                `De preview heeft eigen opslag: bij de eerste keer openen krijgt hij een kopie van de gegevens uit de echte app, en wat je in de preview doet raakt de echte app niet. Via het rode lipje "PR ${nr}" aan de linkerrand kun je opnieuw kopiëren of leeg beginnen.`,
-              ].join('\n'), true);
+              await setBlock(nr, [
+                START,
+                `### 📱 [Open de app van deze PR](${site}preview/pr-${nr}/)`,
+                `Versie \`${sha.slice(0, 7)}\`, met eigen opslag: begint met een kopie van de echte app en raakt die niet. Na een update de app één keer helemaal sluiten en opnieuw openen.`,
+                END,
+              ].join('\n'), false);
             }
 
             if (context.eventName === 'pull_request_target' && context.payload.action === 'closed') {
-              await upsert(context.payload.pull_request.number, [
-                MARK,
+              await setBlock(context.payload.pull_request.number, [
+                START,
                 '📱 De preview van deze PR is weggehaald, omdat de PR dicht is.',
-              ].join('\n'), false);
+                END,
+              ].join('\n'), true);
             }
