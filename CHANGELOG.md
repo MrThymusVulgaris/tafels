@@ -4,6 +4,12 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 ## 2026-12-13
 
+- **v83**
+  - New Christmas theme with its own switch in the settings. It turns on by itself around the holidays; the switch overrides that for the current season and is stored with the device's visual settings, outside the profiles and the backup.
+  - The indigo interface colours are now CSS custom properties named after their original value, so the regular look stays exactly the same. The theme swaps them for deep greens with the same perceived lightness. Rarity, cosmetic, night market, prestige and streak colours are not touched.
+  - Decorations are separate layers that only animate transform and opacity: a string of lights that chases along with the beat of the music that is playing, falling snow in a few grouped layers, and snow caps on cards and buttons plus a snow drift that slowly build up while the app is open. During a round the snow stays behind the buttons, the bonus round has no falling snow, and calm mode and reduced motion show a still version.
+  - The logo wears a Santa hat (also on the splash screen), the XP bars turn red, selected tables alternate red and green, the points shop becomes a Christmas market with a striped awning, and candy canes hang on a few buttons and cards.
+  - The music engine adds sleigh bells on the beat and glockenspiel bells that play notes of the chord that is sounding, so they fit every track. Turning the theme on plays a short jingle.
 - **v82**
   - The boss sound effect is now a war drum pattern without a fixed pitch, so it fits any key of the music: deep drum hits with a skin slap and a low rumble, plus short rim clicks, built from new drum helpers.
   - The war drum hits are retuned after comparing with reference recordings: most energy now sits in the range a phone speaker can play, with a stronger skin slap and body, a quick pitch drop on impact and a second drum a few milliseconds later; the rhythm follows a heavier pattern.
