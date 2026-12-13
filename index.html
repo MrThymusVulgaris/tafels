@@ -3745,6 +3745,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
         .heatmap-panel { background: rgba(8, 6, 36, 0.5); border: 1.5px solid var(--panel-line); }
         .heatmap-heading { color: #fcd34d; font-weight: 900; font-size: 0.9rem; }
+        /* Wisknop: 5 tellen vasthouden (v76), de rode vulling loopt mee via transform */
+        .btn-reset-stats { position: relative; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+        .btn-reset-stats .rs-fill { position: absolute; inset: 0; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, #9f1239, #e11d48, #fb7185); pointer-events: none; }
+        .btn-reset-stats .rs-lbl { position: relative; z-index: 1; }
+        .btn-reset-stats.on { color: #fff1f2; border-color: rgba(251, 113, 133, 0.8); }
+        .btn-reset-stats.back .rs-fill { transition: transform 0.25s ease-out; }
+        .btn-reset-stats.hint { color: #fde68a; border-color: rgba(253, 230, 138, 0.7); }
         .btn-reset-stats { background: rgba(15, 12, 58, 0.6); border: 1.5px solid rgba(124, 117, 240, 0.45); color: #c7d2fe; font-weight: 800; }
         .btn-reset-stats:hover { background: rgba(244, 63, 94, 0.2); border-color: rgba(251, 113, 133, 0.7); color: #fecdd3; }
         .reset-confirm { background: rgba(244, 63, 94, 0.16); border: 1.5px solid rgba(251, 113, 133, 0.55); color: #fecdd3; }
@@ -4376,6 +4383,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "hm.tip": "Tik op een vakje in de heatmap voor details.",
         "toast.back": "Druk nogmaals op terug om af te sluiten",
         "hm.cleared": "Statistieken gewist.",
+        "hm.holdHint": "Houd 5 tellen vast",
         "pf.welcome": "Welkom! Maak je profiel",
         "pf.who": "Wie speelt er?",
         "pf.new": "Nieuw profiel",
@@ -4804,6 +4812,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "hm.tip": "Tap a square in the heatmap for details.",
         "toast.back": "Press back again to exit",
         "hm.cleared": "Statistics cleared.",
+        "hm.holdHint": "Hold for 5 seconds",
         "pf.welcome": "Welcome! Create your profile",
         "pf.who": "Who's playing?",
         "pf.new": "New profile",
@@ -5564,6 +5573,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "hm.tip": "Tippe auf ein Feld der Heatmap für Details.",
         "toast.back": "Nochmal Zurück drücken zum Beenden",
         "hm.cleared": "Statistik gelöscht.",
+        "hm.holdHint": "5 Sekunden halten",
         "pf.welcome": "Willkommen! Leg dein Profil an",
         "pf.who": "Wer spielt?",
         "pf.new": "Neues Profil",
@@ -7261,7 +7271,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             <span aria-hidden="true">🔥</span>
                             <span class="hm-title-n">12×12 Heatmap</span>
                         </div>
-                        <button type="button" id="btn-reset-stats" class="btn-reset-stats">Wis statistieken</button>
+                        <button type="button" id="btn-reset-stats" class="btn-reset-stats"><i class="rs-fill" aria-hidden="true"></i><span class="rs-lbl">Wis statistieken</span></button>
                     </div>
 
                     <div id="reset-confirm-bar" class="reset-confirm hidden">
@@ -7455,7 +7465,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         <span aria-hidden="true">🔥</span>
                         <span class="hm-title-n">12×12 Heatmap</span>
                     </div>
-                    <button type="button" id="btn-modal-reset-stats" class="btn-reset-stats">Wis statistieken</button>
+                    <button type="button" id="btn-modal-reset-stats" class="btn-reset-stats"><i class="rs-fill" aria-hidden="true"></i><span class="rs-lbl">Wis statistieken</span></button>
                 </div>
 
                 <div id="modal-reset-confirm" class="reset-confirm hidden">
@@ -15211,8 +15221,55 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 showScreen('start');
             });
 
+            // Wisknop: eerst 5 tellen vasthouden (net als de prestigeknop), daarna nog de bevestiging.
+            // Zo opent een per ongeluk doorgetikte tik (bv. dubbel tikken naar het overzicht) de bevestiging niet meer.
+            const RS_HOLD_MS = 5000;
+            function bindHoldReset(btn, onDone) {
+                const lbl = btn.querySelector('.rs-lbl'), fill = btn.querySelector('.rs-fill');
+                const base = () => _t('h.wis_statistieken');
+                let at = 0, raf = 0, beat = 0, hintT = 0;
+                const start = (e) => {
+                    if (e && e.type === 'pointerdown' && e.pointerType === 'mouse' && e.button !== 0) return;
+                    if (e && e.preventDefault) e.preventDefault();
+                    if (at) return;
+                    clearTimeout(hintT);
+                    at = performance.now(); beat = 0;
+                    btn.classList.add('on'); btn.classList.remove('back', 'hint');
+                    lbl.textContent = base();
+                    buzz(15);
+                    const step = (now) => {
+                        if (!at) return;
+                        const f = Math.min(1, (now - at) / RS_HOLD_MS);
+                        fill.style.transform = `scaleX(${f})`;
+                        const b = Math.floor(f * 5);
+                        if (b > beat && f < 1) { beat = b; audio.playTick(); buzz(12); }
+                        if (f >= 1) { at = 0; reset(false); onDone(); return; }
+                        raf = requestAnimationFrame(step);
+                    };
+                    raf = requestAnimationFrame(step);
+                };
+                const reset = (hint) => {
+                    cancelAnimationFrame(raf);
+                    btn.classList.remove('on'); btn.classList.add('back');
+                    fill.style.transform = 'scaleX(0)';
+                    if (hint) {
+                        // Te vroeg losgelaten: kort laten zien wat de bedoeling is
+                        btn.classList.add('hint');
+                        lbl.textContent = _t('hm.holdHint');
+                        clearTimeout(hintT);
+                        hintT = setTimeout(() => { btn.classList.remove('hint'); lbl.textContent = base(); }, 1800);
+                    }
+                };
+                const stop = () => { if (!at) return; at = 0; reset(true); };
+                btn.addEventListener('pointerdown', start);
+                ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => btn.addEventListener(ev, stop));
+                btn.addEventListener('contextmenu', (e) => e.preventDefault());
+                btn.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) start(e); });
+                btn.addEventListener('keyup', (e) => { if (e.key === 'Enter' || e.key === ' ') stop(); });
+            }
+
             // Heatmap reset op samenvattingsscherm
-            bindFastTap(els.btnResetStats, () => els.resetConfirmBar.classList.remove('hidden'));
+            bindHoldReset(els.btnResetStats, () => els.resetConfirmBar.classList.remove('hidden'));
             bindFastTap(els.btnCancelReset, () => els.resetConfirmBar.classList.add('hidden'));
             bindFastTap(els.btnConfirmReset, () => {
                 store.clearStats();
@@ -15236,7 +15293,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 els.modalHeatmap.classList.add('hidden');
             });
 
-            bindFastTap(els.btnModalResetStats, () => els.modalResetConfirm.classList.remove('hidden'));
+            bindHoldReset(els.btnModalResetStats, () => els.modalResetConfirm.classList.remove('hidden'));
             bindFastTap(els.btnModalConfirmNo, () => els.modalResetConfirm.classList.add('hidden'));
             bindFastTap(els.btnModalConfirmYes, () => {
                 store.clearStats();
@@ -18741,7 +18798,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '75.0';
+            const APP_VERSION = '76.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
