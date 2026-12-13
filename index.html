@@ -2279,14 +2279,18 @@
         .mk-card:active { transform: scale(0.96); }
         .mk-card.r-rare { --rc: #8fc8ff; }
         .mk-card.r-epic { --rc: #d3a8ff; box-shadow: 0 8px 18px rgba(10, 5, 30, 0.35), 0 0 16px rgba(190, 140, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
-        .mk-card.r-legendary { --rc: #ffd24d; border-color: transparent; background: linear-gradient(180deg, #4e3270, #35224f) padding-box, conic-gradient(from var(--ang, 0deg), #fde047, #f59e0b, #fff7c2, #f472b6, #fde047) border-box; box-shadow: 0 8px 18px rgba(10, 5, 30, 0.4), 0 0 20px rgba(253, 210, 77, 0.3); animation: mkAng 5s linear infinite; }
+        .mk-card.r-legendary { --rc: #ffd24d; border-width: 0; padding: 25px 9px 11px; isolation: isolate; background: linear-gradient(180deg, #4e3270, #35224f); box-shadow: 0 8px 18px rgba(10, 5, 30, 0.4), 0 0 20px rgba(253, 210, 77, 0.3); }
+        .mk-card.r-legendary .mk-rar { top: 9px; left: 9px; right: 9px; }
+        /* v78: de gouden rand: in .mk-rg (achter de inhoud) draait een conic-verloop met transform, een vlak in de kaartkleur met een doorzichtige rand van 1,5 px dekt het midden af (een rand wordt net zo afgerond als de oude rand; een inset van 1,5 px gaf ongelijke diktes); vroeger draaide --ang en werd de hele kaart elk beeld opnieuw getekend */
+        .mk-rg { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; pointer-events: none; }
+        .mk-rg::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 1.5px solid transparent; background: linear-gradient(180deg, #4e3270, #35224f) padding-box; }
+        .mk-rg::before { content: ''; position: absolute; left: 50%; top: 50%; width: 160%; aspect-ratio: 1; translate: -50% -50%; background: conic-gradient(#fde047, #f59e0b, #fff7c2, #f472b6, #fde047); animation: mkRgSpin 5s linear infinite; }
+        @keyframes mkRgSpin { to { transform: rotate(360deg); } }
+        body.no-motion .mk-rg::before { animation: none; }
         
-        /* geregistreerd, anders animeert de browser --ang niet vloeiend maar springt hij halverwege van 0 naar 360 graden */
-        @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-        @keyframes mkAng { to { --ang: 360deg; } }
-        .mk-grid.in .mk-card.r-legendary { animation: riseIn 0.5s var(--spring) backwards, mkAng 5s linear infinite; animation-delay: calc(var(--i, 0) * 40ms), 0s; }
-        .mk-card.r-epic::after, .mk-card.r-legendary::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.15) 50%, transparent 62%); background-size: 260% 100%; animation: mkSheen 5s ease-in-out infinite; }
-        @keyframes mkSheen { 0% { background-position: 130% 0; } 55%, 100% { background-position: -130% 0; } }
+        .mk-card.r-epic::after, .mk-card.r-legendary::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 24%, rgba(255, 255, 255, 0.15) 50%, transparent 76%); transform: translateX(-128%); animation: mkSheen 5s ease-in-out infinite; }
+        /* v78: glans schuift met transform (composited) in plaats van background-position (elk beeld opnieuw tekenen); zelfde baan en timing, maar zonder de herhaalde tweede glans die halverwege bleef stilstaan */
+        @keyframes mkSheen { 0% { transform: translateX(-128%); } 55%, 100% { transform: translateX(288%); } }
         .mk-rar { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 0.6rem; font-weight: 900; letter-spacing: 0.09em; text-transform: uppercase; color: var(--rc); }
         .mk-gem { width: 7px; height: 7px; border-radius: 1.5px; transform: rotate(45deg); background: var(--rc); box-shadow: 0 0 7px var(--rc); flex-shrink: 0; }
         .mk-card.r-legendary .mk-gem, .mk-panel.r-legendary .mk-gem { animation: mkGem 1.8s ease-in-out infinite; }
@@ -2584,11 +2588,15 @@
         .r-common { --ev-rgb: 134, 239, 172; } .r-rare { --ev-rgb: 125, 211, 252; } .r-epic { --ev-rgb: 216, 180, 254; } .r-legend { --ev-rgb: 253, 224, 71; }
         .ev-offer { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 12px; padding: 14px 12px 12px 10px; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025)), rgba(18, 5, 8, 0.9); border: 1.5px solid rgba(var(--ev-rgb), 0.5); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55), 0 0 18px rgba(var(--ev-rgb), 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
         .ev-offer::before { content: ''; position: absolute; left: -30%; top: -70%; width: 90%; height: 170%; background: radial-gradient(circle, rgba(var(--ev-rgb), 0.15), transparent 62%); pointer-events: none; }
-        .ev-offer.r-epic::after, .ev-offer.r-legend::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.13) 50%, transparent 62%); background-size: 260% 100%; animation: mkSheen 5s ease-in-out infinite; }
+        .ev-offer.r-epic::after, .ev-offer.r-legend::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 24%, rgba(255, 255, 255, 0.13) 50%, transparent 76%); transform: translateX(-128%); animation: mkSheen 5s ease-in-out infinite; }
         .ev-offer.r-legend { border-color: rgba(253, 224, 71, 0.75); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55), 0 0 22px rgba(253, 224, 71, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14); }
         .ev-offer.own { opacity: 0.72; }
-        .ev-orb { position: relative; z-index: 1; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-size: 1.95rem; line-height: 1; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); background: radial-gradient(circle at 50% 36%, rgba(var(--ev-rgb), 0.34), rgba(14, 3, 6, 0.96) 70%); border: 2px solid rgba(var(--ev-rgb), 0.75); box-shadow: 0 0 16px rgba(var(--ev-rgb), 0.35), inset 0 0 14px rgba(0, 0, 0, 0.65), 0 4px 0 rgba(0, 0, 0, 0.35); animation: evFlick 3.4s ease-in-out infinite; }
-        @keyframes evFlick { 0%, 100% { box-shadow: 0 0 16px rgba(var(--ev-rgb), 0.35), inset 0 0 14px rgba(0, 0, 0, 0.65), 0 4px 0 rgba(0, 0, 0, 0.35); } 40% { box-shadow: 0 0 24px rgba(var(--ev-rgb), 0.6), inset 0 0 14px rgba(0, 0, 0, 0.65), 0 4px 0 rgba(0, 0, 0, 0.35); } 62% { box-shadow: 0 0 14px rgba(var(--ev-rgb), 0.3), inset 0 0 14px rgba(0, 0, 0, 0.65), 0 4px 0 rgba(0, 0, 0, 0.35); } }
+        .ev-orb { position: relative; z-index: 1; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-size: 1.95rem; line-height: 1; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); background: radial-gradient(circle at 50% 36%, rgba(var(--ev-rgb), 0.34), rgba(14, 3, 6, 0.96) 70%); border: 2px solid rgba(var(--ev-rgb), 0.75); box-shadow: 0 0 16px rgba(var(--ev-rgb), 0.35), inset 0 0 14px rgba(0, 0, 0, 0.65), 0 4px 0 rgba(0, 0, 0, 0.35); }
+        /* v78: het flakkeren is een vaste gloed op een los laagje waarvan alleen opacity beweegt (was een geanimeerde box-shadow: elk beeld opnieuw tekenen) */
+        .ev-orb::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 24px rgba(var(--ev-rgb), 0.45); opacity: 0; animation: evFlick 3.4s ease-in-out infinite; }
+        @keyframes evFlick { 0%, 100% { opacity: 0; } 40% { opacity: 1; } 62% { opacity: 0; } }
+        .pe-item .ev-orb::after, .ev-card .ev-orb::after, .pe-one .ev-orb::after, .pe-row .ev-orb::after, body.no-motion .ev-orb::after { display: none; }
+        @media (prefers-reduced-motion: reduce) { .ev-orb::after { display: none; } }
         .ev-info { position: relative; z-index: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
         .ev-name { font-size: 1.12rem; font-weight: 900; line-height: 1.15; color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55); }
         .ev-rar { display: inline-flex; align-items: center; gap: 6px; font-size: 0.62rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--ev-rgb)); }
@@ -2740,6 +2748,8 @@
             .ev-panel::before { top: 54px; }
         }
         @media (max-width: 350px) { .ev-head { gap: 6px; } .ev-wallet small { display: none; } .ev-wallet { padding: 0 10px 0 8px; font-size: 0.82rem; } .ev-back { padding: 0 9px; } .ev-title { font-size: 0.98rem; } .ev-offer { grid-template-columns: 52px minmax(0, 1fr); } .ev-orb { width: 50px; height: 50px; font-size: 1.6rem; } .ev-grid { gap: 7px; } }
+        /* v78: op 360 px brede telefoons met een saldo van 6 cijfers viel de laatste letter van de titel weg */
+        @media (max-width: 380px) { .ev-title { font-size: 0.98rem; } }
         body.no-motion .ev-blob, body.no-motion .ev-fog, body.no-motion .ev-embers i, body.no-motion .ev-lan, body.no-motion .ev-lan s, body.no-motion .ev-title, body.no-motion .ev-orb, body.no-motion .ev-tile.fresh, body.no-motion .ev-btn, body.no-motion .ev-btn::after, body.no-motion .ev-offer::after, body.no-motion .ev-panel::before, body.no-motion .ev-msg-moon, body.no-motion .ev-offers.in .ev-offer, body.no-motion .pp-evening.is-new::after { animation: none !important; }
         body.no-motion .ev-embers, body.no-motion .ev-btn::after { display: none; }
         @media (prefers-reduced-motion: reduce) {
@@ -3006,12 +3016,17 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .t-star { --t1: #7e22ce; --t2: #2e0a4f; --pat: radial-gradient(circle, rgba(244, 114, 182, 0.45) 2px, transparent 2.6px); --pat-size: 17px 17px; }
         .t-combo { --t1: #9d174d; --t2: #2a0a4a; --pat: repeating-conic-gradient(from 0deg at 50% 38%, rgba(255, 255, 255, 0.14) 0 9deg, transparent 9deg 18deg); }
         .r-common.bx-card { border-color: #64748b; }
-        .r-rare.bx-card::after { background: linear-gradient(115deg, transparent 40%, rgba(186, 230, 253, 0.3) 50%, transparent 60%); background-size: 260% 100%; background-position: 115% 0; }
+        /* v78: glans = laag zo breed als één verlooptegel, verschoven met transform (was background-position: elk beeld opnieuw tekenen). Ruststand = oude background-position. */
+        .r-rare.bx-card::after { inset: 0 auto 0 0; width: 260%; background: linear-gradient(115deg, transparent 40%, rgba(186, 230, 253, 0.3) 50%, transparent 60%); transform: translateX(-70.77%); }
         .r-epic.bx-card { box-shadow: 0 0 14px -2px var(--rg), inset 0 0 12px rgba(192, 132, 252, 0.35); }
-        .r-epic.bx-card::after { background: linear-gradient(115deg, transparent 15%, rgba(244, 114, 182, 0.2) 30%, rgba(103, 232, 249, 0.2) 45%, rgba(253, 224, 71, 0.18) 60%, transparent 75%); background-size: 300% 100%; background-position: 40% 0; mix-blend-mode: screen; }
+        .r-epic.bx-card::after { background: linear-gradient(115deg, transparent 15%, rgba(244, 114, 182, 0.2) 30%, rgba(103, 232, 249, 0.2) 45%, rgba(253, 224, 71, 0.18) 60%, transparent 75%); inset: 0 auto 0 0; width: 300%; transform: translateX(-26.67%); mix-blend-mode: screen; }
         .r-legend.bx-card { border: 3px solid transparent; background: linear-gradient(180deg, rgba(6, 4, 32, 0) 30%, rgba(6, 4, 32, 0.62) 100%) padding-box, linear-gradient(165deg, var(--t1), var(--t2)) padding-box, linear-gradient(140deg, #fff3b0, #f59e0b 30%, #b45309 55%, #fde68a 80%, #f59e0b) border-box; box-shadow: 0 0 18px -1px var(--rg), inset 0 0 14px rgba(251, 191, 36, 0.3); }
-        .r-legend.bx-card::after { background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.42) 50%, transparent 65%); background-size: 250% 100%; animation: bxShine 3s linear infinite; }
-        .bx-card.big.r-rare::after, .bx-card.big.r-epic::after, .bxo-front .r-rare.bx-card::after, .bxo-front .r-epic.bx-card::after { animation: bxShine 3.6s linear infinite; }
+        .r-legend.bx-card::after { inset: 0 auto 0 0; width: 250%; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.42) 50%, transparent 65%); animation: bxShineL 3s linear infinite; }
+        @keyframes bxShineL { from { transform: translateX(-90%); } to { transform: translateX(60%); } }
+        @keyframes bxShineR { from { transform: translateX(-92.31%); } to { transform: translateX(61.54%); } }
+        @keyframes bxShineE { from { transform: translateX(-100%); } to { transform: translateX(66.67%); } }
+        .bx-card.big.r-rare::after, .bxo-front .r-rare.bx-card::after { animation: bxShineR 3.6s linear infinite; }
+        .bx-card.big.r-epic::after, .bxo-front .r-epic.bx-card::after { animation: bxShineE 3.6s linear infinite; }
         .bx-ico { display: grid; place-items: center; width: 1.45em; height: 1.45em; font-size: 1.9rem; line-height: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.24), transparent 70%); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45)); }
         .r-rare .bx-ico { background: radial-gradient(circle, rgba(125, 211, 252, 0.4), transparent 70%); }
         .r-epic .bx-ico { background: radial-gradient(circle, rgba(240, 171, 252, 0.5), transparent 70%); }
@@ -3262,9 +3277,14 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .bxo.done .bxo-slots .bx-card:nth-child(2) { --d: 0.16s; }
         .bxo.done .bxo-slots .bx-card:nth-child(3) { --d: 0.32s; }
         .bxo.done .bxo-slots .bx-card.is-new { animation: bxListIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards, bxNewGlow 1.7s ease-in-out calc(var(--d, 0s) + 0.5s) infinite; }
-        .bxo.done .bxo-slots .bx-card.r-rare:not(.is-new), .bxo.done .bxo-slots .bx-card.r-epic:not(.is-new), .bxo.done .bxo-slots .bx-card.r-legend:not(.is-new) { animation: bxListIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards, bxGlowRow 2.2s ease-in-out calc(var(--d, 0s) + 0.6s) infinite; }
+        .bxo.done .bxo-slots .bx-card.r-rare:not(.is-new) { animation: bxListIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards, bxGlowR 2.2s ease-in-out calc(var(--d, 0s) + 0.6s) infinite; }
+        .bxo.done .bxo-slots .bx-card.r-epic:not(.is-new) { animation: bxListIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards, bxGlowE 2.2s ease-in-out calc(var(--d, 0s) + 0.6s) infinite; }
+        .bxo.done .bxo-slots .bx-card.r-legend:not(.is-new) { animation: bxListIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards, bxGlowL 2.2s ease-in-out calc(var(--d, 0s) + 0.6s) infinite; }
         @keyframes bxListIn { from { transform: translateX(-60px) scale(0.85); opacity: 0; } to { transform: none; opacity: 1; } }
-        @keyframes bxGlowRow { 0%, 100% { box-shadow: 0 0 8px -1px var(--rg); } 50% { box-shadow: 0 0 22px 3px var(--rg); } }
+        /* v78: de gloed ademt met filter: drop-shadow (geen hertekening per beeld) bovenop de vaste rand-gloed; vaste kleuren, want var() in keyframes kan niet buiten de hoofdthread */
+        @keyframes bxGlowR { 0%, 100% { filter: drop-shadow(0 0 0 rgba(56, 189, 248, 0)); } 50% { filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.75)); } }
+        @keyframes bxGlowE { 0%, 100% { filter: drop-shadow(0 0 0 rgba(192, 132, 252, 0)); } 50% { filter: drop-shadow(0 0 7px rgba(192, 132, 252, 0.85)); } }
+        @keyframes bxGlowL { 0%, 100% { filter: drop-shadow(0 0 0 rgba(251, 191, 36, 0)); } 50% { filter: drop-shadow(0 0 7px rgba(251, 191, 36, 0.9)); } }
         .bxo.done .bxo-actions .bx-btn:not(.hidden) { animation: bxBtnIn 0.45s ease-out 0.6s backwards; }
         @keyframes bxBtnIn { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
 
@@ -3282,8 +3302,8 @@ body.no-motion .input-zone-bg { animation: none !important; }
         /* verzameling en kaartkeuze: epic en legendarisch gloeien rustig, tikken voelt als indrukken */
         #bxs-grid .bx-card.mini { transition: transform 0.12s ease; }
         #bxs-grid .bx-card.mini:active, .bx-card.pickable:active { transform: scale(0.94); }
-        #bxs-grid .bx-card.mini.r-epic:not(.lock):not(.dim):not(.is-new) { animation: bxGlowRow 3s ease-in-out infinite; }
-        #bxs-grid .bx-card.mini.r-legend:not(.lock):not(.dim):not(.is-new) { animation: bxGlowRow 2.4s ease-in-out infinite; }
+        #bxs-grid .bx-card.mini.r-epic:not(.lock):not(.dim):not(.is-new) { animation: bxGlowE 3s ease-in-out infinite; }
+        #bxs-grid .bx-card.mini.r-legend:not(.lock):not(.dim):not(.is-new) { animation: bxGlowL 2.4s ease-in-out infinite; }
         #bxs-grid .bx-card.mini:nth-child(3n + 2) { animation-delay: -0.9s; }
         #bxs-grid .bx-card.mini:nth-child(3n) { animation-delay: -1.7s; }
         .bx-card.sel.pop { animation: bxSelPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -3325,6 +3345,8 @@ body.no-motion .bx-card.sel.pop,
 body.no-motion .bx-card.sel.pop .bx-tick,
 body.no-motion .btn-boost.has-packs > span:first-child,
 body.no-motion #bxs-open,
+body.no-motion #bxs-open::after,
+body.no-motion .bxp-shine,
 body.no-motion .bxo-big::before,
 body.no-motion .bxo-big::after { animation: none !important; }
         body.no-motion .bx-spark { display: none; }
@@ -4653,7 +4675,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.avondmarkt": "Avondmarkt",
         "h.nieuwe_waren_over": "Nieuwe waren over",
         "h.vanavond_te_koop": "Vanavond te koop",
-        "h.jouw_verzameling": "Jouw verzameling",
+        "h.jouw_verzameling": "Jouw collectie",
         "h.elk_item_geeft_een_boost_en_een_stra": "Elk item geeft een boost én een straf. Op je profiel zet je er één tegelijk aan.",
         "h.de_avondmarkt": "De avondmarkt",
         "h.hier_verkopen_schimmige_kooplieden_b": "Hier verkopen schimmige kooplieden bijzondere spullen. Elk item geeft je een boost, maar vraagt er ook iets voor terug.",
@@ -4818,7 +4840,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "pf.welcome": "Welcome! Create your profile",
         "pf.who": "Who's playing?",
         "pf.new": "New profile",
-        "pf.delQ": "Delete everything of {name}?",
+        "pf.delQ": "Delete everything for {name}?",
         "yesWipe": "Yes, delete",
         "no": "No",
         "pf.delAria": "Delete {name}",
@@ -5577,7 +5599,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "hm.cleared": "Statistik gelöscht.",
         "hm.holdHint": "5 Sekunden halten",
         "hm.dt.boss": "Dein Endgegner! Besiege ihn für {x}× XP.",
-        "hm.dt.hard": "Knifflig für dich. Richtige Antwort = {x}× XP!",
+        "hm.dt.hard": "Knifflige Aufgabe für dich! Richtig = {x}× XP!",
         "pf.welcome": "Willkommen! Leg dein Profil an",
         "pf.who": "Wer spielt?",
         "pf.new": "Neues Profil",
@@ -5594,9 +5616,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "player": "Spieler",
         "start": "Start",
         "mk.catOwned": "<b>{cat}</b> gesammelt",
-        "mk.inUse": "Benutzt",
+        "mk.inUse": "Aktiv",
         "mk.owned": "Gehört dir",
-        "mk.inUseL": "benutzt",
+        "mk.inUseL": "aktiv",
         "mk.ownedL": "gehört dir",
         "mk.balance": "Dein Guthaben <b>{x}</b>",
         "mk.toGo": "Noch <b>{x} XP</b>",
@@ -5636,7 +5658,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "bk.max": "Auf diesem Gerät sind schon {n} Profile. Lösche zuerst ein Profil und versuche es noch einmal.",
         "bk.save": "💾 Speichern",
         "bk.share": "📤 Teilen",
-        "bk.load": "📂 Laden",
+        "bk.load": "📂 Zurückholen",
         "bk.saved": "Sicherung als {file} gespeichert. Du findest sie unter Downloads.",
         "bk.shared": "Sicherung geteilt.",
         "bk.none": "Es gibt noch keinen Fortschritt zum Speichern.",
@@ -5723,7 +5745,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ev.full": { one: "Du hast schon ein Item an", other: "Du hast schon {n} Items an" },
         "pk.title": "So verdienst du jetzt Päckchen",
         "pk.l1": "Du hast alle Sterne. Neue Päckchen verdienst du jetzt, indem du weiterspielst.",
-        "pk.l2": "Alle {x} XP, die du in Runden verdienst, bekommst du ein Päckchen.",
+        "pk.l2": "Für alle {x} XP, die du in Runden verdienst, bekommst du ein Päckchen.",
         "pk.l3": "Eine schnelle Runde bringt auch Päckchen: unter {a} Sekunden 1 Päckchen, unter {b} Sekunden 2. Dafür brauchst du mindestens {m} richtige Antworten, mit mindestens {t} Reihen oder einer schlauen Runde.",
         "pk.l4": "Wie weit du bist, siehst du bei deinen Päckchen unter „Nächstes Päckchen“.",
         "pk.go": "Zu meinen Päckchen",
@@ -5901,7 +5923,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.bonusronde_stoppen": "Bonusrunde beenden",
         "h.sec": "Sek.",
         "h.aantal_goed": "Anzahl richtig",
-        "h.probeer_zoveel_mogelijk_sommen_op_te": "Löse in 1 Minute so viele Aufgaben wie möglich. Los geht’s!",
+        "h.probeer_zoveel_mogelijk_sommen_op_te": "Löse in 1 Minute so viele Aufgaben wie möglich. Los geht's!",
         "h.start2": "Start!",
         "h.pauze": "Pause",
         "h.de_tijd_staat_stil_klaar_om_verder_t": "Die Zeit steht still. Bereit weiterzumachen?",
@@ -6869,7 +6891,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         <div id="ev-offers" class="ev-offers"></div>
                     </div>
                     <div id="ev-pane-coll" class="ev-pane hidden">
-                        <div class="ev-sec"><span>Jouw verzameling</span></div>
+                        <div class="ev-sec"><span>Jouw collectie</span></div>
                         <div id="ev-grid" class="ev-cards"></div>
                     </div>
                 </div>
@@ -12435,7 +12457,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const BX_CARDS = [
                 { id: 'xp10', r: 'common', icon: '🌟', name: 'Sterrenstof', text: '+15% XP op elk goed antwoord', k: 'xp', v: 0.15 },
                 { id: 'speed50', r: 'common', icon: '👟', name: 'Vlotte vingers', text: 'Snelheidsbonus +100%', k: 'speed', v: 1 },
-                { id: 'hard50', r: 'common', icon: '🌶️', name: 'Pittige hap', text: '+75% XP op moeilijke sommen', k: 'hard', v: 0.75 },
+                { id: 'hard50', r: 'common', icon: '🌶️', name: 'Pittige hap', text: '+75% XP op pittige sommen en eindbazen', k: 'hard', v: 0.75 },
                 { id: 'streak100', r: 'common', icon: '🔥', name: 'Vonkje', text: 'Reeksbonus +150%', k: 'streak', v: 1.5 },
                 { id: 'warm5', r: 'common', icon: '🏁', name: 'Vliegende start', text: 'Eerste 8 goede antwoorden: dubbele XP', k: 'warm', v: 8 },
                 { id: 'sprint50', r: 'common', icon: '🏃', name: 'Eindsprint', text: 'Vraag 16 t/m 20: +75% XP', k: 'sprint', v: 0.75 },
@@ -12443,17 +12465,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 { id: 'last', r: 'common', icon: '🥊', name: 'Slotstoot', text: 'Laatste vraag goed: +100 XP', k: 'last', v: 100 },
                 { id: 'xp25', r: 'rare', icon: '💫', name: 'Sterrenregen', text: '+35% XP op elk goed antwoord', k: 'xp', v: 0.35 },
                 { id: 'speed100', r: 'rare', icon: '🏎️', name: 'Turbovingers', text: 'Snelheidsbonus +200%', k: 'speed', v: 2 },
-                { id: 'hard100', r: 'rare', icon: '🌋', name: 'Vuurproef', text: '+150% XP op moeilijke sommen', k: 'hard', v: 1.5 },
+                { id: 'hard100', r: 'rare', icon: '🌋', name: 'Vuurproef', text: '+150% XP op pittige sommen en eindbazen', k: 'hard', v: 1.5 },
                 { id: 'chest2', r: 'rare', icon: '🎁', name: 'Rijke schat', text: 'Schatkisten leveren 3× zoveel op', k: 'chest', v: 3 },
                 { id: 'comeback', r: 'rare', icon: '💪', name: 'Tweede kans', text: 'Na een foutje: volgend goed antwoord +80 XP', k: 'comeback', v: 80 },
                 { id: 'shield', r: 'rare', icon: '🛡️', name: 'Reeksschild', text: 'Je eerste fout verbreekt je reeks niet', k: 'shield', v: 1 },
                 { id: 'star50', r: 'rare', icon: '🎓', name: 'Slimme leerling', text: 'Nieuwe tafelster: +75% sterbonus', k: 'star', v: 0.75 },
-                { id: 'fasthard', r: 'rare', icon: '🦸', name: 'Snelle held', text: 'Moeilijke som én snel: +60 XP extra', k: 'fasthard', v: 60 },
+                { id: 'fasthard', r: 'rare', icon: '🦸', name: 'Snelle held', text: 'Pittige som of eindbaas én snel: +60 XP extra', k: 'fasthard', v: 60 },
                 { id: 'chain', r: 'rare', icon: '⛓️', name: 'Bliksemketting', text: '3 snelle antwoorden achter elkaar: +80 XP', k: 'chain', v: 80 },
                 { id: 'total12', r: 'rare', icon: '🎼', name: 'Slotakkoord', text: '+12% op je totale ronde-XP', k: 'total', v: 0.12 },
                 { id: 'xp50', r: 'epic', icon: '💎', name: 'Diamantkracht', text: '+75% XP op elk goed antwoord', k: 'xp', v: 0.75 },
                 { id: 'speed200', r: 'epic', icon: '🌩️', name: 'Bliksemschicht', text: 'Snelheidsbonus +350%', k: 'speed', v: 3.5 },
-                { id: 'hard200', r: 'epic', icon: '🐲', name: 'Drakentemmer', text: '+300% XP op moeilijke sommen', k: 'hard', v: 3 },
+                { id: 'hard200', r: 'epic', icon: '🐲', name: 'Drakentemmer', text: '+300% XP op pittige sommen en eindbazen', k: 'hard', v: 3 },
                 { id: 'chest3', r: 'epic', icon: '💰', name: 'Schatkamer', text: 'Schatkisten leveren 5× zoveel op', k: 'chest', v: 5 },
                 { id: 'perfect2', r: 'epic', icon: '👑', name: 'Kroonbonus', text: 'Perfecte ronde: +1.000 XP extra', k: 'perfect', v: 2 },
                 { id: 'time100', r: 'epic', icon: '⏱️', name: 'Tijdmeester', text: 'Tijdbonus +150%', k: 'time', v: 1.5 },
@@ -12463,7 +12485,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 { id: 'rainbow', r: 'epic', icon: '🎨', name: 'Kleurenset', text: '3 kaarten van verschillende zeldzaamheid: +500 XP', k: 'rainbow', v: 500 },
                 { id: 'perftime', r: 'epic', icon: '💯', name: 'Vlekkeloos & vlot', text: 'Perfecte ronde mét tijdbonus: +600 XP', k: 'perftime', v: 600 },
                 { id: 'xp100', r: 'legend', icon: '☀️', name: 'Gouden ronde', text: '+150% XP op elk goed antwoord', k: 'xp', v: 1.5 },
-                { id: 'hard300', r: 'legend', icon: '🗡️', name: 'Eindbazenjager', text: '+500% XP op moeilijke sommen', k: 'hard', v: 5 },
+                { id: 'hard300', r: 'legend', icon: '🗡️', name: 'Eindbazenjager', text: '+500% XP op pittige sommen en eindbazen', k: 'hard', v: 5 },
                 { id: 'chest5', r: 'legend', icon: '🏰', name: 'Drakenschat', text: 'Schatkisten leveren 8× zoveel op', k: 'chest', v: 8 },
                 { id: 'speed400', r: 'legend', icon: '🌠', name: 'Komeetvingers', text: 'Snelheidsbonus +700%', k: 'speed', v: 7 },
                 { id: 'hot', r: 'legend', icon: '☄️', name: 'Vuurstaart', text: 'Vanaf een reeks van 10: +60% XP op goede antwoorden', k: 'hot', v: 0.6, t: 10 },
@@ -12477,7 +12499,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 { id: 'ev_kaars', r: 'common', icon: '🕯️', name: 'Fluisterkaars', lore: 'Haar vlam fluistert wat je nog niet wist.', price: 75000, b: { k: 'xp', v: 0.5, text: '+50% XP op elk goed antwoord' }, p: { k: 'endcut', v: 0.3, text: 'Een fout? Dan gaat aan het eind 30% van je ronde-XP weg' } },
                 { id: 'ev_munt', r: 'common', icon: '🪙', name: 'Gezichtloze munt', lore: 'Eén kant toont haast, de andere stilte.', price: 80000, b: { k: 'speed', v: 1, text: 'Snelheidsbonus telt dubbel' }, p: { k: 'slow', v: 0.6, t: 3, text: 'Antwoorden na 3 seconden leveren 60% minder op' } },
                 { id: 'ev_veer', r: 'common', icon: '🪶', name: 'Inktveer', lore: 'Schrijft met inkt die pas later zichtbaar wordt.', price: 85000, b: { k: 'flat', v: 80, text: '+80 XP op elk goed antwoord' }, p: { k: 'cold', v: 5, text: 'De eerste 5 vragen leveren geen XP op' } },
-                { id: 'ev_lantaarn', r: 'common', icon: '🏮', name: 'Mistlantaarn', lore: 'Verlicht alleen wat zich verborgen houdt.', price: 95000, b: { k: 'hard', v: 2, text: '+200% XP op moeilijke sommen' }, p: { k: 'easy', v: 1, text: 'Oude bekende sommen leveren geen XP op' } },
+                { id: 'ev_lantaarn', r: 'common', icon: '🏮', name: 'Mistlantaarn', lore: 'Verlicht alleen wat zich verborgen houdt.', price: 95000, b: { k: 'hard', v: 2, text: '+200% XP op pittige sommen en eindbazen' }, p: { k: 'easy', v: 1, text: 'Oude bekende sommen leveren geen XP op' } },
                 { id: 'ev_mantel', r: 'rare', icon: '🧥', name: 'Fluwelen mantel', lore: 'Wie hem draagt, loopt ongezien, tegen betaling.', price: 105000, b: { k: 'streak', v: 6, text: 'Reeksbonus ×7' }, p: { k: 'endcut', v: 0.5, text: 'Een fout? Dan gaat aan het eind 50% van je ronde-XP weg' } },
                 { id: 'ev_boek', r: 'rare', icon: '📖', name: 'Verzegeld boek', lore: 'Zijn laatste bladzijden openen zich pas later.', price: 115000, b: { k: 'late', v: 2, t: 13, text: 'Vraag 13 t/m 20: +200% XP' }, p: { k: 'endcut', v: 0.5, text: 'Een fout? Dan gaat aan het eind 50% van je ronde-XP weg' } },
                 { id: 'ev_kompas', r: 'rare', icon: '🧭', name: 'Duister kompas', lore: 'Wijst nooit naar het noorden, altijd naar een kist.', price: 120000, b: { k: 'chest', v: 10, text: 'Schatkisten leveren 10× zoveel op' }, p: { k: 'endcut', v: 0.4, text: 'Een fout? Dan gaat aan het eind 40% van je ronde-XP weg' } },
@@ -12496,7 +12518,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             _loc(EV_ITEMS, 'ev', ['name', 'lore', 'b.text', 'p.text']);
             // Uiterlijk en soort per effect
             const BX_TYPE = { xp: 'xp', speed: 'speed', hard: 'hard', streak: 'streak', hot: 'streak', warm: 'timing', sprint: 'timing', mile: 'timing', last: 'timing', chain: 'timing', chest: 'treasure', boss: 'treasure', comeback: 'guard', shield: 'guard', star: 'star', perfect: 'combo', time: 'combo', total: 'combo', team: 'combo', rainbow: 'combo', fasthard: 'combo', perftime: 'combo' };
-            const BX_TYPE_LABEL = { xp: 'XP-boost', speed: 'Snelheid', hard: 'Moeilijke sommen', streak: 'Reeks', hot: 'Reeks', warm: 'Start', sprint: 'Eindsprint', mile: 'Mijlpaal', last: 'Finale', chain: 'Combo', chest: 'Schatkist', boss: 'Eindbaas', comeback: 'Herstel', shield: 'Bescherming', star: 'Tafelster', perfect: 'Perfecte ronde', time: 'Tijd', total: 'Afsluiter', team: 'Combo', rainbow: 'Combo', fasthard: 'Combo', perftime: 'Combo' };
+            const BX_TYPE_LABEL = { xp: 'XP-boost', speed: 'Snelheid', hard: 'Pittige sommen en eindbazen', streak: 'Reeks', hot: 'Reeks', warm: 'Start', sprint: 'Eindsprint', mile: 'Mijlpaal', last: 'Finale', chain: 'Combo', chest: 'Schatkist', boss: 'Eindbaas', comeback: 'Herstel', shield: 'Bescherming', star: 'Tafelster', perfect: 'Perfecte ronde', time: 'Tijd', total: 'Afsluiter', team: 'Combo', rainbow: 'Combo', fasthard: 'Combo', perftime: 'Combo' };
             _locFlat(BX_TYPE_LABEL, 'ctype');
             const BX_BY_ID = {};
             BX_CARDS.forEach((c) => { BX_BY_ID[c.id] = c; });
@@ -12708,7 +12730,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function applyVfx() {
                 fx.particlesOn = vfx.particles;
                 if (!vfx.particles) fx.clear();
-                document.body.classList.toggle('no-motion', !vfx.motion);
+                document.body.classList.toggle('no-motion', !vfx.motion || reduceMotion); // v78: 'minder beweging' van de telefoon zet ook alle stilstaande versies aan
             }
             let lastFlashAt = 0;
             function buzz(pattern) {
@@ -12995,7 +13017,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     const need = xpNeededForLevel(state.level);
                     prBadge(hpL, state.level);
                     setFill(document.getElementById('hp-fill'), Math.min(100, (state.xp / need) * 100));
-                    document.getElementById('hp-xp').textContent = `${state.xp} / ${need} XP`;
+                    document.getElementById('hp-xp').textContent = `${_n(state.xp)} / ${_n(need)} XP`;
                 }
                 const m = document.getElementById('mastery-total');
                 if (m) {
@@ -13243,7 +13265,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const pct = Math.min(100, (state.xp / needed) * 100);
                 prBadge(els.lvlBadge, state.level);
                 setFill(els.xpBarFill, pct);
-                els.xpText.textContent = `${state.roundXP} XP`;
+                els.xpText.textContent = `${_n(state.roundXP)} XP`;
 
                 els.xpHud.classList.add('pulse');
                 setTimeout(() => els.xpHud.classList.remove('pulse'), 180);
@@ -13788,16 +13810,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             triggerMicroShake();
                             fx.spawnShockwave(ox, oy, '#fde047', 160);
                             fx.spawnCoinFountain(ox, oy, 22, 0.9);
-                            fx.spawnFloatingText(ox, oy - 18, `+${earnedXP}`, '#fde047', 1.25);
+                            fx.spawnFloatingText(ox, oy - 18, `+${_n(earnedXP)}`, '#fde047', 1.25);
                         } else if (isCrit) {
                             audio.playCritJackpot();
                             fx.spawnShockwave(ox, oy, '#38bdf8', 130);
                             fx.spawnCoinFountain(ox, oy, 10, 0.7);
-                            fx.spawnFloatingText(ox, oy - 14, `⚡ +${earnedXP}`, '#38bdf8', 1.12);
+                            fx.spawnFloatingText(ox, oy - 14, `⚡ +${_n(earnedXP)}`, '#38bdf8', 1.12);
                         } else {
                             audio.playPling(state.streak);
                             fx.spawnShockwave(ox, oy, '#10b981', 95);
-                            const label = `+${earnedXP}`;
+                            const label = `+${_n(earnedXP)}`;
                             fx.spawnFloatingText(ox, oy - 12, label, '#34d399', 1.0);
                         }
 
@@ -13816,7 +13838,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             const ebx = evChestExtra();
                             if (ebx > 0) { grantXP(ebx); setTimeout(() => { if (currentScreen === 'quiz') evShowChest(ebx); }, 1500); }
                             const cbx = bxChestExtra();
-                            if (cbx > 0) { grantXP(cbx); setTimeout(() => { if (currentScreen === 'quiz') { fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.4, `📦 +${cbx}`, '#c084fc', 1.1); audio.playBoostPing(); } }, 1100); }
+                            if (cbx > 0) { grantXP(cbx); setTimeout(() => { if (currentScreen === 'quiz') { fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.4, `📦 +${_n(cbx)}`, '#c084fc', 1.1); audio.playBoostPing(); } }, 1100); }
                             setTimeout(() => { if (currentScreen === 'quiz') triggerBonusChest(); }, 900);
                         }
 
@@ -15585,7 +15607,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     { id: 'av_owl', name: 'Wijze uil', r: 'rare', price: 7000, emoji: '🦉', desc: 'Ziet elk antwoord al van verre.' },
                     { id: 'av_eagle', name: 'Adelaar', r: 'rare', price: 7500, emoji: '🦅', desc: 'Scherpe ogen en razendsnelle antwoorden.' },
                     { id: 'av_wolf', name: 'Maanwolf', r: 'rare', price: 8000, emoji: '🐺', desc: 'Huilt naar de maan en rekent in het donker.' },
-                    { id: 'av_shark', name: 'Rekenhaai', r: 'rare', price: 9000, emoji: '🦈', desc: 'Ruikt een lastige som op kilometers afstand.' },
+                    { id: 'av_shark', name: 'Rekenhaai', r: 'rare', price: 9000, emoji: '🦈', desc: 'Ruikt een pittige som op kilometers afstand.' },
                     { id: 'av_vampire', name: 'Graaf Tafel', r: 'epic', price: 15000, emoji: '🧛', desc: 'Overleeft elke ronde, ook de lange.' },
                     { id: 'av_robot', name: 'Rekenrobot', r: 'epic', price: 16000, emoji: '🤖', desc: 'Piept blij bij elk goed antwoord.' },
                     { id: 'av_ninja', name: 'Schaduwninja', r: 'epic', price: 17500, emoji: '🥷', desc: 'Antwoordt voordat je hem ziet bewegen.' },
@@ -15798,7 +15820,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     const rar = it.pr ? `Prestige ${it.pr}` : RARITIES[it.r];
                     const foot = eq ? '<i class="mk-ok">★</i>' + _t('mk.inUse') : (owned ? '<i class="mk-ok">✓</i>' + _t('mk.owned') : (lock ? `🔒 Prestige ${it.pr}` : `<i class="mk-coin sm" aria-hidden="true"></i>${fmtXP(it.price)}`));
                     const label = `${it.name}, ${rar}, ${eq ? _t('mk.inUseL') : (owned ? _t('mk.ownedL') : (lock ? _t('pr.only', { n: it.pr }) : `${fmtXP(it.price)} XP`))}`;
-                    return `<button type="button" class="mk-card r-${it.r}${owned ? ' owned' : ''}${eq ? ' equipped' : ''}${poor ? ' poor' : ''}" data-id="${it.id}" style="--i:${i}" aria-label="${label}"><span class="mk-rar"><i class="mk-gem"></i>${rar}</span><span class="mk-stage"><span class="mk-prev">${previewHTML(it, pr, cos, it.cat === 'avatar')}</span></span><span class="mk-card-name">${it.name}</span><span class="mk-card-foot">${foot}${poor && !lock ? `<b class="mk-prog" style="--p:${pct}%"></b>` : ''}</span></button>`;
+                    return `<button type="button" class="mk-card r-${it.r}${owned ? ' owned' : ''}${eq ? ' equipped' : ''}${poor ? ' poor' : ''}" data-id="${it.id}" style="--i:${i}" aria-label="${label}">${it.r === 'legendary' ? '<i class="mk-rg" aria-hidden="true"></i>' : ''}<span class="mk-rar"><i class="mk-gem"></i>${rar}</span><span class="mk-stage"><span class="mk-prev">${previewHTML(it, pr, cos, it.cat === 'avatar')}</span></span><span class="mk-card-name">${it.name}</span><span class="mk-card-foot">${foot}${poor && !lock ? `<b class="mk-prog" style="--p:${pct}%"></b>` : ''}</span></button>`;
                 }).join('');
             }
 
@@ -16486,7 +16508,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (o.gain > 0) {
                     o.gainIds.forEach(evPulse);
                     audio.playEveGain();
-                    fx.spawnFloatingText(ox, oy - 72, `🌙 +${o.gain}`, '#fde68a', 1.0);
+                    fx.spawnFloatingText(ox, oy - 72, `🌙 +${_n(o.gain)}`, '#fde68a', 1.0);
                 }
                 if (o.cut > 0) {
                     o.cutIds.forEach(evPulse);
@@ -16536,7 +16558,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             function evShowChest(x) {
                 audio.playEveGain();
-                fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.46, `🌙 +${x}`, '#fde68a', 1.1);
+                fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.46, `🌙 +${_n(x)}`, '#fde68a', 1.1);
             }
             // Einde van de ronde: vaste bonussen (na de tijdbonus, dus precies zoals beloofd)
             function evEndBonus(perfect, starXP) {
@@ -16798,7 +16820,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function bxShowGain(bx, ox, oy) {
                 state.boost.lastHits.forEach(bxPulse);
                 audio.playBoostPing();
-                fx.spawnFloatingText(ox, oy - 44, `📦 +${bx}`, '#d8b4fe', 1.0);
+                fx.spawnFloatingText(ox, oy - 44, `📦 +${_n(bx)}`, '#d8b4fe', 1.0);
             }
             function bxPulse(id) {
                 const el = document.getElementById('boost-hud').querySelector(`[data-id="${id}"]`);
@@ -17630,7 +17652,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const col = st >= 4 ? '#fde047' : '#34d399';
                 fx.spawnShockwave(ox, oy, col, 90 + st * 18);
                 // de +250 blijft buiten de som: bij numeriek start hij onder het invoerveld
-                fx.spawnFloatingText(ox, ty == null ? oy - 14 : ty, `+${BN_XP}`, col, 1 + st * 0.07);
+                fx.spawnFloatingText(ox, ty == null ? oy - 14 : ty, `+${_n(BN_XP)}`, col, 1 + st * 0.07);
                 if (st >= 1) fx.spawnMagneticGems(ox, oy, $b('bn-xp'), 3 + st * 2, st >= 3, null, { silent: true });
                 if (st >= 2) fx.spawnCoinFountain(ox, oy, 3 + st * 3, 0.5 + st * 0.1);
                 if (st >= 3) { fx.spawnSparkles(ox, oy, 6, null, 1.1); triggerMicroShake(); }
@@ -18796,7 +18818,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '77.2';
+            const APP_VERSION = '78.2';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
