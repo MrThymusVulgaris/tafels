@@ -4517,6 +4517,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         html.xmas :is(.hero-profile, .mode-switch, .btn-smart) { --cap-x: 14px; --cap-h: 14px; }
         html.xmas .question-card { --cap-x: 16px; --cap-h: 22px; }
         html.xmas .question-card::after { z-index: 1; }
+        /* labels op de bovenrand van de somkaart (reeks, pittig, avondzegel) liggen óp de sneeuw */
+        html.xmas .streak-pill-badge { z-index: 3; }
         html.xmas .modal-card { --cap-x: 16px; --cap-h: 20px; }
 
         /* ---------- zuurstokken ---------- */
@@ -19577,7 +19579,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '83.2';
+            const APP_VERSION = '83.3';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
