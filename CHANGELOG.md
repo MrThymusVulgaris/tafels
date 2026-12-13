@@ -4,6 +4,9 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 ## 2026-12-13
 
+- **v75**
+  - One level pill everywhere: the round's top bar, the player selection cards and the round summary now use the same pill as the tables screen, including the prestige decoration.
+  - In the round's top bar the decorations are drawn smaller so they fit the bar's height.
 - **v74**
   - Tricky sums and bosses are now recognisable while the sum is on screen: the question card takes on a matching look (a warm card for tricky sums, a dark dragon card for bosses) with a label on its top edge that shows the XP multiplier. The label uses the same classification as the XP awarded for the answer. The themed card takes precedence over the streak colours; calm mode shows the label without its pop-in.
   - A short low sound effect plays when a boss appears: a drum hit, a growl and two bells a semitone apart, levelled with the other effects.
