@@ -3196,8 +3196,9 @@ body.no-motion .input-zone-bg { animation: none !important; }
         @supports (width: hypot(1px, 1px)) {
             .bxo-rays { --rr: calc(hypot(50vw, 60vh) + 6px); width: calc(var(--rr) * 2); height: calc(var(--rr) * 2); margin: calc(var(--rr) * -1) 0 0 calc(var(--rr) * -1); }
         }
+        #bx-open .bxo-ret { position: absolute; top: calc(6px + env(safe-area-inset-top)); left: 10px; z-index: 3; height: 32px; padding: 0 11px; }
         .bxo-skip { position: absolute; top: calc(8px + env(safe-area-inset-top)); right: 10px; z-index: 3; font-size: 0.74rem; font-weight: 800; color: #c7d2fe; padding: 6px 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.35); }
-        .bxo-top { position: relative; z-index: 2; text-align: center; padding-top: 22px; }
+        .bxo-top { position: relative; z-index: 2; text-align: center; padding-top: 30px; }
         .bxo-title { font-size: 1.3rem; font-weight: 900; color: #fff; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.4); }
         .bxo-hint { font-size: 0.82rem; font-weight: 800; color: #f0abfc; min-height: 1.2em; }
         .bxo-stage { position: relative; z-index: 2; flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
@@ -3231,7 +3232,7 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .bxo-actions .hidden { display: none; }
 
         .bxo.done .bxo-stage { display: none; }
-        .bxo.done .bxo-top { padding-top: 22px; }
+        .bxo.done .bxo-top { padding-top: 30px; }
         .bxo.done .bxo-slots { flex: 1; grid-template-columns: 1fr; align-content: center; max-width: 340px; gap: 10px; }
         .bxo.done .bxo-slots .bx-card { display: grid; grid-template-columns: 52px 1fr; grid-template-areas: 'ico name' 'ico text' 'ico rar'; column-gap: 12px; row-gap: 1px; align-items: center; text-align: left; padding: 10px 14px; }
         .bxo.done .bxo-slots .bx-ico { grid-area: ico; font-size: 2.2rem; text-align: center; }
@@ -3371,7 +3372,7 @@ body.no-motion .r-legend.bx-card::after,
 body.no-motion .bx-pack.big,
 body.no-motion .bxo-rays { animation: none !important; }
         @media (max-width: 405px) { #btn-open-heatmap span:last-child { display: none; } }
-        @media (max-height: 680px) { .bxo:not(.done) .bxo-slots .bx-text { display: none; } .bxo-slot { min-height: 70px; } .bxo-top { padding-top: 14px; } }
+        @media (max-height: 680px) { .bxo:not(.done) .bxo-slots .bx-text { display: none; } .bxo-slot { min-height: 70px; } .bxo-top { padding-top: 28px; } }
 
 
         /* ============================================================================
@@ -3794,6 +3795,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
         .heatmap-panel { background: rgba(var(--r-080624), 0.5); border: 1.5px solid var(--panel-line); }
         .heatmap-heading { color: #fcd34d; font-weight: 900; font-size: 0.9rem; }
+        /* Overzicht: Terug-knop links in de koprij (zoals op het profiel), titel ernaast, wisknop rechts */
+        #screen-heatmap .heatmap-top { justify-content: flex-start; gap: 8px; }
+        #screen-heatmap .hm-back { flex-shrink: 0; height: 32px; padding: 0 11px; }
+        #screen-heatmap .heatmap-heading { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; }
+        #screen-heatmap .hm-title-n { overflow: hidden; text-overflow: ellipsis; }
+        #screen-heatmap .btn-reset-stats { flex-shrink: 0; }
+        @media (max-width: 360px) { #screen-heatmap .heatmap-heading > span[aria-hidden] { display: none; } }
         /* Wisknop: 5 tellen vasthouden (v76), de rode vulling loopt mee via transform */
         .btn-reset-stats { position: relative; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
         .btn-reset-stats .rs-fill { position: absolute; inset: 0; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, #9f1239, #e11d48, #fb7185); pointer-events: none; }
@@ -7695,6 +7703,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
     <!-- Booster: pakje uitpakken -->
     <div id="bx-open" class="bxo hidden" role="dialog" aria-modal="true" aria-label="Boosterpakje openen">
         <div class="bxo-rays" aria-hidden="true"></div>
+        <button type="button" id="bxo-back" class="st-back bxo-ret">← Terug</button>
         <button type="button" id="bxo-skip" class="bxo-skip">Overslaan</button>
         <div class="bxo-top">
             <div id="bxo-title" class="bxo-title">Boosterpakje</div>
@@ -7722,6 +7731,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         <div class="modal-card">
             <div class="heatmap-panel">
                 <div class="heatmap-top">
+                    <button type="button" id="btn-close-heatmap" class="st-back hm-back">← Terug</button>
                     <div id="modal-hm-title" class="heatmap-heading">
                         <span aria-hidden="true">🔥</span>
                         <span class="hm-title-n">12×12 Heatmap</span>
@@ -7753,7 +7763,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 </div>
             </div>
 
-            <button type="button" id="btn-close-heatmap" class="btn-modal-close">Sluiten</button>
         </div>
     </div>
 
@@ -9760,9 +9769,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!this.engine) this.engine = new MusicEngine(this);
                 if (this.engine.playing) return;
                 this.engine.streak = 0;
-                this.engine.start(themeOverride || this.musicTheme, at);
+                // De eerste keer dat de menumuziek begint (bij het openen van de app, op de profielkeuze), komt ze binnen met een zachte intro.
+                // Mag de telefoon nog geen geluid maken (nog geen aanraking), dan staat de intro klaar en klinkt hij vanaf de eerste tik.
+                const key = themeOverride || this.musicTheme;
+                const intro = key === 'menu' && !this.menuIntroDone;
+                if (key === 'menu') this.menuIntroDone = true;
+                this.engine.start(key, at, intro);
                 this.rampMusic(0.8);
-                if (at) {
+                if (at && !this.engine.introSteps) {
                     const e = this.engine, now = this.ctx.currentTime;
                     const g = e.levelBus.gain;
                     g.cancelScheduledValues(now);
@@ -9905,6 +9919,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const ne = new MusicEngine(this);
                 this.engine = ne;
                 ne.streak = 0;
+                if (key === 'menu') this.menuIntroDone = true;
                 ne.start(key, T);
                 const tgt = LEVEL_GAIN[ne.intensity] * (ne.track.vol || 1);
                 const ng = ne.levelBus.gain;
@@ -11196,7 +11211,21 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     [[0,79,3],[4,76,3],[8,72,4],[14,76,2]],
                     [[0,77,6],[6,81,2],[8,84,4],[12,81,4]],
                     [[0,82,3],[4,79,3],[8,76,2],[10,79,2],[12,82,4]]
-                ]
+                ],
+                // Zachte intro, alleen als de menumuziek voor het eerst begint (profielkeuze): twee maten zonder kick en snare op dezelfde
+                // akkoorden als het begin van het nummer (G mineur 7, C7). Alles zwelt aan en het filter gaat langzaam open; de piano speelt
+                // gebroken akkoorden, de bas komt in maat 2 en loopt omhoog naar de G van het nummer (C E F Fis), en een opstapje van de
+                // melodie (A Bes C) komt uit op de eerste melodienoot (D). Noten: [maat, stap, midi, lengte in stappen, sterkte].
+                intro: {
+                    prog: [{ r: 43, t: [58, 62, 65] }, { r: 36, t: [64, 67, 70] }],
+                    keys: [[0, 0, 55, 6, 0.55], [0, 2, 58, 6, 0.6], [0, 4, 62, 6, 0.65], [0, 6, 65, 6, 0.7], [0, 9, 69, 5, 0.6], [0, 12, 74, 3, 0.5],
+                           [1, 0, 60, 6, 0.6], [1, 2, 64, 6, 0.65], [1, 4, 67, 6, 0.7], [1, 6, 70, 2, 0.6]],
+                    melody: [[1, 10, 69, 2, 0.6], [1, 12, 70, 2, 0.7], [1, 14, 72, 2, 0.8]],
+                    bass: [[1, 0, 36, 5], [1, 6, 40, 3], [1, 10, 41, 3], [1, 14, 42, 2]],
+                    hats: [[1, 8, 0.3], [1, 10, 0.4], [1, 12, 0.5], [1, 14, 0.6]],
+                    rims: [[1, 14, 0.45], [1, 15, 0.65]],
+                    filter: [500, 6000]     // laagdoorlaat van piano en akkoorden: van dicht naar de gewone stand van het nummer
+                }
             },
             booster: {
                 // Pakjesfeest: spannende opbouw voor het uitpakken van boosterpacks
@@ -11988,19 +12017,47 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.track = MUSIC_TRACKS[key];
             }
 
-            start(theme, at) {
+            // intro: eerst de maten van track.intro (als het nummer die heeft); die lopen als negatieve stappen vóór stap 0
+            start(theme, at, intro) {
                 if (this.playing) return;
                 this.pickTrack(theme);
                 this.playing = true;
-                this.step = 0;
+                const I = intro ? this.track.intro : null;
+                this.introSteps = I ? I.prog.length * 16 : 0;
+                this.step = -this.introSteps;
                 this.endAt = 0;
                 this.bpm = this.track.bpm;
                 this.nextTime = Math.max(this.ctx.currentTime + 0.12, at || 0);
                 this.startAt = this.nextTime;
                 this.pump.gain.cancelScheduledValues(this.ctx.currentTime);
                 this.pump.gain.setValueAtTime(1, this.ctx.currentTime);
+                // Een afgebroken intro (bijv. meteen een ronde gestart) mag niveau en filter van het volgende nummer niet meer sturen
+                if (this.introEnd > this.ctx.currentTime) {
+                    const now = this.ctx.currentTime;
+                    [this.levelBus.gain, this.filt.frequency].forEach((p) => { const v = p.value; p.cancelScheduledValues(now); p.setValueAtTime(v, now); });
+                }
+                this.introEnd = 0;
                 this.setIntensity(this.streak);
+                if (I) this.introSwell(I);
                 this.timer = setInterval(() => this.tick(), MUSIC_TICK_MS);
+            }
+
+            // Intro: niveau zwelt vanuit stilte aan en het filter gaat open, tot de gewone stand op de eerste tel van het nummer
+            introSwell(I) {
+                const now = this.ctx.currentTime, t0 = this.startAt;
+                const loopAt = this.introEnd = t0 + this.introSteps * 15 / this.bpm;
+                const tgt = Math.max(LEVEL_GAIN[this.intensity] * (this.track.vol || 1), 0.0001);
+                const g = this.levelBus.gain;
+                g.cancelScheduledValues(now);
+                g.setValueAtTime(0.0001, now);
+                g.setValueAtTime(tgt * 0.25, t0);
+                g.linearRampToValueAtTime(tgt * 0.6, t0 + 1.4);
+                g.linearRampToValueAtTime(tgt, loopAt);
+                const f = this.filt.frequency;
+                f.cancelScheduledValues(now);
+                f.setValueAtTime(I.filter[0], now);
+                f.setValueAtTime(I.filter[0], t0);
+                f.exponentialRampToValueAtTime(I.filter[1], loopAt);
             }
 
             // cut = false: het nummer stopt zelf op de afgesproken overgangsmaat (alles wat al klaarstaat hoort erbij)
@@ -12027,9 +12084,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     // Bij een overgang speelt het oude nummer door tot de afgesproken maat en stopt dan zelf
                     if (this.endAt && this.nextTime >= this.endAt) { this.stop(false); return; }
                     const sd = 60 / this.bpm / 4;
-                    const s = this.step % 16;
+                    const s = ((this.step % 16) + 16) % 16;
                     const swingDelay = (s % 2 === 1) ? this.track.swing * sd : 0;
-                    this.scheduleStep(this.step, this.nextTime + swingDelay);
+                    if (this.step < 0) this.scheduleIntro(this.step + this.introSteps, this.nextTime + swingDelay);
+                    else this.scheduleStep(this.step, this.nextTime + swingDelay);
                     this.nextTime += sd;
                     this.step = (this.step + 1) % 128;
                     if (this.step % 16 === 0) {
@@ -12037,6 +12095,20 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         this.delay.delayTime.setTargetAtTime(0.75 * 60 / this.bpm, this.ctx.currentTime, 0.1);
                     }
                 }
+            }
+
+            // Eén stap van de intro (i = 0 .. maten × 16 - 1), zie track.intro
+            scheduleIntro(i, t) {
+                const I = this.track.intro;
+                const bar = Math.floor(i / 16), s = i % 16;
+                const sd = 15 / this.bpm;
+                if (s === 0) this.pad(t, I.prog[bar].t, sd * 16 * 0.98, 0.85);
+                const on = (list, fn) => list.forEach((n) => { if (n[0] === bar && n[1] === s) fn(n); });
+                on(I.keys, (n) => this.pluck(t, n[2], n[3] * sd, 'ep', n[4]));
+                on(I.melody, (n) => this.lead(t, n[2], n[3] * sd * 0.96, 'ep', n[4]));
+                on(I.bass, (n) => this.bass(t, n[2], n[3] * sd));
+                on(I.hats, (n) => this.hat(t, n[2]));
+                on(I.rims, (n) => this.rim(t, n[2]));
             }
 
             scheduleStep(step, t) {
@@ -17451,8 +17523,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 // 'seen' = kaarten die je al hebt bekeken; profielen van vóór deze functie hebben alles wat ze al vonden als gezien
                 let seen = d.seen;
                 if (!seen || typeof seen !== 'object') { seen = {}; Object.keys(got).forEach((id) => { if (got[id] > 0) seen[id] = 1; }); }
-                return { pbase: d.pbase || 0, earned: d.earned || 0, opened: d.opened || 0, extra: d.extra || 0, xpAcc: d.xpAcc || 0, have: d.have || {}, got, seen, intro: !!d.intro, btnSeen: !!d.btnSeen };
+                return { pbase: d.pbase || 0, earned: d.earned || 0, opened: d.opened || 0, extra: d.extra || 0, xpAcc: d.xpAcc || 0, have: d.have || {}, got, seen, intro: !!d.intro, btnSeen: !!d.btnSeen, pend: bxPendOk(d.pend) ? d.pend : null };
             };
+            // Getrokken pakje dat nog niet helemaal bekeken is (terugknop, app dicht): het blijft liggen met dezelfde kaarten.
+            // De kaarten gaan pas in je verzameling als het uitpakken klaar is (bxCommitPack).
+            const bxPendOk = (p) => !!(p && p.n > 0 && Array.isArray(p.cards) && p.cards.length === 3 && p.cards.every((id) => BX_BY_ID[id]));
             const bxIsNew = (d, id) => (d.got[id] || 0) > 0 && !d.seen[id];
             const bxSave = (d) => { try { if (state.profileId) safeStorage.set(pk('boost'), JSON.stringify(d)); } catch (e) {} };
             const bxStarTotal = (snap) => Object.values(snap || starSnapshot()).reduce((a, b) => a + b, 0);
@@ -17463,7 +17538,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (st > d.earned) { d.earned = st; bxSave(d); }
                 return d;
             }
-            const bxUnopened = (d) => Math.max(0, d.earned + (d.extra || 0) - d.opened);
+            const bxUnopened = (d) => Math.max(0, d.earned + (d.extra || 0) - d.opened) + (d.pend ? 1 : 0);
             // Endgame (alle sterren van je bereik: 30 of 36): pakjes via gespeelde XP en via snelle, goede rondes
             const bxStarsMax = () => 3 * state.maxN;
             const BX_ENDGAME_XP = 20000;   // XP uit rondes per extra pakje
@@ -17489,6 +17564,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             function bxOpenPack() {
                 const d = bxSync();
+                // Nog een pakje dat je eerder niet helemaal hebt uitgepakt? Dan komt precies dat pakje terug
+                if (d.pend) return { n: d.pend.n, cards: d.pend.cards.slice(), fresh: d.pend.cards.map((id, i) => !!(d.pend.fresh && d.pend.fresh[i])) };
                 if (bxUnopened(d) < 1) return null;
                 const n = d.opened + 1;
                 const taken = [];
@@ -17504,10 +17581,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 // Nieuw = nog nooit eerder gevonden (een dubbele kaart in hetzelfde pakje telt maar één keer)
                 const counted = new Set();
                 const fresh = taken.map((id) => { const f = (d.got[id] || 0) < 1 && !counted.has(id); counted.add(id); return f; });
-                taken.forEach((id) => { d.have[id] = (d.have[id] || 0) + 1; d.got[id] = (d.got[id] || 0) + 1; });
                 d.opened = n;
+                d.pend = { n, cards: taken, fresh };
                 bxSave(d);
-                return { n, cards: taken, fresh };
+                return { n, cards: taken.slice(), fresh: fresh.slice() };
+            }
+            // Uitpakken klaar (alle kaarten getoond of overgeslagen): de kaarten van het pakje gaan in je verzameling
+            function bxCommitPack(n) {
+                const d = bxLoad();
+                if (!d.pend || d.pend.n !== n) return;
+                d.pend.cards.forEach((id) => { d.have[id] = (d.have[id] || 0) + 1; d.got[id] = (d.got[id] || 0) + 1; });
+                delete d.pend;
+                bxSave(d);
             }
 
             // ----- kaarten in een ronde -----
@@ -17909,6 +17994,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             function bxoFinish() {
                 bxo.phase = 'done';
+                if (bxo.res) bxCommitPack(bxo.res.n);
                 bxoEl.classList.add('done');
                 bxoBig.className = 'bxo-big hidden';
                 document.getElementById('bxo-title').textContent = _t('bx.newCards');
@@ -17964,6 +18050,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             document.getElementById('bxo-skip').addEventListener('click', bxoSkip);
             document.getElementById('bxv-close').addEventListener('click', () => { audio.playTap(); bxViewClose(); });
             document.getElementById('bxo-close').addEventListener('click', () => { audio.playTap(); bxoClose(); });
+            // Terug: het scherm sluiten; een pakje dat nog niet helemaal is uitgepakt blijft liggen (zelfde kaarten)
+            document.getElementById('bxo-back').addEventListener('click', () => { audio.playTap(); bxoClose(); });
             document.getElementById('bxo-again').addEventListener('click', () => { bxoOpen(); bxRenderScreen(); });
             function bxOverlaysClosed() {
                 return bxoEl.classList.contains('hidden') && bxPickEl.classList.contains('hidden') && bxIntroEl.classList.contains('hidden') && bxViewEl.classList.contains('hidden') && document.getElementById('pk-tip').classList.contains('hidden') && document.getElementById('st-tip').classList.contains('hidden') && document.getElementById('cl-modal').classList.contains('hidden') && document.getElementById('pr-modal').classList.contains('hidden') && document.getElementById('pr-party').classList.contains('hidden');
@@ -19575,7 +19663,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '83.4';
+            const APP_VERSION = '84.1';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;

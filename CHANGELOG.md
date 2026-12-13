@@ -4,6 +4,12 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 ## 2026-12-13
 
+- **v84**
+  - A pack that is drawn but not fully revealed is kept as a pending pack with the same cards, so leaving the opening screen with the back gesture or the back button, or closing the app halfway, no longer loses it. Its cards join the collection once the reveal is finished or skipped.
+  - The pack opening screen has a back button in the top corner, like the profile screen.
+  - The overview has the same back button in its header instead of the large close button at the bottom, which leaves more room for the grid.
+  - The first time the menu music starts, it comes in with a soft intro without kick and snare: the level swells, a low-pass filter opens, the electric piano plays broken chords and a walking bass leads into the first bar of the loop. Phones that only allow sound after the first tap start the intro at that tap.
+  - The back button on the pack opening screen keeps its place in the top corner when the Christmas theme is on, using a more specific selector than the theme's snow cap rule.
 - **v83**
   - New Christmas theme with its own switch in the settings. It turns on by itself around the holidays; the switch overrides that for the current season and is stored with the device's visual settings, outside the profiles and the backup.
   - The indigo interface colours are now CSS custom properties named after their original value, so the regular look stays exactly the same. The theme swaps them for deep greens with the same perceived lightness. Rarity, cosmetic, night market, prestige and streak colours are not touched.
