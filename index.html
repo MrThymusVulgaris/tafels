@@ -8377,18 +8377,19 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // De energie zit tussen 80 en 250 Hz (hoorbaar op een telefoonspeaker), met een vel-klap rond 300 tot 900 Hz en een stoktik.
             // Twee trommen een paar ms na elkaar maken het voller, zoals een groep. Geen vaste toonhoogte. k = kracht 0..1
             taikoHit(t, k = 1, pan = 0) {
-                const o = { pan, attack: 0.002 };
-                this.tone(175, t, 0.07, 'sine', 0.15 * k, 112, o);                    // inslag: toon die snel zakt
-                this.tone(106, t + 0.008, 0.55 + 0.4 * k, 'sine', 0.14 * k, 90, o);   // romp van de trom
-                this.tone(106, t + 0.008, 0.4 + 0.2 * k, 'triangle', 0.07 * k, 92, o); // romp, met boventonen
-                this.tone(198, t, 0.8, 'sine', 0.13 * k, 172, o);                     // tweede vel-modus
-                this.tone(305, t, 0.6, 'triangle', 0.09 * k, 262, o);                // houtige boventoon
+                // v82.3: groter en minder schel: lager gestemd, langer uitklinkend, minder hoge vel-klap
+                const o = { pan, attack: 0.003 };
+                this.tone(140, t, 0.09, 'sine', 0.16 * k, 86, o);                     // inslag: toon die snel zakt
+                this.tone(84, t + 0.01, 0.8 + 0.5 * k, 'sine', 0.17 * k, 70, o);      // romp van de trom
+                this.tone(84, t + 0.01, 0.6 + 0.3 * k, 'triangle', 0.09 * k, 72, o);  // romp, met boventonen (hoorbaar op een telefoon)
+                this.tone(158, t, 0.9, 'sine', 0.12 * k, 136, o);                     // tweede vel-modus
+                this.tone(236, t, 0.5, 'triangle', 0.05 * k, 205, o);                 // houtige boventoon, zachter
                 // tweede trom van de groep: alleen de inslag, iets later en anders gestemd (voller zonder zweving)
-                this.tone(160, t + 0.014, 0.08, 'sine', 0.09 * k, 100, { pan: -pan * 0.8 + 0.2, attack: 0.002 });
-                this.noise(t + 0.014, 0.12, 420, 'bandpass', 0.12 * k);
-                this.noise(t, 0.65, 340, 'bandpass', 1.3 * k);     // vel-klap met wat nagalm van de ketel
-                this.noise(t, 0.35, 700, 'bandpass', 0.65 * k);
-                this.tone(62, t, 0.45, 'sine', 0.05 * k, 50);      // een beetje diepte eronder
+                this.tone(128, t + 0.016, 0.1, 'sine', 0.1 * k, 78, { pan: -pan * 0.8 + 0.2, attack: 0.003 });
+                this.noise(t + 0.016, 0.14, 300, 'bandpass', 0.14 * k);
+                this.noise(t, 0.8, 230, 'bandpass', 1.4 * k);     // vel-klap met nagalm van de ketel, lager
+                this.noise(t, 0.2, 520, 'bandpass', 0.3 * k);
+                this.tone(55, t, 0.7, 'sine', 0.07 * k, 44);      // diepte eronder
             }
             // Bouwsteen: tik op de rand van de trom (ka)
             taikoRim(t, k = 1, pan = 0) {
@@ -18895,7 +18896,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '82.2';
+            const APP_VERSION = '82.3';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
