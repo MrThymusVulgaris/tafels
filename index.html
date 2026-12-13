@@ -2784,7 +2784,7 @@
         .pp-lvlrow { display: flex; align-items: center; gap: 10px; }
         /* ---- PRESTIGE: badge om "LVL" die per prestigeniveau rijker wordt (1 t/m 5) ----
            Nachtblauwe pil met gouden letters; ringen in box-shadow, sieraden (ster, lint, lauwertakjes, kroon) als SVG op ::before.
-           Glans (.pr-sh) en fonkels (.pr-tw) bewegen alleen met transform/opacity; rustige modus staat stil. */
+           Randglans (.pr-rg) en pilglans (.pr-sh) bewegen alleen met transform; rustige modus staat stil. */
         .hp-lvl[data-pr] {
             position: relative; isolation: isolate;
             background: linear-gradient(135deg, #312e81, #1e1b4b 60%, #0f0a2e); color: #fde68a;
@@ -2792,21 +2792,15 @@
             box-shadow: 0 0 0 1.5px #fbbf24, 0 0 0 2.5px #78350f, 0 2px 6px rgba(251, 191, 36, 0.35);
         }
         .hp-lvl[data-pr]::before { content: ''; position: absolute; pointer-events: none; z-index: -1; background-repeat: no-repeat; }
-        .hp-lvl[data-pr="1"]::before {
-            inset: -7px -7px auto auto; width: 12px; height: 12px; z-index: 1;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .3l1.3 3.2 3.4.2-2.6 2.2.8 3.4L5 7.5 2.1 9.3l.8-3.4L.3 3.7l3.4-.2z' fill='%23fde047' stroke='%2378350f' stroke-width='.7'/%3E%3C/svg%3E");
-            background-size: 100% 100%;
-        }
         .hp-lvl[data-pr="2"], .hp-lvl[data-pr="3"], .hp-lvl[data-pr="4"] {
             box-shadow: 0 0 0 1.5px #fff3b0, 0 0 0 3px #b45309, 0 0 0 4.5px #fbbf24, 0 2px 8px rgba(251, 191, 36, 0.45);
         }
-        /* lint (twee rode slipjes) onder de pil, ster rechtsboven */
+        /* lint (twee rode slipjes) midden onder de pil */
         .hp-lvl[data-pr="2"]::before {
-            inset: -8px -8px -9px 0;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .3l1.3 3.2 3.4.2-2.6 2.2.8 3.4L5 7.5 2.1 9.3l.8-3.4L.3 3.7l3.4-.2z' fill='%23fde047' stroke='%2378350f' stroke-width='.7'/%3E%3C/svg%3E"),
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 11'%3E%3Cpath d='M7 0h5L9 11 7.4 8.2 4.6 9.6z' fill='%23dc2626' stroke='%237f1d1d' stroke-width='.8'/%3E%3Cpath d='M12 0h5l2.4 9.6-2.8-1.4L15 11z' fill='%23ef4444' stroke='%237f1d1d' stroke-width='.8'/%3E%3C/svg%3E");
-            background-size: 12px 12px, 22px 10px;
-            background-position: right top, calc(50% + 4px) bottom;
+            inset: auto 0 -9px 0; height: 10px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 11'%3E%3Cpath d='M7 0h5L9 11 7.4 8.2 4.6 9.6z' fill='%23dc2626' stroke='%237f1d1d' stroke-width='.8'/%3E%3Cpath d='M12 0h5l2.4 9.6-2.8-1.4L15 11z' fill='%23ef4444' stroke='%237f1d1d' stroke-width='.8'/%3E%3C/svg%3E");
+            background-size: 22px 10px;
+            background-position: 50% bottom;
         }
         /* lauwertakjes links en rechts */
         .hp-lvl[data-pr="3"], .hp-lvl[data-pr="4"], .hp-lvl[data-pr="5"] { margin-left: 13px; margin-right: 12px; }
@@ -2830,25 +2824,33 @@
             background-size: 16px 10px, 22px 10px, 11px calc(100% - 4px), 11px calc(100% - 4px);
             background-position: 50% top, 50% bottom, left bottom, right bottom;
         }
-        /* 5: regenboogrand in plaats van goud, met fonkelende sterretjes */
+        /* 5: regenboogrand in plaats van goud (draait via .pr-rg) */
         .hp-lvl[data-pr="5"] {
             border: 2px solid transparent; padding: 1px 7px;
             background: linear-gradient(135deg, #312e81, #1e1b4b 60%, #0f0a2e) padding-box, linear-gradient(90deg, #f87171, #fbbf24, #a3e635, #22d3ee, #818cf8, #e879f9) border-box;
             box-shadow: 0 0 0 1px #fff7c2, 0 0 10px rgba(255, 255, 255, 0.45), 0 2px 8px rgba(232, 121, 249, 0.45);
         }
         /* glans: een schuin lichtbandje loopt over de pil (alleen transform, geknipt door .pr-sh) */
-        .pr-sh, .pr-tw { display: none; position: absolute; pointer-events: none; }
+        .pr-sh { display: none; position: absolute; pointer-events: none; }
+        /* randglans: een laagje zo groot als de gouden rand, gemaskeerd tot alleen de ring; een lichtstreepje schuift erover.
+           Bij 5 draait er een regenboog (conic) onder, ook alleen transform. */
+        .pr-rg {
+            position: absolute; pointer-events: none; z-index: 2; border-radius: 999px; overflow: hidden; inset: -2.5px; padding: 2.5px;
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+        }
+        .hp-lvl[data-pr="2"] .pr-rg, .hp-lvl[data-pr="3"] .pr-rg, .hp-lvl[data-pr="4"] .pr-rg { inset: -4.5px; padding: 4.5px; }
+        .hp-lvl[data-pr="5"] .pr-rg { inset: -3px; padding: 3px; }
+        .pr-rg::before { content: ''; position: absolute; z-index: 1; top: -50%; bottom: -50%; left: 0; width: 28%; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0)); transform: translateX(-150%) skewX(-20deg); will-change: transform; animation: prRing 4.2s ease-in-out infinite; }
+        @keyframes prRing { 0%, 45% { transform: translateX(-150%) skewX(-20deg); } 100% { transform: translateX(460%) skewX(-20deg); } }
+        .hp-lvl[data-pr="5"] .pr-rg::after { content: ''; position: absolute; z-index: 0; left: 50%; top: 50%; width: 180px; height: 180px; margin: -90px 0 0 -90px; background: conic-gradient(#f87171, #fbbf24, #a3e635, #22d3ee, #818cf8, #e879f9, #f87171); will-change: transform; animation: frSpin 3s linear infinite; }
+        body.no-motion .pr-rg::before { display: none; }
+        body.no-motion .pr-rg::after { animation: none !important; }
         .hp-lvl[data-pr="4"] .pr-sh, .hp-lvl[data-pr="5"] .pr-sh { display: block; inset: 0; border-radius: inherit; overflow: hidden; z-index: 1; }
         .pr-sh::before { content: ''; position: absolute; top: -2px; bottom: -2px; left: 0; width: 40%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 247, 194, 0.75), rgba(255, 255, 255, 0)); transform: translateX(-120%); will-change: transform; animation: prShine 3.4s ease-in-out infinite; }
         @keyframes prShine { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(300%); } }
-        .hp-lvl[data-pr="5"] .pr-tw { display: block; inset: -12px -20px; z-index: 2; }
-        .pr-tw::before, .pr-tw::after { content: '✦'; position: absolute; font-size: 9px; line-height: 1; color: #fff; text-shadow: 0 0 4px #fde047, 0 0 8px #e879f9; will-change: opacity, transform; animation: prTwinkle 1.8s ease-in-out infinite; }
-        .pr-tw::before { left: 0; top: 2px; }
-        .pr-tw::after { right: 0; bottom: 0; animation-delay: -0.9s; }
-        @keyframes prTwinkle { 0%, 100% { opacity: 0.15; transform: scale(0.6); } 50% { opacity: 1; transform: scale(1.15); } }
         body.no-motion .pr-sh, body.no-motion .pr-sh::before { display: none; }
-        body.no-motion .pr-tw::before, body.no-motion .pr-tw::after { animation: none; opacity: 1; transform: none; }
-        @media (prefers-reduced-motion: reduce) { .pr-sh, .pr-sh::before { display: none !important; } .pr-tw::before, .pr-tw::after { animation: none !important; opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { .pr-sh, .pr-sh::before, .pr-rg::before { display: none !important; } .pr-rg::after { animation: none !important; } }
         /* grote badge in het profiel, het uitlegscherm en het feestje */
         .pp-lvlrow .hp-lvl[data-pr] { margin-top: 6px; }
         .hp-lvl.pr-big { display: inline-block; transform: scale(1.5); }
@@ -3570,7 +3572,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .ch-wrap { position: relative; z-index: 2; flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 6px 10px; text-align: center; overscroll-behavior: contain; }
         .ch-wrap > :first-child { margin-top: auto; }
         .ch-wrap > :last-child { margin-bottom: auto; }
-        .ch-kicker { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: #fde68a; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); }
         .ch-title { font-size: clamp(1.7rem, 8vw, 2.4rem); font-weight: 900; letter-spacing: 0.02em; background-image: linear-gradient(100deg, #b45309 0%, #fbbf24 22%, #fff7c2 38%, #fbbf24 54%, #b45309 75%, #fbbf24 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.45)); opacity: 0; transform: scale(0.5); animation: nmFlow 3.2s linear infinite; }
         .ch-title.show { opacity: 1; transform: none; transition: opacity 0.5s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .ch-tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 380px; }
@@ -3606,7 +3607,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .ch-actions .bx-btn { width: 100%; }
         .ch-row { display: flex; gap: 8px; width: 100%; }
         .ch-row .bx-btn { flex: 1; min-width: 0; white-space: nowrap; font-size: 0.9rem; padding: 0 8px; }
-        .ch-tip { font-size: 0.7rem; font-weight: 700; color: #c7d2fe; }
         .mastery-total.champ-on { color: #422006 !important; background: linear-gradient(180deg, #fde047, #f59e0b); border-radius: 999px; padding: 1px 8px; cursor: pointer; box-shadow: 0 0 10px rgba(251, 191, 36, 0.8); animation: bxBadge 1.8s ease-in-out infinite; }
         /* langere, grotere opbouw: eerst donker, dan tegels één voor één, een gouden golf, en dan de trofee met een klap */
         #screen-champ::before { content: ''; position: absolute; inset: 0; z-index: 1; background: #05031a; opacity: 0; pointer-events: none; transition: opacity 0.8s ease; }
@@ -3618,16 +3618,43 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .ch-glow { position: absolute; left: 50%; top: 46%; width: 120vmin; height: 120vmin; margin: -60vmin 0 0 -60vmin; border-radius: 50%; background: radial-gradient(circle, rgba(253, 224, 71, 0.55) 0%, rgba(251, 146, 60, 0.18) 35%, transparent 65%); opacity: 0; transform: scale(0.3); pointer-events: none; z-index: 1; }
         #screen-champ.ch-boom .ch-glow { opacity: 1; transform: scale(1); transition: opacity 0.4s ease, transform 1.2s cubic-bezier(0.2, 0.9, 0.3, 1); animation: chGlow 2.4s ease-in-out 1.2s infinite; }
         @keyframes chGlow { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
-        .ch-kicker { opacity: 1; transition: opacity 0.8s ease; }
-        #screen-champ.ch-dark .ch-kicker.pre { opacity: 0; }
         .ch-tiles.wave .ch-tile { animation: chWave 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--k) * 70ms) both; }
         @keyframes chWave { 0% { transform: none; } 45% { transform: translateY(-9px) scale(1.14); box-shadow: 0 0 26px rgba(255, 247, 194, 1); background: linear-gradient(180deg, rgba(255, 247, 194, 0.85), rgba(251, 191, 36, 0.6)); } 100% { transform: none; } }
-        .ch-tiles.charge .ch-tile.lit { animation: chCharge 0.26s ease-in-out infinite alternate; }
-        @keyframes chCharge { from { box-shadow: 0 0 10px rgba(251, 191, 36, 0.6); } to { box-shadow: 0 0 24px rgba(255, 247, 194, 1); } }
+        /* Opbouw v71: teller, opladen (alleen transform/opacity), inzuigen vóór de klap */
+        .ch-tile { position: relative; }
+        .ch-tile::after { content: ''; position: absolute; inset: -2px; border-radius: inherit; box-shadow: 0 0 22px 2px rgba(255, 247, 194, 0.95); opacity: 0; pointer-events: none; }
+        .ch-tiles.charge .ch-tile.lit { animation: chTremble 0.12s linear infinite; }
+        .ch-tiles.charge .ch-tile.lit::after { animation: chCharge 0.26s ease-in-out infinite alternate; }
+        .ch-tiles.charge2 .ch-tile.lit { animation-duration: 0.07s; }
+        .ch-tiles.charge2 .ch-tile.lit::after { animation-duration: 0.12s; }
+        @keyframes chCharge { from { opacity: 0.15; } to { opacity: 1; } }
+        @keyframes chTremble { 0% { transform: translate(0, 0); } 25% { transform: translate(1px, -1px); } 50% { transform: translate(-1px, 1px); } 75% { transform: translate(1px, 1px); } 100% { transform: translate(0, 0); } }
+        .ch-mid { position: relative; display: flex; align-items: center; justify-content: center; }
+        .ch-count { position: absolute; left: 50%; top: 50%; display: flex; align-items: baseline; gap: 2px; white-space: nowrap; transform: translate(-50%, -50%) scale(0.6); opacity: 0; color: #fde68a; text-shadow: 0 0 18px rgba(251, 191, 36, 0.85), 0 3px 0 rgba(0, 0, 0, 0.45); pointer-events: none; }
+        .ch-count b { font-size: 3.6rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+        .ch-count span { font-size: 1.5rem; font-weight: 900; opacity: 0.75; }
+        .ch-count.on { opacity: 1; transform: translate(-50%, -50%); transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .ch-count.full { color: #fff7c2; }
+        .ch-count.full span { opacity: 1; }
+        .ch-count.pulse { animation: chCountPulse 0.42s ease-in-out infinite; }
+        .ch-count.pulse2 { animation-duration: 0.2s; }
+        @keyframes chCountPulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.12); } }
+        .ch-count.suck { opacity: 1; transform: translate(-50%, -50%) scale(0.45); transition: transform 0.5s cubic-bezier(0.6, 0, 0.9, 0.4); animation: none; }
+        .ch-count.burst { opacity: 0; transform: translate(-50%, -50%) scale(2.6); transition: opacity 0.45s ease-out, transform 0.45s ease-out; animation: none; }
+        /* hartslag van het licht in het donker; groeit tijdens de opbouw, klapt in vlak voor de klap */
+        #screen-champ.ch-dark .ch-glow { opacity: 0.35; animation: chBeat 0.9s ease-out infinite; }
+        @keyframes chBeat { 0%, 100% { transform: scale(0.18); } 12% { transform: scale(0.26); } 26% { transform: scale(0.2); } 38% { transform: scale(0.24); } }
+        #screen-champ.ch-build .ch-glow { opacity: 0.6; transform: scale(0.55); transition: opacity 1s ease, transform 4.5s cubic-bezier(0.5, 0, 0.9, 0.6); }
+        #screen-champ.ch-suck .ch-glow { opacity: 1; transform: scale(0.08); transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.6, 0, 0.9, 0.4); }
+        #screen-champ.ch-suck::before { opacity: 0.9; transition: opacity 0.45s ease-in; }
+        #screen-champ.ch-suck .ch-rays { opacity: 0; transition: opacity 0.4s ease-in; }
+        #screen-champ.ch-suck .ch-tile.lit { transform: scale(0.9); transition: transform 0.5s cubic-bezier(0.6, 0, 0.9, 0.4); animation: none; }
+        .ch-wrap.quake { animation: chQuake 0.09s linear infinite; }
+        @keyframes chQuake { 0% { transform: translate(0, 0); } 25% { transform: translate(2px, -1px); } 50% { transform: translate(-2px, 1px); } 75% { transform: translate(1px, 2px); } 100% { transform: translate(0, 0); } }
         .ch-trophy.slam { transform: scale(1); animation: chSlam 1.1s cubic-bezier(0.2, 1.3, 0.3, 1) both, chFloat 2.6s ease-in-out 1.1s infinite; }
         @keyframes chSlam { 0% { transform: scale(4) rotate(-200deg); opacity: 0; filter: brightness(3) drop-shadow(0 0 40px #fff); } 45% { opacity: 1; } 70% { transform: scale(0.88) rotate(6deg); } 100% { transform: scale(1) rotate(0); filter: drop-shadow(0 6px 14px rgba(251, 191, 36, 0.8)); } }
-        body.no-motion .ch-glow, body.no-motion .ch-tiles.wave .ch-tile, body.no-motion .ch-tiles.charge .ch-tile, body.no-motion .ch-trophy.slam { animation: none !important; }
-        @media (prefers-reduced-motion: reduce) { .ch-glow, .ch-tiles.wave .ch-tile, .ch-tiles.charge .ch-tile, .ch-trophy.slam { animation: none !important; } }
+        body.no-motion .ch-glow, body.no-motion .ch-tiles.wave .ch-tile, body.no-motion .ch-tiles.charge .ch-tile, body.no-motion .ch-tiles.charge .ch-tile::after, body.no-motion .ch-trophy.slam, body.no-motion .ch-count, body.no-motion .ch-wrap.quake { animation: none !important; }
+        @media (prefers-reduced-motion: reduce) { .ch-glow, .ch-tiles.wave .ch-tile, .ch-tiles.charge .ch-tile, .ch-tiles.charge .ch-tile::after, .ch-trophy.slam, .ch-count, .ch-wrap.quake { animation: none !important; } }
         body.no-motion .ch-rays, body.no-motion .ch-title, body.no-motion .ch-trophy.show, body.no-motion .mastery-total.champ-on { animation: none !important; }
         @media (max-height: 680px) { .ch-trophy { font-size: 3.6rem; } .ch-wrap { gap: 7px; padding-top: 8px; } }
 
@@ -4512,7 +4539,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ch.claimed": "Kampioensbonus opgehaald",
         "ch.claim": "Pak je bonus (+{x} XP)",
         "ch.msg": "Alle {n} tafels op 3 sterren: {m} van de {m}! Jij kent de tafels van 1 tot en met {n} door en door. Hartelijk gefeliciteerd!",
-        "ch.tip": "Dit scherm vind je altijd terug door op je 🏆 {m}/{m} te tikken.",
         "st.rangeWho": "Tot welke tafel oefent {name}?",
         "st.rangeYou": "Tot welke tafel oefen je?",
         "st.rangeNote": "Je sterren, pakjes en bonusrondes blijven bewaard. Elke ster levert maar één keer iets op.",
@@ -4529,12 +4555,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.terug": "Terug",
         "h.maak_profiel": "Maak profiel",
         "h.profielen_beheren": "✏️ Profielen beheren",
-        "h.geheim_bonusscherm": "🏆 Geheim bonusscherm 🏆",
         "h.tafelkampioen": "TAFELKAMPIOEN!",
         "h.alle_12_tafels_op_3_sterren_36_van_d": "Alle 12 tafels op 3 sterren: 36 van de 36! Jij kent de tafels van 1 tot en met 12 door en door. Hartelijk gefeliciteerd!",
         "h.pak_je_bonus_5_000_xp": "🎁 Pak je bonus (+5.000 XP)",
         "h.nog_een_keer": "✨ Nog een keer",
-        "h.dit_scherm_vind_je_altijd_terug_door": "Dit scherm vind je altijd terug door op je 🏆 36/36 te tikken.",
         "h.terug2": "← Terug",
         "h.boosters": "📦 Boosters",
         "h.geen_pakjes": "Geen pakjes",
@@ -4949,7 +4973,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ch.claimed": "Champion bonus collected",
         "ch.claim": "Grab your bonus (+{x} XP)",
         "ch.msg": "All {n} tables at 3 stars: {m} out of {m}! You know your tables from 1 to {n} inside out. Congratulations!",
-        "ch.tip": "You can always come back to this screen by tapping your 🏆 {m}/{m}.",
         "st.rangeWho": "Up to which table does {name} practise?",
         "st.rangeYou": "Up to which table do you practise?",
         "st.rangeNote": "Your stars, packs and bonus rounds are kept. Each star only gives a reward once.",
@@ -4966,12 +4989,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.terug": "Back",
         "h.maak_profiel": "Create profile",
         "h.profielen_beheren": "✏️ Manage profiles",
-        "h.geheim_bonusscherm": "🏆 Secret bonus screen 🏆",
         "h.tafelkampioen": "TIMES TABLE CHAMPION!",
         "h.alle_12_tafels_op_3_sterren_36_van_d": "All 12 tables at 3 stars: 36 out of 36! You know your tables from 1 to 12 inside out. Congratulations!",
         "h.pak_je_bonus_5_000_xp": "🎁 Grab your bonus (+5,000 XP)",
         "h.nog_een_keer": "✨ Once more",
-        "h.dit_scherm_vind_je_altijd_terug_door": "You can always come back to this screen by tapping your 🏆 36/36.",
         "h.terug2": "← Back",
         "h.boosters": "📦 Boosters",
         "h.geen_pakjes": "No packs",
@@ -5708,7 +5729,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ch.claimed": "Meisterbonus abgeholt",
         "ch.claim": "Hol dir deinen Bonus (+{x} XP)",
         "ch.msg": "Alle {n} Reihen mit 3 Sternen: {m} von {m}! Du kannst das Einmaleins von 1 bis {n} in- und auswendig. Herzlichen Glückwunsch!",
-        "ch.tip": "Diesen Bildschirm findest du immer wieder, wenn du auf deine 🏆 {m}/{m} tippst.",
         "st.rangeWho": "Bis zu welcher Reihe übt {name}?",
         "st.rangeYou": "Bis zu welcher Reihe übst du?",
         "st.rangeNote": "Deine Sterne, Päckchen und Bonusrunden bleiben erhalten. Jeder Stern bringt nur einmal etwas.",
@@ -5725,12 +5745,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.terug": "Zurück",
         "h.maak_profiel": "Profil anlegen",
         "h.profielen_beheren": "✏️ Profile verwalten",
-        "h.geheim_bonusscherm": "🏆 Geheimer Bonusbildschirm 🏆",
         "h.tafelkampioen": "EINMALEINS-MEISTER!",
         "h.alle_12_tafels_op_3_sterren_36_van_d": "Alle 12 Reihen mit 3 Sternen: 36 von 36! Du kannst das Einmaleins von 1 bis 12 in- und auswendig. Herzlichen Glückwunsch!",
         "h.pak_je_bonus_5_000_xp": "🎁 Hol dir deinen Bonus (+5.000 XP)",
         "h.nog_een_keer": "✨ Noch einmal",
-        "h.dit_scherm_vind_je_altijd_terug_door": "Diesen Bildschirm findest du immer wieder, wenn du auf deine 🏆 36/36 tippst.",
         "h.terug2": "← Zurück",
         "h.boosters": "📦 Booster",
         "h.geen_pakjes": "Keine Päckchen",
@@ -6529,16 +6547,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         </section>
 
         <!-- ====================================================================
-             SCHERM: GEHEIM KAMPIOENSSCHERM (#screen-champ), alleen met alle 36 sterren
+             SCHERM: KAMPIOENSSCHERM (#screen-champ), alleen met alle 36 sterren
              ==================================================================== -->
         <section id="screen-champ" class="screen hidden">
             <div class="ch-rays" aria-hidden="true"></div>
             <div class="ch-glow" aria-hidden="true"></div>
             <div class="ch-wrap">
-                <div class="ch-kicker">🏆 Geheim bonusscherm 🏆</div>
                 <h2 id="ch-title" class="ch-title">TAFELKAMPIOEN!</h2>
                 <div id="ch-tiles" class="ch-tiles" aria-hidden="true"></div>
-                <div id="ch-trophy" class="ch-trophy" aria-hidden="true">🏆</div>
+                <div class="ch-mid" aria-hidden="true">
+                    <div id="ch-trophy" class="ch-trophy">🏆</div>
+                    <div id="ch-count" class="ch-count"><b>0</b><span>/36</span></div>
+                </div>
                 <p id="ch-msg" class="ch-msg">Alle 12 tafels op 3 sterren: 36 van de 36! Jij kent de tafels van 1 tot en met 12 door en door. Hartelijk gefeliciteerd!</p>
                 <div id="ch-card" class="ch-card hidden"></div>
                 <div id="ch-actions" class="ch-actions">
@@ -6547,7 +6567,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         <button type="button" id="ch-back" class="bx-btn ghost">Terug</button>
                         <button type="button" id="ch-prest" class="bx-btn go hidden">🏅 Prestige</button>
                     </div>
-                    <p id="ch-tip" class="ch-tip">Dit scherm vind je altijd terug door op je 🏆 36/36 te tikken.</p>
                 </div>
             </div>
         </section>
@@ -7481,7 +7500,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         const SFX_LEVEL = {
             playTick: 1.887, playTap: 0.916, playStart: 0.637, playPling: 0.881,
             playMarketChime: 0.476, playBuy: 0.466, playPackTear: 0.439, playCardReveal: 0.567,
-            playChampPing: 1.174, playChampFanfare: 0.418, playPackDone: 0.458, playBoostRow: 0.812,
+            playChampPing: 1.174, playChampFanfare: 0.418, playChampRumble: 0.25, playChampRiser: 0.6, playChampInhale: 0.85, playChampImpact: 1.3, playPackDone: 0.458, playBoostRow: 0.812,
             playBoostPing: 0.834, playCombo: 0.628, playGemPickup: 1.425, playCritJackpot: 0.473,
             playBonusChest: 0.593, playStar: 0.969, playRecord: 0.523, playCountRoll: 0.418,
             playLevelUp: 0.467, playFireIgnite: 0.715, playFirework: 0.419, playWrong: 0.747,
@@ -7828,6 +7847,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 g.linearRampToValueAtTime(this.musicLevel(), end);
             }
 
+            // Een lopende duik meteen opheffen (bv. als een lange opbouw wordt overgeslagen)
+            unduck(sec = 0.4) {
+                this._duck = { until: 0, depth: 1 };
+                if (!this.musicBus || !this.ctx) return;
+                const g = this.musicBus.gain, t = this.ctx.currentTime;
+                g.cancelScheduledValues(t);
+                g.setValueAtTime(g.value, t);
+                g.linearRampToValueAtTime(this.musicLevel(), t + sec);
+            }
+
             ready() {
                 if (!this.enabled) return false;
                 this.unlock();
@@ -7938,8 +7967,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const now = this.ctx.currentTime;
                 const semis = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26];
                 const f = (523.25 * Math.pow(2, semis[Math.min(i, 11)] / 12));
-                this.bell(f, now, 0.6, 0.13);
-                this.tone(f * 2, now, 0.15, 'triangle', 0.04);
+                // Begint zacht en wordt per tegel luider: de opbouw zit ook in het volume
+                const v = 0.5 + 0.5 * Math.min(i, 11) / 11;
+                this.bell(f, now, 0.6, 0.13 * v);
+                this.tone(f * 2, now, 0.15, 'triangle', 0.04 * v);
             }
 
             // Kampioensscherm: volle fanfare als de trofee verschijnt
@@ -7954,6 +7985,111 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.sweep(now, 0.8, 300, 9000, 0.12);
                 this.tone(60, now + 0.84, 0.7, 'sine', 0.34, 32);
                 this.noise(now + 0.84, 0.9, 5000, 'highpass', 0.1);
+            }
+
+            // Bouwsteen: een toon die aanzwelt (in plaats van uitsterft), met een meelopend laagdoorlaatfilter
+            swellTone(type, f0, f1, t, dur, peak, lp0 = 20000, lp1 = 20000) {
+                if (!this.ctx || !this.master) return;
+                try {
+                    const c = this.ctx;
+                    const o = c.createOscillator();
+                    o.type = type;
+                    o.frequency.setValueAtTime(f0, t);
+                    if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+                    const lp = c.createBiquadFilter();
+                    lp.type = 'lowpass';
+                    lp.frequency.setValueAtTime(lp0, t);
+                    if (lp1 !== lp0) lp.frequency.exponentialRampToValueAtTime(lp1, t + dur);
+                    const g = c.createGain();
+                    g.gain.setValueAtTime(0.0001, t);
+                    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak * this._lv), t + dur * 0.97);
+                    g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.03);
+                    o.connect(lp); lp.connect(g); g.connect(this.sfxBus);
+                    o.start(t); o.stop(t + dur + 0.05);
+                    this.trackNode(o);
+                } catch (e) {}
+            }
+
+            // Bouwsteen: ruis die aanzwelt en dan hard ophoudt (lussend, dus ook langer dan de ruisbuffer)
+            swellNoise(t, dur, f0, f1, type, peak, q = 0.9) {
+                if (!this.ctx || !this.noiseBuf) return;
+                try {
+                    const c = this.ctx;
+                    const src = c.createBufferSource();
+                    src.buffer = this.noiseBuf;
+                    src.loop = true;
+                    const f = c.createBiquadFilter();
+                    f.type = type;
+                    f.Q.value = q;
+                    f.frequency.setValueAtTime(f0, t);
+                    f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+                    const g = c.createGain();
+                    g.gain.setValueAtTime(0.0001, t);
+                    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak * this._lv), t + dur * 0.98);
+                    g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.02);
+                    src.connect(f); f.connect(g); g.connect(this.sfxBus);
+                    src.start(t, Math.random() * 2); src.stop(t + dur + 0.04);
+                    this.trackNode(src);
+                } catch (e) {}
+            }
+
+            // Kampioensscherm, opbouw 1: laag gerommel met een hartslag die steeds sneller gaat
+            playChampRumble(dur = 5) {
+                if (!this.ready()) return;
+                const t = this.ctx.currentTime + 0.02;
+                this.swellTone('sine', 55, 58, t, dur, 0.32);
+                this.swellTone('triangle', 110, 116, t, dur, 0.12, 260, 700);
+                this.swellNoise(t, dur, 180, 520, 'lowpass', 0.16);
+                let at = 0.25, gap = 0.95;
+                while (at < dur - 0.2) {
+                    const k = at / dur;
+                    this.tone(78, t + at, 0.22, 'sine', 0.3 + 0.2 * k, 42);
+                    this.tone(156, t + at, 0.06, 'triangle', 0.06 + 0.05 * k, 90);
+                    this.tone(70, t + at + 0.2, 0.2, 'sine', 0.22 + 0.16 * k, 40);
+                    at += gap;
+                    gap = Math.max(0.5, gap * 0.9);
+                }
+            }
+
+            // Kampioensscherm, opbouw 2: een riser die eindigt precies waar het inademen begint.
+            // Roffel die versnelt, twee zaagtanden die stijgen en een filter dat opengaat.
+            playChampRiser(dur = 3.8) {
+                if (!this.ready()) return;
+                const t = this.ctx.currentTime + 0.02;
+                this.swellTone('sawtooth', 110, 440, t, dur, 0.09, 300, 5200);
+                this.swellTone('sawtooth', 110.8, 443, t, dur, 0.09, 300, 5200);
+                this.swellTone('triangle', 220, 880, t, dur, 0.06, 2000, 9000);
+                this.swellNoise(t, dur, 400, 9000, 'bandpass', 0.2, 1.2);
+                // roffel: van 6 naar 28 slagen per seconde, steeds harder
+                let at = 0, k = 0;
+                while (at < dur - 0.03) {
+                    const p = at / dur;
+                    this.noise(t + at, 0.07, 2400, 'bandpass', 0.05 + 0.2 * p * p);
+                    this.tone(190 + 60 * p, t + at, 0.045, 'triangle', 0.03 + 0.08 * p * p, 140);
+                    // stoot in de diepte op elke vierde slag
+                    if (k % 4 === 0) this.tone(64, t + at, 0.28, 'sine', 0.18 + 0.22 * p, 36);
+                    at += 0.17 * Math.pow(0.21, p);
+                    k++;
+                }
+            }
+
+            // Kampioensscherm, opbouw 3: inademen. Een omgekeerde bekkenslag die hard stopt op de klap
+            playChampInhale(dur = 0.52) {
+                if (!this.ready()) return;
+                const t = this.ctx.currentTime + 0.01;
+                this.swellNoise(t, dur, 1800, 11000, 'highpass', 0.28, 0.7);
+                this.swellTone('sine', 300, 1200, t, dur, 0.08);
+            }
+
+            // Kampioensscherm: de klap zelf (diepe val, dreun en een lang bekken); de fanfare speelt eroverheen
+            playChampImpact() {
+                if (!this.ready()) return;
+                const t = this.ctx.currentTime;
+                this.tone(120, t, 1.4, 'sine', 0.55, 30);
+                this.tone(60, t, 0.9, 'triangle', 0.3, 28);
+                this.noise(t, 0.3, 700, 'lowpass', 0.45);
+                this.noise(t, 2.2, 5500, 'highpass', 0.2);
+                this.noise(t + 0.02, 1.2, 3000, 'bandpass', 0.12);
             }
 
             // Grapjes bij het logo: tien korte, gekke geluidjes (i = 0..9). GAG_LV zet ze op gelijke piekhoogte.
@@ -12342,7 +12478,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (n > 0) {
                     el.setAttribute('data-pr', String(n));
                     el.setAttribute('aria-label', `LVL ${lvl}, Prestige ${n}`);
-                    if (n >= 4) el.insertAdjacentHTML('beforeend', '<i class="pr-sh" aria-hidden="true"></i><i class="pr-tw" aria-hidden="true"></i>');
+                    el.insertAdjacentHTML('beforeend', '<i class="pr-rg" aria-hidden="true"></i>' + (n >= 4 ? '<i class="pr-sh" aria-hidden="true"></i>' : ''));
                 } else { el.removeAttribute('data-pr'); el.removeAttribute('aria-label'); }
             }
 
@@ -16413,9 +16549,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const bxHaveCount = (d) => Object.values(d.have).reduce((a, b) => a + (b > 0 ? b : 0), 0);
             // Willekeurige pakjes: elke kaart krijgt zijn eigen zeldzaamheid volgens vaste kansen (in %)
             const BX_ODDS = [['common', 60], ['rare', 28], ['epic', 9], ['legend', 3]];
+            // Per prestigeronde vaker zeldzame kaarten; de stap wordt elke ronde groter (prestige 5: legend 20%). Alleen als 'balancing' in de changelog, zonder getallen.
+            // [common, rare, epic, legend] in %, per prestigeniveau 0..5
+            const BX_PR_ODDS = [[60, 28, 9, 3], [55, 29, 11, 5], [49, 30, 13, 8], [44, 30, 15, 11], [38, 30, 17, 15], [30, 30, 20, 20]];
+            function bxOdds() {
+                const row = BX_PR_ODDS[Math.max(0, Math.min(BX_PR_ODDS.length - 1, prLevel()))];
+                return BX_ODDS.map(([k], i) => [k, row[i]]);
+            }
             function bxRollRarity() {
                 let r = Math.random() * 100;
-                for (const [k, w] of BX_ODDS) { if (r < w) return k; r -= w; }
+                for (const [k, w] of bxOdds()) { if (r < w) return k; r -= w; }
                 return 'common';
             }
             function bxOpenPack() {
@@ -17628,9 +17771,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const champSave = (d) => { try { if (state.profileId) safeStorage.set(pk('champ'), JSON.stringify(d)); } catch (e) {} };
             const chTimers = [];
             let chPhase = 'idle';
+            let chBoomed = true;
             const chLater = (ms, fn) => { chTimers.push(setTimeout(fn, ms)); };
             const chEl = (id) => document.getElementById(id);
-            function champStop() { chTimers.forEach(clearTimeout); chTimers.length = 0; chPhase = 'idle'; }
+            function champStop() {
+                // Afgebroken vóór de klap: de vooruit ingeplande opbouwklank stoppen en de muziek weer open
+                if (chPhase === 'playing' && !chBoomed) { audio.stopAllScheduled(); audio.unduck(0.4); }
+                chTimers.forEach(clearTimeout); chTimers.length = 0; chPhase = 'idle';
+            }
             function champAutoCheck() {
                 if (!state.profileId || currentScreen !== 'start' || !bxOverlaysClosed()) return false;
                 if (bxStarTotal() < bxStarsMax() || champSeen(champLoad()) || !champEligible()) return false;
@@ -17648,19 +17796,23 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const n = state.maxN;
                 chEl('ch-tiles').classList.toggle('n10', n === 10);
                 chEl('ch-msg').textContent = _t('ch.msg', { n, m: 3 * n });
-                chEl('ch-tip').textContent = _t('ch.tip', { m: 3 * n });
+                chEl('ch-count').innerHTML = `<b>0</b><span>/${3 * n}</span>`;
+                chEl('ch-count').className = 'ch-count';
+                chEl('screen-champ').querySelector('.ch-wrap').classList.remove('quake');
+                chEl('ch-tiles').classList.remove('wave', 'charge', 'charge2');
                 chEl('ch-tiles').innerHTML = Array.from({ length: n }, (_, i) => `<div class="ch-tile"><b>${i + 1}</b><span>★★★</span></div>`).join('');
                 ['ch-title', 'ch-trophy', 'ch-msg', 'ch-card', 'ch-actions'].forEach((id) => chEl(id).classList.remove('show'));
                 chEl('ch-trophy').classList.remove('slam');
-                chEl('screen-champ').classList.remove('ch-dark', 'ch-build', 'ch-boom');
+                chEl('screen-champ').classList.remove('ch-dark', 'ch-build', 'ch-suck', 'ch-boom');
                 champSyncButtons();
             }
             function champFinalState() {
                 const scr = chEl('screen-champ');
-                scr.classList.remove('ch-dark', 'ch-build');
+                scr.classList.remove('ch-dark', 'ch-build', 'ch-suck');
                 scr.classList.add('ch-boom');
-                scr.querySelector('.ch-kicker').classList.remove('pre');
-                chEl('ch-tiles').classList.remove('wave', 'charge');
+                scr.querySelector('.ch-wrap').classList.remove('quake');
+                chEl('ch-count').className = 'ch-count';
+                chEl('ch-tiles').classList.remove('wave', 'charge', 'charge2');
                 chEl('ch-tiles').querySelectorAll('.ch-tile').forEach((t) => t.classList.add('lit'));
                 ['ch-title', 'ch-trophy', 'ch-msg', 'ch-card', 'ch-actions'].forEach((id) => chEl(id).classList.add('show'));
                 champSyncButtons();
@@ -17732,55 +17884,107 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 champSave(d);
                 chPhase = 'playing';
                 const scr = chEl('screen-champ');
-                const kick = scr.querySelector('.ch-kicker');
                 const tilesEl = chEl('ch-tiles');
                 const tiles = tilesEl.querySelectorAll('.ch-tile');
                 tiles.forEach((tile, i) => tile.style.setProperty('--k', i));
-                // 1. Stilte en donker, dan verschijnt "geheim bonusscherm"
+                const wrap = scr.querySelector('.ch-wrap');
+                const cnt = chEl('ch-count');
+                const cntNum = cnt.querySelector('b');
+                const n = tiles.length;
+                // Tijdlijn (ms). Tegels gaan steeds sneller, dan oplaadtijd met een riser, een korte inademing en de klap.
+                const T0 = 1500;
+                const tileAt = [];
+                for (let i = 0, t = T0, st = 640; i < n; i++) { tileAt.push(Math.round(t)); t += st; st *= 0.88; }
+                const tW = tileAt[n - 1] + 380;          // alles brandt: gouden golf
+                const tR = tW + 900;                     // opladen begint
+                const RISE = 3800;
+                const tS = tR + RISE;                    // inzuigen
+                const t1 = tS + 520;                     // de klap
+                chBoomed = false;
+                // De muziek zakt bijna weg tot de klap en komt daarna terug
+                audio.duck(t1 / 1000 + 1.2, 0.12, t1 / 1000);
+                // 1. Stilte en donker: een laag gerommel en een kloppend licht
                 scr.classList.add('ch-dark');
-                kick.classList.add('pre');
-                chLater(500, () => kick.classList.remove('pre'));
-                // 2. Tegels één voor één, steeds een toon hoger
-                const T0 = 1300, STEP = 340;
-                tiles.forEach((tile, i) => chLater(T0 + i * STEP, () => {
+                audio.playChampRumble(tW / 1000);
+                [300, 1200, 2050, 2850, 3600, 4300].forEach((ms) => { if (ms < tW) chLater(ms, () => buzz([18, 90, 12])); });
+                chLater(T0 - 400, () => cnt.classList.add('on'));
+                // 2. Tegels één voor één, steeds sneller en een toon hoger; de teller loopt mee op
+                tiles.forEach((tile, i) => chLater(tileAt[i], () => {
                     tile.classList.add('lit');
                     audio.playChampPing(i);
+                    cntNum.textContent = String(3 * (i + 1));
+                    cnt.animate([{ transform: 'translate(-50%, -50%) scale(1.35)' }, { transform: 'translate(-50%, -50%) scale(1)' }], { duration: 260, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1)' });
                     if (vfx.particles) {
                         const r = tile.getBoundingClientRect();
                         fx.spawnShockwave(r.left + r.width / 2, r.top + r.height / 2, '#fbbf24', 55 + i * 4);
                         fx.spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, 6 + i, ['#fde047', '#fbbf24', '#ffffff'], 0.8);
                     }
-                    if (i === tiles.length - 1) buzz(30);
+                    if (i >= n - 3) buzz(20 + 10 * (i - n + 3));
                 }));
-                // 3. Alles brandt: een gouden golf, de stralen komen op en de spanning stijgt
-                const tW = T0 + tiles.length * STEP + 250;
+                // 3. Alles brandt: een gouden golf, de stralen komen op, de teller staat vol
                 chLater(tW, () => {
                     scr.classList.remove('ch-dark');
                     scr.classList.add('ch-build');
                     tilesEl.classList.add('wave');
+                    cnt.classList.add('full');
                     audio.playStar(2);
-                    if (vfx.particles) { const r = tilesEl.getBoundingClientRect(); fx.spawnShockwave(r.left + r.width / 2, r.top + r.height / 2, '#fff7c2', 220); }
+                    triggerMicroShake();
+                    if (vfx.particles) {
+                        const r = tilesEl.getBoundingClientRect();
+                        fx.spawnShockwave(r.left + r.width / 2, r.top + r.height / 2, '#fff7c2', 220);
+                        const c = cnt.getBoundingClientRect();
+                        fx.spawnSparkles(c.left + c.width / 2, c.top + c.height / 2, 18, ['#fde047', '#fff7c2', '#ffffff'], 1.2);
+                    }
                 });
-                chLater(tW + 1000, () => { tilesEl.classList.remove('wave'); tilesEl.classList.add('charge'); audio.playChestAnticipation(1.8); buzz([15, 60, 15, 60, 15, 60, 15]); });
-                chLater(tW + 1900, triggerMicroShake);
-                // 4. De klap: trofee, fanfare, flits, alles tegelijk
-                const t1 = tW + 2900;
-                chLater(t1, () => {
-                    tilesEl.classList.remove('charge');
+                // 4. Opladen: riser, trillende tegels, een kloppende teller en steeds meer schokken
+                chLater(tR, () => {
+                    tilesEl.classList.remove('wave');
+                    tilesEl.classList.add('charge');
+                    cnt.classList.add('pulse');
+                    audio.playChampRiser(RISE / 1000);
+                    buzz([15, 70, 15, 70, 15, 70, 15]);
+                });
+                [0.35, 0.6, 0.78, 0.88].forEach((f) => chLater(tR + RISE * f, triggerMicroShake));
+                chLater(tR + RISE * 0.62, () => { tilesEl.classList.add('charge2'); cnt.classList.add('pulse2'); buzz([20, 40, 20, 40, 20, 40, 20, 40, 20]); });
+                chLater(tR + RISE * 0.74, () => wrap.classList.add('quake'));
+                if (vfx.particles) for (let k = 0; k < 7; k++) chLater(tR + RISE * (0.3 + k * 0.1), () => {
+                    const c = cnt.getBoundingClientRect();
+                    fx.spawnSparkles(c.left + c.width / 2, c.top + c.height / 2, 6 + 2 * k, ['#fde047', '#fff7c2'], 0.6 + 0.12 * k);
+                });
+                // 5. Inademen: alles wordt naar binnen gezogen, het licht krimpt, een tel stilte
+                chLater(tS, () => {
+                    wrap.classList.remove('quake');
+                    tilesEl.classList.remove('charge', 'charge2');
                     scr.classList.remove('ch-build');
+                    scr.classList.add('ch-suck');
+                    cnt.classList.remove('pulse', 'pulse2');
+                    cnt.classList.add('suck');
+                    audio.playChampInhale(t1 / 1000 - tS / 1000);
+                });
+                // 6. De klap: trofee, fanfare, flits, alles tegelijk
+                chLater(t1, () => {
+                    chBoomed = true;
+                    scr.classList.remove('ch-suck');
                     scr.classList.add('ch-boom');
+                    cnt.classList.remove('suck');
+                    cnt.classList.add('burst');
                     chEl('ch-trophy').classList.add('show', 'slam');
+                    audio.playChampImpact();
                     audio.playChampFanfare();
-                    triggerFlash(); triggerMicroShake(); buzz([60, 40, 60, 40, 300]);
+                    triggerFlash(); triggerMicroShake(); buzz([90, 40, 60, 40, 300]);
                     if (vfx.particles) {
                         const r = chEl('ch-trophy').getBoundingClientRect();
                         const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
                         fx.spawnShockwave(cx, cy, '#fde047', 260);
-                        chLater(160, () => fx.spawnShockwave(cx, cy, '#ffffff', 340));
+                        chLater(140, () => fx.spawnShockwave(cx, cy, '#ffffff', 340));
+                        chLater(320, () => fx.spawnShockwave(cx, cy, '#fbbf24', 440));
+                        fx.spawnSparkles(cx, cy, 40, ['#fde047', '#fff7c2', '#ffffff', '#fb923c'], 1.8);
                         fx.spawnConfetti(fx.width * 0.5, fx.height * 0.4, 130);
                         fx.spawnCoinFountain(fx.width * 0.5, fx.height * 0.55, 40, 1.2);
+                        chLater(260, () => { fx.spawnConfetti(fx.width * 0.05, fx.height * 0.9, 60); fx.spawnConfetti(fx.width * 0.95, fx.height * 0.9, 60); });
                     }
                 });
+                chLater(t1 + 420, () => buzz([40, 60, 40]));
                 chLater(t1 + 450, () => chEl('ch-title').classList.add('show'));
                 // 5. Vuurwerkshow
                 for (let k = 0; k < 16; k++) chLater(t1 + 300 + k * 620, () => { champFirework(); if (k % 3 === 2 && currentScreen === 'champ') audio.playFirework(); });
@@ -17811,7 +18015,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.6, `+${_n(CHAMP_XP)} XP`, '#fde047', 1.4);
             }
             chEl('screen-champ').addEventListener('click', (e) => {
-                if (chPhase === 'playing' && !e.target.closest('button')) { chTimers.forEach(clearTimeout); chTimers.length = 0; champFinalState(); }
+                if (chPhase === 'playing' && !e.target.closest('button')) { champStop(); champFinalState(); }
             });
             chEl('ch-claim').addEventListener('click', champClaim);
             chEl('ch-prest').addEventListener('click', () => { audio.playTap(); prOpen(); });
@@ -17827,7 +18031,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const prSheetEl = document.getElementById('pr-sheet');
             const prPartyEl = document.getElementById('pr-party');
             const prPartyWrap = document.getElementById('pr-party-wrap');
-            const prShine = (n) => (n >= 4 ? '<i class="pr-sh" aria-hidden="true"></i><i class="pr-tw" aria-hidden="true"></i>' : '');
+            const prShine = (n) => '<i class="pr-rg" aria-hidden="true"></i>' + (n >= 4 ? '<i class="pr-sh" aria-hidden="true"></i>' : '');
             const prBadgeHTML = (n, lvl, cls) => `<span class="hp-lvl ${cls || ''}" data-pr="${n}">LVL ${lvl}${prShine(n)}</span>`;
             function prCan() {
                 if (!state.profileId || prLevel() >= PR_MAX) return false;

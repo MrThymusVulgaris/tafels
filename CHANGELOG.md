@@ -8,6 +8,16 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
   - A running bonus round is stored in local storage while it is played (on every answer, every second, on pause and when the page is hidden). After a crash or a closed app the start screen offers to resume it with the same score and remaining time, paused until the player continues; the bonus music then starts at the matching point.
   - The rotating rays behind the bonus round are drawn once per phase on a small canvas that the compositor only scales up, instead of three full-resolution conic-gradient layers. This cuts the graphics memory of the bonus round, which may help when the phone changes its refresh rate mid-round. The rays are redrawn when the canvas context is restored.
   - The bonus pause window now shows again: the pause rule froze its entry animation on the first, invisible frame, so returning to the app mid-round only showed a darkened screen.
+- **v72**
+  - Prestige badges: the small star on the first two levels is gone, the ribbon sits centred under the badge, and the twinkling stars on the highest level are removed.
+  - Every prestige border gets a soft light streak that slides over the ring: a layer the size of the border, masked to the ring only, moved with transform.
+  - The rainbow border on the highest level now turns: a rotating conic gradient under the same mask. Calm mode and reduced motion show it standing still.
+  - Balancing: pack contents for players who have reached prestige.
+- **v71**
+  - Longer build-up on the champion screen: a low rumble with a heartbeat in the dark, tiles that light up faster and louder one after another while a counter fills up, a charge phase with a riser, trembling tiles and growing shakes, then a short inhale where everything is pulled inward before the impact.
+  - New sound effects for the rumble, riser, inhale and impact, built from swelling oscillators and looping filtered noise; the music dips during the build-up and returns at the impact. Skipping the animation stops the scheduled sounds and restores the music.
+  - Charge glow on the tiles now animates opacity on a pseudo-element instead of box-shadow; the counter and glow only use transform and opacity.
+  - Removed the small heading and the hint text from the champion screen.
 
 ## 2026-12-12
 
