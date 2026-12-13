@@ -6,6 +6,7 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 - **v76**
   - The button that clears the statistics in the heatmap now has to be held down before the confirmation appears, like the prestige button. A red fill grows with transform while holding, with a soft tick and vibration per second; letting go early resets it and briefly shows a hint on the button. A quick or accidental tap no longer opens the confirmation, which is still required afterwards.
+  - The heatmap cell details explain tricky sums and bosses in a short friendly sentence on the third line, which was usually empty, instead of a label in the title line.
 - **v75**
   - One level pill everywhere: the round's top bar, the player selection cards and the round summary now use the same pill as the tables screen, including the prestige decoration.
   - In the round's top bar the decorations are drawn smaller so they fit the bar's height.

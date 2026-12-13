@@ -3768,7 +3768,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .hm-cell { background: var(--panel); border: 0; border-bottom: 3px solid var(--panel-edge); border-radius: 6px; color: #a5a3e6; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
         .hm-cell.dt-boss { position: relative; }
         .hm-dt { position: absolute; top: 4px; right: 4px; font-size: 0.7em; font-style: normal; line-height: 1; text-shadow: none; pointer-events: none; }
-        .hd-dt { font-weight: 800; white-space: nowrap; }
+        .hd-dt { font-weight: 800; }
+        .hd-dt.boss { color: #fcd34d; }
+        .hd-dt.hard { color: #fdba74; }
         .hm-cell.fast { background: linear-gradient(180deg, #34d399, #059669); border-bottom-color: #065f46; color: #ffffff; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
         .hm-cell.slow { background: linear-gradient(180deg, #fcd34d, #f59e0b); border-bottom-color: #b45309; color: #422006; }
         .hm-cell.hard { background: linear-gradient(180deg, #fb7185, #e11d48); border-bottom-color: #9f1239; color: #ffffff; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
@@ -4384,6 +4386,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "toast.back": "Druk nogmaals op terug om af te sluiten",
         "hm.cleared": "Statistieken gewist.",
         "hm.holdHint": "Houd 5 tellen vast",
+        "hm.dt.boss": "Dit is jouw eindbaas! Versla hem voor {x}× XP.",
+        "hm.dt.hard": "Een pittige som voor jou. Goed = {x}× XP!",
         "pf.welcome": "Welkom! Maak je profiel",
         "pf.who": "Wie speelt er?",
         "pf.new": "Nieuw profiel",
@@ -4813,6 +4817,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "toast.back": "Press back again to exit",
         "hm.cleared": "Statistics cleared.",
         "hm.holdHint": "Hold for 5 seconds",
+        "hm.dt.boss": "This is your boss! Beat it for {x}× XP.",
+        "hm.dt.hard": "A tricky sum for you. Right = {x}× XP!",
         "pf.welcome": "Welcome! Create your profile",
         "pf.who": "Who's playing?",
         "pf.new": "New profile",
@@ -5574,6 +5580,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "toast.back": "Nochmal Zurück drücken zum Beenden",
         "hm.cleared": "Statistik gelöscht.",
         "hm.holdHint": "5 Sekunden halten",
+        "hm.dt.boss": "Dein Endgegner! Besiege ihn für {x}× XP.",
+        "hm.dt.hard": "Knifflig für dich. Richtige Antwort = {x}× XP!",
         "pf.welcome": "Willkommen! Leg dein Profil an",
         "pf.who": "Wer spielt?",
         "pf.new": "Neues Profil",
@@ -15025,10 +15033,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const times = _t('hm.asked', { n: stats.attempts });
                 // v69: "nog N× goed voor gekend" staat achter de titel, zodat het vak drie regels nodig heeft in plaats van vier
                 const dk = classifySum(stats);
-                const dtx = dk === 'boss' || dk === 'hard' ? `, <span class="hd-dt">${DIFF_TIERS[dk].icon} ${_t('qc.' + dk)} ×${DIFF_TIERS[dk].mult}</span>` : '';
-                detailEl.innerHTML = `<span class="hd-title"><strong>${factor} × ${table} = ${prod}</strong> (${info.label}${dtx})${need > 0 ? ` · <span class="hd-need">${_t('hm.need', { n: need })}</span>` : ''}</span>`
+                // v76.1: pittig/eindbaas als vriendelijke zin op de derde regel (die was meestal leeg)
+                const dtx = dk === 'boss' || dk === 'hard' ? `<span class="hd-line hd-dt ${dk}">${DIFF_TIERS[dk].icon} ${_t('hm.dt.' + dk, { x: DIFF_TIERS[dk].mult })}</span>` : '';
+                detailEl.innerHTML = `<span class="hd-title"><strong>${factor} × ${table} = ${prod}</strong> (${info.label})${need > 0 ? ` · <span class="hd-need">${_t('hm.need', { n: need })}</span>` : ''}</span>`
                     + `<span class="hd-line"><strong class="hd-count">${times}</strong> · ${_t('hm.right', { n: stats.correct })}`
-                    + `${wrong > 0 ? `, ${_t('hm.wrong', { n: wrong })}` : ''} · ${accPct}% · ${_t('hm.avg')} <strong class="hd-time">${avgStr} s</strong></span>`;
+                    + `${wrong > 0 ? `, ${_t('hm.wrong', { n: wrong })}` : ''} · ${accPct}% · ${_t('hm.avg')} <strong class="hd-time">${avgStr} s</strong></span>` + dtx;
             }
 
             function renderHeatmapMatrix(gridEl, detailEl) {
@@ -18798,7 +18807,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '76.0';
+            const APP_VERSION = '76.1';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
