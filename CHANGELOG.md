@@ -4,6 +4,8 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 ## 2026-12-13
 
+- **v79**
+  - The label on the question card for a spicy sum shows one short word instead of two.
 - **v78**
   - The sheen on special shop cards and night market offers moves with a composited transform instead of an animated background-position. It now makes one clean sweep per cycle instead of stopping halfway across the card.
   - The flicker around night market item icons is a fixed glow on its own layer that only animates opacity, instead of an animated box-shadow.
