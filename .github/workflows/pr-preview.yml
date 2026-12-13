@@ -1,0 +1,34 @@
+# Start de Pages-workflow (pages.yml, op main) als een PR verandert, zodat de preview
+# binnen een paar minuten bijgewerkt is. Deployen zelf mag alleen vanaf main; een
+# workflow_dispatch met het GITHUB_TOKEN is de enige manier waarop een workflow een
+# andere workflow mag starten.
+name: PR-preview bijwerken
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, closed]
+
+permissions: {}
+
+jobs:
+  dispatch:
+    # Alleen PR's met een branch in deze repo (geen forks).
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Pages-workflow op main starten
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NR: ${{ github.event.pull_request.number }}
+          ACTION: ${{ github.event.action }}
+        run: |
+          if [ "$ACTION" = closed ]; then
+            gh api -X POST "repos/$REPO/actions/workflows/pages.yml/dispatches" -f ref=main -f "inputs[closed_pr]=$NR"
+          else
+            gh api -X POST "repos/$REPO/actions/workflows/pages.yml/dispatches" -f ref=main
+          fi
+          echo "Pages-workflow gestart voor PR $NR ($ACTION)"
