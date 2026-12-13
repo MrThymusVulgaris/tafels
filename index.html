@@ -7816,7 +7816,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         /* SFX-NIVEAUS */
         // Niveau per spelgeluid (1 = zoals geschreven); gemeten op piek zodat alles even hard aanvoelt
         const SFX_LEVEL = {
-            playTick: 1.887, playTap: 0.916, playJingle: 0.674, playStart: 0.637, playPling: 0.881,
+            playTick: 1.887, playTap: 0.916, playJingle: 0.39, playStart: 0.637, playPling: 0.881,
             playMarketChime: 0.476, playBuy: 0.466, playPackTear: 0.439, playCardReveal: 0.567,
             playChampPing: 1.174, playChampFanfare: 0.418, playChampRumble: 0.25, playChampRiser: 0.6, playChampInhale: 0.85, playChampImpact: 1.3, playPackDone: 0.458, playBoostRow: 0.812,
             playBoostPing: 0.834, playCombo: 0.628, playGemPickup: 1.425, playCritJackpot: 0.473,
@@ -7829,7 +7829,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         // Hoe de muziek wegzakt tijdens een geluid: [seconden, diepte]
         const SFX_DUCK = {
             playPackTear: [1.2, 0.5], playChampFanfare: [2.4, 0.35], playRecord: [1.5, 0.45], playStar: [0.9, 0.55],
-            playCardReveal: (a) => ((a[0] || 0) >= 2 ? [1.5, 0.45] : null), playFirework: [0.6, 0.65], playBossAppear: [3.0, 0.45], playSpicyAppear: [0.6, 0.7]
+            playCardReveal: (a) => ((a[0] || 0) >= 2 ? [1.5, 0.45] : null), playFirework: [0.6, 0.65], playBossAppear: [3.0, 0.45], playSpicyAppear: [0.6, 0.7],
+            playJingle: [2.6, 0.6]
         };
 
         /**
@@ -7903,6 +7904,63 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             P.hasRecord = !!o.record;
             P.tEnd = Math.max(P.tLevelEnd, P.hasPacks ? P.tPacks + 0.6 : 0, P.newStars.length ? P.newStars[P.newStars.length - 1] + 0.5 : 0, tc + 1.6);
             return P;
+        }
+
+        // Kerstthema, sleebellen: één keer schudden aan een riem met belletjes. Elk belletje is een paar uitklinkende resonatoren
+        // (eigen toon met twee boventonen); bij het schudden raken bijna alle balletjes tegelijk hun belletje, daarna rammelen ze
+        // steeds minder na (willekeurige tikken met een afnemend tempo). Geeft de samples terug, piek 0,9.
+        function xmShake(sr, strap, rnd, dur, handP, rate, tau) {
+            const n = Math.ceil(sr * dur);
+            const out = new Float32Array(n);
+            const hits = strap.map(() => []);
+            strap.forEach((bl, b) => { if (rnd() < handP) hits[b].push([Math.floor(sr * (0.001 + rnd() * rnd() * 0.022)), 0.6 + rnd() * 0.4]); });
+            for (let t = 0.003; ;) {
+                const lam = rate * Math.exp(-t / tau);
+                if (lam < 12) break;
+                t += -Math.log(1 - rnd()) / lam;
+                if (t > dur * 0.55) break;
+                hits[Math.floor(rnd() * strap.length)].push([Math.floor(sr * t), (0.12 + rnd() * 0.45) * Math.exp(-t / (tau * 2.5))]);
+            }
+            let ns = 7;
+            hits.forEach((hs, b) => {
+                if (!hs.length) return;
+                hs.sort((x, y) => x[0] - y[0]);
+                // tikje van het balletje: een heel korte ruisstoot
+                hs.forEach(([i0, a]) => {
+                    for (let i = i0, e = a * 0.35; i < Math.min(n, i0 + 48); i++, e *= 0.9) {
+                        ns = (ns * 16807) % 2147483647;
+                        out[i] += e * (ns / 1073741823 - 1);
+                    }
+                });
+                strap[b].forEach(([f, amp, d]) => {
+                    if (f > sr * 0.45) return;
+                    const w = 2 * Math.PI * f / sr, r = Math.exp(-1 / (d * sr));
+                    const a1 = 2 * r * Math.cos(w), a2 = -r * r, k = amp * Math.sin(w);
+                    const end = Math.min(n, hs[hs.length - 1][0] + Math.ceil(d * sr * 6));
+                    // per stuk tussen twee tikken rekenen (de tik zelf is de eerste invoer van dat stuk)
+                    let y1 = 0, y2 = 0, x = 0;
+                    for (let h = 0; h < hs.length; h++) {
+                        x += hs[h][1] * k;
+                        const i1 = h + 1 < hs.length ? Math.min(end, hs[h + 1][0]) : end;
+                        for (let i = hs[h][0]; i < i1; i++) {
+                            const y = a1 * y1 + a2 * y2 + x;
+                            x = 0;
+                            out[i] += y;
+                            y2 = y1;
+                            y1 = y;
+                        }
+                    }
+                });
+            });
+            // lage resten eruit (eerste orde hoogdoorlaat rond 1,5 kHz), uitfaden en op een vaste piek zetten
+            const al = 1 / (1 + 2 * Math.PI * 1500 / sr);
+            let px = 0, py = 0, pk = 1e-9;
+            for (let i = 0; i < n; i++) { const x = out[i]; py = al * (py + x - px); px = x; out[i] = py; }
+            const fo = Math.floor(sr * 0.06);
+            for (let i = 0; i < fo; i++) out[n - 1 - i] *= i / fo;
+            for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(out[i]));
+            for (let i = 0; i < n; i++) out[i] *= 0.9 / pk;
+            return out;
         }
 
         class DopamineAudio {
@@ -8193,16 +8251,109 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.tone(120, now, 0.035, 'triangle', 0.06);
             }
 
-            // Kerstthema aangezet: sleebellen schudden en drie klokjes omhoog (F-groot, de toonsoort van de menumuziek)
+            // Kerstthema aangezet: 'Jingle bells, jingle bells, jingle all the way' (traditioneel) op klokkenspel, met sleebellen.
+            // F-groot, de toonsoort van de menumuziek; loopt de muziek, dan valt elke tel op haar zestienden (met haar swing).
             playJingle() {
                 if (!this.ready()) return;
-                const now = this.ctx.currentTime + 0.02;
-                [0, 0.07, 0.13, 0.2, 0.26, 0.33, 0.4].forEach((o, i) => {
-                    this.noise(now + o, 0.09, 7800, 'highpass', 0.07 * (i % 2 ? 0.7 : 1));
-                    this.tone(5200 + (i % 3) * 1370, now + o, 0.08, 'sine', 0.012);
-                });
-                [880, 1046.5, 1396.91].forEach((f, i) => this.bell(f, now + 0.12 + i * 0.12, 0.9 - i * 0.1, 0.11, (i - 1) * 0.3));
-                this.bell(2093, now + 0.5, 1.1, 0.05);
+                this.xmPrep(true);
+                const e = this.engine;
+                let t0 = this.ctx.currentTime + 0.03, u = 0.17, sw = 0, par = 0;
+                if (e && e.playing && e.nextTime) {
+                    const sd = 60 / e.bpm / 4;
+                    const k = Math.max(0, Math.ceil((t0 - e.nextTime) / sd - 1e-6));
+                    t0 = e.nextTime + k * sd;
+                    if (sd >= 0.14) {
+                        u = sd;
+                        sw = (e.track.swing || 0) * sd;
+                        par = (e.step + k) % 2;
+                    } else u = 2 * sd;
+                }
+                const at = (b) => t0 + b * u + (Number.isInteger(b) && (b + par) % 2 === 1 ? sw : 0);
+                const A = 880, C = 1046.5, F = 698.46, G = 783.99;
+                [[0, A, 1], [1, A, 0.8], [2, A, 0.9], [4, A, 1], [5, A, 0.8], [6, A, 0.9], [8, A, 1], [9, C, 0.85], [10, F, 0.9], [11.5, G, 0.75], [12, A, 1]]
+                    .forEach((n, i) => this.glock(n[1], at(n[0]), 0.17 * n[2], i === 10 ? 2.4 : 1.2, ((i % 3) - 1) * 0.15));
+                for (let b = 0; b <= 12; b++) this.sleighHit(at(b), b % 2 === 0, b === 12 ? 0.32 : (b % 2 ? 0.14 : 0.22), b % 2 ? 0.3 : -0.3);
+            }
+
+            // Klokkenspel: grondtoon die lang naklinkt, de boventonen van een metalen staafje (2,76× en 5,4×) en een hamertikje
+            glock(f, t, vol, ring = 1.2, pan = 0) {
+                this.tone(f, t, ring, 'sine', vol, null, { attack: 0.002, pan });
+                this.tone(f * 2.76, t, 0.26, 'sine', vol * 0.4, null, { attack: 0.002, pan });
+                this.tone(f * 5.4, t, 0.09, 'sine', vol * 0.16, null, { attack: 0.002, pan });
+                this.noise(t, 0.014, Math.min(9000, f * 4), 'bandpass', vol * 0.45);
+            }
+
+            // Sleebellen vooraf berekenen (xmShake): drie keer stevig schudden en drie keer kort, één geluid per keer als de telefoon
+            // even niets te doen heeft, zodat het nooit hapert. now (de jingle na een tik op de schakelaar): van elk soort één meteen.
+            xmPrep(now) {
+                const c = this.ctx;
+                if (!c) return;
+                let s = this._slb;
+                if (!s || s.sr !== c.sampleRate) {
+                    let seed = 1220;
+                    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+                    // De riem: veertien belletjes tussen 2,8 en 7 kHz, de boventonen sterven sneller uit dan de grondtoon
+                    const strap = [];
+                    for (let b = 0; b < 14; b++) {
+                        const f = 2800 * Math.pow(2, (b + rnd() * 0.9) / 14 * 1.32);
+                        const d = 0.07 + rnd() * 0.07;
+                        strap.push([[f, 1, d], [f * (1.48 + rnd() * 0.1), 0.5, d * 0.6], [f * (2.12 + rnd() * 0.16), 0.28, d * 0.38]]);
+                    }
+                    s = this._slb = { sr: c.sampleRate, rnd, strap, full: [], short: [], busy: false };
+                }
+                // om en om stevig en kort, zodat er snel van allebei één klaar is
+                const one = () => {
+                    if (s.full.length >= 3 && s.short.length >= 3) return false;
+                    const full = s.full.length <= s.short.length;
+                    const d = full ? xmShake(s.sr, s.strap, s.rnd, 0.6, 0.85, 650, 0.045) : xmShake(s.sr, s.strap, s.rnd, 0.34, 0.45, 320, 0.022);
+                    const buf = c.createBuffer(1, d.length, s.sr);
+                    buf.getChannelData(0).set(d);
+                    (full ? s.full : s.short).push(buf);
+                    return s.full.length + s.short.length < 6;
+                };
+                if (now) while (!s.full.length || !s.short.length) one();
+                if (s.busy) return;
+                const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 400 }) : (f) => setTimeout(f, 40);
+                // daarna (als het thema aan staat) ook de galm van de klokjes klaarzetten; het opzetten van een galm kost even rekenwerk
+                const verb = () => { if (this.xmas && this.engine && !this.engine.xmV) idle(() => { if (this.engine) this.engine.xmVerbInit(); }); };
+                if (s.full.length + s.short.length >= 6) { verb(); return; }
+                s.busy = true;
+                const go = () => {
+                    if (this._slb === s && one()) { idle(go); return; }
+                    s.busy = false;
+                    verb();
+                };
+                idle(go);
+            }
+
+            // Eén schudgeluid (stevig of kort); null zolang ze nog berekend worden
+            xmBuf(full) {
+                const s = this._slb;
+                const l = s && this.ctx && s.sr === this.ctx.sampleRate ? (full ? s.full : s.short) : null;
+                if (!l || !l.length) { this.xmPrep(); return null; }
+                return l[Math.floor(Math.random() * l.length)];
+            }
+
+            sleighHit(t, full, vol, pan = 0) {
+                const buf = this.xmBuf(full);
+                if (!buf || !this.master) return;
+                try {
+                    const src = this.ctx.createBufferSource();
+                    src.buffer = buf;
+                    const g = this.ctx.createGain();
+                    g.gain.value = vol * this._lv;
+                    src.connect(g);
+                    let out = g;
+                    if (pan && this.ctx.createStereoPanner) {
+                        const p = this.ctx.createStereoPanner();
+                        p.pan.value = pan;
+                        g.connect(p);
+                        out = p;
+                    }
+                    out.connect(this.sfxBus);
+                    src.start(t);
+                    this.trackNode(src);
+                } catch (e) {}
             }
 
             playTick() {
@@ -10855,6 +11006,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
          * ============================================================================
          */
         const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+        // Toon met dezelfde naam (toonklasse) als m, verplaatst naar het octaaf lo .. lo + 11
+        const xmPlace = (m, lo) => lo + (((m - lo) % 12) + 12) % 12;
         const N = null;
         // Muziek wordt per laag harder, maar blijft onder de effecten (SFX) zodat beloningen altijd te horen zijn
         const LEVEL_GAIN = [0.2, 0.27, 0.33, 0.38];
@@ -11964,84 +12117,183 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             // --- kerstthema ---
-            // Sleebellen op de tellen (2 en 4 net iets harder), vanaf niveau 1 ook kort tussen de tellen; trage nummers alleen op 1 en 3.
-            // Klokjes spelen de bovenste toon van het akkoord dat nu klinkt (dus altijd in de toonsoort), op de eerste tel van de maat,
-            // en aan het eind van maat 4 en 8 een loopje van drie akkoordtonen naar beneden.
+            // Sleebellen op elke tel (2 en 4 harder), vanaf niveau 1 ook kort op de achtsten ertussen; trage nummers alleen op de tellen.
+            // Een buisklok op de grondtoon als het nummer weer bij maat 1 begint (niet bij nummers met een eigen klokslag).
+            // Klokkenspel: om de ronde (8 maten) speelt het in maat 5 t/m 8 het begin van 'Jingle Bells' (traditioneel) op tonen uit
+            // de akkoorden van dit nummer, dus altijd in de toonsoort. De andere ronde alleen de bovenste akkoordtoon op tel 1 en
+            // in maat 4 en 8 een loopje van drie akkoordtonen naar beneden.
             xmasBells(step, t) {
                 const T = this.track, lvl = this.intensity;
                 const bar = Math.floor(step / 16) % 8, s = step % 16, ch = T.prog[bar];
                 const slow = this.bpm < 70;
-                if (s % 4 === 0 && (!slow || s % 8 === 0)) this.sleigh(t, (s === 4 || s === 12) ? 1 : 0.8, true);
-                else if (s % 4 === 2 && lvl >= 1 && !slow) this.sleigh(t, 0.5, false);
+                if (bar === 0 && s === 0) this.xmLoop = (this.xmLoop || 0) + 1;
+                if (s % 4 === 0) this.sleigh(t, (s === 4 || s === 12) ? 1 : 0.7, true);
+                else if (s % 4 === 2 && lvl >= 1 && !slow) this.sleigh(t, 0.42, false);
+                if (bar === 0 && s === 0 && !T.toll) this.tubular(t, xmPlace(ch.r, 62));
+                if (!slow && this.xmLoop % 2 === 1 && bar >= 4) {
+                    if (bar === 4 && s === 0) this.xmMot = { T, notes: this.xmMotif(T.prog) };
+                    const m = this.xmMot;
+                    if (m && m.T === T) m.notes.forEach((n) => { if (n[0] === bar && n[1] === s) this.chime(t, n[2], n[3], n[4], 0.08); });
+                    return;
+                }
                 const notes = ch.t.slice().sort((a, b) => b - a);
                 let sh = 0;
-                while (notes[0] + sh < 79) sh += 12;
-                while (notes[0] + sh > 93) sh -= 12;
-                if (s === 0 && (lvl >= 1 || bar % 2 === 0)) this.chime(t, notes[0] + sh, 1);
-                if ((bar === 3 || bar === 7) && (s === 8 || s === 10 || s === 12)) this.chime(t, notes[(s - 8) / 2] + sh, 0.8);
+                while (notes[0] + sh < 81) sh += 12;
+                while (notes[0] + sh > 92) sh -= 12;
+                if (s === 0 && (lvl >= 1 || bar % 2 === 0)) this.chime(t, notes[0] + sh, 0.85);
+                if ((bar === 3 || bar === 7) && (s === 8 || s === 10 || s === 12)) this.chime(t, notes[(s - 8) / 2] + sh, 0.7);
             }
 
-            // Sleebellen: hoog gefilterde ruis met een paar korte pieken vlak na elkaar (schudden) en twee hoge glinstertonen zonder
-            // toonhoogte die met het nummer kan botsen. Gaat naar de drumbus, net als de hihat.
-            sleigh(t, vel = 1, full = true) {
+            // 'Jingle bells, jingle bells, jingle all the way' op de akkoorden van maat 5 t/m 8. De herhaalde toon is de terts van
+            // het akkoord in maat 5 (in maat 6 dezelfde toon als die in dat akkoord zit), daarna terts, kwint, grondtoon, de toon
+            // daarboven en tot slot de dichtstbijzijnde akkoordtoon erboven: dezelfde vorm als het lied. [maat, zestiende, toon, sterkte, naklank]
+            xmMotif(prog) {
+                const rel = (ch, m) => (((m - ch.r) % 12) + 12) % 12;
+                const parts = (ch) => {
+                    const rs = ch.t.map((m) => rel(ch, m));
+                    const pick = (want) => rs.find((x) => want.indexOf(x) !== -1);
+                    let th = pick([4, 3]);
+                    if (th === undefined) th = pick([5, 2]);
+                    if (th === undefined) th = rs[1];
+                    let fi = pick([7, 6, 8]);
+                    if (fi === undefined) fi = 7;
+                    return { th, fi };
+                };
+                const near = (pc, ref) => ref - 6 + (((pc - (ref - 6)) % 12) + 12) % 12;
+                const has = (ch, m) => ch.t.concat(ch.r).some((x) => rel(ch, x) === rel(ch, m));
+                const p4 = parts(prog[4]);
+                const e4 = xmPlace(prog[4].r + p4.th, 81);
+                const e5 = has(prog[5], e4) ? e4 : near(prog[5].r + parts(prog[5]).th, e4);
+                const p6 = parts(prog[6]);
+                const e6 = near(prog[6].r + p6.th, e5);
+                const g6 = e6 + (((p6.fi - p6.th) % 12) + 12) % 12;
+                const c6 = e6 - p6.th;
+                const d6 = c6 + 2;
+                const c7 = prog[7];
+                let rs7 = c7.t.concat(c7.r).map((m) => rel(c7, m)).filter((x) => [0, 3, 4, 5, 6, 7, 8].indexOf(x) !== -1);
+                if (!rs7.length) rs7 = c7.t.map((m) => rel(c7, m));
+                const up = rs7.map((x) => near(c7.r + x, d6 + 2)).filter((m) => m > d6).sort((a, b) => Math.abs(a - d6 - 2) - Math.abs(b - d6 - 2) || b - a);
+                const f7 = up.length ? up[0] : d6 + 2;
+                return [
+                    [4, 0, e4, 1, 1.2], [4, 4, e4, 0.8, 1.2], [4, 8, e4, 0.9, 1.8],
+                    [5, 0, e5, 1, 1.2], [5, 4, e5, 0.8, 1.2], [5, 8, e5, 0.9, 1.8],
+                    [6, 0, e6, 1, 1.2], [6, 4, g6, 0.9, 1.2], [6, 8, c6, 0.9, 1.5], [6, 14, d6, 0.75, 1],
+                    [7, 0, f7, 1, 2.4]
+                ];
+            }
+
+            // Sleebellen: vooraf berekende schudgeluiden (DopamineAudio.xmPrep), om en om iets links en rechts. Naar de drumbus.
+            sleigh(t, vel, full) {
+                const buf = this.audio.xmBuf(full);
+                if (!buf) return;
                 const c = this.ctx;
-                const dur = full ? 0.16 : 0.07;
-                const n = this.noiseSrc(t, dur + 0.05);
-                const hp = c.createBiquadFilter();
-                hp.type = 'highpass';
-                hp.frequency.value = 5200;
-                const pk = c.createBiquadFilter();
-                pk.type = 'peaking';
-                pk.frequency.value = 8200;
-                pk.Q.value = 1.2;
-                pk.gain.value = 9;
+                const src = this.reg(c.createBufferSource());
+                src.buffer = buf;
+                src.playbackRate.value = 0.98 + Math.random() * 0.04;
                 const g = c.createGain();
-                const hits = full ? [0, 0.018, 0.041, 0.07, 0.105] : [0, 0.022];
-                const top = 0.1 * vel;
-                g.gain.setValueAtTime(0.0001, t);
-                hits.forEach((o, i) => {
-                    const a = top * (i === 0 ? 1 : 0.75 - i * 0.08);
-                    g.gain.linearRampToValueAtTime(a, t + o + 0.002);
-                    g.gain.exponentialRampToValueAtTime(a * 0.25, t + o + 0.016);
-                });
-                g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.04);
-                n.connect(hp);
-                hp.connect(pk);
-                pk.connect(g);
-                g.connect(this.drumBus);
-                [5280, 7930].forEach((f, i) => {
-                    const o = this.osc('sine', f * (1 + (Math.random() - 0.5) * 0.02), t, dur + 0.06);
-                    const og = c.createGain();
-                    og.gain.setValueAtTime(0.0001, t);
-                    og.gain.linearRampToValueAtTime(0.012 * vel * (i ? 0.7 : 1), t + 0.003);
-                    og.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.05);
-                    o.connect(og);
-                    og.connect(this.drumBus);
-                });
+                g.gain.value = 0.56 * vel;
+                src.connect(g);
+                let o = g;
+                if (c.createStereoPanner) {
+                    this.xmPan = this.xmPan > 0 ? -0.22 : 0.22;
+                    const p = c.createStereoPanner();
+                    p.pan.value = this.xmPan;
+                    g.connect(p);
+                    o = p;
+                }
+                o.connect(this.drumBus);
+                src.start(t);
             }
 
-            // Klokje (glockenspiel): grondtoon met een zachte octaaf en kort de typische klokboventonen; een beetje echo en galm
-            chime(t, midi, vel = 1) {
+            // Klokkenspel (metalen staafjes): grondtoon die lang naklinkt, de boventonen van een staafje (2,76×, 5,4× en 8,9×) die
+            // snel wegsterven en een kort hamertikje. Een beetje echo (dl) en een eigen kleine galm, zodat het fonkelt.
+            chime(t, midi, vel = 1, ring = 1.4, dl = 0.22) {
                 const c = this.ctx;
                 const f = mtof(midi);
                 const g = c.createGain();
-                g.gain.setValueAtTime(0.0001, t);
-                g.gain.linearRampToValueAtTime(0.14 * vel, t + 0.003);
-                g.gain.exponentialRampToValueAtTime(0.0001, t + 1.8);
-                [[1, 1, 1.8], [2, 0.28, 0.9], [2.76, 0.22, 0.35], [5.4, 0.08, 0.15]].forEach((pt) => {
+                g.gain.value = 0.26 * vel;
+                [[1, 1, ring], [2.76, 0.42, 0.28], [5.4, 0.2, 0.1], [8.93, 0.08, 0.05]].forEach((pt) => {
+                    if (f * pt[0] > 15000) return;
                     const o = this.osc('sine', f * pt[0], t, pt[2]);
                     const pg = c.createGain();
-                    pg.gain.setValueAtTime(pt[1], t);
-                    pg.gain.exponentialRampToValueAtTime(0.001, t + pt[2]);
+                    pg.gain.setValueAtTime(0.0001, t);
+                    pg.gain.linearRampToValueAtTime(pt[1], t + 0.0015);
+                    pg.gain.exponentialRampToValueAtTime(0.0003, t + pt[2]);
                     o.connect(pg);
                     pg.connect(g);
                 });
+                const n = this.noiseSrc(t, 0.015);
+                const bp = c.createBiquadFilter();
+                bp.type = 'bandpass';
+                bp.frequency.value = Math.min(9000, f * 4);
+                bp.Q.value = 1.5;
+                const ng = c.createGain();
+                ng.gain.setValueAtTime(0.25, t);
+                ng.gain.exponentialRampToValueAtTime(0.001, t + 0.012);
+                n.connect(bp);
+                bp.connect(ng);
+                ng.connect(g);
                 g.connect(this.out);
                 const send = c.createGain();
-                send.gain.value = 0.35;
+                send.gain.value = dl;
                 g.connect(send);
                 send.connect(this.delaySend);
-                this.verbTap(g, 0.8);
+                this.xmVerb(g, 0.5);
+            }
+
+            // Buisklok, zoals in kerstliedjes: de boventonen van een metalen buis. De toon die je hoort (midi) zit er zelf niet in;
+            // die maakt het oor uit de boventonen op 2×, 3× en 4,17×. De zachte 1,21× geeft het typische klokkengeluid.
+            tubular(t, midi, vel = 1) {
+                const c = this.ctx;
+                const f = mtof(midi);
+                const g = c.createGain();
+                g.gain.value = 0.15 * vel;
+                [[1.21, 0.2, 2.2], [2, 1, 4], [2.99, 0.7, 3], [4.17, 0.45, 2], [5.56, 0.22, 1.1], [7.14, 0.1, 0.6]].forEach((pt) => {
+                    const o = this.osc('sine', f * pt[0], t, pt[2]);
+                    const pg = c.createGain();
+                    pg.gain.setValueAtTime(0.0001, t);
+                    pg.gain.linearRampToValueAtTime(pt[1], t + 0.003);
+                    pg.gain.exponentialRampToValueAtTime(0.0003, t + pt[2]);
+                    o.connect(pg);
+                    pg.connect(g);
+                });
+                const n = this.noiseSrc(t, 0.03);
+                const bp = c.createBiquadFilter();
+                bp.type = 'bandpass';
+                bp.frequency.value = 2500;
+                bp.Q.value = 1.2;
+                const ng = c.createGain();
+                ng.gain.setValueAtTime(0.3, t);
+                ng.gain.exponentialRampToValueAtTime(0.001, t + 0.025);
+                n.connect(bp);
+                bp.connect(ng);
+                ng.connect(g);
+                g.connect(this.out);
+                this.xmVerb(g, 0.9);
+            }
+
+            // Kleine heldere galm voor de klokjes (dezelfde impulsrespons als de effectengalm). Wordt normaal in een rustig moment
+            // gemaakt (DopamineAudio.xmPrep), anders bij de eerste klok.
+            xmVerbInit() {
+                const ir = this.audio.conv && this.audio.conv.buffer;
+                if (this.xmV || !ir) return;
+                const c = this.ctx;
+                const cv = c.createConvolver();
+                cv.buffer = ir;
+                this.xmV = c.createGain();
+                this.xmV.gain.value = 0.5;
+                this.xmV.connect(cv);
+                cv.connect(this.out);
+            }
+
+            xmVerb(node, amt) {
+                const c = this.ctx;
+                this.xmVerbInit();
+                if (!this.xmV) return;
+                const sg = c.createGain();
+                sg.gain.value = amt;
+                node.connect(sg);
+                sg.connect(this.xmV);
             }
         }
 
@@ -13216,6 +13468,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const meta = document.querySelector('meta[name="theme-color"]');
                 if (meta) { if (xm.tc === null) xm.tc = meta.getAttribute('content'); meta.setAttribute('content', on ? '#06301c' : xm.tc); }
                 if (on) {
+                    if (audio.ctx) audio.xmPrep();
                     if (!xm.deco) xm.deco = xmBuild();
                     let lv = 0;
                     try { lv = Number(sessionStorage.getItem('tafels_xm_snow')) || 0; } catch (e) {}
@@ -13338,6 +13591,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.body.classList.toggle('bonus-live', name === 'bonus');
                 document.body.dataset.scr = name;   // kerstthema: geen sneeuw vóór de sommen tijdens een ronde
                 if (xm.on) setTimeout(xmSyncLights, 1200);
+                // in de instellingen de sleebellen alvast (in rustige momenten) berekenen, dan hoeft dat niet bij de tik op de schakelaar
+                if (name === 'settings' && audio.ctx) audio.xmPrep();
                 document.body.classList.toggle('ev-night', name === 'evening');
                 sbSync(name);
                 if (name === 'start') { renderMastery(); bnRenderBanner(); setTimeout(() => { bnMaybeAnnounce(); evMaybeAnnounce(); shMaybeAnnounce(); }, 700); }
@@ -19322,7 +19577,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '83.0';
+            const APP_VERSION = '83.1';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
