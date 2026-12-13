@@ -5,18 +5,19 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 ## 2026-12-13
 
 - **v77**
-  - The tricky sum and boss sentence in the heatmap cell details uses the regular detail text style instead of bold coloured text.
+  - The spicy sum and boss sentence in the heatmap cell details uses the regular detail text style instead of bold coloured text.
   - The clear statistics button shows the hold instruction while it is being held and its normal label otherwise.
+  - English wording: tricky sums are now called spicy sums.
 - **v76**
   - The button that clears the statistics in the heatmap now has to be held down before the confirmation appears, like the prestige button. A red fill grows with transform while holding, with a soft tick and vibration per second; letting go early resets it and briefly shows a hint on the button. A quick or accidental tap no longer opens the confirmation, which is still required afterwards.
-  - The heatmap cell details explain tricky sums and bosses in a short friendly sentence on the third line, which was usually empty, instead of a label in the title line.
+  - The heatmap cell details explain spicy sums and bosses in a short friendly sentence on the third line, which was usually empty, instead of a label in the title line.
 - **v75**
   - One level pill everywhere: the round's top bar, the player selection cards and the round summary now use the same pill as the tables screen, including the prestige decoration.
   - In the round's top bar the decorations are drawn smaller so they fit the bar's height.
 - **v74**
-  - Tricky sums and bosses are now recognisable while the sum is on screen: the question card takes on a matching look (a warm card for tricky sums, a dark dragon card for bosses) with a label on its top edge that shows the XP multiplier. The label uses the same classification as the XP awarded for the answer. The themed card takes precedence over the streak colours; calm mode shows the label without its pop-in.
+  - Spicy sums and bosses are now recognisable while the sum is on screen: the question card takes on a matching look (a warm card for spicy sums, a dark dragon card for bosses) with a label on its top edge that shows the XP multiplier. The label uses the same classification as the XP awarded for the answer. The themed card takes precedence over the streak colours; calm mode shows the label without its pop-in.
   - A short low sound effect plays when a boss appears: a drum hit, a growl and two bells a semitone apart, levelled with the other effects.
-  - The heatmap marks bosses with a gold ring and a small icon inside the cell corner; tricky sums and bosses are named with their multiplier in the cell details.
+  - The heatmap marks bosses with a gold ring and a small icon inside the cell corner; spicy sums and bosses are named with their multiplier in the cell details.
   - Backup export now contains only the current profile: its own storage keys plus its entry from the profile list, in a new file format version. Restoring such a file replaces only the matching profile on the device (same id, otherwise same name) or adds it as a new profile; other profiles and device settings are left untouched. Older backups with all profiles can still be restored as before.
   - The explanatory text on the backup card is removed; the confirmation shown when restoring explains what will happen.
 - **v73**
