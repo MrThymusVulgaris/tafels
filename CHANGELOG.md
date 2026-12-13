@@ -2,6 +2,13 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-13
+
+- **v73**
+  - A running bonus round is stored in local storage while it is played (on every answer, every second, on pause and when the page is hidden). After a crash or a closed app the start screen offers to resume it with the same score and remaining time, paused until the player continues; the bonus music then starts at the matching point.
+  - The rotating rays behind the bonus round are drawn once per phase on a small canvas that the compositor only scales up, instead of three full-resolution conic-gradient layers. This cuts the graphics memory of the bonus round, which may help when the phone changes its refresh rate mid-round. The rays are redrawn when the canvas context is restored.
+  - The bonus pause window now shows again: the pause rule froze its entry animation on the first, invisible frame, so returning to the app mid-round only showed a darkened screen.
+
 ## 2026-12-12
 
 - **v70**
