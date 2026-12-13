@@ -4427,7 +4427,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.help": "Uitleg sterren",
         "st.ok": "Oké!",
         "bk.title": "💾 Back-up",
-        "bk.intro": "Bewaar alle profielen en hun voortgang in een bestand. Zo kun je verder spelen op een andere telefoon, of in de app uit de Play Store als je eerst in Chrome speelde.",
+        "bk.intro": "Bewaar de voortgang van {name} in een bestand. Zo kan {name} verder spelen op een andere telefoon, of in de app uit de Play Store na Chrome. De andere profielen op dat toestel blijven staan.",
+        "bk.introNone": "Kies eerst een profiel om de voortgang daarvan in een bestand te bewaren.",
+        "bk.askOne": "Back-up van {name} van {date} terugzetten? De voortgang van {here} op dit toestel wordt vervangen. De andere profielen blijven staan. Dit kun je niet ongedaan maken.",
+        "bk.askAdd": "{name} uit de back-up van {date} toevoegen aan dit toestel? De andere profielen blijven staan.",
+        "bk.max": "Er staan al {n} profielen op dit toestel. Verwijder eerst een profiel en probeer het opnieuw.",
         "bk.save": "💾 Bewaren",
         "bk.share": "📤 Delen",
         "bk.load": "📂 Terugzetten",
@@ -4853,7 +4857,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.help": "About stars",
         "st.ok": "OK!",
         "bk.title": "💾 Backup",
-        "bk.intro": "Save all profiles and their progress to a file. That way you can keep playing on another phone, or in the Play Store app if you played in Chrome first.",
+        "bk.intro": "Save {name}'s progress to a file. That way {name} can keep playing on another phone, or in the Play Store app after Chrome. Other profiles on that device stay as they are.",
+        "bk.introNone": "Choose a profile first to save its progress to a file.",
+        "bk.askOne": "Restore {name}'s backup from {date}? The progress of {here} on this device will be replaced. Other profiles stay as they are. This can't be undone.",
+        "bk.askAdd": "Add {name} from the backup of {date} to this device? Other profiles stay as they are.",
+        "bk.max": "There are already {n} profiles on this device. Delete a profile first and try again.",
         "bk.save": "💾 Save",
         "bk.share": "📤 Share",
         "bk.load": "📂 Restore",
@@ -5611,7 +5619,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.help": "Erklärung Sterne",
         "st.ok": "Okay!",
         "bk.title": "💾 Sicherung",
-        "bk.intro": "Speichere alle Profile und ihren Fortschritt in einer Datei. So kannst du auf einem anderen Handy weiterspielen, oder in der App aus dem Play Store, wenn du vorher in Chrome gespielt hast.",
+        "bk.intro": "Speichere den Fortschritt von {name} in einer Datei. So kann {name} auf einem anderen Handy weiterspielen, oder in der App aus dem Play Store nach Chrome. Andere Profile auf dem Gerät bleiben erhalten.",
+        "bk.introNone": "Wähle zuerst ein Profil, um seinen Fortschritt in einer Datei zu speichern.",
+        "bk.askOne": "Sicherung von {name} vom {date} zurückholen? Der Fortschritt von {here} auf diesem Gerät wird ersetzt. Andere Profile bleiben erhalten. Das kann man nicht rückgängig machen.",
+        "bk.askAdd": "{name} aus der Sicherung vom {date} zu diesem Gerät hinzufügen? Andere Profile bleiben erhalten.",
+        "bk.max": "Auf diesem Gerät sind schon {n} Profile. Lösche zuerst ein Profil und versuche es noch einmal.",
         "bk.save": "💾 Speichern",
         "bk.share": "📤 Teilen",
         "bk.load": "📂 Laden",
@@ -12783,6 +12795,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             const musicKeyFor = (name) => (name === 'evening' ? 'evening' : name === 'market' ? 'market' : (['profiles', 'profile', 'settings', 'start', 'summary', 'boost'].includes(name) ? 'menu' : (name === 'champ' ? 'booster' : null)));
 
+            let bkOnShow = () => {};   // back-upkaart: tekst met de naam van het huidige profiel bijwerken (gezet in het BACK-UP-blok)
             function showScreen(name) {
                 const prevScreen = currentScreen;
                 currentScreen = name;
@@ -12798,7 +12811,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (name === 'profile') renderProfilePage();
                 // Menumuziek loopt door over profielen, instellingen, tafelkeuze en statistieken; de puntenwinkel heeft een eigen nummer
                 audio.setScreenMusic(musicKeyFor(name));
-                if (name === 'settings') syncSettingsUI();
+                if (name === 'settings') { syncSettingsUI(); bkOnShow(); }
                 if (name === 'boost') bxMarkBtnSeen();
                 if (name === 'start' || name === 'boost') { bxRefreshBadge(); if (name === 'boost') bxRenderScreen(); setTimeout(() => { if (!(name === 'start' && champAutoCheck())) bxMaybeIntro(); }, 400); }
                 if (name === 'champ') champPlay(); else champStop();
@@ -18733,7 +18746,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '74.1';
+            const APP_VERSION = '74.2';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
@@ -18904,10 +18917,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ================================================================
             // BACK-UP (v64): alle profielen en hun voortgang naar een bestand, en terug.
             // Bestand = tekst met JSON { app, v, ver, at, data: { tafels_*: string } }.
+            // v74: de export bevat alleen het huidige profiel (v: 2, met profile = de regel uit de profielenlijst en
+            // data = alleen tafels_<id>_*). Terugzetten vervangt alleen dat profiel (zelfde id, anders zelfde naam)
+            // of voegt het toe; de andere profielen en de toestelinstellingen blijven staan. v1-bestanden (alle profielen) werken nog.
             // .txt omdat Android dat overal kan delen en openen. De taalkeuze blijft van dit toestel.
             // ================================================================
             {
-                const BK_APP = 'tafels-oefenen', BK_V = 1, BK_KEEP = 'tafels_lang_v1';
+                const BK_APP = 'tafels-oefenen', BK_V = 2, BK_KEEP = 'tafels_lang_v1';
                 const bkEl = (id) => document.getElementById(id);
                 const bkKeys = () => {
                     const out = [];
@@ -18928,9 +18944,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     m.textContent = txt || '';
                     m.className = 'st-sub bk-msg' + (txt ? ' ' + (kind || 'ok') : ' hidden');
                 }
+                // Het huidige profiel: wie nu speelt, anders wie het laatst speelde
+                const bkCur = () => {
+                    const l = profilesData.list;
+                    return l.find((p) => p.id === state.profileId) || l.find((p) => p.id === profilesData.last) || (l.length === 1 ? l[0] : null);
+                };
+                const bkPrefix = (id) => `tafels_${id}_`;
+                const bkSame = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
                 function bkSync() {
+                    const cur = bkCur();
                     bkEl('bk-h').textContent = _t('bk.title');
-                    bkEl('bk-intro').textContent = _t('bk.intro');
+                    bkEl('bk-intro').textContent = cur ? _t('bk.intro', { name: cur.name }) : _t('bk.introNone');
                     bkEl('bk-save').textContent = _t('bk.save');
                     bkEl('bk-share').textContent = _t('bk.share');
                     bkEl('bk-load').textContent = _t('bk.load');
@@ -18939,21 +18963,36 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     bkEl('bk-confirm').classList.toggle('hidden', !bkPending);
                 }
                 function bkBuild() {
-                    const keys = bkKeys();
+                    const cur = bkCur();
+                    if (!cur) return null;
+                    const pre = bkPrefix(cur.id);
                     const data = {};
-                    keys.forEach((k) => { const v = safeStorage.get(k); if (v != null) data[k] = v; });
-                    if (!bkNames(data.tafels_profiles_v1 || '').length) return null;
+                    bkKeys().forEach((k) => { if (k.indexOf(pre) === 0) { const v = safeStorage.get(k); if (v != null) data[k] = v; } });
                     const now = new Date();
                     const pad = (x) => String(x).padStart(2, '0');
                     const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-                    const text = JSON.stringify({ app: BK_APP, v: BK_V, ver: APP_VERSION, at: now.toISOString(), data });
-                    return { text, name: `tafels-backup-${stamp}.txt` };
+                    const text = JSON.stringify({ app: BK_APP, v: BK_V, ver: APP_VERSION, at: now.toISOString(), profile: cur, data });
+                    const fn = String(cur.name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase();
+                    return { text, name: `tafels-backup-${fn ? fn + '-' : ''}${stamp}.txt` };
                 }
                 function bkParse(text) {
                     let o;
                     try { o = JSON.parse(text); } catch (e) { return null; }
                     if (!o || o.app !== BK_APP || typeof o.v !== 'number' || o.v > BK_V || !o.data || typeof o.data !== 'object' || Array.isArray(o.data)) return null;
+                    const at = new Date(o.at);
                     const data = {};
+                    if (o.v >= 2) {
+                        // Eén profiel: alleen sleutels van dat profiel
+                        const p = o.profile;
+                        if (!p || typeof p !== 'object' || typeof p.id !== 'string' || !/^[A-Za-z0-9]{1,40}$/.test(p.id) || typeof p.name !== 'string' || !p.name.trim()) return null;
+                        const pre = bkPrefix(p.id);
+                        for (const k of Object.keys(o.data)) {
+                            const v = o.data[k];
+                            if (k.indexOf(pre) !== 0 || typeof v !== 'string') return null;
+                            data[k] = v;
+                        }
+                        return { one: true, profile: p, data, names: [p.name], at: isNaN(at) ? null : at };
+                    }
                     for (const k of Object.keys(o.data)) {
                         const v = o.data[k];
                         if (k.indexOf('tafels_') !== 0 || k === BK_KEEP || typeof v !== 'string') return null;
@@ -18961,7 +19000,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     }
                     const names = bkNames(data.tafels_profiles_v1 || '');
                     if (!names.length) return null;
-                    const at = new Date(o.at);
                     return { data, names, at: isNaN(at) ? null : at };
                 }
                 function bkRestore(data) {
@@ -18974,6 +19012,37 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     } catch (e) {
                         try {
                             bkKeys().forEach((k) => localStorage.removeItem(k));
+                            Object.keys(old).forEach((k) => { if (old[k] != null) localStorage.setItem(k, old[k]); });
+                        } catch (e2) {}
+                        return false;
+                    }
+                    try { sessionStorage.setItem('tafels_nosplash', '1'); sessionStorage.setItem('tafels_resume', 'settings'); sessionStorage.setItem('tafels_bkdone', '1'); } catch (e) {}
+                    location.reload();
+                    return true;
+                }
+                // Eén profiel terugzetten: vervangt het profiel met dezelfde id (anders dezelfde naam) of voegt het toe.
+                // Lukt het schrijven niet (vol), dan komt de oude stand van dat profiel en de profielenlijst terug.
+                function bkTarget(p) {
+                    const l = profilesData.list;
+                    return l.find((x) => x.id === p.id) || l.find((x) => bkSame(x.name, p.name)) || null;
+                }
+                function bkRestoreOne(b) {
+                    const p = b.profile, tgt = bkTarget(p);
+                    const touched = bkKeys().filter((k) => k === 'tafels_profiles_v1' || k.indexOf(bkPrefix(p.id)) === 0 || (tgt && k.indexOf(bkPrefix(tgt.id)) === 0));
+                    const old = {};
+                    touched.forEach((k) => { old[k] = safeStorage.get(k); });
+                    const entry = Object.assign({}, p);
+                    const list = profilesData.list.slice();
+                    const i = tgt ? list.indexOf(tgt) : -1;
+                    if (i >= 0) list[i] = entry; else list.push(entry);
+                    const prof = Object.assign({}, profilesData, { list, last: p.id });
+                    try {
+                        touched.forEach((k) => { if (k !== 'tafels_profiles_v1') localStorage.removeItem(k); });
+                        Object.keys(b.data).forEach((k) => localStorage.setItem(k, b.data[k]));
+                        localStorage.setItem('tafels_profiles_v1', JSON.stringify(prof));
+                    } catch (e) {
+                        try {
+                            Object.keys(b.data).forEach((k) => localStorage.removeItem(k));
                             Object.keys(old).forEach((k) => { if (old[k] != null) localStorage.setItem(k, old[k]); });
                         } catch (e2) {}
                         return false;
@@ -19025,9 +19094,21 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     rd.onload = () => {
                         const b = bkParse(String(rd.result || ''));
                         if (!b) { bkMsg(_t('bk.bad'), 'err'); return; }
+                        const date = b.at ? b.at.toLocaleDateString(I18N.locale, { day: 'numeric', month: 'long', year: 'numeric' }) : '?';
+                        if (b.one) {
+                            const tgt = bkTarget(b.profile);
+                            if (!tgt && profilesData.list.length >= MAX_PROFILES) { bkMsg(_t('bk.max', { n: MAX_PROFILES }), 'err'); return; }
+                            bkPending = b;
+                            bkEl('bk-confirm-txt').textContent = tgt
+                                ? _t('bk.askOne', { name: b.profile.name, date, here: tgt.name })
+                                : _t('bk.askAdd', { name: b.profile.name, date });
+                            bkMsg('');
+                            bkSync();
+                            bkEl('bk-confirm').scrollIntoView({ block: 'nearest' });
+                            return;
+                        }
                         bkPending = b;
                         const here = bkNames(safeStorage.get('tafels_profiles_v1') || '');
-                        const date = b.at ? b.at.toLocaleDateString(I18N.locale, { day: 'numeric', month: 'long', year: 'numeric' }) : '?';
                         bkEl('bk-confirm-txt').textContent = here.length
                             ? _t('bk.ask', { date, names: bkList(b.names), here: bkList(here) })
                             : _t('bk.askEmpty', { date, names: bkList(b.names) });
@@ -19041,9 +19122,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 bkEl('bk-yes').addEventListener('click', () => {
                     const b = bkPending;
                     bkPending = null; bkSync();
-                    if (!b || !bkRestore(b.data)) bkMsg(_t('bk.full'), 'err');
+                    if (!b || !(b.one ? bkRestoreOne(b) : bkRestore(b.data))) bkMsg(_t('bk.full'), 'err');
                 });
                 bkSync();
+                bkOnShow = () => bkSync();
                 try {
                     if (sessionStorage.getItem('tafels_bkdone')) {
                         sessionStorage.removeItem('tafels_bkdone');
