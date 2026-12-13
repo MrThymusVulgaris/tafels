@@ -2784,7 +2784,7 @@
         .pp-lvlrow { display: flex; align-items: center; gap: 10px; }
         /* ---- PRESTIGE: badge om "LVL" die per prestigeniveau rijker wordt (1 t/m 5) ----
            Nachtblauwe pil met gouden letters; ringen in box-shadow, sieraden (ster, lint, lauwertakjes, kroon) als SVG op ::before.
-           Glans (.pr-sh) en fonkels (.pr-tw) bewegen alleen met transform/opacity; rustige modus staat stil. */
+           Randglans (.pr-rg) en pilglans (.pr-sh) bewegen alleen met transform; rustige modus staat stil. */
         .hp-lvl[data-pr] {
             position: relative; isolation: isolate;
             background: linear-gradient(135deg, #312e81, #1e1b4b 60%, #0f0a2e); color: #fde68a;
@@ -2792,21 +2792,15 @@
             box-shadow: 0 0 0 1.5px #fbbf24, 0 0 0 2.5px #78350f, 0 2px 6px rgba(251, 191, 36, 0.35);
         }
         .hp-lvl[data-pr]::before { content: ''; position: absolute; pointer-events: none; z-index: -1; background-repeat: no-repeat; }
-        .hp-lvl[data-pr="1"]::before {
-            inset: -7px -7px auto auto; width: 12px; height: 12px; z-index: 1;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .3l1.3 3.2 3.4.2-2.6 2.2.8 3.4L5 7.5 2.1 9.3l.8-3.4L.3 3.7l3.4-.2z' fill='%23fde047' stroke='%2378350f' stroke-width='.7'/%3E%3C/svg%3E");
-            background-size: 100% 100%;
-        }
         .hp-lvl[data-pr="2"], .hp-lvl[data-pr="3"], .hp-lvl[data-pr="4"] {
             box-shadow: 0 0 0 1.5px #fff3b0, 0 0 0 3px #b45309, 0 0 0 4.5px #fbbf24, 0 2px 8px rgba(251, 191, 36, 0.45);
         }
-        /* lint (twee rode slipjes) onder de pil, ster rechtsboven */
+        /* lint (twee rode slipjes) midden onder de pil */
         .hp-lvl[data-pr="2"]::before {
-            inset: -8px -8px -9px 0;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .3l1.3 3.2 3.4.2-2.6 2.2.8 3.4L5 7.5 2.1 9.3l.8-3.4L.3 3.7l3.4-.2z' fill='%23fde047' stroke='%2378350f' stroke-width='.7'/%3E%3C/svg%3E"),
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 11'%3E%3Cpath d='M7 0h5L9 11 7.4 8.2 4.6 9.6z' fill='%23dc2626' stroke='%237f1d1d' stroke-width='.8'/%3E%3Cpath d='M12 0h5l2.4 9.6-2.8-1.4L15 11z' fill='%23ef4444' stroke='%237f1d1d' stroke-width='.8'/%3E%3C/svg%3E");
-            background-size: 12px 12px, 22px 10px;
-            background-position: right top, calc(50% + 4px) bottom;
+            inset: auto 0 -9px 0; height: 10px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 11'%3E%3Cpath d='M7 0h5L9 11 7.4 8.2 4.6 9.6z' fill='%23dc2626' stroke='%237f1d1d' stroke-width='.8'/%3E%3Cpath d='M12 0h5l2.4 9.6-2.8-1.4L15 11z' fill='%23ef4444' stroke='%237f1d1d' stroke-width='.8'/%3E%3C/svg%3E");
+            background-size: 22px 10px;
+            background-position: 50% bottom;
         }
         /* lauwertakjes links en rechts */
         .hp-lvl[data-pr="3"], .hp-lvl[data-pr="4"], .hp-lvl[data-pr="5"] { margin-left: 13px; margin-right: 12px; }
@@ -2830,25 +2824,33 @@
             background-size: 16px 10px, 22px 10px, 11px calc(100% - 4px), 11px calc(100% - 4px);
             background-position: 50% top, 50% bottom, left bottom, right bottom;
         }
-        /* 5: regenboogrand in plaats van goud, met fonkelende sterretjes */
+        /* 5: regenboogrand in plaats van goud (draait via .pr-rg) */
         .hp-lvl[data-pr="5"] {
             border: 2px solid transparent; padding: 1px 7px;
             background: linear-gradient(135deg, #312e81, #1e1b4b 60%, #0f0a2e) padding-box, linear-gradient(90deg, #f87171, #fbbf24, #a3e635, #22d3ee, #818cf8, #e879f9) border-box;
             box-shadow: 0 0 0 1px #fff7c2, 0 0 10px rgba(255, 255, 255, 0.45), 0 2px 8px rgba(232, 121, 249, 0.45);
         }
         /* glans: een schuin lichtbandje loopt over de pil (alleen transform, geknipt door .pr-sh) */
-        .pr-sh, .pr-tw { display: none; position: absolute; pointer-events: none; }
+        .pr-sh { display: none; position: absolute; pointer-events: none; }
+        /* randglans: een laagje zo groot als de gouden rand, gemaskeerd tot alleen de ring; een lichtstreepje schuift erover.
+           Bij 5 draait er een regenboog (conic) onder, ook alleen transform. */
+        .pr-rg {
+            position: absolute; pointer-events: none; z-index: 2; border-radius: 999px; overflow: hidden; inset: -2.5px; padding: 2.5px;
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+        }
+        .hp-lvl[data-pr="2"] .pr-rg, .hp-lvl[data-pr="3"] .pr-rg, .hp-lvl[data-pr="4"] .pr-rg { inset: -4.5px; padding: 4.5px; }
+        .hp-lvl[data-pr="5"] .pr-rg { inset: -3px; padding: 3px; }
+        .pr-rg::before { content: ''; position: absolute; z-index: 1; top: -50%; bottom: -50%; left: 0; width: 28%; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0)); transform: translateX(-150%) skewX(-20deg); will-change: transform; animation: prRing 4.2s ease-in-out infinite; }
+        @keyframes prRing { 0%, 45% { transform: translateX(-150%) skewX(-20deg); } 100% { transform: translateX(460%) skewX(-20deg); } }
+        .hp-lvl[data-pr="5"] .pr-rg::after { content: ''; position: absolute; z-index: 0; left: 50%; top: 50%; width: 180px; height: 180px; margin: -90px 0 0 -90px; background: conic-gradient(#f87171, #fbbf24, #a3e635, #22d3ee, #818cf8, #e879f9, #f87171); will-change: transform; animation: frSpin 3s linear infinite; }
+        body.no-motion .pr-rg::before { display: none; }
+        body.no-motion .pr-rg::after { animation: none !important; }
         .hp-lvl[data-pr="4"] .pr-sh, .hp-lvl[data-pr="5"] .pr-sh { display: block; inset: 0; border-radius: inherit; overflow: hidden; z-index: 1; }
         .pr-sh::before { content: ''; position: absolute; top: -2px; bottom: -2px; left: 0; width: 40%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 247, 194, 0.75), rgba(255, 255, 255, 0)); transform: translateX(-120%); will-change: transform; animation: prShine 3.4s ease-in-out infinite; }
         @keyframes prShine { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(300%); } }
-        .hp-lvl[data-pr="5"] .pr-tw { display: block; inset: -12px -20px; z-index: 2; }
-        .pr-tw::before, .pr-tw::after { content: '✦'; position: absolute; font-size: 9px; line-height: 1; color: #fff; text-shadow: 0 0 4px #fde047, 0 0 8px #e879f9; will-change: opacity, transform; animation: prTwinkle 1.8s ease-in-out infinite; }
-        .pr-tw::before { left: 0; top: 2px; }
-        .pr-tw::after { right: 0; bottom: 0; animation-delay: -0.9s; }
-        @keyframes prTwinkle { 0%, 100% { opacity: 0.15; transform: scale(0.6); } 50% { opacity: 1; transform: scale(1.15); } }
         body.no-motion .pr-sh, body.no-motion .pr-sh::before { display: none; }
-        body.no-motion .pr-tw::before, body.no-motion .pr-tw::after { animation: none; opacity: 1; transform: none; }
-        @media (prefers-reduced-motion: reduce) { .pr-sh, .pr-sh::before { display: none !important; } .pr-tw::before, .pr-tw::after { animation: none !important; opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { .pr-sh, .pr-sh::before, .pr-rg::before { display: none !important; } .pr-rg::after { animation: none !important; } }
         /* grote badge in het profiel, het uitlegscherm en het feestje */
         .pp-lvlrow .hp-lvl[data-pr] { margin-top: 6px; }
         .hp-lvl.pr-big { display: inline-block; transform: scale(1.5); }
@@ -12315,7 +12317,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (n > 0) {
                     el.setAttribute('data-pr', String(n));
                     el.setAttribute('aria-label', `LVL ${lvl}, Prestige ${n}`);
-                    if (n >= 4) el.insertAdjacentHTML('beforeend', '<i class="pr-sh" aria-hidden="true"></i><i class="pr-tw" aria-hidden="true"></i>');
+                    el.insertAdjacentHTML('beforeend', '<i class="pr-rg" aria-hidden="true"></i>' + (n >= 4 ? '<i class="pr-sh" aria-hidden="true"></i>' : ''));
                 } else { el.removeAttribute('data-pr'); el.removeAttribute('aria-label'); }
             }
 
@@ -17692,7 +17694,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const prSheetEl = document.getElementById('pr-sheet');
             const prPartyEl = document.getElementById('pr-party');
             const prPartyWrap = document.getElementById('pr-party-wrap');
-            const prShine = (n) => (n >= 4 ? '<i class="pr-sh" aria-hidden="true"></i><i class="pr-tw" aria-hidden="true"></i>' : '');
+            const prShine = (n) => '<i class="pr-rg" aria-hidden="true"></i>' + (n >= 4 ? '<i class="pr-sh" aria-hidden="true"></i>' : '');
             const prBadgeHTML = (n, lvl, cls) => `<span class="hp-lvl ${cls || ''}" data-pr="${n}">LVL ${lvl}${prShine(n)}</span>`;
             function prCan() {
                 if (!state.profileId || prLevel() >= PR_MAX) return false;
@@ -18310,7 +18312,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '70.3';
+            const APP_VERSION = '72.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;

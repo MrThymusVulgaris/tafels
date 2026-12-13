@@ -2,6 +2,13 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-13
+
+- **v72**
+  - Prestige badges: the small star on the first two levels is gone, the ribbon sits centred under the badge, and the twinkling stars on the highest level are removed.
+  - Every prestige border gets a soft light streak that slides over the ring: a layer the size of the border, masked to the ring only, moved with transform.
+  - The rainbow border on the highest level now turns: a rotating conic gradient under the same mask. Calm mode and reduced motion show it standing still.
+
 ## 2026-12-12
 
 - **v70**
