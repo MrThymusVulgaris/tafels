@@ -3751,7 +3751,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .btn-reset-stats .rs-lbl { position: relative; z-index: 1; }
         .btn-reset-stats.on { color: #fff1f2; border-color: rgba(251, 113, 133, 0.8); }
         .btn-reset-stats.back .rs-fill { transition: transform 0.25s ease-out; }
-        .btn-reset-stats.hint { color: #fde68a; border-color: rgba(253, 230, 138, 0.7); }
         .btn-reset-stats { background: rgba(15, 12, 58, 0.6); border: 1.5px solid rgba(124, 117, 240, 0.45); color: #c7d2fe; font-weight: 800; }
         .btn-reset-stats:hover { background: rgba(244, 63, 94, 0.2); border-color: rgba(251, 113, 133, 0.7); color: #fecdd3; }
         .reset-confirm { background: rgba(244, 63, 94, 0.16); border: 1.5px solid rgba(251, 113, 133, 0.55); color: #fecdd3; }
@@ -15233,15 +15232,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function bindHoldReset(btn, onDone) {
                 const lbl = btn.querySelector('.rs-lbl'), fill = btn.querySelector('.rs-fill');
                 const base = () => _t('h.wis_statistieken');
-                let at = 0, raf = 0, beat = 0, hintT = 0;
+                let at = 0, raf = 0, beat = 0;
                 const start = (e) => {
                     if (e && e.type === 'pointerdown' && e.pointerType === 'mouse' && e.button !== 0) return;
                     if (e && e.preventDefault) e.preventDefault();
                     if (at) return;
-                    clearTimeout(hintT);
                     at = performance.now(); beat = 0;
-                    btn.classList.add('on'); btn.classList.remove('back', 'hint');
-                    lbl.textContent = base();
+                    btn.classList.add('on'); btn.classList.remove('back');
+                    lbl.textContent = _t('hm.holdHint');   // tijdens het vasthouden: wat de bedoeling is
                     buzz(15);
                     const step = (now) => {
                         if (!at) return;
@@ -15249,24 +15247,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         fill.style.transform = `scaleX(${f})`;
                         const b = Math.floor(f * 5);
                         if (b > beat && f < 1) { beat = b; audio.playTick(); buzz(12); }
-                        if (f >= 1) { at = 0; reset(false); onDone(); return; }
+                        if (f >= 1) { at = 0; reset(); onDone(); return; }
                         raf = requestAnimationFrame(step);
                     };
                     raf = requestAnimationFrame(step);
                 };
-                const reset = (hint) => {
+                const reset = () => {
                     cancelAnimationFrame(raf);
                     btn.classList.remove('on'); btn.classList.add('back');
                     fill.style.transform = 'scaleX(0)';
-                    if (hint) {
-                        // Te vroeg losgelaten: kort laten zien wat de bedoeling is
-                        btn.classList.add('hint');
-                        lbl.textContent = _t('hm.holdHint');
-                        clearTimeout(hintT);
-                        hintT = setTimeout(() => { btn.classList.remove('hint'); lbl.textContent = base(); }, 1800);
-                    }
+                    lbl.textContent = base();
                 };
-                const stop = () => { if (!at) return; at = 0; reset(true); };
+                const stop = () => { if (!at) return; at = 0; reset(); };
                 btn.addEventListener('pointerdown', start);
                 ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => btn.addEventListener(ev, stop));
                 btn.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -18804,7 +18796,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '77.0';
+            const APP_VERSION = '77.1';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;

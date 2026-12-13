@@ -6,6 +6,7 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 - **v77**
   - The tricky sum and boss sentence in the heatmap cell details uses the regular detail text style instead of bold coloured text.
+  - The clear statistics button shows the hold instruction while it is being held and its normal label otherwise.
 - **v76**
   - The button that clears the statistics in the heatmap now has to be held down before the confirmation appears, like the prestige button. A red fill grows with transform while holding, with a soft tick and vibration per second; letting go early resets it and briefly shows a hint on the button. A quick or accidental tap no longer opens the confirmation, which is still required afterwards.
   - The heatmap cell details explain tricky sums and bosses in a short friendly sentence on the third line, which was usually empty, instead of a label in the title line.
