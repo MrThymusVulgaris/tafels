@@ -23,16 +23,16 @@
             --bg-card: #ffffff;
             --bg-subtle: #f8fafc;
             --bg-muted: #e2e8f0;
-            --text-main: #0f172a;
+            --text-main: var(--k-0f172a);
             --text-secondary: #475569;
             --text-muted: #64748b;
             --border-color: #cbd5e1;
             --border-light: #e2e8f0;
 
-            --primary: #4f46e5;
-            --primary-hover: #4338ca;
-            --primary-soft: #eef2ff;
-            --primary-border: #c7d2fe;
+            --primary: var(--k-4f46e5);
+            --primary-hover: var(--k-4338ca);
+            --primary-soft: var(--k-eef2ff);
+            --primary-border: var(--k-c7d2fe);
 
             --success: #10b981;
             --success-dark: #059669;
@@ -55,7 +55,22 @@
             --radius-lg: 16px;
             --radius-md: 12px;
             --radius-sm: 8px;
-            --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+            --shadow-card: 0 10px 25px -5px rgba(var(--r-0f172a), 0.08), 0 4px 10px -4px rgba(var(--r-0f172a), 0.04);
+        }
+        /* UI-kleuren als variabelen met hun eigen kleurnummer als naam: --k-xxxxxx (kleur) en --r-xxxxxx (r, g, b voor rgba()).
+           Ze geven precies de oude kleur; het kerstthema (html.xmas, onderaan de stijlen) maakt ze diepgroen. */
+        :root {
+            --k-05031a: #05031a; --k-0b0728: #0b0728; --k-0b0830: #0b0830; --k-0b1020: #0b1020; --k-0f0c3a: #0f0c3a; --k-0f172a: #0f172a;
+            --k-10124a: #10124a; --k-120b3a: #120b3a; --k-130f45: #130f45; --k-17143f: #17143f; --k-1a0f5e: #1a0f5e; --k-1a1346: #1a1346;
+            --k-1a1456: #1a1456; --k-1a1650: #1a1650; --k-1e1b4b: #1e1b4b; --k-1e3a8a: #1e3a8a; --k-221d60: #221d60; --k-2a1f6e: #2a1f6e;
+            --k-2a1f78: #2a1f78; --k-2a2760: #2a2760; --k-2b2a7a: #2b2a7a; --k-2e2a8a: #2e2a8a; --k-312e81: #312e81; --k-34307a: #34307a;
+            --k-3730a3: #3730a3; --k-38338a: #38338a; --k-3a3490: #3a3490; --k-4338ca: #4338ca; --k-4a3bb8: #4a3bb8; --k-4c47a8: #4c47a8;
+            --k-4f46e5: #4f46e5; --k-5a55b8: #5a55b8; --k-5b52e8: #5b52e8; --k-6366f1: #6366f1; --k-6d66d8: #6d66d8; --k-7c75f0: #7c75f0;
+            --k-7d79c4: #7d79c4; --k-818cf8: #818cf8; --k-8b84ff: #8b84ff; --k-8d8ad6: #8d8ad6; --k-a5a3e6: #a5a3e6; --k-a5b4fc: #a5b4fc;
+            --k-c7d2fe: #c7d2fe; --k-dbe2ff: #dbe2ff; --k-e0e7ff: #e0e7ff; --k-eef2ff: #eef2ff; --k-f1f5ff: #f1f5ff;
+            --r-05031e: 5, 3, 30; --r-080428: 8, 4, 40; --r-080528: 8, 5, 40; --r-080624: 8, 6, 36; --r-0a0632: 10, 6, 50; --r-0a0828: 10, 8, 40;
+            --r-0f0c3a: 15, 12, 58; --r-0f172a: 15, 23, 42; --r-1e1b4b: 30, 27, 75; --r-221d60: 34, 29, 96; --r-4a3bb8: 74, 59, 184;
+            --r-4f46e5: 79, 70, 229; --r-7c75f0: 124, 117, 240; --r-818cf8: 129, 140, 248; --r-a5a3e6: 165, 163, 230; --r-c7d2fe: 199, 210, 254;
         }
 
         *, *::before, *::after {
@@ -200,7 +215,7 @@
             height: 40px;
             display: block;
             flex-shrink: 0;
-            filter: drop-shadow(0 3px 6px rgba(30, 27, 75, 0.45));
+            filter: drop-shadow(0 3px 6px rgba(var(--r-1e1b4b), 0.45));
         }
 
         .brand-icon { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
@@ -243,7 +258,7 @@
             align-items: center;
             justify-content: center;
             gap: 5px;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+            box-shadow: 0 1px 3px rgba(var(--r-0f172a), 0.05);
         }
 
         .btn-header:hover {
@@ -292,7 +307,7 @@
         .mode-btn.active {
             background: var(--primary);
             color: #ffffff;
-            box-shadow: 0 3px 8px rgba(79, 70, 229, 0.28);
+            box-shadow: 0 3px 8px rgba(var(--r-4f46e5), 0.28);
         }
 
         .tables-toolbar {
@@ -368,7 +383,7 @@
             background: var(--primary);
             border-color: var(--primary);
             color: #ffffff;
-            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.24);
+            box-shadow: 0 4px 10px rgba(var(--r-4f46e5), 0.24);
         }
 
         .table-btn .check-dot {
@@ -408,7 +423,7 @@
             width: 100%;
             height: clamp(46px, 6.5vh, 54px);
             border-radius: var(--radius-lg);
-            background: linear-gradient(135deg, #4f46e5, #2563eb);
+            background: linear-gradient(135deg, var(--k-4f46e5), #2563eb);
             color: #ffffff;
             font-size: clamp(1rem, 3.8vw, 1.15rem);
             font-weight: 800;
@@ -416,7 +431,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+            box-shadow: 0 6px 16px rgba(var(--r-4f46e5), 0.28);
         }
 
         .start-footer {
@@ -481,14 +496,14 @@
             flex: 1;
             min-width: 0;
             height: 36px;
-            background: #1e1b4b;
-            border: 2px solid #4338ca;
+            background: var(--k-1e1b4b);
+            border: 2px solid var(--k-4338ca);
             border-radius: 12px;
             padding: 3px 8px;
             display: flex;
             align-items: center;
             gap: 8px;
-            box-shadow: 0 3px 10px rgba(30, 27, 75, 0.22);
+            box-shadow: 0 3px 10px rgba(var(--r-1e1b4b), 0.22);
             position: relative;
             overflow: hidden;
             transition: transform 0.15s ease, box-shadow 0.2s ease;
@@ -509,7 +524,7 @@
         .xp-bar-track {
             flex: 1;
             height: 12px;
-            background: rgba(15, 23, 42, 0.75);
+            background: rgba(var(--r-0f172a), 0.75);
             border-radius: 999px;
             overflow: hidden;
             position: relative;
@@ -523,7 +538,7 @@
             transform: scaleX(0);
             will-change: transform;
             border-radius: 999px;
-            background: linear-gradient(90deg, #06b6d4, #38bdf8, #818cf8);
+            background: linear-gradient(90deg, #06b6d4, #38bdf8, var(--k-818cf8));
             box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
@@ -625,7 +640,7 @@
             left: 50%;
             transform: translateX(-50%) scale(0.9);
             z-index: 52;
-            background: linear-gradient(135deg, #1e1b4b, #312e81);
+            background: linear-gradient(135deg, var(--k-1e1b4b), var(--k-312e81));
             border: 2px solid #fde047;
             border-radius: 16px;
             padding: 6px 14px;
@@ -633,7 +648,7 @@
             align-items: center;
             gap: 10px;
             color: #ffffff;
-            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.35), 0 0 20px rgba(250, 204, 21, 0.55);
+            box-shadow: 0 12px 28px rgba(var(--r-0f172a), 0.35), 0 0 20px rgba(250, 204, 21, 0.55);
             pointer-events: none;
             opacity: 0;
             transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -884,7 +899,7 @@
             font-size: clamp(1.75rem, 7vw, 2.6rem);
             font-weight: 900;
             color: var(--text-main);
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 4px 12px rgba(var(--r-0f172a), 0.08);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -987,7 +1002,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+            box-shadow: 0 2px 6px rgba(var(--r-0f172a), 0.05);
         }
 
         .num-key:hover:not(:disabled) {
@@ -1085,7 +1100,7 @@
             height: clamp(44px, 6vh, 52px);
             border-radius: var(--radius-md);
             background: linear-gradient(135deg, #f59e0b, #eab308);
-            color: #0f172a;
+            color: var(--k-0f172a);
             font-size: clamp(0.95rem, 3.8vw, 1.1rem);
             font-weight: 900;
             display: flex;
@@ -1402,7 +1417,7 @@
         .hm-cell.slow {
             background: var(--warning);
             border-color: #f59e0b;
-            color: #0f172a;
+            color: var(--k-0f172a);
             font-weight: 800;
         }
 
@@ -1440,7 +1455,7 @@
             line-height: 1.3;
         }
         .heatmap-detail .hd-count { color: #b45309; }
-        .heatmap-detail .hd-time { color: #4f46e5; }
+        .heatmap-detail .hd-time { color: var(--k-4f46e5); }
 
         .end-actions {
             flex-shrink: 0;
@@ -1484,7 +1499,7 @@
             position: fixed;
             inset: 0;
             z-index: 50;
-            background: rgba(15, 23, 42, 0.55);
+            background: rgba(var(--r-0f172a), 0.55);
             padding: clamp(6px, 1.5vh, 14px) clamp(8px, 2.5vw, 16px);
             display: flex;
             align-items: center;
@@ -1503,7 +1518,7 @@
             flex-direction: column;
             min-height: 0;
             gap: clamp(8px, 1.2vh, 12px);
-            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+            box-shadow: 0 20px 40px rgba(var(--r-0f172a), 0.25);
         }
 
         .btn-modal-close {
@@ -1615,12 +1630,12 @@
            (overschrijft bovenstaande basisstijlen; alle ids/klassen blijven gelijk)
            ============================================================================ */
         :root {
-            --night-1: #1a1456;
-            --night-2: #0f0c3a;
-            --panel: #2a2760;
-            --panel-edge: #17143f;
-            --panel-line: #4c47a8;
-            --ink-soft: #c7d2fe;
+            --night-1: var(--k-1a1456);
+            --night-2: var(--k-0f0c3a);
+            --panel: var(--k-2a2760);
+            --panel-edge: var(--k-17143f);
+            --panel-line: var(--k-4c47a8);
+            --ink-soft: var(--k-c7d2fe);
             --parch-1: #fff8e1;
             --parch-2: #fde9b8;
             --parch-ink: #451a03;
@@ -1628,7 +1643,7 @@
         html, body { background-color: var(--night-2); }
         body {
             background:
-                radial-gradient(120% 60% at 50% -8%, #4a3bb8 0%, rgba(74, 59, 184, 0) 62%),
+                radial-gradient(120% 60% at 50% -8%, var(--k-4a3bb8) 0%, rgba(var(--r-4a3bb8), 0) 62%),
                 radial-gradient(100% 45% at 50% 112%, #86307f 0%, rgba(134, 48, 127, 0) 68%),
                 linear-gradient(180deg, var(--night-1), var(--night-2));
         }
@@ -1664,11 +1679,11 @@
             border: 2px solid var(--panel-line);
             border-bottom-width: 4px;
             border-bottom-color: var(--panel-edge);
-            color: #e0e7ff;
+            color: var(--k-e0e7ff);
             border-radius: 14px;
             box-shadow: none;
         }
-        .btn-header:hover, .btn-close-quiz:hover { background: #38338a; border-color: #6d66d8; border-bottom-color: var(--panel-edge); color: #fff; }
+        .btn-header:hover, .btn-close-quiz:hover { background: var(--k-38338a); border-color: var(--k-6d66d8); border-bottom-color: var(--panel-edge); color: #fff; }
         .btn-header:active:not(:disabled), .btn-close-quiz:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
 
         .hero-profile {
@@ -1676,7 +1691,7 @@
             display: flex; align-items: center; gap: 6px;
             height: 42px; padding: 0 9px 0 5px;
             border-radius: 999px;
-            background: rgba(15, 12, 58, 0.6);
+            background: rgba(var(--r-0f0c3a), 0.6);
             border: 2px solid var(--panel-line);
         }
         .hp-lvl {
@@ -1705,11 +1720,11 @@
             color: var(--ink-soft); margin-bottom: 5px;
         }
         #screen-start .mode-switch {
-            background: rgba(15, 12, 58, 0.55);
+            background: rgba(var(--r-0f0c3a), 0.55);
             border: 2px solid var(--panel-line);
             border-radius: 18px; padding: 4px;
         }
-        #screen-start .mode-btn { color: #a5a3e6; border-radius: 13px; font-weight: 800; border-bottom: 4px solid transparent; }
+        #screen-start .mode-btn { color: var(--k-a5a3e6); border-radius: 13px; font-weight: 800; border-bottom: 4px solid transparent; }
         #screen-start .mode-btn.active {
             background: linear-gradient(180deg, #fde047, #f59e0b);
             border-bottom-color: #b45309;
@@ -1724,9 +1739,9 @@
         .btn-pill {
             background: var(--panel); border: 2px solid var(--panel-line);
             border-bottom-width: 3px; border-bottom-color: var(--panel-edge);
-            color: #c7d2fe; height: 32px;
+            color: var(--k-c7d2fe); height: 32px;
         }
-        .btn-pill-primary { background: #4338ca; border-color: #7c75f0; border-bottom-color: #2e2a8a; color: #fff; }
+        .btn-pill-primary { background: var(--k-4338ca); border-color: var(--k-7c75f0); border-bottom-color: var(--k-2e2a8a); color: #fff; }
 
         .table-btn {
             --h: 258;
@@ -1734,7 +1749,7 @@
             border: 0;
             border-bottom: 6px solid var(--panel-edge);
             border-radius: 18px;
-            color: #8d8ad6;
+            color: var(--k-8d8ad6);
             font-weight: 900;
             padding-bottom: 6px;
             box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08);
@@ -1771,12 +1786,12 @@
         .bs-main { font-size: clamp(1.25rem, 5.4vw, 1.6rem); font-weight: 900; letter-spacing: 0.02em; text-transform: uppercase; }
         .bs-sub { font-size: 0.74rem; font-weight: 900; padding: 3px 9px; border-radius: 999px; background: rgba(0, 60, 20, 0.35); text-shadow: none; }
         .bs-arrow { font-size: 1.1rem; }
-        .btn-sound-footer { color: #a5a3e6; background: rgba(15, 12, 58, 0.45); border: 1.5px solid rgba(124, 117, 240, 0.35); border-radius: 999px; }
+        .btn-sound-footer { color: var(--k-a5a3e6); background: rgba(var(--r-0f0c3a), 0.45); border: 1.5px solid rgba(var(--r-7c75f0), 0.35); border-radius: 999px; }
         .btn-sound-footer:hover { background: var(--panel); color: #fff; }
         #screen-start .start-footer { justify-content: center; }
 
         /* ---------- Speelscherm ---------- */
-        .xp-hud { height: 38px; border-radius: 14px; border: 2px solid #6d66d8; border-bottom-width: 4px; border-bottom-color: var(--panel-edge); background: #1a1650; }
+        .xp-hud { height: 38px; border-radius: 14px; border: 2px solid var(--k-6d66d8); border-bottom-width: 4px; border-bottom-color: var(--panel-edge); background: var(--k-1a1650); }
         .progress-pill {
             height: 38px; border-radius: 14px;
             background: var(--panel); border: 2px solid var(--panel-line);
@@ -1791,7 +1806,7 @@
         }
         .progress-track::after {
             content: ""; position: absolute; inset: 0; pointer-events: none;
-            background: repeating-linear-gradient(90deg, transparent 0, transparent calc(5% - 2px), rgba(15, 12, 58, 0.95) calc(5% - 2px), rgba(15, 12, 58, 0.95) 5%);
+            background: repeating-linear-gradient(90deg, transparent 0, transparent calc(5% - 2px), rgba(var(--r-0f0c3a), 0.95) calc(5% - 2px), rgba(var(--r-0f0c3a), 0.95) 5%);
         }
         .progress-fill {
             background: linear-gradient(90deg, #22d3ee, #a3e635 60%, #fde047);
@@ -1799,7 +1814,7 @@
         }
         .fever-strip {
             height: 26px; font-size: 0.74rem;
-            background: rgba(15, 12, 58, 0.6);
+            background: rgba(var(--r-0f0c3a), 0.6);
             border: 1.5px solid var(--panel-line);
             color: var(--ink-soft);
         }
@@ -1827,7 +1842,7 @@
 
         .mc-grid { gap: clamp(9px, 1.7vh, 15px); }
         .mc-btn {
-            --c1: #7dd3fc; --c2: #2563eb; --edge: #1e3a8a;
+            --c1: #7dd3fc; --c2: #2563eb; --edge: var(--k-1e3a8a);
             font-size: clamp(2.2rem, 10vw, 3.3rem);
             background: linear-gradient(180deg, var(--c1), var(--c2));
             border: 0; border-bottom: 8px solid var(--edge);
@@ -1868,13 +1883,13 @@
         .num-display.wrong { background: var(--danger-soft); border-color: var(--danger); }
         .num-cursor { background: #d97706; }
         .num-key {
-            background: linear-gradient(180deg, #eef2ff, #c7d2fe);
-            border: 0; border-bottom: 6px solid #6366f1;
+            background: linear-gradient(180deg, var(--k-eef2ff), var(--k-c7d2fe));
+            border: 0; border-bottom: 6px solid var(--k-6366f1);
             border-radius: 18px;
-            color: #1e1b4b;
+            color: var(--k-1e1b4b);
             box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), 0 5px 10px rgba(0, 0, 0, 0.25);
         }
-        .num-key:hover:not(:disabled) { background: linear-gradient(180deg, #ffffff, #dbe2ff); border-color: #6366f1; }
+        .num-key:hover:not(:disabled) { background: linear-gradient(180deg, #ffffff, var(--k-dbe2ff)); border-color: var(--k-6366f1); }
         .num-key:active:not(:disabled) { transform: translateY(4px); border-bottom-width: 2px; }
         .num-key-back, .num-key-back:hover:not(:disabled) { background: linear-gradient(180deg, #fde68a, #f59e0b); border-color: #b45309; color: #422006; }
         .num-key-ok, .num-key-ok:hover:not(:disabled) { background: linear-gradient(180deg, #86efac, #16a34a); border-color: #14532d; color: #fff; text-shadow: 0 2px 0 rgba(20, 83, 45, 0.6); }
@@ -1898,15 +1913,15 @@
         .question-math { font-size: clamp(2.5rem, 10.5vw, 3.9rem); }
 
         .mc-btn, .mc-btn:hover:not(:disabled) {
-            background: linear-gradient(180deg, rgba(129, 140, 248, 0.42), rgba(79, 70, 229, 0.42));
-            border: 2px solid rgba(199, 210, 254, 0.5);
-            border-bottom: 7px solid rgba(15, 12, 58, 0.55);
+            background: linear-gradient(180deg, rgba(var(--r-818cf8), 0.42), rgba(var(--r-4f46e5), 0.42));
+            border: 2px solid rgba(var(--r-c7d2fe), 0.5);
+            border-bottom: 7px solid rgba(var(--r-0f0c3a), 0.55);
             color: #ffffff;
-            text-shadow: 0 2px 0 rgba(15, 12, 58, 0.55);
+            text-shadow: 0 2px 0 rgba(var(--r-0f0c3a), 0.55);
             box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.22), 0 6px 14px rgba(0, 0, 0, 0.22);
             filter: none;
         }
-        .mc-btn:hover:not(:disabled) { background: linear-gradient(180deg, rgba(129, 140, 248, 0.52), rgba(79, 70, 229, 0.52)); }
+        .mc-btn:hover:not(:disabled) { background: linear-gradient(180deg, rgba(var(--r-818cf8), 0.52), rgba(var(--r-4f46e5), 0.52)); }
         .mc-btn:active:not(:disabled) { transform: translateY(4px); border-bottom-width: 3px; }
         .mc-btn.correct, .mc-btn.correct:hover:not(:disabled) { border: 2px solid #bbf7d0; border-bottom: 7px solid #14532d; }
         .mc-btn.wrong, .mc-btn.wrong:hover:not(:disabled) { border: 2px solid #fecdd3; border-bottom: 7px solid #4c0519; }
@@ -1915,11 +1930,11 @@
         .mc-btn:disabled { opacity: 1; }
         .mc-btn:disabled:not(.correct):not(.wrong):not(.reveal) { opacity: 0.4; }
         .num-key, .num-key:hover:not(:disabled) {
-            background: linear-gradient(180deg, rgba(129, 140, 248, 0.42), rgba(79, 70, 229, 0.42));
-            border: 2px solid rgba(199, 210, 254, 0.5);
-            border-bottom: 6px solid rgba(15, 12, 58, 0.55);
+            background: linear-gradient(180deg, rgba(var(--r-818cf8), 0.42), rgba(var(--r-4f46e5), 0.42));
+            border: 2px solid rgba(var(--r-c7d2fe), 0.5);
+            border-bottom: 6px solid rgba(var(--r-0f0c3a), 0.55);
             color: #ffffff;
-            text-shadow: 0 2px 0 rgba(15, 12, 58, 0.55);
+            text-shadow: 0 2px 0 rgba(var(--r-0f0c3a), 0.55);
             box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.22);
         }
         .num-key-back, .num-key-back:hover:not(:disabled) { background: linear-gradient(180deg, #fde68a, #f59e0b); border-color: #fde68a; border-bottom-color: #b45309; color: #422006; text-shadow: none; }
@@ -1931,10 +1946,10 @@
         .hero-profile { font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; }
         .hp-avatar { font-size: 1.25rem; line-height: 1; margin-left: 2px; }
         .hp-name { font-size: 1rem; font-weight: 900; color: #ffffff; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .hp-swap { font-size: 0.9rem; font-weight: 900; color: #a5b4fc; }
-        .hero-profile:hover { border-color: #7c75f0; }
+        .hp-swap { font-size: 0.9rem; font-weight: 900; color: var(--k-a5b4fc); }
+        .hero-profile:hover { border-color: var(--k-7c75f0); }
 
-        .pf-ver { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); text-align: center; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; color: rgba(199, 210, 254, 0.35); pointer-events: none; user-select: none; }
+        .pf-ver { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); text-align: center; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; color: rgba(var(--r-c7d2fe), 0.35); pointer-events: none; user-select: none; }
         .pf-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: stretch; gap: clamp(10px, 2vh, 18px); padding-top: clamp(8px, 7vh, 56px); overflow: hidden; }
         .pf-brand { display: flex; align-items: center; justify-content: center; gap: 10px; flex-shrink: 0; }
         .pf-brand .brand-title {
@@ -1949,20 +1964,20 @@
             position: relative; display: flex; align-items: center; gap: 8px;
             min-height: clamp(66px, 10vh, 82px);
             border-radius: 22px;
-            background: linear-gradient(180deg, #3a3490, #2a2760);
-            border: 2px solid #6d66d8; border-bottom: 6px solid var(--panel-edge);
+            background: linear-gradient(180deg, var(--k-3a3490), var(--k-2a2760));
+            border: 2px solid var(--k-6d66d8); border-bottom: 6px solid var(--panel-edge);
             box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.12), 0 8px 16px rgba(0, 0, 0, 0.25);
             color: #ffffff;
         }
         .pf-main { flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; gap: 12px; padding: 0 14px; text-align: left; border-radius: 20px; }
-        .pf-avatar { width: 50px; height: 50px; border-radius: 50%; background: rgba(15, 12, 58, 0.55); border: 2px solid rgba(199, 210, 254, 0.5); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0; }
+        .pf-avatar { width: 50px; height: 50px; border-radius: 50%; background: rgba(var(--r-0f0c3a), 0.55); border: 2px solid rgba(var(--r-c7d2fe), 0.5); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0; }
         .pf-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
         .pf-name { font-size: 1.25rem; font-weight: 900; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .pf-meta { font-size: 0.78rem; font-weight: 800; color: #fcd34d; }
         .pf-go { font-size: 1.1rem; color: #86efac; }
         .pf-card:has(.pf-main:active) { transform: translateY(3px); border-bottom-width: 3px; }
         .pf-main:active:not(:disabled) { transform: none; }
-        .pf-empty { justify-content: center; gap: 10px; width: 100%; background: rgba(15, 12, 58, 0.35); border: 2px dashed #6d66d8; border-bottom: 2px dashed #6d66d8; box-shadow: none; color: #c7d2fe; }
+        .pf-empty { justify-content: center; gap: 10px; width: 100%; background: rgba(var(--r-0f0c3a), 0.35); border: 2px dashed var(--k-6d66d8); border-bottom: 2px dashed var(--k-6d66d8); box-shadow: none; color: var(--k-c7d2fe); }
         .pf-empty .pf-name { font-size: 1.05rem; }
         .pf-plus { font-size: 1.6rem; font-weight: 900; color: #fde68a; }
         .pf-card.managing .pf-main { padding-right: 4px; }
@@ -1973,12 +1988,12 @@
         .pf-btn { height: 46px; padding: 0 18px; border-radius: 16px; font-size: 1rem; font-weight: 900; color: #fff; border-bottom: 5px solid rgba(0, 0, 0, 0.35); flex: 1; }
         .pf-btn-go { background: linear-gradient(180deg, #86efac, #16a34a); border-bottom-color: #14532d; text-shadow: 0 2px 0 rgba(20, 83, 45, 0.6); }
         .pf-btn-del { background: linear-gradient(180deg, #fda4af, #e11d48); border-bottom-color: #4c0519; }
-        .pf-btn-ghost { background: var(--panel); border: 2px solid var(--panel-line); border-bottom: 5px solid var(--panel-edge); color: #c7d2fe; }
+        .pf-btn-ghost { background: var(--panel); border: 2px solid var(--panel-line); border-bottom: 5px solid var(--panel-edge); color: var(--k-c7d2fe); }
         .pf-btn:active:not(:disabled) { transform: translateY(3px); }
-        .pf-manage { align-self: center; margin-top: 2px; padding: 8px 16px; border-radius: 999px; background: rgba(15, 12, 58, 0.45); border: 1.5px solid rgba(124, 117, 240, 0.35); color: #a5a3e6; font-size: 0.85rem; font-weight: 800; flex-shrink: 0; }
+        .pf-manage { align-self: center; margin-top: 2px; padding: 8px 16px; border-radius: 999px; background: rgba(var(--r-0f0c3a), 0.45); border: 1.5px solid rgba(var(--r-7c75f0), 0.35); color: var(--k-a5a3e6); font-size: 0.85rem; font-weight: 800; flex-shrink: 0; }
 
         .pf-create { display: flex; flex-direction: column; gap: 8px; }
-        .pf-label { font-size: 0.9rem; font-weight: 800; color: #c7d2fe; margin-top: 4px; }
+        .pf-label { font-size: 0.9rem; font-weight: 800; color: var(--k-c7d2fe); margin-top: 4px; }
         .pf-input {
             height: 54px; border-radius: 18px; padding: 0 16px; width: 100%;
             font: inherit; font-size: 1.35rem; font-weight: 900; color: var(--parch-ink);
@@ -1990,7 +2005,7 @@
         .pf-input:focus { box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.55); }
         .pf-input.bad { animation: shake 0.35s ease; border-color: #e11d48; }
         .pf-avatars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-        .pf-av { height: clamp(48px, 7.5vh, 60px); border-radius: 16px; font-size: 1.8rem; background: rgba(15, 12, 58, 0.55); border: 2px solid var(--panel-line); display: flex; align-items: center; justify-content: center; }
+        .pf-av { height: clamp(48px, 7.5vh, 60px); border-radius: 16px; font-size: 1.8rem; background: rgba(var(--r-0f0c3a), 0.55); border: 2px solid var(--panel-line); display: flex; align-items: center; justify-content: center; }
         .pf-av.on { background: linear-gradient(180deg, #fde047, #f59e0b); border-color: #fff3b0; box-shadow: 0 0 14px rgba(253, 224, 71, 0.6); }
         .pf-create-btns { display: flex; gap: 10px; margin-top: 6px; }
         .pf-create-btns .pf-btn-go { flex: 2; }
@@ -2227,7 +2242,7 @@
         @keyframes btNeon { from { filter: brightness(1) saturate(1.1); } to { filter: brightness(1.2) saturate(1.5) drop-shadow(0 0 6px hsl(295 90% 62% / 0.8)); } }
 
         /* --- de puntenwinkel zelf: diepe avondlucht, glazen kaarten, goud en gloed --- */
-        #screen-market { background: linear-gradient(180deg, #1a1346 0%, #31206b 36%, #5e2c82 68%, #b24f80 100%); position: relative; }
+        #screen-market { background: linear-gradient(180deg, var(--k-1a1346) 0%, #31206b 36%, #5e2c82 68%, #b24f80 100%); position: relative; }
         .mk-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
         .mk-blob { position: absolute; width: 90%; aspect-ratio: 1; border-radius: 50%; will-change: transform; }
         .mk-blob.b1 { right: -35%; top: -12%; background: radial-gradient(circle, rgba(236, 72, 153, 0.32), transparent 65%); animation: mkBlob 15s ease-in-out infinite alternate; }
@@ -2453,24 +2468,24 @@
            13. INSTELLINGEN, RUSTIGE MODUS & STARTKNOP
            ============================================================================ */
         #screen-profiles, #screen-settings { position: relative; }
-        .pf-gear { position: absolute; top: 6px; right: 4px; z-index: 3; width: 40px; height: 40px; border-radius: 50%; font-size: 1.25rem; display: flex; align-items: center; justify-content: center; background: rgba(15, 12, 58, 0.55); border: 1.5px solid rgba(124, 117, 240, 0.5); }
+        .pf-gear { position: absolute; top: 6px; right: 4px; z-index: 3; width: 40px; height: 40px; border-radius: 50%; font-size: 1.25rem; display: flex; align-items: center; justify-content: center; background: rgba(var(--r-0f0c3a), 0.55); border: 1.5px solid rgba(var(--r-7c75f0), 0.5); }
         .pf-gear:active:not(:disabled) { transform: scale(0.92); }
         .st-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
         .st-head { flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
-        .st-back { height: 36px; padding: 0 12px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; white-space: nowrap; color: #c7d2fe; background: rgba(15, 12, 58, 0.55); border: 1.5px solid rgba(124, 117, 240, 0.4); }
+        .st-back { height: 36px; padding: 0 12px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; white-space: nowrap; color: var(--k-c7d2fe); background: rgba(var(--r-0f0c3a), 0.55); border: 1.5px solid rgba(var(--r-7c75f0), 0.4); }
         .st-title { flex: 1; text-align: center; font-size: 1.1rem; font-weight: 900; color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
         .st-spacer { width: 76px; }
         .st-scroll { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 10px; overscroll-behavior: contain; }
-        .st-card { flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 20px; background: rgba(15, 12, 58, 0.5); border: 1.5px solid var(--panel-line); }
+        .st-card { flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 20px; background: rgba(var(--r-0f0c3a), 0.5); border: 1.5px solid var(--panel-line); }
         .st-h { font-size: 0.95rem; font-weight: 900; color: #fcd34d; }
         .st-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; }
         .st-label { font-weight: 800; font-size: 0.92rem; color: #fff; display: flex; flex-direction: column; line-height: 1.15; }
-        .st-label small { font-size: 0.68rem; font-weight: 600; color: #a5a3e6; margin-top: 2px; }
-        .st-sub { font-size: 0.74rem; font-weight: 700; color: #a5a3e6; }
+        .st-label small { font-size: 0.68rem; font-weight: 600; color: var(--k-a5a3e6); margin-top: 2px; }
+        .st-sub { font-size: 0.74rem; font-weight: 700; color: var(--k-a5a3e6); }
         .st-privacy { flex-direction: column; align-items: flex-start; gap: 4px; }
         .st-privacy .st-sub { line-height: 1.4; }
-        .st-sw { flex-shrink: 0; width: 52px; height: 30px; border-radius: 999px; position: relative; background: rgba(0, 0, 0, 0.4); border: 2px solid #4c47a8; transition: background 0.15s; }
-        .st-sw i { position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #a5a3e6; transition: transform 0.15s, background 0.15s; }
+        .st-sw { flex-shrink: 0; width: 52px; height: 30px; border-radius: 999px; position: relative; background: rgba(0, 0, 0, 0.4); border: 2px solid var(--k-4c47a8); transition: background 0.15s; }
+        .st-sw i { position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: var(--k-a5a3e6); transition: transform 0.15s, background 0.15s; }
         .st-sw.on { background: #16a34a; border-color: #86efac; }
         .st-sw.on i { transform: translateX(22px); background: #fff; }
         .st-slider-row { gap: 8px; }
@@ -2483,13 +2498,13 @@
         .st-range::-moz-range-progress { height: 8px; border-radius: 999px; background: #fbbf24; }
         .st-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid #f59e0b; }
         .st-sec { display: flex; flex-direction: column; gap: 8px; }
-        .st-sec + .st-sec { padding-top: 2px; border-top: 1px solid rgba(124, 117, 240, 0.22); }
+        .st-sec + .st-sec { padding-top: 2px; border-top: 1px solid rgba(var(--r-7c75f0), 0.22); }
         .st-vlabel { flex: 0 0 auto; min-width: 5.2em; }
         #st-sec-music { gap: 4px; }
         #st-sec-music .st-chips { padding-bottom: 2px; }
         .st-sec.off .st-chips { opacity: 0.4; pointer-events: none; }
         .st-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-        .st-chip { height: 34px; padding: 0 12px; border-radius: 999px; font-weight: 800; font-size: 0.8rem; color: #c7d2fe; background: rgba(15, 12, 58, 0.6); border: 1.5px solid rgba(124, 117, 240, 0.45); }
+        .st-chip { height: 34px; padding: 0 12px; border-radius: 999px; font-weight: 800; font-size: 0.8rem; color: var(--k-c7d2fe); background: rgba(var(--r-0f0c3a), 0.6); border: 1.5px solid rgba(var(--r-7c75f0), 0.45); }
         .st-chip.on { color: #422006; background: linear-gradient(180deg, #fde047, #f59e0b); border-color: #fff3b0; }
         .lang-chip { display: inline-flex; align-items: center; gap: 7px; }
         .lang-chip .flag { width: 21px; height: 14px; border-radius: 3px; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
@@ -2504,12 +2519,12 @@
         .cl-row:active .st-label { opacity: 0.7; }
         .cl-chev { font-size: 1.5rem; font-weight: 900; line-height: 1; color: #fde68a; padding-right: 2px; }
         .cl-sheet { height: 100%; max-height: 640px; }
-        .cl-note { font-size: 0.74rem; font-weight: 700; color: #a5b4fc; text-align: center; margin-top: -4px; }
+        .cl-note { font-size: 0.74rem; font-weight: 700; color: var(--k-a5b4fc); text-align: center; margin-top: -4px; }
         .cl-note:empty { display: none; }
-        .cl-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 4px 6px 4px 2px; color: #e0e7ff; font-size: 0.8rem; line-height: 1.4; text-align: left; }
+        .cl-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 4px 6px 4px 2px; color: var(--k-e0e7ff); font-size: 0.8rem; line-height: 1.4; text-align: left; }
         .cl-body h4 { margin: 14px 0 5px; font-size: 0.78rem; font-weight: 900; color: #fde047; letter-spacing: 0.02em; }
         .cl-body h4:first-child { margin-top: 0; }
-        .cl-body p { margin: 0 0 8px; color: #c7d2fe; }
+        .cl-body p { margin: 0 0 8px; color: var(--k-c7d2fe); }
         .cl-body ul { margin: 0 0 4px; padding: 0 0 0 16px; display: flex; flex-direction: column; gap: 5px; }
         .cl-body li::marker { color: #a78bfa; }
         .cl-body strong { color: #ffffff; font-weight: 900; }
@@ -2729,7 +2744,7 @@
         .ev-msg-moon { font-size: 3.2rem; line-height: 1; filter: drop-shadow(0 0 16px rgba(255, 230, 150, 0.85)); animation: evMoon 3.2s ease-in-out infinite alternate; }
         .ev-msg-text { font-size: 1rem; font-weight: 800; line-height: 1.4; color: #efe4ff; }
         .ev-msgsheet .bx-btn { width: 100%; }
-        .sh-msgsheet { align-items: center; text-align: center; border-color: rgba(253, 211, 77, 0.85); background: linear-gradient(180deg, #2a1f6e, #120b3a); box-shadow: 0 0 40px rgba(253, 211, 77, 0.35), 0 20px 50px rgba(0, 0, 0, 0.6); }
+        .sh-msgsheet { align-items: center; text-align: center; border-color: rgba(253, 211, 77, 0.85); background: linear-gradient(180deg, var(--k-2a1f6e), var(--k-120b3a)); box-shadow: 0 0 40px rgba(253, 211, 77, 0.35), 0 20px 50px rgba(0, 0, 0, 0.6); }
         .sh-msg-ico { font-size: 3.2rem; line-height: 1; filter: drop-shadow(0 0 16px rgba(253, 211, 77, 0.85)); animation: bnBolt 1.4s ease-in-out infinite; }
         .sh-msg-text { font-size: 1rem; font-weight: 800; line-height: 1.4; color: #fff7e0; }
         .sh-msgsheet .bx-btn { width: 100%; }
@@ -2760,17 +2775,17 @@
         /* ============================================================================
            13b. PROFIELPAGINA
            ============================================================================ */
-        .pp-hero { align-items: center; text-align: center; gap: 6px; padding: 16px 14px 14px; background: radial-gradient(ellipse at 50% 0%, rgba(124, 117, 240, 0.38), transparent 68%), rgba(15, 12, 58, 0.5); }
-        .pp-av.av { width: 112px; height: 112px; font-size: 4rem; background: rgba(15, 12, 58, 0.6); border: 3px solid rgba(199, 210, 254, 0.45); --ring: 6px; --ring-in: -3px; margin-bottom: 4px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+        .pp-hero { align-items: center; text-align: center; gap: 6px; padding: 16px 14px 14px; background: radial-gradient(ellipse at 50% 0%, rgba(var(--r-7c75f0), 0.38), transparent 68%), rgba(var(--r-0f0c3a), 0.5); }
+        .pp-av.av { width: 112px; height: 112px; font-size: 4rem; background: rgba(var(--r-0f0c3a), 0.6); border: 3px solid rgba(var(--r-c7d2fe), 0.45); --ring: 6px; --ring-in: -3px; margin-bottom: 4px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
         .pp-av.av[data-frame] { border-color: transparent; }
         .pp-av.av { cursor: pointer; transition: transform 0.12s ease; -webkit-tap-highlight-color: transparent; }
         .pp-av.av:active { transform: scale(0.94); }
         /* profielfoto groot bekijken: zoomt naar voren, zoals een kaart */
-        #av-view { background: rgba(8, 5, 40, 0.94); overflow: hidden; }
+        #av-view { background: rgba(var(--r-080528), 0.94); overflow: hidden; }
         .avv-wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
         .avv-wrap .bx-btn { min-width: 160px; position: relative; }
         .avv-rays { position: absolute; left: 50%; top: 38%; width: 160vmax; height: 160vmax; margin: -80vmax 0 0 -80vmax; background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.06) 0 7deg, transparent 7deg 18deg); animation: bxSpin 40s linear infinite; pointer-events: none; }
-        .avv-av.av { --s: min(66vw, 46vh, 280px); width: var(--s); height: var(--s); font-size: calc(var(--s) * 0.56); --ring: 12px; --ring-in: -6px; background: rgba(15, 12, 58, 0.7); border: 5px solid rgba(199, 210, 254, 0.45); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5); animation: avvIn 0.6s cubic-bezier(0.3, 1.35, 0.5, 1); }
+        .avv-av.av { --s: min(66vw, 46vh, 280px); width: var(--s); height: var(--s); font-size: calc(var(--s) * 0.56); --ring: 12px; --ring-in: -6px; background: rgba(var(--r-0f0c3a), 0.7); border: 5px solid rgba(var(--r-c7d2fe), 0.45); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5); animation: avvIn 0.6s cubic-bezier(0.3, 1.35, 0.5, 1); }
         .avv-av.av[data-frame] { border-color: transparent; }
         .avv-name { position: relative; font-size: 2rem; }
         .avv-lvl { position: relative; animation: avvUp 0.5s ease-out 0.25s backwards; }
@@ -2940,18 +2955,18 @@
         .pp-m-wallet i { font-style: normal; }
 
         .pp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
-        .pp-stat { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; min-width: 0; padding: 9px 3px 8px; border-radius: 16px; text-align: center; background: rgba(255, 255, 255, 0.06); border: 1.5px solid rgba(124, 117, 240, 0.4); }
+        .pp-stat { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; min-width: 0; padding: 9px 3px 8px; border-radius: 16px; text-align: center; background: rgba(255, 255, 255, 0.06); border: 1.5px solid rgba(var(--r-7c75f0), 0.4); }
         .pp-s-ico { font-size: 1.2rem; line-height: 1.1; }
         .pp-s-val { max-width: 100%; font-size: 1.1rem; font-weight: 900; line-height: 1.15; color: #fde68a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .pp-stat.empty .pp-s-val { color: #7d79c4; }
-        .pp-s-lab { font-size: 0.62rem; font-weight: 800; line-height: 1.15; color: #a5a3e6; }
+        .pp-stat.empty .pp-s-val { color: var(--k-7d79c4); }
+        .pp-s-lab { font-size: 0.62rem; font-weight: 800; line-height: 1.15; color: var(--k-a5a3e6); }
 
         .pp-menu { gap: 0; padding: 4px 6px; }
         .pp-link { display: flex; align-items: center; gap: 10px; width: 100%; height: 50px; padding: 0 8px; text-align: left; font-size: 0.95rem; font-weight: 800; color: #fff; }
-        .pp-link + .pp-link { border-top: 1px solid rgba(124, 117, 240, 0.3); }
+        .pp-link + .pp-link { border-top: 1px solid rgba(var(--r-7c75f0), 0.3); }
         .pp-link:active:not(:disabled) { background: rgba(255, 255, 255, 0.06); }
         .pp-l-ico { width: 28px; text-align: center; font-size: 1.15rem; }
-        .pp-l-go { margin-left: auto; font-size: 1.4rem; line-height: 1; color: #a5a3e6; }
+        .pp-l-go { margin-left: auto; font-size: 1.4rem; line-height: 1; color: var(--k-a5a3e6); }
         @media (max-height: 700px) { .pp-av.av { width: 92px; height: 92px; font-size: 3.2rem; } .pp-name { font-size: 1.45rem; } }
 
         /* Rustige modus: decoratieve, eindeloze animaties uit */
@@ -3006,7 +3021,7 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .bx-card { --t1: #2b2a7a; --t2: #10124a; position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 6px 7px; min-width: 0; text-align: center; border-radius: 14px; background: linear-gradient(180deg, rgba(6, 4, 32, 0) 30%, rgba(6, 4, 32, 0.62) 100%), linear-gradient(165deg, var(--t1), var(--t2)); border: 2px solid var(--rc); box-shadow: 0 0 12px -3px var(--rg); color: #fff; overflow: hidden; font: inherit; }
         .bx-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--pat, none); background-size: var(--pat-size, auto); -webkit-mask-image: linear-gradient(180deg, #000 0, #000 22%, rgba(0, 0, 0, 0.16) 58%, rgba(0, 0, 0, 0.1) 100%); mask-image: linear-gradient(180deg, #000 0, #000 22%, rgba(0, 0, 0, 0.16) 58%, rgba(0, 0, 0, 0.1) 100%); }
         .bx-card::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-        .t-xp { --t1: #2b2a7a; --t2: #10124a; --pat: radial-gradient(circle, rgba(255, 255, 255, 0.3) 1.2px, transparent 1.8px); --pat-size: 14px 14px; }
+        .t-xp { --t1: var(--k-2b2a7a); --t2: var(--k-10124a); --pat: radial-gradient(circle, rgba(255, 255, 255, 0.3) 1.2px, transparent 1.8px); --pat-size: 14px 14px; }
         .t-speed { --t1: #0e6377; --t2: #082f49; --pat: repeating-linear-gradient(115deg, rgba(125, 211, 252, 0.28) 0 2px, transparent 2px 13px); }
         .t-hard { --t1: #8a1c1c; --t2: #3b0a0a; --pat: repeating-linear-gradient(45deg, rgba(251, 146, 60, 0.24) 0 3px, transparent 3px 12px), repeating-linear-gradient(-45deg, rgba(251, 146, 60, 0.14) 0 2px, transparent 2px 12px); }
         .t-streak { --t1: #a3410f; --t2: #450a0a; --pat: radial-gradient(ellipse at 50% 26%, rgba(253, 224, 71, 0.6), transparent 58%), radial-gradient(circle at 18% 14%, rgba(251, 146, 60, 0.4), transparent 40%); }
@@ -3036,9 +3051,9 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .r-epic .bx-name, .r-legend .bx-name { text-shadow: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 5px rgba(0, 0, 0, 0.45)); }
         .r-epic .bx-name { background-image: linear-gradient(90deg, #f0abfc, #93c5fd, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
         .r-legend .bx-name { background-image: linear-gradient(100deg, #fde68a, #fff7c2 40%, #f59e0b 60%, #fde68a); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: nmFlow 3s linear infinite; }
-        .bx-type { display: none; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #e0e7ff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
-        .bx-text { font-size: 0.64rem; font-weight: 700; color: #f1f5ff; line-height: 1.2; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.55); }
-        .bx-rar { margin-top: 3px; padding: 1px 7px; border-radius: 999px; font-size: 0.56rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #0b1020; background: var(--rc); }
+        .bx-type { display: none; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--k-e0e7ff); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
+        .bx-text { font-size: 0.64rem; font-weight: 700; color: var(--k-f1f5ff); line-height: 1.2; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.55); }
+        .bx-rar { margin-top: 3px; padding: 1px 7px; border-radius: 999px; font-size: 0.56rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--k-0b1020); background: var(--rc); }
         .bx-rar::before { content: '●'; margin-right: 3px; }
         .r-rare .bx-rar::before { content: '◆'; }
         .r-epic .bx-rar::before { content: '✦'; }
@@ -3069,8 +3084,8 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .bx-card.big .bx-text { font-size: 1rem; line-height: 1.3; }
         .bx-card.big .bx-rar { font-size: 0.78rem; padding: 3px 12px; }
         .bxv-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-height: 100%; }
-        #bx-view { background: rgba(8, 5, 40, 0.94); }
-        .bxv-own { font-size: 0.85rem; font-weight: 800; color: #e0e7ff; text-align: center; }
+        #bx-view { background: rgba(var(--r-080528), 0.94); }
+        .bxv-own { font-size: 0.85rem; font-weight: 800; color: var(--k-e0e7ff); text-align: center; }
         .bxv-wrap .bx-btn { min-width: 160px; }
         body.no-motion .bx-card::after, body.no-motion .bx-card .bx-name { animation: none !important; }
 
@@ -3146,19 +3161,19 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .bx-btn.go { color: #052e16; background: linear-gradient(180deg, #86efac, #22c55e); border: 2px solid #dcfce7; box-shadow: 0 4px 0 #15803d; }
         .bx-btn.go:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #15803d; }
         .bx-btn.go:disabled { filter: grayscale(0.8); opacity: 0.55; }
-        .bx-btn.ghost { color: #c7d2fe; background: rgba(15, 12, 58, 0.7); border: 2px solid rgba(124, 117, 240, 0.5); }
+        .bx-btn.ghost { color: var(--k-c7d2fe); background: rgba(var(--r-0f0c3a), 0.7); border: 2px solid rgba(var(--r-7c75f0), 0.5); }
         .bx-link { align-self: center; font-weight: 800; font-size: 0.8rem; color: #f0abfc; padding: 6px 10px; }
-        .bx-modal { position: fixed; inset: 0; z-index: 52; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(8, 5, 40, 0.82); }
+        .bx-modal { position: fixed; inset: 0; z-index: 52; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(var(--r-080528), 0.82); }
         .bx-modal.hidden, .bxo.hidden { display: none; }
         .bx-modal.fresh .bx-sheet, .bx-modal.fresh .bx-sheet * { pointer-events: none; }
-        .bx-sheet { width: 100%; max-width: 440px; max-height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 22px; background: linear-gradient(180deg, #2a1f78, #130f45); border: 2px solid rgba(167, 139, 250, 0.6); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); min-height: 0; }
+        .bx-sheet { width: 100%; max-width: 440px; max-height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 22px; background: linear-gradient(180deg, var(--k-2a1f78), var(--k-130f45)); border: 2px solid rgba(167, 139, 250, 0.6); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); min-height: 0; }
         .bx-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
         .bx-h { font-size: 1.15rem; font-weight: 900; color: #fff; text-align: center; }
         .bx-sheet-head .bx-h { text-align: left; }
-        .bx-x { width: 34px; height: 34px; border-radius: 50%; color: #c7d2fe; font-weight: 900; background: rgba(0, 0, 0, 0.3); }
-        .bx-p { font-size: 0.8rem; font-weight: 700; color: #c7d2fe; line-height: 1.3; }
+        .bx-x { width: 34px; height: 34px; border-radius: 50%; color: var(--k-c7d2fe); font-weight: 900; background: rgba(0, 0, 0, 0.3); }
+        .bx-p { font-size: 0.8rem; font-weight: 700; color: var(--k-c7d2fe); line-height: 1.3; }
         .bx-intro { align-items: center; text-align: center; }
-        .bx-list { list-style: none; display: flex; flex-direction: column; gap: 8px; text-align: left; font-size: 0.84rem; font-weight: 700; color: #e0e7ff; line-height: 1.25; }
+        .bx-list { list-style: none; display: flex; flex-direction: column; gap: 8px; text-align: left; font-size: 0.84rem; font-weight: 700; color: var(--k-e0e7ff); line-height: 1.25; }
         .bx-list li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: start; }
         .bx-intro .bx-btn { width: 100%; }
         #bxp-go { width: 100%; flex-shrink: 0; }
@@ -3166,13 +3181,13 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .bxs-hero { flex-direction: row; align-items: center; gap: 14px; }
         .bxs-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
         .bxs-count { font-size: 1.25rem; font-weight: 900; color: #fde047; }
-        .bxs-hint { font-size: 0.74rem; font-weight: 700; color: #c7d2fe; line-height: 1.25; }
+        .bxs-hint { font-size: 0.74rem; font-weight: 700; color: var(--k-c7d2fe); line-height: 1.25; }
         .bxs-end { display: flex; flex-direction: column; gap: 4px; }
         .bxs-end.hidden { display: none; }
         .bxs-bar { height: 9px; border-radius: 999px; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(167, 139, 250, 0.5); overflow: hidden; }
         .bxs-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #fde047); transition: width 0.6s ease-out; }
-        .bxs-endtxt { font-size: 0.68rem; font-weight: 800; color: #e0e7ff; line-height: 1.3; }
-        .bxs-found { font-size: 0.75rem; color: #c7d2fe; font-weight: 800; }
+        .bxs-endtxt { font-size: 0.68rem; font-weight: 800; color: var(--k-e0e7ff); line-height: 1.3; }
+        .bxs-found { font-size: 0.75rem; color: var(--k-c7d2fe); font-weight: 800; }
 
         .bxo { position: fixed; inset: 0; z-index: 55; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom)); background: radial-gradient(circle at 50% 38%, #4c1d95 0%, #1e1065 45%, #08052b 100%); overflow: hidden; }
         .bxo-rays { position: absolute; left: 50%; top: 40%; width: 180vmax; height: 180vmax; margin: -90vmax 0 0 -90vmax; background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.07) 0 8deg, transparent 8deg 20deg); animation: bxSpin 30s linear infinite; pointer-events: none; }
@@ -3619,7 +3634,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         /* ============================================================================
            15. GEHEIM KAMPIOENSSCHERM
            ============================================================================ */
-        #screen-champ { position: relative; background: radial-gradient(circle at 50% 30%, #7c4a03 0%, #3b1d6e 45%, #0b0830 100%); }
+        #screen-champ { position: relative; background: radial-gradient(circle at 50% 30%, #7c4a03 0%, #3b1d6e 45%, var(--k-0b0830) 100%); }
         .ch-rays { position: absolute; left: 50%; top: 32%; width: 180vmax; height: 180vmax; margin: -90vmax 0 0 -90vmax; background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.13) 0 7deg, transparent 7deg 18deg); animation: bxSpin 40s linear infinite; pointer-events: none; }
         .ch-wrap { position: relative; z-index: 2; flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 6px 10px; text-align: center; overscroll-behavior: contain; }
         .ch-wrap > :first-child { margin-top: auto; }
@@ -3628,7 +3643,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .ch-title.show { opacity: 1; transform: none; transition: opacity 0.5s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .ch-tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 380px; }
         .ch-tiles.n10 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-        .ch-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 0 4px; border-radius: 12px; background: rgba(15, 12, 58, 0.6); border: 2px solid rgba(124, 117, 240, 0.35); opacity: 0.4; filter: grayscale(0.8); }
+        .ch-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 0 4px; border-radius: 12px; background: rgba(var(--r-0f0c3a), 0.6); border: 2px solid rgba(var(--r-7c75f0), 0.35); opacity: 0.4; filter: grayscale(0.8); }
         .ch-tile b { font-size: 1.1rem; font-weight: 900; color: #fff; line-height: 1; }
         .ch-tile span { font-size: 0.55rem; letter-spacing: 1px; color: #fbbf24; }
         .ch-tile.lit { opacity: 1; filter: none; border-color: #fbbf24; background: linear-gradient(180deg, rgba(251, 191, 36, 0.4), rgba(180, 83, 9, 0.35)); box-shadow: 0 0 14px rgba(251, 191, 36, 0.8); animation: chPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -3640,18 +3655,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .ch-msg.show { opacity: 1; }
         .ch-msg.hidden, .ch-card.hidden { display: none; }
         /* kampioenskaart: om te screenshotten en mee op te scheppen */
-        .ch-card { width: 100%; max-width: 360px; padding: 14px 14px 12px; border-radius: 20px; text-align: left; background: linear-gradient(160deg, rgba(76, 29, 149, 0.92), rgba(30, 27, 75, 0.95)); border: 2px solid #fbbf24; box-shadow: 0 0 0 1px #78350f inset, 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(251, 191, 36, 0.3); opacity: 0; transform: translateY(12px); transition: opacity 0.6s, transform 0.6s; }
+        .ch-card { width: 100%; max-width: 360px; padding: 14px 14px 12px; border-radius: 20px; text-align: left; background: linear-gradient(160deg, rgba(76, 29, 149, 0.92), rgba(var(--r-1e1b4b), 0.95)); border: 2px solid #fbbf24; box-shadow: 0 0 0 1px #78350f inset, 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(251, 191, 36, 0.3); opacity: 0; transform: translateY(12px); transition: opacity 0.6s, transform 0.6s; }
         .ch-card.show { opacity: 1; transform: none; }
         .chc-head { display: flex; align-items: center; gap: 12px; }
-        .chc-av.av { flex: 0 0 auto; width: 54px; height: 54px; font-size: 2.1rem; background: rgba(15, 12, 58, 0.7); --ring: 3px; --ring-in: -2px; }
+        .chc-av.av { flex: 0 0 auto; width: 54px; height: 54px; font-size: 2.1rem; background: rgba(var(--r-0f0c3a), 0.7); --ring: 3px; --ring-in: -2px; }
         .chc-who { display: flex; flex-direction: column; min-width: 0; }
         .chc-name { font-size: 1.25rem; font-weight: 900; color: #fff; line-height: 1.15; overflow-wrap: anywhere; }
         .chc-line { font-size: 1rem; font-weight: 900; color: #fde68a; line-height: 1.2; }
         .chc-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
-        .chc-t { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 3px 6px; border-radius: 12px; background: rgba(15, 12, 58, 0.55); border: 1px solid rgba(251, 191, 36, 0.3); text-align: center; }
+        .chc-t { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 3px 6px; border-radius: 12px; background: rgba(var(--r-0f0c3a), 0.55); border: 1px solid rgba(251, 191, 36, 0.3); text-align: center; }
         .chc-i { font-size: 1rem; line-height: 1.1; }
         .chc-t b { font-size: 0.95rem; font-weight: 900; color: #fff; white-space: nowrap; }
-        .chc-t small { font-size: 0.62rem; font-weight: 800; color: #c7d2fe; line-height: 1.15; }
+        .chc-t small { font-size: 0.62rem; font-weight: 800; color: var(--k-c7d2fe); line-height: 1.15; }
         .chc-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin-top: 10px; font-size: 0.72rem; font-weight: 800; color: #fde68a; }
         .chc-foot .pr-mini { margin-right: 0; }
         .ch-actions { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 8px; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.5s; }
@@ -3661,7 +3676,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .ch-row .bx-btn { flex: 1; min-width: 0; white-space: nowrap; font-size: 0.9rem; padding: 0 8px; }
         .mastery-total.champ-on { color: #422006 !important; background: linear-gradient(180deg, #fde047, #f59e0b); border-radius: 999px; padding: 1px 8px; cursor: pointer; box-shadow: 0 0 10px rgba(251, 191, 36, 0.8); animation: bxBadge 1.8s ease-in-out infinite; }
         /* langere, grotere opbouw: eerst donker, dan tegels één voor één, een gouden golf, en dan de trofee met een klap */
-        #screen-champ::before { content: ''; position: absolute; inset: 0; z-index: 1; background: #05031a; opacity: 0; pointer-events: none; transition: opacity 0.8s ease; }
+        #screen-champ::before { content: ''; position: absolute; inset: 0; z-index: 1; background: var(--k-05031a); opacity: 0; pointer-events: none; transition: opacity 0.8s ease; }
         #screen-champ.ch-dark::before { opacity: 0.72; }
         #screen-champ.ch-dark .ch-rays { opacity: 0; }
         .ch-rays { transition: opacity 1.6s ease; }
@@ -3732,13 +3747,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(124, 117, 240, 0.18);
-            border: 1.5px solid rgba(165, 163, 230, 0.55);
+            background: rgba(var(--r-7c75f0), 0.18);
+            border: 1.5px solid rgba(var(--r-a5a3e6), 0.55);
             border-bottom-width: 5px;
             color: #fff;
             font-weight: 900;
         }
-        .btn-smart:active:not(:disabled) { transform: translateY(3px); background: rgba(124, 117, 240, 0.3); border-bottom-width: 2px; }
+        .btn-smart:active:not(:disabled) { transform: translateY(3px); background: rgba(var(--r-7c75f0), 0.3); border-bottom-width: 2px; }
         .sm-icon { font-size: 1.25rem; line-height: 1; }
         .sm-main { font-size: clamp(0.78rem, 3.3vw, 0.95rem); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.05; }
         @media (prefers-reduced-motion: reduce) {
@@ -3749,11 +3764,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
            Heatmap en rondesamenvatting in het nachtthema (zelfde stijl als instellingen, boosters en tafelkeuze)
            ==================================================================== */
         #screen-summary .card, #screen-heatmap .modal-card {
-            background: linear-gradient(180deg, rgba(34, 29, 96, 0.92), rgba(15, 12, 58, 0.94));
+            background: linear-gradient(180deg, rgba(var(--r-221d60), 0.92), rgba(var(--r-0f0c3a), 0.94));
             border: 1.5px solid var(--panel-line);
-            box-shadow: 0 0 26px rgba(124, 117, 240, 0.22), 0 14px 34px rgba(5, 3, 30, 0.5);
+            box-shadow: 0 0 26px rgba(var(--r-7c75f0), 0.22), 0 14px 34px rgba(var(--r-05031e), 0.5);
         }
-        #screen-heatmap.modal-backdrop { background: rgba(8, 5, 40, 0.72); }
+        #screen-heatmap.modal-backdrop { background: rgba(var(--r-080528), 0.72); }
         /* v69: meer ruimte voor de vakjes: koprij en kolom met tafelnummers smal, minder dubbele marges, legenda naast de titel */
         .heatmap-grid { grid-template-columns: 16px repeat(var(--hm-c, 12), minmax(0, 1fr)); grid-template-rows: 16px repeat(var(--hm-c, 12), minmax(0, 1fr)); }
         #screen-heatmap.modal-backdrop { padding: clamp(4px, 1vh, 10px) 6px; }
@@ -3763,22 +3778,22 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .hm-cell { font-size: clamp(0.6rem, 2.9vw, 0.8rem); }
         .hm-head { font-size: clamp(0.6rem, 2.7vw, 0.75rem); }
         .heatmap-detail .hd-need { color: #fcd34d; font-weight: 800; }
-        #screen-heatmap .modal-card { background: linear-gradient(180deg, #221d60, #0f0c3a); }
+        #screen-heatmap .modal-card { background: linear-gradient(180deg, var(--k-221d60), var(--k-0f0c3a)); }
         #screen-summary .end-title { color: #ffffff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
         #screen-summary .end-badge { background: linear-gradient(180deg, #fde047, #f59e0b); border: 2px solid #fff3b0; box-shadow: 0 3px 0 #b45309; }
-        #screen-summary .stat-box { background: rgba(15, 12, 58, 0.6); border: 1.5px solid var(--panel-line); }
-        #screen-summary .stat-label { color: #a5a3e6; }
+        #screen-summary .stat-box { background: rgba(var(--r-0f0c3a), 0.6); border: 1.5px solid var(--panel-line); }
+        #screen-summary .stat-label { color: var(--k-a5a3e6); }
         #screen-summary .stat-val-score { color: #86efac; }
-        #screen-summary .stat-val-score span + span { color: #a5a3e6; }
+        #screen-summary .stat-val-score span + span { color: var(--k-a5a3e6); }
         #screen-summary .stat-val-time { color: #fde68a; }
         #screen-summary .extra-chip { background: rgba(253, 224, 71, 0.12); border: 1.5px solid rgba(252, 211, 77, 0.65); color: #fde68a; }
         #screen-summary .mistakes-box { background: rgba(244, 63, 94, 0.13); border: 1.5px solid rgba(251, 113, 133, 0.5); }
         #screen-summary .mistakes-title { color: #fda4af; }
-        #screen-summary .mistake-chip { background: rgba(15, 12, 58, 0.7); border: 1px solid rgba(251, 113, 133, 0.45); color: #e0e7ff; }
+        #screen-summary .mistake-chip { background: rgba(var(--r-0f0c3a), 0.7); border: 1px solid rgba(251, 113, 133, 0.45); color: var(--k-e0e7ff); }
         #screen-summary .mistake-chip .bad { color: #fda4af; }
         #screen-summary .mistake-chip .good { color: #86efac; }
 
-        .heatmap-panel { background: rgba(8, 6, 36, 0.5); border: 1.5px solid var(--panel-line); }
+        .heatmap-panel { background: rgba(var(--r-080624), 0.5); border: 1.5px solid var(--panel-line); }
         .heatmap-heading { color: #fcd34d; font-weight: 900; font-size: 0.9rem; }
         /* Overzicht: Terug-knop links in de koprij (zoals op het profiel), titel ernaast, wisknop rechts */
         #screen-heatmap .heatmap-top { justify-content: flex-start; gap: 8px; }
@@ -3793,20 +3808,20 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .btn-reset-stats .rs-lbl { position: relative; z-index: 1; }
         .btn-reset-stats.on { color: #fff1f2; border-color: rgba(251, 113, 133, 0.8); }
         .btn-reset-stats.back .rs-fill { transition: transform 0.25s ease-out; }
-        .btn-reset-stats { background: rgba(15, 12, 58, 0.6); border: 1.5px solid rgba(124, 117, 240, 0.45); color: #c7d2fe; font-weight: 800; }
+        .btn-reset-stats { background: rgba(var(--r-0f0c3a), 0.6); border: 1.5px solid rgba(var(--r-7c75f0), 0.45); color: var(--k-c7d2fe); font-weight: 800; }
         .btn-reset-stats:hover { background: rgba(244, 63, 94, 0.2); border-color: rgba(251, 113, 133, 0.7); color: #fecdd3; }
         .reset-confirm { background: rgba(244, 63, 94, 0.16); border: 1.5px solid rgba(251, 113, 133, 0.55); color: #fecdd3; }
         .btn-confirm-yes { background: linear-gradient(180deg, #fb7185, #e11d48); color: #fff; }
-        .btn-confirm-no { background: rgba(15, 12, 58, 0.7); border: 1px solid rgba(124, 117, 240, 0.5); color: #c7d2fe; }
-        .heatmap-legend { color: #c7d2fe; }
+        .btn-confirm-no { background: rgba(var(--r-0f0c3a), 0.7); border: 1px solid rgba(var(--r-7c75f0), 0.5); color: var(--k-c7d2fe); }
+        .heatmap-legend { color: var(--k-c7d2fe); }
         .legend-dot { box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.28); }
-        .legend-dot.ld-new { background: #34307a; border: 1px solid #5a55b8; }
+        .legend-dot.ld-new { background: var(--k-34307a); border: 1px solid var(--k-5a55b8); }
         .legend-dot.ld-fast { background: linear-gradient(180deg, #34d399, #059669); }
         .legend-dot.ld-slow { background: linear-gradient(180deg, #fcd34d, #f59e0b); }
         .legend-dot.ld-hard { background: linear-gradient(180deg, #fb7185, #e11d48); }
-        .hm-head { color: #8d8ad6; }
-        .hm-head.col { color: #c7d2fe; }
-        .hm-cell { background: var(--panel); border: 0; border-bottom: 3px solid var(--panel-edge); border-radius: 6px; color: #a5a3e6; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+        .hm-head { color: var(--k-8d8ad6); }
+        .hm-head.col { color: var(--k-c7d2fe); }
+        .hm-cell { background: var(--panel); border: 0; border-bottom: 3px solid var(--panel-edge); border-radius: 6px; color: var(--k-a5a3e6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
         .hm-cell.dt-boss { position: relative; }
         .hm-dt { position: absolute; top: 4px; right: 4px; font-size: 0.7em; font-style: normal; line-height: 1; text-shadow: none; pointer-events: none; }
         .hm-cell.fast { background: linear-gradient(180deg, #34d399, #059669); border-bottom-color: #065f46; color: #ffffff; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
@@ -3814,15 +3829,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .hm-cell.hard { background: linear-gradient(180deg, #fb7185, #e11d48); border-bottom-color: #9f1239; color: #ffffff; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
         .hm-cell.dt-boss { box-shadow: inset 0 0 0 2px #fcd34d; }
         .hm-cell.active-cell { outline: 2.5px solid #ffffff; outline-offset: -1px; box-shadow: 0 0 10px rgba(255, 255, 255, 0.55); }
-        .heatmap-detail { background: rgba(15, 12, 58, 0.7); border: 1.5px solid var(--panel-line); color: #c7d2fe; }
+        .heatmap-detail { background: rgba(var(--r-0f0c3a), 0.7); border: 1.5px solid var(--panel-line); color: var(--k-c7d2fe); }
         .heatmap-detail strong { color: #ffffff; }
         .heatmap-detail .hd-count { color: #fcd34d; }
         .heatmap-detail .hd-time { color: #86efac; }
         .btn-end-primary { background: linear-gradient(180deg, #86efac, #22c55e); color: #052e16; border: 2px solid #dcfce7; box-shadow: 0 4px 0 #15803d; }
         .btn-end-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 #15803d; }
-        .btn-end-secondary { background: rgba(15, 12, 58, 0.7); border: 2px solid rgba(124, 117, 240, 0.5); color: #c7d2fe; }
-        .btn-modal-close { background: linear-gradient(180deg, #8b84ff, #5b52e8); border: 2px solid #c7d2fe; box-shadow: 0 4px 0 #3730a3; }
-        .btn-modal-close:active { transform: translateY(3px); box-shadow: 0 1px 0 #3730a3; }
+        .btn-end-secondary { background: rgba(var(--r-0f0c3a), 0.7); border: 2px solid rgba(var(--r-7c75f0), 0.5); color: var(--k-c7d2fe); }
+        .btn-modal-close { background: linear-gradient(180deg, var(--k-8b84ff), var(--k-5b52e8)); border: 2px solid var(--k-c7d2fe); box-shadow: 0 4px 0 var(--k-3730a3); }
+        .btn-modal-close:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--k-3730a3); }
 
         /* ============================================================================
            17. BONUSRONDE: speciale vormgeving die in een minuut steeds uitbundiger wordt
@@ -3887,13 +3902,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .bn-quit.armed { color: #fff; background: #be123c; border-color: #fb7185; border-bottom-color: #881337; font-size: 0.7rem; letter-spacing: 0; width: 56px; }
         .bn-timer { justify-self: center; display: flex; align-items: baseline; gap: 5px; font-weight: 900; font-size: clamp(2.1rem, 9.4vw, 2.9rem); line-height: 1; font-variant-numeric: tabular-nums;
             text-shadow: 0 3px 0 rgba(0, 0, 0, 0.4), 0 0 calc(8px + 22px * var(--bi)) hsl(var(--bh) 100% 72% / 0.9); }
-        .bn-timer small { font-size: 0.8rem; font-weight: 800; color: #e0e7ff; opacity: 0.8; text-shadow: none; }
+        .bn-timer small { font-size: 0.8rem; font-weight: 800; color: var(--k-e0e7ff); opacity: 0.8; text-shadow: none; }
         .bn-timer.tick { animation: bnTick 0.45s var(--spring); }
         @keyframes bnTick { 0% { transform: scale(1.28); } 100% { transform: none; } }
         #screen-bonus.late .bn-timer { color: #fecaca; }
         #screen-bonus.late5 .bn-timer { color: #fde047; }
         .bn-score { height: 38px; padding: 0 14px; border-radius: 14px; display: flex; align-items: center; gap: 6px; font-weight: 900; font-size: 1.2rem; color: #86efac;
-            background: rgba(10, 6, 50, 0.65); border: 2px solid hsl(var(--bh) 70% 62% / 0.75); box-shadow: 0 0 calc(6px + 16px * var(--bi)) hsl(var(--bh) 95% 62% / 0.45); }
+            background: rgba(var(--r-0a0632), 0.65); border: 2px solid hsl(var(--bh) 70% 62% / 0.75); box-shadow: 0 0 calc(6px + 16px * var(--bi)) hsl(var(--bh) 95% 62% / 0.45); }
         .bn-score b { color: #fff; min-width: 1.3ch; text-align: center; font-variant-numeric: tabular-nums; }
         .bn-score.bump { animation: bnBump 0.3s var(--spring); }
         @keyframes bnBump { 0% { transform: scale(1.3); } 100% { transform: none; } }
@@ -3944,19 +3959,19 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .bn-opt.reveal, .bn-opt.reveal:nth-child(n) { background: linear-gradient(180deg, #dcfce7, #86efac); border-bottom-color: #15803d; color: #14532d; text-shadow: none; }
         .bn-num { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: clamp(7px, 1.3vh, 11px); }
         .bn-disp { flex-shrink: 0; height: clamp(54px, 7.6vh, 70px); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: clamp(2rem, 7.6vw, 2.7rem); font-weight: 900; color: #fff; font-variant-numeric: tabular-nums;
-            background: rgba(8, 4, 40, 0.72); border: 3px solid hsl(var(--bh) 80% 62% / 0.85); box-shadow: inset 0 0 18px hsl(var(--bh) 90% 55% / 0.35), 0 0 calc(2px + 18px * var(--bi)) hsl(var(--bh) 95% 60% / 0.4); }
+            background: rgba(var(--r-080428), 0.72); border: 3px solid hsl(var(--bh) 80% 62% / 0.85); box-shadow: inset 0 0 18px hsl(var(--bh) 90% 55% / 0.35), 0 0 calc(2px + 18px * var(--bi)) hsl(var(--bh) 95% 60% / 0.4); }
         .bn-disp.placeholder { color: rgba(255, 255, 255, 0.35); }
         .bn-disp.correct { background: rgba(5, 150, 105, 0.75); border-color: #6ee7b7; }
         .bn-disp.wrong { background: rgba(190, 18, 60, 0.7); border-color: #fda4af; animation: shake 0.3s ease; }
         .bn-pad { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: clamp(6px, 1.1vh, 10px); }
-        .bn-key { border-radius: 18px; font-size: clamp(1.4rem, 5.6vw, 2rem); font-weight: 900; color: #1e1b4b; background: linear-gradient(180deg, #eef2ff, #c7d2fe); border: 0; border-bottom: 6px solid #6366f1; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), 0 5px 10px rgba(0, 0, 0, 0.25); }
+        .bn-key { border-radius: 18px; font-size: clamp(1.4rem, 5.6vw, 2rem); font-weight: 900; color: var(--k-1e1b4b); background: linear-gradient(180deg, var(--k-eef2ff), var(--k-c7d2fe)); border: 0; border-bottom: 6px solid var(--k-6366f1); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), 0 5px 10px rgba(0, 0, 0, 0.25); }
         .bn-key:active:not(:disabled) { transform: translateY(4px); border-bottom-width: 2px; }
         .bn-key.back { background: linear-gradient(180deg, #fde68a, #f59e0b); border-bottom-color: #b45309; color: #422006; }
         .bn-key.ok { background: linear-gradient(180deg, #86efac, #16a34a); border-bottom-color: #14532d; color: #fff; font-size: clamp(1.05rem, 4.4vw, 1.4rem); }
 
         /* ----- meldingen over het spel heen ----- */
-        .bn-over { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 6px; background: rgba(8, 4, 40, 0.8); border-radius: 22px; }
-        .bn-cdown { background: rgba(8, 4, 40, 0.55); }
+        .bn-over { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 6px; background: rgba(var(--r-080428), 0.8); border-radius: 22px; }
+        .bn-cdown { background: rgba(var(--r-080428), 0.55); }
         .bn-cdown span { font-size: clamp(7rem, 38vw, 11rem); font-weight: 900; color: #fff; text-shadow: 0 0 40px #fde047, 0 8px 0 rgba(0, 0, 0, 0.4); }
         .bn-cdown span.tick { animation: bnCd 0.65s cubic-bezier(0.2, 1.2, 0.3, 1) both; }
         @keyframes bnCd { 0% { transform: scale(2.4); opacity: 0; } 35% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.82); opacity: 0.9; } }
@@ -3964,7 +3979,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .bn-timeup span { font-size: clamp(4.4rem, 24vw, 8rem); font-weight: 900; color: #fde047; text-shadow: 0 0 40px rgba(253, 224, 71, 0.9), 0 8px 0 #7c2d12; animation: bnTimeUp 1.5s cubic-bezier(0.2, 1.3, 0.3, 1) both; }
         @keyframes bnTimeUp { 0% { transform: scale(3); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 80% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
         .bn-intro-card { width: 100%; max-width: 380px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 20px 18px 14px; border-radius: 28px;
-            background: linear-gradient(180deg, #3b1d8f, #1a0f5e); border: 3px solid #fde047; box-shadow: 0 0 40px rgba(253, 224, 71, 0.45), 0 20px 50px rgba(0, 0, 0, 0.6); animation: sheetIn 0.5s var(--spring); }
+            background: linear-gradient(180deg, #3b1d8f, var(--k-1a0f5e)); border: 3px solid #fde047; box-shadow: 0 0 40px rgba(253, 224, 71, 0.45), 0 20px 50px rgba(0, 0, 0, 0.6); animation: sheetIn 0.5s var(--spring); }
         .bn-intro-bolt { font-size: 3rem; line-height: 1; filter: drop-shadow(0 0 16px rgba(253, 224, 71, 0.9)); animation: bnBolt 1.4s ease-in-out infinite; }
         @keyframes bnBolt { 0%, 100% { transform: scale(1) rotate(-4deg); } 50% { transform: scale(1.15) rotate(4deg); } }
         .bn-intro-kick { font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 900; color: #fde68a; }
@@ -3973,12 +3988,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .bn-go { width: 100%; min-height: 56px; border-radius: 999px; font-size: 1.35rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: #052e16; background: linear-gradient(180deg, #bbf7d0, #22c55e); border: 3px solid #dcfce7; box-shadow: 0 6px 0 #15803d, 0 0 26px rgba(74, 222, 128, 0.5); animation: bnGoPulse 1.6s ease-in-out infinite; }
         @keyframes bnGoPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
         .bn-go:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #15803d; }
-        .bn-later { font-weight: 800; font-size: 0.85rem; color: #c7d2fe; padding: 6px 14px; }
+        .bn-later { font-weight: 800; font-size: 0.85rem; color: var(--k-c7d2fe); padding: 6px 14px; }
 
         /* ----- overwinningsscherm van de bonusronde ----- */
         #screen-bonusvictory { position: relative; }
         .bv-stage { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: var(--radius-xl); display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; padding: clamp(14px, 2.4vh, 22px) 14px; color: #fff; --bi: 0; --bp: 0;
-            background: radial-gradient(circle at 50% 42%, hsl(calc(250 + 120 * var(--bi)) 60% 22%) 0%, #1e1250 55%, #0b0728 100%); border: 2px solid #f59e0b; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 60px rgba(245, 158, 11, 0.25); }
+            background: radial-gradient(circle at 50% 42%, hsl(calc(250 + 120 * var(--bi)) 60% 22%) 0%, #1e1250 55%, var(--k-0b0728) 100%); border: 2px solid #f59e0b; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 60px rgba(245, 158, 11, 0.25); }
         .bv-rays { position: absolute; left: 50%; top: 44%; width: 190vmax; height: 190vmax; margin: -95vmax 0 0 -95vmax; pointer-events: none; opacity: calc(0.05 + 0.5 * var(--bi)); transition: opacity 0.3s; background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.2) 0 8deg, transparent 8deg 22deg); animation: bxSpin 30s linear infinite; }
         .bv-rays.b { background: repeating-conic-gradient(from 5deg, rgba(244, 114, 182, 0.3) 0 5deg, transparent 5deg 15deg); animation-duration: 18s; animation-direction: reverse; opacity: calc(0.45 * var(--bi)); }
         .bv-top { position: relative; z-index: 2; text-align: center; display: flex; flex-direction: column; gap: 4px; }
@@ -4306,14 +4321,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         /* eindmoment: een korte fade; de laatste stap geeft de laag ook nul oppervlak, zodat ze nooit taps kan tegenhouden */
         @keyframes spEnd { 0%, 95% { transform: none; } 100% { opacity: 0; visibility: hidden; transform: scale(0); } }
         @keyframes spSafe { 0%, 95% { transform: none; } 100% { opacity: 0; visibility: hidden; transform: scale(0); } }
-        .sp-back { position: absolute; inset: 0; background: #1e1b4b; animation: spBackOut 0.4s ease-in-out 1.45s forwards; }
+        .sp-back { position: absolute; inset: 0; background: var(--k-1e1b4b); animation: spBackOut 0.4s ease-in-out 1.45s forwards; }
         @keyframes spBackOut { to { opacity: 0; } }
-        .sp-sky { position: absolute; inset: 0; background: radial-gradient(120% 60% at 50% -8%, #4a3bb8 0%, rgba(74, 59, 184, 0) 62%), radial-gradient(100% 45% at 50% 112%, #86307f 0%, rgba(134, 48, 127, 0) 68%), linear-gradient(180deg, var(--night-1), var(--night-2)); animation: fadeIn2 0.7s var(--ease-out) both; }
+        .sp-sky { position: absolute; inset: 0; background: radial-gradient(120% 60% at 50% -8%, var(--k-4a3bb8) 0%, rgba(var(--r-4a3bb8), 0) 62%), radial-gradient(100% 45% at 50% 112%, #86307f 0%, rgba(134, 48, 127, 0) 68%), linear-gradient(180deg, var(--night-1), var(--night-2)); animation: fadeIn2 0.7s var(--ease-out) both; }
         .sp-stars { position: absolute; inset: 0; background-image: radial-gradient(1.6px 1.6px at 22px 34px, rgba(255, 255, 255, 0.95), transparent), radial-gradient(1px 1px at 96px 88px, rgba(255, 255, 255, 0.7), transparent), radial-gradient(2px 2px at 154px 22px, rgba(253, 230, 138, 0.95), transparent), radial-gradient(1px 1px at 64px 146px, rgba(255, 255, 255, 0.8), transparent), radial-gradient(1.4px 1.4px at 128px 120px, rgba(196, 181, 253, 0.9), transparent); background-size: 190px 170px; animation: spStars 0.9s ease-out 0.15s both; }
         @keyframes spStars { from { opacity: 0; } to { opacity: 0.9; } }
         .sp-rays { position: absolute; left: 50%; top: 50%; width: 150vmin; height: 150vmin; margin: -75vmin 0 0 -75vmin; background: repeating-conic-gradient(rgba(253, 224, 71, 0) 0deg, rgba(253, 224, 71, 0.26) 4deg, rgba(253, 224, 71, 0) 8deg, rgba(253, 224, 71, 0) 18deg); -webkit-mask-image: radial-gradient(circle closest-side, #000 16%, transparent 100%); mask-image: radial-gradient(circle closest-side, #000 16%, transparent 100%); opacity: 0; animation: spRays 1.25s ease-out 0.4s both; will-change: transform, opacity; }
         @keyframes spRays { 0% { opacity: 0; transform: rotate(-8deg) scale(0.55); } 30% { opacity: 1; } 100% { opacity: 0; transform: rotate(34deg) scale(1.12); } }
-        .sp-bloom { position: absolute; left: 50%; top: 50%; width: calc(var(--sp-size) * 3.2); height: calc(var(--sp-size) * 3.2); margin: calc(var(--sp-size) * -1.6) 0 0 calc(var(--sp-size) * -1.6); border-radius: 50%; background: radial-gradient(circle closest-side, rgba(199, 210, 254, 0.55) 0%, rgba(129, 140, 248, 0.28) 40%, rgba(129, 140, 248, 0) 100%); opacity: 0; animation: spBloom 1.3s var(--ease-out) 0.15s both; will-change: transform, opacity; }
+        .sp-bloom { position: absolute; left: 50%; top: 50%; width: calc(var(--sp-size) * 3.2); height: calc(var(--sp-size) * 3.2); margin: calc(var(--sp-size) * -1.6) 0 0 calc(var(--sp-size) * -1.6); border-radius: 50%; background: radial-gradient(circle closest-side, rgba(var(--r-c7d2fe), 0.55) 0%, rgba(var(--r-818cf8), 0.28) 40%, rgba(var(--r-818cf8), 0) 100%); opacity: 0; animation: spBloom 1.3s var(--ease-out) 0.15s both; will-change: transform, opacity; }
         @keyframes spBloom { 0% { opacity: 0; transform: scale(0.3); } 35% { opacity: 1; } 100% { opacity: 0.75; transform: scale(1); } }
         .sp-ring { position: absolute; left: 50%; top: 50%; width: var(--sp-size); height: var(--sp-size); margin: calc(var(--sp-size) / -2) 0 0 calc(var(--sp-size) / -2); border-radius: 22%; border: 3px solid rgba(253, 224, 71, 0.9); box-shadow: 0 0 18px rgba(251, 191, 36, 0.55), inset 0 0 14px rgba(251, 191, 36, 0.3); opacity: 0; animation: spRing 0.85s cubic-bezier(0.15, 0.7, 0.3, 1) 0.42s both; will-change: transform, opacity; }
         .sp-ring.r2 { border-color: rgba(196, 181, 253, 0.85); box-shadow: 0 0 18px rgba(167, 139, 250, 0.5), inset 0 0 14px rgba(167, 139, 250, 0.28); animation-delay: 0.56s; }
@@ -4341,7 +4356,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             76% { transform: scale(0.96) rotate(-1.5deg); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
             100% { opacity: 1; transform: scale(1) rotate(0deg); }
         }
-        .sp-mark { display: block; width: 100%; height: 100%; filter: drop-shadow(0 6px 14px rgba(10, 8, 40, 0.5)) drop-shadow(0 0 22px rgba(129, 140, 248, 0.5)); }
+        .sp-mark { display: block; width: 100%; height: 100%; filter: drop-shadow(0 6px 14px rgba(var(--r-0a0828), 0.5)) drop-shadow(0 0 22px rgba(var(--r-818cf8), 0.5)); }
         .sp-shine { position: absolute; inset: 0; border-radius: 21.9%; overflow: hidden; pointer-events: none; }
         .sp-shine i { position: absolute; top: -20%; left: 0; width: 38%; height: 140%; background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 50%, rgba(255, 255, 255, 0) 100%); opacity: 0; transform: translateX(-150%) skewX(-18deg); animation: spShine 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.85s both; will-change: transform, opacity; }
         @keyframes spShine { 0% { opacity: 0; transform: translateX(-150%) skewX(-18deg); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(330%) skewX(-18deg); } }
@@ -4360,6 +4375,174 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         /* tikken = overslaan: snel wegfaden; het scherm blijft nog heel even liggen zodat de tik niet doorvalt naar de app */
         html .splash.sp-skip { animation: spSkip 0.2s ease-out forwards; }
         @keyframes spSkip { to { opacity: 0; } }
+
+        /* ============================================================================
+           KERSTTHEMA (html.xmas, schakelaar in de instellingen; vanzelf aan van 20 december t/m 6 januari)
+           - Kleuren: de indigo/blauwpaarse UI-kleuren staan als variabelen (--k-xxxxxx / --r-xxxxxx, zelfde waarde als het
+             oude kleurnummer). Hier krijgen ze dezelfde helderheid in diepgroen (OKLCH). Zeldzaamheden, cosmetica,
+             avondmarkt, prestige en de reeksniveaus houden hun eigen kleuren.
+           - Lichtjes en sneeuw: losse lagen (#xm-deco, gemaakt door het script) die alleen transform/opacity animeren.
+           - Sneeuwlaagjes: ::before op kaarten en knoppen (::after op de somkaart); ze groeien met --xm-cap (html.xm-s1..4).
+           ============================================================================ */
+        html.xmas {
+            --k-05031a: #000a03; --k-0b0728: #001207; --k-0b0830: #001509; --k-0b1020: #05150c; --k-0f0c3a: #001b0d; --k-0f172a: #091c12;
+            --k-10124a: #002312; --k-120b3a: #001c0d; --k-130f45: #002111; --k-17143f: #002312; --k-1a0f5e: #002b17; --k-1a1346: #002513;
+            --k-1a1456: #002a17; --k-1a1650: #002916; --k-1e1b4b: #002c18; --k-1e3a8a: #00502f; --k-221d60: #00341d; --k-2a1f6e: #003b21;
+            --k-2a1f78: #003e23; --k-2a2760: #003b22; --k-2b2a7a: #004427; --k-2e2a8a: #00492b; --k-312e81: #004a2b; --k-34307a: #004a2b;
+            --k-3730a3: #005633; --k-38338a: #005030; --k-3a3490: #005331; --k-4338ca: #00683f; --k-4a3bb8: #00663e; --k-4c47a8: #006940;
+            --k-4f46e5: #007a4b; --k-5a55b8: #00794a; --k-5b52e8: #008451; --k-6366f1: #009543; --k-6d66d8: #149144; --k-7c75f0: #23a350;
+            --k-7d79c4: #549563; --k-818cf8: #4cb067; --k-8b84ff: #3ab260; --k-8d8ad6: #65a673; --k-a5a3e6: #84bb8f; --k-a5b4fc: #8dca99;
+            --k-c7d2fe: #c2dccd; --k-dbe2ff: #d8e8de; --k-e0e7ff: #deece4; --k-eef2ff: #edf5f0; --k-f1f5ff: #f1f7f3;
+            --r-05031e: 0, 11, 4; --r-080428: 0, 16, 6; --r-080528: 0, 16, 6; --r-080624: 0, 16, 6; --r-0a0632: 0, 21, 8; --r-0a0828: 0, 19, 7;
+            --r-0f0c3a: 0, 27, 13; --r-0f172a: 9, 28, 18; --r-1e1b4b: 0, 44, 24; --r-221d60: 0, 52, 29; --r-4a3bb8: 0, 102, 62;
+            --r-4f46e5: 0, 122, 75; --r-7c75f0: 35, 163, 80; --r-818cf8: 76, 176, 103; --r-a5a3e6: 132, 187, 143; --r-c7d2fe: 194, 220, 205;
+            --xm-cap: 0.35;
+            --xm-drift: 0.3;
+            --xm-hat: inline;
+        }
+        html.xmas.xm-s1 { --xm-cap: 0.55; --xm-drift: 0.45; }
+        html.xmas.xm-s2 { --xm-cap: 0.72; --xm-drift: 0.62; }
+        html.xmas.xm-s3 { --xm-cap: 0.87; --xm-drift: 0.8; }
+        html.xmas.xm-s4 { --xm-cap: 1; --xm-drift: 1; }
+        html.xmas, html.xmas body { background-color: #03150c; }
+        html.xmas body {
+            background:
+                radial-gradient(120% 60% at 50% -8%, #1d6b43 0%, rgba(29, 107, 67, 0) 62%),
+                radial-gradient(100% 45% at 50% 112%, #7a1626 0%, rgba(122, 22, 38, 0) 68%),
+                linear-gradient(180deg, #0a3a22, #03150c);
+        }
+        /* ruimte voor het lichtsnoer bovenaan */
+        html.xmas .app-shell { padding-top: calc(max(clamp(6px, 1.4vh, 14px), env(safe-area-inset-top)) + 16px); }
+        /* geselecteerde tafels: om en om kerstrood en dennengroen (eigen knopkleuren uit de winkel gaan voor) */
+        :where(html.xmas) .table-btn { --h: 150; }
+        :where(html.xmas) .table-btn:nth-child(odd) { --h: 354; }
+        :where(html.xmas) body:not([data-btn^="bt_"]) .table-btn.selected {
+            background: linear-gradient(180deg, hsl(var(--h) 60% 40%), hsl(var(--h) 72% 26%));
+            border-bottom-color: hsl(var(--h) 80% 14%);
+            text-shadow: 0 2px 0 hsl(var(--h) 80% 14%);
+        }
+        :where(html.xmas) body:not([data-btn^="bt_"]) .table-btn.selected:nth-child(odd) {
+            background: linear-gradient(180deg, hsl(var(--h) 72% 54%), hsl(var(--h) 76% 37%));
+            border-bottom-color: hsl(var(--h) 80% 21%);
+            text-shadow: 0 2px 0 hsl(var(--h) 80% 21%);
+        }
+        /* XP-balken: kerstrood met de gewone glans */
+        html.xmas .hp-fill, html.xmas .pp-fill, html.xmas .xp-bar-fill {
+            background: linear-gradient(90deg, #b3122b, #ef3b4f 55%, #ff8a8a);
+            box-shadow: 0 0 8px rgba(255, 90, 100, 0.7);
+        }
+        /* puntenwinkel als kerstmarkt: dennengroen naar warm rood, rood-wit gestreepte luifel */
+        html.xmas #screen-market { background: linear-gradient(180deg, #05240f 0%, #0c4426 38%, #5e1426 74%, #9b2638 100%); }
+        html.xmas .mk-awning, html.xmas .mk-awning::after { background: repeating-linear-gradient(90deg, #e0283c 0 22px, #fff6ee 22px 44px); }
+        /* overwinningsscherm: licht op een donkergroene leegte */
+        html.xmas .vx-stage { background: #03170c; }
+        html.xmas .vx-void {
+            background:
+                radial-gradient(70% 52% at var(--cx) var(--cy), rgba(var(--a-rgb), 0.12) 0%, rgba(var(--a-rgb), 0) 70%),
+                radial-gradient(125% 92% at var(--cx) var(--cy), #0e5530 0%, #0a3d22 28%, #04190d 66%, #010904 100%);
+        }
+        /* nog niet gevonden kaarten in de verzameling: groen in plaats van grijsblauw */
+        html.xmas .bx-card.lock, html.xmas .bx-card.lock.r-legend { --t1: #1b4a31; --t2: #0b2a1a; border-color: #3d7a58; background: linear-gradient(165deg, #1b4a31, #0b2a1a); }
+        html.xmas .bx-card.lock .bx-name { -webkit-text-fill-color: #9fc7b0; color: #9fc7b0; }
+        /* logo: groen met een kerstmuts. De muts zit in het logo-symbool (in de <use>-kopie werken alleen geërfde waarden, vandaar --xm-hat) */
+        .lgm-hat { display: var(--xm-hat, none); }
+        html.xmas .brand-icon, html.xmas .sp-mark { overflow: visible; }
+        html.xmas #lgm-bg stop:nth-child(1) { stop-color: #2fa45f; }
+        html.xmas #lgm-bg stop:nth-child(2) { stop-color: #13703d; }
+        html.xmas #lgm-bg stop:nth-child(3) { stop-color: #06331b; }
+        html.xmas #lgm-glow stop { stop-color: #b7f5cf; }
+
+        /* ---------- lagen: lichtsnoer, sneeuw, sneeuwduin ---------- */
+        .xm-lights { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; height: 40px; z-index: 12; pointer-events: none; }
+        .xm-lights i { position: absolute; inset: 0; background-repeat: repeat-x; background-size: 128px 40px; background-position: 50% 0; }
+        .xm-lights .xm-wire { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='40'%3E%3Cpath d='M0 5Q64 24 128 5' fill='none' stroke='%2306200f' stroke-width='2'/%3E%3Cpath d='M0 4.2Q64 23.2 128 4.2' fill='none' stroke='%232f6a45' stroke-width='0.7' stroke-opacity='0.8'/%3E%3Cg transform='rotate(14 16 9.16)'%3E%3Crect x='13' y='9.56' width='6' height='4.8' rx='1.3' fill='%230c2a18'/%3E%3Cellipse cx='16' cy='20.16' rx='4.4' ry='6.4' fill='%238f1d1d'/%3E%3C/g%3E%3Cg transform='rotate(-8 48 13.91)'%3E%3Crect x='45' y='14.31' width='6' height='4.8' rx='1.3' fill='%230c2a18'/%3E%3Cellipse cx='48' cy='24.91' rx='4.4' ry='6.4' fill='%238a5a0c'/%3E%3C/g%3E%3Cg transform='rotate(8 80 13.91)'%3E%3Crect x='77' y='14.31' width='6' height='4.8' rx='1.3' fill='%230c2a18'/%3E%3Cellipse cx='80' cy='24.91' rx='4.4' ry='6.4' fill='%23166534'/%3E%3C/g%3E%3Cg transform='rotate(-14 112 9.16)'%3E%3Crect x='109' y='9.56' width='6' height='4.8' rx='1.3' fill='%230c2a18'/%3E%3Cellipse cx='112' cy='20.16' rx='4.4' ry='6.4' fill='%231e3a8a'/%3E%3C/g%3E%3C/svg%3E"); }
+        .xm-lights .xm-g { animation: xmBlink var(--xm-bar, 2.73s) linear infinite; animation-delay: calc((4 - var(--xm-k)) * var(--xm-bar, 2.73s) / -4); will-change: opacity; }
+        .xm-lights .g1 { --xm-k: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='40'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23ff5a5a' stop-opacity='0.75'/%3E%3Cstop offset='0.45' stop-color='%23ff5a5a' stop-opacity='0.25'/%3E%3Cstop offset='1' stop-color='%23ff5a5a' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='13.34' cy='19.83' r='16' fill='url(%23g)'/%3E%3Cg transform='rotate(14 16 9.16)'%3E%3Crect x='13' y='9.56' width='6' height='4.8' rx='1.3' fill='%230c2a18'/%3E%3Cellipse cx='16' cy='20.16' rx='4.4' ry='6.4' fill='%23ff5a5a'/%3E%3Cellipse cx='14.5' cy='18.16' rx='1.3' ry='2.3' fill='%23fff' fill-opacity='0.75'/%3E%3C/g%3E%3C/svg%3E"); }
+        .xm-lights .g2 { --xm-k: 1; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='40'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23ffd84d' stop-opacity='0.75'/%3E%3Cstop offset='0.45' stop-color='%23ffd84d' stop-opacity='0.25'/%3E%3Cstop offset='1' stop-color='%23ffd84d' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='49.53' cy='24.80' r='16' fill='url(%23g)'/%3E%3Cg transform='rotate(-8 48 13.91)'%3E%3Crect x='45' y='14.31' width='6' height='4.8' rx='1.3' fill='%230c2a18'/%3E%3Cellipse cx='48' cy='24.91' rx='4.4' ry='6.4' fill='%23ffd84d'/%3E%3Cellipse cx='46.5' cy='22.91' rx='1.3' ry='2.3' fill='%23fff' fill-opacity='0.75'/%3E%3C/g%3E%3C/svg%3E"); }
+        .xm-lights .g3 { --xm-k: 2; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='40'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%235af08f' stop-opacity='0.75'/%3E%3Cstop offset='0.45' stop-color='%235af08f' stop-opacity='0.25'/%3E%3Cstop offset='1' stop-color='%235af08f' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='78.47' cy='24.80' r='16' fill='url(%23g)'/%3E%3Cg transform='rotate(8 80 13.91)'%3E%3Crect x='77' y='14.31' width='6' height='4.8' rx='1.3' fill='%230c2a18'/%3E%3Cellipse cx='80' cy='24.91' rx='4.4' ry='6.4' fill='%235af08f'/%3E%3Cellipse cx='78.5' cy='22.91' rx='1.3' ry='2.3' fill='%23fff' fill-opacity='0.75'/%3E%3C/g%3E%3C/svg%3E"); }
+        .xm-lights .g4 { --xm-k: 3; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='40'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%236cb4ff' stop-opacity='0.75'/%3E%3Cstop offset='0.45' stop-color='%236cb4ff' stop-opacity='0.25'/%3E%3Cstop offset='1' stop-color='%236cb4ff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='114.66' cy='19.83' r='16' fill='url(%23g)'/%3E%3Cg transform='rotate(-14 112 9.16)'%3E%3Crect x='109' y='9.56' width='6' height='4.8' rx='1.3' fill='%230c2a18'/%3E%3Cellipse cx='112' cy='20.16' rx='4.4' ry='6.4' fill='%236cb4ff'/%3E%3Cellipse cx='110.5' cy='18.16' rx='1.3' ry='2.3' fill='%23fff' fill-opacity='0.75'/%3E%3C/g%3E%3C/svg%3E"); }
+        /* elk kleurtje is één tel fel en daarna gedimd: samen een looplicht op de maat (het script zet --xm-bar en de fase) */
+        @keyframes xmBlink { 0% { opacity: 1; } 18% { opacity: 1; } 30% { opacity: 0.4; } 88% { opacity: 0.4; } 100% { opacity: 1; } }
+
+        .xm-snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+        .xm-snow.far { z-index: 6; }
+        .xm-snow.near { z-index: 11; }
+        /* vlokken in groepjes: elk groepje (i) is één laagje dat valt en heen en weer zwaait, de vlokken (b) erin staan stil.
+           Zo zijn het maar tien animaties in plaats van één per vlok (minder werk per beeld voor de telefoon). */
+        .xm-snow i { position: absolute; top: 0; width: 72px; height: 36vh; will-change: transform; animation: xmFallA 18s ease-in-out infinite; }
+        .xm-snow i.b { animation-name: xmFallB; }
+        .xm-snow i.c { animation-name: xmFallC; }
+        .xm-snow b { position: absolute; display: block; border-radius: 50%; background: radial-gradient(circle, #fff 0 38%, rgba(255, 255, 255, 0.55) 56%, rgba(255, 255, 255, 0) 72%); }
+        .xm-snow b.flk { background: none; border-radius: 0; color: #fff; font-weight: 400; line-height: 1; text-align: center; text-shadow: 0 0 4px rgba(190, 230, 255, 0.7); }
+        @keyframes xmFallA {
+            0% { transform: translate3d(0, -38vh, 0); }
+            25% { transform: translate3d(14px, -2vh, 0); }
+            50% { transform: translate3d(-4px, 34vh, 0); }
+            75% { transform: translate3d(12px, 70vh, 0); }
+            100% { transform: translate3d(0, 106vh, 0); }
+        }
+        @keyframes xmFallB {
+            0% { transform: translate3d(0, -38vh, 0); }
+            25% { transform: translate3d(-12px, -2vh, 0); }
+            50% { transform: translate3d(6px, 34vh, 0); }
+            75% { transform: translate3d(-14px, 70vh, 0); }
+            100% { transform: translate3d(0, 106vh, 0); }
+        }
+        @keyframes xmFallC {
+            0% { transform: translate3d(0, -38vh, 0); }
+            33% { transform: translate3d(18px, 10vh, 0); }
+            66% { transform: translate3d(-8px, 58vh, 0); }
+            100% { transform: translate3d(6px, 106vh, 0); }
+        }
+        /* tijdens het rekenen alleen de sneeuw achter de knoppen; in de bonusronde (zwaarste scherm, tekent elk beeld) geen vallende sneeuw */
+        body[data-scr="quiz"] .xm-snow.near, body[data-scr="bonus"] .xm-snow { display: none; }
+
+        /* sneeuwduin onderaan (achter de knoppen), groeit mee met de sneeuwlaagjes */
+        .xm-drift { position: fixed; left: -6%; right: -6%; bottom: 0; height: 70px; z-index: 6; pointer-events: none; transform-origin: 50% 100%; transform: scaleY(var(--xm-drift)); transition: transform 6s ease-out;
+            background:
+                radial-gradient(34% 58% at 10% 100%, #ffffff 0 70%, #dceaf7 88%, rgba(220, 234, 247, 0) 100%),
+                radial-gradient(30% 78% at 38% 100%, #f7fbff 0 70%, #d6e7f6 88%, rgba(214, 231, 246, 0) 100%),
+                radial-gradient(26% 52% at 63% 100%, #ffffff 0 70%, #dceaf7 88%, rgba(220, 234, 247, 0) 100%),
+                radial-gradient(34% 70% at 90% 100%, #f4f9ff 0 70%, #d3e5f5 88%, rgba(211, 229, 245, 0) 100%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0) 62%, #e4f0fa 64%, #f6fbff 100%);
+        }
+
+        /* ---------- sneeuwlaagjes op kaarten en knoppen ---------- */
+        html.xmas :is(.st-card, .pf-card, .table-btn, .num-key, .hero-profile, .btn-header, .st-back, .modal-card, .mode-switch, .btn-smart) { position: relative; }
+        html.xmas :is(.st-card, .pf-card, .table-btn, .num-key, .hero-profile, .btn-header, .st-back, .modal-card, .mode-switch, .btn-smart)::before,
+        html.xmas .question-card::after {
+            content: ''; position: absolute; z-index: 3; pointer-events: none;
+            left: var(--cap-x, 10px); right: var(--cap-x, 10px); top: calc(var(--cap-h, 20px) * -0.64); height: var(--cap-h, 20px);
+            background: linear-gradient(180deg, #ffffff 0%, #f5faff 45%, #d4e6f6 100%);
+            border-radius: calc(var(--cap-h, 20px) * 0.5);
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='22' viewBox='0 0 120 22' preserveAspectRatio='none'%3E%3Cpath d='M0 7C10 4 22 3 34 5C46 7 52 2 66 3C80 4 88 8 100 6C108 5 114 6 120 7L120 14C112 14 104 14 98 14C96 14 96 18 92 18C88 18 88 14 86 14L62 14C60 14 60 21 55 21C50 21 50 14 48 14L24 14C22 14 22 19 18 19C14 19 14 14 12 14L0 14Z' fill='%23000'/%3E%3C/svg%3E") 0 0 / auto 100% repeat-x;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='22' viewBox='0 0 120 22' preserveAspectRatio='none'%3E%3Cpath d='M0 7C10 4 22 3 34 5C46 7 52 2 66 3C80 4 88 8 100 6C108 5 114 6 120 7L120 14C112 14 104 14 98 14C96 14 96 18 92 18C88 18 88 14 86 14L62 14C60 14 60 21 55 21C50 21 50 14 48 14L24 14C22 14 22 19 18 19C14 19 14 14 12 14L0 14Z' fill='%23000'/%3E%3C/svg%3E") 0 0 / auto 100% repeat-x;
+            transform-origin: 50% 64%; transform: scaleY(var(--xm-cap)); transition: transform 5s ease-out;
+        }
+        html.xmas .table-btn { --cap-x: 5px; --cap-h: 13px; }
+        html.xmas .num-key { --cap-x: 7px; --cap-h: 12px; }
+        html.xmas :is(.btn-header, .st-back) { --cap-x: 3px; --cap-h: 11px; }
+        html.xmas :is(.hero-profile, .mode-switch, .btn-smart) { --cap-x: 14px; --cap-h: 14px; }
+        html.xmas .question-card { --cap-x: 16px; --cap-h: 22px; }
+        html.xmas .question-card::after { z-index: 1; }
+        /* labels op de bovenrand van de somkaart (reeks, pittig, avondzegel) liggen óp de sneeuw */
+        html.xmas .streak-pill-badge { z-index: 3; }
+        html.xmas .modal-card { --cap-x: 16px; --cap-h: 20px; }
+
+        /* ---------- zuurstokken ---------- */
+        .xm-cane { display: none; }
+        html.xmas .xm-cane { display: block; position: absolute; pointer-events: none; width: 22px; height: 52px; z-index: 4; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35)); }
+        html.xmas .start-actions { position: relative; }
+        html.xmas .xc-start { right: 18px; top: -24px; transform: rotate(14deg); }
+        html.xmas .xc-hero { left: 14px; top: -16px; transform: rotate(-16deg); }
+        html.xmas .xc-set { right: 22px; top: -20px; width: 20px; height: 47px; transform: rotate(12deg); }
+
+        /* ---------- rustige modus en 'minder beweging': alles staat stil ---------- */
+        body.no-motion .xm-lights .xm-g { animation: none; opacity: 0.85; }
+        body.no-motion .xm-snow { display: none; }
+        body.no-motion .xm-drift { transition: none; }
+        html.xmas body.no-motion :is(.st-card, .pf-card, .table-btn, .num-key, .hero-profile, .btn-header, .st-back, .modal-card, .mode-switch, .btn-smart)::before,
+        html.xmas body.no-motion .question-card::after { transition: none; }
 </style>
     <script>
     /* ===== Talen: Nederlands, Engels en Duits =====
@@ -4669,6 +4852,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.schermflits_schudden_telefoon_trilt": "Schermflits, schudden, telefoon trilt",
         "h.bewegende_animaties": "Bewegende animaties",
         "h.pulserende_knoppen_sterren_randen_na": "Pulserende knoppen, sterren, randen, namen",
+        "h.kerstsfeer": "🎄 Kerstsfeer",
+        "h.kerstthema": "Kerstsfeer",
         "h.taal": "🌐 Taal",
         "h.tafels": "🔢 Tafels",
         "h.tot_en_met_10": "Tot en met 10",
@@ -5110,6 +5295,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.schermflits_schudden_telefoon_trilt": "Screen flash, shaking, phone vibrates",
         "h.bewegende_animaties": "Moving animations",
         "h.pulserende_knoppen_sterren_randen_na": "Pulsing buttons, stars, frames, names",
+        "h.kerstsfeer": "🎄 Christmas",
+        "h.kerstthema": "Christmas",
         "h.taal": "🌐 Language",
         "h.tafels": "🔢 Tables",
         "h.tot_en_met_10": "Up to 10",
@@ -5873,6 +6060,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.schermflits_schudden_telefoon_trilt": "Bildschirmblitz, Wackeln, Handy vibriert",
         "h.bewegende_animaties": "Bewegte Animationen",
         "h.pulserende_knoppen_sterren_randen_na": "Pulsierende Knöpfe, Sterne, Rahmen, Namen",
+        "h.kerstsfeer": "🎄 Weihnachten",
+        "h.kerstthema": "Weihnachten",
         "h.taal": "🌐 Sprache",
         "h.tafels": "🔢 Reihen",
         "h.tot_en_met_10": "Bis 10",
@@ -6417,9 +6606,23 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         }
     })();
     </script>
+    <script>
+    /* Kerstthema: de klasse zo vroeg mogelijk zetten, zodat het eerste beeld (ook de splash) al in kerstkleuren is.
+       Zelfde regel als xmWanted() in het hoofdscript: van 20 december t/m 6 januari vanzelf aan; een keuze met de schakelaar
+       geldt voor het lopende seizoen (juli t/m juni, xmasY) en gaat daarna weer terug naar vanzelf. */
+    (function () {
+        try {
+            var v = JSON.parse(localStorage.getItem('tafels_vfx_v1') || 'null') || {};
+            var d = new Date(), m = d.getMonth(), day = d.getDate();
+            var y = m >= 6 ? d.getFullYear() : d.getFullYear() - 1;
+            var on = (typeof v.xmas === 'boolean' && v.xmasY === y) ? v.xmas : ((m === 11 && day >= 20) || (m === 0 && day <= 6));
+            if (on) document.documentElement.classList.add('xmas');
+        } catch (e) {}
+    })();
+    </script>
 </head>
 <body>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo-mark" viewBox="0 0 512 512"><defs>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo-mark" viewBox="0 0 512 512" overflow="visible"><defs>
   <linearGradient id="lgm-bg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#5b54f2"/>
     <stop offset="0.55" stop-color="#3b33b8"/>
@@ -6440,9 +6643,20 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 <g stroke-linecap="round" stroke-width="80" fill="none">
   <g stroke="#0f0c3a" stroke-opacity="0.38" transform="translate(0 12)"><path d="M152 152 L360 360 M360 152 L152 360"/></g>
   <path d="M152 152 L360 360 M360 152 L152 360" stroke="url(#lgm-x)"/>
+</g>
+<!-- kerstmuts: alleen zichtbaar in het kerstthema (html.xmas .lgm-hat) -->
+<g class="lgm-hat" transform="translate(-6 158) rotate(-22)">
+  <path d="M14 6 C 34 -110 118 -186 262 -170 C 214 -136 200 -78 226 6 Z" fill="#d7263d"/>
+  <path d="M60 -6 C 82 -96 150 -150 232 -160 C 196 -128 186 -76 200 -6 Z" fill="#ff5468" fill-opacity="0.35"/>
+  <circle cx="262" cy="-168" r="38" fill="#ffffff"/>
+  <circle cx="252" cy="-178" r="14" fill="#e8f1fb"/>
+  <rect x="-14" y="-26" width="262" height="64" rx="32" fill="#ffffff"/>
+  <rect x="-8" y="16" width="250" height="18" rx="9" fill="#d9e7f3"/>
 </g></symbol></svg>
 
     <!-- Splashscreen: logo met veer, lichtringen, glans en vonken (max. 2 s, geen tekst; alles in CSS, zie sectie 17) -->
+    <!-- Zuurstok voor het kerstthema -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="xm-cane-s" viewBox="0 0 44 104"><path d="M15 98 V32 A12 12 0 0 1 39 32 V41" fill="none" stroke="#b9c9d8" stroke-width="11.5" stroke-linecap="round"/><path d="M15 98 V32 A12 12 0 0 1 39 32 V41" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/><path d="M15 98 V32 A12 12 0 0 1 39 32 V41" fill="none" stroke="#dc2637" stroke-width="10" stroke-dasharray="5 6.5"/><path d="M12.5 94 V33 A14 14 0 0 1 20 21" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/></symbol></svg>
     <!-- Vlaggen voor de taalkeuze (zelf getekend, zodat ze ook werken waar vlag-emoji ontbreken) -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <symbol id="fl-nl" viewBox="0 0 30 20"><rect width="30" height="20" fill="#21468b"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#ae1c28"/></symbol>
@@ -6755,6 +6969,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             <button type="button" id="st-vfx-motion" class="st-sw" role="switch" aria-checked="true" data-st="motion" aria-label="Bewegende animaties"><i></i></button>
                         </div>
                     </div>
+                    <div class="st-card xm-card">
+                        <svg class="xm-cane xc-set" viewBox="0 0 44 104" aria-hidden="true"><use href="#xm-cane-s"/></svg>
+                        <div class="st-row">
+                            <span class="st-label xm-lbl">🎄 Kerstsfeer</span>
+                            <button type="button" id="st-xmas" class="st-sw" role="switch" aria-checked="false" data-st="xmas" aria-label="Kerstsfeer"><i></i></button>
+                        </div>
+                    </div>
                     <div class="st-card">
                         <h3 class="st-h">🌐 Taal</h3>
                         <div id="st-lang" class="st-chips">
@@ -6824,6 +7045,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 </header>
                 <div class="st-scroll" id="pp-scroll">
                     <div class="st-card pp-hero">
+                        <svg class="xm-cane xc-hero" viewBox="0 0 44 104" aria-hidden="true"><use href="#xm-cane-s"/></svg>
                         <span id="pp-av" class="av pp-av" role="button" tabindex="0" aria-label="Profielfoto bekijken"></span>
                         <div id="pp-name" class="pp-name"></div>
                         <div class="pp-lvlrow"><span id="pp-lvl" class="hp-lvl">LVL 1</span><span id="pp-xp" class="pp-xp">0 / 100 XP</span></div>
@@ -7015,6 +7237,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 </button>
 
                 <div class="start-actions">
+                    <svg class="xm-cane xc-start" viewBox="0 0 44 104" aria-hidden="true"><use href="#xm-cane-s"/></svg>
                     <button type="button" id="btn-smart" class="btn-smart" aria-label="Slimme ronde: oefen je zwakke plekken">
                         <span class="sm-icon" aria-hidden="true">🎯</span>
                         <span class="sm-main">Slimme ronde</span>
@@ -7600,7 +7823,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         /* SFX-NIVEAUS */
         // Niveau per spelgeluid (1 = zoals geschreven); gemeten op piek zodat alles even hard aanvoelt
         const SFX_LEVEL = {
-            playTick: 1.887, playTap: 0.916, playStart: 0.637, playPling: 0.881,
+            playTick: 1.887, playTap: 0.916, playJingle: 0.39, playStart: 0.637, playPling: 0.881,
             playMarketChime: 0.476, playBuy: 0.466, playPackTear: 0.439, playCardReveal: 0.567,
             playChampPing: 1.174, playChampFanfare: 0.418, playChampRumble: 0.25, playChampRiser: 0.6, playChampInhale: 0.85, playChampImpact: 1.3, playPackDone: 0.458, playBoostRow: 0.812,
             playBoostPing: 0.834, playCombo: 0.628, playGemPickup: 1.425, playCritJackpot: 0.473,
@@ -7613,7 +7836,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         // Hoe de muziek wegzakt tijdens een geluid: [seconden, diepte]
         const SFX_DUCK = {
             playPackTear: [1.2, 0.5], playChampFanfare: [2.4, 0.35], playRecord: [1.5, 0.45], playStar: [0.9, 0.55],
-            playCardReveal: (a) => ((a[0] || 0) >= 2 ? [1.5, 0.45] : null), playFirework: [0.6, 0.65], playBossAppear: [3.0, 0.45], playSpicyAppear: [0.6, 0.7]
+            playCardReveal: (a) => ((a[0] || 0) >= 2 ? [1.5, 0.45] : null), playFirework: [0.6, 0.65], playBossAppear: [3.0, 0.45], playSpicyAppear: [0.6, 0.7],
+            playJingle: [1.6, 0.6]
         };
 
         /**
@@ -7689,6 +7913,63 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             return P;
         }
 
+        // Kerstthema, sleebellen: één keer schudden aan een riem met belletjes. Elk belletje is een paar uitklinkende resonatoren
+        // (eigen toon met twee boventonen); bij het schudden raken bijna alle balletjes tegelijk hun belletje, daarna rammelen ze
+        // steeds minder na (willekeurige tikken met een afnemend tempo). Geeft de samples terug, piek 0,9.
+        function xmShake(sr, strap, rnd, dur, handP, rate, tau) {
+            const n = Math.ceil(sr * dur);
+            const out = new Float32Array(n);
+            const hits = strap.map(() => []);
+            strap.forEach((bl, b) => { if (rnd() < handP) hits[b].push([Math.floor(sr * (0.001 + rnd() * rnd() * 0.022)), 0.6 + rnd() * 0.4]); });
+            for (let t = 0.003; ;) {
+                const lam = rate * Math.exp(-t / tau);
+                if (lam < 12) break;
+                t += -Math.log(1 - rnd()) / lam;
+                if (t > dur * 0.55) break;
+                hits[Math.floor(rnd() * strap.length)].push([Math.floor(sr * t), (0.12 + rnd() * 0.45) * Math.exp(-t / (tau * 2.5))]);
+            }
+            let ns = 7;
+            hits.forEach((hs, b) => {
+                if (!hs.length) return;
+                hs.sort((x, y) => x[0] - y[0]);
+                // tikje van het balletje: een heel korte ruisstoot
+                hs.forEach(([i0, a]) => {
+                    for (let i = i0, e = a * 0.35; i < Math.min(n, i0 + 48); i++, e *= 0.9) {
+                        ns = (ns * 16807) % 2147483647;
+                        out[i] += e * (ns / 1073741823 - 1);
+                    }
+                });
+                strap[b].forEach(([f, amp, d]) => {
+                    if (f > sr * 0.45) return;
+                    const w = 2 * Math.PI * f / sr, r = Math.exp(-1 / (d * sr));
+                    const a1 = 2 * r * Math.cos(w), a2 = -r * r, k = amp * Math.sin(w);
+                    const end = Math.min(n, hs[hs.length - 1][0] + Math.ceil(d * sr * 6));
+                    // per stuk tussen twee tikken rekenen (de tik zelf is de eerste invoer van dat stuk)
+                    let y1 = 0, y2 = 0, x = 0;
+                    for (let h = 0; h < hs.length; h++) {
+                        x += hs[h][1] * k;
+                        const i1 = h + 1 < hs.length ? Math.min(end, hs[h + 1][0]) : end;
+                        for (let i = hs[h][0]; i < i1; i++) {
+                            const y = a1 * y1 + a2 * y2 + x;
+                            x = 0;
+                            out[i] += y;
+                            y2 = y1;
+                            y1 = y;
+                        }
+                    }
+                });
+            });
+            // lage resten eruit (eerste orde hoogdoorlaat rond 1,5 kHz), uitfaden en op een vaste piek zetten
+            const al = 1 / (1 + 2 * Math.PI * 1500 / sr);
+            let px = 0, py = 0, pk = 1e-9;
+            for (let i = 0; i < n; i++) { const x = out[i]; py = al * (py + x - px); px = x; out[i] = py; }
+            const fo = Math.floor(sr * 0.06);
+            for (let i = 0; i < fo; i++) out[n - 1 - i] *= i / fo;
+            for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(out[i]));
+            for (let i = 0; i < n; i++) out[i] *= 0.9 / pk;
+            return out;
+        }
+
         class DopamineAudio {
             constructor(initialEnabled, initialMusic = 'mix') {
                 this.ctx = null;
@@ -7711,6 +7992,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.conv = null;
                 this.noiseBuf = null;
                 this._lv = 1;
+                this.xmas = false;   // kerstthema: de muziek speelt er sleebellen en klokjes bij (MusicEngine.xmasBells)
                 this.lastSfxPerf = 0;
                 this._duck = { until: 0, depth: 1 };
                 // Elk spelgeluid krijgt zijn eigen niveau (genormaliseerd op piek) en een eventuele duik van de muziek
@@ -7974,6 +8256,111 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const now = this.ctx.currentTime;
                 this.tone(240, now, 0.05, 'sine', 0.12, 150);
                 this.tone(120, now, 0.035, 'triangle', 0.06);
+            }
+
+            // Kerstthema aangezet: 'jingle all the way' uit Jingle Bells (traditioneel) op klokkenspel, met sleebellen.
+            // F-groot, de toonsoort van de menumuziek; loopt de muziek, dan valt elke tel op haar zestienden (met haar swing).
+            playJingle() {
+                if (!this.ready()) return;
+                this.xmPrep(true);
+                const e = this.engine;
+                let t0 = this.ctx.currentTime + 0.03, u = 0.17, sw = 0, par = 0;
+                if (e && e.playing && e.nextTime) {
+                    const sd = 60 / e.bpm / 4;
+                    const k = Math.max(0, Math.ceil((t0 - e.nextTime) / sd - 1e-6));
+                    t0 = e.nextTime + k * sd;
+                    if (sd >= 0.14) {
+                        u = sd;
+                        sw = (e.track.swing || 0) * sd;
+                        par = (e.step + k) % 2;
+                    } else u = 2 * sd;
+                }
+                const at = (b) => t0 + b * u + (Number.isInteger(b) && (b + par) % 2 === 1 ? sw : 0);
+                const A = 880, C = 1046.5, F = 698.46, G = 783.99;
+                [[0, A, 1], [1, C, 0.85], [2, F, 0.9], [3.5, G, 0.75], [4, A, 1]]
+                    .forEach((n, i) => this.glock(n[1], at(n[0]), 0.17 * n[2], i === 4 ? 2.4 : 1.2, ((i % 3) - 1) * 0.15));
+                for (let b = 0; b <= 4; b++) this.sleighHit(at(b), b % 2 === 0, b === 4 ? 0.32 : (b % 2 ? 0.14 : 0.22), b % 2 ? 0.3 : -0.3);
+            }
+
+            // Klokkenspel: grondtoon die lang naklinkt, de boventonen van een metalen staafje (2,76× en 5,4×) en een hamertikje
+            glock(f, t, vol, ring = 1.2, pan = 0) {
+                this.tone(f, t, ring, 'sine', vol, null, { attack: 0.002, pan });
+                this.tone(f * 2.76, t, 0.26, 'sine', vol * 0.4, null, { attack: 0.002, pan });
+                this.tone(f * 5.4, t, 0.09, 'sine', vol * 0.16, null, { attack: 0.002, pan });
+                this.noise(t, 0.014, Math.min(9000, f * 4), 'bandpass', vol * 0.45);
+            }
+
+            // Sleebellen vooraf berekenen (xmShake): drie keer stevig schudden en drie keer kort, één geluid per keer als de telefoon
+            // even niets te doen heeft, zodat het nooit hapert. now (de jingle na een tik op de schakelaar): van elk soort één meteen.
+            xmPrep(now) {
+                const c = this.ctx;
+                if (!c) return;
+                let s = this._slb;
+                if (!s || s.sr !== c.sampleRate) {
+                    let seed = 1220;
+                    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+                    // De riem: veertien belletjes tussen 2,8 en 7 kHz, de boventonen sterven sneller uit dan de grondtoon
+                    const strap = [];
+                    for (let b = 0; b < 14; b++) {
+                        const f = 2800 * Math.pow(2, (b + rnd() * 0.9) / 14 * 1.32);
+                        const d = 0.07 + rnd() * 0.07;
+                        strap.push([[f, 1, d], [f * (1.48 + rnd() * 0.1), 0.5, d * 0.6], [f * (2.12 + rnd() * 0.16), 0.28, d * 0.38]]);
+                    }
+                    s = this._slb = { sr: c.sampleRate, rnd, strap, full: [], short: [], busy: false };
+                }
+                // om en om stevig en kort, zodat er snel van allebei één klaar is
+                const one = () => {
+                    if (s.full.length >= 3 && s.short.length >= 3) return false;
+                    const full = s.full.length <= s.short.length;
+                    const d = full ? xmShake(s.sr, s.strap, s.rnd, 0.6, 0.85, 650, 0.045) : xmShake(s.sr, s.strap, s.rnd, 0.34, 0.45, 320, 0.022);
+                    const buf = c.createBuffer(1, d.length, s.sr);
+                    buf.getChannelData(0).set(d);
+                    (full ? s.full : s.short).push(buf);
+                    return s.full.length + s.short.length < 6;
+                };
+                if (now) while (!s.full.length || !s.short.length) one();
+                if (s.busy) return;
+                const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 400 }) : (f) => setTimeout(f, 40);
+                // daarna (als het thema aan staat) ook de galm van de klokjes klaarzetten; het opzetten van een galm kost even rekenwerk
+                const verb = () => { if (this.xmas && this.engine && !this.engine.xmV) idle(() => { if (this.engine) this.engine.xmVerbInit(); }); };
+                if (s.full.length + s.short.length >= 6) { verb(); return; }
+                s.busy = true;
+                const go = () => {
+                    if (this._slb === s && one()) { idle(go); return; }
+                    s.busy = false;
+                    verb();
+                };
+                idle(go);
+            }
+
+            // Eén schudgeluid (stevig of kort); null zolang ze nog berekend worden
+            xmBuf(full) {
+                const s = this._slb;
+                const l = s && this.ctx && s.sr === this.ctx.sampleRate ? (full ? s.full : s.short) : null;
+                if (!l || !l.length) { this.xmPrep(); return null; }
+                return l[Math.floor(Math.random() * l.length)];
+            }
+
+            sleighHit(t, full, vol, pan = 0) {
+                const buf = this.xmBuf(full);
+                if (!buf || !this.master) return;
+                try {
+                    const src = this.ctx.createBufferSource();
+                    src.buffer = buf;
+                    const g = this.ctx.createGain();
+                    g.gain.value = vol * this._lv;
+                    src.connect(g);
+                    let out = g;
+                    if (pan && this.ctx.createStereoPanner) {
+                        const p = this.ctx.createStereoPanner();
+                        p.pan.value = pan;
+                        g.connect(p);
+                        out = p;
+                    }
+                    out.connect(this.sfxBus);
+                    src.start(t);
+                    this.trackNode(src);
+                } catch (e) {}
             }
 
             playTick() {
@@ -10632,6 +11019,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
          * ============================================================================
          */
         const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+        // Toon met dezelfde naam (toonklasse) als m, verplaatst naar het octaaf lo .. lo + 11
+        const xmPlace = (m, lo) => lo + (((m - lo) % 12) + 12) % 12;
         const N = null;
         // Muziek wordt per laag harder, maar blijft onder de effecten (SFX) zodat beloningen altijd te horen zijn
         const LEVEL_GAIN = [0.2, 0.27, 0.33, 0.38];
@@ -11792,6 +12181,189 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 }
                 if (T.wind && T.wind[bar] && s === 0) this.wind(t, bd * 4, T.wind[bar]);
                 if (T.toll) T.toll.forEach((n) => { if (n[0] === bar && n[1] === s) this.toll(t, n[2], n[3]); });
+
+                // kerstthema: sleebellen en klokjes op de maat van dit nummer
+                if (this.audio.xmas) this.xmasBells(step, t);
+            }
+
+            // --- kerstthema ---
+            // Sleebellen op elke tel (2 en 4 harder), vanaf niveau 1 ook kort op de achtsten ertussen; trage nummers alleen op de tellen.
+            // Een buisklok op de grondtoon als het nummer weer bij maat 1 begint (niet bij nummers met een eigen klokslag).
+            // Klokkenspel: om de ronde (8 maten) speelt het in maat 5 t/m 8 het begin van 'Jingle Bells' (traditioneel) op tonen uit
+            // de akkoorden van dit nummer, dus altijd in de toonsoort. De andere ronde alleen de bovenste akkoordtoon op tel 1 en
+            // in maat 4 en 8 een loopje van drie akkoordtonen naar beneden.
+            xmasBells(step, t) {
+                const T = this.track, lvl = this.intensity;
+                const bar = Math.floor(step / 16) % 8, s = step % 16, ch = T.prog[bar];
+                const slow = this.bpm < 70;
+                if (bar === 0 && s === 0) this.xmLoop = (this.xmLoop || 0) + 1;
+                if (s % 4 === 0) this.sleigh(t, (s === 4 || s === 12) ? 1 : 0.7, true);
+                else if (s % 4 === 2 && lvl >= 1 && !slow) this.sleigh(t, 0.42, false);
+                if (bar === 0 && s === 0 && !T.toll) this.tubular(t, xmPlace(ch.r, 62));
+                if (!slow && this.xmLoop % 2 === 1 && bar >= 4) {
+                    if (bar === 4 && s === 0) this.xmMot = { T, notes: this.xmMotif(T.prog) };
+                    const m = this.xmMot;
+                    if (m && m.T === T) m.notes.forEach((n) => { if (n[0] === bar && n[1] === s) this.chime(t, n[2], n[3], n[4], 0.08); });
+                    return;
+                }
+                const notes = ch.t.slice().sort((a, b) => b - a);
+                let sh = 0;
+                while (notes[0] + sh < 81) sh += 12;
+                while (notes[0] + sh > 92) sh -= 12;
+                if (s === 0 && (lvl >= 1 || bar % 2 === 0)) this.chime(t, notes[0] + sh, 0.85);
+                if ((bar === 3 || bar === 7) && (s === 8 || s === 10 || s === 12)) this.chime(t, notes[(s - 8) / 2] + sh, 0.7);
+            }
+
+            // 'Jingle bells, jingle bells, jingle all the way' op de akkoorden van maat 5 t/m 8. De herhaalde toon is de terts van
+            // het akkoord in maat 5 (in maat 6 dezelfde toon als die in dat akkoord zit), daarna terts, kwint, grondtoon, de toon
+            // daarboven en tot slot de dichtstbijzijnde akkoordtoon erboven: dezelfde vorm als het lied. [maat, zestiende, toon, sterkte, naklank]
+            xmMotif(prog) {
+                const rel = (ch, m) => (((m - ch.r) % 12) + 12) % 12;
+                const parts = (ch) => {
+                    const rs = ch.t.map((m) => rel(ch, m));
+                    const pick = (want) => rs.find((x) => want.indexOf(x) !== -1);
+                    let th = pick([4, 3]);
+                    if (th === undefined) th = pick([5, 2]);
+                    if (th === undefined) th = rs[1];
+                    let fi = pick([7, 6, 8]);
+                    if (fi === undefined) fi = 7;
+                    return { th, fi };
+                };
+                const near = (pc, ref) => ref - 6 + (((pc - (ref - 6)) % 12) + 12) % 12;
+                const has = (ch, m) => ch.t.concat(ch.r).some((x) => rel(ch, x) === rel(ch, m));
+                const p4 = parts(prog[4]);
+                const e4 = xmPlace(prog[4].r + p4.th, 81);
+                const e5 = has(prog[5], e4) ? e4 : near(prog[5].r + parts(prog[5]).th, e4);
+                const p6 = parts(prog[6]);
+                const e6 = near(prog[6].r + p6.th, e5);
+                const g6 = e6 + (((p6.fi - p6.th) % 12) + 12) % 12;
+                const c6 = e6 - p6.th;
+                const d6 = c6 + 2;
+                const c7 = prog[7];
+                let rs7 = c7.t.concat(c7.r).map((m) => rel(c7, m)).filter((x) => [0, 3, 4, 5, 6, 7, 8].indexOf(x) !== -1);
+                if (!rs7.length) rs7 = c7.t.map((m) => rel(c7, m));
+                const up = rs7.map((x) => near(c7.r + x, d6 + 2)).filter((m) => m > d6).sort((a, b) => Math.abs(a - d6 - 2) - Math.abs(b - d6 - 2) || b - a);
+                const f7 = up.length ? up[0] : d6 + 2;
+                return [
+                    [4, 0, e4, 1, 1.2], [4, 4, e4, 0.8, 1.2], [4, 8, e4, 0.9, 1.8],
+                    [5, 0, e5, 1, 1.2], [5, 4, e5, 0.8, 1.2], [5, 8, e5, 0.9, 1.8],
+                    [6, 0, e6, 1, 1.2], [6, 4, g6, 0.9, 1.2], [6, 8, c6, 0.9, 1.5], [6, 14, d6, 0.75, 1],
+                    [7, 0, f7, 1, 2.4]
+                ];
+            }
+
+            // Sleebellen: vooraf berekende schudgeluiden (DopamineAudio.xmPrep), om en om iets links en rechts. Naar de drumbus.
+            sleigh(t, vel, full) {
+                const buf = this.audio.xmBuf(full);
+                if (!buf) return;
+                const c = this.ctx;
+                const src = this.reg(c.createBufferSource());
+                src.buffer = buf;
+                src.playbackRate.value = 0.98 + Math.random() * 0.04;
+                const g = c.createGain();
+                g.gain.value = 0.56 * vel;
+                src.connect(g);
+                let o = g;
+                if (c.createStereoPanner) {
+                    this.xmPan = this.xmPan > 0 ? -0.22 : 0.22;
+                    const p = c.createStereoPanner();
+                    p.pan.value = this.xmPan;
+                    g.connect(p);
+                    o = p;
+                }
+                o.connect(this.drumBus);
+                src.start(t);
+            }
+
+            // Klokkenspel (metalen staafjes): grondtoon die lang naklinkt, de boventonen van een staafje (2,76×, 5,4× en 8,9×) die
+            // snel wegsterven en een kort hamertikje. Een beetje echo (dl) en een eigen kleine galm, zodat het fonkelt.
+            chime(t, midi, vel = 1, ring = 1.4, dl = 0.22) {
+                const c = this.ctx;
+                const f = mtof(midi);
+                const g = c.createGain();
+                g.gain.value = 0.26 * vel;
+                [[1, 1, ring], [2.76, 0.42, 0.28], [5.4, 0.2, 0.1], [8.93, 0.08, 0.05]].forEach((pt) => {
+                    if (f * pt[0] > 15000) return;
+                    const o = this.osc('sine', f * pt[0], t, pt[2]);
+                    const pg = c.createGain();
+                    pg.gain.setValueAtTime(0.0001, t);
+                    pg.gain.linearRampToValueAtTime(pt[1], t + 0.0015);
+                    pg.gain.exponentialRampToValueAtTime(0.0003, t + pt[2]);
+                    o.connect(pg);
+                    pg.connect(g);
+                });
+                const n = this.noiseSrc(t, 0.015);
+                const bp = c.createBiquadFilter();
+                bp.type = 'bandpass';
+                bp.frequency.value = Math.min(9000, f * 4);
+                bp.Q.value = 1.5;
+                const ng = c.createGain();
+                ng.gain.setValueAtTime(0.25, t);
+                ng.gain.exponentialRampToValueAtTime(0.001, t + 0.012);
+                n.connect(bp);
+                bp.connect(ng);
+                ng.connect(g);
+                g.connect(this.out);
+                const send = c.createGain();
+                send.gain.value = dl;
+                g.connect(send);
+                send.connect(this.delaySend);
+                this.xmVerb(g, 0.5);
+            }
+
+            // Buisklok, zoals in kerstliedjes: de boventonen van een metalen buis. De toon die je hoort (midi) zit er zelf niet in;
+            // die maakt het oor uit de boventonen op 2×, 3× en 4,17×. De zachte 1,21× geeft het typische klokkengeluid.
+            tubular(t, midi, vel = 1) {
+                const c = this.ctx;
+                const f = mtof(midi);
+                const g = c.createGain();
+                g.gain.value = 0.15 * vel;
+                [[1.21, 0.2, 2.2], [2, 1, 4], [2.99, 0.7, 3], [4.17, 0.45, 2], [5.56, 0.22, 1.1], [7.14, 0.1, 0.6]].forEach((pt) => {
+                    const o = this.osc('sine', f * pt[0], t, pt[2]);
+                    const pg = c.createGain();
+                    pg.gain.setValueAtTime(0.0001, t);
+                    pg.gain.linearRampToValueAtTime(pt[1], t + 0.003);
+                    pg.gain.exponentialRampToValueAtTime(0.0003, t + pt[2]);
+                    o.connect(pg);
+                    pg.connect(g);
+                });
+                const n = this.noiseSrc(t, 0.03);
+                const bp = c.createBiquadFilter();
+                bp.type = 'bandpass';
+                bp.frequency.value = 2500;
+                bp.Q.value = 1.2;
+                const ng = c.createGain();
+                ng.gain.setValueAtTime(0.3, t);
+                ng.gain.exponentialRampToValueAtTime(0.001, t + 0.025);
+                n.connect(bp);
+                bp.connect(ng);
+                ng.connect(g);
+                g.connect(this.out);
+                this.xmVerb(g, 0.9);
+            }
+
+            // Kleine heldere galm voor de klokjes (dezelfde impulsrespons als de effectengalm). Wordt normaal in een rustig moment
+            // gemaakt (DopamineAudio.xmPrep), anders bij de eerste klok.
+            xmVerbInit() {
+                const ir = this.audio.conv && this.audio.conv.buffer;
+                if (this.xmV || !ir) return;
+                const c = this.ctx;
+                const cv = c.createConvolver();
+                cv.buffer = ir;
+                this.xmV = c.createGain();
+                this.xmV.gain.value = 0.5;
+                this.xmV.connect(cv);
+                cv.connect(this.out);
+            }
+
+            xmVerb(node, amt) {
+                const c = this.ctx;
+                this.xmVerbInit();
+                if (!this.xmV) return;
+                const sg = c.createGain();
+                sg.gain.value = amt;
+                node.connect(sg);
+                sg.connect(this.xmV);
             }
         }
 
@@ -12871,13 +13443,116 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // Visuele effecten (apparaatinstelling): rustige modus = alles uit
             const vfx = (() => {
                 const d = store.loadJSON('tafels_vfx_v1', null) || {};
-                return { particles: d.particles !== false, shake: d.shake !== false, motion: d.motion !== false };
+                return { particles: d.particles !== false, shake: d.shake !== false, motion: d.motion !== false, xmas: typeof d.xmas === 'boolean' ? d.xmas : undefined, xmasY: d.xmasY };
             })();
             function applyVfx() {
                 fx.particlesOn = vfx.particles;
                 if (!vfx.particles) fx.clear();
                 document.body.classList.toggle('no-motion', !vfx.motion || reduceMotion); // v78: 'minder beweging' van de telefoon zet ook alle stilstaande versies aan
             }
+
+            // ================================================================
+            // KERSTTHEMA: diepgroene kleuren (CSS onder html.xmas), lichtsnoer, vallende sneeuw, sneeuwlaagjes en kerstbellen in de muziek.
+            // Vanzelf aan van 20 december t/m 6 januari. Met de schakelaar kies je zelf; die keuze geldt voor het lopende seizoen
+            // (juli t/m juni, vfx.xmasY) en daarna gaat het weer vanzelf. Het vroege scriptje in <head> gebruikt dezelfde regel.
+            // Alles beweegt met CSS-animaties op transform/opacity (geen rAF-lus); de sneeuwlaagjes groeien in stappen via een timer.
+            // ================================================================
+            const xmSeasonYear = (d) => (d.getMonth() >= 6 ? d.getFullYear() : d.getFullYear() - 1);
+            const xmInSeason = (d) => (d.getMonth() === 11 && d.getDate() >= 20) || (d.getMonth() === 0 && d.getDate() <= 6);
+            function xmWanted() {
+                const d = new Date();
+                return (typeof vfx.xmas === 'boolean' && vfx.xmasY === xmSeasonYear(d)) ? vfx.xmas : xmInSeason(d);
+            }
+            const XM_STEP_MS = 40000;   // elke 40 s dat de app open is een laagje sneeuw erbij (4 stappen)
+            const xm = { on: false, deco: null, level: 0, timer: 0, syncT: 0, tc: null };
+            // Vlokken krijgen een vaste plek, grootte, snelheid en startmoment (zelfde patroon bij elke start, verspreid over de breedte)
+            function xmBuild() {
+                const deco = document.createElement('div');
+                deco.id = 'xm-deco';
+                deco.setAttribute('aria-hidden', 'true');
+                let seed = 11;
+                const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+                // groups groepjes van per vlokken; elk groepje is 72 px breed en 36vh hoog en valt als geheel
+                const flakes = (groups, per, near) => {
+                    let h = '';
+                    for (let g = 0; g < groups; g++) {
+                        const dur = (near ? 15 : 20) + rnd() * (near ? 6 : 9);
+                        h += `<i class="${'abc'[g % 3]}" style="left:${((g + rnd() * 0.8) * 100 / groups - 4).toFixed(1)}%;animation-duration:${dur.toFixed(1)}s;animation-delay:${(-rnd() * dur).toFixed(1)}s">`;
+                        for (let k = 0; k < per; k++) {
+                            const big = near && k === 0 && g % 2 === 0;
+                            const size = big ? 12 + rnd() * 6 : (near ? 4 + rnd() * 3.5 : 2.2 + rnd() * 3);
+                            const op = near ? 0.7 + rnd() * 0.3 : 0.35 + rnd() * 0.45;
+                            h += `<b${big ? ' class="flk"' : ''} style="left:${(rnd() * 60).toFixed(0)}px;top:${((k + rnd() * 0.8) * 100 / per).toFixed(0)}%;width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;opacity:${op.toFixed(2)}${big ? `;font-size:${size.toFixed(0)}px` : ''}">${big ? '\u2744\uFE0E' : ''}</b>`;
+                        }
+                        h += '</i>';
+                    }
+                    return h;
+                };
+                deco.innerHTML = `<div class="xm-drift"></div><div class="xm-snow far">${flakes(6, 4, false)}</div><div class="xm-snow near">${flakes(4, 3, true)}</div>`
+                    + '<div class="xm-lights"><i class="xm-wire"></i><i class="xm-g g1"></i><i class="xm-g g2"></i><i class="xm-g g3"></i><i class="xm-g g4"></i></div>';
+                document.body.appendChild(deco);
+                return deco;
+            }
+            function xmSetLevel(n) {
+                xm.level = Math.max(0, Math.min(4, n));
+                const de = document.documentElement;
+                for (let i = 1; i <= 4; i++) de.classList.toggle('xm-s' + i, xm.level === i);
+                try { sessionStorage.setItem('tafels_xm_snow', String(xm.level)); } catch (e) {}
+            }
+            function xmGrow() {
+                clearTimeout(xm.timer);
+                if (!xm.on || xm.level >= 4) return;
+                xm.timer = setTimeout(() => { if (!document.hidden) xmSetLevel(xm.level + 1); xmGrow(); }, XM_STEP_MS);
+            }
+            // Lichtjes op de maat: één ronde van het looplicht (rood, goud, groen, blauw) = één maat van het nummer dat nu klinkt.
+            // Zelfde rekensom als menuBarPhase, maar voor elk nummer; om de paar seconden opnieuw gelijkgezet (het tempo stijgt met een reeks).
+            function xmSyncLights() {
+                clearTimeout(xm.syncT);
+                if (!xm.on || !xm.deco || document.hidden) return;
+                const e = audio.engine, c = audio.ctx;
+                let bar = 2727, phase = null;
+                if (e && e.playing && !e.endAt && c && c.state === 'running' && e.bpm) {
+                    bar = 240000 / e.bpm;
+                    const t = c.currentTime - (c.outputLatency || c.baseLatency || 0);
+                    if (t >= e.startAt) {
+                        const steps = (t - e.nextTime) / (60 / e.bpm / 4) + e.step;
+                        phase = (((steps % 16) + 16) % 16) / 16;
+                    }
+                }
+                const box = xm.deco.querySelector('.xm-lights');
+                box.style.setProperty('--xm-bar', `${Math.round(bar)}ms`);
+                if (phase !== null && box.getAnimations) {
+                    box.querySelectorAll('.xm-g').forEach((g, k) => {
+                        g.getAnimations().forEach((an) => {
+                            const delay = Number(an.effect.getTiming().delay) || 0;
+                            an.currentTime = (((phase - k / 4) % 1 + 1) % 1) * bar + delay + 4 * bar;
+                        });
+                    });
+                }
+                xm.syncT = setTimeout(xmSyncLights, 6000);
+            }
+            function xmApply(on, user) {
+                xm.on = on;
+                document.documentElement.classList.toggle('xmas', on);
+                audio.xmas = on;
+                const meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) { if (xm.tc === null) xm.tc = meta.getAttribute('content'); meta.setAttribute('content', on ? '#06301c' : xm.tc); }
+                if (on) {
+                    if (audio.ctx) audio.xmPrep();
+                    if (!xm.deco) xm.deco = xmBuild();
+                    let lv = 0;
+                    try { lv = Number(sessionStorage.getItem('tafels_xm_snow')) || 0; } catch (e) {}
+                    xmSetLevel(lv);
+                    xmGrow();
+                    setTimeout(xmSyncLights, 800);
+                } else {
+                    clearTimeout(xm.timer);
+                    clearTimeout(xm.syncT);
+                    if (xm.deco) { xm.deco.remove(); xm.deco = null; }
+                    xmSetLevel(0);
+                }
+            }
+            document.addEventListener('visibilitychange', () => { if (!document.hidden && xm.on) setTimeout(xmSyncLights, 400); });
             let lastFlashAt = 0;
             function buzz(pattern) {
                 try { if (!reduceMotion && vfx.shake && navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
@@ -12984,6 +13659,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (prevScreen === 'bonus' && name !== 'bonus') bnCleanup();
                 if (prevScreen === 'bonusvictory' && name !== 'bonusvictory') { bvClear(); fx.clear(); }
                 document.body.classList.toggle('bonus-live', name === 'bonus');
+                document.body.dataset.scr = name;   // kerstthema: geen sneeuw vóór de sommen tijdens een ronde
+                if (xm.on) setTimeout(xmSyncLights, 1200);
+                // in de instellingen de sleebellen alvast (in rustige momenten) berekenen, dan hoeft dat niet bij de tik op de schakelaar
+                if (name === 'settings' && audio.ctx) audio.xmPrep();
                 document.body.classList.toggle('ev-night', name === 'evening');
                 sbSync(name);
                 if (name === 'start') { renderMastery(); bnRenderBanner(); setTimeout(() => { bnMaybeAnnounce(); evMaybeAnnounce(); shMaybeAnnounce(); }, 700); }
@@ -19046,6 +19725,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 setSw('st-vfx-shake', vfx.shake);
                 setSw('st-vfx-motion', vfx.motion);
                 setSw('st-calm', !vfx.particles && !vfx.shake && !vfx.motion);
+                setSw('st-xmas', xm.on);
                 syncRangeCard();
             }
             stRoot.addEventListener('click', (e) => {
@@ -19066,6 +19746,19 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 } else if (a === 'particles' || a === 'shake' || a === 'motion') {
                     vfx[a] = !vfx[a];
                     applyVfx(); saveVfx();
+                } else if (a === 'xmas') {
+                    // eigen keuze, geldt voor dit seizoen
+                    vfx.xmas = !xm.on;
+                    vfx.xmasY = xmSeasonYear(new Date());
+                    saveVfx();
+                    xmApply(vfx.xmas, true);
+                    if (vfx.xmas) {
+                        audio.playJingle();
+                        const r = b.getBoundingClientRect();
+                        fx.spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, 16, ['#ffffff', '#fde047', '#ef4444', '#4ade80'], 1.1);
+                    }
+                    syncSoundUI();
+                    return;
                 }
                 audio.playTap();
                 syncSoundUI();
@@ -19390,6 +20083,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             document.addEventListener('pointerdown', () => { if (!document.hidden) audio.unlock(); }, true);
 
             applyVfx();
+            xmApply(xmWanted(), false);
             // Taalkeuze: opslaan en de app opnieuw laden in de nieuwe taal (zonder splash, terug naar de instellingen)
             // Taalkeuze staat in Instellingen en, zolang er nog geen profiel is, ook op het eerste scherm (voorgeselecteerd op de taal van de telefoon)
             ['st-lang', 'pf-lang'].forEach((id) => {
