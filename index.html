@@ -2285,8 +2285,9 @@
         @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
         @keyframes mkAng { to { --ang: 360deg; } }
         .mk-grid.in .mk-card.r-legendary { animation: riseIn 0.5s var(--spring) backwards, mkAng 5s linear infinite; animation-delay: calc(var(--i, 0) * 40ms), 0s; }
-        .mk-card.r-epic::after, .mk-card.r-legendary::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.15) 50%, transparent 62%); background-size: 260% 100%; animation: mkSheen 5s ease-in-out infinite; }
-        @keyframes mkSheen { 0% { background-position: 130% 0; } 55%, 100% { background-position: -130% 0; } }
+        .mk-card.r-epic::after, .mk-card.r-legendary::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 24%, rgba(255, 255, 255, 0.15) 50%, transparent 76%); transform: translateX(-128%); animation: mkSheen 5s ease-in-out infinite; }
+        /* v78: glans schuift met transform (composited) in plaats van background-position (elk beeld opnieuw tekenen); zelfde baan en timing, maar zonder de herhaalde tweede glans die halverwege bleef stilstaan */
+        @keyframes mkSheen { 0% { transform: translateX(-128%); } 55%, 100% { transform: translateX(288%); } }
         .mk-rar { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 0.6rem; font-weight: 900; letter-spacing: 0.09em; text-transform: uppercase; color: var(--rc); }
         .mk-gem { width: 7px; height: 7px; border-radius: 1.5px; transform: rotate(45deg); background: var(--rc); box-shadow: 0 0 7px var(--rc); flex-shrink: 0; }
         .mk-card.r-legendary .mk-gem, .mk-panel.r-legendary .mk-gem { animation: mkGem 1.8s ease-in-out infinite; }
@@ -2584,11 +2585,15 @@
         .r-common { --ev-rgb: 134, 239, 172; } .r-rare { --ev-rgb: 125, 211, 252; } .r-epic { --ev-rgb: 216, 180, 254; } .r-legend { --ev-rgb: 253, 224, 71; }
         .ev-offer { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 12px; padding: 14px 12px 12px 10px; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025)), rgba(18, 5, 8, 0.9); border: 1.5px solid rgba(var(--ev-rgb), 0.5); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55), 0 0 18px rgba(var(--ev-rgb), 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
         .ev-offer::before { content: ''; position: absolute; left: -30%; top: -70%; width: 90%; height: 170%; background: radial-gradient(circle, rgba(var(--ev-rgb), 0.15), transparent 62%); pointer-events: none; }
-        .ev-offer.r-epic::after, .ev-offer.r-legend::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.13) 50%, transparent 62%); background-size: 260% 100%; animation: mkSheen 5s ease-in-out infinite; }
+        .ev-offer.r-epic::after, .ev-offer.r-legend::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 24%, rgba(255, 255, 255, 0.13) 50%, transparent 76%); transform: translateX(-128%); animation: mkSheen 5s ease-in-out infinite; }
         .ev-offer.r-legend { border-color: rgba(253, 224, 71, 0.75); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55), 0 0 22px rgba(253, 224, 71, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14); }
         .ev-offer.own { opacity: 0.72; }
-        .ev-orb { position: relative; z-index: 1; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-size: 1.95rem; line-height: 1; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); background: radial-gradient(circle at 50% 36%, rgba(var(--ev-rgb), 0.34), rgba(14, 3, 6, 0.96) 70%); border: 2px solid rgba(var(--ev-rgb), 0.75); box-shadow: 0 0 16px rgba(var(--ev-rgb), 0.35), inset 0 0 14px rgba(0, 0, 0, 0.65), 0 4px 0 rgba(0, 0, 0, 0.35); animation: evFlick 3.4s ease-in-out infinite; }
-        @keyframes evFlick { 0%, 100% { box-shadow: 0 0 16px rgba(var(--ev-rgb), 0.35), inset 0 0 14px rgba(0, 0, 0, 0.65), 0 4px 0 rgba(0, 0, 0, 0.35); } 40% { box-shadow: 0 0 24px rgba(var(--ev-rgb), 0.6), inset 0 0 14px rgba(0, 0, 0, 0.65), 0 4px 0 rgba(0, 0, 0, 0.35); } 62% { box-shadow: 0 0 14px rgba(var(--ev-rgb), 0.3), inset 0 0 14px rgba(0, 0, 0, 0.65), 0 4px 0 rgba(0, 0, 0, 0.35); } }
+        .ev-orb { position: relative; z-index: 1; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-size: 1.95rem; line-height: 1; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); background: radial-gradient(circle at 50% 36%, rgba(var(--ev-rgb), 0.34), rgba(14, 3, 6, 0.96) 70%); border: 2px solid rgba(var(--ev-rgb), 0.75); box-shadow: 0 0 16px rgba(var(--ev-rgb), 0.35), inset 0 0 14px rgba(0, 0, 0, 0.65), 0 4px 0 rgba(0, 0, 0, 0.35); }
+        /* v78: het flakkeren is een vaste gloed op een los laagje waarvan alleen opacity beweegt (was een geanimeerde box-shadow: elk beeld opnieuw tekenen) */
+        .ev-orb::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 24px rgba(var(--ev-rgb), 0.45); opacity: 0; animation: evFlick 3.4s ease-in-out infinite; }
+        @keyframes evFlick { 0%, 100% { opacity: 0; } 40% { opacity: 1; } 62% { opacity: 0; } }
+        .pe-item .ev-orb::after, .ev-card .ev-orb::after, .pe-one .ev-orb::after, .pe-row .ev-orb::after, body.no-motion .ev-orb::after { display: none; }
+        @media (prefers-reduced-motion: reduce) { .ev-orb::after { display: none; } }
         .ev-info { position: relative; z-index: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
         .ev-name { font-size: 1.12rem; font-weight: 900; line-height: 1.15; color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55); }
         .ev-rar { display: inline-flex; align-items: center; gap: 6px; font-size: 0.62rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--ev-rgb)); }
@@ -2740,6 +2745,8 @@
             .ev-panel::before { top: 54px; }
         }
         @media (max-width: 350px) { .ev-head { gap: 6px; } .ev-wallet small { display: none; } .ev-wallet { padding: 0 10px 0 8px; font-size: 0.82rem; } .ev-back { padding: 0 9px; } .ev-title { font-size: 0.98rem; } .ev-offer { grid-template-columns: 52px minmax(0, 1fr); } .ev-orb { width: 50px; height: 50px; font-size: 1.6rem; } .ev-grid { gap: 7px; } }
+        /* v78: op 360 px brede telefoons met een saldo van 6 cijfers viel de laatste letter van de titel weg */
+        @media (max-width: 380px) { .ev-title { font-size: 0.98rem; } }
         body.no-motion .ev-blob, body.no-motion .ev-fog, body.no-motion .ev-embers i, body.no-motion .ev-lan, body.no-motion .ev-lan s, body.no-motion .ev-title, body.no-motion .ev-orb, body.no-motion .ev-tile.fresh, body.no-motion .ev-btn, body.no-motion .ev-btn::after, body.no-motion .ev-offer::after, body.no-motion .ev-panel::before, body.no-motion .ev-msg-moon, body.no-motion .ev-offers.in .ev-offer, body.no-motion .pp-evening.is-new::after { animation: none !important; }
         body.no-motion .ev-embers, body.no-motion .ev-btn::after { display: none; }
         @media (prefers-reduced-motion: reduce) {
@@ -3325,6 +3332,8 @@ body.no-motion .bx-card.sel.pop,
 body.no-motion .bx-card.sel.pop .bx-tick,
 body.no-motion .btn-boost.has-packs > span:first-child,
 body.no-motion #bxs-open,
+body.no-motion #bxs-open::after,
+body.no-motion .bxp-shine,
 body.no-motion .bxo-big::before,
 body.no-motion .bxo-big::after { animation: none !important; }
         body.no-motion .bx-spark { display: none; }
@@ -4653,7 +4662,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.avondmarkt": "Avondmarkt",
         "h.nieuwe_waren_over": "Nieuwe waren over",
         "h.vanavond_te_koop": "Vanavond te koop",
-        "h.jouw_verzameling": "Jouw verzameling",
+        "h.jouw_verzameling": "Jouw collectie",
         "h.elk_item_geeft_een_boost_en_een_stra": "Elk item geeft een boost én een straf. Op je profiel zet je er één tegelijk aan.",
         "h.de_avondmarkt": "De avondmarkt",
         "h.hier_verkopen_schimmige_kooplieden_b": "Hier verkopen schimmige kooplieden bijzondere spullen. Elk item geeft je een boost, maar vraagt er ook iets voor terug.",
@@ -4818,7 +4827,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "pf.welcome": "Welcome! Create your profile",
         "pf.who": "Who's playing?",
         "pf.new": "New profile",
-        "pf.delQ": "Delete everything of {name}?",
+        "pf.delQ": "Delete everything for {name}?",
         "yesWipe": "Yes, delete",
         "no": "No",
         "pf.delAria": "Delete {name}",
@@ -5577,7 +5586,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "hm.cleared": "Statistik gelöscht.",
         "hm.holdHint": "5 Sekunden halten",
         "hm.dt.boss": "Dein Endgegner! Besiege ihn für {x}× XP.",
-        "hm.dt.hard": "Knifflig für dich. Richtige Antwort = {x}× XP!",
+        "hm.dt.hard": "Knifflige Aufgabe für dich! Richtig = {x}× XP!",
         "pf.welcome": "Willkommen! Leg dein Profil an",
         "pf.who": "Wer spielt?",
         "pf.new": "Neues Profil",
@@ -5594,9 +5603,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "player": "Spieler",
         "start": "Start",
         "mk.catOwned": "<b>{cat}</b> gesammelt",
-        "mk.inUse": "Benutzt",
+        "mk.inUse": "Aktiv",
         "mk.owned": "Gehört dir",
-        "mk.inUseL": "benutzt",
+        "mk.inUseL": "aktiv",
         "mk.ownedL": "gehört dir",
         "mk.balance": "Dein Guthaben <b>{x}</b>",
         "mk.toGo": "Noch <b>{x} XP</b>",
@@ -5636,7 +5645,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "bk.max": "Auf diesem Gerät sind schon {n} Profile. Lösche zuerst ein Profil und versuche es noch einmal.",
         "bk.save": "💾 Speichern",
         "bk.share": "📤 Teilen",
-        "bk.load": "📂 Laden",
+        "bk.load": "📂 Zurückholen",
         "bk.saved": "Sicherung als {file} gespeichert. Du findest sie unter Downloads.",
         "bk.shared": "Sicherung geteilt.",
         "bk.none": "Es gibt noch keinen Fortschritt zum Speichern.",
@@ -5723,7 +5732,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ev.full": { one: "Du hast schon ein Item an", other: "Du hast schon {n} Items an" },
         "pk.title": "So verdienst du jetzt Päckchen",
         "pk.l1": "Du hast alle Sterne. Neue Päckchen verdienst du jetzt, indem du weiterspielst.",
-        "pk.l2": "Alle {x} XP, die du in Runden verdienst, bekommst du ein Päckchen.",
+        "pk.l2": "Für alle {x} XP, die du in Runden verdienst, bekommst du ein Päckchen.",
         "pk.l3": "Eine schnelle Runde bringt auch Päckchen: unter {a} Sekunden 1 Päckchen, unter {b} Sekunden 2. Dafür brauchst du mindestens {m} richtige Antworten, mit mindestens {t} Reihen oder einer schlauen Runde.",
         "pk.l4": "Wie weit du bist, siehst du bei deinen Päckchen unter „Nächstes Päckchen“.",
         "pk.go": "Zu meinen Päckchen",
@@ -5901,7 +5910,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.bonusronde_stoppen": "Bonusrunde beenden",
         "h.sec": "Sek.",
         "h.aantal_goed": "Anzahl richtig",
-        "h.probeer_zoveel_mogelijk_sommen_op_te": "Löse in 1 Minute so viele Aufgaben wie möglich. Los geht’s!",
+        "h.probeer_zoveel_mogelijk_sommen_op_te": "Löse in 1 Minute so viele Aufgaben wie möglich. Los geht's!",
         "h.start2": "Start!",
         "h.pauze": "Pause",
         "h.de_tijd_staat_stil_klaar_om_verder_t": "Die Zeit steht still. Bereit weiterzumachen?",
@@ -6869,7 +6878,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         <div id="ev-offers" class="ev-offers"></div>
                     </div>
                     <div id="ev-pane-coll" class="ev-pane hidden">
-                        <div class="ev-sec"><span>Jouw verzameling</span></div>
+                        <div class="ev-sec"><span>Jouw collectie</span></div>
                         <div id="ev-grid" class="ev-cards"></div>
                     </div>
                 </div>
@@ -12708,7 +12717,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function applyVfx() {
                 fx.particlesOn = vfx.particles;
                 if (!vfx.particles) fx.clear();
-                document.body.classList.toggle('no-motion', !vfx.motion);
+                document.body.classList.toggle('no-motion', !vfx.motion || reduceMotion); // v78: 'minder beweging' van de telefoon zet ook alle stilstaande versies aan
             }
             let lastFlashAt = 0;
             function buzz(pattern) {
@@ -12995,7 +13004,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     const need = xpNeededForLevel(state.level);
                     prBadge(hpL, state.level);
                     setFill(document.getElementById('hp-fill'), Math.min(100, (state.xp / need) * 100));
-                    document.getElementById('hp-xp').textContent = `${state.xp} / ${need} XP`;
+                    document.getElementById('hp-xp').textContent = `${_n(state.xp)} / ${_n(need)} XP`;
                 }
                 const m = document.getElementById('mastery-total');
                 if (m) {
@@ -13243,7 +13252,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const pct = Math.min(100, (state.xp / needed) * 100);
                 prBadge(els.lvlBadge, state.level);
                 setFill(els.xpBarFill, pct);
-                els.xpText.textContent = `${state.roundXP} XP`;
+                els.xpText.textContent = `${_n(state.roundXP)} XP`;
 
                 els.xpHud.classList.add('pulse');
                 setTimeout(() => els.xpHud.classList.remove('pulse'), 180);
@@ -13788,16 +13797,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             triggerMicroShake();
                             fx.spawnShockwave(ox, oy, '#fde047', 160);
                             fx.spawnCoinFountain(ox, oy, 22, 0.9);
-                            fx.spawnFloatingText(ox, oy - 18, `+${earnedXP}`, '#fde047', 1.25);
+                            fx.spawnFloatingText(ox, oy - 18, `+${_n(earnedXP)}`, '#fde047', 1.25);
                         } else if (isCrit) {
                             audio.playCritJackpot();
                             fx.spawnShockwave(ox, oy, '#38bdf8', 130);
                             fx.spawnCoinFountain(ox, oy, 10, 0.7);
-                            fx.spawnFloatingText(ox, oy - 14, `⚡ +${earnedXP}`, '#38bdf8', 1.12);
+                            fx.spawnFloatingText(ox, oy - 14, `⚡ +${_n(earnedXP)}`, '#38bdf8', 1.12);
                         } else {
                             audio.playPling(state.streak);
                             fx.spawnShockwave(ox, oy, '#10b981', 95);
-                            const label = `+${earnedXP}`;
+                            const label = `+${_n(earnedXP)}`;
                             fx.spawnFloatingText(ox, oy - 12, label, '#34d399', 1.0);
                         }
 
@@ -13816,7 +13825,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             const ebx = evChestExtra();
                             if (ebx > 0) { grantXP(ebx); setTimeout(() => { if (currentScreen === 'quiz') evShowChest(ebx); }, 1500); }
                             const cbx = bxChestExtra();
-                            if (cbx > 0) { grantXP(cbx); setTimeout(() => { if (currentScreen === 'quiz') { fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.4, `📦 +${cbx}`, '#c084fc', 1.1); audio.playBoostPing(); } }, 1100); }
+                            if (cbx > 0) { grantXP(cbx); setTimeout(() => { if (currentScreen === 'quiz') { fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.4, `📦 +${_n(cbx)}`, '#c084fc', 1.1); audio.playBoostPing(); } }, 1100); }
                             setTimeout(() => { if (currentScreen === 'quiz') triggerBonusChest(); }, 900);
                         }
 
@@ -15585,7 +15594,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     { id: 'av_owl', name: 'Wijze uil', r: 'rare', price: 7000, emoji: '🦉', desc: 'Ziet elk antwoord al van verre.' },
                     { id: 'av_eagle', name: 'Adelaar', r: 'rare', price: 7500, emoji: '🦅', desc: 'Scherpe ogen en razendsnelle antwoorden.' },
                     { id: 'av_wolf', name: 'Maanwolf', r: 'rare', price: 8000, emoji: '🐺', desc: 'Huilt naar de maan en rekent in het donker.' },
-                    { id: 'av_shark', name: 'Rekenhaai', r: 'rare', price: 9000, emoji: '🦈', desc: 'Ruikt een lastige som op kilometers afstand.' },
+                    { id: 'av_shark', name: 'Rekenhaai', r: 'rare', price: 9000, emoji: '🦈', desc: 'Ruikt een pittige som op kilometers afstand.' },
                     { id: 'av_vampire', name: 'Graaf Tafel', r: 'epic', price: 15000, emoji: '🧛', desc: 'Overleeft elke ronde, ook de lange.' },
                     { id: 'av_robot', name: 'Rekenrobot', r: 'epic', price: 16000, emoji: '🤖', desc: 'Piept blij bij elk goed antwoord.' },
                     { id: 'av_ninja', name: 'Schaduwninja', r: 'epic', price: 17500, emoji: '🥷', desc: 'Antwoordt voordat je hem ziet bewegen.' },
@@ -16486,7 +16495,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (o.gain > 0) {
                     o.gainIds.forEach(evPulse);
                     audio.playEveGain();
-                    fx.spawnFloatingText(ox, oy - 72, `🌙 +${o.gain}`, '#fde68a', 1.0);
+                    fx.spawnFloatingText(ox, oy - 72, `🌙 +${_n(o.gain)}`, '#fde68a', 1.0);
                 }
                 if (o.cut > 0) {
                     o.cutIds.forEach(evPulse);
@@ -16536,7 +16545,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             function evShowChest(x) {
                 audio.playEveGain();
-                fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.46, `🌙 +${x}`, '#fde68a', 1.1);
+                fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.46, `🌙 +${_n(x)}`, '#fde68a', 1.1);
             }
             // Einde van de ronde: vaste bonussen (na de tijdbonus, dus precies zoals beloofd)
             function evEndBonus(perfect, starXP) {
@@ -16798,7 +16807,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function bxShowGain(bx, ox, oy) {
                 state.boost.lastHits.forEach(bxPulse);
                 audio.playBoostPing();
-                fx.spawnFloatingText(ox, oy - 44, `📦 +${bx}`, '#d8b4fe', 1.0);
+                fx.spawnFloatingText(ox, oy - 44, `📦 +${_n(bx)}`, '#d8b4fe', 1.0);
             }
             function bxPulse(id) {
                 const el = document.getElementById('boost-hud').querySelector(`[data-id="${id}"]`);
@@ -17630,7 +17639,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const col = st >= 4 ? '#fde047' : '#34d399';
                 fx.spawnShockwave(ox, oy, col, 90 + st * 18);
                 // de +250 blijft buiten de som: bij numeriek start hij onder het invoerveld
-                fx.spawnFloatingText(ox, ty == null ? oy - 14 : ty, `+${BN_XP}`, col, 1 + st * 0.07);
+                fx.spawnFloatingText(ox, ty == null ? oy - 14 : ty, `+${_n(BN_XP)}`, col, 1 + st * 0.07);
                 if (st >= 1) fx.spawnMagneticGems(ox, oy, $b('bn-xp'), 3 + st * 2, st >= 3, null, { silent: true });
                 if (st >= 2) fx.spawnCoinFountain(ox, oy, 3 + st * 3, 0.5 + st * 0.1);
                 if (st >= 3) { fx.spawnSparkles(ox, oy, 6, null, 1.1); triggerMicroShake(); }
@@ -18796,7 +18805,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '77.2';
+            const APP_VERSION = '78.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;

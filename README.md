@@ -46,7 +46,7 @@ De app moet via **https** worden aangeboden, anders installeert Android hem niet
 
 ### Opslag en privacy
 
-Alles staat lokaal in de browser (`localStorage`): profielen, statistieken, XP, gekochte spullen en boosterkaarten. Wis je de browsergegevens of verwijder je de app, dan is de voortgang weg. Maak daarom af en toe een back-up in de instellingen (💾 Back-up): dat bewaart alle profielen en hun voortgang in een bestand, dat je op een andere telefoon of in de Play Store-versie weer terugzet. De taalkeuze blijft van het toestel zelf. Statistieken wissen kan ook in de app, in het overzicht met de heatmap.
+Alles staat lokaal in de browser (`localStorage`): profielen, statistieken, XP, gekochte spullen en boosterkaarten. Wis je de browsergegevens of verwijder je de app, dan is de voortgang weg. Maak daarom af en toe een back-up in de instellingen (💾 Back-up): dat bewaart het profiel dat nu speelt, met zijn voortgang, in een bestand dat je op een andere telefoon of in de Play Store-versie weer terugzet. De andere profielen op dat toestel blijven staan. De taalkeuze blijft van het toestel zelf. Statistieken wissen kan ook in de app, in het overzicht met de heatmap.
 
 ---
 
@@ -92,4 +92,4 @@ The app must be served over **https**, otherwise Android will not install it.
 
 ### Storage and privacy
 
-Everything is stored locally in the browser (`localStorage`): profiles, statistics, XP, purchased items and booster cards. If you clear the browser data or uninstall the app, that progress is gone. So make a backup in the settings now and then (💾 Backup): it saves all profiles and their progress to a file that you can restore on another phone or in the Play Store version. The language choice stays with the device itself. Statistics can also be cleared inside the app, in the overview with the heatmap.
+Everything is stored locally in the browser (`localStorage`): profiles, statistics, XP, purchased items and booster cards. If you clear the browser data or uninstall the app, that progress is gone. So make a backup in the settings now and then (💾 Backup): it saves the current profile and its progress to a file that you can restore on another phone or in the Play Store version. Other profiles on that device are left untouched. The language choice stays with the device itself. Statistics can also be cleared inside the app, in the overview with the heatmap.

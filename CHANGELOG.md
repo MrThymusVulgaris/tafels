@@ -4,6 +4,14 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 ## 2026-12-13
 
+- **v78**
+  - The sheen on special shop cards and night market offers moves with a composited transform instead of an animated background-position. It now makes one clean sweep per cycle instead of stopping halfway across the card.
+  - The flicker around night market item icons is a fixed glow on its own layer that only animates opacity, instead of an animated box-shadow.
+  - Calm mode now also stops the shine on the small pack and the pulsing glow on the open button in the boosters screen.
+  - The phone's reduce-motion setting now switches on every still version from calm mode, so the boosters button on the tables screen no longer wiggles there.
+  - XP in the tables screen header, in the round's top bar and in the floating XP numbers uses the same thousands separator as the rest of the app.
+  - The night market title uses a slightly smaller font on narrow screens, so its last letter is no longer cut off next to a large balance.
+  - Wording: the Dutch collection heading in the night market matches its tab, a Dutch item description uses the spicy sum term, and a few German and English texts got grammar and consistency fixes.
 - **v77**
   - The spicy sum and boss sentence in the heatmap cell details uses the regular detail text style instead of bold coloured text.
   - The clear statistics button shows the hold instruction while it is being held and its normal label otherwise.
