@@ -16388,9 +16388,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const bxHaveCount = (d) => Object.values(d.have).reduce((a, b) => a + (b > 0 ? b : 0), 0);
             // Willekeurige pakjes: elke kaart krijgt zijn eigen zeldzaamheid volgens vaste kansen (in %)
             const BX_ODDS = [['common', 60], ['rare', 28], ['epic', 9], ['legend', 3]];
+            // Per prestigeronde worden rare/epic/legend elk 10% (relatief) waarschijnlijker; common krijgt de rest. Niet in de app vermeld.
+            const BX_PR_BOOST = 0.1;
+            function bxOdds() {
+                const f = 1 + BX_PR_BOOST * prLevel();
+                const odds = BX_ODDS.map(([k, w]) => [k, k === 'common' ? 0 : w * f]);
+                odds[0][1] = Math.max(0, 100 - odds.reduce((a, o) => a + o[1], 0));
+                return odds;
+            }
             function bxRollRarity() {
                 let r = Math.random() * 100;
-                for (const [k, w] of BX_ODDS) { if (r < w) return k; r -= w; }
+                for (const [k, w] of bxOdds()) { if (r < w) return k; r -= w; }
                 return 'common';
             }
             function bxOpenPack() {
@@ -18312,7 +18320,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '72.0';
+            const APP_VERSION = '72.1';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
