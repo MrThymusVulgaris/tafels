@@ -2502,7 +2502,6 @@
         .st-chip:disabled { opacity: 0.45; }
         .st-range-confirm { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(251, 191, 36, 0.1); border: 1.5px solid rgba(252, 211, 77, 0.45); }
         .st-range-confirm .st-sub { color: #fde68a; line-height: 1.35; }
-        .bk-intro { line-height: 1.4; margin-bottom: 10px; }
         .bk-btns { margin-bottom: 4px; flex-wrap: nowrap; }
         .bk-btns .st-chip { flex: 1 1 auto; min-width: 0; padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         @media (max-width: 340px) { .bk-btns { gap: 4px; } .bk-btns .st-chip { padding: 0 6px; font-size: 0.74rem; } }
@@ -4427,8 +4426,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.help": "Uitleg sterren",
         "st.ok": "Oké!",
         "bk.title": "💾 Back-up",
-        "bk.intro": "Bewaar de voortgang van {name} in een bestand. Zo kan {name} verder spelen op een andere telefoon, of in de app uit de Play Store na Chrome. De andere profielen op dat toestel blijven staan.",
-        "bk.introNone": "Kies eerst een profiel om de voortgang daarvan in een bestand te bewaren.",
         "bk.askOne": "Back-up van {name} van {date} terugzetten? De voortgang van {here} op dit toestel wordt vervangen. De andere profielen blijven staan. Dit kun je niet ongedaan maken.",
         "bk.askAdd": "{name} uit de back-up van {date} toevoegen aan dit toestel? De andere profielen blijven staan.",
         "bk.max": "Er staan al {n} profielen op dit toestel. Verwijder eerst een profiel en probeer het opnieuw.",
@@ -4857,8 +4854,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.help": "About stars",
         "st.ok": "OK!",
         "bk.title": "💾 Backup",
-        "bk.intro": "Save {name}'s progress to a file. That way {name} can keep playing on another phone, or in the Play Store app after Chrome. Other profiles on that device stay as they are.",
-        "bk.introNone": "Choose a profile first to save its progress to a file.",
         "bk.askOne": "Restore {name}'s backup from {date}? The progress of {here} on this device will be replaced. Other profiles stay as they are. This can't be undone.",
         "bk.askAdd": "Add {name} from the backup of {date} to this device? Other profiles stay as they are.",
         "bk.max": "There are already {n} profiles on this device. Delete a profile first and try again.",
@@ -5619,8 +5614,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.help": "Erklärung Sterne",
         "st.ok": "Okay!",
         "bk.title": "💾 Sicherung",
-        "bk.intro": "Speichere den Fortschritt von {name} in einer Datei. So kann {name} auf einem anderen Handy weiterspielen, oder in der App aus dem Play Store nach Chrome. Andere Profile auf dem Gerät bleiben erhalten.",
-        "bk.introNone": "Wähle zuerst ein Profil, um seinen Fortschritt in einer Datei zu speichern.",
         "bk.askOne": "Sicherung von {name} vom {date} zurückholen? Der Fortschritt von {here} auf diesem Gerät wird ersetzt. Andere Profile bleiben erhalten. Das kann man nicht rückgängig machen.",
         "bk.askAdd": "{name} aus der Sicherung vom {date} zu diesem Gerät hinzufügen? Andere Profile bleiben erhalten.",
         "bk.max": "Auf diesem Gerät sind schon {n} Profile. Lösche zuerst ein Profil und versuche es noch einmal.",
@@ -6729,7 +6722,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     </div>
                     <div id="st-backup" class="st-card">
                         <h3 class="st-h" id="bk-h"></h3>
-                        <div id="bk-intro" class="st-sub bk-intro"></div>
                         <div class="st-chips bk-btns">
                             <button type="button" id="bk-save" class="st-chip"></button>
                             <button type="button" id="bk-share" class="st-chip hidden"></button>
@@ -12795,7 +12787,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             const musicKeyFor = (name) => (name === 'evening' ? 'evening' : name === 'market' ? 'market' : (['profiles', 'profile', 'settings', 'start', 'summary', 'boost'].includes(name) ? 'menu' : (name === 'champ' ? 'booster' : null)));
 
-            let bkOnShow = () => {};   // back-upkaart: tekst met de naam van het huidige profiel bijwerken (gezet in het BACK-UP-blok)
+            let bkOnShow = () => {};   // back-upkaart bijwerken als de instellingen openen (gezet in het BACK-UP-blok)
             function showScreen(name) {
                 const prevScreen = currentScreen;
                 currentScreen = name;
@@ -18746,7 +18738,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '74.2';
+            const APP_VERSION = '74.3';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
@@ -18952,9 +18944,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const bkPrefix = (id) => `tafels_${id}_`;
                 const bkSame = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
                 function bkSync() {
-                    const cur = bkCur();
                     bkEl('bk-h').textContent = _t('bk.title');
-                    bkEl('bk-intro').textContent = cur ? _t('bk.intro', { name: cur.name }) : _t('bk.introNone');
                     bkEl('bk-save').textContent = _t('bk.save');
                     bkEl('bk-share').textContent = _t('bk.share');
                     bkEl('bk-load').textContent = _t('bk.load');
