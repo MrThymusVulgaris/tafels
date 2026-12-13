@@ -3751,7 +3751,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .btn-reset-stats .rs-lbl { position: relative; z-index: 1; }
         .btn-reset-stats.on { color: #fff1f2; border-color: rgba(251, 113, 133, 0.8); }
         .btn-reset-stats.back .rs-fill { transition: transform 0.25s ease-out; }
-        .btn-reset-stats.hint { color: #fde68a; border-color: rgba(253, 230, 138, 0.7); }
         .btn-reset-stats { background: rgba(15, 12, 58, 0.6); border: 1.5px solid rgba(124, 117, 240, 0.45); color: #c7d2fe; font-weight: 800; }
         .btn-reset-stats:hover { background: rgba(244, 63, 94, 0.2); border-color: rgba(251, 113, 133, 0.7); color: #fecdd3; }
         .reset-confirm { background: rgba(244, 63, 94, 0.16); border: 1.5px solid rgba(251, 113, 133, 0.55); color: #fecdd3; }
@@ -3768,9 +3767,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .hm-cell { background: var(--panel); border: 0; border-bottom: 3px solid var(--panel-edge); border-radius: 6px; color: #a5a3e6; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
         .hm-cell.dt-boss { position: relative; }
         .hm-dt { position: absolute; top: 4px; right: 4px; font-size: 0.7em; font-style: normal; line-height: 1; text-shadow: none; pointer-events: none; }
-        .hd-dt { font-weight: 800; }
-        .hd-dt.boss { color: #fcd34d; }
-        .hd-dt.hard { color: #fdba74; }
         .hm-cell.fast { background: linear-gradient(180deg, #34d399, #059669); border-bottom-color: #065f46; color: #ffffff; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
         .hm-cell.slow { background: linear-gradient(180deg, #fcd34d, #f59e0b); border-bottom-color: #b45309; color: #422006; }
         .hm-cell.hard { background: linear-gradient(180deg, #fb7185, #e11d48); border-bottom-color: #9f1239; color: #ffffff; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
@@ -4800,7 +4796,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "hm.slow": "Almost",
         "hm.need": { one: "1 more right to be known", other: "{n} more right to be known" },
         "hm.hard": "Practise",
-        "qc.hard": "Tricky sum",
+        "qc.hard": "Spicy sum",
         "qc.boss": "Boss",
         "hm.notAsked": "Not asked yet",
         "hm.asked": { one: "Asked 1×", other: "Asked {n}×" },
@@ -4818,7 +4814,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "hm.cleared": "Statistics cleared.",
         "hm.holdHint": "Hold for 5 seconds",
         "hm.dt.boss": "This is your boss! Beat it for {x}× XP.",
-        "hm.dt.hard": "A tricky sum for you. Right = {x}× XP!",
+        "hm.dt.hard": "A spicy sum for you. Right = {x}× XP!",
         "pf.welcome": "Welcome! Create your profile",
         "pf.who": "Who's playing?",
         "pf.new": "New profile",
@@ -5203,7 +5199,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.klaar": "Done",
         "diff.known.name": "Old friends",
         "diff.known.text": "you already know by heart",
-        "diff.hard.name": "Tricky sums",
+        "diff.hard.name": "Spicy sums",
         "diff.hard.text": "that were hard before",
         "diff.boss.name": "Boss beaten",
         "diff.boss.text": "you often got wrong",
@@ -5393,7 +5389,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "item.av_wolf.name": "Moon wolf",
         "item.av_wolf.desc": "Howls at the moon and counts in the dark.",
         "item.av_shark.name": "Maths shark",
-        "item.av_shark.desc": "Smells a tricky sum from miles away.",
+        "item.av_shark.desc": "Smells a spicy sum from miles away.",
         "item.av_vampire.name": "Count Times",
         "item.av_vampire.desc": "Survives every round, even the long ones.",
         "item.av_robot.name": "Maths robot",
@@ -15236,15 +15232,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function bindHoldReset(btn, onDone) {
                 const lbl = btn.querySelector('.rs-lbl'), fill = btn.querySelector('.rs-fill');
                 const base = () => _t('h.wis_statistieken');
-                let at = 0, raf = 0, beat = 0, hintT = 0;
+                let at = 0, raf = 0, beat = 0;
                 const start = (e) => {
                     if (e && e.type === 'pointerdown' && e.pointerType === 'mouse' && e.button !== 0) return;
                     if (e && e.preventDefault) e.preventDefault();
                     if (at) return;
-                    clearTimeout(hintT);
                     at = performance.now(); beat = 0;
-                    btn.classList.add('on'); btn.classList.remove('back', 'hint');
-                    lbl.textContent = base();
+                    btn.classList.add('on'); btn.classList.remove('back');
+                    lbl.textContent = _t('hm.holdHint');   // tijdens het vasthouden: wat de bedoeling is
                     buzz(15);
                     const step = (now) => {
                         if (!at) return;
@@ -15252,24 +15247,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         fill.style.transform = `scaleX(${f})`;
                         const b = Math.floor(f * 5);
                         if (b > beat && f < 1) { beat = b; audio.playTick(); buzz(12); }
-                        if (f >= 1) { at = 0; reset(false); onDone(); return; }
+                        if (f >= 1) { at = 0; reset(); onDone(); return; }
                         raf = requestAnimationFrame(step);
                     };
                     raf = requestAnimationFrame(step);
                 };
-                const reset = (hint) => {
+                const reset = () => {
                     cancelAnimationFrame(raf);
                     btn.classList.remove('on'); btn.classList.add('back');
                     fill.style.transform = 'scaleX(0)';
-                    if (hint) {
-                        // Te vroeg losgelaten: kort laten zien wat de bedoeling is
-                        btn.classList.add('hint');
-                        lbl.textContent = _t('hm.holdHint');
-                        clearTimeout(hintT);
-                        hintT = setTimeout(() => { btn.classList.remove('hint'); lbl.textContent = base(); }, 1800);
-                    }
+                    lbl.textContent = base();
                 };
-                const stop = () => { if (!at) return; at = 0; reset(true); };
+                const stop = () => { if (!at) return; at = 0; reset(); };
                 btn.addEventListener('pointerdown', start);
                 ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => btn.addEventListener(ev, stop));
                 btn.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -18807,7 +18796,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '76.1';
+            const APP_VERSION = '77.2';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
