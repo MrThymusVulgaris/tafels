@@ -3196,7 +3196,7 @@ body.no-motion .input-zone-bg { animation: none !important; }
         @supports (width: hypot(1px, 1px)) {
             .bxo-rays { --rr: calc(hypot(50vw, 60vh) + 6px); width: calc(var(--rr) * 2); height: calc(var(--rr) * 2); margin: calc(var(--rr) * -1) 0 0 calc(var(--rr) * -1); }
         }
-        .bxo-ret { position: absolute; top: calc(6px + env(safe-area-inset-top)); left: 10px; z-index: 3; height: 32px; padding: 0 11px; }
+        #bx-open .bxo-ret { position: absolute; top: calc(6px + env(safe-area-inset-top)); left: 10px; z-index: 3; height: 32px; padding: 0 11px; }
         .bxo-skip { position: absolute; top: calc(8px + env(safe-area-inset-top)); right: 10px; z-index: 3; font-size: 0.74rem; font-weight: 800; color: #c7d2fe; padding: 6px 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.35); }
         .bxo-top { position: relative; z-index: 2; text-align: center; padding-top: 30px; }
         .bxo-title { font-size: 1.3rem; font-weight: 900; color: #fff; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.4); }
@@ -19663,7 +19663,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '84.0';
+            const APP_VERSION = '84.1';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
