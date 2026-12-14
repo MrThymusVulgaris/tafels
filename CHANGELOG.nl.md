@@ -4,6 +4,13 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 
 ## 2026-12-14
 
+- **v88**
+  - De Android-terugknop gaat per druk één niveau omhoog: diepere menu's gaan terug naar de profielpagina, de profielpagina naar de tafelkeuze, de tafelkeuze naar de profielkeuze, en op de profielkeuze sluit hij de app. De profielkeuze sluit eerst haar eigen formulier, verwijderbevestiging of beheermodus.
+  - Geschiedenisstappen voor de terugknop worden alleen direct na een tik of toetsaanslag toegevoegd en niet meer opnieuw in de popstate-handler. Chrome slaat stappen over die een pagina zonder user activation toevoegt en telt een eerdere tik na een terug-navigatie niet meer mee, waardoor de app bij een tweede druk op terug zonder tik ertussen dichtging. Een voorraad stappen wordt bij elke tik aangevuld en teruggespoeld zodra de profielkeuze bereikt is.
+  - Kerstthema: sneeuwlaagjes op kaarten en knoppen springen in naar verhouding van de hoekstraal van elk element, zodat hun uiteinden op de afgeronde hoeken rusten in plaats van erboven te zweven.
+  - Kerstthema: lijsten die scrollen krijgen extra ruimte onderaan, zodat hun laatste tegel (zoals Privacy in de instellingen) boven de sneeuwduin kan scrollen.
+  - Kerstthema: het gebaar voor de kleine verrassing in de sneeuw op het welkomstscherm heeft een groter tikvlak.
+  - Avondmarkt: het aftellen tot de nieuwe waren heeft geen maanpictogram meer ervoor.
 - **v86**
   - Boosterkaarten die voor een ronde zijn gekozen, gaan bij de start van de ronde uit de verzameling in plaats van aan het eind, zodat je ze bij stoppen niet meer voor de volgende ronde houdt.
   - Stoppen met een ronde nadat het zegel van de avondmarkt is gebroken, past de eindstraf van het zegel toe op de XP die de ronde tot dan toe opleverde, net als bij uitspelen.

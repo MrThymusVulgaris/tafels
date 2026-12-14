@@ -4,6 +4,13 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 ## 2026-12-14
 
+- **v88**
+  - The Android back button goes up one level per press: deeper menus lead back to the profile page, the profile page to the table selection, the table selection to the profile selection, and on the profile selection it closes the app. The profile selection first closes its own form, delete confirmation or manage mode.
+  - History entries for the back button are only added right after a tap or key press and are no longer pushed again inside the popstate handler. Chrome skips entries that a page adds without user activation and stops honouring an earlier tap after a back navigation, which made a second back press without a tap in between close the app. A reserve of entries is topped up on each tap and rewound when the profile selection is reached.
+  - Christmas theme: snow caps on cards and buttons are inset relative to each element's corner radius, so their ends rest on the rounded corners instead of floating above them.
+  - Christmas theme: scrolling lists get extra bottom padding, so their last tile (such as Privacy in the settings) can scroll above the snow drift.
+  - Christmas theme: the gesture for the small surprise in the snow on the welcome screen has a larger touch area.
+  - Night market: the countdown to new wares no longer has a moon icon in front of it.
 - **v86**
   - Booster cards chosen for a round are taken from the collection when the round starts instead of when it ends, so stopping a round no longer keeps them for the next one.
   - Stopping a round after the night market seal has cracked applies the seal's end-of-round penalty to the XP earned in that round so far, the same way finishing the round would.

@@ -4454,15 +4454,21 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='22' viewBox='0 0 120 22' preserveAspectRatio='none'%3E%3Cpath d='M0 7C10 4 22 3 34 5C46 7 52 2 66 3C80 4 88 8 100 6C108 5 114 6 120 7L120 14C112 14 104 14 98 14C96 14 96 18 92 18C88 18 88 14 86 14L62 14C60 14 60 21 55 21C50 21 50 14 48 14L24 14C22 14 22 19 18 19C14 19 14 14 12 14L0 14Z' fill='%23000'/%3E%3C/svg%3E") 0 0 / auto 100% repeat-x;
             transform-origin: 50% 64%; transform: scaleY(var(--xm-cap)); transition: transform 5s ease-out;
         }
-        html.xmas .table-btn { --cap-x: 5px; --cap-h: 13px; }
-        html.xmas .num-key { --cap-x: 7px; --cap-h: 12px; }
-        html.xmas :is(.btn-header, .st-back) { --cap-x: 3px; --cap-h: 11px; }
-        html.xmas :is(.hero-profile, .mode-switch, .btn-smart) { --cap-x: 14px; --cap-h: 14px; }
-        html.xmas .question-card { --cap-x: 16px; --cap-h: 22px; }
+        /* --cap-x ≈ 0,7 × de hoekstraal: het laagje begint waar de afgeronde hoek bijna vlak is, anders zweven de uiteinden boven de bocht */
+        html.xmas :is(.st-card, .pf-card) { --cap-x: 15px; }
+        html.xmas .table-btn { --cap-x: 13px; --cap-h: 13px; }
+        html.xmas .num-key { --cap-x: 13px; --cap-h: 12px; }
+        html.xmas .btn-header { --cap-x: 10px; --cap-h: 11px; }
+        html.xmas .st-back { --cap-x: 13px; --cap-h: 11px; }
+        html.xmas :is(.hero-profile, .mode-switch, .btn-smart) { --cap-x: 15px; --cap-h: 14px; }
+        html.xmas .question-card { --cap-x: 19px; --cap-h: 22px; }
         html.xmas .question-card::after { z-index: 1; }
         /* labels op de bovenrand van de somkaart (reeks, pittig, avondzegel) liggen óp de sneeuw */
         html.xmas .streak-pill-badge { z-index: 3; }
         html.xmas .modal-card { --cap-x: 16px; --cap-h: 20px; }
+
+        /* onderaan ligt de sneeuwhoop (.xm-drift, vast, tot 70px hoog): lijsten die scrollen krijgen extra ruimte, zodat de onderste tegel (bv. Privacy) boven de sneeuw kan */
+        html.xmas :is(.st-scroll, .mk-scroll, .ev-scroll, .bx-scroll, .ch-wrap) { padding-bottom: 64px; }
 
         /* ---------- zuurstokken ---------- */
         .xm-cane { display: none; }
@@ -4567,7 +4573,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "sum.level": "Level {n}!",
         "sum.days": { one: "{n} dag op rij", other: "{n} dagen op rij" },
         "hm.tip": "Tik op een vakje in de heatmap voor details.",
-        "toast.back": "Druk nogmaals op terug om af te sluiten",
         "hm.cleared": "Statistieken gewist.",
         "hm.holdHint": "Houd 5 tellen vast",
         "hm.dt.boss": "Dit is jouw eindbaas! Versla hem voor {x}× XP.",
@@ -5010,7 +5015,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "sum.level": "Level {n}!",
         "sum.days": { one: "{n} day in a row", other: "{n} days in a row" },
         "hm.tip": "Tap a square in the heatmap for details.",
-        "toast.back": "Press back again to exit",
         "hm.cleared": "Statistics cleared.",
         "hm.holdHint": "Hold for 5 seconds",
         "hm.dt.boss": "This is your boss! Beat it for {x}× XP.",
@@ -5785,7 +5789,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "sum.level": "Level {n}!",
         "sum.days": { one: "{n} Tag in Folge", other: "{n} Tage in Folge" },
         "hm.tip": "Tippe auf ein Feld der Heatmap für Details.",
-        "toast.back": "Noch einmal Zurück drücken zum Beenden",
         "hm.cleared": "Statistik gelöscht.",
         "hm.holdHint": "5 Sekunden halten",
         "hm.dt.boss": "Dein Endgegner! Besiege ihn für {x}× XP.",
@@ -7118,7 +7121,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     <button type="button" class="ev-tabb on" role="tab" aria-selected="true" data-tab="market"><span aria-hidden="true">🌙</span><span id="ev-tab-m"></span></button>
                     <button type="button" class="ev-tabb" role="tab" aria-selected="false" data-tab="coll"><span aria-hidden="true">✨</span><span id="ev-tab-c"></span><b id="ev-found">0/0</b></button>
                 </div>
-                <div id="ev-timer" class="ev-timer"><span aria-hidden="true">🌙</span><span>Nieuwe waren over</span><b id="ev-count">--:--:--</b></div>
+                <div id="ev-timer" class="ev-timer"><span>Nieuwe waren over</span><b id="ev-count">--:--:--</b></div>
                 <div class="ev-scroll" id="ev-scroll">
                     <div id="ev-pane-market" class="ev-pane">
                         <div class="ev-sec"><span>Vanavond te koop</span></div>
@@ -13594,7 +13597,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!xm.on || !xm.deco || currentScreen !== 'profiles') return;
                 if (e.target.closest && e.target.closest('button, a, input, select, textarea, label, [role="button"], [role="switch"], [role="tab"], .bx-modal, .modal-backdrop')) return;
                 const s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--xm-drift')) || 0.3;
-                if (e.clientY < window.innerHeight - Math.max(28, 70 * s * 0.8)) return;
+                if (e.clientY < window.innerHeight - Math.max(48, 70 * s * 0.9)) return;   // onderste strook (minstens 48px: met een vinger goed te raken)
                 const now = performance.now();
                 xmTaps.n = now - xmTaps.at < 1200 ? xmTaps.n + 1 : 1;
                 xmTaps.at = now;
@@ -13829,6 +13832,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     entering.classList.add('scr-in');
                     setTimeout(() => entering.classList.remove('scr-in'), 1000);
                 }
+                if (navReady) navSync();   // terugknop: stappen bijwerken (zie NAV_RES)
             }
 
             function setInputMode(mode) {
@@ -16166,48 +16170,67 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 setTimeout(() => toast.remove(), 2000);
             }
 
-            // Android-terugknop: stap voor stap terug in de app, pas daarna sluiten
-            let lastBackAt = 0;
-            history.pushState({ tafels: 1 }, '');
-            window.addEventListener('popstate', () => {
-                if (bxCloseTopLayer()) {
-                    history.pushState({ tafels: 1 }, '');
-                } else if (currentScreen === 'boost' || currentScreen === 'champ') {
-                    showScreen('start');
-                    history.pushState({ tafels: 1 }, '');
-                } else if (!els.modalHeatmap.classList.contains('hidden')) {
-                    els.modalHeatmap.classList.add('hidden');
-                    history.pushState({ tafels: 1 }, '');
-                } else if (currentScreen === 'settings') {
-                    showScreen(state.settingsFrom);
-                    history.pushState({ tafels: 1 }, '');
-                } else if (currentScreen === 'evening') {
+            // Android-terugknop: elke druk is één stap omhoog. Dieper menu → profiel → tafelkeuze → profielkeuze;
+            // op de profielkeuze (zonder open venster) sluit terug de app.
+            // Chrome slaat bij de terugknop geschiedenisstappen over die zonder tik zijn toegevoegd, en na een
+            // terug-stap telt een eerdere tik niet meer mee (history manipulation intervention). Een pushState
+            // ín de popstate maakte daarom alle stappen "overslaanbaar": de tweede keer terug zonder tik
+            // ertussen sloot de app. Nu: na een tik vullen we een voorraad stappen aan (NAV_RES) en na terug
+            // voegen we zelf niets toe. Op de profielkeuze gaan we terug naar de eerste stap, zodat terug daar sluit.
+            const NAV_RES = 8;
+            let navH = (history.state && history.state.tafels && history.state.d) || 0;   // aantal eigen stappen boven de eerste
+            let navAct = false, navTrim = false;
+            var navReady = false;   // var: showScreen loopt al tijdens het opstarten, vóór deze regel
+            function navLayerOpen() {
+                return !bxOverlaysClosed() || !evEl.msg.classList.contains('hidden') || !shMsgEl.classList.contains('hidden') || !bnMsgEl.classList.contains('hidden') || !document.getElementById('av-view').classList.contains('hidden') || !els.modalHeatmap.classList.contains('hidden');
+            }
+            function navAtRoot() {
+                return currentScreen === 'profiles' && !navLayerOpen() && !pfPendingDelete && !pfManaging && (pfEl.create.classList.contains('hidden') || !profilesData.list.length);
+            }
+            function navSync() {
+                if (navTrim) return;
+                if (navAtRoot()) {
+                    if (navH > 0) { navTrim = true; history.go(-navH); }
+                    return;
+                }
+                if (!navAct) return;   // zonder tik geen stappen toevoegen (die zou Chrome overslaan)
+                while (navH < NAV_RES) history.pushState({ tafels: 1, d: ++navH }, '');
+            }
+            // Tikken en toetsen geven Chrome een 'user activation'; daarna mogen er weer stappen bij
+            const navOnAct = (e) => {
+                if (!e.isTrusted || (e.type === 'keydown' && e.key === 'Escape')) return;
+                navAct = true;
+                setTimeout(navSync, 0);
+            };
+            ['pointerup', 'touchend', 'mousedown', 'keydown', 'click'].forEach((t) => window.addEventListener(t, navOnAct, { capture: true, passive: true }));
+            function navBackStep() {
+                if (bxCloseTopLayer()) return;
+                if (currentScreen === 'boost' || currentScreen === 'champ') showScreen('start');
+                else if (!els.modalHeatmap.classList.contains('hidden')) els.modalHeatmap.classList.add('hidden');
+                else if (currentScreen === 'settings') { state.rangePending = 0; showScreen(state.settingsFrom); }   // zoals de Terug-knop
+                else if (currentScreen === 'evening') {
                     if (!evEl.intro.classList.contains('hidden')) evEl.intro.classList.add('hidden');
                     else if (!evEl.sheet.classList.contains('hidden')) evCloseSheet();
                     else showScreen('profile');
-                    history.pushState({ tafels: 1 }, '');
                 } else if (currentScreen === 'market') {
                     if (!mkSheetEl.classList.contains('hidden')) closeSheet(); else showScreen('profile');
-                    history.pushState({ tafels: 1 }, '');
                 } else if (currentScreen === 'profile') {
                     if (!evEl.sheet.classList.contains('hidden')) evCloseSheet(); else showScreen('start');
-                    history.pushState({ tafels: 1 }, '');
-                } else if (currentScreen === 'bonus') {
-                    bnBack();
-                    history.pushState({ tafels: 1 }, '');
-                } else if (currentScreen === 'quiz') {
-                    quizQuitPress(true);
-                    history.pushState({ tafels: 1 }, '');
-                } else if (!(currentScreen === 'start' || (currentScreen === 'profiles' && !state.profileId))) {
-                    exitToStart();
-                    history.pushState({ tafels: 1 }, '');
-                } else if (Date.now() - lastBackAt > 2000) {
-                    lastBackAt = Date.now();
-                    history.pushState({ tafels: 1 }, '');
-                    showToast(_t('toast.back'));
-                } else {
-                    history.back();
-                }
+                } else if (currentScreen === 'bonus') bnBack();
+                else if (currentScreen === 'quiz') quizQuitPress(true);
+                else if (currentScreen === 'profiles') {
+                    if (pfPendingDelete) { pfPendingDelete = null; renderProfiles(); }
+                    else if (pfManaging) { pfManaging = false; renderProfiles(); }
+                    else if (!pfEl.create.classList.contains('hidden') && profilesData.list.length) hideProfileCreate();
+                } else if (currentScreen === 'start') openProfiles();
+                else exitToStart();
+            }
+            window.addEventListener('popstate', (e) => {
+                navH = (e.state && e.state.tafels && e.state.d) || 0;
+                if (navTrim) { navTrim = false; navSync(); return; }   // zelf teruggesprongen op de profielkeuze
+                navAct = false;
+                navBackStep();
+                navSync();
             });
 
             let deferredInstall = null;
@@ -19990,7 +20013,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '86.5';
+            const APP_VERSION = '88.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
@@ -20578,6 +20601,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     showScreen('settings');
                 }
             } catch (e) {}
+            navReady = true;
+            navSync();
         });
     </script>
 </body>

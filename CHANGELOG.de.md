@@ -4,6 +4,13 @@
 
 ## 2026-12-14
 
+- **v88**
+  - Der Android-Zurück-Knopf geht pro Druck eine Ebene nach oben: tiefere Menüs führen zurück zur Profilseite, die Profilseite zur Reihenauswahl, die Reihenauswahl zur Profilauswahl, und auf der Profilauswahl schließt er die App. Die Profilauswahl schließt zuerst ihr eigenes Formular, die Löschbestätigung oder den Verwaltungsmodus.
+  - Verlaufseinträge für den Zurück-Knopf werden nur direkt nach einem Tippen oder Tastendruck hinzugefügt und nicht mehr im popstate-Handler erneut angelegt. Chrome überspringt Einträge, die eine Seite ohne User Activation hinzufügt, und berücksichtigt ein früheres Tippen nach einer Zurück-Navigation nicht mehr, wodurch ein zweiter Druck auf Zurück ohne Tippen dazwischen die App schloss. Ein Vorrat an Einträgen wird bei jedem Tippen aufgefüllt und zurückgespult, sobald die Profilauswahl erreicht ist.
+  - Weihnachtsthema: Schneehauben auf Karten und Knöpfen sind im Verhältnis zum Eckenradius jedes Elements eingerückt, sodass ihre Enden auf den abgerundeten Ecken liegen, statt darüber zu schweben.
+  - Weihnachtsthema: scrollende Listen bekommen unten zusätzlichen Abstand, sodass ihre letzte Kachel (etwa Datenschutz in den Einstellungen) über die Schneewehe scrollen kann.
+  - Weihnachtsthema: die Geste für die kleine Überraschung im Schnee auf dem Willkommensbildschirm hat eine größere Tippfläche.
+  - Nachtmarkt: vor dem Countdown bis zu den neuen Waren steht kein Mondsymbol mehr.
 - **v86**
   - Für eine Runde gewählte Boosterkarten werden beim Start der Runde aus der Sammlung genommen statt am Ende, sodass man sie beim Abbrechen nicht mehr für die nächste Runde behält.
   - Wer eine Runde abbricht, nachdem das Siegel vom Nachtmarkt gebrochen ist, bekommt die Endstrafe des Siegels auf die bis dahin in der Runde verdienten XP, genau wie beim Zuendespielen.
