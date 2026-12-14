@@ -222,9 +222,26 @@
         .brand-title.tl-split { background: none !important; animation: none !important; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
         .brand-title.tl-split .tl { display: inline-block; background: linear-gradient(180deg, #fffbeb 0%, #fde047 45%, #f59e0b 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; will-change: transform; }
         .brand-title.tl-split .tl.sp { width: 0.27em; }
-        .pf-brand .brand-title.tl-split .tl { background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.95) 50%, rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #fffbeb 0%, #fde047 45%, #f59e0b 100%); background-size: 260% 100%, 100% 100%; background-position: 150% 0, 0 0; background-repeat: no-repeat; animation: bxShine 4.2s linear calc(1s + var(--i, 0) * 60ms) infinite; }
-        body.no-motion .pf-brand .brand-title.tl-split .tl { animation: none !important; }
-        @media (prefers-reduced-motion: reduce) { .pf-brand .brand-title.tl-split .tl { animation: none !important; } }
+        .pf-brand .brand-title.tl-split .tl { position: relative; }
+        /* Glans over titels zonder hertekenen (v85): over de titel ligt een witte kopie van de tekst (.sh-t). Een zacht masker
+           (.sh, de glansstreep) schuift erover, terwijl de kopie er even hard tegenin schuift, zodat de letters stil blijven staan.
+           Allebei alleen transform: de telefoon speelt het af zonder de letters elk beeld opnieuw te tekenen.
+           Zelfde streep, snelheid en tijden als de oude glans met background-position (achtergrond 260% breed, positie 150% -> -100%). */
+        .shw { position: absolute; inset: 0; overflow: hidden; pointer-events: none; padding: inherit; }
+        .sh { position: absolute; inset: 0; padding: inherit; -webkit-mask: linear-gradient(100deg, transparent 40%, #000 50%, transparent 60%) 50% 0 / 260% 100% no-repeat; mask: linear-gradient(100deg, transparent 40%, #000 50%, transparent 60%) 50% 0 / 260% 100% no-repeat; }
+        /* de kopie kleurt via background-clip: text, net als de titel zelf: dan vallen de letterranden precies samen */
+        .sh-t { display: block; position: absolute; inset: 0; padding: inherit; color: transparent; -webkit-text-fill-color: transparent; background: rgba(255, 255, 255, 0.95); -webkit-background-clip: text; background-clip: text; text-shadow: none; }
+        @keyframes shRun { from { transform: translateX(-160%); } to { transform: translateX(240%); } }
+        @keyframes shBack { from { transform: translateX(160%); } to { transform: translateX(-240%); } }
+        @keyframes shRunW { 0%, 19.5% { transform: translateX(-82%); } 61%, 100% { transform: translateX(84%); } }
+        @keyframes shBackW { 0%, 19.5% { transform: translateX(82%); } 61%, 100% { transform: translateX(-84%); } }
+        .pf-brand .tl .sh { animation: shRun 4.2s linear calc(1s + var(--i, 0) * 60ms) infinite backwards; }
+        .pf-brand .tl .sh-t { animation: shBack 4.2s linear calc(1s + var(--i, 0) * 60ms) infinite backwards; }
+        .mk-title .sh, .ev-title .sh { animation: shRunW 4.6s linear 1s infinite backwards; }
+        .mk-title .sh-t, .ev-title .sh-t { animation: shBackW 4.6s linear 1s infinite backwards; }
+        .ev-title .sh-t { background: rgba(255, 255, 255, 0.9); -webkit-background-clip: text; background-clip: text; }
+        body.no-motion .shw { display: none; }
+        @media (prefers-reduced-motion: reduce) { .shw { display: none; } }
         #gag-layer { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; }
         #gag-layer > * { position: absolute; left: 0; top: 0; line-height: 1; will-change: transform, opacity; }
         .gag-e { font-size: 34px; }
@@ -1641,28 +1658,34 @@
             --parch-ink: #451a03;
         }
         html, body { background-color: var(--night-2); }
+        /* Sterrenhemel: staat stil in de achtergrond van body zelf. Vroeger was het een schermvullende laag die eindeloos
+           twinkelde; dan moest de telefoon elk beeld het hele scherm opnieuw samenstellen, ook op een stilstaand scherm.
+           De kleuren zijn die van toen, met de gemiddelde helderheid (0,7) erin verrekend. Een paar losse sterretjes twinkelen nog (.sky-tw). */
+        :root {
+            --stars:
+                radial-gradient(1.6px 1.6px at 22px 34px, rgba(255, 255, 255, 0.665), transparent) 0 0 / 190px 170px,
+                radial-gradient(1px 1px at 96px 88px, rgba(255, 255, 255, 0.49), transparent) 0 0 / 190px 170px,
+                radial-gradient(2px 2px at 154px 22px, rgba(253, 230, 138, 0.665), transparent) 0 0 / 190px 170px,
+                radial-gradient(1px 1px at 64px 146px, rgba(255, 255, 255, 0.56), transparent) 0 0 / 190px 170px,
+                radial-gradient(1.4px 1.4px at 128px 120px, rgba(196, 181, 253, 0.63), transparent) 0 0 / 190px 170px;
+        }
         body {
             background:
+                var(--stars),
                 radial-gradient(120% 60% at 50% -8%, var(--k-4a3bb8) 0%, rgba(var(--r-4a3bb8), 0) 62%),
                 radial-gradient(100% 45% at 50% 112%, #86307f 0%, rgba(134, 48, 127, 0) 68%),
                 linear-gradient(180deg, var(--night-1), var(--night-2));
         }
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            background-image:
-                radial-gradient(1.6px 1.6px at 22px 34px, rgba(255, 255, 255, 0.95), transparent),
-                radial-gradient(1px 1px at 96px 88px, rgba(255, 255, 255, 0.7), transparent),
-                radial-gradient(2px 2px at 154px 22px, rgba(253, 230, 138, 0.95), transparent),
-                radial-gradient(1px 1px at 64px 146px, rgba(255, 255, 255, 0.8), transparent),
-                radial-gradient(1.4px 1.4px at 128px 120px, rgba(196, 181, 253, 0.9), transparent);
-            background-size: 190px 170px;
-            animation: starTwinkle 5s ease-in-out infinite alternate;
-        }
-        @keyframes starTwinkle { from { opacity: 0.45; } to { opacity: 0.95; } }
+        /* losse twinkelende sterretjes: kleine laagjes die alleen opacity veranderen */
+        .sky-tw { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+        .sky-tw i { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 22%, rgba(255, 255, 255, 0.3) 38%, rgba(255, 255, 255, 0) 70%); opacity: 0.15; animation: starTwinkle 5s ease-in-out infinite alternate; }
+        .sky-tw i:nth-child(1) { left: 12%; top: 9%; }
+        .sky-tw i:nth-child(2) { left: 83%; top: 16%; animation-duration: 6.2s; animation-delay: -2s; }
+        .sky-tw i:nth-child(3) { left: 31%; top: 41%; animation-duration: 4.4s; animation-delay: -3.1s; background: radial-gradient(circle, rgba(253, 230, 138, 0.95) 0 22%, rgba(253, 230, 138, 0.3) 38%, rgba(253, 230, 138, 0) 70%); }
+        .sky-tw i:nth-child(4) { left: 92%; top: 58%; animation-duration: 5.6s; animation-delay: -1.2s; }
+        .sky-tw i:nth-child(5) { left: 7%; top: 74%; animation-duration: 6.8s; animation-delay: -4.4s; background: radial-gradient(circle, rgba(196, 181, 253, 0.95) 0 22%, rgba(196, 181, 253, 0.3) 38%, rgba(196, 181, 253, 0) 70%); }
+        .sky-tw i:nth-child(6) { left: 64%; top: 89%; animation-duration: 4.9s; animation-delay: -0.6s; }
+        @keyframes starTwinkle { from { opacity: 0.15; } to { opacity: 0.95; } }
 
         /* ---------- Startscherm ---------- */
         #screen-start { gap: clamp(6px, 1.2vh, 12px); overflow: visible; }
@@ -1781,7 +1804,6 @@
             text-shadow: 0 3px 0 hsl(var(--sb-h, 143) 64% 20% / 0.7);
             position: relative;
         }
-        .btn-start { --sb-rest: 0 6px 0 hsl(var(--sb-h, 143) 64% 24%), 0 2px 16px hsl(var(--sb-h, 142) 71% 45% / 0.3); --sb-peak: 0 6px 0 hsl(var(--sb-h, 143) 64% 24%), 0 2px 26px hsl(var(--sb-h, 142) 80% 58% / 0.5); }
         .btn-start:active:not(:disabled) { transform: translateY(4px); animation: none; box-shadow: 0 2px 0 hsl(var(--sb-h, 143) 64% 24%); }
         .bs-main { font-size: clamp(1.25rem, 5.4vw, 1.6rem); font-weight: 900; letter-spacing: 0.02em; text-transform: uppercase; }
         .bs-sub { font-size: 0.74rem; font-weight: 900; padding: 3px 9px; border-radius: 999px; background: rgba(0, 60, 20, 0.35); text-shadow: none; }
@@ -2260,7 +2282,7 @@
         .mk-head { flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
         .mk-back { white-space: nowrap; height: 36px; padding: 0 12px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; color: #fff1e0; background: rgba(255, 255, 255, 0.12); border: 1.5px solid rgba(255, 255, 255, 0.28); transition: transform 0.15s var(--spring); }
         .mk-back:active { transform: scale(0.93); }
-        .mk-title { flex: 1; text-align: center; font-size: 1.12rem; font-weight: 900; letter-spacing: 0.01em; color: #fff; background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.95) 50%, rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #fffbeb 0%, #fde047 50%, #f59e0b 100%); background-size: 260% 100%, 100% 100%; background-position: 150% 0, 0 0; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; filter: drop-shadow(0 2px 6px rgba(40, 10, 50, 0.55)); animation: bxShineW 4.6s linear 1s infinite; }
+        .mk-title { position: relative; flex: 1; text-align: center; font-size: 1.12rem; font-weight: 900; letter-spacing: 0.01em; color: #fff; background-image: linear-gradient(180deg, #fffbeb 0%, #fde047 50%, #f59e0b 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; filter: drop-shadow(0 2px 6px rgba(40, 10, 50, 0.55)); }
         .mk-wallet { min-width: 36px; height: 36px; padding: 0 12px 0 9px; border-radius: 999px; display: flex; align-items: center; gap: 6px; font-weight: 900; font-size: 0.9rem; color: #ffe2a8; background: rgba(20, 10, 45, 0.55); border: 1.5px solid rgba(255, 216, 155, 0.5); white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 14px rgba(251, 191, 36, 0.14); }
         .mk-wallet small { font-size: 0.62rem; font-weight: 900; color: #e7c98f; margin-left: -2px; }
         .mk-wallet.spend { animation: mkSpend 0.8s var(--spring); }
@@ -2543,7 +2565,7 @@
         #screen-evening { position: relative; background: #070304; color: #ffe9e4; }
         /* de rand om het scherm wordt ook donker, zodat de kraam het hele beeld vult */
         body.ev-night { background: radial-gradient(120% 60% at 50% -8%, #4a0f1c 0%, rgba(74, 15, 28, 0) 62%), radial-gradient(100% 45% at 50% 112%, #3a0a14 0%, rgba(58, 10, 20, 0) 68%), linear-gradient(180deg, #0b0406, #070304); }
-        body.ev-night::before { display: none; }
+        body.ev-night .sky-tw { display: none; }
         .ev-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; background: radial-gradient(ellipse 120% 46% at 50% -6%, rgba(158, 20, 42, 0.5) 0, rgba(158, 20, 42, 0) 66%), radial-gradient(ellipse 90% 56% at 50% 112%, rgba(120, 14, 30, 0.42) 0, rgba(120, 14, 30, 0) 70%), linear-gradient(180deg, #0b0406 0%, #10050a 48%, #1a060b 100%); }
         .ev-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 44%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.6) 100%); }
         .ev-blob { position: absolute; width: 90%; aspect-ratio: 1; border-radius: 50%; will-change: transform; }
@@ -2583,7 +2605,7 @@
         .ev-head { flex-shrink: 0; position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; }
         .ev-back { white-space: nowrap; height: 36px; padding: 0 12px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; color: #ffe9e4; background: rgba(255, 90, 78, 0.1); border: 1.5px solid rgba(255, 130, 118, 0.3); transition: transform 0.15s var(--spring); }
         .ev-back:active { transform: scale(0.93); }
-        .ev-title { flex: 1; min-width: 0; overflow: hidden; text-align: center; font-size: 1.12rem; font-weight: 900; letter-spacing: 0.01em; white-space: nowrap; color: transparent; background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #fff1e8 0%, #ff9a86 45%, #ef3b4a 100%); background-size: 260% 100%, 100% 100%; background-position: 150% 0, 0 0; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 10px rgba(255, 60, 50, 0.3)); animation: bxShineW 4.6s linear 1s infinite; }
+        .ev-title { position: relative; flex: 1; min-width: 0; overflow: hidden; text-align: center; font-size: 1.12rem; font-weight: 900; letter-spacing: 0.01em; white-space: nowrap; color: transparent; background-image: linear-gradient(180deg, #fff1e8 0%, #ff9a86 45%, #ef3b4a 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 10px rgba(255, 60, 50, 0.3)); }
         .ev-wallet { min-width: 36px; height: 36px; padding: 0 12px 0 9px; border-radius: 999px; display: flex; align-items: center; gap: 6px; font-weight: 900; font-size: 0.9rem; color: #ffe2a8; white-space: nowrap; background: rgba(22, 6, 9, 0.72); border: 1.5px solid rgba(255, 216, 155, 0.45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 14px rgba(251, 191, 36, 0.12); }
         .ev-wallet small { font-size: 0.62rem; font-weight: 900; color: #e7c98f; margin-left: -2px; }
         .ev-wallet.spend { animation: mkSpend 0.8s var(--spring); }
@@ -2970,7 +2992,7 @@
         @media (max-height: 700px) { .pp-av.av { width: 92px; height: 92px; font-size: 3.2rem; } .pp-name { font-size: 1.45rem; } }
 
         /* Rustige modus: decoratieve, eindeloze animaties uit */
-        body.no-motion::before,
+        body.no-motion .sky-tw i,
 body.no-motion .btn-start,
 body.no-motion .table-btn.selected,
 body.no-motion .av,
@@ -2998,9 +3020,10 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .boost-badge { position: relative; overflow: hidden; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; background: linear-gradient(90deg, #7c3aed, #db2777); color: #f5f3ff; font-size: 0.78rem; font-weight: 900; line-height: 1; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid #f0abfc; box-shadow: 0 0 10px rgba(217, 70, 239, 0.6); animation: bxBadge 1.6s ease-in-out infinite; }
         .boost-badge.hidden { display: none; }
         .boost-badge::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; --shw: 0.45; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: bxNewShine 2.6s ease-in-out 1s infinite; pointer-events: none; }
-        .boost-badge.is-new { font-size: 0.58rem; letter-spacing: 0.04em; padding: 0 5px; animation: bxNew 1.3s ease-in-out infinite; }
+        .boost-badge.is-new { font-size: 0.58rem; letter-spacing: 0.04em; padding: 0 5px; box-shadow: 0 0 12px rgba(217, 70, 239, 0.75); animation: bxNew 1.3s ease-in-out infinite; }
         .boost-badge.is-new::after { width: 50%; animation-duration: 1.9s; animation-delay: 0s; }
-        @keyframes bxNew { 0%, 100% { transform: scale(1); box-shadow: 0 0 8px rgba(217, 70, 239, 0.45); } 50% { transform: scale(1.1); box-shadow: 0 0 16px rgba(217, 70, 239, 0.95); } }
+        /* NIEUW-label: vaste gloed, en alleen schaal en helderheid ademen mee (die kan de telefoon zonder hertekenen afspelen) */
+        @keyframes bxNew { 0%, 100% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(1.1); filter: brightness(1.28); } }
         /* glansstreep: schuift met translate (geen layout per frame); --shw is de breedte van de streep als deel van de knop */
         @keyframes bxNewShine { 0% { translate: 0 0; } 55%, 100% { translate: calc(190% / var(--shw, 0.4)) 0; } }
         .boost-hud { display: inline-flex; gap: 3px; font-size: 0.85rem; line-height: 1; }
@@ -3050,7 +3073,8 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .r-rare .bx-name { color: #bae6fd; }
         .r-epic .bx-name, .r-legend .bx-name { text-shadow: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 5px rgba(0, 0, 0, 0.45)); }
         .r-epic .bx-name { background-image: linear-gradient(90deg, #f0abfc, #93c5fd, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-        .r-legend .bx-name { background-image: linear-gradient(100deg, #fde68a, #fff7c2 40%, #f59e0b 60%, #fde68a); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: nmFlow 3s linear infinite; }
+        /* Gouden naam staat stil (een stromend verloop moet elk beeld opnieuw getekend worden); de glans over de kaart (bxShineL) beweegt wel */
+        .r-legend .bx-name { background-image: linear-gradient(100deg, #fde68a, #fff7c2 40%, #f59e0b 60%, #fde68a); background-size: 200% 100%; background-position: 40% 0; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
         .bx-type { display: none; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--k-e0e7ff); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
         .bx-text { font-size: 0.64rem; font-weight: 700; color: var(--k-f1f5ff); line-height: 1.2; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.55); }
         .bx-rar { margin-top: 3px; padding: 1px 7px; border-radius: 999px; font-size: 0.56rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--k-0b1020); background: var(--rc); }
@@ -3090,29 +3114,33 @@ body.no-motion .input-zone-bg { animation: none !important; }
         body.no-motion .bx-card::after, body.no-motion .bx-card .bx-name { animation: none !important; }
 
         /* ----- NIEUW: gouden gloed en lint voor een kaart die je nog niet eerder had gezien ----- */
-        .bx-card.is-new { box-shadow: 0 0 0 2px #fde047, 0 0 12px 1px rgba(253, 224, 71, 0.75), inset 0 0 12px rgba(253, 224, 71, 0.35); animation: bxNewGlow 1.7s ease-in-out infinite; }
-        @keyframes bxNewGlow {
-            0%, 100% { box-shadow: 0 0 0 2px #fde047, 0 0 8px 0 rgba(253, 224, 71, 0.5), inset 0 0 8px rgba(253, 224, 71, 0.22); }
-            50% { box-shadow: 0 0 0 2px #fff3b0, 0 0 16px 3px rgba(253, 224, 71, 0.95), inset 0 0 16px rgba(253, 224, 71, 0.5); }
-        }
-        @keyframes bxNewGlowBig {
-            0%, 100% { box-shadow: 0 0 0 3px #fde047, 0 0 22px 3px rgba(253, 224, 71, 0.6), inset 0 0 14px rgba(253, 224, 71, 0.25); }
-            50% { box-shadow: 0 0 0 3px #fff3b0, 0 0 44px 10px rgba(253, 224, 71, 0.95), inset 0 0 26px rgba(253, 224, 71, 0.5); }
-        }
+        /* Gloed om kaarten: vaste box-shadow. Een box-shadow die zelf ademt, moet de telefoon elk beeld opnieuw tekenen;
+           bij de grote kaart ademt in plaats daarvan een los gloedlaagje (.bx-pgl) dat alleen van opacity verandert. */
+        .bx-card.is-new { box-shadow: 0 0 0 2px #fde047, 0 0 12px 1px rgba(253, 224, 71, 0.75), inset 0 0 12px rgba(253, 224, 71, 0.35); }
+        .bx-card.big.is-new, .bxo-front .bx-card.is-new { box-shadow: 0 0 0 3px #fde047, 0 0 22px 3px rgba(253, 224, 71, 0.6), inset 0 0 18px rgba(253, 224, 71, 0.35); }
+        .bx-pgl { position: absolute; inset: 0; border-radius: 20px; pointer-events: none; opacity: 0; }
+        .bxo-big .bx-pgl { border-radius: 18px; }
+        .bxo-big:not(.flipped) .bx-pgl { box-shadow: 0 0 46px 10px var(--bk); animation: bxPgl 1.6s ease-in-out infinite; }
+        .bxo-big.flipped.new .bx-pgl, .bxv-card.new .bx-pgl { box-shadow: 0 0 44px 10px rgba(253, 224, 71, 0.95); animation: bxPgl 1.7s ease-in-out 0.9s infinite backwards; }
+        .bxo-big.flipped:is(.r-rare, .r-epic, .r-legend):not(.new) .bx-pgl { box-shadow: 0 0 62px 12px var(--rg); animation: bxPgl 2.2s ease-in-out 0.9s infinite backwards; }
+        .bxo-big.flipped.r-epic:not(.new) .bx-pgl { animation-duration: 1.8s; }
+        .bxo-big.flipped.r-legend:not(.new) .bx-pgl { animation-duration: 1.4s; }
+        .bxv-card.new .bx-pgl { animation-delay: 0.65s; }
+        .bxv-card:is(.r-rare, .r-epic, .r-legend):not(.new) .bx-pgl { box-shadow: 0 0 40px 8px var(--rg); animation: bxPgl 2.2s ease-in-out 0.65s infinite backwards; }
+        .bxv-card.r-legend:not(.new) .bx-pgl { animation-duration: 1.5s; }
+        @keyframes bxPgl { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+        body.no-motion .bx-pgl { animation: none !important; opacity: 0.6; }
         .bx-new { position: absolute; z-index: 4; top: 11px; left: -27px; width: 92px; padding: 2px 0 2px; transform: rotate(-45deg); text-align: center; overflow: hidden; pointer-events: none; font-size: 0.55rem; font-weight: 900; letter-spacing: 0.1em; line-height: 1.25; color: #422006; background: linear-gradient(180deg, #fff7c2, #fbbf24 55%, #f59e0b); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); }
         .bx-new::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; --shw: 0.4; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: bxNewShine 2.2s ease-in-out infinite; }
         /* grote kaart: een gouden stempel bovenaan in plaats van een hoeklint */
         .bx-card.big .bx-new, .bxo-front .bx-new { top: 12px; left: 50%; width: auto; padding: 3px 16px; border-radius: 999px; transform: translateX(-50%) rotate(-4deg); font-size: 0.95rem; letter-spacing: 0.16em; border: 2px solid #fffbeb; box-shadow: 0 3px 0 #b45309, 0 0 16px rgba(253, 224, 71, 0.8); }
-        .bx-card.big.is-new { animation: bxEnter 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), bxNewGlowBig 1.7s ease-in-out 0.45s infinite; }
         .bx-card.big .bx-new { animation: bxStamp 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both; }
-        .bxo-front .bx-card.is-new { animation: bxNewGlowBig 1.7s ease-in-out infinite; }
         .bxo-front .bx-new { opacity: 0; }
         .bxo-big.flipped .bx-new { animation: bxStamp 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both; }
         @keyframes bxStamp {
             from { opacity: 0; transform: translateX(-50%) rotate(-14deg) scale(2.6); }
             to { opacity: 1; transform: translateX(-50%) rotate(-4deg) scale(1); }
         }
-        .bxo-slots .bx-card.is-new { animation: bxEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), bxNewGlow 1.7s ease-in-out 0.4s infinite; }
         /* stralen achter de grote kaart: kleur van de zeldzaamheid (::before) en goud voor NIEUW (::after, draait tegengesteld) */
         .bxo-big::before, .bxo-big::after, .bxv-card::before { content: ''; position: absolute; inset: -42% -85%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.5s ease; -webkit-mask-image: radial-gradient(circle, #000 12%, transparent 62%); mask-image: radial-gradient(circle, #000 12%, transparent 62%); }
         .bxo-big::before, .bxv-card::before { background: repeating-conic-gradient(from 0deg, var(--rc) 0 6deg, transparent 6deg 16deg); animation: bxRays 16s linear infinite; }
@@ -3126,10 +3154,6 @@ body.no-motion .input-zone-bg { animation: none !important; }
         body.no-motion .bx-card.is-new, body.no-motion .bxo-front .bx-card.is-new, body.no-motion .bxo-slots .bx-card.is-new { animation: none !important; box-shadow: 0 0 0 2px #fde047, 0 0 14px 2px rgba(253, 224, 71, 0.8) !important; }
         body.no-motion .bx-new, body.no-motion .bx-new::after, body.no-motion .bxo-big::before, body.no-motion .bxo-big::after, body.no-motion .bxv-card::before { animation: none !important; }
         body.no-motion .bxo-front .bx-new, body.no-motion .bx-card.big .bx-new { opacity: 1; transform: translateX(-50%) rotate(-4deg); }
-        @keyframes bxShine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
-        /* bxShine voor brede titels: zelfde snelheid en tijden, maar stil zolang de glans helemaal naast de titel staat
-           (titel minstens 2x zo breed als hoog), zodat er dan niets opnieuw getekend hoeft te worden */
-        @keyframes bxShineW { 0%, 19.5% { background-position: 101.25% 0; } 61%, 100% { background-position: -2.5% 0; } }
         .bx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
         .bx-scroll { overflow-y: auto; min-height: 0; flex: 1; padding: 4px 2px; overscroll-behavior: contain; align-content: start; grid-auto-rows: max-content; }
         .bx-scroll .bx-card { flex-shrink: 0; }
@@ -3190,7 +3214,9 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .bxs-found { font-size: 0.75rem; color: var(--k-c7d2fe); font-weight: 800; }
 
         .bxo { position: fixed; inset: 0; z-index: 55; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom)); background: radial-gradient(circle at 50% 38%, #4c1d95 0%, #1e1065 45%, #08052b 100%); overflow: hidden; }
-        .bxo-rays { position: absolute; left: 50%; top: 40%; width: 180vmax; height: 180vmax; margin: -90vmax 0 0 -90vmax; background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.07) 0 8deg, transparent 8deg 20deg); animation: bxSpin 30s linear infinite; pointer-events: none; }
+        /* Draaiende stralen: een klein canvas (1024 px, één keer getekend door bxoDrawRays) dat alleen draait en geschaald wordt.
+           Vroeger een conic-gradient op schermresolutie: een laag van zo'n 3000×3000 beeldpunten die bij elk openen opnieuw getekend moest worden. */
+        .bxo-rays { display: block; position: absolute; left: 50%; top: 40%; width: 180vmax; height: 180vmax; margin: -90vmax 0 0 -90vmax; animation: bxSpin 30s linear infinite; pointer-events: none; }
         @keyframes bxSpin { to { transform: rotate(360deg); } }
         /* Draaiende stralen: precies groot genoeg om tijdens het draaien het hele scherm te bedekken (scheelt veel geheugen en tekenwerk) */
         @supports (width: hypot(1px, 1px)) {
@@ -3262,18 +3288,13 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .bxo-back { overflow: hidden; }
         .bxo-back::before { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, 0.5) 50%, transparent 64%); transform: translateX(-120%); animation: bxShineX 2.4s linear infinite; will-change: transform; }
         .bxo-back span { position: relative; display: inline-block; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.4)); animation: bxTwinkle 1.5s ease-in-out infinite; }
-        .bxo-big:not(.flipped) .bxo-back { animation: bxBackPulse 1.6s ease-in-out infinite; }
-        @keyframes bxBackPulse { 0%, 100% { box-shadow: 0 0 24px 0 var(--bk); } 50% { box-shadow: 0 0 48px 10px var(--bk); } }
+        .bxo-big .bxo-back { box-shadow: 0 0 24px 0 var(--bk); }
 
         /* onthulling: landing, pulserende gloed per zeldzaamheid, label met pop en glans, sprankels */
         .bxo-big.flipped .bxo-front { animation: bxLand 0.5s ease-out 0.42s; }
         .bxo-big.flipped.r-common .bxo-front { animation-name: bxLandSm; }
         @keyframes bxLand { 0%, 100% { transform: rotateY(180deg) scale(1); } 40% { transform: rotateY(180deg) scale(1.1); } }
         @keyframes bxLandSm { 0%, 100% { transform: rotateY(180deg) scale(1); } 40% { transform: rotateY(180deg) scale(1.04); } }
-        .bxo-big.flipped.r-rare .bxo-front .bx-card:not(.is-new) { animation: bxGlowRev 2.2s ease-in-out 0.9s infinite; }
-        .bxo-big.flipped.r-epic .bxo-front .bx-card:not(.is-new) { animation: bxGlowRev 1.8s ease-in-out 0.9s infinite; }
-        .bxo-big.flipped.r-legend .bxo-front .bx-card:not(.is-new) { animation: bxGlowRev 1.4s ease-in-out 0.9s infinite; }
-        @keyframes bxGlowRev { 0%, 100% { box-shadow: 0 0 36px 4px var(--rg); } 50% { box-shadow: 0 0 62px 12px var(--rg); } }
         .bxo-big.flipped .bxo-front .bx-rar { animation: bxRarPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s backwards; }
         @keyframes bxRarPop { from { transform: scale(0) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
         .r-rare .bx-rar, .r-epic .bx-rar, .r-legend .bx-rar { position: relative; overflow: hidden; }
@@ -3292,15 +3313,12 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .bxo.done .bxo-slots .bx-card { animation: bxListIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards; }
         .bxo.done .bxo-slots .bx-card:nth-child(2) { --d: 0.16s; }
         .bxo.done .bxo-slots .bx-card:nth-child(3) { --d: 0.32s; }
-        .bxo.done .bxo-slots .bx-card.is-new { animation: bxListIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards, bxNewGlow 1.7s ease-in-out calc(var(--d, 0s) + 0.5s) infinite; }
-        .bxo.done .bxo-slots .bx-card.r-rare:not(.is-new) { animation: bxListIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards, bxGlowR 2.2s ease-in-out calc(var(--d, 0s) + 0.6s) infinite; }
-        .bxo.done .bxo-slots .bx-card.r-epic:not(.is-new) { animation: bxListIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards, bxGlowE 2.2s ease-in-out calc(var(--d, 0s) + 0.6s) infinite; }
-        .bxo.done .bxo-slots .bx-card.r-legend:not(.is-new) { animation: bxListIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards, bxGlowL 2.2s ease-in-out calc(var(--d, 0s) + 0.6s) infinite; }
         @keyframes bxListIn { from { transform: translateX(-60px) scale(0.85); opacity: 0; } to { transform: none; opacity: 1; } }
-        /* v78: de gloed ademt met filter: drop-shadow (geen hertekening per beeld) bovenop de vaste rand-gloed; vaste kleuren, want var() in keyframes kan niet buiten de hoofdthread */
-        @keyframes bxGlowR { 0%, 100% { filter: drop-shadow(0 0 0 rgba(56, 189, 248, 0)); } 50% { filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.75)); } }
-        @keyframes bxGlowE { 0%, 100% { filter: drop-shadow(0 0 0 rgba(192, 132, 252, 0)); } 50% { filter: drop-shadow(0 0 7px rgba(192, 132, 252, 0.85)); } }
-        @keyframes bxGlowL { 0%, 100% { filter: drop-shadow(0 0 0 rgba(251, 191, 36, 0)); } 50% { filter: drop-shadow(0 0 7px rgba(251, 191, 36, 0.9)); } }
+        /* Gloed per zeldzaamheid in het lijstje en de verzameling: vast. Een ademende filter: drop-shadow verschuift pixels
+           en draait daarom op de hoofdthread (elk beeld werk, ook onder het uitpak-scherm). */
+        .bxo.done .bxo-slots .bx-card.r-rare:not(.is-new) { box-shadow: 0 0 12px -3px var(--rg), 0 0 7px rgba(56, 189, 248, 0.45); }
+        .bxo.done .bxo-slots .bx-card.r-epic:not(.is-new), #bxs-grid .bx-card.mini.r-epic:not(.lock):not(.dim):not(.is-new) { box-shadow: 0 0 12px -3px var(--rg), 0 0 7px rgba(192, 132, 252, 0.5); }
+        .bxo.done .bxo-slots .bx-card.r-legend:not(.is-new), #bxs-grid .bx-card.mini.r-legend:not(.lock):not(.dim):not(.is-new) { box-shadow: 0 0 12px -3px var(--rg), 0 0 7px rgba(251, 191, 36, 0.55); }
         .bxo.done .bxo-actions .bx-btn:not(.hidden) { animation: bxBtnIn 0.45s ease-out 0.6s backwards; }
         @keyframes bxBtnIn { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
 
@@ -3309,17 +3327,11 @@ body.no-motion .input-zone-bg { animation: none !important; }
         #bx-view { overflow: hidden; }
         .bxv-card { position: relative; }
         .bxv-card .bx-card.big { animation: bxViewIn 0.65s cubic-bezier(0.3, 1.35, 0.5, 1); }
-        .bxv-card .bx-card.big.is-new { animation: bxViewIn 0.65s cubic-bezier(0.3, 1.35, 0.5, 1), bxNewGlowBig 1.7s ease-in-out 0.65s infinite; }
-        .bxv-card .bx-card.big.r-rare:not(.is-new):not(.lock), .bxv-card .bx-card.big.r-epic:not(.is-new):not(.lock) { animation: bxViewIn 0.65s cubic-bezier(0.3, 1.35, 0.5, 1), bxGlowView 2.2s ease-in-out 0.65s infinite; }
-        .bxv-card .bx-card.big.r-legend:not(.is-new):not(.lock) { animation: bxViewIn 0.65s cubic-bezier(0.3, 1.35, 0.5, 1), bxGlowView 1.5s ease-in-out 0.65s infinite; }
         @keyframes bxViewIn { from { transform: rotateY(-100deg) scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
-        @keyframes bxGlowView { 0%, 100% { box-shadow: 0 0 14px 0 var(--rg); } 50% { box-shadow: 0 0 40px 8px var(--rg); } }
 
         /* verzameling en kaartkeuze: epic en legendarisch gloeien rustig, tikken voelt als indrukken */
         #bxs-grid .bx-card.mini { transition: transform 0.12s ease; }
         #bxs-grid .bx-card.mini:active, .bx-card.pickable:active { transform: scale(0.94); }
-        #bxs-grid .bx-card.mini.r-epic:not(.lock):not(.dim):not(.is-new) { animation: bxGlowE 3s ease-in-out infinite; }
-        #bxs-grid .bx-card.mini.r-legend:not(.lock):not(.dim):not(.is-new) { animation: bxGlowL 2.4s ease-in-out infinite; }
         #bxs-grid .bx-card.mini:nth-child(3n + 2) { animation-delay: -0.9s; }
         #bxs-grid .bx-card.mini:nth-child(3n) { animation-delay: -1.7s; }
         .bx-card.sel.pop { animation: bxSelPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -3424,12 +3436,13 @@ body.no-motion .bxo-rays { animation: none !important; }
         #screen-start .table-btn:nth-child(12) { --i: 11; }
         /* titel en logo op de profielkeuze, pijltje dat uitnodigt */
         .pf-brand .brand-icon { animation: bxFloatSm 3.6s ease-in-out infinite; }
-        .pf-brand .brand-title { background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.95) 50%, rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #fffbeb 0%, #fde047 45%, #f59e0b 100%); background-size: 260% 100%, 100% 100%; background-position: 150% 0, 0 0; background-repeat: no-repeat; animation: bxShine 4.2s linear 1s infinite; }
+        .pf-brand .brand-title { background-image: linear-gradient(180deg, #fffbeb 0%, #fde047 45%, #f59e0b 100%); }
         .pf-go { display: inline-block; animation: goNudge 2.4s ease-in-out infinite; }
         @keyframes goNudge { 0%, 65%, 100% { transform: none; } 80% { transform: translateX(5px); } }
 
         /* startknop: glanssprong; voortgangsbalken: stromende glans */
-        .btn-start { overflow: hidden; }
+        /* eigen laag voor de knop: de puls per maat (transform) hoeft dan niet steeds een schermgrote laag opnieuw te laten tekenen */
+        .btn-start { overflow: hidden; will-change: transform; }
         .btn-start::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 32%; --shw: 0.32; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0)); -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%); transform: skewX(-18deg); animation: sbShine 7.5s ease-in-out 1.5s infinite; pointer-events: none; }
         @keyframes sbShine { 0% { translate: 0 0; } 45%, 100% { translate: calc(190% / var(--shw, 0.4)) 0; } }
         .btn-start:disabled::after, .btn-start:active::after { display: none; }
@@ -3757,7 +3770,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .sm-icon { font-size: 1.25rem; line-height: 1; }
         .sm-main { font-size: clamp(0.78rem, 3.3vw, 0.95rem); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.05; }
         @media (prefers-reduced-motion: reduce) {
-            body::before, .btn-start { animation: none !important; }
+            .sky-tw i, .btn-start { animation: none !important; }
         }
 
         /* ====================================================================
@@ -4407,6 +4420,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         html.xmas, html.xmas body { background-color: #03150c; }
         html.xmas body {
             background:
+                var(--stars),
                 radial-gradient(120% 60% at 50% -8%, #1d6b43 0%, rgba(29, 107, 67, 0) 62%),
                 radial-gradient(100% 45% at 50% 112%, #7a1626 0%, rgba(122, 22, 38, 0) 68%),
                 linear-gradient(180deg, #0a3a22, #03150c);
@@ -6622,6 +6636,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
     </script>
 </head>
 <body>
+    <div class="sky-tw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo-mark" viewBox="0 0 512 512" overflow="visible"><defs>
   <linearGradient id="lgm-bg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#5b54f2"/>
@@ -7702,7 +7717,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
     <!-- Booster: pakje uitpakken -->
     <div id="bx-open" class="bxo hidden" role="dialog" aria-modal="true" aria-label="Boosterpakje openen">
-        <div class="bxo-rays" aria-hidden="true"></div>
+        <canvas class="bxo-rays" width="1" height="1" aria-hidden="true"></canvas>
         <button type="button" id="bxo-back" class="st-back bxo-ret">← Terug</button>
         <button type="button" id="bxo-skip" class="bxo-skip">Overslaan</button>
         <div class="bxo-top">
@@ -7713,6 +7728,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             <div id="bxo-aura" class="bxo-aura" aria-hidden="true"><i class="bxo-pglow"></i></div>
             <button type="button" id="bxo-pack" class="bx-pack big" aria-label="Pakje openen"><span class="bxp-shine" aria-hidden="true"></span><span class="bxp-ico">✨</span><span class="bxp-txt">BOOSTER</span><span id="bxo-num" class="bxp-num"></span></button>
             <div id="bxo-big" class="bxo-big hidden">
+                <i class="bx-pgl" aria-hidden="true"></i>
                 <div class="bxo-inner">
                     <div class="bxo-face bxo-back"><span>⭐</span></div>
                     <div id="bxo-front" class="bxo-face bxo-front"></div>
@@ -12406,6 +12422,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // De tekenlus slaapt als er niets te tekenen valt (geen beeldjes meer per seconde op een stilstaand scherm);
             // alles wat iets toevoegt of een bron aanzet, maakt hem weer wakker
             wake() {
+                // Een leeg, slapend canvas is onzichtbaar: dan hoeft de telefoon die schermvullende laag niet elk beeld mee te tekenen
+                if (this.hid) { this.hid = false; this.canvas.style.visibility = ''; }
                 if (this.raf) return;
                 this.lastFrame = -1;
                 this.raf = requestAnimationFrame((t) => this.loop(t));
@@ -12741,7 +12759,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     if (!this.clean) { this.wipe(); this.clean = true; }
                     // Een bron die nog aan staat of iets dat net is toegevoegd, houdt de lus gaande
                     if (this._fire || this._rain || this.particles.length || this.shockwaves.length || this.ribbons.length || this.floatingTexts.length) this.raf = requestAnimationFrame((t) => this.loop(t));
-                    else this.raf = 0;
+                    else { this.raf = 0; this.hid = true; this.canvas.style.visibility = 'hidden'; }
                     return;
                 }
                 this.clean = false;
@@ -16155,16 +16173,79 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 els.modalHeatmapDetail.innerHTML = `<span style="color:#059669;font-weight:700;">${_t('hm.cleared')}</span>`;
             });
 
+            // Trage eindeloze animaties op 20 beelden per seconde (v85). Animaties van box-shadow, background-position, text-shadow
+            // of een filter die pixels verschuift (drop-shadow, blur) kan de telefoon niet zelf afspelen: dan moet de hoofdthread elk
+            // beeld de stijl, het tekenen en het doorgeven van alle lagen opnieuw doen, ook op een stilstaand scherm. Zulke animaties
+            // (kleurverloop in namen, ademende knoppen, ...) zetten we stil en schuiven we zelf 20 keer per seconde door: zelfde
+            // tempo en fase, maar een paar keer minder werk. Animaties die op transform/opacity draaien, blijven gewoon vloeiend.
+            const SLOW_ANIM_MS = 50;
+            const slowAnimKind = new Map();     // animatienaam -> true als hij niet zonder hertekenen kan
+            const slowAnims = new Map();        // animatie -> { ct: currentTime bij overname, t: tijdlijn op dat moment }
+            const SLOW_ANIM_OK = ['offset', 'easing', 'composite', 'computedOffset', 'transform', 'opacity', 'translate', 'rotate', 'scale'];
+            let slowAnimTimer = 0;
+            function slowAnimIs(a) {
+                const nm = a.animationName;
+                if (!nm) return false;
+                let k = slowAnimKind.get(nm);
+                if (k === undefined) {
+                    k = false;
+                    try {
+                        a.effect.getKeyframes().forEach((f) => Object.keys(f).forEach((p) => {
+                            if (SLOW_ANIM_OK.includes(p) || (p === 'filter' && !/drop-shadow|blur|url/.test(String(f[p])))) return;
+                            k = true;
+                        }));
+                    } catch (e) {}
+                    slowAnimKind.set(nm, k);
+                }
+                return k;
+            }
+            function slowAnimTake(a) {
+                if (slowAnims.has(a) || a.playState !== 'running' || !a.effect || a.effect.getTiming().iterations !== Infinity || !slowAnimIs(a)) return;
+                const now = document.timeline.currentTime;
+                if (now == null) return;
+                slowAnims.set(a, { ct: a.currentTime || 0, t: now, el: a.effect.target });
+                a.pause();
+                // Weg zodra de animatie verdwijnt (ander scherm, andere klasse); playState lezen zou elke keer de stijl laten bijwerken.
+                // Kwam er net vóór deze melding nog een tik (die zet hem weer op pauze), dan hier alsnog echt afbreken.
+                a.addEventListener('cancel', () => { slowAnims.delete(a); a.cancel(); });
+                if (!slowAnimTimer) slowAnimTimer = setInterval(slowAnimTick, SLOW_ANIM_MS);
+            }
+            function slowAnimTick() {
+                if (document.hidden) return;
+                const now = document.timeline.currentTime;
+                slowAnims.forEach((o, a) => {
+                    if (!o.el.isConnected) { slowAnims.delete(a); return; }
+                    a.currentTime = o.ct + (now - o.t);
+                });
+                if (!slowAnims.size) { clearInterval(slowAnimTimer); slowAnimTimer = 0; }
+            }
+            // Een CSS-animatie meldt zich met animationstart (ook op ::before/::after); die van vóór het luisteren pakt de eerste ronde
+            // Een eindige animatie (sprongetje, tik) onthouden we als 'niets mee doen': getAnimations() laat de stijl bijwerken,
+            // en dat willen we niet bij elke tik in een ronde. (Geen animatienaam wordt zowel eindig als oneindig gebruikt.)
+            document.addEventListener('animationstart', (e) => {
+                const el = e.target, nm = e.animationName;
+                if (!el || !el.getAnimations || slowAnimKind.get(nm) === false) return;
+                const pe = e.pseudoElement || null;
+                el.getAnimations({ subtree: !!pe }).forEach((a) => {
+                    if (a.animationName !== nm || ((a.effect && a.effect.pseudoElement) || null) !== pe) return;
+                    if (!a.effect || a.effect.getTiming().iterations !== Infinity) { if (!slowAnimKind.has(nm)) slowAnimKind.set(nm, false); return; }
+                    slowAnimTake(a);
+                });
+            }, true);
+            setTimeout(() => { if (document.getAnimations) document.getAnimations().forEach(slowAnimTake); }, 2500);
+
             // Startknop: één rustige puls per maat van de menumuziek (valt de muziek weg, dan elke 2,5 s)
             var sbS;
             const SB_BAR_MS = 2500;
             function sbPulse(btn) {
                 if (!btn.animate || btn.disabled || btn.matches(':active')) return;
                 if (sbS.anim) sbS.anim.cancel();
+                // alleen schaal: zo speelt de telefoon de puls af zonder de knop opnieuw te tekenen (en botst hij niet met de
+                // filter-animaties van gekochte knopkleuren, die dan ook op de telefoon zelf kunnen blijven draaien)
                 sbS.anim = btn.animate([
-                    { transform: 'scale(1)', boxShadow: 'var(--sb-rest)' },
-                    { transform: 'scale(1.028)', boxShadow: 'var(--sb-peak)', offset: 0.16 },
-                    { transform: 'scale(1)', boxShadow: 'var(--sb-rest)' }
+                    { transform: 'scale(1)' },
+                    { transform: 'scale(1.028)', offset: 0.16 },
+                    { transform: 'scale(1)' }
                 ], { duration: 900, easing: 'ease-out' });
                 sbS.anim.onfinish = () => { sbS.anim = null; };
             }
@@ -17745,8 +17826,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const have = d.have[id] || 0;
                 const fresh = !lock && bxIsNew(d, id);
                 const vcard = document.getElementById('bxv-card');
-                vcard.className = `bxv-card${lock ? ' lock' : ` r-${c.r}`}`;
-                vcard.innerHTML = bxCardHTML(c, { big: true, lock, fresh });
+                vcard.className = `bxv-card${lock ? ' lock' : ` r-${c.r}`}${fresh && !lock ? ' new' : ''}`;
+                vcard.innerHTML = '<i class="bx-pgl" aria-hidden="true"></i>' + bxCardHTML(c, { big: true, lock, fresh });
                 if (fresh) { d.seen[id] = 1; bxSave(d); }
                 document.getElementById('bxv-own').textContent = lock ? _t('bx.find') : (have > 0 ? _t('bx.have', { n: have }) : _t('bx.had'));
                 bxViewEl.classList.remove('hidden');
@@ -17881,9 +17962,31 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 tmp.innerHTML = bxCardHTML(c, { fresh: !!(bxo.res.fresh && bxo.res.fresh[i]) });
                 slot.replaceWith(tmp.firstChild);
             }
+            // Stralen achter het pakje: één keer tekenen (wit, 7% dekking, 8° breed om de 20°, 0° = boven, met de klok mee)
+            const bxoRaysEl = document.querySelector('#bx-open .bxo-rays');
+            function bxoDrawRays(force) {
+                const c = bxoRaysEl;
+                if (!c || !c.getContext || (c.width > 1 && !force)) return;
+                const N = 1024;
+                c.width = N; c.height = N;
+                const g = c.getContext('2d');
+                if (!g) return;
+                g.clearRect(0, 0, N, N);
+                g.fillStyle = 'rgba(255, 255, 255, 0.07)';
+                const m = N / 2, R = N * 0.75, rad = Math.PI / 180;
+                for (let d = 0; d < 360; d += 20) {
+                    g.beginPath();
+                    g.moveTo(m, m);
+                    g.arc(m, m, R, (d - 90) * rad, (d + 8 - 90) * rad);
+                    g.closePath();
+                    g.fill();
+                }
+            }
+            if (bxoRaysEl) bxoRaysEl.addEventListener('contextrestored', () => bxoDrawRays(true));
             function bxoOpen() {
                 const res = bxOpenPack();
                 if (!res) return;
+                bxoDrawRays();
                 bxoClearTimers();
                 bxo.res = res;
                 bxo.i = 0;
@@ -19524,6 +19627,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 }
                 document.querySelectorAll('.brand-icon').forEach((ic) => ic.addEventListener('click', (e) => { e.stopPropagation(); play(ic); }));
 
+                // Glans over een titel: witte kopie van de tekst onder een schuivend masker (zie .shw in de CSS); alleen transform
+                const shAdd = (el) => {
+                    const t = el.textContent;
+                    if (!t.trim() || el.querySelector('.shw')) return;
+                    const w = document.createElement('span');
+                    w.className = 'shw';
+                    w.setAttribute('aria-hidden', 'true');
+                    w.innerHTML = '<span class="sh"><span class="sh-t"></span></span>';
+                    w.querySelector('.sh-t').textContent = t;
+                    el.appendChild(w);
+                };
+                document.querySelectorAll('.mk-title, .ev-title').forEach(shAdd);
                 // ----- de letters van de titel: elke letter is een xylofoontoets, en soms doet het hele woord iets geks -----
                 document.querySelectorAll('.brand-title').forEach((ttl) => {
                     const chars = [...ttl.textContent.trim()];
@@ -19533,6 +19648,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     ttl.classList.add('tl-split');
                     const L = [...ttl.querySelectorAll('.tl')];
                     const real = L.filter((x) => !x.classList.contains('sp'));
+                    if (ttl.closest('.pf-brand')) real.forEach(shAdd);
                     let wordBusy = false;
                     const busyL = new Set();
                     const go = (el, frames, ms, easing = 'ease-in-out', delay = 0) => el.animate(frames, { duration: ms, easing, delay, fill: 'none' });
@@ -19663,7 +19779,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '84.1';
+            const APP_VERSION = '85.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
