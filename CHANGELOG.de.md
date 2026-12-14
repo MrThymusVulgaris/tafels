@@ -1,0 +1,319 @@
+# Änderungen
+
+Änderungen an Einmaleins üben (Tafels Oefenen), neueste zuerst, mit einer Liste der technischen Änderungen pro Version. Die Version (`v1.N`) steht in der App, unten auf dem Profilbildschirm und in den Einstellungen. Dies ist die deutsche Übersetzung von `CHANGELOG.md`.
+
+## 2026-12-14
+
+- **v86**
+  - Für eine Runde gewählte Boosterkarten werden beim Start der Runde aus der Sammlung genommen statt am Ende, sodass man sie beim Abbrechen nicht mehr für die nächste Runde behält.
+  - Wer eine Runde abbricht, nachdem das Siegel vom Nachtmarkt gebrochen ist, bekommt die Endstrafe des Siegels auf die bis dahin in der Runde verdienten XP, genau wie beim Zuendespielen.
+  - Der Schließen-Knopf einer normalen Runde verlangt ein zweites Tippen, bevor die Runde endet, wie in der Bonusrunde. Die Android-Zurück-Taste funktioniert genauso und zeigt einen kurzen Hinweis. Eine laufende Antwortverzögerung öffnet nach dem Abbrechen nicht mehr die nächste Aufgabe oder die Rundenübersicht.
+  - Die Rundenuhr pausiert, solange die App nicht sichtbar ist (ein Anruf, der Bildschirm geht aus), sodass Zeitbonus und Zeit pro Aufgabe nur die Zeit in der App zählen.
+  - Der Service Worker fragt beim Aktualisieren seines Caches im Hintergrund beim Server nach, am HTTP-Cache des Browsers vorbei, und läuft weiter, bis die neuen Dateien gespeichert sind. Ein Update erscheint jetzt beim nächsten Start statt womöglich einen Start später. Wird offline eine unbekannte Seite geöffnet, erscheint stattdessen die App.
+  - Beim Löschen eines Profils werden alle Speicherschlüssel mit dem Präfix dieses Profils entfernt, auch Schlüssel, die in späteren Versionen dazukommen.
+  - Die App bittet den Browser um dauerhaften Speicher, sobald ein Profil gewählt ist, damit der Fortschritt nicht gelöscht wird, wenn der Speicher des Geräts knapp wird.
+  - Sicherungen können alle Profile in einer Datei enthalten (eine neue Version des Dateiformats neben der für ein einzelnes Profil). Bei mehr als einem Profil bietet die Sicherungskarte die Wahl zwischen dem aktuellen Profil und allen Profilen. Beim Zurückholen einer solchen Datei wird jedes Profil wie eine Sicherung eines einzelnen Profils behandelt: gleiche ID oder gleicher Name wird ersetzt, der Rest kommt dazu.
+  - Der Willkommensbildschirm hat einen Knopf, um direkt eine Sicherung zurückzuholen, für ein neues Handy oder eine neu installierte App.
+  - Ein kurzes Fenster „Neu in der App“ in der Sprache der App, einmal pro Profil nach einem Update, mit nur den Punkten, die für dieses Profil gelten. Neue Profile überspringen es. Sein Symbol springt einmal herein und wiederholt sich nicht.
+  - Stilregeln und Animationen, die kein Bildschirm mehr nutzt, sind entfernt.
+  - Das Web-App-Manifest enthält App-Namen, Kurznamen und Beschreibung auch auf Englisch und Deutsch. Browser, die Manifest-Lokalisierung unterstützen, zeigen sie für diese Sprachen; andere behalten den niederländischen Namen.
+  - Eine kleine jahreszeitliche Überraschung auf dem Startbildschirm rund um den Jahreswechsel, in allen drei Sprachen. Sie nutzt die vorhandenen Partikeleffekte und Klänge und endet, sobald man den Startbildschirm verlässt.
+  - Eine kleine Überraschung im Schnee des Winterthemas auf dem Willkommensbildschirm. Sie erscheint nur nach einer bewussten Geste und bleibt, bis die App geschlossen wird.
+  - Englische und deutsche Texte korrekturgelesen, mit klareren Formulierungen an einigen Stellen. Die Erklärung der Boosterkarten sagt jetzt in allen drei Sprachen, dass eingesetzte Karten aufgebraucht sind, sobald die Runde beginnt.
+  - Die Änderungsliste gibt es jetzt auch auf Niederländisch und Deutsch. Die App zeigt die Datei in der gewählten Sprache und greift auf die englische zurück, wenn sie sich nicht laden lässt.
+- **v85**
+  - Leistung auf Mittelklasse-Handys: Endlose Animationen, die box-shadow, background-position, text-shadow oder drop-shadow-Filter veränderten, ließen den Browser in jedem Frame auf dem Hauptthread Stile neu berechnen und neu zeichnen. Sie sind durch Versionen ersetzt, die nur transform und opacity auf dem Compositor animieren.
+  - Leuchten (das NEU-Abzeichen, neue und seltene Karten in der Sammlung, auf dem Bildschirm zum Öffnen von Päckchen und in der Kartenansicht) sind feste Schatten oder eine eigene Leuchtebene, deren Deckkraft pulsiert.
+  - Der wandernde Glanz auf dem Titel des Profilbildschirms und auf den Titeln von Punkteladen und Nachtmarkt ist eine weiße Kopie des Textes unter einer wandernden weichen Maske; die Kopie bewegt sich in die Gegenrichtung, sodass die Buchstaben an ihrem Platz bleiben.
+  - Der goldene Name auf legendären Karten fließt nicht mehr; der Glanz über die Karte bewegt sich weiterhin.
+  - Der funkelnde Sternenhintergrund ist ein festes Sternenmuster im Seitenhintergrund plus ein paar kleine funkelnde Sterne, statt einer bildschirmfüllenden Ebene, die sich in jedem Frame änderte.
+  - Die rotierenden Strahlen hinter dem Bildschirm zum Öffnen von Päckchen werden einmal auf ein Canvas gezeichnet, das sich dreht, statt einer sehr großen Ebene mit conic gradient.
+  - Das Partikel-Canvas ist ausgeblendet, solange es leer ist, sodass der Compositor es überspringen kann.
+  - Das Pulsieren des Startknopfs skaliert nur den Knopf, auf einer eigenen Ebene, und kommt so den animierten Farbfiltern gekaufter Knopffarben nicht mehr in die Quere.
+  - Endlose Animationen, die weiterhin neu gezeichnet werden müssen (einige Namensstile, Auren und Heiligenscheine), laufen in Schritten mit reduzierter Bildrate, gesteuert von einem kleinen Treiber, der sie pausiert und ihre Zeit vorstellt.
+
+## 2026-12-13
+
+- **v84**
+  - Ein Päckchen, das schon zusammengestellt, aber noch nicht ganz aufgedeckt ist, wird als offenes Päckchen mit denselben Karten aufbewahrt. Es geht also nicht mehr verloren, wenn man den Öffnen-Bildschirm mit der Zurück-Geste oder der Zurück-Taste verlässt oder die App mittendrin schließt. Seine Karten kommen in die Sammlung, sobald das Aufdecken fertig ist oder übersprungen wird.
+  - Der Bildschirm zum Öffnen von Päckchen hat oben in der Ecke einen Zurück-Knopf, wie der Profilbildschirm.
+  - Die Übersicht hat denselben Zurück-Knopf in ihrer Kopfzeile statt des großen Schließen-Knopfs unten, was mehr Platz für das Raster lässt.
+  - Beim ersten Start der Menümusik beginnt sie mit einem sanften Intro ohne Kick und Snare: die Lautstärke schwillt an, ein Tiefpassfilter öffnet sich, das E-Piano spielt gebrochene Akkorde und ein Walking Bass führt in den ersten Takt der Schleife. Handys, die Ton erst nach dem ersten Tippen erlauben, starten das Intro bei diesem Tippen.
+  - Der Zurück-Knopf auf dem Päckchen-Bildschirm bleibt bei eingeschaltetem Weihnachtsthema oben in der Ecke, durch einen spezifischeren Selektor als die Schneehauben-Regel des Themas.
+- **v83**
+  - Neues Weihnachtsthema mit eigenem Schalter in den Einstellungen. Es schaltet sich um die Feiertage herum von selbst ein; der Schalter hat für die laufende Saison Vorrang und wird bei den Anzeigeeinstellungen des Geräts gespeichert, außerhalb der Profile und der Sicherung.
+  - Die indigofarbenen Oberflächenfarben sind jetzt CSS Custom Properties, benannt nach ihrem ursprünglichen Wert, sodass das normale Aussehen genau gleich bleibt. Das Thema tauscht sie gegen tiefe Grüntöne mit gleicher wahrgenommener Helligkeit. Farben für Seltenheit, Kosmetik, Nachtmarkt, Prestige und Serien bleiben unverändert.
+  - Dekorationen sind eigene Ebenen, die nur transform und opacity animieren: eine Lichterkette, die im Takt der gerade laufenden Musik mitläuft, fallender Schnee in einigen gruppierten Ebenen, und Schneehauben auf Karten und Knöpfen sowie eine Schneewehe, die langsam wachsen, solange die App offen ist. Während einer Runde bleibt der Schnee hinter den Knöpfen, und die Beschriftungen am oberen Rand der Aufgabenkarte bleiben über ihrer Schneehaube; die Bonusrunde hat keinen fallenden Schnee, und Ruhiger Modus sowie reduzierte Bewegung zeigen eine stillstehende Version.
+  - Das Logo trägt eine Weihnachtsmütze (auch auf dem Intro-Bildschirm), die XP-Leisten werden rot, ausgewählte Reihen wechseln zwischen Rot und Grün, der Punkteladen wird zum Weihnachtsmarkt mit gestreifter Markise, und an einigen Knöpfen und Karten hängen Zuckerstangen.
+  - Die Musik-Engine fügt Weihnachtsglocken hinzu, die Takt und Akkorden jedes Stücks folgen: Schlittenglocken, synthetisiert als Riemen mit kleinen Glöckchen, der von rasselnden Kügelchen geschüttelt wird (einmal berechnet, wenn das Gerät nichts zu tun hat, danach nur abgespielt), ein Glockenspiel mit dem Klang eines angeschlagenen Metallstabs, eine Röhrenglocke am Anfang jeder Schleife und in jeder zweiten Schleife der Anfang von Jingle Bells auf den Akkordtönen des Stücks. Beim Einschalten des Themas erklingt die Phrase „jingle all the way“.
+- **v82**
+  - Der Soundeffekt für Endgegner ist jetzt ein Kriegstrommel-Muster ohne feste Tonhöhe, sodass er zu jeder Tonart der Musik passt: tiefe Trommelschläge mit einem Fellklatschen und einem tiefen Grollen, dazu kurze Randschläge, gebaut mit neuen Hilfsfunktionen für Trommeln.
+  - Die Schläge der Kriegstrommel sind nach einem Vergleich mit Referenzaufnahmen neu abgestimmt: die meiste Energie liegt jetzt in dem Bereich, den ein Handylautsprecher wiedergeben kann, mit stärkerem Fellklatschen und mehr Körper, einem schnellen Tonhöhenabfall beim Aufprall und einer zweiten Trommel ein paar Millisekunden später; der Rhythmus folgt einem schwereren Muster.
+  - Das Endgegner-Muster ist voller und wie ein Taiko-Ensemble aufgebaut: eine kleine hohe Trommel hält einen wachsenden Grundrhythmus in Sechzehnteln, während die große Trommel volle Schläge, schnelle Doppelschläge und Randschläge bis zu einem verdoppelten Schlussschlag spielt. Die große Trommel ist tiefer gestimmt, klingt länger nach und hat ein weicheres Fellklatschen, und das ganze Muster läuft in einem langsameren Tempo.
+  - Der Soundeffekt für scharfe Aufgaben ist jetzt ein Kastagnettenwirbel mit zwei Akzenten vor dem kurzen Gitarrenanschlag, gebaut aus sehr kurzen Holzklicks statt des anhaltenden Shaker-Rauschens.
+  - Die Karte für scharfe Aufgaben fällt mehr auf: ein wärmerer Verlauf, ein roter Rand mit festem Leuchten und zwei Chilis als Wasserzeichen. Beim Erscheinen springen die Chilis herein und die Beschriftung wackelt einmal, mit einmaligen transform-Animationen; Ruhiger Modus und reduzierte Bewegung zeigen die stillstehende Karte.
+- **v81**
+  - Balance: Die Tabelle mit dem Zeitbonus pro Runde hat niedrigere Multiplikatoren, vor allem in den schnellsten Stufen, sodass die Schritte zwischen den Stufen kleiner sind. Schnellere Runden bringen weiterhin mehr. Die Zeitbonus-Karten bauen auf den neuen Werten auf, und dieselben Stufen werden in der Rundenübersicht hervorgehoben.
+- **v79**
+  - Die Beschriftung auf der Aufgabenkarte für eine scharfe Aufgabe zeigt ein kurzes Wort statt zwei.
+  - Der Endgegner-Soundeffekt ist voller und lauter: ein doppelter Trommelschlag, ein ansteigendes Knurren, ein tiefer Bläserstoß und die zwei Glocken, mit einer tieferen Absenkung der Musik.
+  - Neuer Soundeffekt, wenn eine scharfe Aufgabe erscheint: ein schneller Shaker-Rhythmus und danach ein kurzer, spanisch klingender Gitarrenanschlag, gebaut aus gefiltertem Rauschen und gezupften Oszillatoren.
+  - Die deutsche Bezeichnung für scharfe Aufgaben folgt dem Chili-Thema in der Beschriftung, den Felddetails, der Rundenübersicht und dem Itemtext. Englische und deutsche Kartentexte nennen jetzt scharfe Aufgaben und Endgegner, wie die niederländischen Karten.
+- **v78**
+  - Der Glanz auf besonderen Ladenkarten und Angeboten auf dem Nachtmarkt bewegt sich mit einem transform auf dem Compositor statt einer animierten background-position. Er macht jetzt einen sauberen Durchgang pro Zyklus, statt mitten auf der Karte stehen zu bleiben.
+  - Das Flackern um die Symbole der Nachtmarkt-Items ist ein festes Leuchten auf einer eigenen Ebene, die nur opacity animiert, statt eines animierten box-shadow.
+  - Ruhiger Modus stoppt jetzt auch den Glanz auf dem kleinen Päckchen und das pulsierende Leuchten am Öffnen-Knopf im Booster-Bildschirm.
+  - Die Einstellung „Bewegung reduzieren“ des Handys schaltet jetzt jede stillstehende Version des Ruhigen Modus ein, sodass der Booster-Knopf auf dem Reihen-Bildschirm dort nicht mehr wackelt.
+  - XP in der Kopfzeile des Reihen-Bildschirms, in der oberen Leiste der Runde und in den schwebenden XP-Zahlen verwenden dasselbe Tausendertrennzeichen wie der Rest der App.
+  - Der Titel des Nachtmarkts nutzt auf schmalen Bildschirmen eine etwas kleinere Schrift, sodass sein letzter Buchstabe neben einem großen Guthaben nicht mehr abgeschnitten wird.
+  - Formulierungen: die niederländische Überschrift der Sammlung auf dem Nachtmarkt passt zu ihrem Reiter, eine niederländische Itembeschreibung verwendet den Begriff für scharfe Aufgaben, und einige deutsche und englische Texte wurden in Grammatik und Einheitlichkeit korrigiert.
+  - Niederländische Karten- und Itemtexte, die für scharfe Aufgaben und Endgegner gelten, nennen jetzt beide statt eines allgemeinen Begriffs für schwere Aufgaben.
+  - Der rotierende Rand der höchsten Ladenstufe ist eine eigene Ebene, die sich mit einem transform auf dem Compositor dreht, statt eines conic gradient, der von einer animierten, registrierten Custom Property angetrieben wird.
+  - Das pulsierende Leuchten um besondere Karten in der Päckchen-Sammlung nutzt einen filter drop-shadow statt eines animierten box-shadow, und der Glanz auf diesen Karten bewegt sich mit einem transform auf dem Compositor statt einer animierten background-position.
+- **v77**
+  - Der Satz über scharfe Aufgaben und Endgegner in den Details eines Heatmap-Felds nutzt den normalen Detailtextstil statt fettem, farbigem Text.
+  - Der Knopf zum Löschen der Statistik zeigt die Halte-Anweisung, solange er gehalten wird, und sonst seine normale Beschriftung.
+  - Englische Formulierung: tricky sums heißen jetzt spicy sums.
+- **v76**
+  - Der Knopf in der Heatmap, der die Statistik löscht, muss jetzt gedrückt gehalten werden, bevor die Bestätigung erscheint, wie der Prestige-Knopf. Beim Halten wächst eine rote Füllung mit transform, mit einem leisen Tick und einer Vibration pro Sekunde; zu frühes Loslassen setzt sie zurück und zeigt kurz einen Hinweis auf dem Knopf. Ein schnelles oder versehentliches Tippen öffnet die Bestätigung nicht mehr; sie ist danach weiterhin nötig.
+  - Die Details eines Heatmap-Felds erklären scharfe Aufgaben und Endgegner in einem kurzen, freundlichen Satz in der dritten Zeile, die meist leer war, statt mit einer Beschriftung in der Titelzeile.
+- **v75**
+  - Überall dieselbe Level-Pille: die obere Leiste der Runde, die Spielerkarten in der Profilauswahl und die Rundenübersicht nutzen jetzt dieselbe Pille wie der Reihen-Bildschirm, einschließlich der Prestige-Verzierung.
+  - In der oberen Leiste der Runde werden die Verzierungen kleiner gezeichnet, damit sie in die Höhe der Leiste passen.
+- **v74**
+  - Scharfe Aufgaben und Endgegner sind jetzt erkennbar, solange die Aufgabe zu sehen ist: die Aufgabenkarte bekommt ein passendes Aussehen (eine warme Karte für scharfe Aufgaben, eine dunkle Drachenkarte für Endgegner) mit einer Beschriftung am oberen Rand, die den XP-Multiplikator zeigt. Die Beschriftung nutzt dieselbe Einteilung wie die XP für die Antwort. Die Themenkarte hat Vorrang vor den Serienfarben; Ruhiger Modus zeigt die Beschriftung ohne Einblendanimation.
+  - Ein kurzer, tiefer Soundeffekt erklingt, wenn ein Endgegner erscheint: ein Trommelschlag, ein Knurren und zwei Glocken im Halbtonabstand, im Pegel an die anderen Effekte angeglichen.
+  - Die Heatmap markiert Endgegner mit einem goldenen Ring und einem kleinen Symbol in der Ecke des Felds; scharfe Aufgaben und Endgegner werden mit ihrem Multiplikator in den Felddetails genannt.
+  - Der Sicherungsexport enthält jetzt nur das aktuelle Profil: seine eigenen Speicherschlüssel plus seinen Eintrag aus der Profilliste, in einer neuen Version des Dateiformats. Beim Zurückholen einer solchen Datei wird nur das passende Profil auf dem Gerät ersetzt (gleiche ID, sonst gleicher Name) oder als neues Profil hinzugefügt; andere Profile und Geräteeinstellungen bleiben unberührt. Ältere Sicherungen mit allen Profilen lassen sich weiterhin wie bisher zurückholen.
+  - Der Erklärtext auf der Sicherungskarte ist entfernt; die Bestätigung beim Zurückholen erklärt, was passieren wird.
+- **v73**
+  - Eine laufende Bonusrunde wird während des Spielens im lokalen Speicher gesichert (bei jeder Antwort, jede Sekunde, bei Pause und wenn die Seite ausgeblendet wird). Nach einem Absturz oder einer geschlossenen App bietet der Startbildschirm an, sie mit gleichem Punktestand und gleicher Restzeit fortzusetzen, pausiert, bis der Spieler weitermacht; die Bonusmusik startet dann an der passenden Stelle.
+  - Die rotierenden Strahlen hinter der Bonusrunde werden pro Phase einmal auf ein kleines Canvas gezeichnet, das der Compositor nur hochskaliert, statt dreier conic-gradient-Ebenen in voller Auflösung. Das spart Grafikspeicher in der Bonusrunde, was helfen kann, wenn das Handy mitten in der Runde seine Bildwiederholrate ändert. Die Strahlen werden neu gezeichnet, wenn der Canvas-Kontext wiederhergestellt wird.
+  - Das Pausenfenster der Bonusrunde erscheint wieder: die Pausenregel fror seine Einblendanimation im ersten, unsichtbaren Frame ein, sodass die Rückkehr in die App mitten in der Runde nur einen abgedunkelten Bildschirm zeigte.
+- **v72**
+  - Prestige-Abzeichen: der kleine Stern auf den ersten beiden Stufen ist weg, das Band sitzt mittig unter dem Abzeichen, und die funkelnden Sterne auf der höchsten Stufe sind entfernt.
+  - Jeder Prestige-Rand bekommt einen sanften Lichtstreifen, der über den Ring gleitet: eine Ebene in der Größe des Rands, auf den Ring maskiert, mit transform bewegt.
+  - Der Regenbogenrand auf der höchsten Stufe dreht sich jetzt: ein rotierender conic gradient unter derselben Maske. Ruhiger Modus und reduzierte Bewegung zeigen ihn stillstehend.
+  - Balance: Inhalt der Päckchen für Spieler, die Prestige erreicht haben.
+- **v71**
+  - Längerer Aufbau auf dem Meister-Bildschirm: ein tiefes Grollen mit einem Herzschlag im Dunkeln, Felder, die nacheinander immer schneller und lauter aufleuchten, während sich ein Zähler füllt, eine Aufladephase mit Riser, zitternden Feldern und wachsenden Erschütterungen, dann ein kurzes Einatmen, bei dem alles nach innen gezogen wird, vor dem Einschlag.
+  - Neue Soundeffekte für Grollen, Riser, Einatmen und Einschlag, gebaut aus anschwellenden Oszillatoren und geloopt gefiltertem Rauschen; die Musik wird während des Aufbaus leiser und kehrt beim Einschlag zurück. Überspringen der Animation stoppt die geplanten Klänge und stellt die Musik wieder her.
+  - Das Aufladeleuchten auf den Feldern animiert jetzt opacity auf einem Pseudo-Element statt box-shadow; Zähler und Leuchten nutzen nur transform und opacity.
+  - Kleine Überschrift und Hinweistext vom Meister-Bildschirm entfernt.
+
+## 2026-12-12
+
+- **v70**
+  - Neue Art von Endstrafe für Nachtmarkt-Items: der erste Fehler markiert die Runde, und am Ende der Runde wird ein Anteil der Gesamt-XP dieser Runde (nach dem Zeitbonus) abgezogen. Nur XP aus der Runde selbst können verloren gehen; Level und XP von vor der Runde werden nie angetastet, sodass ein in der Runde erreichtes Level rückgängig gemacht werden kann.
+  - Items, die feste oder steigende Strafen pro Fehler oder eine feste Gebühr nach jeder Runde nutzten, verwenden jetzt diese Endstrafe. Die Werte der Items sind insgesamt milder.
+  - Ein Siegel-Abzeichen mit dem Namen des aktiven Items auf der Aufgabenkarte (spiegelbildlich zum Serien-Abzeichen) erinnert daran, dass die Runde XP kosten kann, ohne Beträge zu zeigen. Beim ersten Fehler bekommt es mit einem Ruck einen gezeichneten SVG-Riss und einen eigenen Soundeffekt und bleibt danach rot; das Ergebnis zeigt sich erst in der Rundenübersicht. Sein Leuchten animiert nur opacity auf einem Pseudo-Element; reduzierte Bewegung zeigt die stillstehenden Zustände.
+  - Die Zeile mit der Nachtstrafe steht jetzt unten in der Rundenübersicht, unter dem Zeitbonus.
+- **v69**
+  - Größere Heatmap-Felder: die Kopfzeile und die Spalte mit den Reihennummern nutzen eine schmale feste Spur statt einer vollen Rasterspur, die verschachtelten Panelrahmen und doppelten Innenabstände in der Übersicht sind entfernt, und die Zahlen in den Feldern nutzen eine größere Schrift.
+  - Der Hinweis „noch so oft richtig nötig“ steht jetzt in der Titelzeile des Detailfelds, das dadurch drei statt vier Zeilen reserviert.
+  - Reihensterne auf den Kacheln des Startbildschirms haben die doppelte Schriftgröße, etwas kleiner auf niedrigen oder schmalen Bildschirmen.
+- **v68**
+  - Die Änderungsliste ist als Liste von Änderungen pro Version geschrieben und wird in der App als verschachtelte Listen angezeigt.
+  - Der Eintrag „Was ist neu“ in den Einstellungen ist jetzt eine Zeile über die volle Breite, ausgerichtet an den anderen Zeilen der Einstellungen.
+  - Sicherungsknöpfe haben kürzere Beschriftungen und bleiben in einer Reihe, mit engeren Abständen auf schmalen Bildschirmen.
+  - Der Nachtmarkt ist in zwei Reiter aufgeteilt: den unveränderten Markt und eine Sammlung von Item-Karten, die man durch Tippen einschaltet, wie beim Auswählen von Karten für eine Runde; ein anderes Item zu wählen, tauscht sie.
+  - Ein Info-Knopf auf jeder Karte öffnet eine vergrößerte Ansicht mit einem synthetisierten Windstoß, während der Tiefpassfilter der Musik kurz schließt und schwankt.
+  - Das Profil zeigt den Nachtmarkt-Knopf und das aktive Item (Bild und Name) auf einer Kachel; die Schalter und die Anzahl aktiver Items sind weg.
+  - Die vergrößerte Ansicht auf dem Nachtmarkt hält ihren Klang, solange sie offen ist: geloopte Windschichten mit langsamer Filter- und Lautstärkemodulation und ein LFO auf dem Tiefpassfilter der Musik; Schließen blendet beides aus und öffnet den Filter wieder.
+  - Startbildschirm: Sterne und Tagesserie stehen unter dem Titel der Reihenauswahl, die Sternerklärung wurde eine dritte Pille neben Alle und Keine, und die Meldung „mindestens eine Reihe wählen“ behält ihren Platz, wenn sie ausgeblendet ist (`visibility` statt `display`), sodass die Knöpfe nicht mehr springen.
+  - Das Detailfeld der Heatmap reserviert Platz für vier Zeilen, sodass die Übersicht nicht mehr springt, wenn die Zeile „noch so oft richtig nötig“ erscheint.
+- **v67**
+  - Flüssiger auf langsameren Handys, bei unveränderter Optik.
+  - Das Effekt-Canvas stoppt seine Animation-Frame-Schleife, wenn nichts zu zeichnen ist, und wacht auf, wenn ein Effekt beginnt.
+  - Der Glanz auf Fortschritts- und XP-Leisten bewegt sich als transform auf dem Compositor statt als animierte background-position.
+  - Das Pulsieren des Startknopfs richtet sich nach dem Takt der Musik, statt in jedem Frame geprüft zu werden.
+  - Ladentitel überspringen das Neuzeichnen, solange ihr Glanz außerhalb des Textes liegt.
+  - Musiknoten werden weiter im Voraus auf einem langsameren Timer eingeplant, sodass kurze Hänger des Hauptthreads keine Lücken mehr verursachen; Noten, die über das alte Fenster hinaus eingereiht sind, werden gestrichen, wenn die Musik stoppt.
+- **v66**
+  - Ein kleiner Hilfe-Knopf neben der Reihenauswahl öffnet ein übersetztes Fenster, das erklärt, wie man Reihensterne verdient.
+  - Verdiente Reihensterne werden jetzt pro Bereich in einem eigenen gespeicherten Datensatz geführt, sodass eine Aufgabe, die zurückfällt, nur ihre Heatmap-Farbe ändert und nie einen Stern wegnimmt. Statistik löschen oder neu anfangen setzt sie weiterhin zurück.
+  - Die Einstellungen bekommen einen Knopf, der diese Änderungsliste in der App zeigt.
+  - Die Datei mit der Änderungsliste wird vom Service Worker vorab zwischengespeichert und aus Markdown ohne die Datumsüberschriften dargestellt, sodass sie auch offline funktioniert.
+- **v65**
+  - Ein Antwortverlauf pro Aufgabe (ein kurzes gleitendes Fenster im Heatmap-Eintrag) bestimmt jetzt die Regel für „gekonnt“, die Heatmap-Farben und die schlaue Runde, sodass alte Fehler nicht mehr zählen, sobald eine Aufgabe wieder gut beantwortet wird.
+  - Bestehende Einträge bekommen einen Verlauf, der aus ihren Summen geschätzt wird.
+  - Normale Runden wählen Aufgaben aus den gewählten Reihen mit zusätzlichem Gewicht für frische Fehler und unbekannte Aufgaben, verteilen Wiederholungen und bringen eine falsch beantwortete Aufgabe ein paar Fragen später zurück.
+- **v64**
+  - Sicherung in den Einstellungen: alle Profile und ihr gespeicherter Fortschritt werden in eine JSON-Datei serialisiert (Download oder, wo verfügbar, über die Web Share API) und nach einer Prüfung aus einer Dateiauswahl zurückgeholt, sodass der Fortschritt auf ein anderes Handy oder in die Store-App umziehen kann.
+- **v63**
+  - Bonusrunde: Strahlen-, Leucht- und Kartenrand-Ebenen erben nicht mehr den animierten Farbtonübergang, die Strahlengröße wird wieder mit `hypot()` berechnet, und der Wechsel der Hintergrundfarbe erfolgt in Stufen, sodass der Compositor bei Phasenwechseln nicht mehr in jedem Frame bildschirmfüllende Ebenen neu zeichnet.
+- **v62**
+  - Effekt-Canvas: das Leeren läuft jetzt in Gerätepixeln mit zurückgesetzter Transformation, und die Skalierung wird in jedem Frame neu angewendet, auch nach einem Neuaufbau des Canvas, sodass fallende Münzen keine Spuren mehr hinterlassen.
+- **v61**
+  - Prestige-Modus: ein Prestige-Datensatz pro Profil (Anzahl, angesparte XP, bester Durchgang), archivierte Heatmaps und ein Rückgängig-Punkt für einen Schritt.
+  - Das Guthaben wird aus Level-XP plus angesparten XP minus Ausgaben berechnet, und Prestige fügt Level-Ränder und exklusive Rahmen hinzu.
+  - Neue Meisterkarte, aus Profildaten erstellt, zum Teilen.
+- **v60**
+  - Ladenrahmen und Leuchten: das Leuchten liegt auf einer eigenen Ebene, die nur opacity animiert (kein animierter `box-shadow` mehr), skaliert mit der Avatargröße und bleibt im Ruhigen Modus still in voller Stärke.
+
+## 2026-12-11
+
+- **v59**
+  - Neue Regel für „gekonnt“ bei Aufgaben (gemeinsam für Heatmap und Reihensterne), mit einer Liste pro Profil, damit Aufgaben, die nach der alten Regel gekonnt waren, weiter zählen.
+  - Die Details in der Heatmap zeigen, wie viele richtige Antworten noch nötig sind.
+- **v58**
+  - Sterne-Obergrenze pro Reihe, gespeichert pro Profil: nach jeder Runde kann nur die Reihe, die unter den geübten Reihen am weitesten zurückliegt, einen Stern bekommen.
+  - Bestehende Profile werden aus ihren aktuellen Sternen eingerichtet.
+- **v57**
+  - Leistung auf älteren Handys: Effekte der Bonusrunde und beim Öffnen von Päckchen mit weniger Ebenen und compositor-freundlichen Animationen (`transform`/`opacity`) neu gezeichnet, gleiche Optik.
+- **v56**
+  - Kachel mit den Audio-Einstellungen verkleinert.
+  - Das Profilbild öffnet sich in einer Ansicht in voller Größe.
+  - Der Titel ist in einzelne Elemente pro Buchstabe aufgeteilt, jedes mit eigenem Verlauf, sodass Buchstaben Töne spielen und kleine Animationen machen können.
+- **v55**
+  - Tippen auf das Logo in der Kopfzeile spielt kurze Logo-Animationen über die Web Animations API auf einer eigenen Ebene, jede mit einem Soundeffekt, dessen Pegel durch Offline-Rendering abgestimmt ist.
+- **v54**
+  - Ruhiger Modus (`body.no-motion` und `prefers-reduced-motion`) bekommt stillstehende Versionen jeder bewegten Kosmetik, mit voller Farbe und vollem Leuchten.
+- **v53**
+  - Die Meisterfeier wird pro Profil als gesehen gespeichert, sodass sie einmal läuft, gefolgt von einem einmaligen Päckchen-Tipp.
+  - Nachtmarkt-Items schließen sich gegenseitig aus, und Päckchen im Endspiel brauchen mehr XP.
+- **v52**
+  - Einmaliger Hinweis auf den Punkteladen, pro Profil gespeichert, und ein XP-Bonus für Runden, die komplett auf dem Zahlenfeld beantwortet wurden.
+- **v51**
+  - Inline-SVG-Flaggen auf den Sprachchips und eine Sprachauswahl auf dem Willkommensbildschirm, bevor es ein Profil gibt, vorausgewählt nach der Gerätesprache.
+- **v50**
+  - Internationalisierung: Wörterbücher für Niederländisch, Englisch und Deutsch mit Pluralformen und Zahlenformat pro Sprache; die Sprache kommt aus `navigator.languages` oder der gespeicherten Wahl.
+  - Profile und Fortschritt sind sprachunabhängig.
+  - Datenschutzseite übersetzt.
+- **v49**
+  - Die Animation des Schatztruhen-Bonus ist jetzt ein Geschenkkarton, der wackelt und aufgeht, statt eines rotierenden Symbolstreifens.
+- **v48**
+  - App-Symbole als randlose Quadrate neu erzeugt (maskable), sodass Launcher und Stores keine weißen Ecken zeigen.
+- **v47**
+  - Datenschutzhinweis in den Einstellungen und eine eigene Datenschutzseite für den Store-Eintrag.
+- **v46**
+  - Ein/Aus-Schalter für Audio entfernt.
+  - Die Lautstärkeregler sind die einzige Steuerung, und null bedeutet stumm.
+  - Gespeicherte „Aus“-Zustände werden in Lautstärke null umgewandelt.
+
+## 2026-12-10
+
+- **v45**
+  - Animierte Custom Properties mit `@property` registriert, damit konische Ränder flüssig rotieren und Farbtöne der Bonusrunde weich übergehen.
+  - Knopfglanz von `left` auf `transform` umgestellt (kein Layout pro Frame).
+  - Doppelte `@keyframes` entfernt.
+  - Formatierung von Punktestand und XP in der Übersicht korrigiert.
+- **v44**
+  - Niederländische Oberflächentexte vereinheitlicht: ein Name pro Bonus, Itemnamen nur am Anfang großgeschrieben, Rechtschreibfehler korrigiert.
+- **v43**
+  - Alle Toneinstellungen in einer Audio-Kachel zusammengefasst.
+  - Das Menüstück läuft nicht mehr während der Runden, der Intro-Klang wurde darauf abgestimmt, ein Musikstück wurde entfernt, und gespeicherte Auswahlen für entfernte Stücke fallen auf den Mix zurück.
+- **v42**
+  - Intro-Klang synthetisiert, der der Logo-Animation folgt und an die Menümusik übergibt.
+  - Eigene Verstärkung für die Menümusik mit eigenem, gespeichertem Regler.
+  - Korrektur: Regler stellen nach einem Neustart wieder ihren gespeicherten Wert her.
+- **v41**
+  - Intro-Bildschirm: Logo-Intro aus CSS- und Canvas-Effekten, das das Logo an seinen Platz auf dem Profilbildschirm übergibt.
+  - Tippen zum Überspringen und ein kurzes Ausblenden im Ruhigen Modus oder bei reduzierter Bewegung.
+- **v40**
+  - Einstellung pro Profil für den Reihenbereich (kurz oder vollständig), wobei beim Wechseln aller Fortschritt erhalten bleibt, plus ein Register pro Profil, damit Sternbelohnungen, Bonusrunden und Päckchen nur einmal ausgezahlt werden, auch nach einem Wechsel oder dem Löschen der Statistik.
+  - Korrekturen: Sterne werden nach dem Löschen der Statistik aktualisiert.
+  - Beim Löschen eines Spielers werden auch die Daten der Bonusrunde entfernt.
+
+## 2026-12-09
+
+- **v39**
+  - Nachtmarkt neu gestaltet (dunkles Thema, Laternenkette) mit neuen Items und einem neuen synthetisierten Musikstück.
+- **v38**
+  - Nachtmarkt erst ab einem höheren Level.
+  - Schatztruhe wieder auf dem Siegerbildschirm.
+  - Bonusrunde endet mit der Siegermusik.
+- **v37**
+  - Das Hochzählen auf dem Siegerbildschirm nutzt einen langsameren linearen Tween.
+  - Frage nach Boosterkarten wiederhergestellt.
+  - Übersicht-Knopf hinzugefügt.
+- **v36**
+  - Neuer Ablauf auf dem Siegerbildschirm mit Spannungsaufbau, Hit-Stop-Pausen und geschichtetem Klang.
+- **v35**
+  - XP-Leiste über die volle Breite.
+  - Das Pulsieren des Startknopfs läuft synchron zum Tempo der Menümusik.
+- **v34**
+  - Bonusrunde nutzt das Zahlenfeld mit einem Bestätigen-Knopf.
+  - Pille mit der Anzahl der Päckchen.
+  - Größere Profilkopfzeile.
+- **v33**
+  - Bonusrunde: ein Rennen gegen die Zeit, das pro Reihe freigeschaltet wird, sobald sie alle Sterne hat.
+- **v32**
+  - Punkteladen neu aufgebaut, mit mehr Upgrades und niedrigeren Preisen.
+  - Das Leuchten des Startknopfs wird nicht mehr von seinem Container abgeschnitten.
+
+## 2026-12-08
+
+- **v31**
+  - Animationen mit Feder-Easing neu gebaut.
+  - Päckchen-Zähler vereinfacht.
+  - Reihen-Leuchten nur bei Reihen mit allen Sternen.
+- **v30**
+  - Korrekturen an niederländischen Texten und reichere Animationen für Boosterkarten.
+- **v29**
+  - Profilseite ohne die Liste der Upgrades.
+  - Laden-Knopf zwischen Statistik und Einstellungen platziert.
+- **v28**
+  - Profilseite.
+  - Markierung „neu“ pro Karte für noch nicht angesehene Karten.
+  - Version in den Einstellungen sichtbar.
+- **v27**
+  - Komplimente-Banner aus der Statistik entfernt.
+  - Booster-Knopf mit einem Abzeichen für neue Karten.
+  - In der niederländischen Oberfläche einheitlich „pakje“ für Päckchen.
+- **v26**
+  - Päckchen-Belohnungen für schnelle Runden neu skaliert.
+- **v25**
+  - Zusätzliche Stufe für den Tempobonus und neu skalierte Päckchen für schnelle Runden.
+  - Heatmap und Rundenübersicht im Nachtthema.
+  - Die schlaue Runde wählt nur Aufgaben, die schon einmal gefragt wurden.
+- **v24**
+  - Musikstücke wechseln ohne Überlappung.
+  - Soundeffekte werden nicht mehr in die Tonart der Musik transponiert.
+  - Leiserer Tippklang für Navigationsknöpfe.
+- **v23**
+  - Audiokette: Master-Limiter gegen Übersteuerung und normalisierte Effektpegel.
+  - Tippklang auf allen Knöpfen.
+  - Musik in Tonart und Tempo angeglichen, mit Überblendungen.
+- **v22**
+  - Versionsanzeige an den unteren Rand des Profilbildschirms verschoben.
+- **v21**
+  - Versionsanzeige und eine Prüfung des Offline-Caches (Service Worker) in den Einstellungen.
+- **v20**
+  - Glanzebene der Karten wieder über dem Kartentext.
+- **v19**
+  - Lesbarkeit der Boosterkarten: Textfeld hinter dem Text, Hintergrundmuster blendet aus, Textschatten.
+- **v18**
+  - Neues symmetrisches Logo als Inline-SVG für Kopfzeile, Favicon und App-Symbol.
+  - Neutraler Stil für gesperrte Karten.
+- **v17**
+  - Nach allen Sternen kommen weiter Päckchen aus verdienten XP und schnellen Runden.
+- **v16**
+  - Einfachere Erklärung beim Öffnen des ersten Päckchens.
+- **v15**
+  - Kartensammlung als kompaktes Raster mit großer Vorschau.
+  - Einzigartige Kartendesigns, mehr Karten und Kombinationstypen.
+  - Höhere Belohnungen.
+  - Die erste Karte dreht sich von selbst um.
+  - Das Zahlenfeld ist die Standardeingabe.
+
+## 2026-12-07
+
+- **v14**
+  - Das Absenken der Musik folgt der Lautstärkeeinstellung.
+  - Eingabe über das Zahlenfeld ohne Verzögerung.
+  - Versteckter Bonusbildschirm für die volle Beherrschung.
+- **v13**
+  - Boosterpäckchen, die Karten bündeln.
+- **v12**
+  - Belohnungsformel neu ausbalanciert (kleinerer Zeitbonus, größerer Bonus für Schwierigkeit und Tempo).
+  - Aufgeräumterer Siegerbildschirm.
+- **v11**
+  - Boosterkarten.
+- **v10**
+  - Einstellungsmenü, Menümusik, Ruhiger Modus und ein Start-Knopf.
+- **Vor v10**
+  - Offline-PWA in einer einzigen Datei (Service-Worker-Cache, `localStorage` pro Profil) mit Runden, XP, Levels, Serien, Statistik und Heatmap.
+  - Zahlenfeld und schlaue Runde.
+  - Synthetisierte Musikstücke.
+  - Punkteladen für Avatare, Rahmen, Namenseffekte und Knopf-Themen.

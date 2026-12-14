@@ -4613,7 +4613,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ev.price": "Kost {x} XP",
         "cl.btn": "📜 Wat is er nieuw?",
         "cl.title": "📜 Wat is er nieuw",
-        "cl.note": "De lijst met veranderingen is in het Engels.",
+        "cl.note": "Deze lijst is nog niet vertaald en staat in het Engels.",
         "cl.fail": "De lijst kon nu niet geladen worden. Probeer het later nog eens.",
         "st.title": "Zo verdien je sterren",
         "st.l1": "Ken 4 sommen van een tafel",
@@ -5831,7 +5831,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ev.price": "Kostet {x} XP",
         "cl.btn": "📜 Was ist neu?",
         "cl.title": "📜 Was ist neu",
-        "cl.note": "Die Liste der Änderungen ist auf Englisch.",
+        "cl.note": "Diese Liste ist noch nicht übersetzt und steht auf Englisch.",
         "cl.fail": "Die Liste konnte gerade nicht geladen werden. Versuch es später noch einmal.",
         "st.title": "So verdienst du Sterne",
         "st.l1": "Kenne 4 Aufgaben einer Reihe",
@@ -19990,7 +19990,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '86.4';
+            const APP_VERSION = '86.5';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
@@ -20059,7 +20059,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 };
                 document.getElementById('wn-ok').addEventListener('click', () => { audio.playTap(); wnClose(); });
             }
-            // Changelog in de app: CHANGELOG.md komt via de service worker mee in de cache (ook offline).
+            // Changelog in de app: CHANGELOG.md (Engels) met vertalingen CHANGELOG.nl.md en CHANGELOG.de.md; alle drie komen via de
+            // service worker mee in de cache (ook offline). Lukt de vertaling niet, dan de Engelse met de melding cl.note.
             // Eenvoudige weergave van de eigen opmaak: - regels, **vet** en `code`; ## datumkoppen worden overgeslagen.
             (function changelogView() {
                 const el = document.getElementById('cl-modal'), body = document.getElementById('cl-body');
@@ -20091,12 +20092,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 let loaded = false;
                 function open() {
                     document.getElementById('cl-h').textContent = _t('cl.title');
-                    document.getElementById('cl-note').textContent = _t('cl.note');
+                    const note = document.getElementById('cl-note');
+                    if (!loaded) note.textContent = '';
                     document.getElementById('cl-close').textContent = _t('close');
                     el.classList.remove('hidden');
                     if (loaded) { body.scrollTop = 0; return; }
                     body.innerHTML = '';
-                    fetch('./CHANGELOG.md').then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+                    const get = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
+                    const own = { nl: './CHANGELOG.nl.md', de: './CHANGELOG.de.md' }[window.I18N && I18N.lang];
+                    (own ? get(own).catch(() => get('./CHANGELOG.md').then((md) => { note.textContent = _t('cl.note'); return md; })) : get('./CHANGELOG.md'))
                         .then((md) => { body.innerHTML = render(md); body.scrollTop = 0; loaded = true; })
                         .catch(() => { body.innerHTML = `<p>${esc(_t('cl.fail'))}</p>`; });
                 }
