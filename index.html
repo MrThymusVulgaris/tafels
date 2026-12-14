@@ -4496,12 +4496,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         body[data-scr="profiles"] .xm-man { display: block; }   /* alleen op 'Wie speelt er?': daar ligt de sneeuwhoop vrij, elders staan er knoppen voor */
         body.no-motion .xm-man { animation: none; transition: none; }
         /* vaste sneeuwpop rechtsonder op 'Wie speelt er?': tik = het volgende van acht grapjes (Web Animations op SVG-groepen, alleen transform/opacity) */
-        .xm-buddy { display: none; position: fixed; z-index: 6; left: 55%; transform: translateX(-50%); bottom: calc(70px * var(--xm-drift, 0.3) * 0.45 - 18px); height: min(240px, 31vh); aspect-ratio: 120 / 170; pointer-events: none; transition: bottom 6s ease-out; }   /* ligt achter de app-laag (z-index 10): tikken herkent het pointerdown-script zelf */
+        .xm-buddy { display: none; position: fixed; z-index: 6; right: 30px; bottom: calc(210px * var(--xm-drift, 0.3) * 0.45 - 15px); width: 125px; height: 178px; pointer-events: none; transition: bottom 6s ease-out; }   /* ligt achter de app-laag (z-index 10): tikken herkent het pointerdown-script zelf */
         .xm-buddy svg { display: block; width: 100%; height: 100%; overflow: visible; }
         .xm-buddy g { transform-box: view-box; }
         body[data-scr="profiles"] .xm-buddy { display: block; }
         body.pf-creating .xm-buddy { display: none; }
-        html.xmas .pf-ver { left: auto; right: 14px; }   /* niet over het formulier voor een nieuw profiel */
+        /* op 'Wie speelt er?' is de sneeuwheuvel drie keer zo hoog (Thijmens wens); de sneeuwpoppen zakken er even diep in */
+        body[data-scr="profiles"] .xm-drift { height: 210px; }
+        body[data-scr="profiles"] .xm-man { bottom: calc(210px * var(--xm-drift, 0.3) * 0.5 - 8px); }   /* niet over het formulier voor een nieuw profiel */
         body.no-motion .xm-buddy { transition: none; }
 
         /* ---------- oud en nieuw: tekst boven het startscherm bij het vuurwerk (alleen transform/opacity) ---------- */
@@ -13605,20 +13607,20 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ----- vaste sneeuwpop op 'Wie speelt er?' (kerstthema): groter, met acht tik-grapjes op volgorde -----
             // Eigen tekening; groepen per lichaamsdeel zodat Web Animations ze los kunnen bewegen (transform-box: view-box,
             // dus px = eenheden van de viewBox 120×170). Geluiden: bestaande grapjes (playGag, playTitleGag, playJingle).
-            const XM_BUDDY_SVG = '<svg viewBox="0 0 120 170" aria-hidden="true"><defs><radialGradient id="xmb-s" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#f1f7ff"/><stop offset="1" stop-color="#b9d0ea"/></radialGradient></defs>'
+            const XM_BUDDY_SVG = '<svg viewBox="0 0 120 170" aria-hidden="true"><defs><radialGradient id="xmb-s" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#f3f8ff"/><stop offset="1" stop-color="#c6d9ee"/></radialGradient></defs>'
                 + '<g class="sm-all" style="transform-origin:60px 167px">'
-                + '<g class="sm-base" style="transform-origin:60px 167px"><ellipse cx="60" cy="133" rx="47" ry="36" fill="url(#xmb-s)"/><ellipse cx="44" cy="117" rx="15" ry="9" fill="#ffffff" opacity="0.75"/></g>'
-                + '<g class="sm-head" style="transform-origin:60px 69px"><ellipse cx="60" cy="47" rx="28" ry="24" fill="url(#xmb-s)"/><ellipse cx="48" cy="36" rx="8" ry="5" fill="#ffffff" opacity="0.75"/>'
-                + '<g class="sm-cheeks" style="transform-origin:60px 56px"><ellipse cx="42" cy="56" rx="5.5" ry="3.5" fill="#fb7185" opacity="0.55"/><ellipse cx="78" cy="56" rx="5.5" ry="3.5" fill="#fb7185" opacity="0.55"/></g>'
+                + '<g class="sm-base" style="transform-origin:60px 167px"><ellipse cx="60" cy="134" rx="40" ry="34" fill="url(#xmb-s)"/><ellipse cx="46" cy="119" rx="13" ry="8" fill="#ffffff" opacity="0.75"/></g>'
+                + '<g class="sm-head" style="transform-origin:60px 69px"><ellipse cx="60" cy="47" rx="25" ry="22.5" fill="url(#xmb-s)"/><ellipse cx="49" cy="36" rx="7" ry="4.5" fill="#ffffff" opacity="0.75"/>'
+                + '<g class="sm-cheeks" style="transform-origin:60px 56px"><ellipse cx="44" cy="56" rx="5" ry="3.2" fill="#fb7185" opacity="0.55"/><ellipse cx="76" cy="56" rx="5" ry="3.2" fill="#fb7185" opacity="0.55"/></g>'
                 + '<g class="sm-eyes" style="transform-origin:60px 48px"><ellipse cx="52" cy="48" rx="3.8" ry="4.8" fill="#1e293b"/><ellipse cx="68" cy="48" rx="3.8" ry="4.8" fill="#1e293b"/><circle cx="53.4" cy="46.2" r="1.5" fill="#fff"/><circle cx="69.4" cy="46.2" r="1.5" fill="#fff"/></g>'
                 + '<path d="M51 59 Q60 67 69 59" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>'
                 + '<g class="sm-nose" style="transform-origin:60px 54px"><path d="M59 51.5 L79 55 L59 57.5 Z" fill="#f97316" stroke="#c2410c" stroke-width="0.8" stroke-linejoin="round"/></g>'
-                + '<g class="sm-hat" style="transform-origin:60px 36px"><path d="M33.5 37 Q33 11 60 10 Q87 11 86.5 37 Z" fill="#dc2626"/><path d="M49 16.5 L48 35 M60 13.5 L60 35 M71 16.5 L72 35" stroke="#b91c1c" stroke-width="1.4" opacity="0.7"/><rect x="30.5" y="31.5" width="59" height="10" rx="5" fill="#f8fafc"/><circle cx="60" cy="8" r="8.5" fill="#f8fafc"/></g></g>'
+                + '<g class="sm-hat" style="transform-origin:60px 36px"><path d="M36 37 Q35.5 13 60 12 Q84.5 13 84 37 Z" fill="#dc2626"/><path d="M49 16.5 L48 35 M60 13.5 L60 35 M71 16.5 L72 35" stroke="#b91c1c" stroke-width="1.4" opacity="0.7"/><rect x="33.5" y="32" width="53" height="9.5" rx="4.75" fill="#f8fafc"/><circle cx="60" cy="10" r="7.5" fill="#f8fafc"/></g></g>'
                 + '<g class="sm-mid" style="transform-origin:60px 117px">'
-                + '<g class="sm-al" style="transform-origin:30px 89px"><path d="M31 89 L13 73 M22 80 L18 69" stroke="#7c4a1e" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="11" cy="71" r="5.5" fill="#dc2626"/><circle cx="14.5" cy="66.5" r="2.3" fill="#dc2626"/></g>'
-                + '<g class="sm-ar" style="transform-origin:90px 89px"><path d="M89 89 L107 73 M98 80 L102 69" stroke="#7c4a1e" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="109" cy="71" r="5.5" fill="#dc2626"/><circle cx="105.5" cy="66.5" r="2.3" fill="#dc2626"/></g>'
-                + '<ellipse cx="60" cy="93" rx="34" ry="27.5" fill="url(#xmb-s)"/><ellipse cx="46" cy="80" rx="10" ry="6" fill="#ffffff" opacity="0.75"/><circle cx="60" cy="89" r="2.6" fill="#334155"/><circle cx="60" cy="100" r="2.6" fill="#334155"/>'
-                + '<path d="M33 70 Q60 81 87 70 L87.5 78 Q60 88 32.5 78 Z" fill="#16a34a"/><path d="M66 79 L71 101 L79 99 L74 77 Z" fill="#15803d"/><path d="M68.6 88 L76.4 86.4 M69.8 93.5 L77.6 91.8" stroke="#86efac" stroke-width="2"/></g>'
+                + '<g class="sm-al" style="transform-origin:34px 89px"><path d="M35 89 L14 73 M24 79.5 L20 69" stroke="#7c4a1e" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="11" cy="71" r="5.5" fill="#dc2626"/><circle cx="14.5" cy="66.5" r="2.3" fill="#dc2626"/></g>'
+                + '<g class="sm-ar" style="transform-origin:86px 89px"><path d="M85 89 L106 73 M96 79.5 L100 69" stroke="#7c4a1e" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="109" cy="71" r="5.5" fill="#dc2626"/><circle cx="105.5" cy="66.5" r="2.3" fill="#dc2626"/></g>'
+                + '<ellipse cx="60" cy="93" rx="30" ry="26" fill="url(#xmb-s)"/><ellipse cx="48" cy="81" rx="9" ry="5.5" fill="#ffffff" opacity="0.75"/><circle cx="60" cy="89" r="2.6" fill="#334155"/><circle cx="60" cy="100" r="2.6" fill="#334155"/>'
+                + '<path d="M36 70 Q60 80 84 70 L84.5 77.5 Q60 87 35.5 77.5 Z" fill="#16a34a"/><path d="M66 79 L71 101 L79 99 L74 77 Z" fill="#15803d"/><path d="M68.6 88 L76.4 86.4 M69.8 93.5 L77.6 91.8" stroke="#86efac" stroke-width="2"/></g>'
                 + '<g class="sm-bird" style="opacity:0;transform-origin:12px 66px"><g transform="translate(12 67) scale(1.45) translate(-12 -67)"><path d="M5 60 L-1 57 L1 63 Z" fill="#0284c7"/><ellipse cx="12" cy="60" rx="7" ry="5.6" fill="#38bdf8"/><ellipse cx="13.5" cy="62" rx="4" ry="3" fill="#fef3c7"/><circle cx="16" cy="55.5" r="4.2" fill="#38bdf8"/><circle cx="17.3" cy="54.8" r="1.1" fill="#0f172a"/><path d="M20 55.5 L23.5 56.5 L20 57.5 Z" fill="#f59e0b"/><g class="sm-wing" style="transform-origin:11px 59px"><path d="M11 59 Q6 52 3 58 Q7 62 11 59 Z" fill="#0ea5e9"/></g><path d="M11 65.5 L11 67.5 M14 65.5 L14 67.5" stroke="#f59e0b" stroke-width="1"/></g></g>'
                 + '</g></svg>';
             const xmBud = { busy: false, next: 0, blinkT: 0, blinkN: 0 };
@@ -13770,7 +13772,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     if (r.width && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) { xmBuddyTap(); return; }
                 }
                 const s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--xm-drift')) || 0.3;
-                if (e.clientY < window.innerHeight - Math.max(48, 70 * s * 0.9)) return;   // onderste strook (minstens 48px: met een vinger goed te raken)
+                if (e.clientY < window.innerHeight - Math.max(48, 210 * s * 0.9)) return;   // op de profielkeuze is de heuvel 210px hoog   // onderste strook (minstens 48px: met een vinger goed te raken)
                 const now = performance.now();
                 xmTaps.n = now - xmTaps.at < 1200 ? xmTaps.n + 1 : 1;
                 xmTaps.at = now;
@@ -20188,7 +20190,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '88.3';
+            const APP_VERSION = '88.4';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
