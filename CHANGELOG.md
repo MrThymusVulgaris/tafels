@@ -2,6 +2,19 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-14
+
+- **v85**
+  - Performance on mid-range phones: infinite animations that changed box-shadow, background-position, text-shadow or drop-shadow filters made the browser restyle and repaint on the main thread every frame. They are replaced by versions that only animate transform and opacity on the compositor.
+  - Glows (the NEW badge, new and rare cards in the collection, on the pack opening screen and in the card view) are fixed shadows, or a separate glow layer whose opacity pulses.
+  - The moving shine on the title on the profile screen and on the points shop and night market titles is a white copy of the text under a moving soft mask, with the copy moving the other way so the letters stay in place.
+  - The gold name on legendary cards no longer flows; the shine across the card still moves.
+  - The twinkling star background is a static star pattern in the page background plus a few small twinkling stars, instead of a full-screen layer that changed every frame.
+  - The rotating rays behind the pack opening screen are drawn once on a canvas that rotates, instead of a very large conic gradient layer.
+  - The particle canvas is hidden while it is empty, so the compositor can skip it.
+  - The start button pulse only scales the button, on its own layer, so it no longer clashes with the animated colour filters of bought button colours.
+  - Infinite animations that still need a repaint (some name styles, auras and halos) are stepped at a reduced frame rate by a small driver that pauses them and advances their time.
+
 ## 2026-12-13
 
 - **v84**
