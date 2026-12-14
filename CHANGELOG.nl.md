@@ -1,0 +1,319 @@
+# Wijzigingen
+
+Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van technische wijzigingen. De versie (`v1.N`) staat in de app, onderaan het profielscherm en in de instellingen. Dit is de Nederlandse vertaling van `CHANGELOG.md`.
+
+## 2026-12-14
+
+- **v86**
+  - Boosterkaarten die voor een ronde zijn gekozen, gaan bij de start van de ronde uit de verzameling in plaats van aan het eind, zodat je ze bij stoppen niet meer voor de volgende ronde houdt.
+  - Stoppen met een ronde nadat het zegel van de avondmarkt is gebroken, past de eindstraf van het zegel toe op de XP die de ronde tot dan toe opleverde, net als bij uitspelen.
+  - De sluitknop van een gewone ronde vraagt om een tweede tik voordat de ronde stopt, net als in de bonusronde. De Android-terugknop werkt hetzelfde en toont een korte hint. Een lopende antwoordvertraging opent na het stoppen niet meer alsnog de volgende som of het rondeoverzicht.
+  - De rondeklok pauzeert zolang de app niet in beeld is (een telefoontje, het scherm dat uitgaat), zodat de tijdbonus en de tijd per som alleen tijd in de app meetellen.
+  - De service worker vraagt bij het verversen van de cache op de achtergrond de server om de nieuwste versie, buiten de HTTP-cache van de browser om, en blijft actief tot de nieuwe bestanden zijn opgeslagen. Een update verschijnt nu bij de volgende start in plaats van mogelijk een start later. Offline een onbekende pagina openen valt terug op de app.
+  - Een profiel verwijderen wist elke opslagsleutel met het voorvoegsel van dat profiel, ook sleutels die in latere versies bijkomen.
+  - De app vraagt de browser om vaste opslag zodra een profiel is gekozen, zodat de voortgang niet wordt gewist als het toestel bijna vol is.
+  - Een back-up kan alle profielen in één bestand bevatten (een nieuwe versie van het bestandsformaat naast die voor één profiel). Met meer dan één profiel biedt de back-upkaart een keuze tussen het huidige profiel en alle profielen. Terugzetten behandelt elk profiel uit zo'n bestand als een back-up van één profiel: zelfde id of zelfde naam wordt vervangen, de rest komt erbij.
+  - Het welkomstscherm heeft een knop om meteen een back-up terug te zetten, voor een nieuwe telefoon of een opnieuw geïnstalleerde app.
+  - Een kort venster "Nieuw in de app" in de taal van de app, één keer per profiel na een update, met alleen de punten die voor die speler gelden. Nieuwe profielen slaan het over. Het icoon popt één keer in en herhaalt niet.
+  - Stijlregels en animaties die geen scherm meer gebruikt, zijn verwijderd.
+  - Het webapp-manifest bevat de app-naam, korte naam en beschrijving ook in het Engels en Duits. Browsers die manifest-lokalisatie ondersteunen, tonen die voor die talen; andere houden de Nederlandse naam.
+  - Een kleine seizoensverrassing op het startscherm rond de jaarwisseling, in alle drie de talen. Ze gebruikt de bestaande deeltjeseffecten en geluiden en stopt zodra je het startscherm verlaat.
+  - Een kleine verrassing in de sneeuw van het winterthema op het welkomstscherm. Ze verschijnt alleen na een bewuste handeling en blijft tot de app sluit.
+  - Engelse en Duitse teksten nagelezen, met duidelijkere formuleringen op een aantal plekken. De uitleg van boosterkaarten zegt nu in alle drie de talen dat ingezette kaarten op zijn zodra de ronde begint.
+  - De changelog bestaat nu ook in het Nederlands en Duits. De app toont het bestand in de gekozen taal en valt terug op het Engelse als dat niet te laden is.
+- **v85**
+  - Prestaties op middenklasse-telefoons: eindeloze animaties die box-shadow, background-position, text-shadow of drop-shadow-filters veranderden, lieten de browser elk beeld opnieuw stijlen berekenen en tekenen op de hoofdthread. Ze zijn vervangen door versies die alleen transform en opacity animeren op de compositor.
+  - Gloed (het NIEUW-label, nieuwe en zeldzame kaarten in de verzameling, op het scherm waar je een pakje opent en in de kaartweergave) is een vaste schaduw, of een aparte gloedlaag waarvan de opacity pulseert.
+  - De bewegende glans over de titel op het profielscherm en over de titels van de puntenwinkel en de avondmarkt is een witte kopie van de tekst onder een bewegend zacht masker; de kopie beweegt de andere kant op, zodat de letters op hun plek blijven.
+  - De gouden naam op legendarische kaarten stroomt niet meer; de glans over de kaart beweegt nog wel.
+  - De twinkelende sterrenachtergrond is een vast sterrenpatroon in de pagina-achtergrond plus een paar kleine twinkelende sterren, in plaats van een schermvullende laag die elk beeld veranderde.
+  - De draaiende stralen achter het scherm waar je een pakje opent, worden één keer getekend op een canvas dat draait, in plaats van een zeer grote laag met een conic gradient.
+  - Het deeltjescanvas is verborgen zolang het leeg is, zodat de compositor het kan overslaan.
+  - De puls van de startknop schaalt alleen de knop, op een eigen laag, zodat die niet meer botst met de geanimeerde kleurfilters van gekochte knopkleuren.
+  - Eindeloze animaties die nog wel opnieuw getekend moeten worden (sommige naamstijlen, aura's en halo's), worden met een lagere beeldsnelheid in stapjes afgespeeld door een kleine driver die ze pauzeert en hun tijd vooruitzet.
+
+## 2026-12-13
+
+- **v84**
+  - Een pakje dat al is samengesteld maar nog niet helemaal is uitgepakt, wordt bewaard als openstaand pakje met dezelfde kaarten. Het gaat dus niet meer verloren als je het uitpakscherm verlaat met het terug-gebaar of de terugknop, of de app halverwege sluit. De kaarten komen in de verzameling zodra het uitpakken klaar is of wordt overgeslagen.
+  - Het scherm waar je een pakje opent heeft een terugknop in de bovenhoek, net als het profielscherm.
+  - Het overzicht heeft dezelfde terugknop in de kop in plaats van de grote sluitknop onderaan, wat meer ruimte laat voor het rooster.
+  - De eerste keer dat de menumuziek start, begint die met een zachte intro zonder kick en snare: het volume zwelt aan, een laagdoorlaatfilter gaat open, de elektrische piano speelt gebroken akkoorden en een wandelende bas leidt naar de eerste maat van de loop. Telefoons die pas geluid toestaan na de eerste tik, starten de intro bij die tik.
+  - De terugknop op het uitpakscherm houdt zijn plek in de bovenhoek als het kerstthema aan staat, met een specifiekere selector dan de regel voor de sneeuwlaagjes van het thema.
+- **v83**
+  - Nieuw kerstthema met een eigen schakelaar in de instellingen. Het gaat rond de feestdagen vanzelf aan; de schakelaar gaat daar voor het lopende seizoen boven en wordt opgeslagen bij de beeldinstellingen van het toestel, buiten de profielen en de back-up.
+  - De indigo interfacekleuren zijn nu CSS custom properties met hun oorspronkelijke waarde als naam, zodat het gewone uiterlijk precies gelijk blijft. Het thema vervangt ze door diepgroen met dezelfde waargenomen helderheid. Kleuren van zeldzaamheid, cosmetica, avondmarkt, prestige en reeksen blijven ongemoeid.
+  - Versieringen zijn aparte lagen die alleen transform en opacity animeren: een lichtsnoer dat meeloopt op de maat van de muziek die speelt, vallende sneeuw in een paar gegroepeerde lagen, en sneeuwlaagjes op kaarten en knoppen plus een sneeuwduin die langzaam aangroeien zolang de app open is. Tijdens een ronde blijft de sneeuw achter de knoppen en blijven de labels op de bovenrand van de somkaart boven het sneeuwlaagje; de bonusronde heeft geen vallende sneeuw, en de rustige modus en minder beweging tonen een stilstaande versie.
+  - Het logo draagt een kerstmuts (ook op het opstartscherm), de XP-balken worden rood, gekozen tafels wisselen rood en groen af, de puntenwinkel wordt een kerstmarkt met een gestreepte luifel, en aan een paar knoppen en kaarten hangen zuurstokken.
+  - De muziekengine voegt kerstbellen toe die de maat en de akkoorden van elk nummer volgen: sleebellen, gesynthetiseerd als een riem met kleine belletjes die geschud wordt door rammelende balletjes (één keer berekend als het toestel niets te doen heeft, daarna alleen afgespeeld), een klokkenspel met de klank van een aangeslagen metalen staaf, een buisklok aan het begin van elke loop, en om de loop het begin van Jingle Bells op de akkoordtonen van het nummer. Het thema aanzetten speelt de frase "jingle all the way".
+- **v82**
+  - Het geluidseffect van de eindbaas is nu een oorlogstrompatroon zonder vaste toonhoogte, zodat het in elke toonsoort van de muziek past: diepe trommelslagen met een velklap en een laag gerommel, plus korte randtikken, gemaakt met nieuwe hulpfuncties voor trommels.
+  - De slagen van de oorlogstrom zijn opnieuw afgesteld na vergelijking met referentieopnamen: de meeste energie zit nu in het bereik dat een telefoonspeaker kan weergeven, met een sterkere velklap en meer body, een snelle toonhoogtedaling bij de inslag en een tweede trom een paar milliseconden later; het ritme volgt een zwaarder patroon.
+  - Het eindbaaspatroon is voller, opgebouwd als een taiko-ensemble: een kleine hoge trom houdt een groeiend basisritme in zestienden aan, terwijl de grote trom volle slagen, snelle dubbelslagen en randtikken speelt naar een verdubbelde slotslag. De grote trom is lager gestemd met een langere naklank en een zachtere velklap, en het hele patroon speelt in een lager tempo.
+  - Het geluidseffect voor een pittige som is nu een castagnettenroffel met twee accenten vóór de korte gitaaraanslag, opgebouwd uit heel korte houten tikken in plaats van het aanhoudende shakergeruis.
+  - De pittige somkaart valt meer op: een warmer verloop, een rode rand met een vaste gloed en twee pepers als watermerk. Bij het verschijnen poppen de pepers in en schudt het label één keer, met eenmalige transform-animaties; rustige modus en minder beweging tonen de stilstaande kaart.
+- **v81**
+  - Balans: de tabel met de tijdbonus per ronde heeft lagere vermenigvuldigers, vooral in de snelste treden, zodat de stappen tussen de treden kleiner zijn. Snellere rondes leveren nog steeds meer op. De tijdbonuskaarten bouwen voort op de nieuwe waarden, en dezelfde treden worden gemarkeerd in het rondeoverzicht.
+- **v79**
+  - Het label op de somkaart voor een pittige som toont één kort woord in plaats van twee.
+  - Het geluidseffect van de eindbaas is voller en harder: een dubbele trommelslag, een stijgend gegrom, een lage koperstoot en de twee bellen, met een diepere dip in de muziek.
+  - Nieuw geluidseffect als een pittige som verschijnt: een snel shakerritme gevolgd door een korte, Spaans klinkende gitaaraanslag, gemaakt van gefilterde ruis en getokkelde oscillatoren.
+  - De Duitse benaming van pittige sommen volgt het pepperthema in het label, de details van een vakje, het rondeoverzicht en de itemtekst. Engelse en Duitse kaartteksten noemen nu pittige sommen en eindbazen, net als de Nederlandse kaarten.
+- **v78**
+  - De glans op speciale winkelkaarten en aanbiedingen op de avondmarkt beweegt met een transform op de compositor in plaats van een geanimeerde background-position. Hij maakt nu één schone veeg per cyclus in plaats van halverwege de kaart te stoppen.
+  - Het flikkeren rond de iconen van avonditems is een vaste gloed op een eigen laag die alleen opacity animeert, in plaats van een geanimeerde box-shadow.
+  - Rustige modus stopt nu ook de glans op het kleine pakje en de pulserende gloed op de openknop in het boosterscherm.
+  - De instelling 'minder beweging' van de telefoon zet nu elke stilstaande versie van de rustige modus aan, zodat de boosterknop op het tafelscherm daar niet meer wiebelt.
+  - XP in de kop van het tafelscherm, in de bovenbalk van de ronde en in de zwevende XP-getallen gebruikt hetzelfde scheidingsteken voor duizendtallen als de rest van de app.
+  - De titel van de avondmarkt gebruikt op smalle schermen een iets kleiner lettertype, zodat de laatste letter naast een groot saldo niet meer wegvalt.
+  - Formulering: de Nederlandse kop van de verzameling op de avondmarkt komt overeen met het tabblad, een Nederlandse itembeschrijving gebruikt de term pittige som, en een paar Duitse en Engelse teksten kregen correcties in grammatica en consistentie.
+  - Nederlandse kaart- en itemteksten die voor zowel pittige sommen als eindbazen gelden, noemen nu beide, in plaats van een algemene term voor moeilijke sommen.
+  - De draaiende rand van de hoogste winkeltrede is een aparte laag die draait met een transform op de compositor, in plaats van een conic gradient die door een geanimeerde, geregistreerde custom property wordt aangedreven.
+  - De pulserende gloed rond speciale kaarten in de pakjesverzameling gebruikt een filter drop-shadow in plaats van een geanimeerde box-shadow, en de glans op die kaarten beweegt met een transform op de compositor in plaats van een geanimeerde background-position.
+- **v77**
+  - De zin over pittige sommen en eindbazen in de details van een heatmapvakje gebruikt de gewone detailtekststijl in plaats van vetgedrukte gekleurde tekst.
+  - De knop om statistieken te wissen toont de vasthoudinstructie zolang hij wordt vastgehouden, en anders zijn gewone label.
+  - Engelse formulering: tricky sums heten nu spicy sums.
+- **v76**
+  - De knop in de heatmap die de statistieken wist, moet nu worden vastgehouden voordat de bevestiging verschijnt, net als de prestigeknop. Tijdens het vasthouden groeit een rode vulling met transform, met per seconde een zacht tikje en een trilling; te vroeg loslaten zet hem terug en toont kort een hint op de knop. Een snelle of onbedoelde tik opent de bevestiging niet meer; die blijft daarna wel nodig.
+  - De details van een heatmapvakje leggen pittige sommen en eindbazen uit in een korte, vriendelijke zin op de derde regel, die meestal leeg was, in plaats van een label in de titelregel.
+- **v75**
+  - Overal één levelpil: de bovenbalk van de ronde, de spelerkaarten bij de profielkeuze en het rondeoverzicht gebruiken nu dezelfde pil als het tafelscherm, inclusief de prestigeversiering.
+  - In de bovenbalk van de ronde worden de versieringen kleiner getekend, zodat ze in de hoogte van de balk passen.
+- **v74**
+  - Pittige sommen en eindbazen zijn nu te herkennen terwijl de som in beeld is: de somkaart krijgt een passend uiterlijk (een warme kaart voor pittige sommen, een donkere drakenkaart voor eindbazen) met een label op de bovenrand dat de XP-vermenigvuldiger toont. Het label gebruikt dezelfde indeling als de XP die het antwoord oplevert. De themakaart gaat voor de reekskleuren; rustige modus toont het label zonder inpop-animatie.
+  - Een kort, laag geluidseffect klinkt als een eindbaas verschijnt: een trommelslag, een gegrom en twee bellen die een halve toon van elkaar liggen, op niveau gebracht met de andere effecten.
+  - De heatmap markeert eindbazen met een gouden ring en een klein icoon in de hoek van het vakje; pittige sommen en eindbazen worden met hun vermenigvuldiger genoemd in de details van het vakje.
+  - Een back-up exporteren bevat nu alleen het huidige profiel: zijn eigen opslagsleutels plus zijn regel uit de profielenlijst, in een nieuwe versie van het bestandsformaat. Zo'n bestand terugzetten vervangt alleen het overeenkomende profiel op het toestel (zelfde id, anders zelfde naam) of voegt het toe als nieuw profiel; andere profielen en toestelinstellingen blijven ongemoeid. Oudere back-ups met alle profielen kunnen nog steeds zoals vroeger worden teruggezet.
+  - De uitlegtekst op de back-upkaart is verwijderd; de bevestiging bij het terugzetten legt uit wat er gaat gebeuren.
+- **v73**
+  - Een lopende bonusronde wordt tijdens het spelen in de lokale opslag bewaard (bij elk antwoord, elke seconde, bij pauze en als de pagina verborgen wordt). Na een crash of een gesloten app biedt het startscherm aan om hem te hervatten met dezelfde score en resterende tijd, gepauzeerd tot de speler verdergaat; de bonusmuziek start dan op het bijpassende punt.
+  - De draaiende stralen achter de bonusronde worden per fase één keer getekend op een klein canvas dat de compositor alleen opschaalt, in plaats van drie conic-gradient-lagen op volle resolutie. Dat scheelt grafisch geheugen in de bonusronde, wat kan helpen als de telefoon midden in een ronde van verversingssnelheid wisselt. De stralen worden opnieuw getekend als de canvascontext wordt hersteld.
+  - Het pauzevenster van de bonusronde verschijnt weer: de pauzeregel bevroor zijn opkomstanimatie op het eerste, onzichtbare beeld, waardoor terugkeren naar de app midden in een ronde alleen een verduisterd scherm toonde.
+- **v72**
+  - Prestigebadges: het kleine sterretje op de eerste twee niveaus is weg, het lint staat gecentreerd onder de badge, en de twinkelende sterren op het hoogste niveau zijn verwijderd.
+  - Elke prestigerand krijgt een zachte lichtstreep die over de ring glijdt: een laag ter grootte van de rand, gemaskeerd tot alleen de ring, verplaatst met transform.
+  - De regenboogrand op het hoogste niveau draait nu: een draaiende conic gradient onder hetzelfde masker. Rustige modus en minder beweging tonen hem stilstaand.
+  - Balans: inhoud van pakjes voor spelers die prestige hebben bereikt.
+- **v71**
+  - Langere opbouw op het kampioensscherm: een laag gerommel met een hartslag in het donker, tegels die steeds sneller en harder na elkaar oplichten terwijl een teller volloopt, een oplaadfase met een riser, trillende tegels en groeiende schokken, en dan een korte inademing waarbij alles naar binnen wordt getrokken vóór de inslag.
+  - Nieuwe geluidseffecten voor het gerommel, de riser, de inademing en de inslag, gemaakt van aanzwellende oscillatoren en herhalende gefilterde ruis; de muziek zakt weg tijdens de opbouw en komt terug bij de inslag. De animatie overslaan stopt de ingeplande geluiden en zet de muziek terug.
+  - De oplaadgloed op de tegels animeert nu opacity op een pseudo-element in plaats van box-shadow; de teller en de gloed gebruiken alleen transform en opacity.
+  - De kleine kop en de hinttekst zijn van het kampioensscherm verwijderd.
+
+## 2026-12-12
+
+- **v70**
+  - Nieuw soort eindstraf voor avonditems: de eerste fout markeert de ronde, en aan het eind van de ronde gaat er een deel van het totaal van die ronde af (na de tijdbonus). Alleen XP uit de ronde zelf kan verloren gaan; het level en de XP van vóór de ronde worden nooit aangeraakt, dus een level dat in de ronde is gehaald, kan worden teruggedraaid.
+  - Items die vaste of oplopende straffen per fout gebruikten, of een vast bedrag na elke ronde, gebruiken nu deze eindstraf. De waarden van items zijn over het geheel milder.
+  - Een zegelbadge met de naam van het actieve item op de somkaart (gespiegeld aan de reeksbadge) herinnert de speler eraan dat de ronde XP kan kosten, zonder bedragen te tonen. Bij de eerste fout barst hij met een schok, een getekende SVG-barst en een eigen geluidseffect, en daarna blijft hij rood; de uitkomst verschijnt pas op het rondeoverzicht. Zijn gloed animeert alleen opacity op een pseudo-element; minder beweging toont de stilstaande toestanden.
+  - De rij met de nachtstraf staat nu onderaan het rondeoverzicht, onder de tijdbonus.
+- **v69**
+  - Grotere heatmapvakjes: de kopregel en de kolom met tafelnummers gebruiken een smal vast spoor in plaats van een volledig rasterspoor, de geneste paneelranden en dubbele opvulling in het overzicht zijn weg, en de getallen in de vakjes gebruiken een groter lettertype.
+  - De hint "nog zoveel keer goed nodig" staat nu op de titelregel van het detailvak, dat daardoor drie regels reserveert in plaats van vier.
+  - Tafelsterren op de tegels van het startscherm zijn twee keer zo groot, iets kleiner op lage of smalle schermen.
+- **v68**
+  - De changelog is geschreven als een lijst met wijzigingen per versie en wordt in de app getoond als geneste lijsten.
+  - De regel "Wat is er nieuw" in de instellingen is nu een rij over de volle breedte, uitgelijnd met de andere rijen van de instellingen.
+  - Back-upknoppen hebben kortere labels en blijven op één rij, met minder tussenruimte op smalle schermen.
+  - De avondmarkt is opgesplitst in twee tabbladen: de ongewijzigde markt en een verzameling itemkaarten die je aanzet door te tikken, zoals bij het kiezen van kaarten voor een ronde; een ander item kiezen wisselt ze om.
+  - Een infoknop op elke kaart opent een vergrote weergave met een gesynthetiseerde windvlaag, terwijl het laagdoorlaatfilter van de muziek even sluit en golft.
+  - Het profiel toont de avondmarktknop en het actieve item (afbeelding en naam) op één tegel; de schakelaars en de teller van actieve items zijn weg.
+  - De vergrote weergave op de avondmarkt houdt zijn geluid aan zolang hij open is: herhalende windlagen met langzame filter- en volumemodulatie, en een LFO op het laagdoorlaatfilter van de muziek; sluiten laat beide uitfaden en opent het filter weer.
+  - Startscherm: sterren en dagreeks staan onder de titel van de tafelkiezer, de sterrenuitleg werd een derde pil naast Alles en Niets, en de melding "kies minimaal één tafel" houdt zijn ruimte als hij verborgen is (`visibility` in plaats van `display`), zodat de knoppen niet meer verspringen.
+  - Het detailvak van de heatmap reserveert ruimte voor vier regels, zodat het overzicht niet meer verspringt als de regel "nog zoveel keer goed nodig" verschijnt.
+- **v67**
+  - Soepeler op tragere telefoons, met ongewijzigd beeld.
+  - Het effectencanvas stopt zijn animation-frame-lus als er niets te tekenen is en wordt wakker als een effect start.
+  - De glans op voortgangs- en XP-balken beweegt als transform op de compositor in plaats van een geanimeerde background-position.
+  - De puls van de startknop volgt de maat van de muziek in plaats van elk beeld te worden gecontroleerd.
+  - Winkeltitels slaan hertekenen over zolang hun glans buiten de tekst valt.
+  - Muzieknoten worden verder vooruit ingepland op een tragere timer, zodat korte haperingen van de hoofdthread geen gaten meer geven; noten die voorbij het oude venster in de wachtrij staan, worden geannuleerd als de muziek stopt.
+- **v66**
+  - Een kleine helpknop naast de tafelkiezer opent een vertaald venster dat uitlegt hoe je tafelsterren verdient.
+  - Verdiende tafelsterren worden nu per bereik in een eigen opgeslagen record bijgehouden, zodat een som die terugzakt alleen zijn heatmapkleur verandert en nooit een ster weghaalt. Statistieken wissen of opnieuw beginnen zet ze nog steeds terug.
+  - De instellingen krijgen een knop die deze changelog in de app toont.
+  - Het changelogbestand wordt vooraf in de cache gezet door de service worker en vanuit Markdown weergegeven zonder de datumkoppen, zodat het ook offline werkt.
+- **v65**
+  - Een antwoordgeschiedenis per som (een kort schuivend venster in het heatmapitem) bepaalt nu de regel voor "gekend", de heatmapkleuren en de slimme ronde, zodat oude fouten niet meer meetellen zodra een som weer goed gaat.
+  - Bestaande items krijgen een geschiedenis die uit hun totalen is geschat.
+  - Gewone rondes kiezen sommen uit de gekozen tafels met extra gewicht voor recente fouten en onbekende sommen, spreiden herhalingen en laten een fout beantwoorde som een paar vragen later terugkomen.
+- **v64**
+  - Back-up in de instellingen: alle profielen en hun opgeslagen voortgang worden geserialiseerd naar een JSON-bestand (downloaden, of via de Web Share API waar beschikbaar) en na controle teruggezet vanuit een bestandskiezer, zodat de voortgang mee kan naar een andere telefoon of naar de app uit de Store.
+- **v63**
+  - Bonusronde: stralen-, gloed- en kaartrandlagen erven niet meer de geanimeerde tintovergang, de grootte van de stralen wordt weer met `hypot()` berekend, en de wisseling van achtergrondkleur gaat in stappen, zodat de compositor tijdens faseovergangen niet meer elk beeld schermvullende lagen opnieuw tekent.
+- **v62**
+  - Effectencanvas: het wissen gebeurt nu in apparaatpixels met de transform teruggezet, en de schaal wordt elk beeld opnieuw toegepast, ook nadat het canvas opnieuw is opgebouwd, zodat vallende munten geen sporen meer achterlaten.
+- **v61**
+  - Prestigemodus: een prestigerecord per profiel (aantal, opgespaarde XP, beste run), gearchiveerde heatmaps en een terugzetpunt van één stap.
+  - De portemonnee wordt berekend uit level-XP plus opgespaarde XP min uitgaven, en prestige voegt levelranden en exclusieve kaders toe.
+  - Nieuwe kampioenskaart, opgebouwd uit profielgegevens, om te delen.
+- **v60**
+  - Winkelkaders en gloed: de gloed staat op een eigen laag die alleen opacity animeert (geen geanimeerde `box-shadow` meer), schaalt mee met de grootte van de avatar en blijft in rustige modus stil op volle sterkte.
+
+## 2026-12-11
+
+- **v59**
+  - Nieuwe regel voor "gekend" bij sommen (gedeeld door de heatmap en de tafelsterren), met een lijst per profiel zodat sommen die onder de oude regel gekend waren, blijven meetellen.
+  - De details in de heatmap tonen hoeveel goede antwoorden er nog nodig zijn.
+- **v58**
+  - Sterrenplafond per tafel, opgeslagen per profiel: na elke ronde kan alleen de tafel die van de geoefende tafels het verst achterloopt, één ster krijgen.
+  - Bestaande profielen worden ingesteld vanuit hun huidige sterren.
+- **v57**
+  - Prestaties op oudere telefoons: effecten van de bonusronde en het openen van pakjes opnieuw getekend met minder lagen en compositorvriendelijke animaties (`transform`/`opacity`), zelfde beeld.
+- **v56**
+  - Tegel met audio-instellingen compacter gemaakt.
+  - De profielfoto opent in een weergave op volle grootte.
+  - De titel is opgesplitst in losse elementen per letter, elk met een eigen verloop, zodat letters noten kunnen spelen en kleine animaties kunnen doen.
+- **v55**
+  - Tikken op het logo in de kop speelt korte logo-animaties via de Web Animations API op een aparte laag, elk met een geluidseffect waarvan het niveau is afgesteld door offline te renderen.
+- **v54**
+  - Rustige modus (`body.no-motion` en `prefers-reduced-motion`) krijgt stilstaande versies van elke bewegende cosmetica, met volle kleur en gloed.
+- **v53**
+  - Het kampioensfeest wordt per profiel als gezien opgeslagen, zodat het één keer speelt, gevolgd door een eenmalige tip over pakjes.
+  - Avonditems sluiten elkaar uit, en pakjes in het eindspel vragen meer XP.
+- **v52**
+  - Eenmalige hint voor de puntenwinkel, per profiel opgeslagen, en een XP-bonus voor rondes die helemaal op het cijfertoetsenbord zijn beantwoord.
+- **v51**
+  - Inline SVG-vlaggen op de taalkeuzes, en een taalkiezer op het welkomstscherm voordat er een profiel bestaat, vooraf ingesteld op de taal van het toestel.
+- **v50**
+  - Internationalisering: woordenboeken voor Nederlands, Engels en Duits met meervoudsvormen en getalnotatie per taal; de taal komt uit `navigator.languages` of de opgeslagen keuze.
+  - Profielen en voortgang zijn taalonafhankelijk.
+  - Privacypagina vertaald.
+- **v49**
+  - De animatie van de schatkistbonus is nu een cadeaudoos die wiebelt en opengaat, in plaats van een draaiende strook met symbolen.
+- **v48**
+  - App-iconen opnieuw gemaakt als vierkanten tot de rand (maskable), zodat launchers en stores geen witte hoeken tonen.
+- **v47**
+  - Privacytekst in de instellingen en een losse privacyverklaring voor de Store-vermelding.
+- **v46**
+  - Aan/uit-schakelaars voor audio verwijderd.
+  - De volumeschuifjes zijn de enige bediening, en nul betekent stil.
+  - Opgeslagen "uit"-standen worden omgezet naar volume nul.
+
+## 2026-12-10
+
+- **v45**
+  - Geanimeerde custom properties geregistreerd met `@property`, zodat conische randen soepel draaien en de tinten in de bonusronde vloeiend overlopen.
+  - Knopglans verplaatst van `left` naar `transform` (geen layout per beeld).
+  - Dubbele `@keyframes` verwijderd.
+  - Opmaak van score en XP in het overzicht gerepareerd.
+- **v44**
+  - Nederlandse teksten consistent gemaakt: één naam per bonus, itemnamen met alleen een hoofdletter aan het begin, spelfouten verbeterd.
+- **v43**
+  - Alle geluidsinstellingen samengevoegd in één audiotegel.
+  - Het menunummer speelt niet meer tijdens rondes, het opstartgeluid is erop afgestemd, één muzieknummer is verwijderd en opgeslagen keuzes voor verwijderde nummers vallen terug op de mix.
+- **v42**
+  - Opstartgeluid gesynthetiseerd dat de logo-animatie volgt en overgaat in de menumuziek.
+  - Aparte versterking voor de menumuziek met een eigen, bewaarde schuif.
+  - Reparatie: schuifjes krijgen na een herstart weer hun opgeslagen waarde.
+- **v41**
+  - Opstartscherm: logo-intro opgebouwd uit CSS- en canvaseffecten die het logo overdraagt aan zijn plek op het profielscherm.
+  - Tik om over te slaan, en een korte vervaging in rustige modus of bij minder beweging.
+- **v40**
+  - Instelling per profiel voor het tafelbereik (kort of volledig), waarbij alle voortgang bij wisselen behouden blijft, plus een register per profiel zodat sterbeloningen, bonusrondes en pakjes maar één keer worden uitgekeerd, ook na wisselen of statistieken wissen.
+  - Reparaties: sterren worden ververst na het wissen van statistieken.
+  - Een speler verwijderen wist ook de gegevens van de bonusronde.
+
+## 2026-12-09
+
+- **v39**
+  - Avondmarkt opnieuw vormgegeven (donker thema, lampionsnoer) met nieuwe items en een nieuw gesynthetiseerd muzieknummer.
+- **v38**
+  - Avondmarkt pas vanaf een hoger level.
+  - Schatkist terug op het overwinningsscherm.
+  - Bonusronde eindigt met de overwinningsmuziek.
+- **v37**
+  - Het optellen op het overwinningsscherm gebruikt een tragere lineaire tween.
+  - De vraag om boosterkaarten in te zetten is terug.
+  - Overzichtsknop toegevoegd.
+- **v36**
+  - Nieuwe volgorde op het overwinningsscherm met spanningsopbouw, hit-stop-pauzes en gelaagd geluid.
+- **v35**
+  - XP-balk over de volle breedte.
+  - De puls van de startknop loopt synchroon met het tempo van de menumuziek.
+- **v34**
+  - Bonusronde gebruikt het cijfertoetsenbord met een bevestigknop.
+  - Pil met het aantal pakjes.
+  - Grotere profielkop.
+- **v33**
+  - Bonusronde: een race tegen de klok die per tafel vrijkomt zodra die alle sterren heeft.
+- **v32**
+  - Puntenwinkel opnieuw opgebouwd met meer upgrades en lagere prijzen.
+  - Gloed van de startknop wordt niet meer afgeknipt door zijn container.
+
+## 2026-12-08
+
+- **v31**
+  - Animaties opnieuw gemaakt met veer-easing.
+  - Pakjesteller vereenvoudigd.
+  - Tafelgloed alleen op tafels met alle sterren.
+- **v30**
+  - Nederlandse tekstcorrecties en rijkere animaties voor boosterkaarten.
+- **v29**
+  - Profielpagina zonder de lijst met upgrades.
+  - Winkelknop tussen statistieken en instellingen geplaatst.
+- **v28**
+  - Profielpagina.
+  - Vlag "nieuw" per kaart voor kaarten die nog niet bekeken zijn.
+  - Versie zichtbaar in de instellingen.
+- **v27**
+  - Complimentenbanner uit de statistieken verwijderd.
+  - Boosterknop met een badge voor nieuwe kaarten.
+  - Overal consequent "pakje".
+- **v26**
+  - Pakjesbeloningen voor snelle rondes opnieuw geschaald.
+- **v25**
+  - Extra trede voor de snelheidsbonus en opnieuw geschaalde pakjes voor snelle rondes.
+  - Heatmap en rondeoverzicht in het nachtthema.
+  - De slimme ronde kiest alleen sommen die al eens gevraagd zijn.
+- **v24**
+  - Muzieknummers wisselen zonder overlap.
+  - Geluidseffecten worden niet meer getransponeerd naar de toonsoort van de muziek.
+  - Zachter tikgeluid voor navigatieknoppen.
+- **v23**
+  - Audioketen: master-limiter tegen oversturing en genormaliseerde effectniveaus.
+  - Tikgeluid op alle knoppen.
+  - Muziek afgestemd in toonsoort en tempo, met crossfades.
+- **v22**
+  - Versielabel verplaatst naar onderaan het profielscherm.
+- **v21**
+  - Versielabel en een controle van de offline cache (service worker) in de instellingen.
+- **v20**
+  - Glanslaag van kaarten weer boven de kaarttekst.
+- **v19**
+  - Leesbaarheid van boosterkaarten: tekstvlak achter de tekst, achtergrondpatroon dat vervaagt, tekstschaduw.
+- **v18**
+  - Nieuw symmetrisch logo als inline SVG voor de kop, het favicon en het app-icoon.
+  - Neutrale stijl voor vergrendelde kaarten.
+- **v17**
+  - Na alle sterren blijven er pakjes komen uit verdiende XP en snelle rondes.
+- **v16**
+  - Eenvoudigere uitleg bij het openen van het eerste pakje.
+- **v15**
+  - Kaartenverzameling als compact raster met een grote voorvertoning.
+  - Unieke kaartontwerpen, meer kaarten en combinatietypes.
+  - Hogere beloningen.
+  - De eerste kaart draait vanzelf om.
+  - Het cijfertoetsenbord is de standaardinvoer.
+
+## 2026-12-07
+
+- **v14**
+  - Het wegzakken van de muziek volgt de volume-instelling.
+  - Invoer via het cijfertoetsenbord zonder vertraging.
+  - Verborgen bonusscherm voor volledige beheersing.
+- **v13**
+  - Boosterpakjes die kaarten bundelen.
+- **v12**
+  - Beloningsformule opnieuw afgesteld (kleinere tijdbonus, grotere bonus voor moeilijkheid en snelheid).
+  - Overzichtelijker overwinningsscherm.
+- **v11**
+  - Boosterkaarten.
+- **v10**
+  - Instellingenmenu, menumuziek, rustige modus en een Start-knop.
+- **Vóór v10**
+  - Offline PWA in één bestand (service-workercache, `localStorage` per profiel) met rondes, XP, levels, reeksen, statistieken en heatmap.
+  - Cijfertoetsenbord en slimme ronde.
+  - Gesynthetiseerde muzieknummers.
+  - Puntenwinkel voor avatars, kaders, nameffecten en knopthema's.

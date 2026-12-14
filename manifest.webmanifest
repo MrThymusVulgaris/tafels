@@ -1,7 +1,19 @@
 {
   "name": "Tafels Oefenen",
+  "name_localized": {
+    "en": "Times Tables",
+    "de": "Einmaleins üben"
+  },
   "short_name": "Tafels",
+  "short_name_localized": {
+    "en": "Times Tables",
+    "de": "Einmaleins"
+  },
   "description": "Oefen de tafels van 1 t/m 12 (of t/m 10) met XP, reeksen, sterren en een schatkist.",
+  "description_localized": {
+    "en": "Practise the times tables from 1 to 12 (or up to 10) with XP, streaks, stars and a treasure chest.",
+    "de": "Übe das Einmaleins von 1 bis 12 (oder bis 10) mit XP, Serien, Sternen und einer Schatztruhe."
+  },
   "lang": "nl",
   "start_url": "./index.html",
   "scope": "./",

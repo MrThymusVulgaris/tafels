@@ -4,6 +4,23 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 ## 2026-12-14
 
+- **v86**
+  - Booster cards chosen for a round are taken from the collection when the round starts instead of when it ends, so stopping a round no longer keeps them for the next one.
+  - Stopping a round after the night market seal has cracked applies the seal's end-of-round penalty to the XP earned in that round so far, the same way finishing the round would.
+  - The close button of a regular round asks for a second tap before it stops the round, like the bonus round. The Android back button works the same way and shows a short hint. A pending answer delay no longer opens the next question or the summary after the round was stopped.
+  - The round clock pauses while the app is hidden (a call, the screen turning off), so the time bonus and the time per sum only count time spent in the app.
+  - The service worker revalidates with the server when it refreshes its cache in the background, bypassing the browser's HTTP cache, and keeps running until the new files are stored. An update now shows on the next launch instead of possibly one launch later. Opening an unknown page while offline falls back to the app.
+  - Deleting a profile removes every storage key with that profile's prefix, including keys added in later versions.
+  - The app asks the browser for persistent storage once a profile is chosen, so progress is not cleared when the device runs low on space.
+  - Backups can contain all profiles in one file (a new file format version next to the single-profile one). With more than one profile the backup card offers a choice between the current profile and all profiles. Restoring such a file handles each profile like a single-profile restore: same id or same name is replaced, the rest is added.
+  - The welcome screen has a button to restore a backup straight away, for a new phone or a reinstalled app.
+  - A short "New in the app" window in the app's language, shown once per profile after an update, with only the points that apply to that player. New profiles skip it. Its icon pops in once and does not loop.
+  - Style rules and animations that no screen uses any more are removed.
+  - The web app manifest also has the app name, short name and description in English and German. Browsers that support manifest localization show them for those languages; others keep the Dutch name.
+  - A small seasonal surprise on the start screen around the turn of the year, in all three languages. It uses the existing particle effects and sounds and stops as soon as the start screen is left.
+  - A small surprise hidden in the snow of the winter theme on the welcome screen. It only appears after a deliberate gesture and lasts until the app is closed.
+  - English and German texts proofread, with clearer wording in a number of places. The explanation of booster cards in all three languages now says that played cards are used up when the round starts.
+  - The changelog is also available in Dutch and German. The app shows the file for the chosen language and falls back to the English one if it cannot be loaded.
 - **v85**
   - Performance on mid-range phones: infinite animations that changed box-shadow, background-position, text-shadow or drop-shadow filters made the browser restyle and repaint on the main thread every frame. They are replaced by versions that only animate transform and opacity on the compositor.
   - Glows (the NEW badge, new and rare cards in the collection, on the pack opening screen and in the card view) are fixed shadows, or a separate glow layer whose opacity pulses.

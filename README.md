@@ -32,7 +32,7 @@ De app moet via **https** worden aangeboden, anders installeert Android hem niet
 ### Een update uitrollen
 
 1. Verhoog het nummer in `sw.js` (`const CACHE = 'tafels-vN';`) en zet `APP_VERSION` in `index.html` op hetzelfde nummer. Dat staat onderaan het profielscherm en in de instellingen, zodat je ziet welke versie een apparaat draait.
-2. Voeg een regel toe aan [`CHANGELOG.md`](CHANGELOG.md) en zet de bestanden online.
+2. Voeg een regel toe aan [`CHANGELOG.md`](CHANGELOG.md) en dezelfde regel, vertaald, aan [`CHANGELOG.nl.md`](CHANGELOG.nl.md) en [`CHANGELOG.de.md`](CHANGELOG.de.md). Zet daarna de bestanden online.
 3. Op een geïnstalleerd apparaat verschijnt de nieuwe versie nadat je de app **één keer helemaal sluit en weer opent**.
 
 ### Bestanden
@@ -42,12 +42,12 @@ De app moet via **https** worden aangeboden, anders installeert Android hem niet
 | `index.html` | de hele app (HTML, CSS en JavaScript), met bovenin de woordenboeken voor de drie talen |
 | `sw.js` | service worker: zorgt dat de app offline werkt |
 | `manifest.webmanifest`, `icons/` | naam, kleuren en iconen van de app |
-| `CHANGELOG.md` | versiegeschiedenis (Engels) |
+| `CHANGELOG.md`, `CHANGELOG.nl.md`, `CHANGELOG.de.md` | versiegeschiedenis in het Engels, Nederlands en Duits; de app toont die in de gekozen taal |
 | `privacy.html` | privacyverklaring in drie talen (voor de Play Store) |
 
 ### Opslag en privacy
 
-Alles staat lokaal in de browser (`localStorage`): profielen, statistieken, XP, gekochte spullen en boosterkaarten. Wis je de browsergegevens of verwijder je de app, dan is de voortgang weg. Maak daarom af en toe een back-up in de instellingen (💾 Back-up): dat bewaart het profiel dat nu speelt, met zijn voortgang, in een bestand dat je op een andere telefoon of in de Play Store-versie weer terugzet. De andere profielen op dat toestel blijven staan. De taalkeuze blijft van het toestel zelf. Statistieken wissen kan ook in de app, in het overzicht met de heatmap.
+Alles staat lokaal in de browser (`localStorage`): profielen, statistieken, XP, gekochte spullen en boosterkaarten. Wis je de browsergegevens of verwijder je de app, dan is de voortgang weg. Maak daarom af en toe een back-up in de instellingen (💾 Back-up): dat bewaart het profiel dat nu speelt, of alle profielen tegelijk, met hun voortgang in een bestand dat je op een andere telefoon of in de Play Store-versie weer terugzet (ook meteen vanaf het welkomstscherm). Andere profielen op dat toestel blijven staan. De taalkeuze blijft van het toestel zelf. Statistieken wissen kan ook in de app, in het overzicht met de heatmap.
 
 ---
 
@@ -79,7 +79,7 @@ The app must be served over **https**, otherwise Android will not install it.
 ### Rolling out an update
 
 1. Increase the number in `sw.js` (`const CACHE = 'tafels-vN';`) and set `APP_VERSION` in `index.html` to the same number. It is shown at the bottom of the profile screen and in the settings, so you can see which version a device is running.
-2. Add a line to [`CHANGELOG.md`](CHANGELOG.md) and put the files online.
+2. Add a line to [`CHANGELOG.md`](CHANGELOG.md) and the same line, translated, to [`CHANGELOG.nl.md`](CHANGELOG.nl.md) and [`CHANGELOG.de.md`](CHANGELOG.de.md). Then put the files online.
 3. On an installed device the new version appears after you **fully close and reopen the app once**.
 
 ### Files
@@ -89,9 +89,9 @@ The app must be served over **https**, otherwise Android will not install it.
 | `index.html` | the whole app (HTML, CSS and JavaScript), with the dictionaries for the three languages at the top |
 | `sw.js` | service worker: makes the app work offline |
 | `manifest.webmanifest`, `icons/` | the app's name, colours and icons |
-| `CHANGELOG.md` | version history (English) |
+| `CHANGELOG.md`, `CHANGELOG.nl.md`, `CHANGELOG.de.md` | version history in English, Dutch and German; the app shows the one for the chosen language |
 | `privacy.html` | privacy policy in three languages (for the Play Store) |
 
 ### Storage and privacy
 
-Everything is stored locally in the browser (`localStorage`): profiles, statistics, XP, purchased items and booster cards. If you clear the browser data or uninstall the app, that progress is gone. So make a backup in the settings now and then (💾 Backup): it saves the current profile and its progress to a file that you can restore on another phone or in the Play Store version. Other profiles on that device are left untouched. The language choice stays with the device itself. Statistics can also be cleared inside the app, in the overview with the heatmap.
+Everything is stored locally in the browser (`localStorage`): profiles, statistics, XP, purchased items and booster cards. If you clear the browser data or uninstall the app, that progress is gone. So make a backup in the settings now and then (💾 Backup): it saves the current profile, or all profiles at once, with their progress to a file that you can restore on another phone or in the Play Store version (also straight from the welcome screen). Other profiles on that device are left untouched. The language choice stays with the device itself. Statistics can also be cleared inside the app, in the overview with the heatmap.

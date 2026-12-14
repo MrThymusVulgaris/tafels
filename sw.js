@@ -1,11 +1,13 @@
 // Offline-first service worker: alles wordt bij de eerste keer gecachet,
 // daarna start de app direct en ververst op de achtergrond (stale-while-revalidate).
-const CACHE = 'tafels-v85.0';
+const CACHE = 'tafels-v86.5';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './CHANGELOG.md',
+  './CHANGELOG.nl.md',
+  './CHANGELOG.de.md',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/maskable-512.png'
@@ -26,16 +28,31 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  e.respondWith(
-    caches.open(CACHE).then(async (cache) => {
-      const cached = await cache.match(req, { ignoreSearch: true });
-      const network = fetch(req)
-        .then((res) => {
-          if (res && res.ok) cache.put(req, res.clone());
-          return res;
-        })
-        .catch(() => cached);
-      return cached || network || (req.mode === 'navigate' ? cache.match('./index.html') : undefined);
+  const cacheP = caches.open(CACHE);
+  // Achtergrondverversing altijd bij de server navragen (no-cache): anders kan de browsercache
+  // (GitHub Pages: 10 minuten) een oude versie teruggeven en is er na een update twee keer herstarten nodig.
+  const network = fetch(req, { cache: 'no-cache' })
+    .then(async (res) => {
+      if (res && res.ok) {
+        const copy = res.clone();
+        try { await (await cacheP).put(req, copy); } catch (err) { /* cache vol: gewoon doorgaan */ }
+      }
+      return res;
     })
-  );
+    .catch(() => undefined);
+  // De service worker blijft wakker tot de nieuwe versie in de cache staat
+  e.waitUntil(network);
+  e.respondWith((async () => {
+    const cache = await cacheP;
+    const cached = await cache.match(req, { ignoreSearch: true });
+    if (cached) return cached;
+    const res = await network;
+    if (res) return res;
+    // Offline en nog niet in de cache: een pagina valt terug op de app zelf
+    if (req.mode === 'navigate') {
+      const app = await cache.match('./index.html');
+      if (app) return app;
+    }
+    return Response.error();
+  })());
 });
