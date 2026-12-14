@@ -2753,6 +2753,14 @@
         .sh-hint { animation: shHint 0.9s ease-in-out 4; }
         @keyframes shHint { 0%, 100% { box-shadow: 0 0 0 0 rgba(253, 211, 77, 0); } 50% { box-shadow: 0 0 0 4px rgba(253, 211, 77, 0.9), 0 0 22px 6px rgba(253, 211, 77, 0.6); } }
         body.no-motion .sh-msg-ico, body.no-motion .sh-hint { animation: none !important; }
+        /* Nieuw!-venster na een update: één keer binnenpoppen, geen eindeloze animatie */
+        .wn-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; width: 100%; text-align: left; }
+        .wn-list li { font-size: 0.95rem; font-weight: 800; line-height: 1.35; color: #fff7e0; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(253, 211, 77, 0.25); border-radius: 12px; padding: 9px 11px; }
+        .wn-sheet .sh-msg-ico { animation: wnPop 0.6s cubic-bezier(.2, 1.6, .4, 1) both; }
+        @keyframes wnPop { from { transform: scale(0.3) rotate(-20deg); opacity: 0; } to { transform: none; opacity: 1; } }
+        body.no-motion .wn-sheet .sh-msg-ico { animation: none !important; }
+        @media (prefers-reduced-motion: reduce) { .wn-sheet .sh-msg-ico { animation: none !important; } }
+        .pf-restore { margin-top: 10px; }
         @media (prefers-reduced-motion: reduce) { .sh-msg-ico, .sh-hint { animation: none !important; } }
         .ev-msgsheet .bx-btn.go { color: #1e0b3a; background: linear-gradient(180deg, #fde68a, #f59e0b); border-color: #fef3c7; box-shadow: 0 4px 0 #b45309; }
 
@@ -3900,6 +3908,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .bn-top { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 8px; flex-shrink: 0; }
         .bn-quit { width: 40px; height: 40px; font-size: 1.5rem; font-weight: 900; }
         .bn-quit.armed { color: #fff; background: #be123c; border-color: #fb7185; border-bottom-color: #881337; font-size: 0.7rem; letter-spacing: 0; width: 56px; }
+        /* Gewone ronde: eerst één tik maakt de stopknop rood ("Stop?"), de tweede tik stopt echt */
+        #btn-quit.armed { color: #fff; background: #be123c; border-color: #fb7185; border-bottom-color: #881337; font-size: 0.7rem; letter-spacing: 0; width: 56px; }
         .bn-timer { justify-self: center; display: flex; align-items: baseline; gap: 5px; font-weight: 900; font-size: clamp(2.1rem, 9.4vw, 2.9rem); line-height: 1; font-variant-numeric: tabular-nums;
             text-shadow: 0 3px 0 rgba(0, 0, 0, 0.4), 0 0 calc(8px + 22px * var(--bi)) hsl(var(--bh) 100% 72% / 0.9); }
         .bn-timer small { font-size: 0.8rem; font-weight: 800; color: var(--k-e0e7ff); opacity: 0.8; text-shadow: none; }
@@ -4680,6 +4690,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "bk.no": "Nee",
         "bk.full": "Er is niet genoeg ruimte op dit toestel. Er is niets veranderd.",
         "bk.restored": "De back-up is teruggezet.",
+        "bk.all": "👥 Alle profielen",
+        "bk.askMany": "Back-up van {date} met {names} terugzetten? Profielen met dezelfde naam worden vervangen, de andere komen erbij. Dit kun je niet ongedaan maken.",
+        "bk.first": "📂 Voortgang terugzetten",
+        "toast.quiz": "Nog een keer terug om de ronde te stoppen",
+        "wn.title": "Nieuw in de app",
+        "wn.ok": "Top!",
         "chc.title": "je bent een tafelkampioen!",
         "chc.time": "van start tot kampioen",
         "chc.practice": "oefentijd",
@@ -5113,6 +5129,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "bk.no": "No",
         "bk.full": "There is not enough space on this device. Nothing was changed.",
         "bk.restored": "The backup has been restored.",
+        "bk.all": "👥 All profiles",
+        "bk.askMany": "Restore the backup from {date} with {names}? Profiles with the same name will be replaced, the others will be added. This can't be undone.",
+        "bk.first": "📂 Restore progress",
+        "toast.quiz": "Press back again to stop the round",
+        "wn.title": "New in the app",
+        "wn.ok": "Great!",
         "chc.title": "you are a times table champion!",
         "chc.time": "from start to champion",
         "chc.practice": "practice time",
@@ -5878,6 +5900,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "bk.no": "Nein",
         "bk.full": "Auf diesem Gerät ist nicht genug Platz. Es wurde nichts geändert.",
         "bk.restored": "Die Sicherung wurde zurückgeholt.",
+        "bk.all": "👥 Alle Profile",
+        "bk.askMany": "Sicherung vom {date} mit {names} zurückholen? Profile mit demselben Namen werden ersetzt, die anderen kommen dazu. Das kann man nicht rückgängig machen.",
+        "bk.first": "📂 Fortschritt zurückholen",
+        "toast.quiz": "Noch einmal Zurück, um die Runde zu beenden",
+        "wn.title": "Neu in der App",
+        "wn.ok": "Super!",
         "chc.title": "du bist ein Einmaleins-Meister!",
         "chc.time": "vom Start bis zum Meister",
         "chc.practice": "Übungszeit",
@@ -6854,6 +6882,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         <button type="button" id="pf-cancel" class="pf-btn pf-btn-ghost">Terug</button>
                         <button type="button" id="pf-save" class="pf-btn pf-btn-go">Maak profiel</button>
                     </div>
+                    <button type="button" id="pf-restore" class="pf-manage pf-restore hidden"></button>
                 </div>
 
                 <button type="button" id="pf-manage" class="pf-manage">✏️ Profielen beheren</button>
@@ -7002,6 +7031,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     </div>
                     <div id="st-backup" class="st-card">
                         <h3 class="st-h" id="bk-h"></h3>
+                        <div id="bk-scope" class="st-chips bk-scope hidden" role="radiogroup"></div>
                         <div class="st-chips bk-btns">
                             <button type="button" id="bk-save" class="st-chip"></button>
                             <button type="button" id="bk-share" class="st-chip hidden"></button>
@@ -7639,6 +7669,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             <p class="sh-msg-text">Je hebt al flink wat XP verdiend. Met die XP kun je in de puntenwinkel je profiel versieren. Tik bovenaan op je profielfoto om naar je profiel te gaan.</p>
             <button type="button" id="sh-msg-go" class="bx-btn go">Naar mijn profiel</button>
             <button type="button" id="sh-msg-later" class="bx-btn ghost">Later</button>
+        </div>
+    </div>
+
+    <!-- Nieuw!-venster: eenmalig per profiel na een update (teksten in WHATS_NEW, in de taal van de app) -->
+    <div id="wn-msg" class="bx-modal hidden" role="dialog" aria-modal="true">
+        <div class="bx-sheet bx-intro sh-msgsheet wn-sheet">
+            <div class="sh-msg-ico" aria-hidden="true">✨</div>
+            <h3 class="bx-h" id="wn-h"></h3>
+            <ul class="wn-list" id="wn-list"></ul>
+            <button type="button" id="wn-ok" class="bx-btn go"></button>
         </div>
     </div>
 
@@ -13652,6 +13692,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const musicKeyFor = (name) => (name === 'evening' ? 'evening' : name === 'market' ? 'market' : (['profiles', 'profile', 'settings', 'start', 'summary', 'boost'].includes(name) ? 'menu' : (name === 'champ' ? 'booster' : null)));
 
             let bkOnShow = () => {};   // back-upkaart bijwerken als de instellingen openen (gezet in het BACK-UP-blok)
+            let wnMaybeShow = () => false;   // Nieuw!-venster na een update (gezet in het blok NIEUW IN DE APP)
+            let wnClose = () => false;
             function showScreen(name) {
                 const prevScreen = currentScreen;
                 currentScreen = name;
@@ -13665,7 +13707,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (name === 'settings' && audio.ctx) audio.xmPrep();
                 document.body.classList.toggle('ev-night', name === 'evening');
                 sbSync(name);
-                if (name === 'start') { renderMastery(); bnRenderBanner(); setTimeout(() => { bnMaybeAnnounce(); evMaybeAnnounce(); shMaybeAnnounce(); }, 700); }
+                if (name === 'start') { renderMastery(); bnRenderBanner(); setTimeout(() => { if (wnMaybeShow()) return; bnMaybeAnnounce(); evMaybeAnnounce(); shMaybeAnnounce(); }, 700); }
                 if (prevScreen === 'evening' && name !== 'evening') evLeave();
                 if (name === 'profiles') renderProfiles();
                 if (name === 'profile') renderProfilePage();
@@ -13905,11 +13947,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 total -= evEndCut(total);
                 saveXP();
 
-                // Ingezette kaarten zijn nu op; nieuwe sterren geven nieuwe pakjes
+                // Ingezette kaarten zijn al bij de start van de ronde afgeboekt; nieuwe sterren geven nieuwe pakjes
                 const bxD = bxSync();
                 const usedCards = state.boost.cards.slice();
-                usedCards.forEach((id) => { if ((bxD.have[id] || 0) > 0) bxD.have[id] -= 1; });
-                bxSave(bxD);
                 let extraGain = 0;
                 let fastPack = false;
                 if (bxStarTotal(before) >= bxStarsMax()) {
@@ -14055,10 +14095,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             document.addEventListener('visibilitychange', () => {
                 if (document.hidden) {
                     audio.suspend();
+                    // Gewone ronde: de klok staat stil zolang de app niet in beeld is (telefoontje, scherm uit)
+                    if (currentScreen === 'quiz' && !state.quizHiddenAt) state.quizHiddenAt = performance.now();
                     // Bonusronde: de tijd en de muziek staan stil tot je weer 'Verder' tikt
                     if (bn.phase === 'play') bnPause();
                     else if (bn.phase === 'count') bnToIntro();
                 } else {
+                    if (state.quizHiddenAt) {
+                        const away = performance.now() - state.quizHiddenAt;
+                        state.quizHiddenAt = 0;
+                        if (currentScreen === 'quiz' && away > 0) { state.roundStartTime += away; state.questionStartTime += away; }
+                    }
                     if (bn.phase !== 'pause') audio.resumeIfNeeded();
                     if (currentScreen === 'quiz' || currentScreen === 'victory' || currentScreen === 'bonus' || currentScreen === 'bonusvictory') holdScreen(true);
                 }
@@ -14492,8 +14539,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 state.xpBefore = state.xp;
                 state.shownLevel = state.level;
                 state.tally = newTally();
-                state.boost = bxNewRound(boostIds || []);
-                state.boost.earnedBefore = bxSync().earned;
+                // Ingezette kaarten gaan meteen op, ook als de ronde gestopt wordt (anders kon je een kaart steeds opnieuw inzetten)
+                const bxD0 = bxSync();
+                const cardIds = [];
+                (boostIds || []).forEach((id) => { if (BX_BY_ID[id] && (bxD0.have[id] || 0) > 0 && !cardIds.includes(id)) { bxD0.have[id] -= 1; cardIds.push(id); } });
+                if (cardIds.length) bxSave(bxD0);
+                state.boost = bxNewRound(cardIds);
+                state.boost.earnedBefore = bxD0.earned;
+                state.quizHiddenAt = 0;
+                quizQuitDisarm();
                 bxRenderHud();
                 state.ev = evNewRound(evActiveIds());
                 evRenderHud();
@@ -14717,9 +14771,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             function advanceQuestion() {
+                // Gestopt in de korte pauze na een antwoord: geen volgende vraag en geen eindscherm meer
+                if (currentScreen !== 'quiz') return;
                 state.currentIndex += 1;
                 if (state.currentIndex >= TOTAL_QUESTIONS) {
-                    state.roundElapsedSec = (performance.now() - state.roundStartTime) / 1000;
+                    const now = performance.now();
+                    state.roundElapsedSec = (now - state.roundStartTime - (state.quizHiddenAt ? now - state.quizHiddenAt : 0)) / 1000;
                     fx.fireEmitterEl = null;
                     fx.sparkRainActive = false;
                     els.chestBanner.classList.remove('active', 'open');
@@ -16000,6 +16057,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 showScreen('start');
             }
 
+            // Korte melding onderaan het scherm (verdwijnt na 2 s)
+            function showToast(text) {
+                const toast = document.createElement('div');
+                toast.textContent = text;
+                toast.style.cssText = 'position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1e1b4b;color:#fff;padding:9px 16px;border-radius:999px;font-size:.8rem;font-weight:700;z-index:70;box-shadow:0 8px 20px rgba(0,0,0,.3);pointer-events:none;max-width:88vw;text-align:center;';
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 2000);
+            }
+
             // Android-terugknop: stap voor stap terug in de app, pas daarna sluiten
             let lastBackAt = 0;
             history.pushState({ tafels: 1 }, '');
@@ -16029,17 +16095,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 } else if (currentScreen === 'bonus') {
                     bnBack();
                     history.pushState({ tafels: 1 }, '');
+                } else if (currentScreen === 'quiz') {
+                    quizQuitPress(true);
+                    history.pushState({ tafels: 1 }, '');
                 } else if (!(currentScreen === 'start' || (currentScreen === 'profiles' && !state.profileId))) {
                     exitToStart();
                     history.pushState({ tafels: 1 }, '');
                 } else if (Date.now() - lastBackAt > 2000) {
                     lastBackAt = Date.now();
                     history.pushState({ tafels: 1 }, '');
-                    const toast = document.createElement('div');
-                    toast.textContent = _t('toast.back');
-                    toast.style.cssText = 'position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1e1b4b;color:#fff;padding:9px 16px;border-radius:999px;font-size:.8rem;font-weight:700;z-index:70;box-shadow:0 8px 20px rgba(0,0,0,.3);pointer-events:none;';
-                    document.body.appendChild(toast);
-                    setTimeout(() => toast.remove(), 2000);
+                    showToast(_t('toast.back'));
                 } else {
                     history.back();
                 }
@@ -16070,12 +16135,35 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
-            bindFastTap(els.btnQuit, () => {
+            // Ronde stoppen: de eerste tik maakt de knop rood ("Stop?"), pas een tweede tik binnen 2,5 s stopt echt
+            // (zoals in de bonusronde). De Android-terugknop werkt hetzelfde. Een gebroken avondzegel kost dan toch XP.
+            let quizQuitAt = 0, quizQuitTimer = 0;
+            function quizQuitDisarm() {
+                quizQuitAt = 0;
+                clearTimeout(quizQuitTimer);
+                els.btnQuit.classList.remove('armed');
+                els.btnQuit.textContent = '×';
+            }
+            function quizQuit() {
+                quizQuitDisarm();
                 state.isAnswering = false;
                 fx.clear();
                 els.chestBanner.classList.remove('active', 'open');
+                evQuitCut();
                 showScreen('start');
-            });
+            }
+            function quizQuitPress(fromBack) {
+                const now = performance.now();
+                if (quizQuitAt && now - quizQuitAt < 2500) { quizQuit(); return; }
+                quizQuitAt = now;
+                els.btnQuit.classList.add('armed');
+                els.btnQuit.textContent = _t('bn.stop');
+                audio.playTick();
+                clearTimeout(quizQuitTimer);
+                quizQuitTimer = setTimeout(quizQuitDisarm, 2500);
+                if (fromBack === true) showToast(_t('toast.quiz'));
+            }
+            bindFastTap(els.btnQuit, () => quizQuitPress(false));
 
             // Wisknop: eerst 5 tellen vasthouden (net als de prestigeknop), daarna nog de bevestiging.
             // Zo opent een per ongeluk doorgetikte tik (bv. dubbel tikken naar het overzicht) de bevestiging niet meer.
@@ -16295,6 +16383,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 pfEl.create.classList.remove('hidden');
                 pfEl.heading.textContent = profilesData.list.length === 0 ? _t('pf.welcome') : _t('pf.new');
                 document.getElementById('pf-lang').classList.toggle('hidden', profilesData.list.length > 0);
+                // Nieuwe telefoon of nieuwe app: meteen een back-up terugzetten in plaats van opnieuw beginnen
+                const pfRestore = document.getElementById('pf-restore');
+                pfRestore.textContent = _t('bk.first');
+                pfRestore.classList.toggle('hidden', profilesData.list.length > 0);
                 const used = new Set(profilesData.list.map((p) => p.avatar));
                 pfAvatar = AVATARS.find((a) => !used.has(a)) || AVATARS[0];
                 renderAvatarPicker();
@@ -16335,13 +16427,21 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 profilesData.legacyDone = true;
                 profilesData.list.push({ id, name, avatar: pfAvatar });
                 saveProfiles();
+                // Een nieuw profiel hoeft het Nieuw!-venster van deze versie niet te zien
+                safeStorage.set(`tafels_${id}_seenv`, String(APP_MAJOR));
                 audio.playTap();
                 hideProfileCreate();
                 selectProfile(id);
             }
 
             function deleteProfile(id) {
-                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ', 'rec', 'eve', 'bonus', 'range', 'paid', 'starcap', 'starkeep', 'known2', 'prest', 'prhm', 'pundo'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
+                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ', 'rec', 'eve', 'bonus', 'range', 'paid', 'starcap', 'starkeep', 'known2', 'prest', 'prhm', 'pundo', 'shopann', 'bnrun', 'seenv'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
+                // En alles wat later nog bij dit profiel is gekomen (zelfde voorvoegsel)
+                try {
+                    const pre = `tafels_${id}_`, ks = [];
+                    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf(pre) === 0) ks.push(k); }
+                    ks.forEach((k) => safeStorage.remove(k));
+                } catch (e) {}
                 profilesData.list = profilesData.list.filter((p) => p.id !== id);
                 if (profilesData.last === id) profilesData.last = null;
                 saveProfiles();
@@ -16384,7 +16484,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function selectProfile(id) {
                 loadProfile(id);
                 audio.unlock();
+                askPersist();
                 showScreen('start');
+            }
+            // Vraag de browser om vaste opslag, zodat de voortgang niet gewist wordt als de telefoon vol raakt.
+            // Chrome beslist zelf (zonder melding); een geïnstalleerde app krijgt het meestal meteen.
+            let persistAsked = false;
+            function askPersist() {
+                if (persistAsked) return;
+                persistAsked = true;
+                try {
+                    if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then((p) => (p ? true : navigator.storage.persist())).catch(() => {});
+                } catch (e) {}
             }
 
             function openProfiles() {
@@ -17439,6 +17550,23 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 evSplit(parts, cut, parts.reduce((a, x) => a + x[1], 0));
                 return cut;
             }
+            // Stoppen met een gebroken zegel: de eindkorting geldt dan over wat de ronde tot nu toe opleverde
+            // (anders kon je na een fout stoppen en opnieuw beginnen zonder iets te verliezen).
+            function evQuitCut() {
+                const e = state.ev;
+                if (!e || !e.broken || evCutFrac() <= 0) return 0;
+                const lvB = state.levelBefore || state.level;
+                let gained = state.xp - (state.xpBefore || 0);
+                for (let l = lvB; l < state.level; l++) gained += xpNeededForLevel(l);
+                const cut = evEndCut(Math.max(0, gained));
+                e.broken = false;
+                if (cut > 0) {
+                    saveXP();
+                    audio.playEveLoss();
+                    showToast(`🌙 −${_n(cut)} XP`);
+                }
+                return cut;
+            }
             // ----- het zegel op de sommenkaart: wat je met één fout kwijtraakt (alleen bij items met eindkorting) -----
             const evStakeEl = () => document.getElementById('ev-stake');
             function evStakeItem() { return (state.ev ? state.ev.ids : []).map((id) => EV_BY_ID[id]).find((it) => it.p.k === 'endcut') || null; }
@@ -18054,9 +18182,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             document.getElementById('bxo-back').addEventListener('click', () => { audio.playTap(); bxoClose(); });
             document.getElementById('bxo-again').addEventListener('click', () => { bxoOpen(); bxRenderScreen(); });
             function bxOverlaysClosed() {
-                return bxoEl.classList.contains('hidden') && bxPickEl.classList.contains('hidden') && bxIntroEl.classList.contains('hidden') && bxViewEl.classList.contains('hidden') && document.getElementById('pk-tip').classList.contains('hidden') && document.getElementById('st-tip').classList.contains('hidden') && document.getElementById('cl-modal').classList.contains('hidden') && document.getElementById('pr-modal').classList.contains('hidden') && document.getElementById('pr-party').classList.contains('hidden');
+                return document.getElementById('wn-msg').classList.contains('hidden') && bxoEl.classList.contains('hidden') && bxPickEl.classList.contains('hidden') && bxIntroEl.classList.contains('hidden') && bxViewEl.classList.contains('hidden') && document.getElementById('pk-tip').classList.contains('hidden') && document.getElementById('st-tip').classList.contains('hidden') && document.getElementById('cl-modal').classList.contains('hidden') && document.getElementById('pr-modal').classList.contains('hidden') && document.getElementById('pr-party').classList.contains('hidden');
             }
             function bxCloseTopLayer() {
+                if (wnClose()) return true;
                 if (!document.getElementById('pr-party').classList.contains('hidden')) { prPartyDone(); return true; }
                 if (!document.getElementById('pr-modal').classList.contains('hidden')) { prClose(); return true; }
                 if (!evEl.msg.classList.contains('hidden')) { evMsgClose(); return true; }
@@ -19663,10 +19792,75 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '84.1';
+            const APP_VERSION = '86.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
+            const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
             document.getElementById('st-ver').textContent = APP_VERSION_LABEL;
+
+            // ================================================================
+            // NIEUW IN DE APP (v86): na een update ziet elk profiel één keer een kort venster in kindertaal.
+            // Per hoofdversie een lijstje; 'if' = alleen tonen als het voor dit kind geldt. Gezien = pk('seenv').
+            // Nieuwe profielen krijgen bij het aanmaken de huidige versie als gezien. Volgende versie: bovenaan toevoegen.
+            // ================================================================
+            {
+                const WHATS_NEW = [
+                    { v: 86, items: [
+                        { nl: '✋ Per ongeluk op × getikt? Tik nog een keer om echt te stoppen. De terugknop werkt net zo.',
+                          en: '✋ Tapped × by accident? Tap it again to really stop. The back button works the same way.',
+                          de: '✋ Aus Versehen auf × getippt? Tipp noch einmal, um wirklich aufzuhören. Die Zurück-Taste funktioniert genauso.' },
+                        { nl: '⏸️ Gaat je scherm even uit tijdens een ronde? Dan wacht de klok op je.',
+                          en: '⏸️ Does your screen switch off during a round? The clock waits for you.',
+                          de: '⏸️ Geht dein Bildschirm während einer Runde aus? Dann wartet die Uhr auf dich.' },
+                        { nl: '📦 Boosterkaarten gaan op zodra je ronde begint.',
+                          en: '📦 Booster cards are used up as soon as your round starts.',
+                          de: '📦 Boosterkarten sind verbraucht, sobald deine Runde startet.' },
+                        { if: 'eve',
+                          nl: '🌙 Stoppen na een fout met een avonditem? Dan kost het gebroken zegel je toch XP.',
+                          en: '🌙 Stopping after a mistake with a night market item? The broken seal still costs XP.',
+                          de: '🌙 Nach einem Fehler mit einem Nachtmarkt-Item aufhören? Das gebrochene Siegel kostet trotzdem XP.' },
+                        { if: 'multi',
+                          nl: '💾 Bij Instellingen kun je nu alle profielen in één keer bewaren.',
+                          en: '💾 In the settings you can now save all profiles at once.',
+                          de: '💾 In den Einstellungen kannst du jetzt alle Profile auf einmal speichern.' }
+                    ] }
+                ];
+                const wnEl = document.getElementById('wn-msg');
+                const wnSeen = () => { const n = parseInt(safeStorage.get(pk('seenv')) || '0', 10); return isNaN(n) ? 0 : n; };
+                const wnOk = (it) => !it.if || (it.if === 'eve' && evLvlOk()) || (it.if === 'multi' && profilesData.list.length > 1);
+                function wnItems() {
+                    const seen = wnSeen(), lang = I18N.lang;
+                    const out = [];
+                    WHATS_NEW.filter((w) => w.v > seen && w.v <= APP_MAJOR).slice(0, 2).forEach((w) => w.items.forEach((it) => { if (wnOk(it)) out.push(it[lang] || it.en); }));
+                    return out;
+                }
+                const wnMark = () => { try { if (state.profileId) safeStorage.set(pk('seenv'), String(APP_MAJOR)); } catch (e) {} };
+                wnMaybeShow = () => {
+                    if (!state.profileId || currentScreen !== 'start' || !wnEl.classList.contains('hidden')) return false;
+                    if (!bxOverlaysClosed() || !bnMsgEl.classList.contains('hidden') || !evEl.msg.classList.contains('hidden') || !shMsgEl.classList.contains('hidden')) return false;
+                    if (wnSeen() >= APP_MAJOR) return false;
+                    const items = wnItems();
+                    wnMark();
+                    if (!items.length) return false;
+                    document.getElementById('wn-h').textContent = _t('wn.title');
+                    document.getElementById('wn-ok').textContent = _t('wn.ok');
+                    wnEl.setAttribute('aria-label', _t('wn.title'));
+                    const ul = document.getElementById('wn-list');
+                    ul.textContent = '';
+                    items.forEach((t) => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+                    wnEl.classList.remove('hidden');
+                    audio.playBoostPing();
+                    return true;
+                };
+                wnClose = () => {
+                    if (wnEl.classList.contains('hidden')) return false;
+                    wnEl.classList.add('hidden');
+                    // daarna gewoon de andere meldingen van het startscherm
+                    setTimeout(() => { bnMaybeAnnounce(); evMaybeAnnounce(); shMaybeAnnounce(); bxMaybeIntro(); }, 350);
+                    return true;
+                };
+                document.getElementById('wn-ok').addEventListener('click', () => { audio.playTap(); wnClose(); });
+            }
             // Changelog in de app: CHANGELOG.md komt via de service worker mee in de cache (ook offline).
             // Eenvoudige weergave van de eigen opmaak: - regels, **vet** en `code`; ## datumkoppen worden overgeslagen.
             (function changelogView() {
@@ -19854,7 +20048,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // .txt omdat Android dat overal kan delen en openen. De taalkeuze blijft van dit toestel.
             // ================================================================
             {
-                const BK_APP = 'tafels-oefenen', BK_V = 2, BK_KEEP = 'tafels_lang_v1';
+                const BK_APP = 'tafels-oefenen', BK_V = 3, BK_KEEP = 'tafels_lang_v1';
+                // v86: met meer profielen kies je boven de knoppen tussen het huidige profiel (v: 2) en alle profielen (v: 3,
+                // profiles = de regels uit de profielenlijst). Terugzetten van v3 doet per profiel hetzelfde als v2.
+                let bkScope = 'one';
                 const bkEl = (id) => document.getElementById(id);
                 const bkKeys = () => {
                     const out = [];
@@ -19883,6 +20080,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const bkPrefix = (id) => `tafels_${id}_`;
                 const bkSame = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
                 function bkSync() {
+                    const sc = bkEl('bk-scope'), cur = bkCur(), many = profilesData.list.length > 1 && !!cur;
+                    if (!many) bkScope = 'one';
+                    sc.classList.toggle('hidden', !many);
+                    if (many) {
+                        const chip = (k) => `<button type="button" class="st-chip${bkScope === k ? ' on' : ''}" role="radio" aria-checked="${bkScope === k}" data-scope="${k}"></button>`;
+                        sc.innerHTML = chip('one') + chip('all');
+                        sc.children[0].textContent = `${cur.avatar || ''} ${cur.name}`.trim();
+                        sc.children[1].textContent = _t('bk.all');
+                    }
                     bkEl('bk-h').textContent = _t('bk.title');
                     bkEl('bk-save').textContent = _t('bk.save');
                     bkEl('bk-share').textContent = _t('bk.share');
@@ -19894,13 +20100,23 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 function bkBuild() {
                     const cur = bkCur();
                     if (!cur) return null;
+                    if (bkScope === 'all' && profilesData.list.length > 1) {
+                        const profiles = profilesData.list.map((p) => Object.assign({}, p));
+                        const data = {};
+                        bkKeys().forEach((k) => { if (profiles.some((p) => k.indexOf(bkPrefix(p.id)) === 0)) { const v = safeStorage.get(k); if (v != null) data[k] = v; } });
+                        const now = new Date();
+                        const pad = (x) => String(x).padStart(2, '0');
+                        const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+                        const text = JSON.stringify({ app: BK_APP, v: 3, ver: APP_VERSION, at: now.toISOString(), profiles, data });
+                        return { text, name: `tafels-backup-${stamp}.txt` };
+                    }
                     const pre = bkPrefix(cur.id);
                     const data = {};
                     bkKeys().forEach((k) => { if (k.indexOf(pre) === 0) { const v = safeStorage.get(k); if (v != null) data[k] = v; } });
                     const now = new Date();
                     const pad = (x) => String(x).padStart(2, '0');
                     const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-                    const text = JSON.stringify({ app: BK_APP, v: BK_V, ver: APP_VERSION, at: now.toISOString(), profile: cur, data });
+                    const text = JSON.stringify({ app: BK_APP, v: 2, ver: APP_VERSION, at: now.toISOString(), profile: cur, data });
                     const fn = String(cur.name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase();
                     return { text, name: `tafels-backup-${fn ? fn + '-' : ''}${stamp}.txt` };
                 }
@@ -19910,6 +20126,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     if (!o || o.app !== BK_APP || typeof o.v !== 'number' || o.v > BK_V || !o.data || typeof o.data !== 'object' || Array.isArray(o.data)) return null;
                     const at = new Date(o.at);
                     const data = {};
+                    const okProfile = (p) => p && typeof p === 'object' && typeof p.id === 'string' && /^[A-Za-z0-9]{1,40}$/.test(p.id) && typeof p.name === 'string' && !!p.name.trim();
+                    if (o.v >= 3) {
+                        // Meerdere profielen: alleen sleutels van die profielen
+                        const ps = Array.isArray(o.profiles) ? o.profiles : [];
+                        if (!ps.length || ps.length > 12 || !ps.every(okProfile) || new Set(ps.map((p) => p.id)).size !== ps.length) return null;
+                        for (const k of Object.keys(o.data)) {
+                            const v = o.data[k];
+                            if (typeof v !== 'string' || !ps.some((p) => k.indexOf(bkPrefix(p.id)) === 0)) return null;
+                            data[k] = v;
+                        }
+                        return { many: true, profiles: ps, data, names: ps.map((p) => p.name), at: isNaN(at) ? null : at };
+                    }
                     if (o.v >= 2) {
                         // Eén profiel: alleen sleutels van dat profiel
                         const p = o.profile;
@@ -19920,7 +20148,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             if (k.indexOf(pre) !== 0 || typeof v !== 'string') return null;
                             data[k] = v;
                         }
-                        return { one: true, profile: p, data, names: [p.name], at: isNaN(at) ? null : at };
+                        return { one: true, profile: p, profiles: [p], data, names: [p.name], at: isNaN(at) ? null : at };
                     }
                     for (const k of Object.keys(o.data)) {
                         const v = o.data[k];
@@ -19955,16 +20183,30 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     const l = profilesData.list;
                     return l.find((x) => x.id === p.id) || l.find((x) => bkSame(x.name, p.name)) || null;
                 }
+                // Per profiel uit de back-up: welk profiel op dit toestel het vervangt (zelfde id, anders zelfde naam), of nieuw
+                function bkPlan(profiles) {
+                    const l = profilesData.list, used = new Set();
+                    const plan = profiles.map((p) => {
+                        const tgt = l.find((x) => !used.has(x.id) && x.id === p.id) || l.find((x) => !used.has(x.id) && bkSame(x.name, p.name)) || null;
+                        if (tgt) used.add(tgt.id);
+                        return { p, tgt };
+                    });
+                    return { plan, fits: l.length + plan.filter((x) => !x.tgt).length <= MAX_PROFILES };
+                }
                 function bkRestoreOne(b) {
-                    const p = b.profile, tgt = bkTarget(p);
-                    const touched = bkKeys().filter((k) => k === 'tafels_profiles_v1' || k.indexOf(bkPrefix(p.id)) === 0 || (tgt && k.indexOf(bkPrefix(tgt.id)) === 0));
+                    const { plan } = bkPlan(b.profiles || [b.profile]);
+                    const ids = [];
+                    plan.forEach(({ p, tgt }) => { ids.push(p.id); if (tgt) ids.push(tgt.id); });
+                    const touched = bkKeys().filter((k) => k === 'tafels_profiles_v1' || ids.some((id) => k.indexOf(bkPrefix(id)) === 0));
                     const old = {};
                     touched.forEach((k) => { old[k] = safeStorage.get(k); });
-                    const entry = Object.assign({}, p);
                     const list = profilesData.list.slice();
-                    const i = tgt ? list.indexOf(tgt) : -1;
-                    if (i >= 0) list[i] = entry; else list.push(entry);
-                    const prof = Object.assign({}, profilesData, { list, last: p.id });
+                    plan.forEach(({ p, tgt }) => {
+                        const entry = Object.assign({}, p);
+                        const i = tgt ? list.indexOf(tgt) : -1;
+                        if (i >= 0) list[i] = entry; else list.push(entry);
+                    });
+                    const prof = Object.assign({}, profilesData, { list, last: plan[0].p.id });
                     try {
                         touched.forEach((k) => { if (k !== 'tafels_profiles_v1') localStorage.removeItem(k); });
                         Object.keys(b.data).forEach((k) => localStorage.setItem(k, b.data[k]));
@@ -20008,6 +20250,22 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         else bkMsg(_t('bk.fail'), 'err');
                     });
                 });
+                bkEl('bk-scope').addEventListener('click', (e) => {
+                    const c = e.target.closest('[data-scope]');
+                    if (!c || c.dataset.scope === bkScope) return;
+                    bkScope = c.dataset.scope === 'all' ? 'all' : 'one';
+                    audio.playTap();
+                    bkMsg('');
+                    bkSync();
+                });
+                // Welkomstscherm (nog geen profiel): meteen naar de instellingen en de bestandskiezer openen
+                bkEl('pf-restore').addEventListener('click', () => {
+                    audio.playTap();
+                    state.settingsFrom = 'profiles';
+                    showScreen('settings');
+                    bkEl('bk-load').click();
+                    setTimeout(() => { try { bkEl('st-backup').scrollIntoView({ block: 'center' }); } catch (e) {} }, 60);
+                });
                 bkEl('bk-load').addEventListener('click', () => {
                     bkPending = null; bkSync(); bkMsg('');
                     const f = bkEl('bk-file');
@@ -20024,6 +20282,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         const b = bkParse(String(rd.result || ''));
                         if (!b) { bkMsg(_t('bk.bad'), 'err'); return; }
                         const date = b.at ? b.at.toLocaleDateString(I18N.locale, { day: 'numeric', month: 'long', year: 'numeric' }) : '?';
+                        if (b.many) {
+                            if (!bkPlan(b.profiles).fits) { bkMsg(_t('bk.max', { n: MAX_PROFILES }), 'err'); return; }
+                            bkPending = b;
+                            bkEl('bk-confirm-txt').textContent = profilesData.list.length
+                                ? _t('bk.askMany', { date, names: bkList(b.names) })
+                                : _t('bk.askEmpty', { date, names: bkList(b.names) });
+                            bkMsg('');
+                            bkSync();
+                            bkEl('bk-confirm').scrollIntoView({ block: 'nearest' });
+                            return;
+                        }
                         if (b.one) {
                             const tgt = bkTarget(b.profile);
                             if (!tgt && profilesData.list.length >= MAX_PROFILES) { bkMsg(_t('bk.max', { n: MAX_PROFILES }), 'err'); return; }
@@ -20051,7 +20320,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 bkEl('bk-yes').addEventListener('click', () => {
                     const b = bkPending;
                     bkPending = null; bkSync();
-                    if (!b || !(b.one ? bkRestoreOne(b) : bkRestore(b.data))) bkMsg(_t('bk.full'), 'err');
+                    if (!b || !((b.one || b.many) ? bkRestoreOne(b) : bkRestore(b.data))) bkMsg(_t('bk.full'), 'err');
                 });
                 bkSync();
                 bkOnShow = () => bkSync();
