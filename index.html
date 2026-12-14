@@ -4478,6 +4478,30 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         body.no-motion .xm-drift { transition: none; }
         html.xmas body.no-motion :is(.st-card, .pf-card, .table-btn, .num-key, .hero-profile, .btn-header, .st-back, .modal-card, .mode-switch, .btn-smart)::before,
         html.xmas body.no-motion .question-card::after { transition: none; }
+
+        /* ---------- sneeuwpop: verrassing in de sneeuwhoop op 'Wie speelt er?' (vijf keer snel tikken) ---------- */
+        /* staat in #xm-deco vóór de sneeuwhoop, dus de onderkant zakt in de sneeuw; alleen transform/opacity, eindige animaties */
+        .xm-man { display: none; position: fixed; z-index: 6; bottom: calc(70px * var(--xm-drift, 0.3) * 0.5 - 8px); width: 54px; height: 83px; margin-left: -27px; pointer-events: none; transform-origin: 50% 100%; transition: bottom 6s ease-out; }
+        .xm-man svg { display: block; width: 100%; height: 100%; overflow: visible; }
+        .xm-man.fresh { animation: xmManIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+        .xm-man.hop { animation: xmManHop 0.75s ease-out; }
+        @keyframes xmManIn { 0% { opacity: 0; transform: translateY(34px) scale(0.3); } 45% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+        @keyframes xmManHop { 0%, 100% { transform: none; } 30% { transform: translateY(-16px) rotate(-7deg); } 62% { transform: translateY(0) rotate(5deg); } 82% { transform: rotate(-2deg); } }
+        body[data-scr="profiles"] .xm-man { display: block; }   /* alleen op 'Wie speelt er?': daar ligt de sneeuwhoop vrij, elders staan er knoppen voor */
+        body.no-motion .xm-man { animation: none; transition: none; }
+
+        /* ---------- oud en nieuw: tekst boven het startscherm bij het vuurwerk (alleen transform/opacity) ---------- */
+        .ny-banner { position: fixed; left: 0; right: 0; top: 33%; z-index: 61; display: flex; justify-content: center; pointer-events: none; }
+        .ny-in { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: calc(100% - 24px); padding: 14px 22px 15px; border-radius: 24px; background: rgba(12, 8, 38, 0.8); border: 2px solid rgba(253, 224, 71, 0.55); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 26px rgba(253, 224, 71, 0.25); text-align: center; font-weight: 900; line-height: 1.05; color: #fde68a; text-shadow: 0 3px 0 rgba(120, 53, 15, 0.9); animation: nyIn 4.6s ease-out both; }
+        .ny-in b { font-size: clamp(1.6rem, 8vw, 2.4rem); }
+        .ny-in small { font-size: 1.05rem; font-weight: 800; color: #fff7d6; text-shadow: none; }
+        .ny-banner.num { top: 29%; }
+        .ny-banner.num .ny-in { min-width: 150px; padding: 6px 26px 10px; animation: nyNum 0.98s ease-out both; }
+        .ny-banner.num b { font-size: clamp(4.5rem, 28vw, 7.5rem); }
+        @keyframes nyIn { 0% { opacity: 0; transform: scale(0.55); } 9% { opacity: 1; transform: scale(1.08); } 15% { transform: scale(1); } 84% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.04); } }
+        @keyframes nyNum { 0% { opacity: 0; transform: scale(1.7); } 18% { opacity: 1; transform: scale(1); } 78% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0.85); } }
+        @keyframes nyFade { 0%, 100% { opacity: 0; } 8%, 86% { opacity: 1; } }
+        body.no-motion .ny-in { animation-name: nyFade; }
 </style>
     <script>
     /* ===== Talen: Nederlands, Engels en Duits =====
@@ -4489,6 +4513,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
        De keuze staat in localStorage (tafels_lang_v1); zonder keuze volgt de app de taal van de telefoon (anders Engels). */
     var I18N_DICT = {
     nl: {
+        "ny.eve": "🎆 Oudejaarsavond!",
+        "ny.hours": { one: "Nog 1 uur tot {y}!", other: "Nog {n} uur tot {y}!" },
+        "ny.mins": { one: "Nog 1 minuut tot {y}!", other: "Nog {n} minuten tot {y}!" },
+        "ny.new": "Gelukkig nieuwjaar!",
         "music.off": "Uit",
         "days": { one: "{n} dag", other: "{n} dagen" },
         "vx.correct": "Goede antwoorden",
@@ -4927,6 +4955,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "app.title": "Tafels Oefenen"
     },
     en: {
+        "ny.eve": "🎆 New Year's Eve!",
+        "ny.hours": { one: "1 hour to go until {y}!", other: "{n} hours to go until {y}!" },
+        "ny.mins": { one: "1 minute to go until {y}!", other: "{n} minutes to go until {y}!" },
+        "ny.new": "Happy New Year!",
         "app.title": "Times Tables",
         "music.off": "Off",
         "days": { one: "{n} day", other: "{n} days" },
@@ -5698,6 +5730,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "item.bt_rainbow.desc": "Buttons that turn through all the colours."
     },
     de: {
+        "ny.eve": "🎆 Silvester!",
+        "ny.hours": { one: "Noch 1 Stunde bis {y}!", other: "Noch {n} Stunden bis {y}!" },
+        "ny.mins": { one: "Noch 1 Minute bis {y}!", other: "Noch {n} Minuten bis {y}!" },
+        "ny.new": "Frohes neues Jahr!",
         "app.title": "Einmaleins üben",
         "music.off": "Aus",
         "days": { one: "{n} Tag", other: "{n} Tage" },
@@ -13508,7 +13544,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (meta) { if (xm.tc === null) xm.tc = meta.getAttribute('content'); meta.setAttribute('content', on ? '#06301c' : xm.tc); }
                 if (on) {
                     if (audio.ctx) audio.xmPrep();
-                    if (!xm.deco) xm.deco = xmBuild();
+                    if (!xm.deco) { xm.deco = xmBuild(); xmMenRestore(); }
                     let lv = 0;
                     try { lv = Number(sessionStorage.getItem('tafels_xm_snow')) || 0; } catch (e) {}
                     xmSetLevel(lv);
@@ -13522,6 +13558,141 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 }
             }
             document.addEventListener('visibilitychange', () => { if (!document.hidden && xm.on) setTimeout(xmSyncLights, 400); });
+
+            // Sneeuwpop (verrassing in het kerstthema): op 'Wie speelt er?' vijf keer snel op de sneeuwhoop onderaan tikken (niet op een knop).
+            // Hoogstens drie; ze blijven staan tot de app sluit (sessionStorage, net als de sneeuwlaagjes). Daarna laten vijf tikken ze springen.
+            const XM_MAN_SVG = '<svg viewBox="0 0 60 92" aria-hidden="true">'
+                + '<path d="M17 50 L5 41 M8 44 L4 46 M43 50 L55 40 M52 43 L56 44" stroke="#6b4423" stroke-width="2.2" stroke-linecap="round" fill="none"/>'
+                + '<circle cx="30" cy="75" r="17" fill="#fff" stroke="#c4d8ec" stroke-width="1.5"/>'
+                + '<circle cx="30" cy="51" r="13" fill="#fff" stroke="#c4d8ec" stroke-width="1.5"/>'
+                + '<circle cx="30" cy="30" r="10.5" fill="#fff" stroke="#c4d8ec" stroke-width="1.5"/>'
+                + '<path d="M20 38.5 Q30 43 40 38.5 L40 42.5 Q30 47 20 42.5 Z" fill="#dc2626"/><path d="M34 42 L37 54 L42 52.5 L38.5 41 Z" fill="#b91c1c"/>'
+                + '<circle cx="30" cy="51" r="1.7" fill="#1f2937"/><circle cx="30" cy="57.5" r="1.7" fill="#1f2937"/><circle cx="30" cy="68" r="1.9" fill="#1f2937"/>'
+                + '<circle cx="26.3" cy="27.5" r="1.6" fill="#1f2937"/><circle cx="33.7" cy="27.5" r="1.6" fill="#1f2937"/>'
+                + '<path d="M29.6 30 L42.5 32.3 L29.8 33.6 Z" fill="#f97316" stroke="#c2410c" stroke-width="0.7" stroke-linejoin="round"/>'
+                + '<circle cx="25.5" cy="35.4" r="0.9" fill="#1f2937"/><circle cx="28.4" cy="36.6" r="0.9" fill="#1f2937"/><circle cx="31.6" cy="36.6" r="0.9" fill="#1f2937"/><circle cx="34.5" cy="35.4" r="0.9" fill="#1f2937"/>'
+                + '<rect x="17.5" y="19" width="25" height="3.2" rx="1.2" fill="#1f2937"/><rect x="21.5" y="5" width="17" height="15" rx="1.5" fill="#1f2937"/><rect x="21.5" y="15" width="17" height="3" fill="#dc2626"/>'
+                + '</svg>';
+            const xmTaps = { n: 0, at: 0 };
+            function xmMenLoad() {
+                try {
+                    const a = JSON.parse(sessionStorage.getItem('tafels_xm_men') || '[]');
+                    return Array.isArray(a) ? a.filter((x) => typeof x === 'number' && x >= 0 && x <= 100).slice(0, 3) : [];
+                } catch (e) { return []; }
+            }
+            function xmManAdd(xPct, fresh) {
+                if (!xm.deco) return;
+                const m = document.createElement('div');
+                m.className = 'xm-man' + (fresh ? ' fresh' : '');
+                m.style.left = `${xPct.toFixed(1)}%`;
+                m.innerHTML = XM_MAN_SVG;
+                m.addEventListener('animationend', () => m.classList.remove('fresh', 'hop'));
+                xm.deco.insertBefore(m, xm.deco.querySelector('.xm-drift'));
+            }
+            function xmMenRestore() { xmMenLoad().forEach((x) => xmManAdd(x, false)); }
+            document.addEventListener('pointerdown', (e) => {
+                if (!xm.on || !xm.deco || currentScreen !== 'profiles') return;
+                if (e.target.closest && e.target.closest('button, a, input, select, textarea, label, [role="button"], [role="switch"], [role="tab"], .bx-modal, .modal-backdrop')) return;
+                const s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--xm-drift')) || 0.3;
+                if (e.clientY < window.innerHeight - Math.max(28, 70 * s * 0.8)) return;
+                const now = performance.now();
+                xmTaps.n = now - xmTaps.at < 1200 ? xmTaps.n + 1 : 1;
+                xmTaps.at = now;
+                if (vfx.particles) fx.spawnSparkles(e.clientX, e.clientY - 6, 4, ['#ffffff', '#e0f2fe', '#bae6fd'], 0.45);
+                if (xmTaps.n < 5) { audio.playTap(); return; }
+                xmTaps.n = 0;
+                const men = xmMenLoad();
+                if (men.length >= 3) {
+                    xm.deco.querySelectorAll('.xm-man').forEach((m) => { m.classList.remove('hop'); void m.offsetWidth; m.classList.add('hop'); });
+                } else {
+                    const x = Math.max(6, Math.min(94, (e.clientX / window.innerWidth) * 100));
+                    men.push(x);
+                    try { sessionStorage.setItem('tafels_xm_men', JSON.stringify(men)); } catch (err) {}
+                    xmManAdd(x, true);
+                }
+                audio.playJingle();
+            }, { passive: true });
+
+            // ================================================================
+            // OUD EN NIEUW (verrassing): vuurwerk en een tekst op het startscherm op oudejaarsavond (vanaf 18 uur) en op nieuwjaarsdag.
+            // Staat het startscherm open in de laatste tien seconden van het jaar, dan telt de app af en volgt een grote show.
+            // Elke keer dat het startscherm opent (hoogstens eens per 45 s); weg van het startscherm stopt alles.
+            // Bekijken zonder te wachten: ?nieuwjaar achter het adres zet de klok bij het laden op 31 december 23:59:30.
+            // ================================================================
+            const NY_SHIFT = (() => {
+                try {
+                    if (!/[?&]nieuwjaar\b/.test(location.search)) return 0;
+                    const d = new Date();
+                    return new Date(d.getFullYear(), 11, 31, 23, 59, 30).getTime() - d.getTime();
+                } catch (e) { return 0; }
+            })();
+            const nyNow = () => new Date(Date.now() + NY_SHIFT);
+            const nyPhase = (d) => ((d.getMonth() === 11 && d.getDate() === 31 && d.getHours() >= 18) ? 'eve' : (d.getMonth() === 0 && d.getDate() === 1) ? 'new' : null);
+            const ny = { last: 0, timers: [], el: null };
+            function nyLater(ms, fn) { ny.timers.push(setTimeout(fn, Math.max(0, ms))); }
+            function nyClear() {
+                ny.timers.forEach(clearTimeout);
+                ny.timers = [];
+                if (ny.el) { ny.el.remove(); ny.el = null; }
+            }
+            function nyBanner(big, small, num) {
+                if (ny.el) ny.el.remove();
+                const el = document.createElement('div');
+                el.className = 'ny-banner' + (num ? ' num' : '');
+                el.setAttribute('aria-hidden', 'true');
+                el.innerHTML = '<div class="ny-in"><b></b>' + (small ? '<small></small>' : '') + '</div>';
+                el.querySelector('b').textContent = big;
+                if (small) el.querySelector('small').textContent = small;
+                el.querySelector('.ny-in').addEventListener('animationend', () => { el.remove(); if (ny.el === el) ny.el = null; });
+                document.body.appendChild(el);
+                ny.el = el;
+            }
+            function nyShow(rockets, gap) {
+                for (let k = 0; k < rockets; k++) {
+                    nyLater(250 + k * gap, () => {
+                        if (currentScreen !== 'start' || document.hidden) return;
+                        if (vfx.particles) fx.spawnFirework(fx.width * (0.14 + Math.random() * 0.72), fx.height * (0.1 + Math.random() * 0.3));
+                        if (k % 2 === 0) audio.playFirework();
+                    });
+                }
+            }
+            function nyHappy(year, big) {
+                nyBanner(_t('ny.new'), `🎆 ${year} 🎆`);
+                nyShow(big ? 16 : 8, big ? 380 : 650);
+            }
+            // Aftellen: één getal per seconde, precies op de seconden van de klok, dan het nieuwe jaar
+            function nyCountdown() {
+                if (currentScreen !== 'start') return;
+                const d = nyNow();
+                if (nyPhase(d) !== 'eve') return;
+                const midnight = new Date(d.getFullYear() + 1, 0, 1).getTime();
+                const left = midnight - d.getTime();
+                for (let k = 10; k >= 1; k--) {
+                    const at = left - k * 1000;
+                    if (at < -300) continue;
+                    nyLater(at, () => { if (currentScreen === 'start') { nyBanner(String(k), '', true); audio.playTick(); } });
+                }
+                nyLater(left, () => { if (currentScreen === 'start') nyHappy(d.getFullYear() + 1, true); });
+            }
+            function nyOnStart() {
+                nyClear();
+                if (currentScreen !== 'start') return;
+                const d = nyNow();
+                const ph = nyPhase(d);
+                if (!ph) return;
+                const y = d.getFullYear() + 1;
+                const left = new Date(y, 0, 1).getTime() - d.getTime();   // tot middernacht (alleen zinvol op oudejaarsavond)
+                if (ph === 'eve') {
+                    if (left <= 3600e3) nyLater(left - 10500, nyCountdown);
+                    if (left < 16000) return;   // het aftellen komt eraan: geen gewone show ervoor
+                }
+                if (Date.now() - ny.last < 45000) return;
+                ny.last = Date.now();
+                if (ph === 'new') { nyHappy(d.getFullYear(), false); return; }
+                const sub = left >= 3600e3 ? _t('ny.hours', { n: Math.round(left / 3600e3), y }) : _t('ny.mins', { n: Math.max(1, Math.ceil(left / 60e3)), y });
+                nyBanner(_t('ny.eve'), sub);
+                nyShow(6, 700);
+            }
             let lastFlashAt = 0;
             function buzz(pattern) {
                 try { if (!reduceMotion && vfx.shake && navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
@@ -13636,7 +13807,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (name === 'settings' && audio.ctx) audio.xmPrep();
                 document.body.classList.toggle('ev-night', name === 'evening');
                 sbSync(name);
-                if (name === 'start') { renderMastery(); bnRenderBanner(); setTimeout(() => { if (wnMaybeShow()) return; bnMaybeAnnounce(); evMaybeAnnounce(); shMaybeAnnounce(); }, 700); }
+                if (name === 'start') { renderMastery(); bnRenderBanner(); setTimeout(() => { if (wnMaybeShow()) return; bnMaybeAnnounce(); evMaybeAnnounce(); shMaybeAnnounce(); nyOnStart(); }, 700); } else nyClear();
                 if (prevScreen === 'evening' && name !== 'evening') evLeave();
                 if (name === 'profiles') renderProfiles();
                 if (name === 'profile') renderProfilePage();
@@ -19819,7 +19990,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '86.2';
+            const APP_VERSION = '86.3';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
