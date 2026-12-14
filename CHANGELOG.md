@@ -4,6 +4,14 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 ## 2026-12-14
 
+- **v88**
+  - The Android back button goes up one level per press: deeper menus lead back to the profile page, the profile page to the table selection, the table selection to the profile selection, and on the profile selection it closes the app. The profile selection first closes its own form, delete confirmation or manage mode.
+  - History entries for the back button are only added right after a tap or key press and are no longer pushed again inside the popstate handler. Chrome skips entries that a page adds without user activation and stops honouring an earlier tap after a back navigation, which made a second back press without a tap in between close the app. A reserve of entries is topped up on each tap and rewound when the profile selection is reached.
+  - Christmas theme: snow caps on cards and buttons are inset relative to each element's corner radius, so their ends rest on the rounded corners instead of floating above them.
+  - Christmas theme: scrolling lists get extra bottom padding, so their last tile (such as Privacy in the settings) can scroll above the snow drift.
+  - Christmas theme: the gesture for the small surprise in the snow on the welcome screen has a larger touch area.
+  - Christmas theme: a bigger, friendlier snowman now always stands in the snow on the welcome screen and blinks now and then. Each tap plays the next of a series of short cartoon animations with sound, made with the Web Animations API on separate SVG groups (transform and opacity only, no endless animations) and the existing synthesized sound effects. The snowman sits below the app layer, so the existing pointer handler hit-tests it; it hides while a new profile is being created, and calm mode and reduced motion only play the sound. The snow drift on the welcome screen is taller, with the snowmen standing in it.
+  - Night market: the countdown to new wares no longer has a moon icon in front of it.
 - **v87**
   - The page height follows the visible part of the screen (visual viewport) instead of relying on the dynamic viewport unit alone. It is measured again on every resize, when the app comes back to the foreground and shortly after launch, so a status bar that appears late no longer pushes the bottom buttons off screen. When the visible area is smaller than the window the browser reports, overlays are kept inside it too.
 - **v86**

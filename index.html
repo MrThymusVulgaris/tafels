@@ -4496,15 +4496,21 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='22' viewBox='0 0 120 22' preserveAspectRatio='none'%3E%3Cpath d='M0 7C10 4 22 3 34 5C46 7 52 2 66 3C80 4 88 8 100 6C108 5 114 6 120 7L120 14C112 14 104 14 98 14C96 14 96 18 92 18C88 18 88 14 86 14L62 14C60 14 60 21 55 21C50 21 50 14 48 14L24 14C22 14 22 19 18 19C14 19 14 14 12 14L0 14Z' fill='%23000'/%3E%3C/svg%3E") 0 0 / auto 100% repeat-x;
             transform-origin: 50% 64%; transform: scaleY(var(--xm-cap)); transition: transform 5s ease-out;
         }
-        html.xmas .table-btn { --cap-x: 5px; --cap-h: 13px; }
-        html.xmas .num-key { --cap-x: 7px; --cap-h: 12px; }
-        html.xmas :is(.btn-header, .st-back) { --cap-x: 3px; --cap-h: 11px; }
-        html.xmas :is(.hero-profile, .mode-switch, .btn-smart) { --cap-x: 14px; --cap-h: 14px; }
-        html.xmas .question-card { --cap-x: 16px; --cap-h: 22px; }
+        /* --cap-x ≈ 0,7 × de hoekstraal: het laagje begint waar de afgeronde hoek bijna vlak is, anders zweven de uiteinden boven de bocht */
+        html.xmas :is(.st-card, .pf-card) { --cap-x: 15px; }
+        html.xmas .table-btn { --cap-x: 13px; --cap-h: 13px; }
+        html.xmas .num-key { --cap-x: 13px; --cap-h: 12px; }
+        html.xmas .btn-header { --cap-x: 10px; --cap-h: 11px; }
+        html.xmas .st-back { --cap-x: 13px; --cap-h: 11px; }
+        html.xmas :is(.hero-profile, .mode-switch, .btn-smart) { --cap-x: 15px; --cap-h: 14px; }
+        html.xmas .question-card { --cap-x: 19px; --cap-h: 22px; }
         html.xmas .question-card::after { z-index: 1; }
         /* labels op de bovenrand van de somkaart (reeks, pittig, avondzegel) liggen óp de sneeuw */
         html.xmas .streak-pill-badge { z-index: 3; }
         html.xmas .modal-card { --cap-x: 16px; --cap-h: 20px; }
+
+        /* onderaan ligt de sneeuwhoop (.xm-drift, vast, tot 70px hoog): lijsten die scrollen krijgen extra ruimte, zodat de onderste tegel (bv. Privacy) boven de sneeuw kan */
+        html.xmas :is(.st-scroll, .mk-scroll, .ev-scroll, .bx-scroll, .ch-wrap) { padding-bottom: 64px; }
 
         /* ---------- zuurstokken ---------- */
         .xm-cane { display: none; }
@@ -4531,6 +4537,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         @keyframes xmManHop { 0%, 100% { transform: none; } 30% { transform: translateY(-16px) rotate(-7deg); } 62% { transform: translateY(0) rotate(5deg); } 82% { transform: rotate(-2deg); } }
         body[data-scr="profiles"] .xm-man { display: block; }   /* alleen op 'Wie speelt er?': daar ligt de sneeuwhoop vrij, elders staan er knoppen voor */
         body.no-motion .xm-man { animation: none; transition: none; }
+        /* vaste sneeuwpop rechtsonder op 'Wie speelt er?': tik = het volgende van acht grapjes (Web Animations op SVG-groepen, alleen transform/opacity) */
+        .xm-buddy { display: none; position: fixed; z-index: 6; right: 30px; bottom: calc(210px * var(--xm-drift, 0.3) * 0.45 - 15px); width: 125px; height: 178px; pointer-events: none; transition: bottom 6s ease-out; }   /* ligt achter de app-laag (z-index 10): tikken herkent het pointerdown-script zelf */
+        .xm-buddy svg { display: block; width: 100%; height: 100%; overflow: visible; }
+        .xm-buddy g { transform-box: view-box; }
+        body[data-scr="profiles"] .xm-buddy { display: block; }
+        body.pf-creating .xm-buddy { display: none; }
+        /* op 'Wie speelt er?' is de sneeuwheuvel drie keer zo hoog (Thijmens wens); de sneeuwpoppen zakken er even diep in */
+        body[data-scr="profiles"] .xm-drift { height: 210px; }
+        body[data-scr="profiles"] .xm-man { bottom: calc(210px * var(--xm-drift, 0.3) * 0.5 - 8px); }   /* niet over het formulier voor een nieuw profiel */
+        body.no-motion .xm-buddy { transition: none; }
 
         /* ---------- oud en nieuw: tekst boven het startscherm bij het vuurwerk (alleen transform/opacity) ---------- */
         .ny-banner { position: fixed; left: 0; right: 0; top: 33%; z-index: 61; display: flex; justify-content: center; pointer-events: none; }
@@ -4609,7 +4625,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "sum.level": "Level {n}!",
         "sum.days": { one: "{n} dag op rij", other: "{n} dagen op rij" },
         "hm.tip": "Tik op een vakje in de heatmap voor details.",
-        "toast.back": "Druk nogmaals op terug om af te sluiten",
         "hm.cleared": "Statistieken gewist.",
         "hm.holdHint": "Houd 5 tellen vast",
         "hm.dt.boss": "Dit is jouw eindbaas! Versla hem voor {x}× XP.",
@@ -5052,7 +5067,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "sum.level": "Level {n}!",
         "sum.days": { one: "{n} day in a row", other: "{n} days in a row" },
         "hm.tip": "Tap a square in the heatmap for details.",
-        "toast.back": "Press back again to exit",
         "hm.cleared": "Statistics cleared.",
         "hm.holdHint": "Hold for 5 seconds",
         "hm.dt.boss": "This is your boss! Beat it for {x}× XP.",
@@ -5827,7 +5841,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "sum.level": "Level {n}!",
         "sum.days": { one: "{n} Tag in Folge", other: "{n} Tage in Folge" },
         "hm.tip": "Tippe auf ein Feld der Heatmap für Details.",
-        "toast.back": "Noch einmal Zurück drücken zum Beenden",
         "hm.cleared": "Statistik gelöscht.",
         "hm.holdHint": "5 Sekunden halten",
         "hm.dt.boss": "Dein Endgegner! Besiege ihn für {x}× XP.",
@@ -7160,7 +7173,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     <button type="button" class="ev-tabb on" role="tab" aria-selected="true" data-tab="market"><span aria-hidden="true">🌙</span><span id="ev-tab-m"></span></button>
                     <button type="button" class="ev-tabb" role="tab" aria-selected="false" data-tab="coll"><span aria-hidden="true">✨</span><span id="ev-tab-c"></span><b id="ev-found">0/0</b></button>
                 </div>
-                <div id="ev-timer" class="ev-timer"><span aria-hidden="true">🌙</span><span>Nieuwe waren over</span><b id="ev-count">--:--:--</b></div>
+                <div id="ev-timer" class="ev-timer"><span>Nieuwe waren over</span><b id="ev-count">--:--:--</b></div>
                 <div class="ev-scroll" id="ev-scroll">
                     <div id="ev-pane-market" class="ev-pane">
                         <div class="ev-sec"><span>Vanavond te koop</span></div>
@@ -13586,7 +13599,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (meta) { if (xm.tc === null) xm.tc = meta.getAttribute('content'); meta.setAttribute('content', on ? '#06301c' : xm.tc); }
                 if (on) {
                     if (audio.ctx) audio.xmPrep();
-                    if (!xm.deco) { xm.deco = xmBuild(); xmMenRestore(); }
+                    if (!xm.deco) { xm.deco = xmBuild(); xmMenRestore(); xmBuddyAdd(); }
                     let lv = 0;
                     try { lv = Number(sessionStorage.getItem('tafels_xm_snow')) || 0; } catch (e) {}
                     xmSetLevel(lv);
@@ -13632,11 +13645,176 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 xm.deco.insertBefore(m, xm.deco.querySelector('.xm-drift'));
             }
             function xmMenRestore() { xmMenLoad().forEach((x) => xmManAdd(x, false)); }
+
+            // ----- vaste sneeuwpop op 'Wie speelt er?' (kerstthema): groter, met acht tik-grapjes op volgorde -----
+            // Eigen tekening; groepen per lichaamsdeel zodat Web Animations ze los kunnen bewegen (transform-box: view-box,
+            // dus px = eenheden van de viewBox 120×170). Geluiden: bestaande grapjes (playGag, playTitleGag, playJingle).
+            const XM_BUDDY_SVG = '<svg viewBox="0 0 120 170" aria-hidden="true"><defs><radialGradient id="xmb-s" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#f3f8ff"/><stop offset="1" stop-color="#c6d9ee"/></radialGradient></defs>'
+                + '<g class="sm-all" style="transform-origin:60px 167px">'
+                + '<g class="sm-base" style="transform-origin:60px 167px"><ellipse cx="60" cy="134" rx="40" ry="34" fill="url(#xmb-s)"/><ellipse cx="46" cy="119" rx="13" ry="8" fill="#ffffff" opacity="0.75"/></g>'
+                + '<g class="sm-head" style="transform-origin:60px 69px"><ellipse cx="60" cy="47" rx="25" ry="22.5" fill="url(#xmb-s)"/><ellipse cx="49" cy="36" rx="7" ry="4.5" fill="#ffffff" opacity="0.75"/>'
+                + '<g class="sm-cheeks" style="transform-origin:60px 56px"><ellipse cx="44" cy="56" rx="5" ry="3.2" fill="#fb7185" opacity="0.55"/><ellipse cx="76" cy="56" rx="5" ry="3.2" fill="#fb7185" opacity="0.55"/></g>'
+                + '<g class="sm-eyes" style="transform-origin:60px 48px"><ellipse cx="52" cy="48" rx="3.8" ry="4.8" fill="#1e293b"/><ellipse cx="68" cy="48" rx="3.8" ry="4.8" fill="#1e293b"/><circle cx="53.4" cy="46.2" r="1.5" fill="#fff"/><circle cx="69.4" cy="46.2" r="1.5" fill="#fff"/></g>'
+                + '<path d="M51 59 Q60 67 69 59" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>'
+                + '<g class="sm-nose" style="transform-origin:60px 54px"><path d="M59 51.5 L79 55 L59 57.5 Z" fill="#f97316" stroke="#c2410c" stroke-width="0.8" stroke-linejoin="round"/></g>'
+                + '<g class="sm-hat" style="transform-origin:60px 36px"><path d="M36 37 Q35.5 13 60 12 Q84.5 13 84 37 Z" fill="#dc2626"/><path d="M49 16.5 L48 35 M60 13.5 L60 35 M71 16.5 L72 35" stroke="#b91c1c" stroke-width="1.4" opacity="0.7"/><rect x="33.5" y="32" width="53" height="9.5" rx="4.75" fill="#f8fafc"/><circle cx="60" cy="10" r="7.5" fill="#f8fafc"/></g></g>'
+                + '<g class="sm-mid" style="transform-origin:60px 117px">'
+                + '<g class="sm-al" style="transform-origin:34px 89px"><path d="M35 89 L14 73 M24 79.5 L20 69" stroke="#7c4a1e" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="11" cy="71" r="5.5" fill="#dc2626"/><circle cx="14.5" cy="66.5" r="2.3" fill="#dc2626"/></g>'
+                + '<g class="sm-ar" style="transform-origin:86px 89px"><path d="M85 89 L106 73 M96 79.5 L100 69" stroke="#7c4a1e" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="109" cy="71" r="5.5" fill="#dc2626"/><circle cx="105.5" cy="66.5" r="2.3" fill="#dc2626"/></g>'
+                + '<ellipse cx="60" cy="93" rx="30" ry="26" fill="url(#xmb-s)"/><ellipse cx="48" cy="81" rx="9" ry="5.5" fill="#ffffff" opacity="0.75"/><circle cx="60" cy="89" r="2.6" fill="#334155"/><circle cx="60" cy="100" r="2.6" fill="#334155"/>'
+                + '<path d="M36 70 Q60 80 84 70 L84.5 77.5 Q60 87 35.5 77.5 Z" fill="#16a34a"/><path d="M66 79 L71 101 L79 99 L74 77 Z" fill="#15803d"/><path d="M68.6 88 L76.4 86.4 M69.8 93.5 L77.6 91.8" stroke="#86efac" stroke-width="2"/></g>'
+                + '<g class="sm-bird" style="opacity:0;transform-origin:12px 66px"><g transform="translate(12 67) scale(1.45) translate(-12 -67)"><path d="M5 60 L-1 57 L1 63 Z" fill="#0284c7"/><ellipse cx="12" cy="60" rx="7" ry="5.6" fill="#38bdf8"/><ellipse cx="13.5" cy="62" rx="4" ry="3" fill="#fef3c7"/><circle cx="16" cy="55.5" r="4.2" fill="#38bdf8"/><circle cx="17.3" cy="54.8" r="1.1" fill="#0f172a"/><path d="M20 55.5 L23.5 56.5 L20 57.5 Z" fill="#f59e0b"/><g class="sm-wing" style="transform-origin:11px 59px"><path d="M11 59 Q6 52 3 58 Q7 62 11 59 Z" fill="#0ea5e9"/></g><path d="M11 65.5 L11 67.5 M14 65.5 L14 67.5" stroke="#f59e0b" stroke-width="1"/></g></g>'
+                + '</g></svg>';
+            const xmBud = { busy: false, next: 0, blinkT: 0, blinkN: 0 };
+            const xmBudEl = () => (xm.deco ? xm.deco.querySelector('.xm-buddy') : null);
+            const xmBudStill = () => document.body.classList.contains('no-motion') || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+            function xmBuddyAdd() {
+                if (!xm.deco || xmBudEl()) return;
+                const b = document.createElement('div');
+                b.className = 'xm-buddy';
+                b.innerHTML = XM_BUDDY_SVG;
+                xm.deco.insertBefore(b, xm.deco.querySelector('.xm-drift'));
+                xmBuddyIdle();
+            }
+            // af en toe knipperen (losse korte animatie per keer, geen eindeloze animatie)
+            function xmBuddyIdle() {
+                clearTimeout(xmBud.blinkT);
+                if (!xm.on || currentScreen !== 'profiles' || xmBudStill()) return;
+                xmBud.blinkT = setTimeout(() => {
+                    const b = xmBudEl();
+                    if (b && !xmBud.busy && !document.hidden && currentScreen === 'profiles') b.querySelector('.sm-eyes').animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0.1)', offset: 0.5 }, { transform: 'scaleY(1)' }], 170);
+                    xmBuddyIdle();
+                }, [3800, 5200, 4400, 6100][xmBud.blinkN++ % 4]);
+            }
+            const xmR = (d) => `rotate(${d}deg)`;
+            // Elk grapje: geluid, duur (ms) en de bewegingen. a(groep, keyframes, duur, vertraging, easing, herhalingen); p(x, y, aantal, kleuren, kracht, na ms) = sneeuw-/sterretjes.
+            const XM_SNOWY = ['#ffffff', '#e0f2fe', '#bae6fd'];
+            const XM_BUD_GAGS = [
+                {   // 1. zwaaien en hallo zeggen
+                    snd: () => audio.playJingle(), ms: 1400,
+                    run: (a) => {
+                        a('.sm-ar', [{ transform: xmR(0) }, { transform: xmR(-50), offset: 0.15 }, { transform: xmR(-22), offset: 0.3 }, { transform: xmR(-50), offset: 0.45 }, { transform: xmR(-22), offset: 0.6 }, { transform: xmR(-50), offset: 0.75 }, { transform: xmR(0) }], 1300);
+                        a('.sm-head', [{ transform: xmR(0) }, { transform: xmR(7), offset: 0.2 }, { transform: xmR(7), offset: 0.75 }, { transform: xmR(0) }], 1300);
+                        a('.sm-eyes', [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0.45)', offset: 0.2 }, { transform: 'scaleY(0.45)', offset: 0.8 }, { transform: 'scaleY(1)' }], 1200);
+                        a('.sm-all', [{ transform: 'translateY(0)' }, { transform: 'translateY(-8px)', offset: 0.4 }, { transform: 'translateY(0)' }], 380, 0, 'ease-out');
+                    }
+                },
+                {   // 2. muts schiet als een raket omhoog en valt terug
+                    snd: () => audio.playGag(2), ms: 2200,
+                    run: (a) => {
+                        a('.sm-hat', [{ transform: 'translate(0,0) rotate(0deg)' }, { transform: 'translate(-1px,0) rotate(-7deg)', offset: 0.05 }, { transform: 'translate(1px,0) rotate(7deg)', offset: 0.1 }, { transform: 'translate(-1px,0) rotate(-7deg)', offset: 0.15 },
+                            { transform: 'translate(0,3px) rotate(0deg)', offset: 0.18, easing: 'cubic-bezier(.2,.7,.3,1)' }, { transform: 'translate(0,-230px) rotate(540deg)', offset: 0.42 },
+                            { transform: 'translate(0,-236px) rotate(720deg)', offset: 0.55, easing: 'cubic-bezier(.5,0,.9,.5)' }, { transform: 'translate(0,0) rotate(720deg)', offset: 0.8 },
+                            { transform: 'translate(0,-10px) rotate(720deg)', offset: 0.87 }, { transform: 'translate(0,0) rotate(720deg)' }], 2150, 0, 'linear');
+                        a('.sm-eyes', [{ transform: 'translateY(0)' }, { transform: 'translateY(-2.5px)', offset: 0.2 }, { transform: 'translateY(-2.5px)', offset: 0.55 }, { transform: 'translateY(0)', offset: 0.8 }, { transform: 'translateY(0)' }], 2150);
+                        a('.sm-all', [{ transform: 'scale(1,1)' }, { transform: 'scale(1.07,0.9)', offset: 0.3 }, { transform: 'scale(1,1)' }], 320, 1720, 'ease-out');
+                    }
+                },
+                {   // 3. hatsjoe: de wortel vliegt weg en komt terug
+                    snd: () => audio.playGag(9), ms: 2100,
+                    run: (a, p) => {
+                        a('.sm-head', [{ transform: xmR(0) }, { transform: xmR(-9), offset: 0.15 }, { transform: xmR(-7), offset: 0.2 }, { transform: xmR(-17), offset: 0.38 }, { transform: xmR(-17), offset: 0.45 }, { transform: xmR(13), offset: 0.48 }, { transform: xmR(-5), offset: 0.56 }, { transform: xmR(2), offset: 0.63 }, { transform: xmR(0), offset: 0.7 }, { transform: xmR(0) }], 2000);
+                        a('.sm-all', [{ transform: 'scale(1,1)' }, { transform: 'scale(1.03,1.05)', offset: 0.4 }, { transform: 'scale(1.06,0.9)', offset: 0.48 }, { transform: 'scale(1,1)', offset: 0.6 }, { transform: 'scale(1,1)' }], 2000);
+                        a('.sm-nose', [{ transform: 'translate(0,0) rotate(0deg)' }, { transform: 'translate(0,0) rotate(0deg)', offset: 0.47 }, { transform: 'translate(62px,-14px) rotate(260deg)', offset: 0.62 }, { transform: 'translate(30px,-32px) rotate(500deg)', offset: 0.76 }, { transform: 'translate(0,0) rotate(720deg)', offset: 0.9 }, { transform: 'translate(0,0) rotate(720deg)' }], 2000);
+                        a('.sm-eyes', [{ transform: 'scaleY(1)' }, { transform: 'scaleY(1)', offset: 0.38 }, { transform: 'scaleY(0.12)', offset: 0.44 }, { transform: 'scaleY(0.12)', offset: 0.56 }, { transform: 'scaleY(1)', offset: 0.62 }, { transform: 'scaleY(1)' }], 2000);
+                        p(80, 55, 12, XM_SNOWY, 0.7, 950);
+                    }
+                },
+                {   // 4. hoofd draait rond, daarna duizelig
+                    snd: () => audio.playGag(6), ms: 2100,
+                    run: (a, p) => {
+                        a('.sm-head', [{ transform: xmR(0), easing: 'cubic-bezier(.5,0,.6,1)' }, { transform: xmR(1080), offset: 0.45 }, { transform: xmR(1080) }], 2000, 0, 'linear');
+                        a('.sm-all', [{ transform: xmR(0) }, { transform: xmR(-9), offset: 0.2 }, { transform: xmR(8), offset: 0.4 }, { transform: xmR(-6), offset: 0.6 }, { transform: xmR(4), offset: 0.8 }, { transform: xmR(0) }], 1100, 900);
+                        const STARS = ['#fde047', '#facc15', '#fff7ae'];
+                        [1150, 1350, 1550].forEach((t) => p(60, 16, 5, STARS, 0.5, t));
+                    }
+                },
+                {   // 5. boing: springen met uitrekken en indeuken
+                    snd: () => audio.playGag(0), ms: 1000,
+                    run: (a, p) => {
+                        a('.sm-all', [{ transform: 'translateY(0) scale(1,1)' }, { transform: 'translateY(0) scale(1.12,0.86)', offset: 0.08, easing: 'cubic-bezier(.2,.8,.4,1)' },
+                            { transform: 'translateY(-46px) scale(0.92,1.1)', offset: 0.26, easing: 'cubic-bezier(.6,0,.8,.4)' }, { transform: 'translateY(0) scale(1.1,0.88)', offset: 0.42, easing: 'cubic-bezier(.2,.8,.4,1)' },
+                            { transform: 'translateY(-20px) scale(0.97,1.04)', offset: 0.56, easing: 'cubic-bezier(.6,0,.8,.4)' }, { transform: 'translateY(0) scale(1.05,0.95)', offset: 0.68 },
+                            { transform: 'translateY(-7px) scale(1,1)', offset: 0.79 }, { transform: 'translateY(0) scale(1.02,0.98)', offset: 0.9 }, { transform: 'translateY(0) scale(1,1)' }], 950, 0, 'linear');
+                        a('.sm-al', [{ transform: xmR(0) }, { transform: xmR(22), offset: 0.26 }, { transform: xmR(0), offset: 0.42 }, { transform: xmR(12), offset: 0.56 }, { transform: xmR(0), offset: 0.68 }, { transform: xmR(0) }], 950);
+                        a('.sm-ar', [{ transform: xmR(0) }, { transform: xmR(-22), offset: 0.26 }, { transform: xmR(0), offset: 0.42 }, { transform: xmR(-12), offset: 0.56 }, { transform: xmR(0), offset: 0.68 }, { transform: xmR(0) }], 950);
+                        p(60, 164, 8, XM_SNOWY, 0.6, 400);
+                    }
+                },
+                {   // 6. een vogeltje landt op de want, tjilpt drie keer en vliegt weg
+                    snd: () => audio.playGag(3), ms: 2300,
+                    run: (a) => {
+                        const at = (x, y, o) => ({ transform: `translate(${x}px,${y}px)`, opacity: 1, offset: o });
+                        a('.sm-bird', [{ transform: 'translate(95px,-120px)', opacity: 0 }, Object.assign(at(70, -95, 0.05), { easing: 'ease-out' }), at(0, 0, 0.22),
+                            at(0, -4, 0.33), at(0, 0, 0.36), at(0, -4, 0.46), at(0, 0, 0.49), at(0, -4, 0.59), at(0, 0, 0.62),
+                            Object.assign(at(0, 0, 0.76), { easing: 'ease-in' }), at(-80, -140, 0.95), { transform: 'translate(-90px,-150px)', opacity: 0 }], 2300, 0, 'linear');
+                        const flap = [{ transform: xmR(0) }, { transform: xmR(-40) }, { transform: xmR(0) }];
+                        a('.sm-wing', flap, 120, 0, 'linear', 4);
+                        a('.sm-wing', flap, 120, 1750, 'linear', 4);
+                        a('.sm-eyes', [{ transform: 'translate(0,0)' }, { transform: 'translate(-2.5px,-1.5px)', offset: 0.2 }, { transform: 'translate(-2.5px,-1.5px)', offset: 0.76 }, { transform: 'translate(-2px,-3px)', offset: 0.9 }, { transform: 'translate(0,0)' }], 2300);
+                        a('.sm-head', [{ transform: xmR(0) }, { transform: xmR(-6), offset: 0.25 }, { transform: xmR(-6), offset: 0.75 }, { transform: xmR(0) }], 2300);
+                        a('.sm-al', [{ transform: xmR(0) }, { transform: xmR(0), offset: 0.2 }, { transform: xmR(7), offset: 0.26 }, { transform: xmR(0), offset: 0.34 }, { transform: xmR(0), offset: 0.76 }, { transform: xmR(-6), offset: 0.8 }, { transform: xmR(0) }], 2300);
+                    }
+                },
+                {   // 7. opblazen als een ballon, knal, en weer gewoon
+                    snd: () => audio.playGag(8), ms: 2100,
+                    run: (a, p) => {
+                        const S = (k, o, e) => Object.assign({ transform: `scale(${k})`, offset: o }, e ? { easing: e } : {});
+                        a('.sm-all', [S(1, 0), S(1.08, 0.1, 'ease-out'), S(1.08, 0.14), S(1.16, 0.24), S(1.16, 0.29), S(1.25, 0.38), S(1.29, 0.47), S(0.86, 0.5), S(1.07, 0.55), S(0.97, 0.6), S(1, 0.66), S(1, 1)], 2100, 0, 'linear');
+                        a('.sm-eyes', [{ transform: 'scale(1,1)' }, { transform: 'scale(1.2,1.2)', offset: 0.4 }, { transform: 'scale(1.25,1.25)', offset: 0.47 }, { transform: 'scale(1,0.1)', offset: 0.5 }, { transform: 'scale(1,0.1)', offset: 0.56 }, { transform: 'scale(1,1)', offset: 0.62 }, { transform: 'scale(1,1)' }], 2100);
+                        a('.sm-cheeks', [{ transform: 'scale(1)' }, { transform: 'scale(1.5)', offset: 0.47 }, { transform: 'scale(1)', offset: 0.5 }, { transform: 'scale(1)' }], 2100);
+                        a('.sm-head', [{ transform: 'translateY(0)' }, { transform: 'translateY(-6px)', offset: 0.5 }, { transform: 'translateY(0)' }], 260, 1640);
+                        p(60, 92, 16, XM_SNOWY, 1, 1000);
+                    }
+                },
+                {   // 8. de drie ballen springen uit elkaar en landen weer op elkaar
+                    snd: () => audio.playTitleGag('scatter'), ms: 1900,
+                    run: (a) => {
+                        a('.sm-base', [{ transform: 'scale(1,1)' }, { transform: 'scale(1.12,0.84)', offset: 0.05 }, { transform: 'scale(1,1)', offset: 0.14 }, { transform: 'scale(1,1)', offset: 0.6 }, { transform: 'scale(1.08,0.9)', offset: 0.64 }, { transform: 'scale(1,1)', offset: 0.72 }, { transform: 'scale(1,1)' }], 1800);
+                        a('.sm-mid', [{ transform: 'translate(0,0) rotate(0deg)', easing: 'cubic-bezier(.2,.8,.4,1)' }, { transform: 'translate(-8px,-48px) rotate(-24deg)', offset: 0.25 },
+                            { transform: 'translate(-8px,-50px) rotate(-30deg)', offset: 0.47, easing: 'cubic-bezier(.6,0,.9,.5)' }, { transform: 'translate(0,0) rotate(0deg)', offset: 0.62 },
+                            { transform: 'translate(0,-5px) rotate(0deg)', offset: 0.67 }, { transform: 'translate(0,0) rotate(0deg)', offset: 0.72 }, { transform: 'translate(0,0) rotate(0deg)' }], 1800, 0, 'linear');
+                        a('.sm-head', [{ transform: 'translate(0,0) rotate(0deg)', easing: 'cubic-bezier(.2,.8,.4,1)' }, { transform: 'translate(10px,-100px) rotate(40deg)', offset: 0.3 },
+                            { transform: 'translate(10px,-104px) rotate(200deg)', offset: 0.48, easing: 'cubic-bezier(.6,0,.9,.5)' }, { transform: 'translate(0,0) rotate(360deg)', offset: 0.7 },
+                            { transform: 'translate(0,-7px) rotate(360deg)', offset: 0.75 }, { transform: 'translate(0,0) rotate(360deg)', offset: 0.8 }, { transform: 'translate(0,0) rotate(360deg)' }], 1800, 0, 'linear');
+                    }
+                }
+            ];
+            function xmBuddyTap() {
+                const b = xmBudEl();
+                if (!b || xmBud.busy) return;
+                audio.unlock();
+                const g = XM_BUD_GAGS[xmBud.next];
+                xmBud.next = (xmBud.next + 1) % XM_BUD_GAGS.length;
+                xmBud.busy = true;
+                setTimeout(() => { xmBud.busy = false; }, g.ms);
+                g.snd();
+                if (xmBudStill()) return;   // rustige modus / minder beweging: alleen het geluid
+                const a = (sel, kf, dur, delay = 0, easing = 'ease-in-out', iterations = 1) => {
+                    const el = b.querySelector(sel);
+                    if (el) el.animate(kf, { duration: dur, delay, easing, iterations });
+                };
+                const p = (vx, vy, n, pal, pw, after) => {
+                    if (!vfx.particles) return;
+                    setTimeout(() => {
+                        if (currentScreen !== 'profiles') return;
+                        const r = b.getBoundingClientRect();
+                        fx.spawnSparkles(r.left + vx * r.width / 120, r.top + vy * r.height / 170, n, pal, pw);
+                    }, after);
+                };
+                g.run(a, p);
+            }
             document.addEventListener('pointerdown', (e) => {
                 if (!xm.on || !xm.deco || currentScreen !== 'profiles') return;
                 if (e.target.closest && e.target.closest('button, a, input, select, textarea, label, [role="button"], [role="switch"], [role="tab"], .bx-modal, .modal-backdrop')) return;
+                // tik op de vaste sneeuwpop (die ligt onder de app-laag, dus hier zelf raken)
+                const bud = xmBudEl();
+                if (bud && !(e.button > 0)) {
+                    const r = bud.getBoundingClientRect();
+                    if (r.width && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) { xmBuddyTap(); return; }
+                }
                 const s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--xm-drift')) || 0.3;
-                if (e.clientY < window.innerHeight - Math.max(28, 70 * s * 0.8)) return;
+                if (e.clientY < window.innerHeight - Math.max(48, 210 * s * 0.9)) return;   // op de profielkeuze is de heuvel 210px hoog   // onderste strook (minstens 48px: met een vinger goed te raken)
                 const now = performance.now();
                 xmTaps.n = now - xmTaps.at < 1200 ? xmTaps.n + 1 : 1;
                 xmTaps.at = now;
@@ -13851,7 +14029,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 sbSync(name);
                 if (name === 'start') { renderMastery(); bnRenderBanner(); setTimeout(() => { if (wnMaybeShow()) return; bnMaybeAnnounce(); evMaybeAnnounce(); shMaybeAnnounce(); nyOnStart(); }, 700); } else nyClear();
                 if (prevScreen === 'evening' && name !== 'evening') evLeave();
-                if (name === 'profiles') renderProfiles();
+                if (name === 'profiles') { renderProfiles(); xmBuddyIdle(); }
                 if (name === 'profile') renderProfilePage();
                 // Menumuziek loopt door over profielen, instellingen, tafelkeuze en statistieken; de puntenwinkel heeft een eigen nummer
                 audio.setScreenMusic(musicKeyFor(name));
@@ -13871,6 +14049,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     entering.classList.add('scr-in');
                     setTimeout(() => entering.classList.remove('scr-in'), 1000);
                 }
+                if (navReady) navSync();   // terugknop: stappen bijwerken (zie NAV_RES)
             }
 
             function setInputMode(mode) {
@@ -16208,48 +16387,67 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 setTimeout(() => toast.remove(), 2000);
             }
 
-            // Android-terugknop: stap voor stap terug in de app, pas daarna sluiten
-            let lastBackAt = 0;
-            history.pushState({ tafels: 1 }, '');
-            window.addEventListener('popstate', () => {
-                if (bxCloseTopLayer()) {
-                    history.pushState({ tafels: 1 }, '');
-                } else if (currentScreen === 'boost' || currentScreen === 'champ') {
-                    showScreen('start');
-                    history.pushState({ tafels: 1 }, '');
-                } else if (!els.modalHeatmap.classList.contains('hidden')) {
-                    els.modalHeatmap.classList.add('hidden');
-                    history.pushState({ tafels: 1 }, '');
-                } else if (currentScreen === 'settings') {
-                    showScreen(state.settingsFrom);
-                    history.pushState({ tafels: 1 }, '');
-                } else if (currentScreen === 'evening') {
+            // Android-terugknop: elke druk is één stap omhoog. Dieper menu → profiel → tafelkeuze → profielkeuze;
+            // op de profielkeuze (zonder open venster) sluit terug de app.
+            // Chrome slaat bij de terugknop geschiedenisstappen over die zonder tik zijn toegevoegd, en na een
+            // terug-stap telt een eerdere tik niet meer mee (history manipulation intervention). Een pushState
+            // ín de popstate maakte daarom alle stappen "overslaanbaar": de tweede keer terug zonder tik
+            // ertussen sloot de app. Nu: na een tik vullen we een voorraad stappen aan (NAV_RES) en na terug
+            // voegen we zelf niets toe. Op de profielkeuze gaan we terug naar de eerste stap, zodat terug daar sluit.
+            const NAV_RES = 8;
+            let navH = (history.state && history.state.tafels && history.state.d) || 0;   // aantal eigen stappen boven de eerste
+            let navAct = false, navTrim = false;
+            var navReady = false;   // var: showScreen loopt al tijdens het opstarten, vóór deze regel
+            function navLayerOpen() {
+                return !bxOverlaysClosed() || !evEl.msg.classList.contains('hidden') || !shMsgEl.classList.contains('hidden') || !bnMsgEl.classList.contains('hidden') || !document.getElementById('av-view').classList.contains('hidden') || !els.modalHeatmap.classList.contains('hidden');
+            }
+            function navAtRoot() {
+                return currentScreen === 'profiles' && !navLayerOpen() && !pfPendingDelete && !pfManaging && (pfEl.create.classList.contains('hidden') || !profilesData.list.length);
+            }
+            function navSync() {
+                if (navTrim) return;
+                if (navAtRoot()) {
+                    if (navH > 0) { navTrim = true; history.go(-navH); }
+                    return;
+                }
+                if (!navAct) return;   // zonder tik geen stappen toevoegen (die zou Chrome overslaan)
+                while (navH < NAV_RES) history.pushState({ tafels: 1, d: ++navH }, '');
+            }
+            // Tikken en toetsen geven Chrome een 'user activation'; daarna mogen er weer stappen bij
+            const navOnAct = (e) => {
+                if (!e.isTrusted || (e.type === 'keydown' && e.key === 'Escape')) return;
+                navAct = true;
+                setTimeout(navSync, 0);
+            };
+            ['pointerup', 'touchend', 'mousedown', 'keydown', 'click'].forEach((t) => window.addEventListener(t, navOnAct, { capture: true, passive: true }));
+            function navBackStep() {
+                if (bxCloseTopLayer()) return;
+                if (currentScreen === 'boost' || currentScreen === 'champ') showScreen('start');
+                else if (!els.modalHeatmap.classList.contains('hidden')) els.modalHeatmap.classList.add('hidden');
+                else if (currentScreen === 'settings') { state.rangePending = 0; showScreen(state.settingsFrom); }   // zoals de Terug-knop
+                else if (currentScreen === 'evening') {
                     if (!evEl.intro.classList.contains('hidden')) evEl.intro.classList.add('hidden');
                     else if (!evEl.sheet.classList.contains('hidden')) evCloseSheet();
                     else showScreen('profile');
-                    history.pushState({ tafels: 1 }, '');
                 } else if (currentScreen === 'market') {
                     if (!mkSheetEl.classList.contains('hidden')) closeSheet(); else showScreen('profile');
-                    history.pushState({ tafels: 1 }, '');
                 } else if (currentScreen === 'profile') {
                     if (!evEl.sheet.classList.contains('hidden')) evCloseSheet(); else showScreen('start');
-                    history.pushState({ tafels: 1 }, '');
-                } else if (currentScreen === 'bonus') {
-                    bnBack();
-                    history.pushState({ tafels: 1 }, '');
-                } else if (currentScreen === 'quiz') {
-                    quizQuitPress(true);
-                    history.pushState({ tafels: 1 }, '');
-                } else if (!(currentScreen === 'start' || (currentScreen === 'profiles' && !state.profileId))) {
-                    exitToStart();
-                    history.pushState({ tafels: 1 }, '');
-                } else if (Date.now() - lastBackAt > 2000) {
-                    lastBackAt = Date.now();
-                    history.pushState({ tafels: 1 }, '');
-                    showToast(_t('toast.back'));
-                } else {
-                    history.back();
-                }
+                } else if (currentScreen === 'bonus') bnBack();
+                else if (currentScreen === 'quiz') quizQuitPress(true);
+                else if (currentScreen === 'profiles') {
+                    if (pfPendingDelete) { pfPendingDelete = null; renderProfiles(); }
+                    else if (pfManaging) { pfManaging = false; renderProfiles(); }
+                    else if (!pfEl.create.classList.contains('hidden') && profilesData.list.length) hideProfileCreate();
+                } else if (currentScreen === 'start') openProfiles();
+                else exitToStart();
+            }
+            window.addEventListener('popstate', (e) => {
+                navH = (e.state && e.state.tafels && e.state.d) || 0;
+                if (navTrim) { navTrim = false; navSync(); return; }   // zelf teruggesprongen op de profielkeuze
+                navAct = false;
+                navBackStep();
+                navSync();
             });
 
             let deferredInstall = null;
@@ -16583,6 +16781,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             function showProfileCreate() {
+                document.body.classList.add('pf-creating');
                 pfEl.list.classList.add('hidden');
                 pfEl.manage.classList.add('hidden');
                 pfEl.create.classList.remove('hidden');
@@ -16600,6 +16799,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 setTimeout(() => { try { pfEl.name.focus(); } catch (e) {} }, 50);
             }
             function hideProfileCreate() {
+                document.body.classList.remove('pf-creating');
                 pfEl.create.classList.add('hidden');
                 pfEl.list.classList.remove('hidden');
                 try { pfEl.name.blur(); } catch (e) {}
@@ -20032,7 +20232,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '87.0';
+            const APP_VERSION = '88.4';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
@@ -20620,6 +20820,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     showScreen('settings');
                 }
             } catch (e) {}
+            navReady = true;
+            navSync();
         });
     </script>
 </body>

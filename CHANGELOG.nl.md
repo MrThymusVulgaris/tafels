@@ -4,6 +4,14 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 
 ## 2026-12-14
 
+- **v88**
+  - De Android-terugknop gaat per druk één niveau omhoog: diepere menu's gaan terug naar de profielpagina, de profielpagina naar de tafelkeuze, de tafelkeuze naar de profielkeuze, en op de profielkeuze sluit hij de app. De profielkeuze sluit eerst haar eigen formulier, verwijderbevestiging of beheermodus.
+  - Geschiedenisstappen voor de terugknop worden alleen direct na een tik of toetsaanslag toegevoegd en niet meer opnieuw in de popstate-handler. Chrome slaat stappen over die een pagina zonder user activation toevoegt en telt een eerdere tik na een terug-navigatie niet meer mee, waardoor de app bij een tweede druk op terug zonder tik ertussen dichtging. Een voorraad stappen wordt bij elke tik aangevuld en teruggespoeld zodra de profielkeuze bereikt is.
+  - Kerstthema: sneeuwlaagjes op kaarten en knoppen springen in naar verhouding van de hoekstraal van elk element, zodat hun uiteinden op de afgeronde hoeken rusten in plaats van erboven te zweven.
+  - Kerstthema: lijsten die scrollen krijgen extra ruimte onderaan, zodat hun laatste tegel (zoals Privacy in de instellingen) boven de sneeuwduin kan scrollen.
+  - Kerstthema: het gebaar voor de kleine verrassing in de sneeuw op het welkomstscherm heeft een groter tikvlak.
+  - Kerstthema: een grotere, vriendelijkere sneeuwpop staat nu altijd in de sneeuw op het welkomstscherm en knippert af en toe. Elke tik speelt de volgende van een reeks korte tekenfilmanimaties met geluid, gemaakt met de Web Animations API op losse SVG-groepen (alleen transform en opacity, geen eindeloze animaties) en de bestaande gesynthetiseerde geluidseffecten. De sneeuwpop ligt onder de app-laag, dus de bestaande pointer-handler test zelf of hij geraakt wordt; hij verdwijnt zolang er een nieuw profiel wordt gemaakt, en de rustige modus en minder beweging spelen alleen het geluid. De sneeuwduin op het welkomstscherm is hoger, met de sneeuwpoppen erin.
+  - Avondmarkt: het aftellen tot de nieuwe waren heeft geen maanpictogram meer ervoor.
 - **v87**
   - De paginahoogte volgt het zichtbare deel van het scherm (visual viewport) in plaats van alleen de dynamische viewport-eenheid. Die hoogte wordt opnieuw gemeten bij elke maatwijziging, als de app weer op de voorgrond komt en kort na het starten, zodat een statusbalk die later verschijnt de onderste knoppen niet meer uit beeld duwt. Als het zichtbare deel kleiner is dan het venster dat de browser doorgeeft, blijven ook vensters daarbinnen.
 - **v86**
