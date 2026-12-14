@@ -14,6 +14,42 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Tafels">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <script>
+        /* Schermpassing (v87): --app-h volgt de echt zichtbare hoogte. Sommige Android-telefoons geven na het
+           openen (statusbalk verschijnt later) een te groot venster door aan de pagina; 100dvh bleef dan te hoog
+           en de onderste knoppen vielen onder de rand. We meten opnieuw bij elke maatwijziging, bij terugkomen en
+           een paar keer kort na het starten, en nemen de kleinste betrouwbare hoogte. */
+        (function () {
+            var de = document.documentElement, vv = window.visualViewport, lastH = 0, lastFix = null;
+            function typing() {
+                var a = document.activeElement;
+                return !!a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable);
+            }
+            function fit() {
+                var h = window.innerHeight, c = de.clientHeight, fix = false, t = typing();
+                if (c > 200 && c < h) h = c;
+                // Zichtbaar deel (visual viewport) alleen gebruiken zonder toetsenbord en zonder inzoomen
+                if (vv && !t && Math.abs(vv.scale - 1) < 0.01 && vv.height > 200 && vv.height < h - 2) { h = vv.height; fix = true; }
+                h = Math.floor(h);
+                if (h > 0 && h !== lastH) { lastH = h; de.style.setProperty('--app-h', h + 'px'); }
+                if (fix !== lastFix) { lastFix = fix; de.classList.toggle('vfit', fix); }
+                if (!t) {
+                    if (window.scrollY || window.pageYOffset) window.scrollTo(0, 0);
+                    if (document.body && document.body.scrollTop) document.body.scrollTop = 0;
+                }
+            }
+            function later() { fit(); setTimeout(fit, 250); setTimeout(fit, 1000); setTimeout(fit, 3000); }
+            fit();
+            window.addEventListener('resize', fit);
+            window.addEventListener('orientationchange', later);
+            window.addEventListener('pageshow', later);
+            window.addEventListener('focus', later);
+            window.addEventListener('load', later);
+            document.addEventListener('visibilitychange', function () { if (!document.hidden) later(); });
+            document.addEventListener('focusout', function () { setTimeout(fit, 350); });
+            if (vv) vv.addEventListener('resize', fit);
+        })();
+    </script>
     <style>
         /* ============================================================================
            1. RESET, DESIGN TOKENS & VIEWPORT-VERGRENDELING (100dvh, GEEN SCROLLEN)
@@ -83,8 +119,10 @@
             width: 100%;
             height: 100vh;
             height: 100dvh;
+            height: var(--app-h, 100dvh);
             max-height: 100vh;
             max-height: 100dvh;
+            max-height: var(--app-h, 100dvh);
             overflow: hidden;
             overscroll-behavior: none;
             background-color: var(--bg-page);
@@ -96,6 +134,10 @@
             -webkit-user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
+        /* Schermpassing (v87): als het zichtbare deel kleiner is dan wat de browser als venster opgeeft
+           (Android meldt de statusbalk soms te laat), zet het script hieronder html.vfit. De body wordt dan
+           ook het kader voor alle vaste (position: fixed) lagen, zodat vensters en de onderbalk binnen beeld blijven. */
+        html.vfit body { contain: layout; }
 
         button {
             font-family: inherit;
@@ -19990,7 +20032,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '86.5';
+            const APP_VERSION = '87.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;

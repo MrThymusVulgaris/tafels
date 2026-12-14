@@ -4,6 +4,8 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 
 ## 2026-12-14
 
+- **v87**
+  - De paginahoogte volgt het zichtbare deel van het scherm (visual viewport) in plaats van alleen de dynamische viewport-eenheid. Die hoogte wordt opnieuw gemeten bij elke maatwijziging, als de app weer op de voorgrond komt en kort na het starten, zodat een statusbalk die later verschijnt de onderste knoppen niet meer uit beeld duwt. Als het zichtbare deel kleiner is dan het venster dat de browser doorgeeft, blijven ook vensters daarbinnen.
 - **v86**
   - Boosterkaarten die voor een ronde zijn gekozen, gaan bij de start van de ronde uit de verzameling in plaats van aan het eind, zodat je ze bij stoppen niet meer voor de volgende ronde houdt.
   - Stoppen met een ronde nadat het zegel van de avondmarkt is gebroken, past de eindstraf van het zegel toe op de XP die de ronde tot dan toe opleverde, net als bij uitspelen.

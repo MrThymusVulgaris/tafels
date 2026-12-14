@@ -4,6 +4,8 @@
 
 ## 2026-12-14
 
+- **v87**
+  - Die Seitenhöhe folgt dem sichtbaren Teil des Bildschirms (Visual Viewport), statt sich nur auf die dynamische Viewport-Einheit zu verlassen. Sie wird bei jeder Größenänderung, beim Zurückkehren in den Vordergrund und kurz nach dem Start neu gemessen, sodass eine spät erscheinende Statusleiste die unteren Knöpfe nicht mehr aus dem Bild schiebt. Ist der sichtbare Bereich kleiner als das Fenster, das der Browser meldet, bleiben auch Fenster darin.
 - **v86**
   - Für eine Runde gewählte Boosterkarten werden beim Start der Runde aus der Sammlung genommen statt am Ende, sodass man sie beim Abbrechen nicht mehr für die nächste Runde behält.
   - Wer eine Runde abbricht, nachdem das Siegel vom Nachtmarkt gebrochen ist, bekommt die Endstrafe des Siegels auf die bis dahin in der Runde verdienten XP, genau wie beim Zuendespielen.

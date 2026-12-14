@@ -4,6 +4,8 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 ## 2026-12-14
 
+- **v87**
+  - The page height follows the visible part of the screen (visual viewport) instead of relying on the dynamic viewport unit alone. It is measured again on every resize, when the app comes back to the foreground and shortly after launch, so a status bar that appears late no longer pushes the bottom buttons off screen. When the visible area is smaller than the window the browser reports, overlays are kept inside it too.
 - **v86**
   - Booster cards chosen for a round are taken from the collection when the round starts instead of when it ends, so stopping a round no longer keeps them for the next one.
   - Stopping a round after the night market seal has cracked applies the seal's end-of-round penalty to the XP earned in that round so far, the same way finishing the round would.
