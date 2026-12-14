@@ -12,6 +12,8 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
   - Christmas theme: the gesture for the small surprise in the snow on the welcome screen has a larger touch area.
   - Christmas theme: a bigger, friendlier snowman now always stands in the snow on the welcome screen and blinks now and then. Each tap plays the next of a series of short cartoon animations with sound, made with the Web Animations API on separate SVG groups (transform and opacity only, no endless animations) and the existing synthesized sound effects. The snowman sits below the app layer, so the existing pointer handler hit-tests it; it hides while a new profile is being created, and calm mode and reduced motion only play the sound. The snow drift on the welcome screen is taller, with the snowmen standing in it.
   - Night market: the countdown to new wares no longer has a moon icon in front of it.
+- **v87**
+  - The page height follows the visible part of the screen (visual viewport) instead of relying on the dynamic viewport unit alone. It is measured again on every resize, when the app comes back to the foreground and shortly after launch, so a status bar that appears late no longer pushes the bottom buttons off screen. When the visible area is smaller than the window the browser reports, overlays are kept inside it too.
 - **v86**
   - Booster cards chosen for a round are taken from the collection when the round starts instead of when it ends, so stopping a round no longer keeps them for the next one.
   - Stopping a round after the night market seal has cracked applies the seal's end-of-round penalty to the XP earned in that round so far, the same way finishing the round would.
