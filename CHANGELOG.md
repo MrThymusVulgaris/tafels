@@ -15,6 +15,8 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
   - Backups can contain all profiles in one file (a new file format version next to the single-profile one). With more than one profile the backup card offers a choice between the current profile and all profiles. Restoring such a file handles each profile like a single-profile restore: same id or same name is replaced, the rest is added.
   - The welcome screen has a button to restore a backup straight away, for a new phone or a reinstalled app.
   - A short "New in the app" window in the app's language, shown once per profile after an update, with only the points that apply to that player. New profiles skip it. Its icon pops in once and does not loop.
+  - Style rules and animations that no screen uses any more are removed.
+  - The web app manifest also has the app name, short name and description in English and German. Browsers that support manifest localization show them for those languages; others keep the Dutch name.
 - **v85**
   - Performance on mid-range phones: infinite animations that changed box-shadow, background-position, text-shadow or drop-shadow filters made the browser restyle and repaint on the main thread every frame. They are replaced by versions that only animate transform and opacity on the compositor.
   - Glows (the NEW badge, new and rare cards in the collection, on the pack opening screen and in the card view) are fixed shadows, or a separate glow layer whose opacity pulses.
