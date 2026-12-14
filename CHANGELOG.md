@@ -19,6 +19,7 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
   - The web app manifest also has the app name, short name and description in English and German. Browsers that support manifest localization show them for those languages; others keep the Dutch name.
   - A small seasonal surprise on the start screen around the turn of the year, in all three languages. It uses the existing particle effects and sounds and stops as soon as the start screen is left.
   - A small surprise hidden in the snow of the winter theme on the welcome screen. It only appears after a deliberate gesture and lasts until the app is closed.
+  - English and German texts proofread, with clearer wording in a number of places. The explanation of booster cards in all three languages now says that played cards are used up when the round starts.
 - **v85**
   - Performance on mid-range phones: infinite animations that changed box-shadow, background-position, text-shadow or drop-shadow filters made the browser restyle and repaint on the main thread every frame. They are replaced by versions that only animate transform and opacity on the compositor.
   - Glows (the NEW badge, new and rare cards in the collection, on the pack opening screen and in the card view) are fixed shadows, or a separate glow layer whose opacity pulses.
