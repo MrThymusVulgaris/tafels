@@ -2,6 +2,11 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-15
+
+- **v89**
+  - The pack collection and the card choice before a round both list booster cards from the rarest to the most common, taken from one shared sorted list, so the order is the same on both screens. Cards of the same rarity keep their fixed order.
+
 ## 2026-12-14
 
 - **v88**

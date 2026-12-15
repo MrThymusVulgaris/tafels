@@ -2,6 +2,11 @@
 
 Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van technische wijzigingen. De versie (`v1.N`) staat in de app, onderaan het profielscherm en in de instellingen. Dit is de Nederlandse vertaling van `CHANGELOG.md`.
 
+## 2026-12-15
+
+- **v89**
+  - De verzameling van pakjeskaarten en de kaartkeuze voor een ronde tonen boosterkaarten allebei van meest naar minst zeldzaam, uit één gedeelde gesorteerde lijst, zodat de volgorde op beide schermen gelijk is. Kaarten van dezelfde zeldzaamheid houden hun vaste volgorde.
+
 ## 2026-12-14
 
 - **v88**

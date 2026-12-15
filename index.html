@@ -13300,6 +13300,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             _locFlat(BX_TYPE_LABEL, 'ctype');
             const BX_BY_ID = {};
             BX_CARDS.forEach((c) => { BX_BY_ID[c.id] = c; });
+            // Kaarten in beeld (verzameling en kaartkeuze voor een ronde): van meest naar minst zeldzaam.
+            // sort() is stabiel, dus binnen een zeldzaamheid blijft de volgorde van BX_CARDS.
+            const BX_SHOW = BX_CARDS.slice().sort((a, b) => BX_RARITY[b.r].rank - BX_RARITY[a.r].rank);
             const BX_MAX = 3;
             const newTally = () => ({ correct: 0, base: 0, streakXP: 0, speedXP: 0, fastCount: 0, chests: 0, chestXP: 0, diff: { known: { n: 0, xp: 0 }, hard: { n: 0, xp: 0 }, boss: { n: 0, xp: 0 } } });
             // Tijdbonus (seconden voor de hele ronde van 20 vragen); makkelijk aan te passen
@@ -18265,7 +18268,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 open.textContent = un < 1 ? (endgame ? _t('bx.play') : _t('bx.earn')) : _t('bx.open');
                 const found = BX_CARDS.filter((c) => (d.got[c.id] || 0) > 0).length;
                 document.getElementById('bxs-found').textContent = `${found}/${BX_CARDS.length}`;
-                document.getElementById('bxs-grid').innerHTML = BX_CARDS.map((c) => bxCardHTML(c, { tag: 'button', mini: true, lock: !(d.got[c.id] > 0), count: d.have[c.id] || 0, fresh: bxIsNew(d, c.id), cls: (d.have[c.id] || 0) < 1 && d.got[c.id] > 0 ? 'dim' : '' })).join('');
+                document.getElementById('bxs-grid').innerHTML = BX_SHOW.map((c) => bxCardHTML(c, { tag: 'button', mini: true, lock: !(d.got[c.id] > 0), count: d.have[c.id] || 0, fresh: bxIsNew(d, c.id), cls: (d.have[c.id] || 0) < 1 && d.got[c.id] > 0 ? 'dim' : '' })).join('');
             }
 
             // ----- grote kaartvoorbeeld vanuit de verzameling -----
@@ -18339,7 +18342,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function bxRenderPick() {
                 const d = bxLoad();
                 const full = bxPick.sel.length >= BX_MAX;
-                const owned = BX_CARDS.filter((c) => (d.have[c.id] || 0) > 0).sort((a, b) => BX_RARITY[b.r].rank - BX_RARITY[a.r].rank);
+                const owned = BX_SHOW.filter((c) => (d.have[c.id] || 0) > 0);
                 document.getElementById('bxp-grid').innerHTML = owned.map((c) => {
                     const on = bxPick.sel.includes(c.id);
                     return bxCardHTML(c, { tag: 'button', count: d.have[c.id], cls: `pickable${on ? ' sel' : ''}${on && bxPick.pop === c.id ? ' pop' : ''}${full && !on ? ' dim' : ''}` });
@@ -20232,7 +20235,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '88.4';
+            const APP_VERSION = '89.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;

@@ -2,6 +2,11 @@
 
 Änderungen an Einmaleins üben (Tafels Oefenen), neueste zuerst, mit einer Liste der technischen Änderungen pro Version. Die Version (`v1.N`) steht in der App, unten auf dem Profilbildschirm und in den Einstellungen. Dies ist die deutsche Übersetzung von `CHANGELOG.md`.
 
+## 2026-12-15
+
+- **v89**
+  - Die Päckchen-Sammlung und die Kartenauswahl vor einer Runde zeigen Boosterkarten beide von der seltensten bis zur häufigsten, aus einer gemeinsamen sortierten Liste, sodass die Reihenfolge auf beiden Bildschirmen gleich ist. Karten derselben Seltenheit behalten ihre feste Reihenfolge.
+
 ## 2026-12-14
 
 - **v88**
