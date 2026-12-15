@@ -3506,9 +3506,9 @@ body.no-motion .bxo-rays { animation: none !important; }
         .ev-stake.crack .es-crack path { stroke-dasharray: 60; animation: esDraw 0.35s ease-out 0.12s backwards; }
         @keyframes esCrack { 0% { transform: scale(1); } 15% { transform: scale(1.22) rotate(-4deg); } 30% { transform: translateX(-5px) rotate(3deg); } 45% { transform: translateX(4px) rotate(-2deg); } 60% { transform: translateX(-3px); } 80% { transform: translateX(1px); } 100% { transform: scale(1); } }
         @keyframes esDraw { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
-        /* v89: boosterkaarten die in een ronde op kunnen gaan (schilden, perfecte ronde, Vliegende start): badges op de onderrand
-           van de sommenkaart, naast elkaar zoals het avondzegel boven, maar met eigen bewegingen: een badge draait als een kaart
-           binnen en weer weg, een gebruikt schild tolt omhoog. Geen eindeloze animaties. */
+        /* v89: ingezette boosterkaarten als badges op de onderrand van de sommenkaart, naast elkaar zoals het avondzegel boven,
+           maar met eigen bewegingen: een badge draait als een kaart binnen en weer weg, een embleem springt op als de kaart punten
+           oplevert, een gebruikt schild tolt omhoog. Geen eindeloze animaties. */
         .bx-keep { position: absolute; bottom: -12px; left: 18px; z-index: 3; display: flex; gap: 6px; pointer-events: none; }
         /* v1.89.3: badges hebben dezelfde kleur als het sommenvenster op die plek (onderkant) en wisselen mee met reeks, pittig en eindbaas.
            Volgorde zoals hierboven: reeksniveaus eerst, pittig/eindbaas gaan voor. --qc-bg = achtergrond, --qc-ink = tekst, --qc-chip = teller. */
@@ -3535,6 +3535,12 @@ body.no-motion .bxo-rays { animation: none !important; }
         .bx-keep.many .bxk-b:not(:has(.bxk-ct)) { padding: 2px 0; border-color: transparent; background: none; box-shadow: none; }
         .bx-keep.many .bxk-b:not(:has(.bxk-ct)) .bxk-ics { margin-left: 0; margin-right: 0; }
         .bxk-ic.use { animation: bxkUse 0.6s ease-in forwards; }
+        /* Kaart levert punten op: embleem springt op met een ring in de kleur van de zeldzaamheid (alleen transform en opacity) */
+        .bxk-ic::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; box-shadow: 0 0 7px 2px var(--rg), inset 0 0 0 2px var(--rc); opacity: 0; pointer-events: none; }
+        .bxk-ic.hit { animation: bxkHit 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .bxk-ic.hit::after { animation: bxkRing 0.6s ease-out; }
+        @keyframes bxkHit { 35% { transform: scale(1.3) rotate(-8deg); } 70% { transform: scale(0.95) rotate(3deg); } }
+        @keyframes bxkRing { 0% { opacity: 0.9; transform: scale(0.9); } 100% { opacity: 0; transform: scale(1.7); } }
         .bxk-b.out { transform: perspective(240px) rotateY(90deg) scale(0.6); opacity: 0; }
         .bxk-b.lost { border-color: #94a3b8; color: #94a3b8; }
         .bxk-b.lost .bxk-ic { box-shadow: 0 0 0 1.5px #94a3b8; }
@@ -3542,8 +3548,8 @@ body.no-motion .bxo-rays { animation: none !important; }
         @keyframes bxkIn { from { transform: perspective(240px) rotateY(-90deg) scale(0.7); opacity: 0; } }
         @keyframes bxkTick { 40% { transform: scale(1.2); } }
         @keyframes bxkUse { 0% { transform: none; } 35% { transform: perspective(200px) rotateY(180deg) scale(1.3); filter: brightness(1.6); } 100% { transform: perspective(200px) rotateY(360deg) translateY(-1.6em) scale(0.3); opacity: 0; } }
-        body.no-motion .bxk-b, body.no-motion .bxk-ic, body.no-motion .bxk-ct { transition: none; animation: none !important; }
-        @media (prefers-reduced-motion: reduce) { .bxk-b, .bxk-ic, .bxk-ct { transition: none; animation: none !important; } }
+        body.no-motion .bxk-b, body.no-motion .bxk-ic, body.no-motion .bxk-ic::after, body.no-motion .bxk-ct { transition: none; animation: none !important; }
+        @media (prefers-reduced-motion: reduce) { .bxk-b, .bxk-ic, .bxk-ic::after, .bxk-ct { transition: none; animation: none !important; } }
         .fever-strip.tick { animation: feverTick 0.45s var(--spring); }
         @keyframes feverTick { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
         .feedback-line.visible.err { animation: feedIn 0.4s var(--spring); }
@@ -15084,7 +15090,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             const ebx = evChestExtra();
                             if (ebx > 0) { grantXP(ebx); setTimeout(() => { if (currentScreen === 'quiz') evShowChest(ebx); }, 1500); }
                             const cbx = bxChestExtra();
-                            if (cbx > 0) { grantXP(cbx); setTimeout(() => { if (currentScreen === 'quiz') { fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.4, `📦 +${_n(cbx)}`, '#c084fc', 1.1, FX_EFFECT_LIFE); audio.playBoostPing(); } }, 1100); }
+                            if (cbx > 0) { grantXP(cbx); setTimeout(() => { if (currentScreen === 'quiz') { fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.4, `${bxHitIcons(state.boost.cards.filter((id) => BX_BY_ID[id].k === 'chest'))} +${_n(cbx)}`, '#c084fc', 1.1, FX_EFFECT_LIFE); audio.playBoostPing(); } }, 1100); }
                             setTimeout(() => { if (currentScreen === 'quiz') triggerBonusChest(); }, 900);
                         }
 
@@ -18240,9 +18246,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function bxShowGain(bx, ox, oy) {
                 state.boost.lastHits.forEach(bxPulse);
                 audio.playBoostPing();
-                fx.spawnFloatingText(bxFxX(ox), oy - 44, `📦 +${_n(bx)}`, '#d8b4fe', 1.0, FX_EFFECT_LIFE);
+                fx.spawnFloatingText(bxFxX(ox), oy - 44, `${bxHitIcons(state.boost.lastHits)} +${_n(bx)}`, '#d8b4fe', 1.0, FX_EFFECT_LIFE);
             }
             function bxPulse(id) {
+                if (BX_BY_ID[id] && BX_BY_ID[id].k !== 'shield') bxKeepHit(id);   // een schild heeft zijn eigen beweging (bxKeepUse)
                 const el = document.getElementById('boost-hud').querySelector(`[data-id="${id}"]`);
                 if (!el) return;
                 el.classList.remove('hit');
@@ -18257,11 +18264,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const hud = document.getElementById('boost-hud').querySelector(`[data-id="${id}"]`);
                 if (hud) hud.style.opacity = '0.35';
             }
-            // ----- kaarten die in de ronde op kunnen gaan: badge op de onderrand van de sommenkaart (v89) -----
+            // ----- ingezette kaarten: badge op de onderrand van de sommenkaart (v89) -----
+            // Elke kaart heeft een badge; levert een kaart punten op, dan springt zijn embleem even op (bxKeepHit via bxPulse).
             // Schilden: één embleem per schild, dat wegspringt zodra het je reeks redt. Perfecte ronde (Kroonbonus, Vlekkeloos & vlot):
             // wordt grijs bij de eerste fout (en Vlekkeloos & vlot ook als de tijdbonus niet meer kan). Vliegende start telt de goede
             // antwoorden met dubbele XP af. Wat op is, verdwijnt.
-            const BX_KEEP_K = { shield: 1, perfect: 1, perftime: 1, warm: 1 };
             // Zwevende teksten van kaarten en avonditems blijven iets langer in beeld dan gewone XP-teksten (1,05 s)
             const FX_EFFECT_LIFE = 1.7;
             const bxKeepEl = () => document.getElementById('bx-keep');
@@ -18271,7 +18278,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const el = bxKeepEl();
                 if (!el) return;
                 el.textContent = '';
-                state.boost.cards.map((id) => BX_BY_ID[id]).filter((c) => c && BX_KEEP_K[c.k]).forEach((c) => {
+                state.boost.cards.map((id) => BX_BY_ID[id]).filter(Boolean).forEach((c) => {
                     const b = document.createElement('span');
                     b.className = `bxk-b r-${c.r}`;
                     b.dataset.id = c.id;
@@ -18299,12 +18306,23 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const left = b.querySelectorAll('.bxk-ic:not(.use)');
                 const ic = left[left.length - 1];
                 if (!ic) return;
+                ic.classList.remove('hit');
                 ic.classList.add('use');
                 const r = ic.getBoundingClientRect();
                 if (r.width) fx.spawnShockwave(r.left + r.width / 2, r.top + r.height / 2, getComputedStyle(b).getPropertyValue('--rc').trim() || '#38bdf8', 36);
                 if (left.length > 1) setTimeout(() => ic.remove(), 600);
                 else bxKeepOut(b, 520);
             }
+            function bxKeepHit(id) {
+                const b = bxKeepB(id);
+                const ic = b && b.querySelector('.bxk-ic:not(.use)');
+                if (!ic) return;
+                ic.classList.remove('hit');
+                void ic.offsetWidth;
+                ic.classList.add('hit');
+            }
+            // Iconen van de kaarten die net iets opleverden, voor in de zwevende tekst (max. 3)
+            const bxHitIcons = (ids) => [...new Set(ids)].slice(0, 3).map((id) => BX_BY_ID[id].icon).join('') || '📦';
             function bxKeepCount(c) {
                 const b = bxKeepB(c.id);
                 const ct = b && b.querySelector('.bxk-ct');
@@ -20362,7 +20380,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '89.3';
+            const APP_VERSION = '89.4';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
