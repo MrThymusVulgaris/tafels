@@ -7374,7 +7374,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 </div>
                 <div id="fever-strip" class="fever-strip">
                     <span id="fever-status">🎁 ○○○○○</span>
-                    <span id="boost-hud" class="boost-hud" aria-label="Ingezette kaarten"></span>
                     <span id="ev-hud" class="boost-hud ev-hud" aria-label="Actieve avonditems"></span>
                     <span id="fever-goal"></span>
                 </div>
@@ -7384,7 +7383,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             <div id="question-card" class="question-card">
                 <div id="streak-pill-badge" class="streak-pill-badge">🔥 5 OP EEN RIJ!</div>
                 <div id="ev-stake" class="ev-stake" role="status"></div>
-                <div id="bx-keep" class="bx-keep" role="status"></div>
+                <div id="bx-keep" class="bx-keep" role="status" aria-label="Ingezette kaarten"></div>
                 <div class="qc-wm" aria-hidden="true"></div>
                 <div id="qc-tag" class="qc-tag" role="status"><span class="qt-ic" aria-hidden="true"></span><span class="qt-nm"></span><span class="qt-x"></span></div>
                 
@@ -18238,7 +18237,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const kr = kb ? kb.getBoundingClientRect() : null;
                 if (kr && kr.width) { ox = bxKeepEl().getBoundingClientRect().right + 112; oy = kr.top + kr.height / 2 + 6; } else oy -= 40;
                 bxKeepUse(card.id);
-                if (b.shieldUsed[card.id] >= card.v) bxHudDim(card.id);
                 audio.playBoostPing();
                 fx.spawnFloatingText(ox, oy, '🛡️ ' + _t('bx.saved'), '#7dd3fc', 1.15, FX_EFFECT_LIFE + 0.4);
                 return true;
@@ -18248,22 +18246,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 audio.playBoostPing();
                 fx.spawnFloatingText(bxFxX(ox), oy - 44, `${bxHitIcons(state.boost.lastHits)} +${_n(bx)}`, '#d8b4fe', 1.0, FX_EFFECT_LIFE);
             }
+            // Een kaart levert iets op: zijn badge springt even op (een schild heeft zijn eigen beweging, bxKeepUse)
             function bxPulse(id) {
-                if (BX_BY_ID[id] && BX_BY_ID[id].k !== 'shield') bxKeepHit(id);   // een schild heeft zijn eigen beweging (bxKeepUse)
-                const el = document.getElementById('boost-hud').querySelector(`[data-id="${id}"]`);
-                if (!el) return;
-                el.classList.remove('hit');
-                void el.offsetWidth;
-                el.classList.add('hit');
+                if (BX_BY_ID[id] && BX_BY_ID[id].k !== 'shield') bxKeepHit(id);
             }
-            function bxRenderHud() {
-                document.getElementById('boost-hud').innerHTML = state.boost.cards.map((id) => `<i class="r-${BX_BY_ID[id].r}" data-id="${id}" title="${BX_BY_ID[id].name}">${BX_BY_ID[id].icon}</i>`).join('');
-                bxRenderKeep();
-            }
-            function bxHudDim(id) {
-                const hud = document.getElementById('boost-hud').querySelector(`[data-id="${id}"]`);
-                if (hud) hud.style.opacity = '0.35';
-            }
+            // v1.89.5: de kaarticoontjes in de balk bovenaan zijn weg; de badges op de sommenkaart tonen de ingezette kaarten
+            function bxRenderHud() { bxRenderKeep(); }
             // ----- ingezette kaarten: badge op de onderrand van de sommenkaart (v89) -----
             // Elke kaart heeft een badge; levert een kaart punten op, dan springt zijn embleem even op (bxKeepHit via bxPulse).
             // Schilden: één embleem per schild, dat wegspringt zodra het je reeks redt. Perfecte ronde (Kroonbonus, Vlekkeloos & vlot):
@@ -18332,11 +18320,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 ct.classList.remove('tick');
                 void ct.offsetWidth;
                 ct.classList.add('tick');
-                if (left < 1) { bxHudDim(c.id); bxKeepUse(c.id); }
+                if (left < 1) bxKeepUse(c.id);
             }
             function bxKeepBreak(id) {
                 const b = bxKeepB(id);
-                bxHudDim(id);
                 if (!b || b.classList.contains('lost')) return;
                 b.classList.add('lost');
                 bxKeepOut(b, 1100);
@@ -20380,7 +20367,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '89.4';
+            const APP_VERSION = '89.5';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
