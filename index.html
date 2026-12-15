@@ -3510,6 +3510,10 @@ body.no-motion .bxo-rays { animation: none !important; }
            maar met eigen bewegingen: een badge draait als een kaart binnen en weer weg, een embleem springt op als de kaart punten
            oplevert, een gebruikt schild tolt omhoog. Geen eindeloze animaties. */
         .bx-keep { position: absolute; bottom: -15px; left: 18px; z-index: 3; display: flex; gap: 9px; pointer-events: none; }
+        /* v1.89.7: met kaarten in de ronde wat meer ruimte onder de sommenkaart, zodat de badges (die over de onderrand hangen)
+           het antwoordvenster niet raken. Blijft de hele ronde staan, ook als badges verdwijnen, dus het toetsenbord springt niet.
+           Een data-attribuut, want updateStreakVisuals zet className steeds opnieuw. */
+        .question-card[data-bx] { margin-bottom: 8px; }
         /* v1.89.3: badges hebben dezelfde kleur als het sommenvenster op die plek (onderkant) en wisselen mee met reeks, pittig en eindbaas.
            Volgorde zoals hierboven: reeksniveaus eerst, pittig/eindbaas gaan voor. --qc-bg = achtergrond, --qc-ink = tekst, --qc-chip = teller. */
         .question-card { --qc-bg: var(--parch-2); --qc-ink: var(--parch-ink); --qc-chip: rgba(120, 53, 15, 0.12); }
@@ -18271,6 +18275,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const el = bxKeepEl();
                 if (!el) return;
                 el.textContent = '';
+                document.getElementById('question-card').toggleAttribute('data-bx', state.boost.cards.length > 0);
                 state.boost.cards.map((id) => BX_BY_ID[id]).filter(Boolean).forEach((c) => {
                     const b = document.createElement('span');
                     b.className = `bxk-b r-${c.r}`;
@@ -20372,7 +20377,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '89.6';
+            const APP_VERSION = '89.7';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
