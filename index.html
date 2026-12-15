@@ -3509,32 +3509,32 @@ body.no-motion .bxo-rays { animation: none !important; }
         /* v89: boosterkaarten die in een ronde op kunnen gaan (schilden, perfecte ronde, Vliegende start): badges op de onderrand
            van de sommenkaart, naast elkaar zoals het avondzegel boven, maar met eigen bewegingen: een badge draait als een kaart
            binnen en weer weg, een gebruikt schild tolt omhoog. Geen eindeloze animaties. */
-        .bx-keep { position: absolute; bottom: -14px; left: 20px; z-index: 3; display: flex; gap: 8px; pointer-events: none; }
-        .bk-b { position: relative; display: flex; align-items: center; gap: 5px; padding: 3px 11px 3px 3px; border-radius: 999px; border: 2px solid var(--rc); background: linear-gradient(135deg, #1e3a8a, #0b1233); color: #e0f2fe; font-size: 0.74rem; font-weight: 900; letter-spacing: 0.04em; white-space: nowrap; box-shadow: 0 3px 8px rgba(8, 12, 40, 0.45), 0 0 10px -2px var(--rg); animation: bkIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s backwards; transition: transform 0.38s ease-in, opacity 0.38s ease-in, border-color 0.35s, color 0.35s, box-shadow 0.35s; }
-        .bk-b.r-epic { background: linear-gradient(135deg, #581c87, #1e0b3a); color: #f5e8ff; }
-        .bk-b.r-legend { background: linear-gradient(135deg, #713f12, #2a1405); color: #fef3c7; }
-        .bk-ics { display: flex; margin: -0.62em 0.05em -0.62em -0.75em; }
-        .bk-ic { position: relative; display: grid; place-items: center; flex: none; width: 2.35em; height: 2.35em; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffffff 0%, var(--rc) 42%, #1e1b4b 100%); box-shadow: 0 0 0 2px var(--rc), inset 0 -2px 3px rgba(0, 0, 0, 0.35), 0 3px 8px rgba(8, 12, 40, 0.4); font-style: normal; transition: filter 0.35s; }
-        .bk-ic + .bk-ic { margin-left: -0.55em; }
-        .bk-ic b { font-size: 1.15em; line-height: 1; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.4)); }
-        .bk-nm { color: inherit; }
-        .bk-ct { min-width: 1.5em; margin-left: 1px; margin-right: -6px; padding: 1px 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); text-align: center; font-variant-numeric: tabular-nums; }
-        .bk-ct.tick { animation: bkTick 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .bx-keep { position: absolute; bottom: -12px; left: 18px; z-index: 3; display: flex; gap: 6px; pointer-events: none; }
+        /* v1.89.2: rustig, zodat ze geen aandacht van de som wegtrekken: klein, donker, dunne rand in de kleur van de zeldzaamheid, geen gloed */
+        .bxk-b { position: relative; display: flex; align-items: center; gap: 4px; padding: 2px 9px 2px 2px; border-radius: 999px; border: 1.5px solid var(--rc); background: rgba(12, 16, 40, 0.8); color: #cbd5e1; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.03em; white-space: nowrap; box-shadow: 0 2px 5px rgba(8, 12, 40, 0.3); animation: bxkIn 0.4s ease-out 0.15s backwards; transition: transform 0.38s ease-in, opacity 0.38s ease-in, border-color 0.35s, color 0.35s; }
+        .bxk-ics { display: flex; margin: -0.45em 0.05em -0.45em -0.55em; }
+        .bxk-ic { position: relative; display: grid; place-items: center; flex: none; width: 1.95em; height: 1.95em; border-radius: 50%; background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.2), rgba(24, 22, 64, 0.95) 72%); box-shadow: 0 0 0 1.5px var(--rc), 0 2px 4px rgba(8, 12, 40, 0.3); font-style: normal; transition: filter 0.35s; }
+        .bxk-ic + .bxk-ic { margin-left: -0.5em; }
+        .bxk-ic b { font-size: 1.05em; line-height: 1; }
+        .bxk-nm { color: inherit; }
+        .bxk-ct { min-width: 1.4em; margin-left: 1px; margin-right: -5px; padding: 0 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); text-align: center; font-variant-numeric: tabular-nums; }
+        .bxk-ct.tick { animation: bxkTick 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
         /* Twee of meer badges: alleen emblemen (en de teller van Vliegende start), zonder namen */
-        .bx-keep.many .bk-nm { display: none; }
-        .bx-keep.many .bk-b { padding-right: 5px; }
-        .bx-keep.many .bk-ct { margin-right: 0; }
-        .bx-keep.many .bk-b:not(:has(.bk-ct)) { padding: 3px 0; border-color: transparent; background: none; box-shadow: none; }
-        .bx-keep.many .bk-b:not(:has(.bk-ct)) .bk-ics { margin-left: 0; margin-right: 0; }
-        .bk-ic.use { animation: bkUse 0.6s ease-in forwards; }
-        .bk-b.out { transform: perspective(240px) rotateY(90deg) scale(0.6); opacity: 0; }
-        .bk-b.lost { border-color: #64748b; color: #94a3b8; box-shadow: 0 3px 8px rgba(8, 12, 40, 0.45); }
-        .bk-b.lost .bk-ic { filter: grayscale(1) brightness(0.7); }
-        @keyframes bkIn { from { transform: perspective(240px) rotateY(-90deg) scale(0.6); opacity: 0; } }
-        @keyframes bkTick { 40% { transform: scale(1.35); background: rgba(255, 255, 255, 0.45); } }
-        @keyframes bkUse { 0% { transform: none; } 35% { transform: perspective(200px) rotateY(180deg) scale(1.4); filter: brightness(1.8); } 100% { transform: perspective(200px) rotateY(360deg) translateY(-1.8em) scale(0.3); opacity: 0; } }
-        body.no-motion .bk-b, body.no-motion .bk-ic, body.no-motion .bk-ct { transition: none; animation: none !important; }
-        @media (prefers-reduced-motion: reduce) { .bk-b, .bk-ic, .bk-ct { transition: none; animation: none !important; } }
+        .bx-keep.many .bxk-nm { display: none; }
+        .bx-keep.many .bxk-b { padding-right: 4px; }
+        .bx-keep.many .bxk-ct { margin-right: 0; }
+        .bx-keep.many .bxk-b:not(:has(.bxk-ct)) { padding: 2px 0; border-color: transparent; background: none; box-shadow: none; }
+        .bx-keep.many .bxk-b:not(:has(.bxk-ct)) .bxk-ics { margin-left: 0; margin-right: 0; }
+        .bxk-ic.use { animation: bxkUse 0.6s ease-in forwards; }
+        .bxk-b.out { transform: perspective(240px) rotateY(90deg) scale(0.6); opacity: 0; }
+        .bxk-b.lost { border-color: #64748b; color: #94a3b8; }
+        .bxk-b.lost .bxk-ic { box-shadow: 0 0 0 1.5px #64748b; }
+        .bxk-b.lost .bxk-ic { filter: grayscale(1) brightness(0.7); }
+        @keyframes bxkIn { from { transform: perspective(240px) rotateY(-90deg) scale(0.7); opacity: 0; } }
+        @keyframes bxkTick { 40% { transform: scale(1.2); background: rgba(255, 255, 255, 0.32); } }
+        @keyframes bxkUse { 0% { transform: none; } 35% { transform: perspective(200px) rotateY(180deg) scale(1.3); filter: brightness(1.6); } 100% { transform: perspective(200px) rotateY(360deg) translateY(-1.6em) scale(0.3); opacity: 0; } }
+        body.no-motion .bxk-b, body.no-motion .bxk-ic, body.no-motion .bxk-ct { transition: none; animation: none !important; }
+        @media (prefers-reduced-motion: reduce) { .bxk-b, .bxk-ic, .bxk-ct { transition: none; animation: none !important; } }
         .fever-strip.tick { animation: feverTick 0.45s var(--spring); }
         @keyframes feverTick { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
         .feedback-line.visible.err { animation: feedIn 0.4s var(--spring); }
@@ -18256,27 +18256,27 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // Zwevende teksten van kaarten en avonditems blijven iets langer in beeld dan gewone XP-teksten (1,05 s)
             const FX_EFFECT_LIFE = 1.7;
             const bxKeepEl = () => document.getElementById('bx-keep');
-            const bxKeepB = (id) => bxKeepEl().querySelector(`.bk-b[data-id="${id}"]`);
-            function bxKeepMany() { const el = bxKeepEl(); el.classList.toggle('many', el.querySelectorAll('.bk-b:not(.out)').length > 1); }
+            const bxKeepB = (id) => bxKeepEl().querySelector(`.bxk-b[data-id="${id}"]`);
+            function bxKeepMany() { const el = bxKeepEl(); el.classList.toggle('many', el.querySelectorAll('.bxk-b:not(.out)').length > 1); }
             function bxRenderKeep() {
                 const el = bxKeepEl();
                 if (!el) return;
                 el.textContent = '';
                 state.boost.cards.map((id) => BX_BY_ID[id]).filter((c) => c && BX_KEEP_K[c.k]).forEach((c) => {
                     const b = document.createElement('span');
-                    b.className = `bk-b r-${c.r}`;
+                    b.className = `bxk-b r-${c.r}`;
                     b.dataset.id = c.id;
                     b.setAttribute('aria-label', c.name);
                     const n = c.k === 'shield' ? Math.max(1, c.v) : 1;
-                    b.innerHTML = `<span class="bk-ics" aria-hidden="true">${`<i class="bk-ic"><b>${c.icon}</b></i>`.repeat(n)}</span><span class="bk-nm"></span>${c.k === 'warm' ? `<span class="bk-ct">${bxWarmLeft(c)}</span>` : ''}`;
-                    b.querySelector('.bk-nm').textContent = c.name;
+                    b.innerHTML = `<span class="bxk-ics" aria-hidden="true">${`<i class="bxk-ic"><b>${c.icon}</b></i>`.repeat(n)}</span><span class="bxk-nm"></span>${c.k === 'warm' ? `<span class="bxk-ct">${bxWarmLeft(c)}</span>` : ''}`;
+                    b.querySelector('.bxk-nm').textContent = c.name;
                     el.appendChild(b);
                 });
                 bxKeepMany();
             }
             const bxWarmLeft = (c) => Math.max(0, c.v - state.score);
             // Zwevende kaartteksten rechts van de badges houden, zodat ze die niet bedekken
-            const bxFxX = (x) => { const el = bxKeepEl(); return el && el.querySelector('.bk-b:not(.out)') ? Math.max(x, el.getBoundingClientRect().right + 70) : x; };
+            const bxFxX = (x) => { const el = bxKeepEl(); return el && el.querySelector('.bxk-b:not(.out)') ? Math.max(x, el.getBoundingClientRect().right + 70) : x; };
             function bxKeepOut(b, delay) {
                 setTimeout(() => {
                     b.classList.add('out');
@@ -18287,18 +18287,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function bxKeepUse(id) {
                 const b = bxKeepB(id);
                 if (!b) return;
-                const left = b.querySelectorAll('.bk-ic:not(.use)');
+                const left = b.querySelectorAll('.bxk-ic:not(.use)');
                 const ic = left[left.length - 1];
                 if (!ic) return;
                 ic.classList.add('use');
                 const r = ic.getBoundingClientRect();
-                if (r.width) fx.spawnShockwave(r.left + r.width / 2, r.top + r.height / 2, getComputedStyle(b).getPropertyValue('--rc').trim() || '#38bdf8', 46);
+                if (r.width) fx.spawnShockwave(r.left + r.width / 2, r.top + r.height / 2, getComputedStyle(b).getPropertyValue('--rc').trim() || '#38bdf8', 36);
                 if (left.length > 1) setTimeout(() => ic.remove(), 600);
                 else bxKeepOut(b, 520);
             }
             function bxKeepCount(c) {
                 const b = bxKeepB(c.id);
-                const ct = b && b.querySelector('.bk-ct');
+                const ct = b && b.querySelector('.bxk-ct');
                 if (!ct) return;
                 const left = bxWarmLeft(c);
                 ct.textContent = String(left);
@@ -20353,7 +20353,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '89.1';
+            const APP_VERSION = '89.2';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
