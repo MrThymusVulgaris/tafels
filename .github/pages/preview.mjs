@@ -1,17 +1,19 @@
 // Maakt van de bestanden van één PR een preview die los staat van de echte app.
-// Gebruik: node preview.mjs <map> <pr-nummer> <commit-sha>
-//   - index.html: eigen opslag + label "PR nn" (preview-page.js), vóór alle andere scripts
+// Gebruik: node preview.mjs <map> <pr-nummer> <commit-sha> [versie, bv. v1.90.3]
+//   - index.html: eigen opslag + rood lipje "PR nn · v1.NN.x" (preview-page.js), vóór alle andere scripts
 //   - sw.js: eigen caches (preview-sw.js), zodat live app en preview elkaars cache niet wissen
 //   - manifest.webmanifest: andere naam, zodat je preview en echte app uit elkaar houdt
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-const [dir, nr, sha] = process.argv.slice(2);
+const [dir, nr, sha, verArg] = process.argv.slice(2);
 if (!dir || !/^\d+$/.test(nr || '') || !/^[0-9a-f]{7,40}$/.test(sha || '')) {
-    console.error('Gebruik: node preview.mjs <map> <pr-nummer> <commit-sha>');
+    console.error('Gebruik: node preview.mjs <map> <pr-nummer> <commit-sha> [versie]');
     process.exit(2);
 }
-const fill = (s) => s.replaceAll('__PR__', nr).replaceAll('__SHA__', sha.slice(0, 7));
+// Alleen iets als v1.90.3; al het andere wordt weggelaten (het komt in een script terecht)
+const ver = /^v[0-9][0-9.]{0,15}$/.test(verArg || '') ? verArg : '';
+const fill = (s) => s.replaceAll('__PR__', nr).replaceAll('__SHA__', sha.slice(0, 7)).replaceAll('__VER__', ver);
 const template = (name) => fill(readFileSync(new URL(name, import.meta.url), 'utf8'));
 
 // 1. index.html
@@ -44,4 +46,4 @@ if (existsSync(manPath)) {
     writeFileSync(manPath, JSON.stringify(man, null, 2) + '\n');
 }
 
-console.log(`PR ${nr}: preview gemaakt van ${sha.slice(0, 7)}`);
+console.log(`PR ${nr}: preview gemaakt van ${sha.slice(0, 7)}${ver ? ` (${ver})` : ''}`);

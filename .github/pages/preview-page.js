@@ -5,7 +5,7 @@
    openen komt er een kopie van de gegevens van de echte app in; de echte app zelf wordt
    nooit aangeraakt. */
 (function () {
-    var N = '__PR__', SHA = '__SHA__';
+    var N = '__PR__', SHA = '__SHA__', VER = '__VER__';
     var P = 'pv' + N + ':', META = 'pvmeta:', LIVE = 'tafels_';
     var MAX_PREVIEWS = 3;      // andere previews die bewaard blijven (oudste gaan weg)
     var MAX_CHARS = 1500000;   // alle previews samen; de echte app houdt zo genoeg ruimte
@@ -108,12 +108,12 @@
         return;
     }
 
-    /* ---- lipje 'PR nn' aan de linkerrand, met keuzes ---- */
+    /* ---- lipje 'PR nn · v1.NN.x' aan de linkerrand, met keuzes ---- */
     function badge() {
         if (document.getElementById('pv-badge')) return;
         var b = document.createElement('div');
         b.id = 'pv-badge';
-        b.textContent = 'PR ' + N;
+        b.textContent = 'PR ' + N + (VER ? ' · ' + VER : '');
         b.setAttribute('role', 'button');
         // Smal lipje tegen de linkerrand, halverwege: zit niet over knoppen of het cijferblok.
         b.style.cssText = 'position:fixed;left:0;top:50%;transform:translateY(-50%) rotate(180deg);' +
@@ -151,7 +151,7 @@
                 panel.addEventListener(t, stop);
             });
             var t = document.createElement('div');
-            t.innerHTML = '<b>Preview van PR ' + N + '</b> (' + SHA + ')<br>' +
+            t.innerHTML = '<b>Preview van PR ' + N + '</b>' + (VER ? ', ' + VER : '') + ' (' + SHA + ')<br>' +
                 'Deze preview heeft eigen opslag. Wat je hier doet, raakt de echte app niet.';
             panel.appendChild(t);
             panel.appendChild(button('Opnieuw beginnen met kopie van de echte app', function () { restart(false); }));
