@@ -4,7 +4,7 @@
 #   <uit>/preview/pr-<nr>/  = elke open PR uit deze repo, als losse preview
 # Gebruik: build.sh <uitvoermap>
 # Nodig: git, gh (met GH_TOKEN), node, GITHUB_REPOSITORY (bv. MrThymusVulgaris/tafels).
-# Schrijft previews=[{"nr":..,"sha":".."}] naar $GITHUB_OUTPUT (voor de PR-reacties).
+# Schrijft previews=[{"nr":..,"sha":"..","ver":"v1.NN.x"}] naar $GITHUB_OUTPUT (voor de PR-tekst).
 set -euo pipefail
 
 out=${1:?uitvoermap ontbreekt}
@@ -33,9 +33,12 @@ for nr in $prs; do
   mkdir -p "$dir"
   git archive --format=tar "$sha" | tar -x -C "$dir"
   rm -rf "$dir/.github"
+  # Appversie uit index.html (const APP_VERSION = '90.3' -> v1.90.3), voor het rode lipje en de PR-tekst
+  ver=$(sed -n "s/.*const APP_VERSION = '\([0-9][0-9.]*\)'.*/\1/p" "$dir/index.html" | head -n 1)
+  ver=${ver:+v1.$ver}
   # Lukt het scheiden van opslag/caches niet, dan liever geen preview dan een die de echte app raakt.
-  if node "$here/preview.mjs" "$dir" "$nr" "$sha"; then
-    list="$list${list:+,}{\"nr\":$nr,\"sha\":\"$sha\"}"
+  if node "$here/preview.mjs" "$dir" "$nr" "$sha" "$ver"; then
+    list="$list${list:+,}{\"nr\":$nr,\"sha\":\"$sha\",\"ver\":\"$ver\"}"
   else
     rm -rf "$dir"
     echo "::warning::PR $nr: preview niet gemaakt"

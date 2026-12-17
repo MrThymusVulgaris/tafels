@@ -2,6 +2,16 @@
 
 Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van technische wijzigingen. De versie (`v1.N`) staat in de app, onderaan het profielscherm en in de instellingen. Dit is de Nederlandse vertaling van `CHANGELOG.md`.
 
+## 2026-12-17
+
+- **v90**
+  - De knop voor nieuwe pakjes op het eindscherm van een ronde opent het pakje meteen, boven het boosterscherm, in plaats van alleen de verzameling te tonen. Het pakje sluiten, of de terugknop, laat je op het boosterscherm.
+  - Bonusronde: de live teller van goede sommen en de XP-regel zijn weg, zodat alleen de klok en de som in beeld zijn en de stand verborgen blijft tot de eindtelling. Deeltjes die naar de XP-regel vlogen, zijn vervangen door een paar vonkjes bij het antwoord. Het eindscherm van de bonusronde zegt tijdens het tellen dat de tijd om is, en de kop met het oordeel verschijnt pas bij de slotklap.
+  - Eindscherm van een ronde: de kop toont tijdens het optellen de neutrale tekst dat de ronde voltooid is en wisselt bij de klimax (of bij overslaan) naar het oordeel, zodat een perfecte ronde niet al vóór het totaal verklapt wordt.
+  - Elke afgemaakte slimme ronde telt een vaste bonus voor de slimme ronde op bij het rondetotaal, met een eigen regel op het eindscherm. Net als de andere rondebonussen telt hij mee vóór de tijdbonus en de boosterkaart die de hele ronde verhoogt.
+  - Het venster Nieuw in de app heeft punten voor deze versie; het punt over de bonusronde verschijnt alleen bij spelers die al een bonusronde hebben verdiend.
+  - Avondmarkt-items staan op elke telefoon in het visuele midden van hun cirkel. Elk merk levert een eigen emoji-lettertype met andere maten, dus de verschuiving wordt op het toestel zelf gemeten: elk icoon wordt één keer op een canvas getekend om te zien waar de inkt t.o.v. de basislijn zit, de plek van de basislijn in een regel wordt afgeleid uit de afgeronde ascent en descent van het eerste lettertype, zoals de browser die opmaakt, en het icoon schuift mee met een CSS-transform. De metingen worden bewaard en vooraf gedaan in rustige momenten (idle callbacks), één icoon per keer. Hetzelfde geldt voor het item op het zegel van de sommenkaart.
+
 ## 2026-12-15
 
 - **v89**

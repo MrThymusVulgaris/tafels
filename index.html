@@ -2624,6 +2624,9 @@
         .ev-orb::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 24px rgba(var(--ev-rgb), 0.45); opacity: 0; animation: evFlick 3.4s ease-in-out infinite; }
         @keyframes evFlick { 0%, 100% { opacity: 0; } 40% { opacity: 1; } 62% { opacity: 0; } }
         .ev-card .ev-orb::after, .pe-one .ev-orb::after, body.no-motion .ev-orb::after { display: none; }
+        /* v90: emoji in een cirkel staan precies in het midden, gemeten op het toestel zelf (glyphFix zet --gx/--gy) */
+        .gc { transform: translate(var(--gx, 0), var(--gy, 0)); }
+        .ev-orb > .gc { display: block; font-style: normal; }
         @media (prefers-reduced-motion: reduce) { .ev-orb::after { display: none; } }
         .ev-info { position: relative; z-index: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
         .ev-name { font-size: 1.12rem; font-weight: 900; line-height: 1.15; color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55); }
@@ -3943,13 +3946,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             background: rgba(var(--r-0a0632), 0.65); border: 2px solid hsl(var(--bh) 70% 62% / 0.75); box-shadow: 0 0 calc(6px + 16px * var(--bi)) hsl(var(--bh) 95% 62% / 0.45); }
         .bn-score b { color: #fff; min-width: 1.3ch; text-align: center; font-variant-numeric: tabular-nums; }
         .bn-score.bump { animation: bnBump 0.3s var(--spring); }
+        /* v90: de stand blijft geheim tot de eindtelling; de lege plek houdt de klok in het midden */
+        .bn-score.bn-secret { visibility: hidden; }
         @keyframes bnBump { 0% { transform: scale(1.3); } 100% { transform: none; } }
         .bn-clock { position: relative; flex-shrink: 0; height: 14px; border-radius: 999px; overflow: hidden; background: rgba(0, 0, 0, 0.5); border: 2px solid hsl(var(--bh) 65% 58% / 0.75); }
         .bn-clock-fill { position: absolute; inset: 0; transform-origin: left center; border-radius: 999px;
             background: linear-gradient(90deg, hsl(var(--bh) 100% 60%), hsl(calc(var(--bh) + 50) 100% 68%), #fde047); box-shadow: 0 0 14px hsl(var(--bh) 100% 65% / 0.9); }
-        .bn-xpline { flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 5px; height: 22px; font-weight: 900; font-size: 1.1rem; color: #fde047; font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5), 0 0 12px rgba(253, 224, 71, 0.5); }
-        .bn-xpline small { font-size: 0.7rem; color: #fde68a; }
-        .bn-xpline.bump { animation: bnBump 0.3s var(--spring); }
 
         /* De draaiende regenboogrand draait als eigen laag (transform) mee; zo hoeft de kaart niet elk beeld opnieuw getekend te worden */
         .bn-card { position: relative; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center;
@@ -4031,6 +4033,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .bv-top { position: relative; z-index: 2; text-align: center; display: flex; flex-direction: column; gap: 4px; }
         .bv-kicker { font-size: 0.74rem; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; color: #fde047; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
         .bv-head { font-size: clamp(1.5rem, 6.4vw, 2.2rem); font-weight: 900; color: #fff; text-shadow: 0 4px 16px rgba(245, 158, 11, 0.7); animation: headIn 0.7s var(--spring) 0.1s backwards; }
+        .bv-head.verdict { animation: kickIn 0.65s var(--spring) backwards; }
         .bv-center { position: relative; z-index: 2; width: min(74vw, 44vh, 300px); aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
         .bv-ring { position: absolute; inset: 0; border-radius: 50%; transition: --bp 0.25s linear;
             background: conic-gradient(from -90deg, #fde047 calc(var(--bp) * 1turn), rgba(255, 255, 255, 0.12) 0);
@@ -4645,6 +4648,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "vx.perfectSub": "{a} van {a} goed!",
         "vx.typed": "Typbonus",
         "vx.typedSub": "Alles zelf getypt, uit je hoofd",
+        "vx.smart": "Slimme ronde",
+        "vx.smartSub": "Bonus voor oefenen op je zwakke plekken",
         "tableOf": "Tafel van {t}",
         "vx.newStar": "nieuwe tafelster!",
         "vx.moreStarsSub": "Je tafels worden steeds sterker",
@@ -5087,6 +5092,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "vx.perfectSub": "{a} of {a} correct!",
         "vx.typed": "Typing bonus",
         "vx.typedSub": "You typed every answer yourself",
+        "vx.smart": "Smart round",
+        "vx.smartSub": "Bonus for practising your weak spots",
         "tableOf": "{t} times table",
         "vx.newStar": "new table star!",
         "vx.moreStarsSub": "Your tables keep getting stronger",
@@ -5861,6 +5868,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "vx.perfectSub": "{a} von {a} richtig!",
         "vx.typed": "Tippbonus",
         "vx.typedSub": "Alles selbst getippt, aus dem Kopf",
+        "vx.smart": "Schlaue Runde",
+        "vx.smartSub": "Bonus fürs Üben deiner schwachen Stellen",
         "tableOf": "{t}er-Reihe",
         "vx.newStar": "neuer Reihenstern!",
         "vx.moreStarsSub": "Deine Reihen werden immer stärker",
@@ -7544,10 +7553,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             <div class="bn-top">
                 <button type="button" id="bn-quit" class="btn-close-quiz bn-quit" aria-label="Bonusronde stoppen">×</button>
                 <div id="bn-timer" class="bn-timer" aria-live="off"><span id="bn-secs">60</span><small>sec</small></div>
-                <div class="bn-score" aria-label="Aantal goed"><span aria-hidden="true">✓</span><b id="bn-count">0</b></div>
+                <div class="bn-score bn-secret" aria-hidden="true"><span>✓</span><b>?</b></div>
             </div>
             <div class="bn-clock" aria-hidden="true"><div id="bn-clock-fill" class="bn-clock-fill"></div></div>
-            <div class="bn-xpline"><span aria-hidden="true">🪙</span><span id="bn-xp">0</span><small>XP</small></div>
 
             <div id="bn-card" class="bn-card">
                 <div id="bn-tag" class="bn-tag">Tafel van 7</div>
@@ -13260,6 +13268,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const TOTAL_QUESTIONS = 20;
             const TYPE_XP = 100;   // bonus voor een ronde waarin je alle antwoorden zelf typt
             const TYPE_MIN = 10;   // ... mits minstens zoveel goed
+            const SMART_XP = 250;  // vaste bonus voor elke afgemaakte slimme ronde (v90)
             const CHEST_XP = 50;
             // Moeilijkheid per som, op basis van eerdere antwoorden (zelfde kleuren als de heatmap)
             const DIFF_TIERS = {
@@ -14280,6 +14289,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const bonus = perfect ? 500 : 0;
                 // Typbonus: alles zelf getypt (uit je hoofd) en minstens TYPE_MIN goed
                 const typeXP = (state.roundNum && state.score >= TYPE_MIN) ? TYPE_XP : 0;
+                // Slimme ronde: altijd een vaste bonus, ook als het lastig ging (juist dan oefen je je zwakke plekken)
+                const smartXP = state.roundKind === 'smart' ? SMART_XP : 0;
                 const stars = state.score >= 18 ? 3 : (state.score >= 14 ? 2 : (state.score >= 10 ? 1 : 0));
 
                 // Nieuwe tafelsterren (met bonus-XP): alleen wat het grootboek nog niet kent, en alleen voor tafels uit deze ronde
@@ -14305,9 +14316,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     else if (c.k === 'perftime' && perfect && tier) bxEndAdd(c.id, c.v);
                     else if (c.k === 'rainbow' && usedC.length === 3 && new Set(usedC.map((x) => x.r)).size === 3) bxEndAdd(c.id, c.v);
                 });
-                const preTotal = state.roundXP + bonus + typeXP + starXP + bxEnd;
+                const preTotal = state.roundXP + bonus + typeXP + smartXP + starXP + bxEnd;
                 usedC.forEach((c) => { if (c.k === 'total') bxEndAdd(c.id, preTotal * c.v); });
-                const subtotal = state.roundXP + bonus + typeXP + starXP + bxEnd;
+                const subtotal = state.roundXP + bonus + typeXP + smartXP + starXP + bxEnd;
                 const timeExtra = tier && subtotal > 0 ? Math.round(subtotal * (tier.mult - 1)) : 0;
                 let timeBoost = 0;
                 BX_CARDS.forEach((c) => {
@@ -14317,7 +14328,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const evEnd = evEndBonus(perfect, starXP);
                 let total = subtotal + timeExtra + timeBoost + evEnd;
 
-                state.xp += bonus + typeXP + starXP + bxEnd + timeExtra + timeBoost + evEnd;
+                state.xp += bonus + typeXP + smartXP + starXP + bxEnd + timeExtra + timeBoost + evEnd;
                 while (state.xp >= xpNeededForLevel(state.level)) {
                     state.xp -= xpNeededForLevel(state.level);
                     state.level += 1;
@@ -14374,6 +14385,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
                 if (perfect) rows.push({ icon: '👑', label: _t('vx.perfect'), sub: _t('vx.perfectSub', { a: TOTAL_QUESTIONS }), value: bonus, big: true });
                 if (typeXP > 0) rows.push({ icon: '⌨️', label: _t('vx.typed'), sub: _t('vx.typedSub'), value: typeXP });
+                if (smartXP > 0) rows.push({ icon: '🧠', label: _t('vx.smart'), sub: _t('vx.smartSub'), value: smartXP });
                 newStars.slice(0, 3).forEach((ns) => {
                     rows.push({ icon: '⭐', label: _t('tableOf', { t: ns.t }), sub: `${'★'.repeat(ns.n)}${'☆'.repeat(3 - ns.n)} · ${_t('vx.newStar')}`, value: ns.xp, big: true, ns: true });
                 });
@@ -15778,7 +15790,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 vxShake(cfg.shake, cfg.shakeMs);
                 vxAnim(d.totBox, [{ transform: 'scale(1)' }, { transform: 'scale(1.2)', offset: 0.3 }, { transform: 'scale(0.97)', offset: 0.64 }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
                 vxAnim(d.core, [{ transform: 'scale(1)' }, { transform: `scale(${1 + 0.05 * L})`, offset: 0.22 }, { transform: 'scale(1)' }], { duration: 420, easing: 'ease-out' });
-                vxAnim(d.heading, [{ transform: 'scale(1)' }, { transform: 'scale(1.07)', offset: 0.3 }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-out' });
+                if (d.heading.textContent !== d.verdict) {
+                    d.heading.textContent = d.verdict;
+                    vxAnim(d.heading, [
+                        { transform: 'scale(1.55)', opacity: 0 },
+                        { transform: 'scale(0.94)', opacity: 1, offset: 0.55 },
+                        { transform: 'scale(1)', opacity: 1 }
+                    ], { duration: 420, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
+                } else {
+                    vxAnim(d.heading, [{ transform: 'scale(1)' }, { transform: 'scale(1.07)', offset: 0.3 }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-out' });
+                }
                 vxAnim(d.core.querySelector('.vx-l1'), [{ transform: 'scale(0.9)' }, { transform: 'scale(1.1)', offset: 0.3 }, { transform: 'scale(1)' }], { duration: 480, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
                 // licht: gloed uit de kern, stralen, het hexraster licht op
                 vxAnim(d.bloom, [
@@ -15951,6 +15972,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 d.arcG.setAttribute('stroke-dasharray', '100 100');
                 d.dot.style.opacity = '0';
                 d.starEls.forEach((el, k) => el.classList.toggle('on', k < rs.stars));
+                d.heading.textContent = d.verdict;
                 if (d.recordText) d.kicker.classList.add('on');
                 d.lvl.classList.add('show');
                 prBadge(d.lvlText, rs.levelAfter);
@@ -16152,7 +16174,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     return row;
                 });
                 const heading = els.victoryHeading;
-                heading.textContent = rs.perfect ? _t('vx.h.perfect') : (state.score >= 16 ? _t('vx.h.great') : _t('vx.h.done'));
+                // Het oordeel (ONVERSLAANBAAR! / Geweldige ronde!) verraadt de uitslag: dat komt pas bij de klimax (v90)
+                const verdict = rs.perfect ? _t('vx.h.perfect') : (state.score >= 16 ? _t('vx.h.great') : _t('vx.h.done'));
+                heading.textContent = _t('vx.h.done');
                 const kicker = els.victoryKicker;
                 kicker.textContent = recordText;
                 const totBox = document.getElementById('loot-total-val');
@@ -16200,7 +16224,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
                 const d = {
                     rs, plan, stage, n, rowsData, rowEls, fracs, nsRows, recordText,
-                    heading, kicker, totBox, totEl, starEls, lvl: lvl$, lvlText, lvFill, lvlUp: document.getElementById('level-up'), packsBtn, btns,
+                    heading, verdict, kicker, totBox, totEl, starEls, lvl: lvl$, lvlText, lvFill, lvlUp: document.getElementById('level-up'), packsBtn, btns,
                     core: document.getElementById('vx-core'), chest, lid, arc, arcG, dot,
                     rays: stage.querySelector('.vx-rays'), bloom: stage.querySelector('.vx-bloom'), hexI: stage.querySelector('.vx-hex i'),
                     total: Math.max(0, rs.total), totShown: -1, fA, fB,
@@ -17482,6 +17506,105 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // AVONDMARKT: vanaf level 20. Duur en donker; elk item geeft een boost én een straf.
             // De waren staan in items.csv (soort 'avondmarkt'); hieronder staat alleen de werking.
             // ================================================================
+            // ----- emoji optisch in het midden van hun cirkel (v90) -----
+            // Elk merk telefoon heeft een eigen emoji-lettertype (Samsung, Google, ...) en het eerste lettertype van de app
+            // bepaalt waar de basislijn ligt. Daardoor staat een emoji in een cirkel net te hoog, te laag of opzij, en dat
+            // verschilt per toestel. Daarom meten we het op het toestel zelf: één keer per icoon tekenen op een canvas en de
+            // pixels scannen (waar zit de inkt t.o.v. de basislijn), en per lettergrootte uitrekenen waar de browser de
+            // basislijn in een regel van 1em zet. glyphFix(root) zet daarna --gx/--gy (px) op elk .gc-element.
+            // Voorwaarde: .gc heeft line-height: 1 en staat gecentreerd in zijn cirkel (grid + place-items: center).
+            const glyphFix = (() => {
+                const inkCache = new Map(), baseCache = new Map();
+                const S = 96, W = S * 2, H = S * 2, X0 = S / 2, Y0 = Math.round(S * 1.4);   // ruim genoeg voor elke emoji
+                let g = null;
+                const ctx = () => {
+                    if (!g) {
+                        const c = document.createElement('canvas');
+                        c.width = W; c.height = H;
+                        g = c.getContext('2d', { willReadFrequently: true });
+                    }
+                    return g;
+                };
+                // Waar de inkt van een icoon zit, in em t.o.v. het begin van de basislijn (null = niet te meten)
+                function ink(ch, fam) {
+                    const key = fam + '|' + ch;
+                    if (inkCache.has(key)) return inkCache.get(key);
+                    let r = null;
+                    try {
+                        const c = ctx();
+                        c.font = `${S}px ${fam}`;
+                        c.textBaseline = 'alphabetic';
+                        c.textAlign = 'left';
+                        c.clearRect(0, 0, W, H);
+                        c.fillStyle = '#000';
+                        c.fillText(ch, X0, Y0);
+                        // van buiten naar binnen zoeken: alleen de lege rand wordt gescand
+                        const px = c.getImageData(0, 0, W, H).data;
+                        const on = (x, y) => px[(y * W + x) * 4 + 3] > 64;
+                        const row = (y) => { for (let x = 0; x < W; x++) if (on(x, y)) return true; return false; };
+                        let y0 = 0, y1 = H - 1, x0 = 0, x1 = W - 1;
+                        while (y0 < H && !row(y0)) y0++;
+                        while (y1 > y0 && !row(y1)) y1--;
+                        const col = (x) => { for (let y = y0; y <= y1; y++) if (on(x, y)) return true; return false; };
+                        while (x0 < W && !col(x0)) x0++;
+                        while (x1 > x0 && !col(x1)) x1--;
+                        if (y0 < H && x0 < W) r = { cx: ((x0 + x1 + 1) / 2 - X0) / S, cy: ((y0 + y1 + 1) / 2 - Y0) / S, w: c.measureText(ch).width / S };
+                    } catch (e) {}
+                    inkCache.set(key, r);
+                    return r;
+                }
+                // Basislijn vanaf de bovenkant van een regel van 1em, zoals Chrome hem zet: afgeronde ascent/descent van het
+                // eerste lettertype, halve regelafstand naar beneden afgerond (null = niet te meten)
+                function base(fs, fam) {
+                    const key = fam + '|' + fs;
+                    if (baseCache.has(key)) return baseCache.get(key);
+                    let r = null;
+                    try {
+                        const c = ctx();
+                        c.font = `${fs}px ${fam}`;
+                        const m = c.measureText('x');
+                        const A = Math.round(m.fontBoundingBoxAscent), D = Math.round(m.fontBoundingBoxDescent);
+                        const lh = Math.floor(fs * 64) / 64;
+                        if (A > 0 && D >= 0) r = { lh, bl: A + Math.floor((lh - A - D) / 2) };
+                    } catch (e) {}
+                    baseCache.set(key, r);
+                    return r;
+                }
+                // Vooraf meten in rustige momenten (één icoon per keer), zodat het openen van de markt niet hapert
+                const queue = [];
+                let busy = false;
+                function warm(chs) {
+                    const fam = getComputedStyle(document.body).fontFamily;
+                    chs.forEach((ch) => { if (!inkCache.has(fam + '|' + ch)) queue.push([ch, fam]); });
+                    if (busy || !queue.length) return;
+                    busy = true;
+                    const idle = window.requestIdleCallback ? (f) => window.requestIdleCallback(f, { timeout: 2000 }) : (f) => setTimeout(f, 150);
+                    const step = () => {
+                        const q = queue.shift();
+                        if (q) ink(q[0], q[1]);
+                        if (queue.length) idle(step); else busy = false;
+                    };
+                    idle(step);
+                }
+                const fix = (root) => {
+                    if (!root) return;
+                    root.querySelectorAll('.gc').forEach((el) => {
+                        const cs = getComputedStyle(el);
+                        const fs = parseFloat(cs.fontSize);
+                        const i = fs > 0 ? ink(el.textContent, cs.fontFamily) : null;
+                        const b = i ? base(fs, cs.fontFamily) : null;
+                        if (!b) return;
+                        const lim = fs * 0.2;
+                        const cl = (v) => Math.round(Math.max(-lim, Math.min(lim, v)) * 100) / 100;
+                        el.style.setProperty('--gx', cl((i.w / 2 - i.cx) * fs) + 'px');
+                        el.style.setProperty('--gy', cl(b.lh / 2 - b.bl - i.cy * fs) + 'px');
+                    });
+                };
+                fix.warm = warm;
+                return fix;
+            })();
+            const evIco = (ch) => `<i class="gc">${ch}</i>`;
+
             const EV_MIN_LEVEL = 20;     // vanaf dit level bestaat de avondmarkt
             const evLvlOk = () => state.level >= EV_MIN_LEVEL;   // na prestige dicht tot je weer level 20 bent (je spullen blijven)
             const EV_MAX_ON = 1;         // zoveel items kunnen tegelijk aan
@@ -17574,13 +17697,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     else if (evU.confirm === it.id) buy = `${price}<button type="button" class="ev-btn confirm" data-do="buy" data-id="${it.id}">${_t('ev.sure')}</button>`;
                     else buy = `${price}<button type="button" class="ev-btn" data-do="buy" data-id="${it.id}">${_t('ev.buy')}</button>`;
                 }
-                return `<div class="ev-offer r-${it.r}${own ? ' own' : ''}" data-id="${it.id}"><span class="ev-orb" aria-hidden="true">${it.icon}</span><div class="ev-info"><span class="ev-name">${it.name}</span><span class="ev-rar">${BX_RARITY[it.r].name}</span>${it.lore ? `<span class="ev-lore">${it.lore}</span>` : ''}${evFx(it)}</div><div class="ev-buy">${buy}</div></div>`;
+                return `<div class="ev-offer r-${it.r}${own ? ' own' : ''}" data-id="${it.id}"><span class="ev-orb" aria-hidden="true">${evIco(it.icon)}</span><div class="ev-info"><span class="ev-name">${it.name}</span><span class="ev-rar">${BX_RARITY[it.r].name}</span>${it.lore ? `<span class="ev-lore">${it.lore}</span>` : ''}${evFx(it)}</div><div class="ev-buy">${buy}</div></div>`;
             }
             function evTileHTML(it, d) {
                 if (!d.owned.includes(it.id)) return `<span class="ev-card lock" aria-label="${_t('notFound')}">?</span>`;
                 const on = d.on.includes(it.id);
                 const fresh = !d.seen[it.id];
-                return `<div class="ev-card r-${it.r}${on ? ' sel' : ''}${on && evU.pop === it.id ? ' pop' : ''}${fresh ? ' fresh' : ''}" data-id="${it.id}" role="switch" aria-checked="${on}" aria-label="${it.name}" tabindex="0"><span class="ev-orb" aria-hidden="true">${it.icon}</span><span class="ev-cn">${it.name}</span><span class="ev-cs">${on ? '🌙 ' + _t('ev.on') : _t('ev.off')}</span><button type="button" class="ev-ci" data-info="${it.id}" aria-label="${_t('ev.info')}">i</button></div>`;
+                return `<div class="ev-card r-${it.r}${on ? ' sel' : ''}${on && evU.pop === it.id ? ' pop' : ''}${fresh ? ' fresh' : ''}" data-id="${it.id}" role="switch" aria-checked="${on}" aria-label="${it.name}" tabindex="0"><span class="ev-orb" aria-hidden="true">${evIco(it.icon)}</span><span class="ev-cn">${it.name}</span><span class="ev-cs">${on ? '🌙 ' + _t('ev.on') : _t('ev.off')}</span><button type="button" class="ev-ci" data-info="${it.id}" aria-label="${_t('ev.info')}">i</button></div>`;
             }
             function evRender(anim) {
                 const d = evLoad();
@@ -17588,6 +17711,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 evEl.xp.textContent = fmtXP(wallet);
                 evEl.offers.innerHTML = d.offers.map((id) => evOfferHTML(EV_BY_ID[id], d, wallet)).join('');
                 evEl.grid.innerHTML = EV_ITEMS.filter((it) => d.owned.includes(it.id)).concat(EV_ITEMS.filter((it) => !d.owned.includes(it.id))).map((it) => evTileHTML(it, d)).join('');   // eerst wat je hebt
+                glyphFix(evEl.offers);
+                glyphFix(evEl.grid);
                 evEl.found.textContent = `${d.owned.length}/${EV_ITEMS.length}`;
                 if (anim) flashEl(evEl.offers, 'in', 1000);
             }
@@ -17637,7 +17762,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     foot = `<span class="ev-state${on ? ' on' : ''}">${on ? '🌙 ' + _t('ev.isOn') : (full ? _t('ev.full', { n: EV_MAX_ON }) : _t('ev.isOff'))}</span><button type="button" class="ev-btn${full ? ' ghost' : (on ? ' off' : '')}" data-do="toggle">${on ? _t('ev.turnOff') : _t('ev.turnOn')}</button>`;
                 }
                 evEl.sheet.setAttribute('aria-label', it.name);
-                evEl.sheet.innerHTML = `<div class="ev-panel r-${it.r}${still ? ' still' : ''}"><button type="button" class="ev-x" data-do="close" aria-label="${_t('close')}">✕</button><span class="ev-orb" aria-hidden="true">${it.icon}</span><span class="ev-name">${it.name}</span><span class="ev-rar">${BX_RARITY[it.r].name} · ${_t('ev.market')}</span>${it.lore ? `<span class="ev-lore">${it.lore}</span>` : ''}${evFx(it)}${foot}</div>`;
+                evEl.sheet.innerHTML = `<div class="ev-panel r-${it.r}${still ? ' still' : ''}"><button type="button" class="ev-x" data-do="close" aria-label="${_t('close')}">✕</button><span class="ev-orb" aria-hidden="true">${evIco(it.icon)}</span><span class="ev-name">${it.name}</span><span class="ev-rar">${BX_RARITY[it.r].name} · ${_t('ev.market')}</span>${it.lore ? `<span class="ev-lore">${it.lore}</span>` : ''}${evFx(it)}${foot}</div>`;
+                glyphFix(evEl.sheet);
                 evEl.sheet.classList.remove('hidden');
                 if (!still) audio.playEveLook();
             }
@@ -17743,6 +17869,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 evRender(true);
                 evSetTab(tab === 'coll' ? 'coll' : 'market');
                 evEl.intro.classList.toggle('hidden', !first);
+                if (first) { const o = evEl.intro.querySelector('.ev-orb'); if (o) { o.innerHTML = evIco('🌙'); glyphFix(o); } }
                 showScreen('evening');
                 evStartTick();
                 audio.playEveEnter();
@@ -17758,9 +17885,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById('pp-ev-sub').textContent = d.owned.length ? _t('ev.found', { a: d.owned.length, b: EV_ITEMS.length }) : _t('ev.mystery');
                 // Op het profiel alleen het item dat aan staat: plaatje en naam; tik voor de vergroting. Aanzetten gaat in de collectie.
                 const list = document.getElementById('pp-eve-list');
+                glyphFix.warm(EV_ITEMS.map((it) => it.icon).concat('🌙'));
                 const act = d.on.map((id) => EV_BY_ID[id]).filter(Boolean);
                 list.classList.toggle('hidden', !act.length);
-                list.innerHTML = act.map((it) => `<button type="button" class="pe-one r-${it.r}" data-id="${it.id}"><span class="ev-orb" aria-hidden="true">${it.icon}</span><span class="ev-name">${it.name}</span></button>`).join('');
+                list.innerHTML = act.map((it) => `<button type="button" class="pe-one r-${it.r}" data-id="${it.id}"><span class="ev-orb" aria-hidden="true">${evIco(it.icon)}</span><span class="ev-name">${it.name}</span></button>`).join('');
+                glyphFix(list);
             }
             document.getElementById('pp-evening').addEventListener('click', () => openEvening());
             document.getElementById('pp-eve-list').addEventListener('click', (e) => {
@@ -18040,9 +18169,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const it = evStakeItem();
                 el.className = 'ev-stake';
                 if (!it) { el.innerHTML = ''; return; }
-                el.innerHTML = `<i class="es-seal" aria-hidden="true"><b>${it.icon}</b><svg class="es-crack" viewBox="0 0 26 30" aria-hidden="true"><path d="M15 1 L11 9 L16 13 L10 20 L13 29 M16 13 L22 14 M10 20 L5 22"/></svg></i><span class="es-name"></span>`;
+                el.innerHTML = `<i class="es-seal" aria-hidden="true"><b class="gc">${it.icon}</b><svg class="es-crack" viewBox="0 0 26 30" aria-hidden="true"><path d="M15 1 L11 9 L16 13 L10 20 L13 29 M16 13 L22 14 M10 20 L5 22"/></svg></i><span class="es-name"></span>`;
                 el.classList.add('r-' + it.r);
                 el.querySelector('.es-name').textContent = it.name;
+                glyphFix(el);
                 el.setAttribute('aria-label', it.name);
                 el.classList.add('on');
             }
@@ -18848,7 +18978,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             document.getElementById('btn-open-boost').addEventListener('click', () => { audio.playTap(); showScreen('boost'); });
             document.getElementById('bxs-back').addEventListener('click', () => { audio.playTap(); showScreen('start'); });
             document.getElementById('bxs-open').addEventListener('click', () => { audio.unlock(); bxoOpen(); });
-            document.getElementById('victory-packs').addEventListener('click', () => { clearVictoryTimers(); fx.clear(); showScreen('boost'); });
+            // Na een ronde: meteen het nieuwe pakje uitpakken (boven de verzameling, zodat Klaar en Terug daar uitkomen)
+            document.getElementById('victory-packs').addEventListener('click', () => {
+                clearVictoryTimers();
+                fx.clear();
+                audio.unlock();
+                showScreen('boost');
+                if (bxUnopened(bxLoad()) > 0) bxoOpen();
+            });
 
 
             // ================================================================
@@ -19047,8 +19184,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 $b('bn-tag').textContent = _t('tableOf', { t });
                 $b('bn-intro-t').textContent = _t('tableOf', { t });
                 $b('bn-q').textContent = `? × ${t} = ?`;
-                $b('bn-count').textContent = '0';
-                $b('bn-xp').textContent = '0';
                 $b('bn-fb').classList.remove('show');
                 bnSecsEl.textContent = String(BN_SECONDS);
                 setFill(bnClock, 100);
@@ -19079,8 +19214,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 bnMsgClose();
                 bnReset(run.t);
                 Object.assign(bn, { correct: run.c, wrong: run.w, xp: run.xp, lvlBefore: run.lv });
-                $b('bn-count').textContent = String(run.c);
-                $b('bn-xp').textContent = fmtN(run.xp);
                 $b('bn-intro').classList.add('hidden');
                 const now = performance.now();
                 bn.t0 = now - run.el * 1000;
@@ -19269,7 +19402,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 fx.spawnShockwave(ox, oy, col, 90 + st * 18);
                 // de +250 blijft buiten de som: bij numeriek start hij onder het invoerveld
                 fx.spawnFloatingText(ox, ty == null ? oy - 14 : ty, `+${_n(BN_XP)}`, col, 1 + st * 0.07);
-                if (st >= 1) fx.spawnMagneticGems(ox, oy, $b('bn-xp'), 3 + st * 2, st >= 3, null, { silent: true });
+                // (tot v90 vlogen hier steentjes naar de XP-regel; die is weg, dus een paar vonkjes op de plek zelf)
+                if (st >= 1 && st < 3) fx.spawnSparkles(ox, oy, 3 + st * 2, null, 0.9);
                 if (st >= 2) fx.spawnCoinFountain(ox, oy, 3 + st * 3, 0.5 + st * 0.1);
                 if (st >= 3) { fx.spawnSparkles(ox, oy, 6, null, 1.1); triggerMicroShake(); }
                 if (st >= 4) fx.spawnConfetti(ox, oy, 12);
@@ -19297,10 +19431,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     bn.correct += 1;
                     bn.xp += BN_XP;
                     grantXP(BN_XP);
-                    $b('bn-count').textContent = String(bn.correct);
-                    $b('bn-xp').textContent = fmtN(bn.xp);
-                    flashEl(document.querySelector('.bn-score'), 'bump', 320);
-                    flashEl(document.querySelector('.bn-xpline'), 'bump', 320);
+                    // De stand blijft geheim tot de eindtelling (v90): in beeld alleen de tijd en de som
                     audio.playBonusPling(bn.correct - 1, bnElapsed() >= BN_PART[3]);
                     buzz(12);
                     bnBurst(ox, oy, isNum ? r.bottom + 44 : null);
@@ -19373,6 +19504,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function bnFinish(why) {
                 if (bn.phase !== 'play' && bn.phase !== 'pause') return;
                 bn.phase = 'end';
+                bn.why = why;
                 cancelAnimationFrame(bn.raf);
                 bnClearTimers();
                 bn.answering = false;
@@ -19419,6 +19551,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const others = Object.keys(d.rec).filter((k) => Number(k) !== bn.table).map((k) => (d.rec[k] && d.rec[k].n) | 0);
                 return { record: bv.n > 0 && others.length > 0 && bv.n > Math.max.apply(null, others), levelUp: state.level > bn.lvlBefore };
             }
+            // De kop met het oordeel (Razendsnel! enz.) komt pas bij de klap; tijdens het tellen staat er alleen dat de tijd om is
+            function bvVerdict() {
+                const n = bv.n;
+                const head = $b('bv-head');
+                head.textContent = n >= 25 ? _t('bn.h1') : (n >= 15 ? _t('bn.h2') : (n >= 1 ? _t('bn.h3') : _t('bn.h0')));
+                head.classList.add('verdict');
+            }
             function bvNoteHTML() {
                 const fl = bvFlags();
                 const lines = [];
@@ -19437,6 +19576,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 $b('bv-xp').classList.toggle('show', n > 0);
                 $b('bv-note').innerHTML = bvNoteHTML();
                 $b('bv-hint').textContent = '';
+                bvVerdict();
                 bv.done = true;
             }
             function bvPlay() {
@@ -19450,7 +19590,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const xpBox = $b('bv-xp');
                 const xpN = $b('bv-xp-n');
                 $b('bv-kicker').textContent = _t('bn.kicker', { t: bn.table });
-                $b('bv-head').textContent = n >= 25 ? _t('bn.h1') : (n >= 15 ? _t('bn.h2') : (n >= 1 ? _t('bn.h3') : _t('bn.h0')));
+                $b('bv-head').textContent = bn.why === 'time' ? _t('h.tijd_is_om') : _t('bn.h0');
+                $b('bv-head').classList.remove('verdict');
                 numEl.textContent = '0';
                 numEl.classList.remove('pop', 'slam');
                 stage.classList.remove('charge');
@@ -19512,6 +19653,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     const c = centre();
                     stage.classList.remove('charge');
                     flashEl(numEl, 'slam', 900);
+                    bvVerdict();
                     triggerFlash();
                     triggerMicroShake();
                     buzz([30, 50, 30, 50, 120]);
@@ -20447,7 +20589,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '89.9';
+            const APP_VERSION = '90.4';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
@@ -20460,6 +20602,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ================================================================
             {
                 const WHATS_NEW = [
+                    { v: 90, items: [
+                        { nl: '🧠 Elke slimme ronde geeft nu extra XP.',
+                          en: '🧠 Every smart round now gives extra XP.',
+                          de: '🧠 Jede schlaue Runde bringt jetzt extra XP.' },
+                        { nl: '📦 Een nieuw pakje open je nu meteen vanaf het eindscherm.',
+                          en: '📦 You can now open a new pack straight from the end screen.',
+                          de: '📦 Ein neues Päckchen öffnest du jetzt direkt vom Endbildschirm aus.' },
+                        { if: 'bonus',
+                          nl: '🤫 In de bonusronde blijft je score geheim tot de eindtelling.',
+                          en: '🤫 In the bonus round your score stays secret until the final count.',
+                          de: '🤫 In der Bonusrunde bleibt dein Punktestand bis zur Endauszählung geheim.' }
+                    ] },
                     { v: 86, items: [
                         { nl: '✋ Per ongeluk op × getikt? Tik nog een keer om echt te stoppen. De terugknop werkt net zo.',
                           en: '✋ Tapped × by accident? Tap it again to really stop. The back button works the same way.',
@@ -20482,7 +20636,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 ];
                 const wnEl = document.getElementById('wn-msg');
                 const wnSeen = () => { const n = parseInt(safeStorage.get(pk('seenv')) || '0', 10); return isNaN(n) ? 0 : n; };
-                const wnOk = (it) => !it.if || (it.if === 'eve' && evLvlOk()) || (it.if === 'multi' && profilesData.list.length > 1);
+                const wnOk = (it) => !it.if || (it.if === 'eve' && evLvlOk()) || (it.if === 'multi' && profilesData.list.length > 1) || (it.if === 'bonus' && bnLoad().got.length > 0);
                 function wnItems() {
                     const seen = wnSeen(), lang = I18N.lang;
                     const out = [];

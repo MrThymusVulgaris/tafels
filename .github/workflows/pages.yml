@@ -99,11 +99,12 @@ jobs:
               if (body !== (pr.body || '').replace(/\r\n/g, '\n')) await github.rest.pulls.update({ owner, repo, pull_number: nr, body });
             }
 
-            for (const { nr, sha } of JSON.parse(process.env.PREVIEWS || '[]')) {
+            for (const { nr, sha, ver } of JSON.parse(process.env.PREVIEWS || '[]')) {
+              const v = /^v[0-9][0-9.]{0,15}$/.test(ver || '') ? ver : '';
               await setBlock(nr, [
                 START,
-                `### 📱 [Open de app van PR ${nr}](${site}preview/pr-${nr}/)`,
-                `Versie \`${sha.slice(0, 7)}\`, met eigen opslag: begint met een kopie van de echte app en raakt die niet. Na een update de app één keer helemaal sluiten en opnieuw openen.`,
+                `### 📱 [Open de app van PR ${nr}](${site}preview/pr-${nr}/)${v ? ` · ${v}` : ''}`,
+                `Versie ${v ? `**${v}** (\`${sha.slice(0, 7)}\`)` : `\`${sha.slice(0, 7)}\``}, met eigen opslag: begint met een kopie van de echte app en raakt die niet. Na een update de app één keer helemaal sluiten en opnieuw openen.`,
                 END,
               ].join('\n'), false);
             }
