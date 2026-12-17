@@ -2,6 +2,13 @@
 
 Änderungen an Einmaleins üben (Tafels Oefenen), neueste zuerst, mit einer Liste der technischen Änderungen pro Version. Die Version (`v1.N`) steht in der App, unten auf dem Profilbildschirm und in den Einstellungen. Dies ist die deutsche Übersetzung von `CHANGELOG.md`.
 
+## 2026-12-18
+
+- **v91**
+  - Der Streifen unter dem Fortschrittsbalken ist weg. Der Zähler für Schatztruhen, der dort stand, ist jetzt ein rundes Abzeichen unten rechts auf der Aufgabenkarte, gegenüber den Abzeichen der Boosterkarten und im selben dezenten Stil: Ein Ring aus Stücken um ein Geschenk füllt sich mit jeder richtigen Antwort, das Geschenk springt auf, wenn eine Schatztruhe verdient ist, und der Ring beginnt wieder leer, sobald die Schatztruhe aufgeht. Der Ring ist ein Inline-SVG mit einem gestrichelten Kreis pro Stück (pathLength hält die Berechnung der Striche einfach), gefärbt mit den eigenen Farben der Aufgabenkarte über ihre CSS Custom Properties, sodass er der Serie, scharfen Aufgaben und dem Endgegner folgt. Die Aufgabenkarte hält jetzt immer etwas Platz unter sich frei, wie schon in Runden mit Boosterkarten.
+  - Das aktive Nachtmarkt-Item steht immer als Siegel auf der Aufgabenkarte, nicht nur Items mit einem Abzug am Rundenende, und das kleine Symbol im Streifen ist weg. Nur Items mit einem Abzug am Rundenende können zerbrechen. Das Siegel springt auf, wenn sein Item XP bringt oder kostet, was vorher das Symbol im Streifen tat.
+  - Das Fenster Neu in der App hat Punkte für diese Version; der Punkt zum Siegel erscheint nur, wenn der Nachtmarkt offen ist.
+
 ## 2026-12-17
 
 - **v90**
