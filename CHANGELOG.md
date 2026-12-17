@@ -9,6 +9,7 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
   - The active night market item always shows as a seal on the sum card, not only items with an end-of-round cut, and the small icon in the strip is removed. Only items with an end-of-round cut can crack. The seal pops whenever its item adds or takes XP, which the strip icon used to do.
   - The New in the app window has entries for this version; the one about the seal only shows once the night market is open.
   - Booster card badges on the sum card use the same size, type size and weight as the night market seal, so both rows of the card match.
+  - The sum card keeps a little more room above it, so the seal no longer overlaps the progress bar now that the strip between them is gone.
 
 ## 2026-12-17
 

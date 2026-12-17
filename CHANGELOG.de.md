@@ -9,6 +9,7 @@
   - Das aktive Nachtmarkt-Item steht immer als Siegel auf der Aufgabenkarte, nicht nur Items mit einem Abzug am Rundenende, und das kleine Symbol im Streifen ist weg. Nur Items mit einem Abzug am Rundenende können zerbrechen. Das Siegel springt auf, wenn sein Item XP bringt oder kostet, was vorher das Symbol im Streifen tat.
   - Das Fenster Neu in der App hat Punkte für diese Version; der Punkt zum Siegel erscheint nur, wenn der Nachtmarkt offen ist.
   - Die Abzeichen der Boosterkarten auf der Aufgabenkarte haben dieselbe Größe, Schriftgröße und Schriftstärke wie das Siegel vom Nachtmarkt, sodass Ober- und Unterkante der Karte zusammenpassen.
+  - Die Aufgabenkarte hält etwas mehr Platz über sich frei, sodass das Siegel nicht mehr über den Fortschrittsbalken ragt, seit der Streifen dazwischen weg ist.
 
 ## 2026-12-17
 

@@ -9,6 +9,7 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
   - Het actieve avonditem staat altijd als zegel op de sommenkaart, niet alleen items met een eindkorting, en het icoontje in de strook is weg. Alleen items met een eindkorting kunnen barsten. Het zegel springt op als zijn item XP geeft of kost, wat eerst het icoontje in de strook deed.
   - Het venster Nieuw in de app heeft punten voor deze versie; het punt over het zegel verschijnt alleen als de avondmarkt open is.
   - De badges van boosterkaarten op de sommenkaart hebben dezelfde grootte, lettergrootte en letterdikte als het avondzegel, zodat boven- en onderkant van de kaart bij elkaar passen.
+  - De sommenkaart houdt wat meer ruimte erboven vrij, zodat het zegel niet meer over de voortgangsbalk steekt nu de strook ertussen weg is.
 
 ## 2026-12-17
 
