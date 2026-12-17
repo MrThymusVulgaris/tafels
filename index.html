@@ -3526,7 +3526,12 @@ body.no-motion .bxo-rays { animation: none !important; }
         /* v1.89.2: rustig, zodat ze geen aandacht van de som wegtrekken: dunne rand in de kleur van de zeldzaamheid, geen gloed (v1.89.6: 50% groter) */
         .bxk-b { position: relative; display: flex; align-items: center; gap: 6px; padding: 3px 13px 3px 3px; border-radius: 999px; border: 2px solid var(--rc); background: var(--qc-bg); color: var(--qc-ink); font-size: 0.99rem; font-weight: 800; letter-spacing: 0.03em; white-space: nowrap; box-shadow: 0 2px 5px rgba(8, 12, 40, 0.25); animation: bxkIn 0.4s ease-out 0.15s backwards; transition: transform 0.38s ease-in, opacity 0.38s ease-in, border-color 0.35s, color 0.25s, background-color 0.25s; }
         .bxk-ics { display: flex; margin: -0.45em 0.05em -0.45em -0.55em; }
-        .bxk-ic { position: relative; display: grid; place-items: center; flex: none; width: 1.95em; height: 1.95em; border-radius: 50%; background: var(--qc-bg); box-shadow: 0 0 0 2px var(--rc), 0 2px 5px rgba(8, 12, 40, 0.25); font-style: normal; transition: filter 0.35s, background-color 0.25s; }
+        .bxk-ic { position: relative; display: grid; place-items: center; flex: none; width: 1.95em; height: 1.95em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--ek1), var(--ek2) 78%); box-shadow: 0 0 0 2px var(--rc), 0 2px 5px rgba(8, 12, 40, 0.25); font-style: normal; transition: filter 0.35s; }
+        /* v1.89.8: het icoon staat op een donkere munt in de tint van de zeldzaamheid, zodat het op elke kaartkleur goed te zien is */
+        .bxk-b.r-common { --ek1: #64748b; --ek2: #1e293b; }
+        .bxk-b.r-rare { --ek1: #0284c7; --ek2: #0c2a4a; }
+        .bxk-b.r-epic { --ek1: #9333ea; --ek2: #2e1065; }
+        .bxk-b.r-legend { --ek1: #c2410c; --ek2: #431407; }
         .bxk-ic + .bxk-ic { margin-left: -0.5em; }
         .bxk-ic b { font-size: 1.05em; line-height: 1; }
         .bxk-nm { color: inherit; }
@@ -20377,7 +20382,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '89.7';
+            const APP_VERSION = '89.8';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
