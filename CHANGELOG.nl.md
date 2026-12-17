@@ -2,6 +2,14 @@
 
 Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van technische wijzigingen. De versie (`v1.N`) staat in de app, onderaan het profielscherm en in de instellingen. Dit is de Nederlandse vertaling van `CHANGELOG.md`.
 
+## 2026-12-15
+
+- **v89**
+  - De verzameling van pakjeskaarten en de kaartkeuze voor een ronde tonen boosterkaarten allebei van meest naar minst zeldzaam, uit één gedeelde gesorteerde lijst, zodat de volgorde op beide schermen gelijk is. Kaarten van dezelfde zeldzaamheid houden hun vaste volgorde.
+  - Tijdens een ronde staat elke ingezette boosterkaart als rustige badge op de onderrand van de sommenkaart, gevuld met de eigen kleur van de sommenkaart op die plek via CSS-variabelen, zodat de badges meegaan met de reeks, pittige sommen en de eindbaas. Elk kaarticoon staat op een donkere munt in de tint van zijn zeldzaamheid, zodat het op elke kaartkleur leesbaar blijft. Ze staan naast elkaar zoals het avondzegel bovenaan, maar met eigen bewegingen: een badge draait binnen als een kaart, en telkens als een kaart XP oplevert springt zijn embleem op met een ring in de kleur van de zeldzaamheid, terwijl de zwevende tekst de iconen toont van de kaarten die iets opleverden. Kaarten die op of verloren kunnen gaan, veranderen ter plekke: een gebruikt schild tolt weg met een kleine schokgolf, een verloren perfecte ronde wordt grijs, de kaart voor de eerste antwoorden telt af, en een badge draait weg zodra hij niets meer kan opleveren. De badges vervangen de icoontjes van boosterkaarten in de balk bovenaan, die zijn weggehaald. Met meer dan één badge staan alleen de emblemen er. In een ronde met kaarten houdt de sommenkaart de hele ronde wat extra ruimte eronder, zodat de badges het antwoordvenster nooit raken en het toetsenbord niet verspringt. Gewone CSS-animaties op transform en opacity die één keer lopen, geen eindeloze.
+  - Zwevende teksten van boosterkaarten en avonditems blijven langer in beeld dan gewone XP-teksten en vervagen pas aan het eind. De tekst dat je reeks gered is, verschijnt naast de badges, of boven de sommenkaart als daar geen ruimte is, en XP-teksten van kaarten blijven rechts ervan.
+  - De zeldzaamheid gewoon is groen in plaats van grijs op boosterkaarten, de munten in de badges, de schokgolf bij het onthullen en gewone items in de puntenwinkel. Kaarticonen op de munten van de badges staan in het midden van hun zichtbare vorm in plaats van hun letterblok: de eerste keer dat een icoon verschijnt, geeft een onzichtbare kopie van de badge de echte plek van de munt en de basislijn van de tekst, en een klein canvas in hetzelfde lettertype laat zien waar de pixels van het icoon ten opzichte van die basislijn staan. Het verschil wordt per icoon een kleine CSS-translate, gemeten met het emoji-lettertype van het apparaat zelf en bewaard voor de rest van de sessie.
+
 ## 2026-12-14
 
 - **v88**

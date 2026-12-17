@@ -2,6 +2,14 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-15
+
+- **v89**
+  - The pack collection and the card choice before a round both list booster cards from the rarest to the most common, taken from one shared sorted list, so the order is the same on both screens. Cards of the same rarity keep their fixed order.
+  - During a round, every booster card in play shows as a muted badge on the bottom edge of the sum card, filled with the sum card's own colour at that spot through CSS custom properties, so the badges follow the streak, spicy sum and boss looks. Each card icon sits on a dark coin tinted by its rarity, so it stays readable on every card colour. They sit next to each other like the night market seal at the top but have their own motion: a badge turns in like a card, and whenever a card adds XP its emblem pops with a ring in its rarity colour while the floating text shows the icons of the cards that paid out. Cards that can run out or be lost change on the spot: a spent shield spins away with a small shockwave, a lost perfect round turns grey, the early-answer card counts down, and a badge turns away as soon as it can no longer pay out. The badges replace the booster card icons in the top bar, which are removed. With more than one badge only the emblems are shown. In a round with cards the sum card keeps a little extra space below it for the whole round, so the badges never touch the answer field and the keypad does not shift. Plain CSS animations on transform and opacity that run once, no endless ones.
+  - Floating texts from booster cards and night market items stay on screen longer than regular XP texts and only fade out at the end. The streak-saved text appears next to the badges, or above the sum card when there is no room beside them, and booster XP texts keep to the right of them.
+  - The common rarity is shown in green instead of grey on booster cards, badge coins, the reveal shockwave and common items in the points shop. Card icons on the badge coins are centred on their visible shape instead of their font box: the first time an icon appears, a hidden copy of the badge gives the real position of the coin and the text baseline, and a small canvas in the same font shows where the icon's pixels sit relative to that baseline. The difference becomes a small CSS translate per icon, measured with the emoji font of the device itself and kept for the rest of the session.
+
 ## 2026-12-14
 
 - **v88**
