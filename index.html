@@ -3005,7 +3005,7 @@ body.no-motion .input-zone-bg { animation: none !important; }
         
         
 
-        .r-common { --rc: #94a3b8; --rg: rgba(148, 163, 184, 0.45); }
+        .r-common { --rc: #4ade80; --rg: rgba(74, 222, 128, 0.45); }   /* v1.89.9: gewoon = groen (was grijs), zoals bij de avondmarkt */
         .r-rare { --rc: #38bdf8; --rg: rgba(56, 189, 248, 0.55); }
         .r-epic { --rc: #c084fc; --rg: rgba(192, 132, 252, 0.65); }
         .r-legend { --rc: #fbbf24; --rg: rgba(251, 191, 36, 0.75); }
@@ -3022,7 +3022,7 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .t-guard { --t1: #1e4a7a; --t2: #0b1b34; --pat: radial-gradient(circle, transparent 5px, rgba(147, 197, 253, 0.3) 5.5px, rgba(147, 197, 253, 0.3) 7px, transparent 7.5px); --pat-size: 20px 20px; }
         .t-star { --t1: #7e22ce; --t2: #2e0a4f; --pat: radial-gradient(circle, rgba(244, 114, 182, 0.45) 2px, transparent 2.6px); --pat-size: 17px 17px; }
         .t-combo { --t1: #9d174d; --t2: #2a0a4a; --pat: repeating-conic-gradient(from 0deg at 50% 38%, rgba(255, 255, 255, 0.14) 0 9deg, transparent 9deg 18deg); }
-        .r-common.bx-card { border-color: #64748b; }
+        .r-common.bx-card { border-color: #16a34a; }
         /* v78: glans = laag zo breed als één verlooptegel, verschoven met transform (was background-position: elk beeld opnieuw tekenen). Ruststand = oude background-position. */
         .r-rare.bx-card::after { inset: 0 auto 0 0; width: 260%; background: linear-gradient(115deg, transparent 40%, rgba(186, 230, 253, 0.3) 50%, transparent 60%); transform: translateX(-70.77%); }
         .r-epic.bx-card { box-shadow: 0 0 14px -2px var(--rg), inset 0 0 12px rgba(192, 132, 252, 0.35); }
@@ -3528,12 +3528,15 @@ body.no-motion .bxo-rays { animation: none !important; }
         .bxk-ics { display: flex; margin: -0.45em 0.05em -0.45em -0.55em; }
         .bxk-ic { position: relative; display: grid; place-items: center; flex: none; width: 1.95em; height: 1.95em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--ek1), var(--ek2) 78%); box-shadow: 0 0 0 2px var(--rc), 0 2px 5px rgba(8, 12, 40, 0.25); font-style: normal; transition: filter 0.35s; }
         /* v1.89.8: het icoon staat op een donkere munt in de tint van de zeldzaamheid, zodat het op elke kaartkleur goed te zien is */
-        .bxk-b.r-common { --ek1: #64748b; --ek2: #1e293b; }
+        .bxk-b.r-common { --ek1: #15803d; --ek2: #052e16; }
         .bxk-b.r-rare { --ek1: #0284c7; --ek2: #0c2a4a; }
         .bxk-b.r-epic { --ek1: #9333ea; --ek2: #2e1065; }
         .bxk-b.r-legend { --ek1: #c2410c; --ek2: #431407; }
         .bxk-ic + .bxk-ic { margin-left: -0.5em; }
         .bxk-ic b { font-size: 1.05em; line-height: 1; }
+        /* Proefbadge voor het optische midden van een icoon (bxIconOffset): zelfde maten, onzichtbaar en zonder beweging */
+        .bxk-probe { position: absolute; left: 0; top: 0; visibility: hidden; animation: none !important; transition: none !important; }
+        .bxk-bl { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
         .bxk-nm { color: inherit; }
         .bxk-ct { min-width: 1.4em; margin-left: 1px; margin-right: -7px; padding: 0 7px; border-radius: 999px; background: var(--qc-chip); text-align: center; font-variant-numeric: tabular-nums; }
         .bxk-ct.tick { animation: bxkTick 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -18292,6 +18295,68 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     el.appendChild(b);
                 });
                 bxKeepMany();
+                bxKeepCenter(0);
+            }
+            // Iconen optisch centreren zodra de badges echt in beeld staan (bij het opbouwen van de ronde is het scherm soms nog verborgen)
+            function bxKeepCenter(tries) {
+                const el = bxKeepEl();
+                if (!el) return;
+                let wait = false;
+                el.querySelectorAll('.bxk-b:not([data-ctr])').forEach((b) => {
+                    const c = BX_BY_ID[b.dataset.id];
+                    if (!c) return;
+                    const off = bxIconOffset(c.icon);
+                    if (off === undefined) { wait = true; return; }
+                    b.dataset.ctr = '';
+                    if (off) b.querySelectorAll('.bxk-ic b').forEach((g) => { g.style.transform = `translate(${off[0]}em, ${off[1]}em)`; });
+                });
+                if (wait && tries < 20) setTimeout(() => bxKeepCenter(tries + 1), 150);
+            }
+            // Optisch midden (v1.89.9): emoji staan niet allemaal midden in hun letterblok (een schoen of raceauto staat laag).
+            // Per icoon één keer: een onzichtbare proefbadge geeft de echte plek van munt en basislijn, een klein canvas in
+            // hetzelfde lettertype geeft waar de inkt zit ten opzichte van die basislijn. Het verschil schuift het icoon terug (em, max. 0,25em).
+            const bxIcoOff = new Map();
+            function bxIconOffset(icon) {
+                if (bxIcoOff.has(icon)) return bxIcoOff.get(icon);
+                let off = null, ok = false;
+                const host = bxKeepEl();
+                if (!host || !host.offsetParent) return undefined;
+                const probe = document.createElement('span');
+                probe.className = 'bxk-b bxk-probe';
+                probe.innerHTML = `<span class="bxk-ics"><i class="bxk-ic"><b>${icon}<span class="bxk-bl"></span></b></i></span>`;
+                try {
+                    host.appendChild(probe);
+                    const ic = probe.querySelector('.bxk-ic'), g = ic.querySelector('b');
+                    const rI = ic.getBoundingClientRect(), rB = g.getBoundingClientRect();
+                    const base = probe.querySelector('.bxk-bl').getBoundingClientRect().top;
+                    const cs = getComputedStyle(g), fs = parseFloat(cs.fontSize);
+                    const F = 48, S = 112;
+                    const cv = document.createElement('canvas');
+                    cv.width = cv.height = S;
+                    const c2 = cv.getContext('2d', { willReadFrequently: true });
+                    c2.font = `${cs.fontStyle} ${cs.fontWeight} ${F}px ${cs.fontFamily}`;
+                    c2.textAlign = 'left';
+                    c2.textBaseline = 'alphabetic';
+                    const x0 = (S - c2.measureText(icon).width) / 2, y0 = Math.round(S * 0.6);
+                    c2.fillText(icon, x0, y0);
+                    const d = c2.getImageData(0, 0, S, S).data;
+                    let l = S, r = -1, t = S, bt = -1;
+                    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+                        if (d[(y * S + x) * 4 + 3] > 24) { if (x < l) l = x; if (x > r) r = x; if (y < t) t = y; if (y > bt) bt = y; }
+                    }
+                    ok = fs > 0 && rI.width > 0;
+                    if (ok && r >= 0) {
+                        const k = fs / F;
+                        const inkX = rB.left + ((l + r + 1) / 2 - x0) * k, inkY = base + ((t + bt + 1) / 2 - y0) * k;
+                        const lim = (v) => Math.max(-0.25, Math.min(0.25, v));
+                        const dx = lim((rI.left + rI.width / 2 - inkX) / fs), dy = lim((rI.top + rI.height / 2 - inkY) / fs);
+                        if (Math.abs(dx) > 0.01 || Math.abs(dy) > 0.01) off = [+dx.toFixed(3), +dy.toFixed(3)];
+                    }
+                } catch (e) { off = null; ok = true; }
+                probe.remove();
+                if (!ok) return undefined;
+                bxIcoOff.set(icon, off);
+                return off;
             }
             const bxWarmLeft = (c) => Math.max(0, c.v - state.score);
             // Zwevende kaartteksten rechts van de badges houden, zodat ze die niet bedekken
@@ -18617,7 +18682,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     bxoBurst.classList.remove('go');
                     void bxoBurst.offsetWidth;
                     bxoBurst.classList.add('go');
-                    fx.spawnShockwave(cx, cy, rank >= 3 ? '#fbbf24' : (rank === 2 ? '#c084fc' : '#38bdf8'), 120 + rank * 40);
+                    fx.spawnShockwave(cx, cy, ['#4ade80', '#38bdf8', '#c084fc', '#fbbf24'][Math.max(0, Math.min(rank, 3))], 120 + rank * 40);
                     if (rank >= 1) fx.spawnConfetti(cx, cy, 20 + rank * 16);
                     if (rank >= 2) fx.spawnFirework(cx, cy - 70);
                     if (rank >= 3) { fx.spawnCoinFountain(cx, cy, 30, 1); fx.spawnFirework(fx.width * 0.2, fx.height * 0.25); fx.spawnFirework(fx.width * 0.8, fx.height * 0.25); }
@@ -20382,7 +20447,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '89.8';
+            const APP_VERSION = '89.9';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
