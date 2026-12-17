@@ -6,7 +6,7 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 - **v90**
   - The button for new packs on the end-of-round screen opens the pack straight away, on top of the booster screen, instead of only showing the collection. Closing the pack, or the back button, leaves you on the booster screen.
-  - Bonus round: the live count of correct sums is gone and the XP line shows a question mark that still bumps on every correct answer, so the score stays hidden until the final count. The end screen of the bonus round says that time is up while it counts, and the verdict heading appears with the final hit.
+  - Bonus round: the live count of correct sums and the XP line are gone, so only the clock and the sum are on screen and the score stays hidden until the final count. Particles that flew to the XP line are replaced by a few sparkles at the answer. The end screen of the bonus round says that time is up while it counts, and the verdict heading appears with the final hit.
   - Round summary: the heading shows the neutral round-complete text while the rows are counted and switches to the verdict at the climax (or when the count is skipped), so a perfect round is not given away before the total is in.
   - Every finished smart round adds a fixed smart-round bonus to the round total, with its own row on the summary. Like the other round bonuses it counts before the time bonus and the booster card that raises the whole round.
   - The New in the app window has entries for this version; the one about the bonus round only shows for players who have earned a bonus round.

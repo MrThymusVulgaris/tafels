@@ -3896,9 +3896,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .bn-clock { position: relative; flex-shrink: 0; height: 14px; border-radius: 999px; overflow: hidden; background: rgba(0, 0, 0, 0.5); border: 2px solid hsl(var(--bh) 65% 58% / 0.75); }
         .bn-clock-fill { position: absolute; inset: 0; transform-origin: left center; border-radius: 999px;
             background: linear-gradient(90deg, hsl(var(--bh) 100% 60%), hsl(calc(var(--bh) + 50) 100% 68%), #fde047); box-shadow: 0 0 14px hsl(var(--bh) 100% 65% / 0.9); }
-        .bn-xpline { flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 5px; height: 22px; font-weight: 900; font-size: 1.1rem; color: #fde047; font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5), 0 0 12px rgba(253, 224, 71, 0.5); }
-        .bn-xpline small { font-size: 0.7rem; color: #fde68a; }
-        .bn-xpline.bump { animation: bnBump 0.3s var(--spring); }
 
         /* De draaiende regenboogrand draait als eigen laag (transform) mee; zo hoeft de kaart niet elk beeld opnieuw getekend te worden */
         .bn-card { position: relative; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center;
@@ -7503,7 +7500,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 <div class="bn-score bn-secret" aria-hidden="true"><span>✓</span><b>?</b></div>
             </div>
             <div class="bn-clock" aria-hidden="true"><div id="bn-clock-fill" class="bn-clock-fill"></div></div>
-            <div class="bn-xpline"><span aria-hidden="true">🪙</span><span id="bn-xp">?</span><small>XP</small></div>
 
             <div id="bn-card" class="bn-card">
                 <div id="bn-tag" class="bn-tag">Tafel van 7</div>
@@ -18973,7 +18969,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 $b('bn-tag').textContent = _t('tableOf', { t });
                 $b('bn-intro-t').textContent = _t('tableOf', { t });
                 $b('bn-q').textContent = `? × ${t} = ?`;
-                $b('bn-xp').textContent = '?';
                 $b('bn-fb').classList.remove('show');
                 bnSecsEl.textContent = String(BN_SECONDS);
                 setFill(bnClock, 100);
@@ -19192,7 +19187,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 fx.spawnShockwave(ox, oy, col, 90 + st * 18);
                 // de +250 blijft buiten de som: bij numeriek start hij onder het invoerveld
                 fx.spawnFloatingText(ox, ty == null ? oy - 14 : ty, `+${_n(BN_XP)}`, col, 1 + st * 0.07);
-                if (st >= 1) fx.spawnMagneticGems(ox, oy, $b('bn-xp'), 3 + st * 2, st >= 3, null, { silent: true });
+                // (tot v90 vlogen hier steentjes naar de XP-regel; die is weg, dus een paar vonkjes op de plek zelf)
+                if (st >= 1 && st < 3) fx.spawnSparkles(ox, oy, 3 + st * 2, null, 0.9);
                 if (st >= 2) fx.spawnCoinFountain(ox, oy, 3 + st * 3, 0.5 + st * 0.1);
                 if (st >= 3) { fx.spawnSparkles(ox, oy, 6, null, 1.1); triggerMicroShake(); }
                 if (st >= 4) fx.spawnConfetti(ox, oy, 12);
@@ -19220,8 +19216,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     bn.correct += 1;
                     bn.xp += BN_XP;
                     grantXP(BN_XP);
-                    // De stand blijft geheim tot de eindtelling (v90): de pot springt op, zonder getal
-                    flashEl(document.querySelector('.bn-xpline'), 'bump', 320);
+                    // De stand blijft geheim tot de eindtelling (v90): in beeld alleen de tijd en de som
                     audio.playBonusPling(bn.correct - 1, bnElapsed() >= BN_PART[3]);
                     buzz(12);
                     bnBurst(ox, oy, isNum ? r.bottom + 44 : null);
@@ -20379,7 +20374,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '90.3';
+            const APP_VERSION = '90.4';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
