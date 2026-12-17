@@ -18633,7 +18633,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             document.getElementById('btn-open-boost').addEventListener('click', () => { audio.playTap(); showScreen('boost'); });
             document.getElementById('bxs-back').addEventListener('click', () => { audio.playTap(); showScreen('start'); });
             document.getElementById('bxs-open').addEventListener('click', () => { audio.unlock(); bxoOpen(); });
-            document.getElementById('victory-packs').addEventListener('click', () => { clearVictoryTimers(); fx.clear(); showScreen('boost'); });
+            // Na een ronde: meteen het nieuwe pakje uitpakken (boven de verzameling, zodat Klaar en Terug daar uitkomen)
+            document.getElementById('victory-packs').addEventListener('click', () => {
+                clearVictoryTimers();
+                fx.clear();
+                audio.unlock();
+                showScreen('boost');
+                if (bxUnopened(bxLoad()) > 0) bxoOpen();
+            });
 
 
             // ================================================================
@@ -20232,7 +20239,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '88.4';
+            const APP_VERSION = '90.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;

@@ -2,6 +2,11 @@
 
 Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van technische wijzigingen. De versie (`v1.N`) staat in de app, onderaan het profielscherm en in de instellingen. Dit is de Nederlandse vertaling van `CHANGELOG.md`.
 
+## 2026-12-17
+
+- **v90**
+  - De knop voor nieuwe pakjes op het eindscherm van een ronde opent het pakje meteen, boven het boosterscherm, in plaats van alleen de verzameling te tonen. Het pakje sluiten, of de terugknop, laat je op het boosterscherm.
+
 ## 2026-12-14
 
 - **v88**

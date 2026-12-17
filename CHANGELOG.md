@@ -2,6 +2,11 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-17
+
+- **v90**
+  - The button for new packs on the end-of-round screen opens the pack straight away, on top of the booster screen, instead of only showing the collection. Closing the pack, or the back button, leaves you on the booster screen.
+
 ## 2026-12-14
 
 - **v88**

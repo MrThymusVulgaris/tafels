@@ -2,6 +2,11 @@
 
 Änderungen an Einmaleins üben (Tafels Oefenen), neueste zuerst, mit einer Liste der technischen Änderungen pro Version. Die Version (`v1.N`) steht in der App, unten auf dem Profilbildschirm und in den Einstellungen. Dies ist die deutsche Übersetzung von `CHANGELOG.md`.
 
+## 2026-12-17
+
+- **v90**
+  - Der Knopf für neue Päckchen auf dem Endbildschirm einer Runde öffnet das Päckchen sofort, über dem Booster-Bildschirm, statt nur die Sammlung zu zeigen. Das Päckchen schließen oder die Zurück-Taste lässt dich auf dem Booster-Bildschirm.
+
 ## 2026-12-14
 
 - **v88**
