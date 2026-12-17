@@ -6,6 +6,8 @@
 
 - **v90**
   - Der Knopf für neue Päckchen auf dem Endbildschirm einer Runde öffnet das Päckchen sofort, über dem Booster-Bildschirm, statt nur die Sammlung zu zeigen. Das Päckchen schließen oder die Zurück-Taste lässt dich auf dem Booster-Bildschirm.
+  - Bonusrunde: der Live-Zähler der richtigen Aufgaben ist weg, und die XP-Zeile zeigt ein Fragezeichen, das bei jeder richtigen Antwort weiterhin hüpft, damit der Stand bis zur Endauszählung verborgen bleibt. Der Endbildschirm der Bonusrunde sagt beim Zählen, dass die Zeit um ist, und die Überschrift mit dem Urteil erscheint erst beim Schlusstreffer.
+  - Endbildschirm einer Runde: Die Überschrift zeigt beim Zusammenzählen den neutralen Text, dass die Runde geschafft ist, und wechselt beim Höhepunkt (oder beim Überspringen) zum Urteil, damit eine perfekte Runde nicht schon vor der Summe verraten wird.
 
 ## 2026-12-14
 

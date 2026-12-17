@@ -3887,6 +3887,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             background: rgba(var(--r-0a0632), 0.65); border: 2px solid hsl(var(--bh) 70% 62% / 0.75); box-shadow: 0 0 calc(6px + 16px * var(--bi)) hsl(var(--bh) 95% 62% / 0.45); }
         .bn-score b { color: #fff; min-width: 1.3ch; text-align: center; font-variant-numeric: tabular-nums; }
         .bn-score.bump { animation: bnBump 0.3s var(--spring); }
+        /* v90: de stand blijft geheim tot de eindtelling; de lege plek houdt de klok in het midden */
+        .bn-score.bn-secret { visibility: hidden; }
         @keyframes bnBump { 0% { transform: scale(1.3); } 100% { transform: none; } }
         .bn-clock { position: relative; flex-shrink: 0; height: 14px; border-radius: 999px; overflow: hidden; background: rgba(0, 0, 0, 0.5); border: 2px solid hsl(var(--bh) 65% 58% / 0.75); }
         .bn-clock-fill { position: absolute; inset: 0; transform-origin: left center; border-radius: 999px;
@@ -3975,6 +3977,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .bv-top { position: relative; z-index: 2; text-align: center; display: flex; flex-direction: column; gap: 4px; }
         .bv-kicker { font-size: 0.74rem; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; color: #fde047; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
         .bv-head { font-size: clamp(1.5rem, 6.4vw, 2.2rem); font-weight: 900; color: #fff; text-shadow: 0 4px 16px rgba(245, 158, 11, 0.7); animation: headIn 0.7s var(--spring) 0.1s backwards; }
+        .bv-head.verdict { animation: kickIn 0.65s var(--spring) backwards; }
         .bv-center { position: relative; z-index: 2; width: min(74vw, 44vh, 300px); aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
         .bv-ring { position: absolute; inset: 0; border-radius: 50%; transition: --bp 0.25s linear;
             background: conic-gradient(from -90deg, #fde047 calc(var(--bp) * 1turn), rgba(255, 255, 255, 0.12) 0);
@@ -7488,10 +7491,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             <div class="bn-top">
                 <button type="button" id="bn-quit" class="btn-close-quiz bn-quit" aria-label="Bonusronde stoppen">×</button>
                 <div id="bn-timer" class="bn-timer" aria-live="off"><span id="bn-secs">60</span><small>sec</small></div>
-                <div class="bn-score" aria-label="Aantal goed"><span aria-hidden="true">✓</span><b id="bn-count">0</b></div>
+                <div class="bn-score bn-secret" aria-hidden="true"><span>✓</span><b>?</b></div>
             </div>
             <div class="bn-clock" aria-hidden="true"><div id="bn-clock-fill" class="bn-clock-fill"></div></div>
-            <div class="bn-xpline"><span aria-hidden="true">🪙</span><span id="bn-xp">0</span><small>XP</small></div>
+            <div class="bn-xpline"><span aria-hidden="true">🪙</span><span id="bn-xp">?</span><small>XP</small></div>
 
             <div id="bn-card" class="bn-card">
                 <div id="bn-tag" class="bn-tag">Tafel van 7</div>
@@ -15718,7 +15721,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 vxShake(cfg.shake, cfg.shakeMs);
                 vxAnim(d.totBox, [{ transform: 'scale(1)' }, { transform: 'scale(1.2)', offset: 0.3 }, { transform: 'scale(0.97)', offset: 0.64 }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
                 vxAnim(d.core, [{ transform: 'scale(1)' }, { transform: `scale(${1 + 0.05 * L})`, offset: 0.22 }, { transform: 'scale(1)' }], { duration: 420, easing: 'ease-out' });
-                vxAnim(d.heading, [{ transform: 'scale(1)' }, { transform: 'scale(1.07)', offset: 0.3 }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-out' });
+                if (d.heading.textContent !== d.verdict) {
+                    d.heading.textContent = d.verdict;
+                    vxAnim(d.heading, [
+                        { transform: 'scale(1.55)', opacity: 0 },
+                        { transform: 'scale(0.94)', opacity: 1, offset: 0.55 },
+                        { transform: 'scale(1)', opacity: 1 }
+                    ], { duration: 420, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
+                } else {
+                    vxAnim(d.heading, [{ transform: 'scale(1)' }, { transform: 'scale(1.07)', offset: 0.3 }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-out' });
+                }
                 vxAnim(d.core.querySelector('.vx-l1'), [{ transform: 'scale(0.9)' }, { transform: 'scale(1.1)', offset: 0.3 }, { transform: 'scale(1)' }], { duration: 480, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
                 // licht: gloed uit de kern, stralen, het hexraster licht op
                 vxAnim(d.bloom, [
@@ -15891,6 +15903,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 d.arcG.setAttribute('stroke-dasharray', '100 100');
                 d.dot.style.opacity = '0';
                 d.starEls.forEach((el, k) => el.classList.toggle('on', k < rs.stars));
+                d.heading.textContent = d.verdict;
                 if (d.recordText) d.kicker.classList.add('on');
                 d.lvl.classList.add('show');
                 prBadge(d.lvlText, rs.levelAfter);
@@ -16092,7 +16105,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     return row;
                 });
                 const heading = els.victoryHeading;
-                heading.textContent = rs.perfect ? _t('vx.h.perfect') : (state.score >= 16 ? _t('vx.h.great') : _t('vx.h.done'));
+                // Het oordeel (ONVERSLAANBAAR! / Geweldige ronde!) verraadt de uitslag: dat komt pas bij de klimax (v90)
+                const verdict = rs.perfect ? _t('vx.h.perfect') : (state.score >= 16 ? _t('vx.h.great') : _t('vx.h.done'));
+                heading.textContent = _t('vx.h.done');
                 const kicker = els.victoryKicker;
                 kicker.textContent = recordText;
                 const totBox = document.getElementById('loot-total-val');
@@ -16140,7 +16155,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
                 const d = {
                     rs, plan, stage, n, rowsData, rowEls, fracs, nsRows, recordText,
-                    heading, kicker, totBox, totEl, starEls, lvl: lvl$, lvlText, lvFill, lvlUp: document.getElementById('level-up'), packsBtn, btns,
+                    heading, verdict, kicker, totBox, totEl, starEls, lvl: lvl$, lvlText, lvFill, lvlUp: document.getElementById('level-up'), packsBtn, btns,
                     core: document.getElementById('vx-core'), chest, lid, arc, arcG, dot,
                     rays: stage.querySelector('.vx-rays'), bloom: stage.querySelector('.vx-bloom'), hexI: stage.querySelector('.vx-hex i'),
                     total: Math.max(0, rs.total), totShown: -1, fA, fB,
@@ -18839,8 +18854,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 $b('bn-tag').textContent = _t('tableOf', { t });
                 $b('bn-intro-t').textContent = _t('tableOf', { t });
                 $b('bn-q').textContent = `? × ${t} = ?`;
-                $b('bn-count').textContent = '0';
-                $b('bn-xp').textContent = '0';
+                $b('bn-xp').textContent = '?';
                 $b('bn-fb').classList.remove('show');
                 bnSecsEl.textContent = String(BN_SECONDS);
                 setFill(bnClock, 100);
@@ -18871,8 +18885,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 bnMsgClose();
                 bnReset(run.t);
                 Object.assign(bn, { correct: run.c, wrong: run.w, xp: run.xp, lvlBefore: run.lv });
-                $b('bn-count').textContent = String(run.c);
-                $b('bn-xp').textContent = fmtN(run.xp);
                 $b('bn-intro').classList.add('hidden');
                 const now = performance.now();
                 bn.t0 = now - run.el * 1000;
@@ -19089,9 +19101,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     bn.correct += 1;
                     bn.xp += BN_XP;
                     grantXP(BN_XP);
-                    $b('bn-count').textContent = String(bn.correct);
-                    $b('bn-xp').textContent = fmtN(bn.xp);
-                    flashEl(document.querySelector('.bn-score'), 'bump', 320);
+                    // De stand blijft geheim tot de eindtelling (v90): de pot springt op, zonder getal
                     flashEl(document.querySelector('.bn-xpline'), 'bump', 320);
                     audio.playBonusPling(bn.correct - 1, bnElapsed() >= BN_PART[3]);
                     buzz(12);
@@ -19165,6 +19175,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function bnFinish(why) {
                 if (bn.phase !== 'play' && bn.phase !== 'pause') return;
                 bn.phase = 'end';
+                bn.why = why;
                 cancelAnimationFrame(bn.raf);
                 bnClearTimers();
                 bn.answering = false;
@@ -19211,6 +19222,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const others = Object.keys(d.rec).filter((k) => Number(k) !== bn.table).map((k) => (d.rec[k] && d.rec[k].n) | 0);
                 return { record: bv.n > 0 && others.length > 0 && bv.n > Math.max.apply(null, others), levelUp: state.level > bn.lvlBefore };
             }
+            // De kop met het oordeel (Razendsnel! enz.) komt pas bij de klap; tijdens het tellen staat er alleen dat de tijd om is
+            function bvVerdict() {
+                const n = bv.n;
+                const head = $b('bv-head');
+                head.textContent = n >= 25 ? _t('bn.h1') : (n >= 15 ? _t('bn.h2') : (n >= 1 ? _t('bn.h3') : _t('bn.h0')));
+                head.classList.add('verdict');
+            }
             function bvNoteHTML() {
                 const fl = bvFlags();
                 const lines = [];
@@ -19229,6 +19247,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 $b('bv-xp').classList.toggle('show', n > 0);
                 $b('bv-note').innerHTML = bvNoteHTML();
                 $b('bv-hint').textContent = '';
+                bvVerdict();
                 bv.done = true;
             }
             function bvPlay() {
@@ -19242,7 +19261,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const xpBox = $b('bv-xp');
                 const xpN = $b('bv-xp-n');
                 $b('bv-kicker').textContent = _t('bn.kicker', { t: bn.table });
-                $b('bv-head').textContent = n >= 25 ? _t('bn.h1') : (n >= 15 ? _t('bn.h2') : (n >= 1 ? _t('bn.h3') : _t('bn.h0')));
+                $b('bv-head').textContent = bn.why === 'time' ? _t('h.tijd_is_om') : _t('bn.h0');
+                $b('bv-head').classList.remove('verdict');
                 numEl.textContent = '0';
                 numEl.classList.remove('pop', 'slam');
                 stage.classList.remove('charge');
@@ -19304,6 +19324,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     const c = centre();
                     stage.classList.remove('charge');
                     flashEl(numEl, 'slam', 900);
+                    bvVerdict();
                     triggerFlash();
                     triggerMicroShake();
                     buzz([30, 50, 30, 50, 120]);
@@ -20239,7 +20260,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '90.0';
+            const APP_VERSION = '90.1';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
