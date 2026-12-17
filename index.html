@@ -2624,6 +2624,9 @@
         .ev-orb::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 24px rgba(var(--ev-rgb), 0.45); opacity: 0; animation: evFlick 3.4s ease-in-out infinite; }
         @keyframes evFlick { 0%, 100% { opacity: 0; } 40% { opacity: 1; } 62% { opacity: 0; } }
         .ev-card .ev-orb::after, .pe-one .ev-orb::after, body.no-motion .ev-orb::after { display: none; }
+        /* v90: emoji in een cirkel staan precies in het midden, gemeten op het toestel zelf (glyphFix zet --gx/--gy) */
+        .gc { transform: translate(var(--gx, 0), var(--gy, 0)); }
+        .ev-orb > .gc { display: block; font-style: normal; }
         @media (prefers-reduced-motion: reduce) { .ev-orb::after { display: none; } }
         .ev-info { position: relative; z-index: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
         .ev-name { font-size: 1.12rem; font-weight: 900; line-height: 1.15; color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55); }
@@ -17447,6 +17450,105 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // AVONDMARKT: vanaf level 20. Duur en donker; elk item geeft een boost én een straf.
             // De waren staan in items.csv (soort 'avondmarkt'); hieronder staat alleen de werking.
             // ================================================================
+            // ----- emoji optisch in het midden van hun cirkel (v90) -----
+            // Elk merk telefoon heeft een eigen emoji-lettertype (Samsung, Google, ...) en het eerste lettertype van de app
+            // bepaalt waar de basislijn ligt. Daardoor staat een emoji in een cirkel net te hoog, te laag of opzij, en dat
+            // verschilt per toestel. Daarom meten we het op het toestel zelf: één keer per icoon tekenen op een canvas en de
+            // pixels scannen (waar zit de inkt t.o.v. de basislijn), en per lettergrootte uitrekenen waar de browser de
+            // basislijn in een regel van 1em zet. glyphFix(root) zet daarna --gx/--gy (px) op elk .gc-element.
+            // Voorwaarde: .gc heeft line-height: 1 en staat gecentreerd in zijn cirkel (grid + place-items: center).
+            const glyphFix = (() => {
+                const inkCache = new Map(), baseCache = new Map();
+                const S = 96, W = S * 2, H = S * 2, X0 = S / 2, Y0 = Math.round(S * 1.4);   // ruim genoeg voor elke emoji
+                let g = null;
+                const ctx = () => {
+                    if (!g) {
+                        const c = document.createElement('canvas');
+                        c.width = W; c.height = H;
+                        g = c.getContext('2d', { willReadFrequently: true });
+                    }
+                    return g;
+                };
+                // Waar de inkt van een icoon zit, in em t.o.v. het begin van de basislijn (null = niet te meten)
+                function ink(ch, fam) {
+                    const key = fam + '|' + ch;
+                    if (inkCache.has(key)) return inkCache.get(key);
+                    let r = null;
+                    try {
+                        const c = ctx();
+                        c.font = `${S}px ${fam}`;
+                        c.textBaseline = 'alphabetic';
+                        c.textAlign = 'left';
+                        c.clearRect(0, 0, W, H);
+                        c.fillStyle = '#000';
+                        c.fillText(ch, X0, Y0);
+                        // van buiten naar binnen zoeken: alleen de lege rand wordt gescand
+                        const px = c.getImageData(0, 0, W, H).data;
+                        const on = (x, y) => px[(y * W + x) * 4 + 3] > 64;
+                        const row = (y) => { for (let x = 0; x < W; x++) if (on(x, y)) return true; return false; };
+                        let y0 = 0, y1 = H - 1, x0 = 0, x1 = W - 1;
+                        while (y0 < H && !row(y0)) y0++;
+                        while (y1 > y0 && !row(y1)) y1--;
+                        const col = (x) => { for (let y = y0; y <= y1; y++) if (on(x, y)) return true; return false; };
+                        while (x0 < W && !col(x0)) x0++;
+                        while (x1 > x0 && !col(x1)) x1--;
+                        if (y0 < H && x0 < W) r = { cx: ((x0 + x1 + 1) / 2 - X0) / S, cy: ((y0 + y1 + 1) / 2 - Y0) / S, w: c.measureText(ch).width / S };
+                    } catch (e) {}
+                    inkCache.set(key, r);
+                    return r;
+                }
+                // Basislijn vanaf de bovenkant van een regel van 1em, zoals Chrome hem zet: afgeronde ascent/descent van het
+                // eerste lettertype, halve regelafstand naar beneden afgerond (null = niet te meten)
+                function base(fs, fam) {
+                    const key = fam + '|' + fs;
+                    if (baseCache.has(key)) return baseCache.get(key);
+                    let r = null;
+                    try {
+                        const c = ctx();
+                        c.font = `${fs}px ${fam}`;
+                        const m = c.measureText('x');
+                        const A = Math.round(m.fontBoundingBoxAscent), D = Math.round(m.fontBoundingBoxDescent);
+                        const lh = Math.floor(fs * 64) / 64;
+                        if (A > 0 && D >= 0) r = { lh, bl: A + Math.floor((lh - A - D) / 2) };
+                    } catch (e) {}
+                    baseCache.set(key, r);
+                    return r;
+                }
+                // Vooraf meten in rustige momenten (één icoon per keer), zodat het openen van de markt niet hapert
+                const queue = [];
+                let busy = false;
+                function warm(chs) {
+                    const fam = getComputedStyle(document.body).fontFamily;
+                    chs.forEach((ch) => { if (!inkCache.has(fam + '|' + ch)) queue.push([ch, fam]); });
+                    if (busy || !queue.length) return;
+                    busy = true;
+                    const idle = window.requestIdleCallback ? (f) => window.requestIdleCallback(f, { timeout: 2000 }) : (f) => setTimeout(f, 150);
+                    const step = () => {
+                        const q = queue.shift();
+                        if (q) ink(q[0], q[1]);
+                        if (queue.length) idle(step); else busy = false;
+                    };
+                    idle(step);
+                }
+                const fix = (root) => {
+                    if (!root) return;
+                    root.querySelectorAll('.gc').forEach((el) => {
+                        const cs = getComputedStyle(el);
+                        const fs = parseFloat(cs.fontSize);
+                        const i = fs > 0 ? ink(el.textContent, cs.fontFamily) : null;
+                        const b = i ? base(fs, cs.fontFamily) : null;
+                        if (!b) return;
+                        const lim = fs * 0.2;
+                        const cl = (v) => Math.round(Math.max(-lim, Math.min(lim, v)) * 100) / 100;
+                        el.style.setProperty('--gx', cl((i.w / 2 - i.cx) * fs) + 'px');
+                        el.style.setProperty('--gy', cl(b.lh / 2 - b.bl - i.cy * fs) + 'px');
+                    });
+                };
+                fix.warm = warm;
+                return fix;
+            })();
+            const evIco = (ch) => `<i class="gc">${ch}</i>`;
+
             const EV_MIN_LEVEL = 20;     // vanaf dit level bestaat de avondmarkt
             const evLvlOk = () => state.level >= EV_MIN_LEVEL;   // na prestige dicht tot je weer level 20 bent (je spullen blijven)
             const EV_MAX_ON = 1;         // zoveel items kunnen tegelijk aan
@@ -17539,13 +17641,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     else if (evU.confirm === it.id) buy = `${price}<button type="button" class="ev-btn confirm" data-do="buy" data-id="${it.id}">${_t('ev.sure')}</button>`;
                     else buy = `${price}<button type="button" class="ev-btn" data-do="buy" data-id="${it.id}">${_t('ev.buy')}</button>`;
                 }
-                return `<div class="ev-offer r-${it.r}${own ? ' own' : ''}" data-id="${it.id}"><span class="ev-orb" aria-hidden="true">${it.icon}</span><div class="ev-info"><span class="ev-name">${it.name}</span><span class="ev-rar">${BX_RARITY[it.r].name}</span>${it.lore ? `<span class="ev-lore">${it.lore}</span>` : ''}${evFx(it)}</div><div class="ev-buy">${buy}</div></div>`;
+                return `<div class="ev-offer r-${it.r}${own ? ' own' : ''}" data-id="${it.id}"><span class="ev-orb" aria-hidden="true">${evIco(it.icon)}</span><div class="ev-info"><span class="ev-name">${it.name}</span><span class="ev-rar">${BX_RARITY[it.r].name}</span>${it.lore ? `<span class="ev-lore">${it.lore}</span>` : ''}${evFx(it)}</div><div class="ev-buy">${buy}</div></div>`;
             }
             function evTileHTML(it, d) {
                 if (!d.owned.includes(it.id)) return `<span class="ev-card lock" aria-label="${_t('notFound')}">?</span>`;
                 const on = d.on.includes(it.id);
                 const fresh = !d.seen[it.id];
-                return `<div class="ev-card r-${it.r}${on ? ' sel' : ''}${on && evU.pop === it.id ? ' pop' : ''}${fresh ? ' fresh' : ''}" data-id="${it.id}" role="switch" aria-checked="${on}" aria-label="${it.name}" tabindex="0"><span class="ev-orb" aria-hidden="true">${it.icon}</span><span class="ev-cn">${it.name}</span><span class="ev-cs">${on ? '🌙 ' + _t('ev.on') : _t('ev.off')}</span><button type="button" class="ev-ci" data-info="${it.id}" aria-label="${_t('ev.info')}">i</button></div>`;
+                return `<div class="ev-card r-${it.r}${on ? ' sel' : ''}${on && evU.pop === it.id ? ' pop' : ''}${fresh ? ' fresh' : ''}" data-id="${it.id}" role="switch" aria-checked="${on}" aria-label="${it.name}" tabindex="0"><span class="ev-orb" aria-hidden="true">${evIco(it.icon)}</span><span class="ev-cn">${it.name}</span><span class="ev-cs">${on ? '🌙 ' + _t('ev.on') : _t('ev.off')}</span><button type="button" class="ev-ci" data-info="${it.id}" aria-label="${_t('ev.info')}">i</button></div>`;
             }
             function evRender(anim) {
                 const d = evLoad();
@@ -17553,6 +17655,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 evEl.xp.textContent = fmtXP(wallet);
                 evEl.offers.innerHTML = d.offers.map((id) => evOfferHTML(EV_BY_ID[id], d, wallet)).join('');
                 evEl.grid.innerHTML = EV_ITEMS.filter((it) => d.owned.includes(it.id)).concat(EV_ITEMS.filter((it) => !d.owned.includes(it.id))).map((it) => evTileHTML(it, d)).join('');   // eerst wat je hebt
+                glyphFix(evEl.offers);
+                glyphFix(evEl.grid);
                 evEl.found.textContent = `${d.owned.length}/${EV_ITEMS.length}`;
                 if (anim) flashEl(evEl.offers, 'in', 1000);
             }
@@ -17602,7 +17706,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     foot = `<span class="ev-state${on ? ' on' : ''}">${on ? '🌙 ' + _t('ev.isOn') : (full ? _t('ev.full', { n: EV_MAX_ON }) : _t('ev.isOff'))}</span><button type="button" class="ev-btn${full ? ' ghost' : (on ? ' off' : '')}" data-do="toggle">${on ? _t('ev.turnOff') : _t('ev.turnOn')}</button>`;
                 }
                 evEl.sheet.setAttribute('aria-label', it.name);
-                evEl.sheet.innerHTML = `<div class="ev-panel r-${it.r}${still ? ' still' : ''}"><button type="button" class="ev-x" data-do="close" aria-label="${_t('close')}">✕</button><span class="ev-orb" aria-hidden="true">${it.icon}</span><span class="ev-name">${it.name}</span><span class="ev-rar">${BX_RARITY[it.r].name} · ${_t('ev.market')}</span>${it.lore ? `<span class="ev-lore">${it.lore}</span>` : ''}${evFx(it)}${foot}</div>`;
+                evEl.sheet.innerHTML = `<div class="ev-panel r-${it.r}${still ? ' still' : ''}"><button type="button" class="ev-x" data-do="close" aria-label="${_t('close')}">✕</button><span class="ev-orb" aria-hidden="true">${evIco(it.icon)}</span><span class="ev-name">${it.name}</span><span class="ev-rar">${BX_RARITY[it.r].name} · ${_t('ev.market')}</span>${it.lore ? `<span class="ev-lore">${it.lore}</span>` : ''}${evFx(it)}${foot}</div>`;
+                glyphFix(evEl.sheet);
                 evEl.sheet.classList.remove('hidden');
                 if (!still) audio.playEveLook();
             }
@@ -17708,6 +17813,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 evRender(true);
                 evSetTab(tab === 'coll' ? 'coll' : 'market');
                 evEl.intro.classList.toggle('hidden', !first);
+                if (first) { const o = evEl.intro.querySelector('.ev-orb'); if (o) { o.innerHTML = evIco('🌙'); glyphFix(o); } }
                 showScreen('evening');
                 evStartTick();
                 audio.playEveEnter();
@@ -17723,9 +17829,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById('pp-ev-sub').textContent = d.owned.length ? _t('ev.found', { a: d.owned.length, b: EV_ITEMS.length }) : _t('ev.mystery');
                 // Op het profiel alleen het item dat aan staat: plaatje en naam; tik voor de vergroting. Aanzetten gaat in de collectie.
                 const list = document.getElementById('pp-eve-list');
+                glyphFix.warm(EV_ITEMS.map((it) => it.icon).concat('🌙'));
                 const act = d.on.map((id) => EV_BY_ID[id]).filter(Boolean);
                 list.classList.toggle('hidden', !act.length);
-                list.innerHTML = act.map((it) => `<button type="button" class="pe-one r-${it.r}" data-id="${it.id}"><span class="ev-orb" aria-hidden="true">${it.icon}</span><span class="ev-name">${it.name}</span></button>`).join('');
+                list.innerHTML = act.map((it) => `<button type="button" class="pe-one r-${it.r}" data-id="${it.id}"><span class="ev-orb" aria-hidden="true">${evIco(it.icon)}</span><span class="ev-name">${it.name}</span></button>`).join('');
+                glyphFix(list);
             }
             document.getElementById('pp-evening').addEventListener('click', () => openEvening());
             document.getElementById('pp-eve-list').addEventListener('click', (e) => {
@@ -18005,9 +18113,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const it = evStakeItem();
                 el.className = 'ev-stake';
                 if (!it) { el.innerHTML = ''; return; }
-                el.innerHTML = `<i class="es-seal" aria-hidden="true"><b>${it.icon}</b><svg class="es-crack" viewBox="0 0 26 30" aria-hidden="true"><path d="M15 1 L11 9 L16 13 L10 20 L13 29 M16 13 L22 14 M10 20 L5 22"/></svg></i><span class="es-name"></span>`;
+                el.innerHTML = `<i class="es-seal" aria-hidden="true"><b class="gc">${it.icon}</b><svg class="es-crack" viewBox="0 0 26 30" aria-hidden="true"><path d="M15 1 L11 9 L16 13 L10 20 L13 29 M16 13 L22 14 M10 20 L5 22"/></svg></i><span class="es-name"></span>`;
                 el.classList.add('r-' + it.r);
                 el.querySelector('.es-name').textContent = it.name;
+                glyphFix(el);
                 el.setAttribute('aria-label', it.name);
                 el.classList.add('on');
             }
@@ -20270,7 +20379,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '90.2';
+            const APP_VERSION = '90.3';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;

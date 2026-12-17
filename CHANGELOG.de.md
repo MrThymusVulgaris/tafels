@@ -10,6 +10,7 @@
   - Endbildschirm einer Runde: Die Überschrift zeigt beim Zusammenzählen den neutralen Text, dass die Runde geschafft ist, und wechselt beim Höhepunkt (oder beim Überspringen) zum Urteil, damit eine perfekte Runde nicht schon vor der Summe verraten wird.
   - Jede beendete schlaue Runde addiert einen festen Bonus für die schlaue Runde zur Rundensumme, mit einer eigenen Zeile auf dem Endbildschirm. Wie die anderen Rundenboni zählt er vor dem Zeitbonus und der Boosterkarte, die die ganze Runde erhöht.
   - Das Fenster Neu in der App hat Punkte für diese Version; der Punkt zur Bonusrunde erscheint nur bei Spielern, die schon eine Bonusrunde verdient haben.
+  - Nachtmarkt-Items stehen auf jedem Handy in der optischen Mitte ihres Kreises. Jede Marke liefert eine eigene Emoji-Schrift mit anderen Maßen, deshalb wird die Verschiebung auf dem Gerät selbst gemessen: Jedes Symbol wird einmal auf ein Canvas gezeichnet, um zu sehen, wo die Tinte relativ zur Grundlinie liegt, die Lage der Grundlinie in einer Zeile wird aus dem gerundeten Ascent und Descent der ersten Schrift abgeleitet, so wie der Browser sie setzt, und das Symbol wird mit einer CSS-Transformation verschoben. Die Messungen werden gespeichert und vorab in ruhigen Momenten (Idle-Callbacks) gemacht, ein Symbol nach dem anderen. Dasselbe gilt für das Item auf dem Siegel der Aufgabenkarte.
 
 ## 2026-12-14
 
