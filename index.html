@@ -4592,6 +4592,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "vx.perfectSub": "{a} van {a} goed!",
         "vx.typed": "Typbonus",
         "vx.typedSub": "Alles zelf getypt, uit je hoofd",
+        "vx.smart": "Slimme ronde",
+        "vx.smartSub": "Bonus voor oefenen op je zwakke plekken",
         "tableOf": "Tafel van {t}",
         "vx.newStar": "nieuwe tafelster!",
         "vx.moreStarsSub": "Je tafels worden steeds sterker",
@@ -5034,6 +5036,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "vx.perfectSub": "{a} of {a} correct!",
         "vx.typed": "Typing bonus",
         "vx.typedSub": "You typed every answer yourself",
+        "vx.smart": "Smart round",
+        "vx.smartSub": "Bonus for practising your weak spots",
         "tableOf": "{t} times table",
         "vx.newStar": "new table star!",
         "vx.moreStarsSub": "Your tables keep getting stronger",
@@ -5808,6 +5812,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "vx.perfectSub": "{a} von {a} richtig!",
         "vx.typed": "Tippbonus",
         "vx.typedSub": "Alles selbst getippt, aus dem Kopf",
+        "vx.smart": "Schlaue Runde",
+        "vx.smartSub": "Bonus fürs Üben deiner schwachen Stellen",
         "tableOf": "{t}er-Reihe",
         "vx.newStar": "neuer Reihenstern!",
         "vx.moreStarsSub": "Deine Reihen werden immer stärker",
@@ -13207,6 +13213,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const TOTAL_QUESTIONS = 20;
             const TYPE_XP = 100;   // bonus voor een ronde waarin je alle antwoorden zelf typt
             const TYPE_MIN = 10;   // ... mits minstens zoveel goed
+            const SMART_XP = 250;  // vaste bonus voor elke afgemaakte slimme ronde (v90)
             const CHEST_XP = 50;
             // Moeilijkheid per som, op basis van eerdere antwoorden (zelfde kleuren als de heatmap)
             const DIFF_TIERS = {
@@ -14224,6 +14231,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const bonus = perfect ? 500 : 0;
                 // Typbonus: alles zelf getypt (uit je hoofd) en minstens TYPE_MIN goed
                 const typeXP = (state.roundNum && state.score >= TYPE_MIN) ? TYPE_XP : 0;
+                // Slimme ronde: altijd een vaste bonus, ook als het lastig ging (juist dan oefen je je zwakke plekken)
+                const smartXP = state.roundKind === 'smart' ? SMART_XP : 0;
                 const stars = state.score >= 18 ? 3 : (state.score >= 14 ? 2 : (state.score >= 10 ? 1 : 0));
 
                 // Nieuwe tafelsterren (met bonus-XP): alleen wat het grootboek nog niet kent, en alleen voor tafels uit deze ronde
@@ -14249,9 +14258,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     else if (c.k === 'perftime' && perfect && tier) bxEndAdd(c.id, c.v);
                     else if (c.k === 'rainbow' && usedC.length === 3 && new Set(usedC.map((x) => x.r)).size === 3) bxEndAdd(c.id, c.v);
                 });
-                const preTotal = state.roundXP + bonus + typeXP + starXP + bxEnd;
+                const preTotal = state.roundXP + bonus + typeXP + smartXP + starXP + bxEnd;
                 usedC.forEach((c) => { if (c.k === 'total') bxEndAdd(c.id, preTotal * c.v); });
-                const subtotal = state.roundXP + bonus + typeXP + starXP + bxEnd;
+                const subtotal = state.roundXP + bonus + typeXP + smartXP + starXP + bxEnd;
                 const timeExtra = tier && subtotal > 0 ? Math.round(subtotal * (tier.mult - 1)) : 0;
                 let timeBoost = 0;
                 BX_CARDS.forEach((c) => {
@@ -14261,7 +14270,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const evEnd = evEndBonus(perfect, starXP);
                 let total = subtotal + timeExtra + timeBoost + evEnd;
 
-                state.xp += bonus + typeXP + starXP + bxEnd + timeExtra + timeBoost + evEnd;
+                state.xp += bonus + typeXP + smartXP + starXP + bxEnd + timeExtra + timeBoost + evEnd;
                 while (state.xp >= xpNeededForLevel(state.level)) {
                     state.xp -= xpNeededForLevel(state.level);
                     state.level += 1;
@@ -14318,6 +14327,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
                 if (perfect) rows.push({ icon: '👑', label: _t('vx.perfect'), sub: _t('vx.perfectSub', { a: TOTAL_QUESTIONS }), value: bonus, big: true });
                 if (typeXP > 0) rows.push({ icon: '⌨️', label: _t('vx.typed'), sub: _t('vx.typedSub'), value: typeXP });
+                if (smartXP > 0) rows.push({ icon: '🧠', label: _t('vx.smart'), sub: _t('vx.smartSub'), value: smartXP });
                 newStars.slice(0, 3).forEach((ns) => {
                     rows.push({ icon: '⭐', label: _t('tableOf', { t: ns.t }), sub: `${'★'.repeat(ns.n)}${'☆'.repeat(3 - ns.n)} · ${_t('vx.newStar')}`, value: ns.xp, big: true, ns: true });
                 });
@@ -20260,7 +20270,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '90.1';
+            const APP_VERSION = '90.2';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
@@ -20273,6 +20283,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ================================================================
             {
                 const WHATS_NEW = [
+                    { v: 90, items: [
+                        { nl: '🧠 Elke slimme ronde geeft nu extra XP.',
+                          en: '🧠 Every smart round now gives extra XP.',
+                          de: '🧠 Jede schlaue Runde bringt jetzt extra XP.' },
+                        { nl: '📦 Een nieuw pakje open je nu meteen vanaf het eindscherm.',
+                          en: '📦 You can now open a new pack straight from the end screen.',
+                          de: '📦 Ein neues Päckchen öffnest du jetzt direkt vom Endbildschirm aus.' },
+                        { if: 'bonus',
+                          nl: '🤫 In de bonusronde blijft je score geheim tot de eindtelling.',
+                          en: '🤫 In the bonus round your score stays secret until the final count.',
+                          de: '🤫 In der Bonusrunde bleibt dein Punktestand bis zur Endauszählung geheim.' }
+                    ] },
                     { v: 86, items: [
                         { nl: '✋ Per ongeluk op × getikt? Tik nog een keer om echt te stoppen. De terugknop werkt net zo.',
                           en: '✋ Tapped × by accident? Tap it again to really stop. The back button works the same way.',
@@ -20295,7 +20317,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 ];
                 const wnEl = document.getElementById('wn-msg');
                 const wnSeen = () => { const n = parseInt(safeStorage.get(pk('seenv')) || '0', 10); return isNaN(n) ? 0 : n; };
-                const wnOk = (it) => !it.if || (it.if === 'eve' && evLvlOk()) || (it.if === 'multi' && profilesData.list.length > 1);
+                const wnOk = (it) => !it.if || (it.if === 'eve' && evLvlOk()) || (it.if === 'multi' && profilesData.list.length > 1) || (it.if === 'bonus' && bnLoad().got.length > 0);
                 function wnItems() {
                     const seen = wnSeen(), lang = I18N.lang;
                     const out = [];

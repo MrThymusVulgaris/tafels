@@ -8,6 +8,8 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
   - De knop voor nieuwe pakjes op het eindscherm van een ronde opent het pakje meteen, boven het boosterscherm, in plaats van alleen de verzameling te tonen. Het pakje sluiten, of de terugknop, laat je op het boosterscherm.
   - Bonusronde: de live teller van goede sommen is weg en de XP-regel toont een vraagteken dat bij elk goed antwoord nog steeds opspringt, zodat de stand verborgen blijft tot de eindtelling. Het eindscherm van de bonusronde zegt tijdens het tellen dat de tijd om is, en de kop met het oordeel verschijnt pas bij de slotklap.
   - Eindscherm van een ronde: de kop toont tijdens het optellen de neutrale tekst dat de ronde voltooid is en wisselt bij de klimax (of bij overslaan) naar het oordeel, zodat een perfecte ronde niet al vóór het totaal verklapt wordt.
+  - Elke afgemaakte slimme ronde telt een vaste bonus voor de slimme ronde op bij het rondetotaal, met een eigen regel op het eindscherm. Net als de andere rondebonussen telt hij mee vóór de tijdbonus en de boosterkaart die de hele ronde verhoogt.
+  - Het venster Nieuw in de app heeft punten voor deze versie; het punt over de bonusronde verschijnt alleen bij spelers die al een bonusronde hebben verdiend.
 
 ## 2026-12-14
 
