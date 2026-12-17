@@ -2,6 +2,15 @@
 
 Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van technische wijzigingen. De versie (`v1.N`) staat in de app, onderaan het profielscherm en in de instellingen. Dit is de Nederlandse vertaling van `CHANGELOG.md`.
 
+## 2026-12-18
+
+- **v91**
+  - De strook onder de voortgangsbalk is weg. De teller voor schatkisten die daar stond is nu een ronde badge rechtsonder op de sommenkaart, tegenover de badges van de boosterkaarten en in dezelfde rustige stijl: een ring in stukjes rond een cadeautje kleurt bij elk goed antwoord verder, het cadeautje springt op als je een schatkist verdient, en de ring begint weer leeg zodra de schatkist opengaat. De ring is een inline SVG met één gestreepte cirkel per stukje (pathLength houdt de berekening van de streepjes eenvoudig), gekleurd met de eigen kleuren van de sommenkaart via CSS custom properties, zodat hij meegaat met de reeks, pittige sommen en de eindbaas. De sommenkaart houdt nu altijd wat ruimte eronder vrij, zoals al gebeurde in rondes met boosterkaarten.
+  - Het actieve avonditem staat altijd als zegel op de sommenkaart, niet alleen items met een eindkorting, en het icoontje in de strook is weg. Alleen items met een eindkorting kunnen barsten. Het zegel springt op als zijn item XP geeft of kost, wat eerst het icoontje in de strook deed.
+  - Het venster Nieuw in de app heeft punten voor deze versie; het punt over het zegel verschijnt alleen als de avondmarkt open is.
+  - De badges van boosterkaarten op de sommenkaart hebben dezelfde grootte, lettergrootte en letterdikte als het avondzegel, zodat boven- en onderkant van de kaart bij elkaar passen.
+  - De sommenkaart houdt wat meer ruimte erboven vrij, zodat het zegel niet meer over de voortgangsbalk steekt nu de strook ertussen weg is.
+
 ## 2026-12-17
 
 - **v90**

@@ -2,6 +2,15 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-18
+
+- **v91**
+  - The strip under the progress bar is gone. The treasure chest counter that lived there is now a round badge on the bottom right of the sum card, opposite the booster card badges and in the same muted style: a segmented ring around a gift fills up with every correct answer, the gift pops when a chest is earned, and the ring starts over once the chest opens. The ring is an inline SVG with one dashed circle per segment (pathLength keeps the dash maths simple), coloured with the sum card's own colours through its CSS custom properties, so it follows the streak, spicy sum and boss looks. The sum card now always keeps a little room below it, as it already did in rounds with booster cards.
+  - The active night market item always shows as a seal on the sum card, not only items with an end-of-round cut, and the small icon in the strip is removed. Only items with an end-of-round cut can crack. The seal pops whenever its item adds or takes XP, which the strip icon used to do.
+  - The New in the app window has entries for this version; the one about the seal only shows once the night market is open.
+  - Booster card badges on the sum card use the same size, type size and weight as the night market seal, so both rows of the card match.
+  - The sum card keeps a little more room above it, so the seal no longer overlaps the progress bar now that the strip between them is gone.
+
 ## 2026-12-17
 
 - **v90**

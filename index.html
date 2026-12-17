@@ -630,7 +630,7 @@
             color: var(--text-main);
         }
 
-        /* Voortgangsbalk + Fever / Near-Miss balk */
+        /* Voortgangsbalk (v1.91: de balk met de cadeauteller eronder is weg, de teller staat nu op de sommenkaart) */
         .bars-stack {
             display: flex;
             flex-direction: column;
@@ -657,40 +657,6 @@
             transition: transform 0.25s ease-out;
         }
 
-        .fever-strip {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            height: 22px;
-            padding: 0 10px;
-            border-radius: 999px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-light);
-            font-size: 0.7rem;
-            font-weight: 800;
-            color: var(--text-secondary);
-            transition: all 0.25s ease;
-        }
-
-        .fever-strip.near-miss {
-            background: linear-gradient(90deg, #fef3c7, #fde68a, #fef3c7);
-            border-color: #f59e0b;
-            color: #92400e;
-            animation: nearMissPulse 0.65s infinite alternate;
-        }
-
-        .fever-strip.tier-fire {
-            background: linear-gradient(90deg, #ffedd5, #fed7aa);
-            border-color: #f97316;
-            color: #9a3412;
-        }
-
-        .fever-strip.tier-fireworks {
-            background: linear-gradient(90deg, #fae8ff, #e0e7ff, #fef9c3);
-            border-color: #a855f7;
-            color: #581c87;
-        }
 
         /* Niet-blokkerende schatkist-melding bovenin */
         .chest-banner {
@@ -1585,7 +1551,7 @@
         /* === V2: toegankelijkheid & extra beloningsanimaties === */
         .lvl-badge.pop { animation: lvlPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
         @media (prefers-reduced-motion: reduce) {
-            .app-shell.micro-shake, .fever-strip.near-miss, .lvl-badge.pop { animation: none !important; }
+            .app-shell.micro-shake, .lvl-badge.pop { animation: none !important; }
             #screen-flash { display: none !important; }
             * { transition-duration: 0.01ms !important; }
         }
@@ -1610,11 +1576,6 @@
             40% { transform: translate(4px, -3px); }
             60% { transform: translate(-3px, -2px); }
             80% { transform: translate(3px, 2px); }
-        }
-
-        @keyframes nearMissPulse {
-            from { transform: scale(1); }
-            to { transform: scale(1.018); }
         }
 
         @keyframes cardFirePulse {
@@ -1828,12 +1789,6 @@
             background: linear-gradient(90deg, #22d3ee, #a3e635 60%, #fde047);
             box-shadow: 0 0 10px rgba(163, 230, 53, 0.65);
         }
-        .fever-strip {
-            height: 26px; font-size: 0.74rem;
-            background: rgba(var(--r-0f0c3a), 0.6);
-            border: 1.5px solid var(--panel-line);
-            color: var(--ink-soft);
-        }
 
         .question-card {
             background: linear-gradient(180deg, var(--parch-1), var(--parch-2));
@@ -1921,8 +1876,6 @@
            ============================================================================ */
         
         
-        .fever-strip { justify-content: center; height: 24px; font-size: 0.8rem; letter-spacing: 0.08em; }
-        .fever-strip #fever-goal:empty { display: none; }
         .question-card { padding-top: clamp(16px, 3vh, 28px); padding-bottom: clamp(14px, 2.6vh, 26px); }
         .question-math { font-size: clamp(2.5rem, 10.5vw, 3.9rem); }
 
@@ -2724,8 +2677,6 @@
         #ev-sheet { position: fixed; z-index: 60; }
         .pp-eve.hidden { display: none; }
         .pp-eve-list { gap: 8px; background: linear-gradient(170deg, rgba(58, 12, 22, 0.86), rgba(14, 4, 7, 0.92)); border-color: rgba(255, 120, 108, 0.32); }
-        .boost-hud.ev-hud { margin-left: 4px; }
-        .boost-hud.ev-hud i { border-color: rgba(255, 120, 108, 0.85); background: rgba(110, 14, 28, 0.6); box-shadow: 0 0 7px rgba(255, 70, 60, 0.55); }
         .ev-msgsheet { align-items: center; text-align: center; border-color: rgba(190, 160, 255, 0.7); background: linear-gradient(180deg, #2b1558, #0d0620); box-shadow: 0 0 40px rgba(150, 110, 255, 0.35), 0 20px 50px rgba(0, 0, 0, 0.6); }
         .ev-msg-moon { font-size: 3.2rem; line-height: 1; filter: drop-shadow(0 0 16px rgba(255, 230, 150, 0.85)); animation: evMoon 3.2s ease-in-out infinite alternate; }
         .ev-msg-text { font-size: 1rem; font-weight: 800; line-height: 1.4; color: #efe4ff; }
@@ -2974,7 +2925,6 @@ body.no-motion .nm-fx,
 body.no-motion .mk-fireflies i,
 body.no-motion .mk-lights i,
 body.no-motion .mk-card::after,
-body.no-motion .fever-strip.near-miss,
 body.no-motion [class*="streak-t"],
 body.no-motion .input-zone,
 body.no-motion .input-zone-bg { animation: none !important; }
@@ -2998,11 +2948,6 @@ body.no-motion .input-zone-bg { animation: none !important; }
         @keyframes bxNew { 0%, 100% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(1.1); filter: brightness(1.28); } }
         /* glansstreep: schuift met translate (geen layout per frame); --shw is de breedte van de streep als deel van de knop */
         @keyframes bxNewShine { 0% { translate: 0 0; } 55%, 100% { translate: calc(190% / var(--shw, 0.4)) 0; } }
-        .boost-hud { display: inline-flex; gap: 3px; font-size: 0.85rem; line-height: 1; }
-        .boost-hud:empty { display: none; }
-        .boost-hud i { font-style: normal; padding: 1px 3px; border-radius: 7px; background: rgba(255, 255, 255, 0.14); border: 1px solid var(--rc, #c084fc); }
-        .boost-hud i.hit { animation: bxHit 0.5s ease-out; }
-        @keyframes bxHit { 0% { transform: scale(1); } 40% { transform: scale(1.5); box-shadow: 0 0 10px var(--rc, #c084fc); } 100% { transform: scale(1); } }
         
         
         
@@ -3512,11 +3457,10 @@ body.no-motion .bxo-rays { animation: none !important; }
         /* v89: ingezette boosterkaarten als badges op de onderrand van de sommenkaart, naast elkaar zoals het avondzegel boven,
            maar met eigen bewegingen: een badge draait als een kaart binnen en weer weg, een embleem springt op als de kaart punten
            oplevert, een gebruikt schild tolt omhoog. Geen eindeloze animaties. */
-        .bx-keep { position: absolute; bottom: -15px; left: 18px; z-index: 3; display: flex; gap: 9px; pointer-events: none; }
-        /* v1.89.7: met kaarten in de ronde wat meer ruimte onder de sommenkaart, zodat de badges (die over de onderrand hangen)
-           het antwoordvenster niet raken. Blijft de hele ronde staan, ook als badges verdwijnen, dus het toetsenbord springt niet.
-           Een data-attribuut, want updateStreakVisuals zet className steeds opnieuw. */
-        .question-card[data-bx] { margin-bottom: 8px; }
+        .bx-keep { position: absolute; bottom: -14px; left: 18px; z-index: 3; display: flex; gap: 9px; pointer-events: none; }
+        /* Wat meer ruimte onder de sommenkaart, zodat de badges en de cadeauteller (die over de onderrand hangen) het antwoordvenster
+           niet raken (v1.89.7 alleen met kaarten; sinds v1.91 altijd, want de cadeauteller staat er elke ronde). */
+        .question-card { margin-bottom: 8px; margin-top: 10px; }   /* v1.91.2: boven ruimte voor het zegel, dat anders over de voortgangsbalk steekt (Thijmen) */
         /* v1.89.3: badges hebben dezelfde kleur als het sommenvenster op die plek (onderkant) en wisselen mee met reeks, pittig en eindbaas.
            Volgorde zoals hierboven: reeksniveaus eerst, pittig/eindbaas gaan voor. --qc-bg = achtergrond, --qc-ink = tekst, --qc-chip = teller. */
         .question-card { --qc-bg: var(--parch-2); --qc-ink: var(--parch-ink); --qc-chip: rgba(120, 53, 15, 0.12); }
@@ -3527,16 +3471,16 @@ body.no-motion .bxo-rays { animation: none !important; }
         .question-card[data-diff="hard"] { --qc-bg: #fdba8c; --qc-ink: #7c2d12; }
         .question-card[data-diff="boss"] { --qc-bg: #2a0a1e; --qc-ink: #fef3c7; --qc-chip: rgba(255, 255, 255, 0.16); }
         /* v1.89.2: rustig, zodat ze geen aandacht van de som wegtrekken: dunne rand in de kleur van de zeldzaamheid, geen gloed (v1.89.6: 50% groter) */
-        .bxk-b { position: relative; display: flex; align-items: center; gap: 6px; padding: 3px 13px 3px 3px; border-radius: 999px; border: 2px solid var(--rc); background: var(--qc-bg); color: var(--qc-ink); font-size: 0.99rem; font-weight: 800; letter-spacing: 0.03em; white-space: nowrap; box-shadow: 0 2px 5px rgba(8, 12, 40, 0.25); animation: bxkIn 0.4s ease-out 0.15s backwards; transition: transform 0.38s ease-in, opacity 0.38s ease-in, border-color 0.35s, color 0.25s, background-color 0.25s; }
-        .bxk-ics { display: flex; margin: -0.45em 0.05em -0.45em -0.55em; }
-        .bxk-ic { position: relative; display: grid; place-items: center; flex: none; width: 1.95em; height: 1.95em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--ek1), var(--ek2) 78%); box-shadow: 0 0 0 2px var(--rc), 0 2px 5px rgba(8, 12, 40, 0.25); font-style: normal; transition: filter 0.35s; }
+        .bxk-b { position: relative; display: flex; align-items: center; gap: 5px; padding: 3px 11px 3px 3px; border-radius: 999px; border: 2px solid var(--rc); background: var(--qc-bg); color: var(--qc-ink); font-size: 0.74rem; font-weight: 900; letter-spacing: 0.04em; white-space: nowrap; box-shadow: 0 2px 5px rgba(8, 12, 40, 0.25); animation: bxkIn 0.4s ease-out 0.15s backwards; transition: transform 0.38s ease-in, opacity 0.38s ease-in, border-color 0.35s, color 0.25s, background-color 0.25s; }
+        .bxk-ics { display: flex; margin: -0.62em 0.05em -0.62em -0.75em; }   /* v1.91.1: maten van het avondzegel (Thijmen) */
+        .bxk-ic { position: relative; display: grid; place-items: center; flex: none; width: 2.35em; height: 2.35em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--ek1), var(--ek2) 78%); box-shadow: 0 0 0 2px var(--rc), 0 2px 5px rgba(8, 12, 40, 0.25); font-style: normal; transition: filter 0.35s; }
         /* v1.89.8: het icoon staat op een donkere munt in de tint van de zeldzaamheid, zodat het op elke kaartkleur goed te zien is */
         .bxk-b.r-common { --ek1: #15803d; --ek2: #052e16; }
         .bxk-b.r-rare { --ek1: #0284c7; --ek2: #0c2a4a; }
         .bxk-b.r-epic { --ek1: #9333ea; --ek2: #2e1065; }
         .bxk-b.r-legend { --ek1: #c2410c; --ek2: #431407; }
         .bxk-ic + .bxk-ic { margin-left: -0.5em; }
-        .bxk-ic b { font-size: 1.05em; line-height: 1; }
+        .bxk-ic b { font-size: 1.15em; line-height: 1; }
         /* Proefbadge voor het optische midden van een icoon (bxIconOffset): zelfde maten, onzichtbaar en zonder beweging */
         .bxk-probe { position: absolute; left: 0; top: 0; visibility: hidden; animation: none !important; transition: none !important; }
         .bxk-bl { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
@@ -3564,9 +3508,27 @@ body.no-motion .bxo-rays { animation: none !important; }
         @keyframes bxkTick { 40% { transform: scale(1.2); } }
         @keyframes bxkUse { 0% { transform: none; } 35% { transform: perspective(200px) rotateY(180deg) scale(1.3); filter: brightness(1.6); } 100% { transform: perspective(200px) rotateY(360deg) translateY(-1.6em) scale(0.3); opacity: 0; } }
         body.no-motion .bxk-b, body.no-motion .bxk-ic, body.no-motion .bxk-ic::after, body.no-motion .bxk-ct { transition: none; animation: none !important; }
+        /* v1.91: cadeauteller rechtsonder op de sommenkaart, tegenover de kaartbadges (vervangt de oude balk met 🎁 ○○○○○).
+           Een ring van 5 stukjes rond het cadeautje: elk goed antwoord kleurt een stukje, bij 5 springt het cadeautje op
+           en komt de schatkist. Zelfde rustige stijl als de badges: kleur van het sommenvenster, dunne rand, geen gloed. */
+        .qc-chest { position: absolute; bottom: -19px; right: 18px; z-index: 3; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 2px solid #d97706; background: var(--qc-bg); box-shadow: 0 2px 5px rgba(8, 12, 40, 0.25); pointer-events: none; transition: background-color 0.25s; }
+        .qch-r { position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); transform: rotate(-90deg); overflow: visible; }
+        .qch-s { fill: none; stroke: var(--qch-off, rgba(146, 64, 14, 0.22)); stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 16 84; transition: stroke 0.3s; }
+        .qch-s.on { stroke: #ea8a06; }
+        .question-card[data-diff="boss"] .qch-s { --qch-off: rgba(255, 255, 255, 0.2); }
+        .question-card[data-diff="boss"] .qch-s.on { stroke: #fbbf24; }
+        .qch-g { display: grid; place-items: center; font-size: 1.15rem; }
+        .qch-g .gc { display: block; font-style: normal; line-height: 1; }
+        .qc-chest.pop .qch-g { animation: qchPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .qc-chest.pop .qch-r { animation: qchRing 0.6s ease-out; }
+        @keyframes qchPop { 30% { transform: scale(1.45) rotate(-10deg); } 65% { transform: scale(0.92) rotate(4deg); } }
+        @keyframes qchRing { 35% { transform: rotate(-90deg) scale(1.14); } }
+        /* Avondzegel springt op als het item XP geeft of kost (was het icoontje in de oude balk) */
+        .es-seal.hit { animation: esHit 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes esHit { 35% { transform: scale(1.28) rotate(-8deg); } 70% { transform: scale(0.95) rotate(3deg); } }
+        body.no-motion .qc-chest, body.no-motion .qch-s { transition: none; }
+        @media (prefers-reduced-motion: reduce) { .qc-chest.pop .qch-g, .qc-chest.pop .qch-r, .es-seal.hit { animation: none !important; } .qch-s { transition: none; } }
         @media (prefers-reduced-motion: reduce) { .bxk-b, .bxk-ic, .bxk-ic::after, .bxk-ct { transition: none; animation: none !important; } }
-        .fever-strip.tick { animation: feverTick 0.45s var(--spring); }
-        @keyframes feverTick { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
         .feedback-line.visible.err { animation: feedIn 0.4s var(--spring); }
         @keyframes feedIn { from { opacity: 0; transform: translateY(10px) scale(0.9); } to { opacity: 1; transform: none; } }
         .chest-banner { transform: translate(-50%, -30px) scale(0.8); overflow: hidden; transition: opacity 0.22s ease, transform 0.45s var(--spring); }
@@ -3619,7 +3581,9 @@ body.no-motion .streak-pill-badge.bump,
 body.no-motion .ev-stake::after,
 body.no-motion .ev-stake.crack,
 body.no-motion .ev-stake.crack .es-crack path,
-body.no-motion .fever-strip.tick,
+body.no-motion .qc-chest.pop .qch-g,
+body.no-motion .qc-chest.pop .qch-r,
+body.no-motion .es-seal.hit,
 body.no-motion .feedback-line.visible.err,
 body.no-motion .modal-backdrop:not(.hidden),
 body.no-motion .bx-modal:not(.hidden),
@@ -3655,7 +3619,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 .ev-stake::after,
 .ev-stake.crack,
 .ev-stake.crack .es-crack path,
-.fever-strip.tick,
+.qc-chest.pop .qch-g,
+.qc-chest.pop .qch-r,
+.es-seal.hit,
 .feedback-line.visible.err,
 .modal-backdrop:not(.hidden),
 .bx-modal:not(.hidden),
@@ -4808,6 +4774,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.taal_aria": "Taal",
         "chest.title": "Schatkist!",
         "chest.got": "Schatkist! +{x} XP",
+        "chest.ring": "Schatkist: {n} van 5",
         "h.schatkist": "Schatkist!",
         "mk.legendBang": "Legendarisch!",
         "mk.bought": "Gekocht!",
@@ -5262,6 +5229,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.taal_aria": "Language",
         "chest.title": "Treasure chest!",
         "chest.got": "Treasure chest! +{x} XP",
+        "chest.ring": "Treasure chest: {n} of 5",
         "h.schatkist": "Treasure chest!",
         "mk.legendBang": "Legendary!",
         "mk.bought": "Bought!",
@@ -6038,6 +6006,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.taal_aria": "Sprache",
         "chest.title": "Schatztruhe!",
         "chest.got": "Schatztruhe! +{x} XP",
+        "chest.ring": "Schatztruhe: {n} von 5",
         "h.schatkist": "Schatztruhe!",
         "mk.legendBang": "Legendär!",
         "mk.bought": "Gekauft!",
@@ -7393,11 +7362,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 <div class="progress-track" aria-hidden="true">
                     <div id="progress-bar" class="progress-fill"></div>
                 </div>
-                <div id="fever-strip" class="fever-strip">
-                    <span id="fever-status">🎁 ○○○○○</span>
-                    <span id="ev-hud" class="boost-hud ev-hud" aria-label="Actieve avonditems"></span>
-                    <span id="fever-goal"></span>
-                </div>
             </div>
 
             <!-- Sommenvenster (met opbouwende streak-effecten en brandende randen) -->
@@ -7405,6 +7369,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 <div id="streak-pill-badge" class="streak-pill-badge">🔥 5 OP EEN RIJ!</div>
                 <div id="ev-stake" class="ev-stake" role="status"></div>
                 <div id="bx-keep" class="bx-keep" role="status" aria-label="Ingezette kaarten"></div>
+                <div id="qc-chest" class="qc-chest" role="img" aria-label="🎁 0/5"><svg class="qch-r" viewBox="0 0 40 40" aria-hidden="true"><circle class="qch-s" cx="20" cy="20" r="17" pathLength="100" style="stroke-dashoffset: -2"/><circle class="qch-s" cx="20" cy="20" r="17" pathLength="100" style="stroke-dashoffset: -22"/><circle class="qch-s" cx="20" cy="20" r="17" pathLength="100" style="stroke-dashoffset: -42"/><circle class="qch-s" cx="20" cy="20" r="17" pathLength="100" style="stroke-dashoffset: -62"/><circle class="qch-s" cx="20" cy="20" r="17" pathLength="100" style="stroke-dashoffset: -82"/></svg><span class="qch-g" aria-hidden="true"><i class="gc">🎁</i></span></div>
                 <div class="qc-wm" aria-hidden="true"></div>
                 <div id="qc-tag" class="qc-tag" role="status"><span class="qt-ic" aria-hidden="true"></span><span class="qt-nm"></span><span class="qt-x"></span></div>
                 
@@ -13497,9 +13462,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 xpText: document.getElementById('xp-text'),
                 questionNumber: document.getElementById('question-number'),
                 progressBar: document.getElementById('progress-bar'),
-                feverStrip: document.getElementById('fever-strip'),
-                feverStatus: document.getElementById('fever-status'),
-                feverGoal: document.getElementById('fever-goal'),
+                qcChest: document.getElementById('qc-chest'),
                 questionCard: document.getElementById('question-card'),
                 qcTag: document.getElementById('qc-tag'),
                 streakPillBadge: document.getElementById('streak-pill-badge'),
@@ -14586,15 +14549,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     els.streakPillBadge.classList.remove('visible');
                 }
 
-                // Schatkist-voortgang als stipjes; verder geen tekst
-                els.feverStrip.className = 'fever-strip';
-                const filled = state.score % 5;
-                els.feverStatus.textContent = '🎁 ' + '●'.repeat(filled) + '○'.repeat(5 - filled);
-                els.feverGoal.textContent = '';
-                if (s > prevStreak) flashEl(els.feverStrip, 'tick', 480);
-                if (s === 4 || s === 9) els.feverStrip.classList.add('near-miss');
-                else if (s >= 10) els.feverStrip.classList.add('tier-fireworks');
-                else if (s >= 5) els.feverStrip.classList.add('tier-fire');
+                // Schatkist-voortgang: ring rond het cadeautje op de sommenkaart
+                chestRing(state.score % 5);
 
                 // Mijlpaal-triggers bij exact bereiken van drempels
                 if (s === 3 && prevStreak < 3) audio.playCombo();
@@ -14615,6 +14571,19 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     audio.playFirework();
                     fx.spawnFirework();
                 }
+            }
+
+            // Cadeauteller op de sommenkaart (v1.91): n van de 5 stukjes gekleurd. pop = schatkist verdiend: ring vol,
+            // cadeautje springt op, en zodra de schatkist bovenin opengaat begint de ring weer leeg (of bij het volgende antwoord).
+            let chestRingT = 0;
+            function chestRing(n, pop) {
+                clearTimeout(chestRingT);
+                const el = els.qcChest;
+                el.querySelectorAll('.qch-s').forEach((c, i) => c.classList.toggle('on', i < n));
+                el.setAttribute('aria-label', _t('chest.ring', { n }));
+                if (!pop) return;
+                el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+                chestRingT = setTimeout(() => { el.classList.remove('pop'); chestRing(state.score % 5); }, 1000);
             }
 
             /**
@@ -14942,8 +14911,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 quizQuitDisarm();
                 bxRenderHud();
                 state.ev = evNewRound(evActiveIds());
-                evRenderHud();
                 evStakeReset();
+                els.qcChest.classList.remove('pop');
+                chestRing(0);
+                glyphFix(els.qcChest);
 
                 setFill(els.xpBarFill, (state.xp / xpNeededForLevel(state.level)) * 100);
                 prBadge(els.lvlBadge, state.level);
@@ -15109,6 +15080,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         if (state.score % 5 === 0 && state.score < TOTAL_QUESTIONS) {
                             state.tally.chests += 1;
                             state.tally.chestXP += CHEST_XP;
+                            chestRing(5, true);
                             grantXP(CHEST_XP);
                             const ebx = evChestExtra();
                             if (ebx > 0) { grantXP(ebx); setTimeout(() => { if (currentScreen === 'quiz') evShowChest(ebx); }, 1500); }
@@ -17885,7 +17857,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById('pp-ev-sub').textContent = d.owned.length ? _t('ev.found', { a: d.owned.length, b: EV_ITEMS.length }) : _t('ev.mystery');
                 // Op het profiel alleen het item dat aan staat: plaatje en naam; tik voor de vergroting. Aanzetten gaat in de collectie.
                 const list = document.getElementById('pp-eve-list');
-                glyphFix.warm(EV_ITEMS.map((it) => it.icon).concat('🌙'));
+                glyphFix.warm(EV_ITEMS.map((it) => it.icon).concat('🌙', '🎁'));
                 const act = d.on.map((id) => EV_BY_ID[id]).filter(Boolean);
                 list.classList.toggle('hidden', !act.length);
                 list.innerHTML = act.map((it) => `<button type="button" class="pe-one r-${it.r}" data-id="${it.id}"><span class="ev-orb" aria-hidden="true">${evIco(it.icon)}</span><span class="ev-name">${it.name}</span></button>`).join('');
@@ -17984,11 +17956,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     if (share > 0) evAdd(id, 'l', share);
                 });
             }
-            function evRenderHud() {
-                document.getElementById('ev-hud').innerHTML = state.ev.ids.map((id) => `<i class="r-${EV_BY_ID[id].r}" data-id="${id}" title="${EV_BY_ID[id].name}">${EV_BY_ID[id].icon}</i>`).join('');
-            }
+            // Het zegel op de sommenkaart springt op als zijn item XP geeft of kost (v1.91; was het icoontje in de oude balk)
             function evPulse(id) {
-                const el = document.getElementById('ev-hud').querySelector(`[data-id="${id}"]`);
+                const st = evStakeEl();
+                const el = st.dataset.id === id ? st.querySelector('.es-seal') : null;
                 if (!el) return;
                 el.classList.remove('hit');
                 void el.offsetWidth;
@@ -18161,13 +18132,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 }
                 return cut;
             }
-            // ----- het zegel op de sommenkaart: wat je met één fout kwijtraakt (alleen bij items met eindkorting) -----
+            // ----- het zegel op de sommenkaart -----
+            // v1.91: elk actief avonditem staat als zegel op de sommenkaart (was alleen bij eindkorting; de rest stond als
+            // icoontje in de oude balk). Alleen een item met eindkorting kan barsten: wat je met één fout kwijtraakt.
             const evStakeEl = () => document.getElementById('ev-stake');
-            function evStakeItem() { return (state.ev ? state.ev.ids : []).map((id) => EV_BY_ID[id]).find((it) => it.p.k === 'endcut') || null; }
+            const evOnItems = () => (state.ev ? state.ev.ids : []).map((id) => EV_BY_ID[id]).filter(Boolean);
+            function evStakeItem() { return evOnItems().find((it) => it.p.k === 'endcut') || null; }
             function evStakeReset() {
                 const el = evStakeEl();
-                const it = evStakeItem();
+                const it = evStakeItem() || evOnItems()[0] || null;
                 el.className = 'ev-stake';
+                el.dataset.id = it ? it.id : '';
                 if (!it) { el.innerHTML = ''; return; }
                 el.innerHTML = `<i class="es-seal" aria-hidden="true"><b class="gc">${it.icon}</b><svg class="es-crack" viewBox="0 0 26 30" aria-hidden="true"><path d="M15 1 L11 9 L16 13 L10 20 L13 29 M16 13 L22 14 M10 20 L5 22"/></svg></i><span class="es-name"></span>`;
                 el.classList.add('r-' + it.r);
@@ -20589,7 +20564,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '90.4';
+            const APP_VERSION = '91.2';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
@@ -20602,6 +20577,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ================================================================
             {
                 const WHATS_NEW = [
+                    { v: 91, items: [
+                        { nl: '🎁 De teller voor schatkisten is nu een rondje op de sommenkaart.',
+                          en: '🎁 The treasure chest counter is now a ring on the sum card.',
+                          de: '🎁 Der Zähler für Schatztruhen ist jetzt ein Ring auf der Aufgabenkarte.' },
+                        { if: 'eve',
+                          nl: '🌙 Je avonditem staat nu altijd als zegel op de sommenkaart.',
+                          en: '🌙 Your night market item now always shows as a seal on the sum card.',
+                          de: '🌙 Dein Nachtmarkt-Item steht jetzt immer als Siegel auf der Aufgabenkarte.' }
+                    ] },
                     { v: 90, items: [
                         { nl: '🧠 Elke slimme ronde geeft nu extra XP.',
                           en: '🧠 Every smart round now gives extra XP.',
