@@ -3828,7 +3828,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .hm-cell.dt-hard { position: relative; }
         .hm-cell.dt-hard::after { content: ''; position: absolute; left: 30%; right: 30%; bottom: 3px; height: 2px; border-radius: 2px; background: #e11d48; opacity: 0.85; pointer-events: none; }
         .hm-cell.hard.dt-hard::after { background: #881337; opacity: 0.9; }
-        .hm-dt { position: absolute; top: 4px; right: 4px; font-size: 0.7em; font-style: normal; line-height: 1; text-shadow: none; pointer-events: none; }
+        /* v92.3: draakje in het midden onder het getal, op dezelfde plek als het streepje van een pittige som */
+        .hm-dt { position: absolute; left: 0; right: 0; bottom: 2px; text-align: center; font-size: 0.6em; font-style: normal; line-height: 1; text-shadow: none; pointer-events: none; }
         .hm-cell.fast { background: linear-gradient(180deg, #34d399, #059669); border-bottom-color: #065f46; color: #ffffff; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
         .hm-cell.slow { background: linear-gradient(180deg, #fcd34d, #f59e0b); border-bottom-color: #b45309; color: #422006; }
         .hm-cell.hard { background: linear-gradient(180deg, #fb7185, #e11d48); border-bottom-color: #9f1239; color: #ffffff; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
@@ -20706,7 +20707,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '92.2';
+            const APP_VERSION = '92.3';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
