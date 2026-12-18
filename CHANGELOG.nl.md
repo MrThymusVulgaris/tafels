@@ -4,6 +4,9 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 
 ## 2026-12-18
 
+- **v93**
+  - Interne voorbereidingen voor een komende update.
+
 - **v91**
   - De strook onder de voortgangsbalk is weg. De teller voor schatkisten die daar stond is nu een ronde badge rechtsonder op de sommenkaart, tegenover de badges van de boosterkaarten en in dezelfde rustige stijl: een ring in stukjes rond een cadeautje kleurt bij elk goed antwoord verder, het cadeautje springt op als je een schatkist verdient, en de ring begint weer leeg zodra de schatkist opengaat. De ring is een inline SVG met één gestreepte cirkel per stukje (pathLength houdt de berekening van de streepjes eenvoudig), gekleurd met de eigen kleuren van de sommenkaart via CSS custom properties, zodat hij meegaat met de reeks, pittige sommen en de eindbaas. De sommenkaart houdt nu altijd wat ruimte eronder vrij, zoals al gebeurde in rondes met boosterkaarten.
   - Het actieve avonditem staat altijd als zegel op de sommenkaart, niet alleen items met een eindkorting, en het icoontje in de strook is weg. Alleen items met een eindkorting kunnen barsten. Het zegel springt op als zijn item XP geeft of kost, wat eerst het icoontje in de strook deed.
