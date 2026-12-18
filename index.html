@@ -3824,7 +3824,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .hm-head.col { color: var(--k-c7d2fe); }
         .hm-cell { background: var(--panel); border: 0; border-bottom: 3px solid var(--panel-edge); border-radius: 6px; color: var(--k-a5a3e6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
         .hm-cell.dt-boss { position: relative; }
-        .hm-dt { position: absolute; top: 4px; right: 4px; font-size: 0.7em; font-style: normal; line-height: 1; text-shadow: none; pointer-events: none; }
+        /* v92: pittige som = subtiel rood streepje onderin het vakje (op een rood vakje donkerrood, anders valt het weg) */
+        .hm-cell.dt-hard { position: relative; }
+        .hm-cell.dt-hard::after { content: ''; position: absolute; left: 30%; right: 30%; bottom: 3px; height: 2px; border-radius: 2px; background: #e11d48; opacity: 0.85; pointer-events: none; }
+        .hm-cell.hard.dt-hard::after { background: #881337; opacity: 0.9; }
+        /* v92.3: draakje in het midden onder het getal; v92.4: hoog genoeg om de gouden rand (2px) niet te raken */
+        .hm-dt { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-size: 0.6em; font-style: normal; line-height: 1; text-shadow: none; pointer-events: none; }
         .hm-cell.fast { background: linear-gradient(180deg, #34d399, #059669); border-bottom-color: #065f46; color: #ffffff; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
         .hm-cell.slow { background: linear-gradient(180deg, #fcd34d, #f59e0b); border-bottom-color: #b45309; color: #422006; }
         .hm-cell.hard { background: linear-gradient(180deg, #fb7185, #e11d48); border-bottom-color: #9f1239; color: #ffffff; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
@@ -7917,13 +7922,21 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             playBonusChest: 0.593, playStar: 0.969, playRecord: 0.523, playCountRoll: 0.418,
             playLevelUp: 0.467, playFireIgnite: 0.715, playFirework: 0.419, playWrong: 0.747,
             playChestAnticipation: 0.49, playBeamEscalate: 0.688, playVictoryScore: 0.272, playVictoryX: 0.62, playBonusWin: 0.62,
-            playEveEnter: 0.33, playEveBuy: 0.47, playEveGain: 1.0, playEveLoss: 1.0, playEveCrack: 0.55, playEveToggle: 0.7, playEveFresh: 0.6, playEveDeny: 1.75, playEveLook: 1.0, playBossAppear: 0.85, playSpicyAppear: 1.1,
+            playEveEnter: 0.33, playEveBuy: 0.47, playEveGain: 1.0, playEveLoss: 1.0, playEveCrack: 0.55, playEveToggle: 0.7, playEveFresh: 0.6, playEveDeny: 1.75, playEveLook: 1.0, playBossAppear: 0.85, playSpicyAppear: 0.49,
             playGag: 1.0, playTitleGag: 1.0
         };
+        // Pittige som (v92): akkoorden en loopjes van de gitaar als MIDI-nummers (40 = lage E-snaar), vihuela = Mexicaanse kleine gitaar
+        const GTR = {
+            E: [40, 47, 52, 56, 59, 64], F: [41, 48, 53, 57, 60, 64], Am: [45, 52, 57, 60, 64], G: [43, 47, 50, 55, 59, 67], A: [45, 52, 57, 61, 64],
+            run: [64, 65, 68, 69, 68, 65], vE7: [56, 59, 62, 64, 68], vA: [57, 61, 64, 69, 73]
+        };
+        // Vier frasen die elkaar afwisselen; lv = eigen niveau ten opzichte van SFX_LEVEL.playSpicyAppear (gemeten op gelijke luidheid)
+        const GTR_SPICY = ['falseta', 'rasgueado', 'cadens', 'mariachi'];
+        const GTR_SPICY_LV = { falseta: 1, rasgueado: 0.79, cadens: 0.76, mariachi: 0.78 };
         // Hoe de muziek wegzakt tijdens een geluid: [seconden, diepte]
         const SFX_DUCK = {
             playPackTear: [1.2, 0.5], playChampFanfare: [2.4, 0.35], playRecord: [1.5, 0.45], playStar: [0.9, 0.55],
-            playCardReveal: (a) => ((a[0] || 0) >= 2 ? [1.5, 0.45] : null), playFirework: [0.6, 0.65], playBossAppear: [3.0, 0.45], playSpicyAppear: [0.6, 0.7],
+            playCardReveal: (a) => ((a[0] || 0) >= 2 ? [1.5, 0.45] : null), playFirework: [0.6, 0.65], playBossAppear: [3.0, 0.45], playSpicyAppear: [1.0, 0.7],
             playJingle: [1.6, 0.6]
         };
 
@@ -8116,6 +8129,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         if (AudioCtx) this.ctx = new AudioCtx();
                     }
                     if (this.ctx && !this.master) this.buildGraph();
+                    if (this.ctx && this.master) this.gtrWarm();
                     if (this.ctx && this.ctx.state === 'suspended') {
                         this.ctx.resume().catch(() => {});
                     }
@@ -8906,29 +8920,157 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.taikoHit(now + 13 * S, 1, -0.15);
                 this.taikoHit(now + 13 * S + 0.012, 0.8, 0.15);
             }
-            // Bouwsteen: één klik van castagnetten: hard hout op hout, een korte houtige toon met een droge ruistik
-            castClick(t, k = 1, pan = 0) {
-                this.noise(t, 0.022, 3200, 'bandpass', 0.2 * k);
-                this.tone(2150 * (0.96 + 0.08 * Math.random()), t, 0.03, 'sine', 0.07 * k, 1500, { pan, attack: 0.001 });
-                this.tone(1180, t, 0.025, 'triangle', 0.045 * k, 900, { pan, attack: 0.001 });
+            // Bouwsteen (v92): één gitaarsnaar als AudioBuffer (Karplus-Strong). Een korte ruisstoot loopt rond in een vertraging
+            // van één trillingsperiode en wordt elke ronde iets zachter en doffer, zoals een getokkelde snaar. Geen bestanden nodig.
+            // Per toonhoogte één keer berekend en bewaard. bright 0..1 = hoe dicht bij de kam aangeslagen, ring = seconden tot -60 dB.
+            // short = de snaar wordt na hooguit 0,3 s afgedempt: dan volstaat een korte buffer (scheelt geheugen)
+            gtrBuf(freq, bright = 0.6, ring = 1.6, short = false) {
+                const c = this.ctx, sr = c.sampleRate;
+                const cache = this._gtrCache || (this._gtrCache = { ctx: c, m: {} });
+                if (cache.ctx !== c) { cache.ctx = c; cache.m = {}; }
+                const key = freq.toFixed(2) + '|' + bright + '|' + ring;
+                if (cache.m[key]) return cache.m[key];
+                if (short && cache.m[key + 's']) return cache.m[key + 's'];
+                const len = Math.ceil(sr * (short ? 0.4 : Math.min(1.3, ring + 0.2)));   // langste klank is 1,2 s
+                const buf = c.createBuffer(1, len, sr), d = buf.getChannelData(0);
+                const S = 0.5 - 0.03 * bright;                           // middeling in de lus (meer = doffer)
+                const P = sr / freq - S, N = Math.floor(P), fr = P - N;  // de middeling vertraagt S samples, de allpass de rest
+                const C = (1 - fr) / (1 + fr);
+                const rho = Math.pow(0.001, 1 / (freq * ring));          // demping per periode
+                // aanslag: gefilterde ruis met een kam voor de plek waar de snaar geraakt wordt
+                const ex = new Float32Array(N + 1);
+                let lp = 0, mean = 0, mx = 0;
+                const a = 0.06 + 0.4 * bright;
+                for (let i = 0; i <= N; i++) { lp += ((Math.random() * 2 - 1) - lp) * a; ex[i] = lp; }
+                const pp = Math.max(1, Math.round(N * 0.14));
+                for (let i = N; i >= pp; i--) ex[i] -= ex[i - pp];
+                for (let i = 0; i <= N; i++) mean += ex[i];
+                mean /= N + 1;
+                for (let i = 0; i <= N; i++) { ex[i] -= mean; mx = Math.max(mx, Math.abs(ex[i])); }
+                let apX = 0, apY = 0;
+                for (let n = 0; n < len; n++) {
+                    const x = n <= N ? ex[n] / (mx || 1) : 0;
+                    const y1 = n - N >= 0 ? d[n - N] : 0, y2 = n - N - 1 >= 0 ? d[n - N - 1] : 0;
+                    const v = rho * ((1 - S) * y1 + S * y2);
+                    const ap = C * v + apX - C * apY; apX = v; apY = ap;
+                    d[n] = x + ap;
+                }
+                cache.m[short ? key + 's' : key] = buf;
+                return buf;
             }
-            // Er verschijnt een pittige som (v80): een flamencoroffel op castagnetten (trrr-ra-TA) en een korte Spaanse gitaarslag
-            playSpicyAppear() {
-                if (!this.ready()) return;
-                const now = this.ctx.currentTime;
-                // roffel: vier snelle klikjes, dan twee accenten
-                [0, 0.038, 0.076, 0.114].forEach((d, i) => this.castClick(now + d, 0.45 + i * 0.08, -0.2));
-                this.castClick(now + 0.2, 0.85, 0.15);
-                this.castClick(now + 0.32, 1, 0);
-                // gitaarslag (E-akkoord, frygisch), zachter dan de castagnetten
-                const strum = [82.41, 123.47, 164.81, 207.65, 246.94, 329.63];
-                strum.forEach((f, i) => {
-                    const t = now + 0.33 + i * 0.014;
-                    const pan = -0.3 + i * 0.12;
-                    this.tone(f, t, 0.5, 'triangle', 0.045, null, { pan, attack: 0.004 });
-                    this.tone(f * 2, t, 0.2, 'sawtooth', 0.009, null, { pan, attack: 0.003 });
+            // Snaren van het pittige-somgeluid vooraf berekenen (bij het ontgrendelen van geluid, als de telefoon even niets doet),
+            // zodat het rekenwerk niet valt op het moment dat de som verschijnt
+            gtrWarm() {
+                if (this._gtrWarmed || !this.ctx) return;
+                this._gtrWarmed = true;
+                // [snaar, helderheid, uitklinktijd, kort]: zoals playSpicyAppear ze vraagt (lange eerst, die dienen ook als korte)
+                const w = (list, b, dc, sh) => list.map((m) => [m, b, dc, sh]);
+                const notes = [].concat(w(GTR.E, 0.7, 1.6), w(GTR.E, 0.75, 1.6), w(GTR.A, 0.6, 1.6), w(GTR.vA, 0.85, 0.8), [[33, 0.45, 1.0]],
+                    w(GTR.run, 0.85, 1.6, true), w(GTR.F, 0.6, 1.6, true), w(GTR.E, 0.8, 1.6, true), w(GTR.Am, 0.6, 1.6, true), w(GTR.G, 0.6, 1.6, true),
+                    w(GTR.vE7, 0.9, 0.6, true), w(GTR.vE7, 0.85, 0.6, true), [[28, 0.4, 0.8, true]]);
+                const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 3000 }) : (f) => setTimeout(f, 200);
+                const step = () => {
+                    const n = notes.shift();
+                    if (!n || !this.ctx) return;
+                    try { this.gtrBuf(440 * Math.pow(2, (n[0] - 69) / 12), Math.round(n[1] * 5) / 5, n[2], !!n[3]); } catch (e) {}
+                    idle(step);
+                };
+                idle(step);
+            }
+            // Klankkast: resonanties van een houten gitaar (laag rond 100 Hz, warm rond 230 Hz, nagelglans rond 2,5 kHz)
+            gtrBody() {
+                if (this._gtrBodyNode && this._gtrBodyNode.context === this.ctx) return this._gtrBodyNode;
+                const c = this.ctx;
+                const inp = c.createGain();
+                const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 70;
+                const b1 = c.createBiquadFilter(); b1.type = 'peaking'; b1.frequency.value = 105; b1.Q.value = 1.4; b1.gain.value = 4;
+                const b2 = c.createBiquadFilter(); b2.type = 'peaking'; b2.frequency.value = 230; b2.Q.value = 1.2; b2.gain.value = 3;
+                const b3 = c.createBiquadFilter(); b3.type = 'peaking'; b3.frequency.value = 2500; b3.Q.value = 0.9; b3.gain.value = 1.5;
+                const hs = c.createBiquadFilter(); hs.type = 'highshelf'; hs.frequency.value = 4500; hs.gain.value = -4;
+                inp.connect(hp); hp.connect(b1); b1.connect(b2); b2.connect(b3); b3.connect(hs); hs.connect(this.sfxBus);
+                this._gtrBodyNode = inp;
+                return inp;
+            }
+            // Eén getokkelde snaar (MIDI-nummer, 40 = lage E). ring = hoe lang hij doorklinkt voor de hand hem dempt
+            gtrNote(midi, t, k = 1, pan = 0, o = {}) {
+                if (!this.ctx || !this.sfxBus) return;
+                try {
+                    const c = this.ctx;
+                    const src = c.createBufferSource();
+                    // helderheid in stappen van 0,2, zodat er minder verschillende snaren bewaard hoeven te worden
+                    const br = Math.round((o.bright == null ? 0.6 : o.bright) * 5) / 5;
+                    src.buffer = this.gtrBuf(440 * Math.pow(2, (midi - 69) / 12), br, o.decay || 1.6, (o.ring || 1.2) <= 0.3);
+                    const g = c.createGain(), pk = 0.16 * k * this._lv, ring = o.ring || 1.2;
+                    g.gain.setValueAtTime(pk, t);
+                    g.gain.setValueAtTime(pk, t + ring * 0.6);
+                    g.gain.exponentialRampToValueAtTime(0.0001, t + ring);
+                    src.connect(g);
+                    let out = g;
+                    if (pan && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = pan; g.connect(p); out = p; }
+                    out.connect(this.gtrBody());
+                    src.start(t);
+                    src.stop(t + ring + 0.05);
+                    this.trackNode(src);
+                } catch (e) {}
+            }
+            // Akkoord aanslaan van de lage naar de hoge snaar (o.up = omhoog, hoge snaren eerst); gap = tijd tussen twee snaren
+            gtrStrum(notes, t, k = 1, o = {}) {
+                const gap = o.gap == null ? 0.012 : o.gap, n = notes.length;
+                notes.forEach((m, i) => {
+                    const j = o.up ? n - 1 - i : i;   // volgorde van aanslaan
+                    const kk = k * (0.8 + 0.2 * Math.random()) * (o.up && j >= 3 ? 0.7 : 1);
+                    this.gtrNote(m, t + j * gap * (0.85 + 0.3 * Math.random()), kk, -0.35 + 0.7 * i / Math.max(1, n - 1), o);
                 });
-                this.tone(349.23, now + 0.45, 0.35, 'triangle', 0.035, null, { pan: 0.25, attack: 0.004 });
+                this.noise(t, Math.max(0.02, gap * notes.length), 3200, 'bandpass', 0.03 * k);   // nagel over de snaren
+            }
+            // Golpe: tik met de vinger op de klankkast (flamenco)
+            gtrGolpe(t, k = 1) {
+                this.tone(190, t, 0.09, 'sine', 0.14 * k, 120, { attack: 0.001 });
+                this.noise(t, 0.05, 900, 'bandpass', 0.22 * k);
+                this.noise(t, 0.025, 4000, 'bandpass', 0.1 * k);
+            }
+            // Er verschijnt een pittige som (v92): een korte frase op Spaanse gitaar, die de castagnetten vervangt (niet iedereen
+            // herkende die). Vier frasen wisselen af in een geschudde volgorde, nooit twee keer dezelfde na elkaar. kind = vaste frase (meten)
+            playSpicyAppear(kind) {
+                if (!this.ready()) return;
+                if (!kind) {
+                    if (!this._spicyBag || !this._spicyBag.length) {
+                        const bag = GTR_SPICY.slice();
+                        for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
+                        if (bag[0] === this._spicyLast) bag.push(bag.shift());
+                        this._spicyBag = bag;
+                    }
+                    kind = this._spicyBag.shift();
+                }
+                this._spicyLast = kind;
+                this._lv *= GTR_SPICY_LV[kind] || 1;
+                const now = this.ctx.currentTime;
+                if (kind === 'rasgueado') {
+                    // F-akkoord, dan vier vingers snel na elkaar over E (trrra) en een slotslag met golpe
+                    this.gtrStrum(GTR.F, now, 0.8, { ring: 0.16, gap: 0.009 });
+                    [0.16, 0.205, 0.25, 0.295].forEach((d, i) => this.gtrStrum(GTR.E, now + d, 0.55 + 0.1 * i, { ring: 0.07, gap: 0.005, bright: 0.8 }));
+                    this.gtrStrum(GTR.E, now + 0.4, 1, { ring: 1.1, gap: 0.008, bright: 0.75 });
+                    this.gtrGolpe(now + 0.4, 0.9);
+                } else if (kind === 'cadens') {
+                    // Andalusische cadens: Am - G - F - E
+                    [[GTR.Am, 0, 0.75], [GTR.G, 0.17, 0.8], [GTR.F, 0.34, 0.9]].forEach(([ch, d, k]) => this.gtrStrum(ch, now + d, k, { ring: 0.2, gap: 0.01 }));
+                    this.gtrStrum(GTR.E, now + 0.51, 1, { ring: 1.2, gap: 0.011, bright: 0.7 });
+                    this.gtrGolpe(now + 0.51, 0.7);
+                } else if (kind === 'mariachi') {
+                    // mariachi-slot tan-TAN: vihuela trillert op E7, dan A met een diepe guitarrón
+                    const v = { ring: 0.06, gap: 0.004, bright: 0.9, decay: 0.6 };
+                    for (let i = 0; i < 6; i++) this.gtrStrum(GTR.vE7, now + i * 0.04, 0.5 + 0.06 * i, Object.assign({ up: i % 2 === 1 }, v));
+                    this.gtrNote(28, now, 0.9, 0, { ring: 0.25, bright: 0.4, decay: 0.8 });
+                    this.gtrStrum(GTR.vE7, now + 0.26, 0.85, { ring: 0.12, gap: 0.006, bright: 0.85, decay: 0.6 });
+                    this.gtrNote(33, now + 0.44, 1.1, 0, { ring: 0.7, bright: 0.45, decay: 1.0 });
+                    this.gtrStrum(GTR.A, now + 0.44, 0.8, { ring: 0.9, gap: 0.008 });
+                    this.gtrStrum(GTR.vA, now + 0.445, 0.9, { ring: 0.9, gap: 0.006, bright: 0.85, decay: 0.8 });
+                } else {
+                    // falseta: snel loopje in de frygische toonladder (E F Gis A Gis F) dat landt op een E-akkoord
+                    const d = 0.065;
+                    GTR.run.forEach((m, i) => this.gtrNote(m, now + i * d, i === 3 ? 1.05 : 0.85, 0.15, { ring: 0.14, bright: 0.85 }));
+                    this.gtrStrum(GTR.E, now + GTR.run.length * d + 0.02, 1, { ring: 1.2, gap: 0.01, bright: 0.7 });
+                }
             }
             // Item aan of uit: aan = twee bellen omhoog, uit = één lage klok
             playEveToggle(on) {
@@ -16354,8 +16496,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         cell.className = `hm-cell ${info.cls}`.trim();
                         cell.textContent = String(f * t);
                         // Eindbazen (zelfde indeling als in de ronde) krijgen een gouden rand en een draakje in de hoek;
-                        // pittige sommen staan alleen in het detailvak, anders wordt het rooster te onrustig
+                        // pittige sommen (v92) alleen een dun rood streepje onderin, zodat het rooster rustig blijft
                         const dk = classifySum(stats);
+                        if (dk === 'hard') cell.classList.add('dt-hard');
                         if (dk === 'boss') {
                             cell.classList.add('dt-' + dk);
                             const mk = document.createElement('i');
@@ -20564,7 +20707,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '91.2';
+            const APP_VERSION = '92.4';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
@@ -20577,6 +20720,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ================================================================
             {
                 const WHATS_NEW = [
+                    { v: 92, items: [
+                        { nl: '🎸 Een pittige som klinkt nu als een Spaanse of Mexicaanse gitaar.',
+                          en: '🎸 A spicy sum now sounds like a Spanish or Mexican guitar.',
+                          de: '🎸 Eine scharfe Aufgabe klingt jetzt wie eine spanische oder mexikanische Gitarre.' },
+                        { nl: '🌶️ In de heatmap hebben pittige sommen nu een rood streepje.',
+                          en: '🌶️ Spicy sums now have a red line in the heatmap.',
+                          de: '🌶️ Scharfe Aufgaben haben in der Heatmap jetzt einen roten Strich.' }
+                    ] },
                     { v: 91, items: [
                         { nl: '🎁 De teller voor schatkisten is nu een rondje op de sommenkaart.',
                           en: '🎁 The treasure chest counter is now a ring on the sum card.',
