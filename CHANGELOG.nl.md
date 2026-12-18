@@ -4,6 +4,9 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 
 ## 2026-12-18
 
+- **v92**
+  - Een pittige som speelt nu een korte falseta op een Spaanse gitaar in plaats van castagnetten: een snel loopje in de frygische toonladder dat landt op een E-akkoord. De gitaar wordt in code gemaakt met Karplus-Strong-snaren (een ruisstoot die rondloopt in een gestemde vertragingslijn met een fractionele allpass), per toonhoogte één keer berekend in een AudioBuffer en door piekfilters gestuurd die een houten klankkast nabootsen. De snaren worden in rustige momenten voorbereid zodra geluid is vrijgegeven, zodat er niets berekend wordt op het moment dat de som verschijnt. De luidheid is in een offline render gelijkgezet met het oude geluid, en de muziek zakt iets langer weg om ruimte te maken voor het slotakkoord.
+  - Het venster Nieuw in de app heeft een punt voor deze versie.
 - **v91**
   - De strook onder de voortgangsbalk is weg. De teller voor schatkisten die daar stond is nu een ronde badge rechtsonder op de sommenkaart, tegenover de badges van de boosterkaarten en in dezelfde rustige stijl: een ring in stukjes rond een cadeautje kleurt bij elk goed antwoord verder, het cadeautje springt op als je een schatkist verdient, en de ring begint weer leeg zodra de schatkist opengaat. De ring is een inline SVG met één gestreepte cirkel per stukje (pathLength houdt de berekening van de streepjes eenvoudig), gekleurd met de eigen kleuren van de sommenkaart via CSS custom properties, zodat hij meegaat met de reeks, pittige sommen en de eindbaas. De sommenkaart houdt nu altijd wat ruimte eronder vrij, zoals al gebeurde in rondes met boosterkaarten.
   - Het actieve avonditem staat altijd als zegel op de sommenkaart, niet alleen items met een eindkorting, en het icoontje in de strook is weg. Alleen items met een eindkorting kunnen barsten. Het zegel springt op als zijn item XP geeft of kost, wat eerst het icoontje in de strook deed.
