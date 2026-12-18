@@ -6,6 +6,7 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 
 - **v93**
   - Interne voorbereidingen voor een komende update.
+  - De stukjes van de schatkistring op de sommenkaart hebben donkerdere kleuren, zodat zowel de lege als de gevulde stukjes bij elke look van de sommenkaart goed opvallen.
 
 - **v91**
   - De strook onder de voortgangsbalk is weg. De teller voor schatkisten die daar stond is nu een ronde badge rechtsonder op de sommenkaart, tegenover de badges van de boosterkaarten en in dezelfde rustige stijl: een ring in stukjes rond een cadeautje kleurt bij elk goed antwoord verder, het cadeautje springt op als je een schatkist verdient, en de ring begint weer leeg zodra de schatkist opengaat. De ring is een inline SVG met één gestreepte cirkel per stukje (pathLength houdt de berekening van de streepjes eenvoudig), gekleurd met de eigen kleuren van de sommenkaart via CSS custom properties, zodat hij meegaat met de reeks, pittige sommen en de eindbaas. De sommenkaart houdt nu altijd wat ruimte eronder vrij, zoals al gebeurde in rondes met boosterkaarten.

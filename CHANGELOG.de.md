@@ -6,6 +6,7 @@
 
 - **v93**
   - Interne Vorbereitungen für ein kommendes Update.
+  - Die Abschnitte des Schatztruhen-Rings auf der Aufgabenkarte haben dunklere Farben, sodass leere und gefüllte Abschnitte bei jedem Aussehen der Aufgabenkarte gut zu sehen sind.
 
 - **v91**
   - Der Streifen unter dem Fortschrittsbalken ist weg. Der Zähler für Schatztruhen, der dort stand, ist jetzt ein rundes Abzeichen unten rechts auf der Aufgabenkarte, gegenüber den Abzeichen der Boosterkarten und im selben dezenten Stil: Ein Ring aus Stücken um ein Geschenk füllt sich mit jeder richtigen Antwort, das Geschenk springt auf, wenn eine Schatztruhe verdient ist, und der Ring beginnt wieder leer, sobald die Schatztruhe aufgeht. Der Ring ist ein Inline-SVG mit einem gestrichelten Kreis pro Stück (pathLength hält die Berechnung der Striche einfach), gefärbt mit den eigenen Farben der Aufgabenkarte über ihre CSS Custom Properties, sodass er der Serie, scharfen Aufgaben und dem Endgegner folgt. Die Aufgabenkarte hält jetzt immer etwas Platz unter sich frei, wie schon in Runden mit Boosterkarten.

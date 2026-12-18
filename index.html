@@ -3584,9 +3584,9 @@ body.no-motion .bxo-rays { animation: none !important; }
            en komt de schatkist. Zelfde rustige stijl als de badges: kleur van het sommenvenster, dunne rand, geen gloed. */
         .qc-chest { position: absolute; bottom: -19px; right: 18px; z-index: 3; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 2px solid #d97706; background: var(--qc-bg); box-shadow: 0 2px 5px rgba(8, 12, 40, 0.25); pointer-events: none; transition: background-color 0.25s; }
         .qch-r { position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); transform: rotate(-90deg); overflow: visible; }
-        .qch-s { fill: none; stroke: var(--qch-off, rgba(146, 64, 14, 0.22)); stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 16 84; transition: stroke 0.3s; }
-        .qch-s.on { stroke: #ea8a06; }
-        .question-card[data-diff="boss"] .qch-s { --qch-off: rgba(255, 255, 255, 0.2); }
+        .qch-s { fill: none; stroke: var(--qch-off, rgba(120, 53, 15, 0.4)); stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 16 84; transition: stroke 0.3s; }
+        .qch-s.on { stroke: #b45309; }
+        .question-card[data-diff="boss"] .qch-s { --qch-off: rgba(255, 255, 255, 0.34); }
         .question-card[data-diff="boss"] .qch-s.on { stroke: #fbbf24; }
         .qch-g { display: grid; place-items: center; font-size: 1.15rem; }
         .qch-g .gc { display: block; font-style: normal; line-height: 1; }
@@ -20758,7 +20758,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '93.0';
+            const APP_VERSION = '93.1';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
