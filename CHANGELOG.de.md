@@ -4,11 +4,16 @@
 
 ## 2026-12-18
 
+- **v93**
+  - Interne Vorbereitungen für ein kommendes Update.
+  - Die Abschnitte des Schatztruhen-Rings auf der Aufgabenkarte haben dunklere Farben, sodass leere und gefüllte Abschnitte bei jedem Aussehen der Aufgabenkarte gut zu sehen sind.
+
 - **v92**
   - Eine scharfe Aufgabe spielt jetzt eine kurze Falseta auf einer spanischen Gitarre statt Kastagnetten: einen schnellen Lauf in der phrygischen Tonleiter, der auf einem E-Akkord landet. Die Gitarre wird im Code mit Karplus-Strong-Saiten erzeugt (ein Rauschimpuls, der in einer gestimmten Verzögerungsleitung mit fraktionalem Allpass kreist), pro Tonhöhe einmal in einen AudioBuffer gerechnet und durch Peaking-Filter geschickt, die einen hölzernen Korpus nachahmen. Die Saiten werden in ruhigen Momenten vorbereitet, sobald Ton freigegeben ist, sodass im Moment, in dem die Aufgabe erscheint, nichts berechnet wird. Die Lautstärke wurde in einem Offline-Rendering an den alten Klang angeglichen, und die Musik wird etwas länger abgesenkt, um Platz für den Schlussakkord zu machen.
   - Scharfe Aufgaben wechseln zwischen vier Gitarrenphrasen ab: der Falseta, einem Rasgueado auf E, der andalusischen Kadenz und einem Mariachi-Schluss mit Vihuela und Guitarrón, und dieselbe Phrase erklingt nie zweimal hintereinander. Jede Phrase hat ihren eigenen Pegel, angeglichen in einem Offline-Rendering. Saiten, die früh abgedämpft werden, werden als kurze Buffer gespeichert, sodass die vorbereiteten Saiten wenig Speicher brauchen.
   - In der Heatmap bekommen Aufgaben, die als scharf gelten, einen dünnen roten Strich unten in ihrem Feld, gezeichnet mit einem CSS-Pseudo-Element und dunkler auf roten Feldern, damit er sichtbar bleibt. Endgegner behalten ihren goldenen Rand, und ihr Drache steht jetzt mittig unter der Zahl, an derselben Stelle wie der scharfe Strich, mit Abstand zum goldenen Rand.
   - Das Fenster Neu in der App hat einen Punkt für diese Version.
+
 - **v91**
   - Der Streifen unter dem Fortschrittsbalken ist weg. Der Zähler für Schatztruhen, der dort stand, ist jetzt ein rundes Abzeichen unten rechts auf der Aufgabenkarte, gegenüber den Abzeichen der Boosterkarten und im selben dezenten Stil: Ein Ring aus Stücken um ein Geschenk füllt sich mit jeder richtigen Antwort, das Geschenk springt auf, wenn eine Schatztruhe verdient ist, und der Ring beginnt wieder leer, sobald die Schatztruhe aufgeht. Der Ring ist ein Inline-SVG mit einem gestrichelten Kreis pro Stück (pathLength hält die Berechnung der Striche einfach), gefärbt mit den eigenen Farben der Aufgabenkarte über ihre CSS Custom Properties, sodass er der Serie, scharfen Aufgaben und dem Endgegner folgt. Die Aufgabenkarte hält jetzt immer etwas Platz unter sich frei, wie schon in Runden mit Boosterkarten.
   - Das aktive Nachtmarkt-Item steht immer als Siegel auf der Aufgabenkarte, nicht nur Items mit einem Abzug am Rundenende, und das kleine Symbol im Streifen ist weg. Nur Items mit einem Abzug am Rundenende können zerbrechen. Das Siegel springt auf, wenn sein Item XP bringt oder kostet, was vorher das Symbol im Streifen tat.
