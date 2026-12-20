@@ -2832,9 +2832,9 @@
         .pp-secret .sp-t-txt small { font-size: 0.8rem; font-weight: 700; color: #7e22ce; }
         .pp-secret .sp-t-go { font-size: 1.6rem; font-weight: 900; color: #db2777; }
         .pp-secret::after { content: ''; position: absolute; inset: -40% auto -40% -30%; width: 34%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent); transform: translateX(-120%) rotate(18deg); pointer-events: none; }
-        .pp-secret.fresh::after { animation: spShine 2.6s ease-in-out 0.4s infinite; }
+        .pp-secret.fresh::after { animation: szShine 2.6s ease-in-out 0.4s infinite; }
         .pp-secret.fresh .sp-t-ico { animation: spWiggle 2.6s ease-in-out infinite; }
-        @keyframes spShine { 0% { transform: translateX(-120%) rotate(18deg); } 45%, 100% { transform: translateX(420%) rotate(18deg); } }
+        @keyframes szShine { 0% { transform: translateX(-120%) rotate(18deg); } 45%, 100% { transform: translateX(420%) rotate(18deg); } }
         @keyframes spWiggle { 0%, 70%, 100% { transform: rotate(0) scale(1); } 76% { transform: rotate(-10deg) scale(1.1); } 84% { transform: rotate(9deg) scale(1.1); } 92% { transform: rotate(-4deg) scale(1.04); } }
 
         .sp-modal { position: fixed; inset: 0; z-index: 52; display: flex; align-items: center; justify-content: center; padding: 12px; background: radial-gradient(circle at 50% 35%, rgba(126, 34, 206, 0.78), rgba(30, 8, 50, 0.92) 70%); }
@@ -2848,8 +2848,8 @@
         @keyframes spSpin { to { transform: rotate(360deg); } }
         @keyframes spBlink { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
 
-        .sp-sheet { position: relative; width: min(380px, 100%); max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 18px 16px 16px; border-radius: 30px; text-align: center; color: #5b1650; border: 4px solid transparent; background: linear-gradient(170deg, #fff5fb, #fdf2ff 40%, #eef6ff) padding-box, linear-gradient(120deg, #f9a8d4, #fdba74, #fde68a, #86efac, #93c5fd, #c4b5fd, #f9a8d4) border-box; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 50px rgba(249, 168, 212, 0.55); animation: spPop 0.55s cubic-bezier(.2, 1.5, .4, 1) both; }
-        @keyframes spPop { 0% { transform: scale(0.4) rotate(-6deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+        .sp-sheet { position: relative; width: min(380px, 100%); max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 18px 16px 16px; border-radius: 30px; text-align: center; color: #5b1650; border: 4px solid transparent; background: linear-gradient(170deg, #fff5fb, #fdf2ff 40%, #eef6ff) padding-box, linear-gradient(120deg, #f9a8d4, #fdba74, #fde68a, #86efac, #93c5fd, #c4b5fd, #f9a8d4) border-box; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 50px rgba(249, 168, 212, 0.55); animation: szPop 0.55s cubic-bezier(.2, 1.5, .4, 1) both; }
+        @keyframes szPop { 0% { transform: scale(0.4) rotate(-6deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
         .sp-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: 0; font: inherit; font-weight: 900; color: #be185d; background: #fce7f3; cursor: pointer; }
         .sp-h { margin: 4px 30px 6px; font-size: 1.55rem; font-weight: 900; line-height: 1.15; background: linear-gradient(90deg, #ec4899, #f97316, #eab308, #22c55e, #3b82f6, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #fff) drop-shadow(0 3px 6px rgba(190, 24, 93, 0.25)); }
         .sp-p { margin: 0 4px 10px; font-size: 0.95rem; font-weight: 700; line-height: 1.4; color: #6b2160; }
@@ -2860,8 +2860,17 @@
         .sp-bar { height: 12px; margin: 4px 10px 12px; border-radius: 999px; background: #f3e8ff; box-shadow: 0 0 0 2px #fff inset; overflow: hidden; }
         .sp-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #f9a8d4, #fdba74, #fde68a, #86efac, #93c5fd, #c4b5fd); }
         .sp-shh { margin: 0 0 12px; font-size: 0.9rem; font-weight: 800; color: #9d174d; }
-        .sp-go { width: 100%; padding: 13px; border-radius: 18px; border: 0; border-bottom: 4px solid #be185d; font: inherit; font-size: 1.05rem; font-weight: 900; color: #fff; background: linear-gradient(90deg, #f472b6, #c084fc); cursor: pointer; box-shadow: 0 6px 16px rgba(236, 72, 153, 0.4); }
-        .sp-go:active { transform: translateY(2px); border-bottom-width: 2px; }
+        .sz-go { width: 100%; padding: 13px; border-radius: 18px; border: 0; border-bottom: 4px solid #be185d; font: inherit; font-size: 1.05rem; font-weight: 900; color: #fff; background: linear-gradient(90deg, #f472b6, #c084fc); cursor: pointer; box-shadow: 0 6px 16px rgba(236, 72, 153, 0.4); }
+        /* feestvenster als het eenhoornthema net ontgrendeld is */
+        .un-hero { position: relative; height: 150px; margin: 2px 0 10px; display: grid; place-items: end center; overflow: hidden; }
+        .un-hero .un-rb { position: absolute; left: 50%; bottom: -96px; width: 260px; height: 260px; margin-left: -130px; border-radius: 50%; background: radial-gradient(circle, transparent 0 52%, #c49bff 52% 58%, #7cc4ff 58% 64%, #7ee8a0 64% 70%, #ffe36b 70% 76%, #ffb36b 76% 82%, #ff8fc8 82% 88%, transparent 88%); }
+        .un-hero span { position: relative; font-size: 84px; line-height: 1; margin-bottom: 4px; filter: drop-shadow(0 4px 6px rgba(120, 20, 90, 0.35)); animation: unHop 1.6s ease-in-out infinite; }
+        @keyframes unHop { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-10px) rotate(4deg); } }
+        .un-later { width: 100%; margin-top: 8px; padding: 10px; border: 0; border-radius: 16px; font: inherit; font-size: 0.98rem; font-weight: 800; color: #9d174d; background: rgba(255, 255, 255, 0.7); box-shadow: 0 0 0 2px #fbcfe8 inset; cursor: pointer; }
+        .un-where { margin: 10px 0 0; font-size: 0.85rem; font-weight: 700; color: #7e22ce; }
+        body.no-motion .un-hero span { animation: none; }
+        @media (prefers-reduced-motion: reduce) { .un-hero span { animation: none; } }
+        .sz-go:active { transform: translateY(2px); border-bottom-width: 2px; }
 
         /* het voorproefje: een telefoontje met het eenhoornthema */
         .sp-phone { position: relative; width: 214px; height: 400px; margin: 10px auto 8px; border-radius: 32px; padding: 8px; background: linear-gradient(160deg, #fbcfe8, #ddd6fe); box-shadow: 0 0 0 3px #fff inset, 0 12px 30px rgba(126, 34, 206, 0.35); }
@@ -2877,8 +2886,8 @@
         .sp-cl.c3 { left: 64px; bottom: -8px; transform: scale(1.5); }
         .sp-cl.c4 { left: -14px; bottom: -6px; transform: scale(1.2); }
         .sp-cl.c5 { right: -16px; bottom: -4px; transform: scale(1.3); }
-        .sp-uni { position: absolute; left: 50%; top: 66px; margin-left: -38px; width: 76px; text-align: center; font-size: 4rem; line-height: 1; filter: drop-shadow(0 4px 6px rgba(190, 24, 93, 0.3)); animation: spFloat 2.8s ease-in-out infinite; }
-        @keyframes spFloat { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+        .sp-uni { position: absolute; left: 50%; top: 66px; margin-left: -38px; width: 76px; text-align: center; font-size: 4rem; line-height: 1; filter: drop-shadow(0 4px 6px rgba(190, 24, 93, 0.3)); animation: szFloat 2.8s ease-in-out infinite; }
+        @keyframes szFloat { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
         .sp-ttl { position: absolute; left: 0; right: 0; top: 18px; font-size: 1.2rem; font-weight: 900; letter-spacing: 0.01em; background: linear-gradient(90deg, #ec4899, #f97316, #eab308, #22c55e, #3b82f6, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1px 0 #fff) drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff); }
         .sp-card { position: absolute; left: 16px; right: 16px; top: 168px; padding: 10px 6px 8px; border-radius: 20px; border: 3px solid transparent; background: linear-gradient(#fff, #fff7fd) padding-box, linear-gradient(90deg, #f9a8d4, #fdba74, #fde68a, #86efac, #93c5fd, #c4b5fd) border-box; box-shadow: 0 6px 14px rgba(192, 132, 252, 0.35); }
         .sp-card .sp-sum { font-size: 1.7rem; font-weight: 900; color: #a21caf; }
@@ -4649,6 +4658,182 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         body[data-scr="profiles"] .xm-man { bottom: calc(210px * var(--xm-drift, 0.3) * 0.5 - 8px); }   /* niet over het formulier voor een nieuw profiel */
         body.no-motion .xm-buddy { transition: none; }
 
+        /* ============================================================================
+           REGENBOOG-EENHOORNTHEMA (html.uni): de geheime superprijs. Ontgrendeld met level 100 in prestige 5, per profiel aan/uit
+           (Instellingen of het kaartje op het profiel). Niet op 'Wie speelt er?': dat scherm is van iedereen. Gaat voor op de kerstsfeer.
+           - Kleuren: dezelfde variabelen als het kerstthema (--k-/--r-), hier met dezelfde helderheid in bes-paars en roze (OKLCH).
+           - Lagen (#uni-deco, gemaakt door het script): regenboog en wolkjes staan stil; zes groepjes glinsters en hartjes zweven
+             omhoog (alleen transform). Snoepkleurige toetsen, regenboogrand om de somkaart, regenboogletters in de titel.
+           ============================================================================ */
+        html.uni {
+            --k-05031a: #f4d9f9; --k-0b0728: #f0d3f7; --k-0b0830: #eed2f6; --k-0b1020: #edd1f6; --k-0f0c3a: #ebcef5; --k-0f172a: #e9ccf4;
+            --k-10124a: #e6c9f4; --k-120b3a: #ebcef5; --k-130f45: #e8cbf4; --k-17143f: #e6caf4; --k-1a0f5e: #e2c6f2; --k-1a1346: #e5c9f3;
+            --k-1a1456: #e2c6f3; --k-1a1650: #e3c6f3; --k-1e1b4b: #e2c5f2; --k-1e3a8a: #ceb4ee; --k-221d60: #ddc1f1; --k-2a1f6e: #d9bdf0;
+            --k-2a1f78: #d8bcf0; --k-2a2760: #d9bdf0; --k-2b2a7a: #d4b9ef; --k-2e2a8a: #d1b7ee; --k-312e81: #d1b6ee; --k-34307a: #d1b6ee;
+            --k-3730a3: #ba63b2; --k-38338a: #bb5faa; --k-3a3490: #bb61ae; --k-4338ca: #b46fcb; --k-4a3bb8: #b56ec8; --k-4c47a8: #b370cc;
+            --k-4f46e5: #ab7ce0; --k-5a55b8: #ab7bde; --k-5b52e8: #a583ea; --k-6366f1: #ac47a5; --k-6d66d8: #a04f9a; --k-7c75f0: #b45dae;
+            --k-7d79c4: #9e6899; --k-818cf8: #c072b9; --k-8b84ff: #c36cbc; --k-8d8ad6: #af79aa; --k-a5a3e6: #c393be; --k-a5b4fc: #d39fce;
+            --k-c7d2fe: #7a3f76; --k-dbe2ff: #692f65; --k-e0e7ff: #642a60; --k-eef2ff: #581f54; --k-f1f5ff: #551c52; --r-05031e: 244, 216, 248;
+            --r-080428: 241, 213, 247; --r-080528: 241, 213, 247; --r-080624: 241, 213, 247; --r-0a0632: 238, 210, 246; --r-0a0828: 239, 211, 247; --r-0f0c3a: 235, 206, 245;
+            --r-0f172a: 233, 204, 244; --r-1e1b4b: 226, 197, 242; --r-221d60: 221, 193, 241; --r-4a3bb8: 181, 110, 200; --r-4f46e5: 171, 124, 224; --r-7c75f0: 180, 93, 174;
+            --r-818cf8: 192, 114, 185; --r-a5a3e6: 195, 147, 190; --r-c7d2fe: 122, 63, 118;
+            --uni-horn: inline;
+            --night-1: #f3d6f5; --night-2: #e3d3fb;
+            --parch-1: #ffffff; --parch-2: #fde7f6; --parch-ink: #5b1453;
+        }
+        html.uni, html.uni body { background-color: #f6dcf3; }
+        /* tekst die in het donkere thema wit of geel op een donker vlak stond, staat nu op pastel: pruimpaars en donkergoud */
+        html.uni :is(#hp-name, .tables-heading, .st-title, .st-label, #cl-open-txt, #pp-settings > span, #pp-switch > span, .pp-l-ico, .pp-name, #mk-cat-lab, #mk-cat-lab > b, #mk-cat-count, #mk-back, .mk-tab, .progress-pill span, .pp-s-lbl, .mode-label, .section-label) { color: #5b1a5e; -webkit-text-fill-color: currentColor; text-shadow: none; }
+        html.uni #screen-start .mode-btn:not(.active) { color: #8a4a8f; }
+        html.uni .mk-title { background-image: linear-gradient(90deg, #ec4899, #f97316, #eab308, #22c55e, #3b82f6, #a855f7); filter: drop-shadow(0 2px 0 #fff); }
+        html.uni .btn-smart { color: #6b1d63; text-shadow: none; }
+        html.uni :is(#hp-xp, #xp-text, .mk-hint, .pp-xp, .st-label small) { color: #8a4a8f; text-shadow: none; }
+        html.uni :is(#mastery-total, .st-h, .st-val, #st-ver, .cl-chev, .pp-s-val, .progress-pill, #bxs-count) { color: #b4460f; text-shadow: none; }
+        html.uni body {
+            background:
+                radial-gradient(90% 40% at 15% 8%, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 70%),
+                radial-gradient(120% 55% at 50% 112%, #bfe3ff 0%, rgba(191, 227, 255, 0) 70%),
+                linear-gradient(180deg, #ffd3ec 0%, #f1d4fb 45%, #d9dcff 75%, #c9ebff 100%);
+        }
+        /* twinkelende sterretjes in pastel */
+        html.uni .sky-tw i { background: radial-gradient(circle, rgba(255, 214, 240, 0.95) 0 22%, rgba(255, 182, 230, 0.35) 38%, rgba(255, 182, 230, 0) 70%); }
+        html.uni .sky-tw i:nth-child(3) { background: radial-gradient(circle, rgba(196, 230, 255, 0.95) 0 22%, rgba(196, 230, 255, 0.3) 38%, rgba(196, 230, 255, 0) 70%); }
+        /* geselecteerde tafels: elke tafel een eigen regenboogkleur (eigen knopkleuren uit de winkel gaan voor) */
+        :where(html.uni) .table-btn { --h: 330; }
+        :where(html.uni) .table-btn:nth-child(6n+1) { --h: 340; }
+        :where(html.uni) .table-btn:nth-child(6n+2) { --h: 24; }
+        :where(html.uni) .table-btn:nth-child(6n+3) { --h: 46; }
+        :where(html.uni) .table-btn:nth-child(6n+4) { --h: 145; }
+        :where(html.uni) .table-btn:nth-child(6n+5) { --h: 205; }
+        :where(html.uni) .table-btn:nth-child(6n) { --h: 275; }
+        :where(html.uni) body:not([data-btn^="bt_"]) .table-btn.selected {
+            background: linear-gradient(180deg, hsl(var(--h) 92% 78%), hsl(var(--h) 80% 62%));
+            border-bottom-color: hsl(var(--h) 60% 40%);
+            color: #ffffff;
+            text-shadow: 0 2px 0 hsl(var(--h) 60% 38%);
+        }
+        :where(html.uni) body:not([data-btn^="bt_"]) { --sb-h: 325; }
+        /* XP-balken: regenboog */
+        html.uni .hp-fill, html.uni .pp-fill, html.uni .xp-bar-fill, html.uni .progress-fill {
+            background: linear-gradient(90deg, #ff8fc8, #ffb36b, #ffe36b, #7ee8a0, #7cc4ff, #c49bff);
+            box-shadow: 0 0 9px rgba(255, 170, 220, 0.75);
+        }
+        /* titel in regenboogletters */
+        html.uni .brand-title.tl-split .tl { background: linear-gradient(180deg, #fff 0%, var(--uc) 55%, var(--uc2) 100%); -webkit-background-clip: text; background-clip: text; }
+        html.uni .brand-title.tl-split .tl:nth-child(6n+1) { --uc: #ff7ab8; --uc2: #e4398e; }
+        html.uni .brand-title.tl-split .tl:nth-child(6n+2) { --uc: #ffa95e; --uc2: #f0731f; }
+        html.uni .brand-title.tl-split .tl:nth-child(6n+3) { --uc: #ffd84a; --uc2: #eaa80c; }
+        html.uni .brand-title.tl-split .tl:nth-child(6n+4) { --uc: #6fe39a; --uc2: #23a95a; }
+        html.uni .brand-title.tl-split .tl:nth-child(6n+5) { --uc: #72bdff; --uc2: #2f7fe0; }
+        html.uni .brand-title.tl-split .tl:nth-child(6n) { --uc: #c39bff; --uc2: #8b52ee; }
+        html.uni #screen-start .brand-title { filter: drop-shadow(0 3px 0 #6b1d5e) drop-shadow(0 0 10px rgba(255, 150, 220, 0.45)); }
+        /* somkaart: wit-roze met een regenboogrand (reeksen, pittig en eindbaas houden hun eigen look) */
+        :where(html.uni) .question-card {
+            border-color: transparent; border-bottom-color: transparent;
+            background: linear-gradient(180deg, #ffffff, #fde7f6) padding-box, linear-gradient(90deg, #ff8fc8, #ffb36b, #ffe36b, #7ee8a0, #7cc4ff, #c49bff) border-box;
+            box-shadow: 0 12px 26px rgba(20, 0, 30, 0.45), inset 0 0 0 3px rgba(255, 255, 255, 0.6), 0 0 22px rgba(255, 150, 220, 0.3);
+        }
+        :where(html.uni) .question-math { color: #7a1f8a; text-shadow: 0 3px 0 rgba(255, 255, 255, 0.8), 0 5px 12px rgba(190, 40, 140, 0.25); }
+        :where(html.uni) .num-display { border-color: #f9a8d4; border-bottom-color: #c0398e; color: #5b1453; }
+        html.uni .num-display.placeholder { color: #e3a6cf; }
+        html.uni .st-card { background: linear-gradient(90deg, #ff8fc8, #ffb36b, #ffe36b, #7ee8a0, #7cc4ff, #c49bff) top / 100% 5px no-repeat, rgba(255, 255, 255, 0.62); border-color: #f3c6ea; box-shadow: 0 4px 14px rgba(180, 80, 170, 0.14); }
+        html.uni .st-title::after { content: ' 🦄'; }
+        html.uni .st-title::before { content: '🌈 '; }
+        :where(html.uni) .table-btn:not(.selected) { color: #c27bb8; }
+        html.uni .question-card::after { content: '🦄'; position: absolute; right: -10px; top: -22px; z-index: 3; font-size: 34px; line-height: 1; transform: rotate(10deg); pointer-events: none; filter: drop-shadow(0 2px 3px rgba(120, 30, 100, 0.35)); }
+        html.uni .question-card::before { content: '🌈'; position: absolute; left: -8px; top: -18px; z-index: 3; font-size: 28px; line-height: 1; transform: rotate(-12deg); pointer-events: none; background: none; border: 0; border-radius: 0; opacity: 1; animation: none; width: auto; height: auto; inset: auto; left: -8px; top: -18px; }
+        html.uni .num-cursor { background: #e4398e; }
+        /* snoeptoetsen: roze, perzik, geel, groen, blauw, lila */
+        html.uni .num-key { --uh: 330; background: linear-gradient(180deg, hsl(var(--uh) 100% 93%), hsl(var(--uh) 88% 80%)); border-bottom-color: hsl(var(--uh) 62% 56%); color: hsl(var(--uh) 62% 30%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), 0 5px 10px rgba(30, 0, 40, 0.3); }
+        html.uni .num-key:hover:not(:disabled) { background: linear-gradient(180deg, #fff, hsl(var(--uh) 92% 86%)); border-color: hsl(var(--uh) 62% 56%); }
+        html.uni .num-key:is([data-digit="1"], [data-digit="7"]) { --uh: 335; }
+        html.uni .num-key:is([data-digit="2"], [data-digit="8"]) { --uh: 24; }
+        html.uni .num-key:is([data-digit="3"], [data-digit="9"]) { --uh: 48; }
+        html.uni .num-key[data-digit="4"], html.uni .num-key.num-key-back { --uh: 145; }
+        html.uni .num-key:is([data-digit="5"], [data-digit="0"]) { --uh: 208; }
+        html.uni .num-key[data-digit="6"] { --uh: 272; }
+        html.uni .num-key.num-key-back, html.uni .num-key.num-key-back:hover:not(:disabled) { background: linear-gradient(180deg, #c9f7d8, #7ee8a0); border-color: #2f9e5c; color: #14532d; }
+        html.uni .num-key.num-key-ok, html.uni .num-key.num-key-ok:hover:not(:disabled) { background: linear-gradient(180deg, #e7d6ff, #b98aff); border-color: #7c3aed; color: #fff; text-shadow: 0 2px 0 rgba(91, 33, 182, 0.6); }
+        /* nog niet gevonden kaarten in de verzameling: pruim in plaats van grijsblauw */
+        html.uni .bx-card.lock, html.uni .bx-card.lock.r-legend { --t1: #f6e3fb; --t2: #e7d3f7; border-color: #e0b8ef; background: linear-gradient(165deg, #fbeffd, #e9d6f8); }
+        html.uni .bx-card.lock :is(.bx-name, .bx-ico, .bx-q) { -webkit-text-fill-color: #a768a8; color: #a768a8; }
+        /* puntenwinkel: pastel, kaartjes wit-roze */
+        html.uni #screen-market { background: linear-gradient(180deg, #ffe0f1 0%, #f3dcfb 45%, #dfe3ff 80%, #cfeaff 100%); }
+        html.uni .mk-card:not(.r-legendary) { background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 240, 251, 0.7)); color: #5b1a5e; box-shadow: 0 6px 14px rgba(170, 80, 160, 0.18), inset 0 1px 0 #fff; }
+        html.uni .mk-card:not(.r-legendary) .mk-card-name { color: #5b1a5e; }
+        /* overwinningsscherm: licht op een paarse leegte */
+        html.uni .vx-stage { background: #3a1050; }
+        html.uni .vx-void {
+            background:
+                radial-gradient(70% 52% at var(--cx) var(--cy), rgba(var(--a-rgb), 0.12) 0%, rgba(var(--a-rgb), 0) 70%),
+                radial-gradient(125% 92% at var(--cx) var(--cy), #c46cc0 0%, #9a44a8 28%, #62237a 66%, #3a1050 100%);
+        }
+        /* puntenwinkel: roze-witte luifel */
+        html.uni .mk-awning, html.uni .mk-awning::after { background: repeating-linear-gradient(90deg, #ff8fc8 0 22px, #fff4fb 22px 44px); }
+        /* logo: roze-paars met een eenhoornhoorn (zelfde truc als de kerstmuts) */
+        .lgm-horn { display: var(--uni-horn, none); }
+        html.uni .brand-icon, html.uni .sp-mark { overflow: visible; }
+        html.uni #lgm-bg stop:nth-child(1) { stop-color: #ff9bd2; }
+        html.uni #lgm-bg stop:nth-child(2) { stop-color: #c04fc0; }
+        html.uni #lgm-bg stop:nth-child(3) { stop-color: #5b1a7a; }
+        html.uni #lgm-glow stop { stop-color: #ffe0f4; }
+        html.uni .st-sw.on { background: #e4398e; border-color: #ffb3dc; }
+
+        /* ---------- lagen: regenboog, wolkjes, zwevende glinsters ---------- */
+        .uni-rb { position: fixed; left: 50%; top: 4vh; width: 150vw; height: 75vw; max-width: 900px; max-height: 450px; transform: translateX(-50%); z-index: 6; pointer-events: none; opacity: 0.85;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            background: radial-gradient(100% 100% at 50% 100%, transparent 0 52%, #c49bff 52% 57%, #7cc4ff 57% 62%, #7ee8a0 62% 67%, #ffe36b 67% 72%, #ffb36b 72% 77%, #ff8fc8 77% 82%, transparent 82%);
+            -webkit-mask: linear-gradient(180deg, #000 30%, rgba(0, 0, 0, 0) 92%); mask: linear-gradient(180deg, #000 30%, rgba(0, 0, 0, 0) 92%);
+        }
+        .uni-cloud { position: fixed; left: -6%; right: -6%; bottom: 0; height: 64px; z-index: 6; pointer-events: none;
+            background:
+                radial-gradient(22% 70% at 8% 100%, #ffffff 0 68%, #f7dcef 86%, rgba(247, 220, 239, 0) 100%),
+                radial-gradient(20% 95% at 30% 100%, #fff7fc 0 68%, #f3d3ec 86%, rgba(243, 211, 236, 0) 100%),
+                radial-gradient(18% 62% at 50% 100%, #ffffff 0 68%, #f7dcef 86%, rgba(247, 220, 239, 0) 100%),
+                radial-gradient(22% 88% at 72% 100%, #fdf2ff 0 68%, #e9d5fb 86%, rgba(233, 213, 251, 0) 100%),
+                radial-gradient(20% 66% at 94% 100%, #ffffff 0 68%, #f7dcef 86%, rgba(247, 220, 239, 0) 100%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0) 60%, #fbe6f5 62%, #ffffff 100%);
+        }
+        .uni-float { position: fixed; inset: 0; z-index: 11; pointer-events: none; overflow: hidden; }
+        /* glinsters in groepjes: elk groepje is één laagje dat omhoog zweeft en wiegt (zes animaties in totaal) */
+        .uni-float i { position: absolute; bottom: 0; width: 64px; height: 40vh; will-change: transform; animation: uniRiseA 22s ease-in-out infinite; }
+        .uni-float i.b { animation-name: uniRiseB; }
+        .uni-float b { position: absolute; display: block; font-weight: 400; line-height: 1; font-style: normal; text-shadow: 0 0 6px rgba(255, 255, 255, 0.9); }
+        .uni-float b.em { text-shadow: none; filter: drop-shadow(0 2px 3px rgba(150, 60, 140, 0.3)); }
+        /* wolkjes aan de zijkant en een kleine regenboog rechtsonder (staan stil) */
+        .uni-cl { position: fixed; z-index: 6; pointer-events: none; width: 120px; height: 54px;
+            background: radial-gradient(30% 48% at 28% 62%, #fff 0 96%, transparent 100%), radial-gradient(34% 62% at 55% 46%, #fff 0 96%, transparent 100%), radial-gradient(26% 44% at 78% 64%, #fff 0 96%, transparent 100%), radial-gradient(50% 30% at 50% 82%, #fff 0 96%, transparent 100%);
+            filter: drop-shadow(0 4px 6px rgba(170, 90, 170, 0.22)); opacity: 0.95; }
+        .uni-cl.c1 { left: -38px; top: 30%; }
+        .uni-cl.c2 { right: -44px; top: 48%; transform: scale(1.25); }
+        .uni-cl.c3 { left: -30px; top: 72%; transform: scale(0.85); }
+        .uni-rb2 { position: fixed; right: -50px; bottom: 30px; width: 200px; height: 100px; z-index: 6; pointer-events: none; border-radius: 100px 100px 0 0;
+            background: radial-gradient(100% 200% at 50% 100%, transparent 0 46%, #c49bff 46% 54%, #7cc4ff 54% 62%, #7ee8a0 62% 70%, #ffe36b 70% 78%, #ffb36b 78% 86%, #ff8fc8 86% 94%, transparent 94%); opacity: 0.9; }
+        @keyframes uniRiseA {
+            0% { transform: translate3d(0, 42vh, 0); opacity: 0; }
+            10% { opacity: 1; }
+            35% { transform: translate3d(14px, 6vh, 0); }
+            65% { transform: translate3d(-10px, -34vh, 0); }
+            90% { opacity: 1; }
+            100% { transform: translate3d(6px, -72vh, 0); opacity: 0; }
+        }
+        @keyframes uniRiseB {
+            0% { transform: translate3d(0, 42vh, 0); opacity: 0; }
+            10% { opacity: 1; }
+            35% { transform: translate3d(-12px, 6vh, 0); }
+            65% { transform: translate3d(12px, -34vh, 0); }
+            90% { opacity: 1; }
+            100% { transform: translate3d(-4px, -72vh, 0); opacity: 0; }
+        }
+        /* tijdens het rekenen en in de bonusronde geen zwevende glinsters */
+        body:is([data-scr="quiz"], [data-scr="bonus"], [data-scr="victory"], [data-scr="bonusvictory"], [data-scr="champ"]) .uni-float { display: none; }
+        html.uni :is(.st-scroll, .mk-scroll, .ev-scroll, .bx-scroll, .ch-wrap) { padding-bottom: 56px; }
+        /* eenhoorntje dat over de startknop gluurt (zoals de zuurstok in het kerstthema) */
+        .uni-peek { display: none; }
+        html.uni .start-actions { position: relative; }
+        html.uni .uni-peek { display: block; position: absolute; right: 22px; top: -30px; z-index: 4; font-size: 34px; line-height: 1; pointer-events: none; transform: scaleX(-1) rotate(-8deg); filter: drop-shadow(0 2px 3px rgba(40, 0, 50, 0.45)); }
+        body.no-motion .uni-float { display: none; }
+
         /* ---------- oud en nieuw: tekst boven het startscherm bij het vuurwerk (alleen transform/opacity) ---------- */
         .ny-banner { position: fixed; left: 0; right: 0; top: 33%; z-index: 61; display: flex; justify-content: center; pointer-events: none; }
         .ny-in { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: calc(100% - 24px); padding: 14px 22px 15px; border-radius: 24px; background: rgba(12, 8, 38, 0.8); border: 2px solid rgba(253, 224, 71, 0.55); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 26px rgba(253, 224, 71, 0.25); text-align: center; font-weight: 900; line-height: 1.05; color: #fde68a; text-shadow: 0 3px 0 rgba(120, 53, 15, 0.9); animation: nyIn 4.6s ease-out both; }
@@ -4897,9 +5082,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "sp.peek": "Voorproefje",
         "sp.name": "🌈 Regenboog-eenhoorn 🦄",
         "sp.prog": "Jij bent nu level {a} van {b}",
-        "sp.done": "Je hebt level {n} al! Het thema is onderweg naar jou.",
+        "sp.done": "Je hebt het gehaald! Het regenboog-eenhoornthema is van jou.",
         "sp.shh": "Sst… niet verder vertellen! 🤫",
         "sp.go": "Ik ga ervoor!",
+        "sp.tileGot": "Regenboog-eenhoorn",
+        "sp.tileGotSub": "Ontgrendeld! Tik om het aan of uit te zetten",
+        "sp.on": "Zet het thema aan ✨",
+        "sp.off": "Zet het thema uit",
+        "un.title": "Ontgrendeld!",
+        "un.txt": "Level {n} in prestige 5! Het magische <b>regenboog-eenhoornthema</b> is nu van jou.",
+        "un.on": "Zet het aan ✨",
+        "un.later": "Later",
+        "un.where": "Aan- of uitzetten kan altijd in Instellingen of op je profiel.",
         "ev.yours": "Jouw avonditems",
         "ev.onCount": "{a}/{b} aan",
         "ev.bonusRow": "Avondbonus",
@@ -4999,6 +5193,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.pulserende_knoppen_sterren_randen_na": "Pulserende knoppen, sterren, randen, namen",
         "h.kerstsfeer": "🎄 Kerstsfeer",
         "h.kerstthema": "Kerstsfeer",
+        "h.eenhoorn": "🦄 Regenboog-eenhoorn",
+        "h.eenhoornthema": "Regenboog-eenhoorn",
         "h.taal": "🌐 Taal",
         "h.tafels": "🔢 Tafels",
         "h.tot_en_met_10": "Tot en met 10",
@@ -5367,9 +5563,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "sp.peek": "Sneak peek",
         "sp.name": "🌈 Rainbow Unicorn 🦄",
         "sp.prog": "You are now level {a} of {b}",
-        "sp.done": "You already reached level {n}! The theme is on its way to you.",
+        "sp.done": "You did it! The rainbow unicorn theme is yours.",
         "sp.shh": "Shh… don't tell anyone! 🤫",
         "sp.go": "I'm going for it!",
+        "sp.tileGot": "Rainbow Unicorn",
+        "sp.tileGotSub": "Unlocked! Tap to turn it on or off",
+        "sp.on": "Turn the theme on ✨",
+        "sp.off": "Turn the theme off",
+        "un.title": "Unlocked!",
+        "un.txt": "Level {n} in prestige 5! The magical <b>rainbow unicorn theme</b> is now yours.",
+        "un.on": "Turn it on ✨",
+        "un.later": "Later",
+        "un.where": "You can always turn it on or off in Settings or on your profile.",
         "ev.yours": "Your night items",
         "ev.onCount": "{a}/{b} on",
         "ev.bonusRow": "Night bonus",
@@ -5469,6 +5674,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.pulserende_knoppen_sterren_randen_na": "Pulsing buttons, stars, frames, names",
         "h.kerstsfeer": "🎄 Christmas",
         "h.kerstthema": "Christmas",
+        "h.eenhoorn": "🦄 Rainbow Unicorn",
+        "h.eenhoornthema": "Rainbow Unicorn",
         "h.taal": "🌐 Language",
         "h.tafels": "🔢 Tables",
         "h.tot_en_met_10": "Up to 10",
@@ -6159,9 +6366,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "sp.peek": "Vorschau",
         "sp.name": "🌈 Regenbogen-Einhorn 🦄",
         "sp.prog": "Du bist jetzt Level {a} von {b}",
-        "sp.done": "Du hast Level {n} schon! Das Thema ist unterwegs zu dir.",
+        "sp.done": "Geschafft! Das Regenbogen-Einhorn-Thema gehört dir.",
         "sp.shh": "Psst … nicht weitersagen! 🤫",
         "sp.go": "Ich schaffe das!",
+        "sp.tileGot": "Regenbogen-Einhorn",
+        "sp.tileGotSub": "Freigeschaltet! Tippe zum Ein- oder Ausschalten",
+        "sp.on": "Thema einschalten ✨",
+        "sp.off": "Thema ausschalten",
+        "un.title": "Freigeschaltet!",
+        "un.txt": "Level {n} in Prestige 5! Das magische <b>Regenbogen-Einhorn-Thema</b> gehört jetzt dir.",
+        "un.on": "Einschalten ✨",
+        "un.later": "Später",
+        "un.where": "Ein- oder ausschalten kannst du jederzeit in den Einstellungen oder auf deinem Profil.",
         "ev.yours": "Deine Nacht-Items",
         "ev.onCount": "{a}/{b} an",
         "ev.bonusRow": "Nachtbonus",
@@ -6261,6 +6477,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.pulserende_knoppen_sterren_randen_na": "Pulsierende Knöpfe, Sterne, Rahmen, Namen",
         "h.kerstsfeer": "🎄 Weihnachten",
         "h.kerstthema": "Weihnachten",
+        "h.eenhoorn": "🦄 Regenbogen-Einhorn",
+        "h.eenhoornthema": "Regenbogen-Einhorn",
         "h.taal": "🌐 Sprache",
         "h.tafels": "🔢 Reihen",
         "h.tot_en_met_10": "Bis 10",
@@ -6844,6 +7062,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
   <g stroke="#0f0c3a" stroke-opacity="0.38" transform="translate(0 12)"><path d="M152 152 L360 360 M360 152 L152 360"/></g>
   <path d="M152 152 L360 360 M360 152 L152 360" stroke="url(#lgm-x)"/>
 </g>
+<!-- eenhoornhoorn: alleen zichtbaar in het regenboogthema (html.uni .lgm-horn) -->
+<g class="lgm-horn" transform="translate(318 46) rotate(30)">
+  <path d="M-44 10 L44 10 L2 -150 Z" fill="#ffd56b" stroke="#c98a12" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M-33 -18 L32 -36 M-22 -62 L21 -76 M-11 -104 L12 -114" stroke="#ff8fc8" stroke-width="13" stroke-linecap="round"/>
+  <path d="M-22 0 L-2 -130" stroke="#fff6d6" stroke-width="8" stroke-linecap="round" stroke-opacity="0.8"/>
+</g>
 <!-- kerstmuts: alleen zichtbaar in het kerstthema (html.xmas .lgm-hat) -->
 <g class="lgm-hat" transform="translate(-6 158) rotate(-22)">
   <path d="M14 6 C 34 -110 118 -186 262 -170 C 214 -136 200 -78 226 6 Z" fill="#d7263d"/>
@@ -7177,6 +7401,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             <button type="button" id="st-xmas" class="st-sw" role="switch" aria-checked="false" data-st="xmas" aria-label="Kerstsfeer"><i></i></button>
                         </div>
                     </div>
+                    <div id="st-uni-card" class="st-card uni-card hidden">
+                        <div class="st-row">
+                            <span class="st-label">🦄 Regenboog-eenhoorn</span>
+                            <button type="button" id="st-uni" class="st-sw" role="switch" aria-checked="false" data-st="uni" aria-label="Regenboog-eenhoorn"><i></i></button>
+                        </div>
+                    </div>
                     <div class="st-card">
                         <h3 class="st-h">🌐 Taal</h3>
                         <div id="st-lang" class="st-chips">
@@ -7441,6 +7671,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
                 <div class="start-actions">
                     <svg class="xm-cane xc-start" viewBox="0 0 44 104" aria-hidden="true"><use href="#xm-cane-s"/></svg>
+                    <span class="uni-peek" aria-hidden="true">🦄</span>
                     <button type="button" id="btn-smart" class="btn-smart" aria-label="Slimme ronde: oefen je zwakke plekken">
                         <span class="sm-icon" aria-hidden="true">🎯</span>
                         <span class="sm-main">Slimme ronde</span>
@@ -8210,6 +8441,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.conv = null;
                 this.noiseBuf = null;
                 this._lv = 1;
+                this.uni = false;    // eenhoornthema: glinsterloopjes in de muziek (MusicEngine.uniSparkle)
                 this.xmas = false;   // kerstthema: de muziek speelt er sleebellen en klokjes bij (MusicEngine.xmasBells)
                 this.lastSfxPerf = 0;
                 this._duck = { until: 0, depth: 1 };
@@ -8499,6 +8731,28 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 [[0, A, 1], [1, C, 0.85], [2, F, 0.9], [3.5, G, 0.75], [4, A, 1]]
                     .forEach((n, i) => this.glock(n[1], at(n[0]), 0.17 * n[2], i === 4 ? 2.4 : 1.2, ((i % 3) - 1) * 0.15));
                 for (let b = 0; b <= 4; b++) this.sleighHit(at(b), b % 2 === 0, b === 4 ? 0.32 : (b % 2 ? 0.14 : 0.22), b % 2 ? 0.3 : -0.3);
+            }
+
+            // Eenhoornthema aan: een snel glinsterloopje omhoog op het klokkenspel, op de akkoordtonen van wat er nu speelt
+            // (anders C-groot), met twee fonkeltjes erachteraan.
+            playUniOn() {
+                if (!this.ready()) return;
+                const e = this.engine;
+                let root = 72, pcs = [0, 4, 7];
+                if (e && e.playing && e.track && e.track.prog) {
+                    const ch = e.track.prog[Math.floor(e.step / 16) % 8];
+                    if (ch) { root = ch.r; pcs = ch.t.concat(ch.r).map((m) => (((m - ch.r) % 12) + 12) % 12); }
+                }
+                pcs = Array.from(new Set(pcs)).sort((a, b) => a - b);
+                while (root < 67) root += 12;
+                while (root > 78) root -= 12;
+                const notes = [];
+                for (let o = 0; notes.length < 7; o++) pcs.forEach((p) => { if (notes.length < 7) notes.push(root + o * 12 + p); });
+                const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+                const t0 = this.ctx.currentTime + 0.03;
+                notes.forEach((m, i) => this.glock(hz(m), t0 + i * 0.06, 0.08 * (0.8 + 0.2 * i / 6), i === 6 ? 2.2 : 0.9, ((i % 3) - 1) * 0.25));
+                this.glock(hz(notes[6] + 12), t0 + 0.62, 0.05, 0.7, -0.35);
+                this.glock(hz(notes[4] + 12), t0 + 0.78, 0.045, 0.7, 0.35);
             }
 
             // Klokkenspel: grondtoon die lang naklinkt, de boventonen van een metalen staafje (2,76× en 5,4×) en een hamertikje
@@ -12531,6 +12785,36 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
                 // kerstthema: sleebellen en klokjes op de maat van dit nummer
                 if (this.audio.xmas) this.xmasBells(step, t);
+                // eenhoornthema: glinsterloopjes op het klokkenspel
+                else if (this.audio.uni) this.uniSparkle(step, t);
+            }
+
+            // --- eenhoornthema ---
+            // Aan het eind van elke vier maten (maat 4 en 8, tweede helft) een snel loopje omhoog over de akkoordtonen van dat
+            // moment, met bovenaan een fonkelend toontje. Vanaf niveau 1 op tel 1 van maat 1 en 5 de hoogste akkoordtoon heel zacht.
+            // Alles op tonen uit het akkoord, dus altijd in de toonsoort. Trage nummers (bpm < 70): het loopje op de achtsten.
+            uniSparkle(step, t) {
+                const T = this.track, lvl = this.intensity;
+                const bar = Math.floor(step / 16) % 8, s = step % 16, ch = T.prog[bar];
+                if (!ch) return;
+                const slow = this.bpm < 70;
+                const pcs = Array.from(new Set(ch.t.concat(ch.r).map((m) => (((m - ch.r) % 12) + 12) % 12))).sort((a, b) => a - b);
+                let r = ch.r;
+                while (r < 74) r += 12;
+                while (r > 85) r -= 12;
+                const run = [];
+                for (let o = 0; run.length < 6; o++) pcs.forEach((p) => { if (run.length < 6) run.push(r + o * 12 + p); });
+                if (bar % 4 === 3) {
+                    const k = slow ? ((s >= 8 && s % 2 === 0 && s <= 14) ? (s - 8) / 2 : -1) : (s >= 8 && s <= 13 ? s - 8 : -1);
+                    if (k >= 0 && k < run.length) this.chime(t, run[slow ? Math.min(5, k + 2) : k], 0.62 + 0.08 * k, k === (slow ? 3 : 5) ? 1.8 : 0.9, 0.18);
+                    if (s === 15 && !slow) this.chime(t, run[5] + 12 > 100 ? run[5] : run[5] + 12, 0.32, 0.6, 0.3);
+                } else if (s === 0 && bar % 4 === 0 && lvl >= 1) {
+                    const top = ch.t.slice().sort((a, b) => b - a)[0];
+                    let sh = 0;
+                    while (top + sh < 81) sh += 12;
+                    while (top + sh > 92) sh -= 12;
+                    this.chime(t, top + sh, 0.6, 1.6, 0.25);
+                }
             }
 
             // --- kerstthema ---
@@ -13905,6 +14189,103 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             document.addEventListener('visibilitychange', () => { if (!document.hidden && xm.on) setTimeout(xmSyncLights, 400); });
 
+            // ================================================================
+            // REGENBOOG-EENHOORNTHEMA (de geheime superprijs): ontgrendeld met level SP_GOAL in prestige 5 (zie spOk). Per profiel:
+            // pk('uni') = { got, on }. Aan op elk scherm van dat kind, niet op 'Wie speelt er?' (en de instellingen vanaf daar),
+            // want dat scherm is van iedereen. Gaat voor op de kerstsfeer (die keuze blijft bewaard en komt terug als dit uit gaat).
+            // Kleuren in CSS onder html.uni; lagen in #uni-deco: regenboog en wolkjes staan stil, zes groepjes glinsters zweven omhoog.
+            // In de muziek speelt het klokkenspel van het kerstthema glinsterloopjes (MusicEngine.uniSparkle).
+            // ================================================================
+            const uni = { on: false, deco: null, tc: null };
+            const uniLoad = () => (state.profileId ? readJSON(pk('uni'), {}) || {} : {});
+            const uniGot = () => !!uniLoad().got;
+            function uniSave(o) { try { safeStorage.set(pk('uni'), JSON.stringify(o)); } catch (e) {} }
+            function uniWanted() {
+                const u = uniLoad();
+                if (!u.got || !u.on) return false;
+                return !(currentScreen === 'profiles' || (currentScreen === 'settings' && state.settingsFrom === 'profiles'));
+            }
+            function uniBuild() {
+                const deco = document.createElement('div');
+                deco.id = 'uni-deco';
+                deco.setAttribute('aria-hidden', 'true');
+                let seed = 5;
+                const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+                const cols = ['#ff7ab8', '#ffa95e', '#f5c400', '#3fcf7a', '#4aa8ff', '#a77bff'];
+                // per groepje één echte eenhoorn, regenboog, hartje of wolkje (kleuremoji) en twee glinsters
+                const big = ['🦄', '🌈', '🦄', '💖', '🌈', '☁️', '🦄'];
+                const glyphs = ['\u2726', '\u2665', '\u2727'];
+                let h = '';
+                for (let g = 0; g < 7; g++) {
+                    const dur = 18 + rnd() * 10;
+                    h += `<i class="${g % 2 ? 'b' : ''}" style="left:${((g + 0.15 + rnd() * 0.7) * 100 / 7 - 5).toFixed(1)}%;animation-duration:${dur.toFixed(1)}s;animation-delay:${(-rnd() * dur).toFixed(1)}s">`;
+                    h += `<b class="em" style="left:${(rnd() * 20).toFixed(0)}px;top:${(rnd() * 20).toFixed(0)}%;font-size:${(24 + rnd() * 10).toFixed(0)}px">${big[g]}</b>`;
+                    for (let k = 1; k < 3; k++) {
+                        const gl = glyphs[Math.floor(rnd() * glyphs.length)];
+                        h += `<b style="left:${(rnd() * 46).toFixed(0)}px;top:${((k + rnd() * 0.7) * 100 / 3).toFixed(0)}%;font-size:${(12 + rnd() * 8).toFixed(0)}px;color:${cols[Math.floor(rnd() * cols.length)]};opacity:${(0.6 + rnd() * 0.35).toFixed(2)}">${gl}\uFE0E</b>`;
+                    }
+                    h += '</i>';
+                }
+                deco.innerHTML = `<div class="uni-rb"></div><i class="uni-cl c1"></i><i class="uni-cl c2"></i><i class="uni-cl c3"></i><div class="uni-float">${h}</div><div class="uni-rb2"></div><div class="uni-cloud"></div>`;
+                document.body.appendChild(deco);
+                return deco;
+            }
+            function uniApply(on) {
+                uni.on = on;
+                document.documentElement.classList.toggle('uni', on);
+                audio.uni = on;
+                if (on) {
+                    if (!uni.deco) uni.deco = uniBuild();
+                    // galm voor de klokjes alvast in een rustig moment klaarzetten
+                    const e = audio.engine;
+                    if (e && !e.xmV) (window.requestIdleCallback || setTimeout)(() => { if (audio.engine) audio.engine.xmVerbInit(); });
+                } else if (uni.deco) { uni.deco.remove(); uni.deco = null; }
+            }
+            // Welk thema hoort bij dit scherm en dit kind? Alleen wat verandert wordt opnieuw opgebouwd.
+            function themeSync() {
+                const u = uniWanted();
+                if (u !== uni.on) uniApply(u);
+                const x = xmWanted() && !u;
+                if (x !== xm.on) xmApply(x, false);
+                const meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) { if (uni.tc === null) uni.tc = xm.tc !== null ? xm.tc : meta.getAttribute('content'); meta.setAttribute('content', u ? '#f6d3ec' : (x ? '#06301c' : uni.tc)); }
+            }
+            function uniSet(on) {
+                const u = uniLoad();
+                if (!u.got) return;
+                u.on = on;
+                uniSave(u);
+                themeSync();
+                if (on) {
+                    audio.playUniOn();
+                    buzz([15, 30, 15, 30, 40]);
+                    const cx = fx.width / 2, cy = fx.height * 0.35;
+                    fx.spawnSparkles(cx, cy, 34, ['#ffb3dc', '#ffd59e', '#fff1a1', '#b5f5c9', '#b3dcff', '#dcc4ff', '#ffffff'], 1.3);
+                    fx.spawnConfetti(cx, cy, 50);
+                }
+            }
+            // Net level SP_GOAL gehaald in prestige 5? Dan één keer het feestvenster (daarna staat de keuze in Instellingen en op het profiel).
+            function uniMaybeUnlock() {
+                if (!state.profileId || uniGot() || !spOk() || state.level < SP_GOAL) return false;
+                uniSave({ got: true, on: false });
+                spModalEl.setAttribute('aria-label', _t('un.title'));
+                spModalEl.innerHTML = `<div class="sp-sheet un-sheet">
+                    <h2 class="sp-h">${_t('un.title')}</h2>
+                    <div class="un-hero" aria-hidden="true"><i class="un-rb"></i><span>🦄</span></div>
+                    <p class="sp-goal">${_t('un.txt', { n: SP_GOAL })}</p>
+                    <button type="button" class="sz-go" data-sp="uni-on">${_t('un.on')}</button>
+                    <button type="button" class="un-later" data-sp="close">${_t('un.later')}</button>
+                    <p class="un-where">${_t('un.where')}</p>
+                </div>`;
+                spModalEl.classList.remove('hidden');
+                audio.playEveBuy(3);
+                const cx = fx.width / 2, cy = fx.height * 0.3;
+                fx.spawnShockwave(cx, cy, '#f9a8d4', 200);
+                fx.spawnConfetti(cx, cy, 70);
+                setTimeout(() => { if (!spModalEl.classList.contains('hidden')) { fx.spawnFirework(fx.width * 0.25, fx.height * 0.2); fx.spawnFirework(fx.width * 0.75, fx.height * 0.24); } }, 400);
+                return true;
+            }
+
             // Sneeuwpop (verrassing in het kerstthema): op 'Wie speelt er?' vijf keer snel op de sneeuwhoop onderaan tikken (niet op een knop).
             // Hoogstens drie; ze blijven staan tot de app sluit (sessionStorage, net als de sneeuwlaagjes). Daarna laten vijf tikken ze springen.
             const XM_MAN_SVG = '<svg viewBox="0 0 60 92" aria-hidden="true">'
@@ -14313,15 +14694,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (prevScreen === 'bonusvictory' && name !== 'bonusvictory') { bvClear(); fx.clear(); }
                 document.body.classList.toggle('bonus-live', name === 'bonus');
                 document.body.dataset.scr = name;   // kerstthema: geen sneeuw vóór de sommen tijdens een ronde
+                themeSync();   // eenhoornthema alleen op de schermen van het kind, kerstsfeer anders
                 if (xm.on) setTimeout(xmSyncLights, 1200);
                 // in de instellingen de sleebellen alvast (in rustige momenten) berekenen, dan hoeft dat niet bij de tik op de schakelaar
                 if (name === 'settings' && audio.ctx) audio.xmPrep();
                 document.body.classList.toggle('ev-night', name === 'evening');
                 sbSync(name);
-                if (name === 'start') { renderMastery(); bnRenderBanner(); setTimeout(() => { if (wnMaybeShow()) return; bnMaybeAnnounce(); evMaybeAnnounce(); shMaybeAnnounce(); nyOnStart(); }, 700); } else nyClear();
+                if (name === 'start') { renderMastery(); bnRenderBanner(); setTimeout(() => { if (uniMaybeUnlock()) return; if (wnMaybeShow()) return; bnMaybeAnnounce(); evMaybeAnnounce(); shMaybeAnnounce(); nyOnStart(); }, 700); } else nyClear();
                 if (prevScreen === 'evening' && name !== 'evening') evLeave();
                 if (name === 'profiles') { renderProfiles(); xmBuddyIdle(); }
-                if (name === 'profile') renderProfilePage();
+                if (name === 'profile') { renderProfilePage(); setTimeout(() => { if (currentScreen === 'profile') uniMaybeUnlock(); }, 500); }
                 // Menumuziek loopt door over profielen, instellingen, tafelkeuze en statistieken; de puntenwinkel heeft een eigen nummer
                 audio.setScreenMusic(musicKeyFor(name));
                 if (name === 'settings') { syncSettingsUI(); bkOnShow(); }
@@ -17158,7 +17540,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             function deleteProfile(id) {
-                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ', 'rec', 'eve', 'bonus', 'range', 'paid', 'starcap', 'starkeep', 'known2', 'prest', 'prhm', 'pundo', 'shopann', 'bnrun', 'seenv', 'secret'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
+                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ', 'rec', 'eve', 'bonus', 'range', 'paid', 'starcap', 'starkeep', 'known2', 'prest', 'prhm', 'pundo', 'shopann', 'bnrun', 'seenv', 'secret', 'uni'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
                 // En alles wat later nog bij dit profiel is gekomen (zelfde voorvoegsel)
                 try {
                     const pre = `tafels_${id}_`, ks = [];
@@ -20302,9 +20684,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const ok = spOk();
                 spTileEl.classList.toggle('hidden', !ok);
                 if (!ok) return;
-                const seen = spSeen();
+                const seen = spSeen(), got = uniGot();
                 spTileEl.classList.toggle('fresh', !seen);
-                spTileEl.innerHTML = `<span class="sp-t-ico" aria-hidden="true">${seen ? '🦄' : '💌'}</span><span class="sp-t-txt"><b>${_t(seen ? 'sp.tileSeen' : 'sp.tile')}</b><small>${_t(seen ? 'sp.tileSeenSub' : 'sp.tileSub')}</small></span><span class="sp-t-go" aria-hidden="true">›</span>`;
+                const [ttl, sub] = got ? ['sp.tileGot', 'sp.tileGotSub'] : (seen ? ['sp.tileSeen', 'sp.tileSeenSub'] : ['sp.tile', 'sp.tileSub']);
+                spTileEl.innerHTML = `<span class="sp-t-ico" aria-hidden="true">${seen || got ? '🦄' : '💌'}</span><span class="sp-t-txt"><b>${_t(ttl)}</b><small>${_t(sub)}</small></span><span class="sp-t-go" aria-hidden="true">›</span>`;
             }
             function spMockHTML() {
                 const tw = [['✨', 8, 40, 1.1, 0], ['💖', 172, 44, 0.9, -0.7], ['⭐', 20, 110, 0.9, -1.4], ['✨', 160, 104, 1, -0.4], ['🌸', 150, 72, 0.85, -1.8], ['💫', 30, 78, 0.85, -1.1], ['✨', 92, 150, 0.7, -0.9], ['💖', 170, 330, 0.8, -1.6], ['⭐', 10, 320, 0.8, -0.3]]
@@ -20330,7 +20713,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             function spReveal() {
                 const lvl = state.level;
-                const done = lvl >= SP_GOAL;
+                const got = uniGot();
+                const done = got || lvl >= SP_GOAL;
                 spModalEl.innerHTML = `<div class="sp-sheet">
                     <button type="button" class="sp-x" data-sp="close" aria-label="${_t('close')}">✕</button>
                     <h2 class="sp-h">${_t('sp.title')}</h2>
@@ -20339,9 +20723,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     <span class="sp-name">${_t('sp.name')}</span>
                     ${spMockHTML()}
                     <p class="sp-prog">${done ? _t('sp.done', { n: SP_GOAL }) : _t('sp.prog', { a: lvl, b: SP_GOAL })}</p>
-                    <div class="sp-bar"><i style="width:${Math.min(100, Math.max(3, (lvl / SP_GOAL) * 100))}%"></i></div>
+                    <div class="sp-bar"><i style="width:${done ? 100 : Math.min(100, Math.max(3, (lvl / SP_GOAL) * 100))}%"></i></div>
                     <p class="sp-shh">${_t('sp.shh')}</p>
-                    <button type="button" class="sp-go" data-sp="close">${_t('sp.go')}</button>
+                    ${got ? `<button type="button" class="sz-go" data-sp="uni-toggle">${_t(uni.on ? 'sp.off' : 'sp.on')}</button>` : `<button type="button" class="sz-go" data-sp="close">${_t('sp.go')}</button>`}
                 </div>`;
                 try { safeStorage.set(pk('secret'), '1'); } catch (e) {}
                 spRenderProfile();
@@ -20359,6 +20743,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             spModalEl.addEventListener('click', (e) => {
                 const b = e.target.closest('[data-sp]');
                 if (b && b.dataset.sp === 'open') { spReveal(); return; }
+                if (b && (b.dataset.sp === 'uni-on' || b.dataset.sp === 'uni-toggle')) { const on = b.dataset.sp === 'uni-on' || !uni.on; spClose(); uniSet(on); if (!on) audio.playTap(); spRenderProfile(); return; }
                 if (b && b.dataset.sp === 'close') { audio.playTap(); spClose(); return; }
                 if (e.target === spModalEl && spModalEl.querySelector('.sp-sheet')) spClose();
             });
@@ -20901,7 +21286,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '93.1';
+            const APP_VERSION = '94.2';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
@@ -21062,6 +21447,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 setSw('st-vfx-motion', vfx.motion);
                 setSw('st-calm', !vfx.particles && !vfx.shake && !vfx.motion);
                 setSw('st-xmas', xm.on);
+                document.getElementById('st-uni-card').classList.toggle('hidden', state.settingsFrom === 'profiles' || !uniGot());
+                setSw('st-uni', uni.on);
                 syncRangeCard();
             }
             stRoot.addEventListener('click', (e) => {
@@ -21082,12 +21469,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 } else if (a === 'particles' || a === 'shake' || a === 'motion') {
                     vfx[a] = !vfx[a];
                     applyVfx(); saveVfx();
+                } else if (a === 'uni') {
+                    uniSet(!uni.on);
+                    syncSoundUI();
+                    return;
                 } else if (a === 'xmas') {
                     // eigen keuze, geldt voor dit seizoen
                     vfx.xmas = !xm.on;
                     vfx.xmasY = xmSeasonYear(new Date());
                     saveVfx();
-                    xmApply(vfx.xmas, true);
+                    // kerstsfeer aan terwijl het eenhoornthema aan staat: dan gaat het eenhoornthema uit (anders zie je de kerst niet)
+                    if (vfx.xmas && uni.on) { const u = uniLoad(); u.on = false; uniSave(u); }
+                    themeSync();
                     if (vfx.xmas) {
                         audio.playJingle();
                         const r = b.getBoundingClientRect();
@@ -21494,7 +21887,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             document.addEventListener('pointerdown', () => { if (!document.hidden) audio.unlock(); }, true);
 
             applyVfx();
-            xmApply(xmWanted(), false);
+            themeSync();
             // Taalkeuze: opslaan en de app opnieuw laden in de nieuwe taal (zonder splash, terug naar de instellingen)
             // Taalkeuze staat in Instellingen en, zolang er nog geen profiel is, ook op het eerste scherm (voorgeselecteerd op de taal van de telefoon)
             ['st-lang', 'pf-lang'].forEach((id) => {

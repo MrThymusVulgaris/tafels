@@ -2,6 +2,13 @@
 
 Änderungen an Einmaleins üben (Tafels Oefenen), neueste zuerst, mit einer Liste der technischen Änderungen pro Version. Die Version (`v1.N`) steht in der App, unten auf dem Profilbildschirm und in den Einstellungen. Dies ist die deutsche Übersetzung von `CHANGELOG.md`.
 
+## 2026-12-20
+
+- **v94**
+  - Interne Verbesserungen hinter den Kulissen.
+  - Weiterer interner Feinschliff.
+  - Kurzen farbigen Rand beim Start behoben: ein Button-Stil hatte denselben Klassennamen wie eine Zustandsklasse des Startbildschirms, und drei Keyframe-Animationen hießen genauso wie die Animationen des Startbildschirms. Beide haben jetzt eigene Namen.
+
 ## 2026-12-18
 
 - **v93**
