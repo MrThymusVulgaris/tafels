@@ -7,6 +7,7 @@
 - **v94**
   - Interne Verbesserungen hinter den Kulissen.
   - Weiterer interner Feinschliff.
+  - Kurzen farbigen Rand beim Start behoben: ein Button-Stil hatte denselben Klassennamen wie eine Zustandsklasse des Startbildschirms, und drei Keyframe-Animationen hießen genauso wie die Animationen des Startbildschirms. Beide haben jetzt eigene Namen.
 
 ## 2026-12-18
 

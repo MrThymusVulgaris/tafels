@@ -7,6 +7,7 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 - **v94**
   - Internal improvements behind the scenes.
   - More internal polishing.
+  - Fixed a brief coloured border at startup: a button style shared a class name with a state class of the splash screen, and three keyframe animations had the same name as the splash animations. Both now have their own names.
 
 ## 2026-12-18
 

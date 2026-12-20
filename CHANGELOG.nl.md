@@ -7,6 +7,7 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 - **v94**
   - Interne verbeteringen achter de schermen.
   - Meer interne afwerking.
+  - Korte gekleurde rand bij het opstarten opgelost: een knopstijl had dezelfde klassenaam als een toestandsklasse van het opstartscherm, en drie keyframe-animaties hadden dezelfde naam als de animaties van het opstartscherm. Beide hebben nu een eigen naam.
 
 ## 2026-12-18
 

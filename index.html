@@ -2832,9 +2832,9 @@
         .pp-secret .sp-t-txt small { font-size: 0.8rem; font-weight: 700; color: #7e22ce; }
         .pp-secret .sp-t-go { font-size: 1.6rem; font-weight: 900; color: #db2777; }
         .pp-secret::after { content: ''; position: absolute; inset: -40% auto -40% -30%; width: 34%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent); transform: translateX(-120%) rotate(18deg); pointer-events: none; }
-        .pp-secret.fresh::after { animation: spShine 2.6s ease-in-out 0.4s infinite; }
+        .pp-secret.fresh::after { animation: szShine 2.6s ease-in-out 0.4s infinite; }
         .pp-secret.fresh .sp-t-ico { animation: spWiggle 2.6s ease-in-out infinite; }
-        @keyframes spShine { 0% { transform: translateX(-120%) rotate(18deg); } 45%, 100% { transform: translateX(420%) rotate(18deg); } }
+        @keyframes szShine { 0% { transform: translateX(-120%) rotate(18deg); } 45%, 100% { transform: translateX(420%) rotate(18deg); } }
         @keyframes spWiggle { 0%, 70%, 100% { transform: rotate(0) scale(1); } 76% { transform: rotate(-10deg) scale(1.1); } 84% { transform: rotate(9deg) scale(1.1); } 92% { transform: rotate(-4deg) scale(1.04); } }
 
         .sp-modal { position: fixed; inset: 0; z-index: 52; display: flex; align-items: center; justify-content: center; padding: 12px; background: radial-gradient(circle at 50% 35%, rgba(126, 34, 206, 0.78), rgba(30, 8, 50, 0.92) 70%); }
@@ -2848,8 +2848,8 @@
         @keyframes spSpin { to { transform: rotate(360deg); } }
         @keyframes spBlink { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
 
-        .sp-sheet { position: relative; width: min(380px, 100%); max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 18px 16px 16px; border-radius: 30px; text-align: center; color: #5b1650; border: 4px solid transparent; background: linear-gradient(170deg, #fff5fb, #fdf2ff 40%, #eef6ff) padding-box, linear-gradient(120deg, #f9a8d4, #fdba74, #fde68a, #86efac, #93c5fd, #c4b5fd, #f9a8d4) border-box; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 50px rgba(249, 168, 212, 0.55); animation: spPop 0.55s cubic-bezier(.2, 1.5, .4, 1) both; }
-        @keyframes spPop { 0% { transform: scale(0.4) rotate(-6deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+        .sp-sheet { position: relative; width: min(380px, 100%); max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 18px 16px 16px; border-radius: 30px; text-align: center; color: #5b1650; border: 4px solid transparent; background: linear-gradient(170deg, #fff5fb, #fdf2ff 40%, #eef6ff) padding-box, linear-gradient(120deg, #f9a8d4, #fdba74, #fde68a, #86efac, #93c5fd, #c4b5fd, #f9a8d4) border-box; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 50px rgba(249, 168, 212, 0.55); animation: szPop 0.55s cubic-bezier(.2, 1.5, .4, 1) both; }
+        @keyframes szPop { 0% { transform: scale(0.4) rotate(-6deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
         .sp-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: 0; font: inherit; font-weight: 900; color: #be185d; background: #fce7f3; cursor: pointer; }
         .sp-h { margin: 4px 30px 6px; font-size: 1.55rem; font-weight: 900; line-height: 1.15; background: linear-gradient(90deg, #ec4899, #f97316, #eab308, #22c55e, #3b82f6, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #fff) drop-shadow(0 3px 6px rgba(190, 24, 93, 0.25)); }
         .sp-p { margin: 0 4px 10px; font-size: 0.95rem; font-weight: 700; line-height: 1.4; color: #6b2160; }
@@ -2860,7 +2860,7 @@
         .sp-bar { height: 12px; margin: 4px 10px 12px; border-radius: 999px; background: #f3e8ff; box-shadow: 0 0 0 2px #fff inset; overflow: hidden; }
         .sp-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #f9a8d4, #fdba74, #fde68a, #86efac, #93c5fd, #c4b5fd); }
         .sp-shh { margin: 0 0 12px; font-size: 0.9rem; font-weight: 800; color: #9d174d; }
-        .sp-go { width: 100%; padding: 13px; border-radius: 18px; border: 0; border-bottom: 4px solid #be185d; font: inherit; font-size: 1.05rem; font-weight: 900; color: #fff; background: linear-gradient(90deg, #f472b6, #c084fc); cursor: pointer; box-shadow: 0 6px 16px rgba(236, 72, 153, 0.4); }
+        .sz-go { width: 100%; padding: 13px; border-radius: 18px; border: 0; border-bottom: 4px solid #be185d; font: inherit; font-size: 1.05rem; font-weight: 900; color: #fff; background: linear-gradient(90deg, #f472b6, #c084fc); cursor: pointer; box-shadow: 0 6px 16px rgba(236, 72, 153, 0.4); }
         /* feestvenster als het eenhoornthema net ontgrendeld is */
         .un-hero { position: relative; height: 150px; margin: 2px 0 10px; display: grid; place-items: end center; overflow: hidden; }
         .un-hero .un-rb { position: absolute; left: 50%; bottom: -96px; width: 260px; height: 260px; margin-left: -130px; border-radius: 50%; background: radial-gradient(circle, transparent 0 52%, #c49bff 52% 58%, #7cc4ff 58% 64%, #7ee8a0 64% 70%, #ffe36b 70% 76%, #ffb36b 76% 82%, #ff8fc8 82% 88%, transparent 88%); }
@@ -2870,7 +2870,7 @@
         .un-where { margin: 10px 0 0; font-size: 0.85rem; font-weight: 700; color: #7e22ce; }
         body.no-motion .un-hero span { animation: none; }
         @media (prefers-reduced-motion: reduce) { .un-hero span { animation: none; } }
-        .sp-go:active { transform: translateY(2px); border-bottom-width: 2px; }
+        .sz-go:active { transform: translateY(2px); border-bottom-width: 2px; }
 
         /* het voorproefje: een telefoontje met het eenhoornthema */
         .sp-phone { position: relative; width: 214px; height: 400px; margin: 10px auto 8px; border-radius: 32px; padding: 8px; background: linear-gradient(160deg, #fbcfe8, #ddd6fe); box-shadow: 0 0 0 3px #fff inset, 0 12px 30px rgba(126, 34, 206, 0.35); }
@@ -2886,8 +2886,8 @@
         .sp-cl.c3 { left: 64px; bottom: -8px; transform: scale(1.5); }
         .sp-cl.c4 { left: -14px; bottom: -6px; transform: scale(1.2); }
         .sp-cl.c5 { right: -16px; bottom: -4px; transform: scale(1.3); }
-        .sp-uni { position: absolute; left: 50%; top: 66px; margin-left: -38px; width: 76px; text-align: center; font-size: 4rem; line-height: 1; filter: drop-shadow(0 4px 6px rgba(190, 24, 93, 0.3)); animation: spFloat 2.8s ease-in-out infinite; }
-        @keyframes spFloat { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+        .sp-uni { position: absolute; left: 50%; top: 66px; margin-left: -38px; width: 76px; text-align: center; font-size: 4rem; line-height: 1; filter: drop-shadow(0 4px 6px rgba(190, 24, 93, 0.3)); animation: szFloat 2.8s ease-in-out infinite; }
+        @keyframes szFloat { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
         .sp-ttl { position: absolute; left: 0; right: 0; top: 18px; font-size: 1.2rem; font-weight: 900; letter-spacing: 0.01em; background: linear-gradient(90deg, #ec4899, #f97316, #eab308, #22c55e, #3b82f6, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1px 0 #fff) drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff); }
         .sp-card { position: absolute; left: 16px; right: 16px; top: 168px; padding: 10px 6px 8px; border-radius: 20px; border: 3px solid transparent; background: linear-gradient(#fff, #fff7fd) padding-box, linear-gradient(90deg, #f9a8d4, #fdba74, #fde68a, #86efac, #93c5fd, #c4b5fd) border-box; box-shadow: 0 6px 14px rgba(192, 132, 252, 0.35); }
         .sp-card .sp-sum { font-size: 1.7rem; font-weight: 900; color: #a21caf; }
@@ -14273,7 +14273,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     <h2 class="sp-h">${_t('un.title')}</h2>
                     <div class="un-hero" aria-hidden="true"><i class="un-rb"></i><span>🦄</span></div>
                     <p class="sp-goal">${_t('un.txt', { n: SP_GOAL })}</p>
-                    <button type="button" class="sp-go" data-sp="uni-on">${_t('un.on')}</button>
+                    <button type="button" class="sz-go" data-sp="uni-on">${_t('un.on')}</button>
                     <button type="button" class="un-later" data-sp="close">${_t('un.later')}</button>
                     <p class="un-where">${_t('un.where')}</p>
                 </div>`;
@@ -20725,7 +20725,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     <p class="sp-prog">${done ? _t('sp.done', { n: SP_GOAL }) : _t('sp.prog', { a: lvl, b: SP_GOAL })}</p>
                     <div class="sp-bar"><i style="width:${done ? 100 : Math.min(100, Math.max(3, (lvl / SP_GOAL) * 100))}%"></i></div>
                     <p class="sp-shh">${_t('sp.shh')}</p>
-                    ${got ? `<button type="button" class="sp-go" data-sp="uni-toggle">${_t(uni.on ? 'sp.off' : 'sp.on')}</button>` : `<button type="button" class="sp-go" data-sp="close">${_t('sp.go')}</button>`}
+                    ${got ? `<button type="button" class="sz-go" data-sp="uni-toggle">${_t(uni.on ? 'sp.off' : 'sp.on')}</button>` : `<button type="button" class="sz-go" data-sp="close">${_t('sp.go')}</button>`}
                 </div>`;
                 try { safeStorage.set(pk('secret'), '1'); } catch (e) {}
                 spRenderProfile();
@@ -21286,7 +21286,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '94.1';
+            const APP_VERSION = '94.2';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
