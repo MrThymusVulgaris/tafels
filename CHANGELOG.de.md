@@ -6,6 +6,7 @@
 
 - **v94**
   - Interne Verbesserungen hinter den Kulissen.
+  - Weiterer interner Feinschliff.
 
 ## 2026-12-18
 

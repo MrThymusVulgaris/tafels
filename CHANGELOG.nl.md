@@ -6,6 +6,7 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 
 - **v94**
   - Interne verbeteringen achter de schermen.
+  - Meer interne afwerking.
 
 ## 2026-12-18
 
