@@ -2,6 +2,11 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-20
+
+- **v94**
+  - Internal improvements behind the scenes.
+
 ## 2026-12-18
 
 - **v93**
