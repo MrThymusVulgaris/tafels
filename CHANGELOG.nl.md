@@ -4,6 +4,9 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 
 ## 2026-12-20
 
+- **v95**
+  - Balans aangepast.
+
 - **v94**
   - Interne verbeteringen achter de schermen.
   - Meer interne afwerking.

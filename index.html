@@ -18893,9 +18893,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const bxHaveCount = (d) => Object.values(d.have).reduce((a, b) => a + (b > 0 ? b : 0), 0);
             // Willekeurige pakjes: elke kaart krijgt zijn eigen zeldzaamheid volgens vaste kansen (in %)
             const BX_ODDS = [['common', 60], ['rare', 28], ['epic', 9], ['legend', 3]];
-            // Per prestigeronde vaker zeldzame kaarten; de stap wordt elke ronde groter (prestige 5: legend 20%). Alleen als 'balancing' in de changelog, zonder getallen.
+            // Per prestigeronde vaker zeldzame kaarten; de stap wordt elke ronde groter (prestige 5: legend 33%, epic 27%). Alleen als 'balancing' in de changelog, zonder getallen.
             // [common, rare, epic, legend] in %, per prestigeniveau 0..5
-            const BX_PR_ODDS = [[60, 28, 9, 3], [55, 29, 11, 5], [49, 30, 13, 8], [44, 30, 15, 11], [38, 30, 17, 15], [30, 30, 20, 20]];
+            const BX_PR_ODDS = [[60, 28, 9, 3], [50, 30, 13, 7], [40, 31, 17, 12], [31, 30, 21, 18], [22, 29, 24, 25], [14, 26, 27, 33]];
             function bxOdds() {
                 const row = BX_PR_ODDS[Math.max(0, Math.min(BX_PR_ODDS.length - 1, prLevel()))];
                 return BX_ODDS.map(([k], i) => [k, row[i]]);
@@ -21286,7 +21286,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '94.2';
+            const APP_VERSION = '95.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;

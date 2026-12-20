@@ -4,6 +4,9 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 ## 2026-12-20
 
+- **v95**
+  - Balancing.
+
 - **v94**
   - Internal improvements behind the scenes.
   - More internal polishing.

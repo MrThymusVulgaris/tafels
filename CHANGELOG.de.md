@@ -4,6 +4,9 @@
 
 ## 2026-12-20
 
+- **v95**
+  - Balance angepasst.
+
 - **v94**
   - Interne Verbesserungen hinter den Kulissen.
   - Weiterer interner Feinschliff.
