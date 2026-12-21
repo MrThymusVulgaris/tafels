@@ -14893,6 +14893,71 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 }
             }
 
+            // ----- Rondelogboek (alleen lokaal): per ronde een compacte regel in pk('rlog'), voor het meten van de balans.
+            // Gaat mee in de back-up (zelfde voorvoegsel); er wordt niets verstuurd. Alleen de laatste RLOG_MAX rondes.
+            const RLOG_MAX = 300;
+            function rlogPush(e) {
+                if (!state.profileId) return;
+                const key = pk('rlog');
+                const write = () => {
+                    try {
+                        const a = readJSON(key, []);
+                        const arr = Array.isArray(a) ? a : [];
+                        arr.push(e);
+                        if (arr.length > RLOG_MAX) arr.splice(0, arr.length - RLOG_MAX);
+                        safeStorage.set(key, JSON.stringify(arr));
+                    } catch (er) {}
+                };
+                // Niet tijdens de eerste beelden van het eindscherm: schrijven als de telefoon even niets te doen heeft
+                if (typeof requestIdleCallback === 'function') requestIdleCallback(write, { timeout: 3000 }); else setTimeout(write, 600);
+            }
+            function rlogBase(kind, end) {
+                let pr = 0;
+                try { pr = prLevel(); } catch (er) {}
+                return { t: Math.round(Date.now() / 1000), v: APP_VERSION, k: kind, end, pr };
+            }
+            function rlogRound(end, extra) {
+                try {
+                    const t = state.tally || newTally();
+                    const qs = state.questions || [];
+                    const asked = end === 'ok' ? qs : qs.slice(0, state.currentIndex);
+                    const now = performance.now();
+                    const secs = end === 'ok' ? state.roundElapsedSec
+                        : (now - state.roundStartTime - (state.quizHiddenAt ? now - state.quizHiddenAt : 0)) / 1000;
+                    const e = Object.assign(rlogBase(state.roundKind === 'smart' ? 's' : 'n', end), {
+                        tb: [...new Set(asked.map((q) => q.table))].sort((a, b) => a - b),
+                        r: state.maxN,
+                        m: state.inputMode, ty: state.roundNum ? 1 : 0,
+                        q: end === 'ok' ? TOTAL_QUESTIONS : state.currentIndex,
+                        c: state.score, w: (state.mistakes || []).length,
+                        s: Math.round(Math.max(0, secs) * 10) / 10,
+                        at: (state.ansT || []).slice(),
+                        st: state.bestStreak || 0, nf: t.fastCount,
+                        d: [t.diff.known.n, t.diff.hard.n, t.diff.boss.n],
+                        b: t.base, sp: t.speedXP, sk: t.streakXP, ch: t.chestXP,
+                        df: t.diff.known.xp + t.diff.hard.xp + t.diff.boss.xp,
+                        rx: state.roundXP,
+                        bx: (state.boost && state.boost.cards || []).slice(), bxx: state.boost ? state.boost.total : 0,
+                        ev: (state.ev && state.ev.ids || []).slice(), evg: state.ev ? state.ev.gain : 0, evl: state.ev ? state.ev.loss : 0,
+                        sb: state.ev && state.ev.broken ? 1 : 0,
+                        lv: [state.levelBefore || state.level, state.level],
+                        wr: (state.mistakes || []).map((m) => `${m.factor}x${m.table}`)
+                    }, extra || {});
+                    rlogPush(e);
+                } catch (er) {}
+            }
+            function rlogBonus(why) {
+                try {
+                    const el = Math.max(0, ((bn.phase === 'pause' ? bn.pausedAt : performance.now()) - bn.t0) / 1000);
+                    rlogPush(Object.assign(rlogBase('b', why), {
+                        tb: [bn.table], r: state.maxN, m: state.inputMode,
+                        q: bn.correct + bn.wrong, c: bn.correct, w: bn.wrong,
+                        s: Math.round(Math.min(el, BN_SECONDS) * 10) / 10,
+                        xp: bn.xp, lv: [bn.lvlBefore, state.level]
+                    }));
+                } catch (er) {}
+            }
+
             function computeRoundResults() {
                 const perfect = state.score === TOTAL_QUESTIONS;
                 const bonus = perfect ? 500 : 0;
@@ -14943,8 +15008,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     state.level += 1;
                 }
                 // ... en de rekening achteraf (kan je ronde nooit onder 0 XP brengen of je level laten zakken)
-                total -= evEndFee(total);
-                total -= evEndCut(total);
+                const evFeeLast = evEndFee(total);
+                total -= evFeeLast;
+                const evCutLast = evEndCut(total);
+                total -= evCutLast;
                 saveXP();
 
                 // Ingezette kaarten zijn al bij de start van de ronde afgeboekt; nieuwe sterren geven nieuwe pakjes
@@ -15011,6 +15078,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     rows.push({ icon: tier.icon, label: `${tier.name} ${pTxt}`, sub: _t('vx.timeSub', { s: secs, p: pTxt }), value: timeExtra, big: tier.mult >= 1.2 });
                 }
                 evSummaryLoss(rows);
+
+                rlogRound('ok', {
+                    tm: timeExtra, tmx: timeBoost, pf: bonus, tyx: typeXP, sm: smartXP, sr: starXP,
+                    fee: evFeeLast, cut: evCutLast, xp: total, pk: newPacks, ns: newStars.length, fp: fastPack ? 1 : 0, rec: newRecord ? 1 : 0
+                });
 
                 state.roundSummary = {
                     rows,
@@ -15546,6 +15618,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 state.xpBefore = state.xp;
                 state.shownLevel = state.level;
                 state.tally = newTally();
+                state.ansT = [];
                 // Ingezette kaarten gaan meteen op, ook als de ronde gestopt wordt (anders kon je een kaart steeds opnieuw inzetten)
                 const bxD0 = bxSync();
                 const cardIds = [];
@@ -15649,6 +15722,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
                     const diffCat = classifySum(store.get(q.factor, q.table));
                     store.record(q.factor, q.table, correct, durationSec);
+                    if (state.ansT) state.ansT.push(Math.round(durationSec * 10));
                     if (!correct) requeueWrong(state.currentIndex);
 
                     if (isNum) {
@@ -17193,7 +17267,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 state.isAnswering = false;
                 fx.clear();
                 els.chestBanner.classList.remove('active', 'open');
-                evQuitCut();
+                const qBroken = state.ev && state.ev.broken ? 1 : 0;
+                const qCut = evQuitCut() || 0;
+                rlogRound('stop', { sb: qBroken, cut: qCut, xp: state.roundXP - qCut });
                 showScreen('start');
             }
             function quizQuitPress(fromBack) {
@@ -17544,7 +17620,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             function deleteProfile(id) {
-                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ', 'rec', 'eve', 'bonus', 'range', 'paid', 'starcap', 'starkeep', 'known2', 'prest', 'prhm', 'pundo', 'shopann', 'bnrun', 'seenv', 'secret', 'uni'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
+                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ', 'rec', 'eve', 'bonus', 'range', 'paid', 'starcap', 'starkeep', 'known2', 'prest', 'prhm', 'pundo', 'shopann', 'bnrun', 'seenv', 'secret', 'uni', 'rlog'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
                 // En alles wat later nog bij dit profiel is gekomen (zelfde voorvoegsel)
                 try {
                     const pre = `tafels_${id}_`, ks = [];
@@ -20144,6 +20220,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 d.rec[bn.table] = { n: bn.correct, xp: bn.xp };
                 bnSave(d);
                 bnRunClear();
+                rlogBonus(why);
                 if (why === 'time') {
                     $b('bn-timeup').classList.remove('hidden');
                     triggerFlash();
@@ -21294,7 +21371,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '96.2';
+            const APP_VERSION = '97.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;

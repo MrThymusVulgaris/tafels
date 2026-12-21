@@ -4,6 +4,9 @@
 
 ## 2026-12-21
 
+- **v97**
+  - Jede beendete, abgebrochene oder Bonusrunde schreibt jetzt einen kurzen Eintrag in ein lokales Rundenprotokoll im Speicher des Profils (nur die letzten Runden). Es bleibt auf dem Gerät und ist in der Sicherungsdatei enthalten.
+
 - **v96**
   - Die Boosterkarten-Sammlung zeigt jetzt zuerst die Karten, die du besitzt, nach Seltenheit sortiert, und danach den Rest.
   - Die Meldungen unten auf dem Endbildschirm der Bonusrunde stehen jetzt zentriert untereinander.
