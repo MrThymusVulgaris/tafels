@@ -7,6 +7,11 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 - **v97**
   - Each finished, stopped or bonus round now writes a compact entry to a local round log in the profile's own storage (kept to the most recent rounds). It stays on the device and is included in the backup file.
 
+- **v96**
+  - The booster card collection now shows the cards you own first, sorted by rarity, followed by the rest.
+  - The messages at the bottom of the bonus round end screen are now stacked and centred.
+  - A blank line now separates owned and missing cards in the collection, and the two bonus round messages.
+
 ## 2026-12-20
 
 - **v95**

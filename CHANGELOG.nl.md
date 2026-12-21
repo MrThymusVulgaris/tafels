@@ -7,6 +7,11 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 - **v97**
   - Elke afgemaakte, gestopte of bonusronde schrijft nu een korte regel in een lokaal rondelogboek in de opslag van het profiel (alleen de laatste rondes). Het blijft op het toestel en gaat mee in het back-upbestand.
 
+- **v96**
+  - De boosterkaartenverzameling toont nu eerst de kaarten die je hebt, gesorteerd op zeldzaamheid, en daarna de rest.
+  - De meldingen onderaan het eindscherm van de bonusronde staan nu gecentreerd onder elkaar.
+  - Een witregel scheidt nu de kaarten die je hebt van de rest, en de twee meldingen van de bonusronde.
+
 ## 2026-12-20
 
 - **v95**
