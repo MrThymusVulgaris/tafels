@@ -4104,7 +4104,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .bv-xp.show { opacity: 1; transform: none; }
         .bv-xp b { font-size: 1.8rem; font-weight: 900; color: #fde047; font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5), 0 0 14px rgba(253, 224, 71, 0.55); }
         .bv-xp small { font-size: 0.75rem; }
-        .bv-note { position: relative; z-index: 2; min-height: 2.4em; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 0.92rem; font-weight: 900; letter-spacing: 0.05em; color: #fde047; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); }
+        .bv-note { position: relative; z-index: 2; min-height: 2.4em; display: flex; flex-direction: column; gap: 0.5em; padding: 0 0.6em; align-items: center; justify-content: center; text-align: center; font-size: 0.92rem; font-weight: 900; letter-spacing: 0.05em; color: #fde047; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); }
+        /* v96: meldingen onder elkaar, elk regel gecentreerd en evenwichtig afgebroken (stonden naast elkaar in twee smalle kolommen) */
+        .bv-note > div { max-width: 20em; text-wrap: balance; }
+        .bv-note > div b { white-space: nowrap; }
         .bv-note:not(:empty) { animation: kickIn 0.65s var(--spring) backwards; }
         .bv-footer { position: relative; z-index: 3; width: 100%; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
         .bv-hint { text-align: center; font-size: 0.72rem; font-weight: 700; color: #94a3b8; min-height: 1em; }
@@ -20184,7 +20187,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const fl = bvFlags();
                 const lines = [];
                 if (fl.record) lines.push('🏆 ' + _t('bn.best'));
-                if (fl.levelUp) lines.push(`LEVEL UP! → LVL ${state.level} 🎉`);
+                if (fl.levelUp) lines.push(`LEVEL UP! <b>→ LVL ${state.level} 🎉</b>`);
                 if (bv.n === 0) lines.push(_t('bn.zero'));
                 return lines.map((l) => `<div>${l}</div>`).join('');
             }
@@ -21288,7 +21291,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '96.0';
+            const APP_VERSION = '96.1';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
