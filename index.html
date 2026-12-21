@@ -19230,7 +19230,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 open.textContent = un < 1 ? (endgame ? _t('bx.play') : _t('bx.earn')) : _t('bx.open');
                 const found = BX_CARDS.filter((c) => (d.got[c.id] || 0) > 0).length;
                 document.getElementById('bxs-found').textContent = `${found}/${BX_CARDS.length}`;
-                document.getElementById('bxs-grid').innerHTML = BX_SHOW.map((c) => bxCardHTML(c, { tag: 'button', mini: true, lock: !(d.got[c.id] > 0), count: d.have[c.id] || 0, fresh: bxIsNew(d, c.id), cls: (d.have[c.id] || 0) < 1 && d.got[c.id] > 0 ? 'dim' : '' })).join('');
+                // eerst kaarten die je hebt (have > 0), daarna de rest; binnen elke groep de BX_SHOW-volgorde (zeldzaamst eerst)
+                const shown = BX_SHOW.filter((c) => (d.have[c.id] || 0) > 0).concat(BX_SHOW.filter((c) => !((d.have[c.id] || 0) > 0)));
+                document.getElementById('bxs-grid').innerHTML = shown.map((c) => bxCardHTML(c, { tag: 'button', mini: true, lock: !(d.got[c.id] > 0), count: d.have[c.id] || 0, fresh: bxIsNew(d, c.id), cls: (d.have[c.id] || 0) < 1 && d.got[c.id] > 0 ? 'dim' : '' })).join('');
             }
 
             // ----- grote kaartvoorbeeld vanuit de verzameling -----
@@ -21286,7 +21288,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '95.0';
+            const APP_VERSION = '96.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
@@ -21299,6 +21301,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ================================================================
             {
                 const WHATS_NEW = [
+                    { v: 96, items: [
+                        { if: 'boost',
+                          nl: '📚 In je verzameling staan de kaarten die je hebt nu bovenaan.',
+                          en: '📚 The cards you own are now at the top of your collection.',
+                          de: '📚 Die Karten, die du besitzt, stehen jetzt oben in deiner Sammlung.' }
+                    ] },
                     { v: 92, items: [
                         { nl: '🎸 Een pittige som klinkt nu als een Spaanse of Mexicaanse gitaar.',
                           en: '🎸 A spicy sum now sounds like a Spanish or Mexican guitar.',
@@ -21350,7 +21358,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 ];
                 const wnEl = document.getElementById('wn-msg');
                 const wnSeen = () => { const n = parseInt(safeStorage.get(pk('seenv')) || '0', 10); return isNaN(n) ? 0 : n; };
-                const wnOk = (it) => !it.if || (it.if === 'eve' && evLvlOk()) || (it.if === 'multi' && profilesData.list.length > 1) || (it.if === 'bonus' && bnLoad().got.length > 0);
+                const wnOk = (it) => !it.if || (it.if === 'eve' && evLvlOk()) || (it.if === 'multi' && profilesData.list.length > 1) || (it.if === 'bonus' && bnLoad().got.length > 0) || (it.if === 'boost' && Object.values(bxLoad().got).some((n) => n > 0));
                 function wnItems() {
                     const seen = wnSeen(), lang = I18N.lang;
                     const out = [];
