@@ -2,6 +2,11 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-21
+
+- **v97**
+  - Each finished, stopped or bonus round now writes a compact entry to a local round log in the profile's own storage (kept to the most recent rounds). It stays on the device and is included in the backup file.
+
 ## 2026-12-20
 
 - **v95**

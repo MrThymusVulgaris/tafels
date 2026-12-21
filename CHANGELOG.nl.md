@@ -2,6 +2,11 @@
 
 Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van technische wijzigingen. De versie (`v1.N`) staat in de app, onderaan het profielscherm en in de instellingen. Dit is de Nederlandse vertaling van `CHANGELOG.md`.
 
+## 2026-12-21
+
+- **v97**
+  - Elke afgemaakte, gestopte of bonusronde schrijft nu een korte regel in een lokaal rondelogboek in de opslag van het profiel (alleen de laatste rondes). Het blijft op het toestel en gaat mee in het back-upbestand.
+
 ## 2026-12-20
 
 - **v95**

@@ -2,6 +2,11 @@
 
 Änderungen an Einmaleins üben (Tafels Oefenen), neueste zuerst, mit einer Liste der technischen Änderungen pro Version. Die Version (`v1.N`) steht in der App, unten auf dem Profilbildschirm und in den Einstellungen. Dies ist die deutsche Übersetzung von `CHANGELOG.md`.
 
+## 2026-12-21
+
+- **v97**
+  - Jede beendete, abgebrochene oder Bonusrunde schreibt jetzt einen kurzen Eintrag in ein lokales Rundenprotokoll im Speicher des Profils (nur die letzten Runden). Es bleibt auf dem Gerät und ist in der Sicherungsdatei enthalten.
+
 ## 2026-12-20
 
 - **v95**
