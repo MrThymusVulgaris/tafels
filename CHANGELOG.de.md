@@ -7,6 +7,7 @@
 - **v96**
   - Die Boosterkarten-Sammlung zeigt jetzt zuerst die Karten, die du besitzt, nach Seltenheit sortiert, und danach den Rest.
   - Die Meldungen unten auf dem Endbildschirm der Bonusrunde stehen jetzt zentriert untereinander.
+  - Eine Leerzeile trennt jetzt die Karten, die du besitzt, vom Rest, und die beiden Meldungen der Bonusrunde.
 
 ## 2026-12-20
 
