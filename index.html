@@ -3327,10 +3327,11 @@ body.no-motion .input-zone-bg { animation: none !important; }
         @keyframes bxViewIn { from { transform: rotateY(-100deg) scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
 
         /* verzameling en kaartkeuze: epic en legendarisch gloeien rustig, tikken voelt als indrukken */
+        #bxs-grid .bxs-gap { grid-column: 1 / -1; height: 14px; }
         #bxs-grid .bx-card.mini { transition: transform 0.12s ease; }
         #bxs-grid .bx-card.mini:active, .bx-card.pickable:active { transform: scale(0.94); }
-        #bxs-grid .bx-card.mini:nth-child(3n + 2) { animation-delay: -0.9s; }
-        #bxs-grid .bx-card.mini:nth-child(3n) { animation-delay: -1.7s; }
+        #bxs-grid .bx-card.mini:nth-of-type(3n + 2) { animation-delay: -0.9s; }
+        #bxs-grid .bx-card.mini:nth-of-type(3n) { animation-delay: -1.7s; }
         .bx-card.sel.pop { animation: bxSelPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .bx-card.sel.pop .bx-tick { animation: bxTickPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1); }
         @keyframes bxSelPop { 0% { transform: scale(0.9); } 55% { transform: translateY(-4px) scale(1.07); } 100% { transform: translateY(-2px); } }
@@ -4104,7 +4105,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .bv-xp.show { opacity: 1; transform: none; }
         .bv-xp b { font-size: 1.8rem; font-weight: 900; color: #fde047; font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5), 0 0 14px rgba(253, 224, 71, 0.55); }
         .bv-xp small { font-size: 0.75rem; }
-        .bv-note { position: relative; z-index: 2; min-height: 2.4em; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 0.92rem; font-weight: 900; letter-spacing: 0.05em; color: #fde047; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); }
+        .bv-note { position: relative; z-index: 2; min-height: 2.4em; display: flex; flex-direction: column; gap: 1.25em; padding: 0 0.6em; align-items: center; justify-content: center; text-align: center; font-size: 0.92rem; font-weight: 900; letter-spacing: 0.05em; color: #fde047; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); }
+        /* v96: meldingen onder elkaar, elk regel gecentreerd en evenwichtig afgebroken (stonden naast elkaar in twee smalle kolommen) */
+        .bv-note > div { max-width: 20em; text-wrap: balance; }
+        .bv-note > div b { white-space: nowrap; }
         .bv-note:not(:empty) { animation: kickIn 0.65s var(--spring) backwards; }
         .bv-footer { position: relative; z-index: 3; width: 100%; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
         .bv-hint { text-align: center; font-size: 0.72rem; font-weight: 700; color: #94a3b8; min-height: 1em; }
@@ -19230,7 +19234,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 open.textContent = un < 1 ? (endgame ? _t('bx.play') : _t('bx.earn')) : _t('bx.open');
                 const found = BX_CARDS.filter((c) => (d.got[c.id] || 0) > 0).length;
                 document.getElementById('bxs-found').textContent = `${found}/${BX_CARDS.length}`;
-                document.getElementById('bxs-grid').innerHTML = BX_SHOW.map((c) => bxCardHTML(c, { tag: 'button', mini: true, lock: !(d.got[c.id] > 0), count: d.have[c.id] || 0, fresh: bxIsNew(d, c.id), cls: (d.have[c.id] || 0) < 1 && d.got[c.id] > 0 ? 'dim' : '' })).join('');
+                // eerst kaarten die je hebt (have > 0), daarna de rest; binnen elke groep de BX_SHOW-volgorde (zeldzaamst eerst)
+                const mine = BX_SHOW.filter((c) => (d.have[c.id] || 0) > 0), rest = BX_SHOW.filter((c) => !((d.have[c.id] || 0) > 0));
+                const card = (c) => bxCardHTML(c, { tag: 'button', mini: true, lock: !(d.got[c.id] > 0), count: d.have[c.id] || 0, fresh: bxIsNew(d, c.id), cls: (d.have[c.id] || 0) < 1 && d.got[c.id] > 0 ? 'dim' : '' });
+                // v96.2: witregel tussen de twee groepen (alleen als er van allebei kaarten zijn)
+                document.getElementById('bxs-grid').innerHTML = mine.map(card).join('') + (mine.length && rest.length ? '<div class="bxs-gap" aria-hidden="true"></div>' : '') + rest.map(card).join('');
             }
 
             // ----- grote kaartvoorbeeld vanuit de verzameling -----
@@ -20182,7 +20190,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const fl = bvFlags();
                 const lines = [];
                 if (fl.record) lines.push('🏆 ' + _t('bn.best'));
-                if (fl.levelUp) lines.push(`LEVEL UP! → LVL ${state.level} 🎉`);
+                if (fl.levelUp) lines.push(`LEVEL UP! <b>→ LVL ${state.level} 🎉</b>`);
                 if (bv.n === 0) lines.push(_t('bn.zero'));
                 return lines.map((l) => `<div>${l}</div>`).join('');
             }
@@ -21286,7 +21294,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '95.0';
+            const APP_VERSION = '96.2';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
@@ -21299,6 +21307,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ================================================================
             {
                 const WHATS_NEW = [
+                    { v: 96, items: [
+                        { if: 'boost',
+                          nl: '📚 In je verzameling staan de kaarten die je hebt nu bovenaan.',
+                          en: '📚 The cards you own are now at the top of your collection.',
+                          de: '📚 Die Karten, die du besitzt, stehen jetzt oben in deiner Sammlung.' }
+                    ] },
                     { v: 92, items: [
                         { nl: '🎸 Een pittige som klinkt nu als een Spaanse of Mexicaanse gitaar.',
                           en: '🎸 A spicy sum now sounds like a Spanish or Mexican guitar.',
@@ -21350,7 +21364,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 ];
                 const wnEl = document.getElementById('wn-msg');
                 const wnSeen = () => { const n = parseInt(safeStorage.get(pk('seenv')) || '0', 10); return isNaN(n) ? 0 : n; };
-                const wnOk = (it) => !it.if || (it.if === 'eve' && evLvlOk()) || (it.if === 'multi' && profilesData.list.length > 1) || (it.if === 'bonus' && bnLoad().got.length > 0);
+                const wnOk = (it) => !it.if || (it.if === 'eve' && evLvlOk()) || (it.if === 'multi' && profilesData.list.length > 1) || (it.if === 'bonus' && bnLoad().got.length > 0) || (it.if === 'boost' && Object.values(bxLoad().got).some((n) => n > 0));
                 function wnItems() {
                     const seen = wnSeen(), lang = I18N.lang;
                     const out = [];

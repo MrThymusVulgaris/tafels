@@ -2,6 +2,13 @@
 
 Änderungen an Einmaleins üben (Tafels Oefenen), neueste zuerst, mit einer Liste der technischen Änderungen pro Version. Die Version (`v1.N`) steht in der App, unten auf dem Profilbildschirm und in den Einstellungen. Dies ist die deutsche Übersetzung von `CHANGELOG.md`.
 
+## 2026-12-21
+
+- **v96**
+  - Die Boosterkarten-Sammlung zeigt jetzt zuerst die Karten, die du besitzt, nach Seltenheit sortiert, und danach den Rest.
+  - Die Meldungen unten auf dem Endbildschirm der Bonusrunde stehen jetzt zentriert untereinander.
+  - Eine Leerzeile trennt jetzt die Karten, die du besitzt, vom Rest, und die beiden Meldungen der Bonusrunde.
+
 ## 2026-12-20
 
 - **v95**

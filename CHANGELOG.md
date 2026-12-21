@@ -2,6 +2,13 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-21
+
+- **v96**
+  - The booster card collection now shows the cards you own first, sorted by rarity, followed by the rest.
+  - The messages at the bottom of the bonus round end screen are now stacked and centred.
+  - A blank line now separates owned and missing cards in the collection, and the two bonus round messages.
+
 ## 2026-12-20
 
 - **v95**

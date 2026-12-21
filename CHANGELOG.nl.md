@@ -2,6 +2,13 @@
 
 Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van technische wijzigingen. De versie (`v1.N`) staat in de app, onderaan het profielscherm en in de instellingen. Dit is de Nederlandse vertaling van `CHANGELOG.md`.
 
+## 2026-12-21
+
+- **v96**
+  - De boosterkaartenverzameling toont nu eerst de kaarten die je hebt, gesorteerd op zeldzaamheid, en daarna de rest.
+  - De meldingen onderaan het eindscherm van de bonusronde staan nu gecentreerd onder elkaar.
+  - Een witregel scheidt nu de kaarten die je hebt van de rest, en de twee meldingen van de bonusronde.
+
 ## 2026-12-20
 
 - **v95**
