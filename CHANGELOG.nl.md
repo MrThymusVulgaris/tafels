@@ -7,7 +7,7 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 - **v99**
   - Deeltafels. Een deeltafel gaat open zodra de keertafel met hetzelfde getal genoeg sterren heeft, en heeft eigen statistieken, sterren, beloningen en een eigen bonusronde, bewaard onder aparte sleutels. Bestaande voortgang blijft gelijk.
   - Alle logica voor sterren, vragen en beloningen werkt per spoor (keer of delen); XP, level, kaarten en winkelspullen zijn gedeeld. Deelsommen komen in twee vormen, de gewone deelsom en de ontbrekende factor, die als dezelfde som tellen.
-  - Startscherm: een schakelaar Keer/Delen vervangt de kop zodra de eerste deeltafel open is, met gesloten tegels die laten zien wat er nodig is. Per profiel verschijnt één keer een korte uitleg.
+  - Startscherm: een schakelaar Keer/Delen vervangt de kop zodra de eerste deeltafel open is, met een slotje op tegels die nog dicht zijn; een tik erop vertelt wat er nodig is. Per profiel verschijnt één keer een korte uitleg.
   - Sommen hebben nu getekende tekens (inline SVG, zonder filters) en een antwoordvakje dat ook laat zien wat je typt en of het goed was.
   - Het overzicht heeft een tabblad per soort som, en het eindscherm toont een deeltafel die net is opengegaan.
   - Drie kampioensschermen in plaats van één: tafels, delen, en beide samen. Het profiel toont de bekers. Prestige kan na het laatste scherm en begint beide soorten opnieuw; terugdraaien herstelt ze allebei.

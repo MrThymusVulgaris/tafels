@@ -5073,8 +5073,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .table-btn.lk { background: rgba(var(--r-0f0c3a), 0.35); }
         .table-btn.lk .stars, .table-btn.lk .check-dot { display: none; }
         .lk-i { position: absolute; top: 6px; right: 7px; font-size: 0.8rem; line-height: 1; }
-        .lk-n { position: absolute; bottom: 7px; left: 2px; right: 2px; font-size: 0.66rem; font-weight: 800; line-height: 1.15; color: var(--k-c7d2fe); text-shadow: none; }
-        @media (max-height: 640px), (max-width: 330px) { .lk-n { display: none; } }
         /* overzicht */
         .hm-tabs { flex: 0 0 auto; max-width: 340px; margin: 0 auto; }
         .hm-lk { opacity: 0.3; }
@@ -5128,7 +5126,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         html.uni .trk-seg button:not(.on) { color: #8a4a8f; }
         html.uni .trk-seg button:not(.on) small, html.uni .day-chip { color: #b4460f; }
         html.uni .sh-msg-text { color: #6b2a70; }
-        html.uni .lk-n { color: #5b1a5e; }
         html.uni .pp-cup { background: rgba(255, 255, 255, 0.75); color: #5b1a5e; }
         html.uni .pp-ct small { color: #7a3b80; }
         html.uni .dv-eq { color: #5b1a5e; } html.uni .dv-eq .op, html.uni .dv-eq b { color: #b4460f; }
@@ -5237,7 +5234,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "dv.tab.x": "Keersommen",
         "dv.tab.d": "Deelsommen",
         "dv.of": "Delen door {t}",
-        "dv.need": "★★ in<br>tafel {t}",
         "dv.locked": "Haal eerst 2 sterren in de tafel van {t}",
         "dv.row": "Nieuw: delen door {t}!",
         "dv.rowSub": "Je hebt 2 sterren in de tafel van {t}",
@@ -5744,7 +5740,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "dv.tab.x": "Multiplying",
         "dv.tab.d": "Dividing",
         "dv.of": "Dividing by {t}",
-        "dv.need": "★★ in<br>table {t}",
         "dv.locked": "First get 2 stars in the {t} times table",
         "dv.row": "New: dividing by {t}!",
         "dv.rowSub": "You have 2 stars in the {t} times table",
@@ -6613,7 +6608,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "dv.tab.x": "Malaufgaben",
         "dv.tab.d": "Geteiltaufgaben",
         "dv.of": "Geteilt durch {t}",
-        "dv.need": "★★ in der<br>{t}er-Reihe",
         "dv.locked": "Hol dir zuerst 2 Sterne in der {t}er-Reihe",
         "dv.row": "Neu: geteilt durch {t}!",
         "dv.rowSub": "Du hast 2 Sterne in der {t}er-Reihe",
@@ -15591,8 +15585,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     const t = Number(btn.dataset.table), lk = dv && !dvOpen(t);
                     if (btn.classList.contains('lk') !== lk) {
                         btn.classList.toggle('lk', lk);
-                        btn.querySelectorAll('.lk-i, .lk-n').forEach((x) => x.remove());
-                        if (lk) btn.insertAdjacentHTML('beforeend', `<span class="lk-i" aria-hidden="true">🔒</span><span class="lk-n">${_t('dv.need', { t })}</span>`);
+                        btn.querySelectorAll('.lk-i').forEach((x) => x.remove());
+                        if (lk) btn.insertAdjacentHTML('beforeend', '<span class="lk-i" aria-hidden="true">🔒</span>');
                     }
                     if (dv) btn.setAttribute('aria-label', _t(lk ? 'dv.locked' : 'dv.of', { t })); else btn.removeAttribute('aria-label');
                 });
@@ -22596,7 +22590,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '99.0';
+            const APP_VERSION = '99.1';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;

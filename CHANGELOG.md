@@ -7,7 +7,7 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 - **v99**
   - Division tables. A division table opens once the matching times table has enough stars, and has its own statistics, stars, reward ledger and bonus round, stored under separate keys. Existing progress is unchanged.
   - All logic for stars, questions and rewards runs per track (multiplying or dividing); XP, level, cards and shop items are shared. Division questions come in two forms, the plain division and the missing factor, which count as the same sum.
-  - Start screen: a Times/Divide switch replaces the heading as soon as the first division table is open, with locked tiles that show what is needed. A short explanation appears once per profile.
+  - Start screen: a Times/Divide switch replaces the heading as soon as the first division table is open, with a lock on tiles that are still closed; tapping one tells what is needed. A short explanation appears once per profile.
   - Sums now use drawn signs (inline SVG, no filters) and an answer box that also shows what you type and whether it was right.
   - The overview has a tab for each kind of sum, and the end screen shows a newly opened division table.
   - Three champion screens instead of one: times tables, division, and both together. The profile shows the cups. Prestige is available after the last one and restarts both kinds; undoing it restores both.
