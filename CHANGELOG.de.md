@@ -7,7 +7,7 @@
 - **v99**
   - Geteiltaufgaben. Das Teilen durch eine Zahl öffnet sich, sobald die passende Reihe genug Sterne hat, und hat eigene Statistiken, Sterne, Belohnungen und eine eigene Bonusrunde, gespeichert unter getrennten Schlüsseln. Bestehender Fortschritt bleibt unverändert.
   - Die gesamte Logik für Sterne, Fragen und Belohnungen läuft pro Bereich (Malnehmen oder Teilen); XP, Level, Karten und Ladensachen sind gemeinsam. Geteiltaufgaben gibt es in zwei Formen, der normalen Aufgabe und dem fehlenden Faktor, die als dieselbe Aufgabe zählen.
-  - Startbildschirm: Sobald das erste Teilen offen ist, steht der Umschalter Mal/Geteilt oben und die Antwortart rückt neben die Knöpfe Alle und Keine, in denselben Farben, mit einem Schloss auf Kacheln, die noch zu sind; ein Tipp darauf sagt, was noch fehlt. Pro Profil erscheint einmal eine kurze Erklärung.
+  - Startbildschirm: Sobald das erste Teilen offen ist, steht der Umschalter Mal/Geteilt oben und die Antwortart rückt neben die Knöpfe Alle und Keine, in denselben Farben und auf den Linien des Rasters, mit einem Schloss auf Kacheln, die noch zu sind; ein Tipp darauf sagt, was noch fehlt. Pro Profil erscheint einmal eine kurze Erklärung.
   - Aufgaben haben jetzt gezeichnete Zeichen (Inline-SVG, ohne Filter) und ein Antwortkästchen, das auch zeigt, was du tippst und ob es richtig war.
   - Die Übersicht hat einen Reiter pro Aufgabenart, und der Endbildschirm zeigt, wenn sich ein neues Teilen geöffnet hat.
   - Drei Meisterbildschirme statt einem: Einmaleins, Teilen und beides zusammen. Das Profil zeigt die Pokale. Prestige gibt es nach dem letzten Bildschirm und fängt beide Arten neu an; beim Rückgängigmachen kommt beides zurück.

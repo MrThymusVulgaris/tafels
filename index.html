@@ -1719,10 +1719,10 @@
         #screen-start .mastery-total { color: #fcd34d; }
         .btn-pill {
             background: var(--panel); border: 2px solid var(--panel-line);
-            border-bottom-width: 3px; border-bottom-color: var(--panel-edge);
+            box-shadow: 0 2px 0 var(--panel-edge);
             color: var(--k-c7d2fe); height: 32px;
         }
-        .btn-pill-primary { background: var(--k-4338ca); border-color: var(--k-7c75f0); border-bottom-color: var(--k-2e2a8a); color: #fff; }
+        .btn-pill-primary { background: var(--k-4338ca); border-color: var(--k-7c75f0); box-shadow: 0 2px 0 var(--k-2e2a8a); color: #fff; }
 
         .table-btn {
             --h: 258;
@@ -5057,23 +5057,34 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .trk-seg small i { font-style: normal; }
         .trk-seg button.on { color: #422006; background: linear-gradient(180deg, #fde047, #f59e0b); border-bottom-color: #b45309; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5); }
         .trk-seg button.on small { color: #7c2d12; }
-        .trk-seg em { position: absolute; top: -11px; right: -4px; padding: 2px 6px; border-radius: 99px; border: 2px solid #fff; background: #e11d48; color: #fff; font-style: normal; font-size: 0.56rem; letter-spacing: 0.04em; }
+        .trk-seg em { padding: 3px 7px; border-radius: 99px; background: #e11d48; color: #fff; font-style: normal; font-size: 0.62rem; line-height: 1; letter-spacing: 0.04em; }
         .trk-seg.fresh { border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.35), 0 0 18px rgba(251, 191, 36, 0.6); }
         .trk-seg.pop { animation: trkPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
         @keyframes trkPop { 0% { transform: scale(0.7); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: none; } }
         body.no-motion .trk-seg.pop { animation: none; }
         @media (prefers-reduced-motion: reduce) { .trk-seg.pop { animation: none; } }
-        /* Keer/Delen bovenaan: even groot als de schakelaar die er eerst stond */
+        /* Keer/Delen bovenaan: even groot als de schakelaar die er eerst stond; teken, woord en sterren op één tekstlijn */
         #trk-seg { padding: 4px; }
-        #trk-seg button { gap: 7px; min-height: 44px; font-size: 0.98rem; }
-        #trk-seg small { font-size: 0.8rem; }
-        #trk-seg em { top: -13px; right: 2px; font-size: 0.62rem; }
-        /* Meerkeuze/Cijfers klein, naast Alles en Niets */
-        #screen-start .tables-heading .mode-switch { grid-template-columns: auto auto; width: 100%; box-sizing: border-box; padding: 3px; gap: 2px; border-radius: 14px; }
-        #screen-start .tables-heading .mode-btn { min-width: 0; height: 34px; padding: 0 5px; border-radius: 10px; border-bottom-width: 3px; font-size: 0.74rem; line-height: 1.05; text-align: center; text-shadow: none; }
-        @media (max-width: 340px) { #screen-start .tables-heading .mode-btn { padding: 0 2px; font-size: 0.7rem; } }
+        #trk-seg button { flex-wrap: wrap; align-items: baseline; align-content: center; gap: 0 7px; min-height: 44px; font-size: 0.98rem; }
+        #trk-seg .op { height: 0.73em; width: 0.73em; }
+        #trk-seg .op-d.dots { width: 0.36em; }
+        #trk-seg small { font-size: 0.82rem; }
+        /* Regel erboven: vraag links, dagen op rij en het ?-knopje rechts */
+        #screen-start.two .section-label { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+        #screen-start.two #top-label { flex: 1 1 auto; min-width: 0; }
+        #screen-start.two .st-help { position: relative; flex: 0 0 auto; width: 26px; height: 26px; padding: 0; border-radius: 50%; font-weight: 900; font-size: 0.82rem; line-height: 1; }
+        #screen-start.two .st-help::after { content: ''; position: absolute; inset: -9px -9px -7px; }
+        /* Regel eronder: twee helften op de lijnen van het raster. Links Meerkeuze/Cijfers, rechts Alles en Niets; alles even hoog */
+        #screen-start.two .tables-toolbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, 1.2vh, 10px); align-items: stretch; }
+        #screen-start.two .pill-group { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, 1.2vh, 10px); width: 100%; }
+        #screen-start.two .pill-group .btn-pill { height: 40px; border-radius: 14px; }
+        #screen-start .tables-heading .mode-switch { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; height: 40px; box-sizing: border-box; padding: 2px; gap: 2px; border-radius: 14px; }
+        #screen-start .tables-heading .mode-btn { min-width: 0; height: 100%; padding: 0 2px; border: 2px solid transparent; border-radius: 10px; font-size: 0.78rem; line-height: 1.05; text-align: center; text-shadow: none; }
+        #screen-start .tables-heading .mode-btn.active { border-color: var(--k-7c75f0); box-shadow: none; }
+        @media (max-width: 340px) { #screen-start .tables-heading .mode-btn { padding: 0; font-size: 0.7rem; } }
         .tables-heading .mode-btn > span[aria-hidden] { display: none; }
-        .day-chip { float: right; color: #fcd34d; font-size: 0.72rem; }
+        html.xmas #screen-start .tables-heading .mode-switch::before { display: none; }
+        .day-chip { flex: 0 0 auto; color: #fcd34d; font-size: 0.72rem; }
         .day-chip.hidden { display: none; }
         .table-btn .op { display: none; }
         #screen-start.dv .table-btn .op { display: inline-block; margin: 0 0.2em 0 0; }
@@ -15478,11 +15489,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById('tables-title').classList.toggle('hidden', !!open);
                 // Is er een deeltafel open, dan staat Keer/Delen groot bovenaan en schuift Meerkeuze/Cijfers naar de regel met Alles en Niets
                 const mode = document.getElementById('mode-switch'), head = document.querySelector('.tables-heading');
-                const two = mode.parentNode === head;
+                const two = mode.parentNode === head, help = document.getElementById('st-help');
                 if (two !== !!open) {
                     const top = document.getElementById('top-label').closest('div').parentNode;
                     top.append(open ? trkSeg : mode);
                     head.append(open ? mode : trkSeg);
+                    // het ?-knopje (uitleg sterren) gaat mee naar de regel erboven, bij de sterrentellers
+                    (open ? document.getElementById('top-label').parentNode : document.querySelector('.pill-group')).append(help);
+                    document.getElementById('screen-start').classList.toggle('two', !!open);
                     document.getElementById('top-label').textContent = _t(open ? 'dv.what' : 'h.hoe_wil_je_antwoorden');
                 }
                 document.getElementById('screen-start').classList.toggle('dv', isDv());
@@ -15500,7 +15514,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     b.classList.toggle('on', on);
                     b.setAttribute('aria-pressed', String(on));
                     b.setAttribute('aria-label', `${_t('dv.seg.' + op)}, ${n}/${bxStarsMax()} ★`);
-                    b.innerHTML = `${op === 'd' ? OP_D : OP_X}<span class="trk-w">${_t('dv.seg.' + op)}</span><small><i>${full ? '🏆' : '★'}</i>${n}</small>${op === 'd' && fresh ? `<em>${_t('new')}</em>` : ''}`;
+                    b.innerHTML = `${op === 'd' ? OP_D : OP_X}<span class="trk-w">${_t('dv.seg.' + op)}</span>${op === 'd' && fresh ? `<em>${_t('new')}</em>` : `<small><i>${full ? '🏆' : '★'}</i>${n}</small>`}`;
                 });
                 if (was && fresh) flashEl(trkSeg, 'pop', 700);
             }
@@ -22609,7 +22623,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '99.2';
+            const APP_VERSION = '99.3';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
