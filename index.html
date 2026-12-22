@@ -1706,10 +1706,11 @@
         }
         #screen-start .mode-btn { color: var(--k-a5a3e6); border-radius: 13px; font-weight: 800; border-bottom: 4px solid transparent; }
         #screen-start .mode-btn.active {
-            background: linear-gradient(180deg, #fde047, #f59e0b);
-            border-bottom-color: #b45309;
-            color: #422006;
-            box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5);
+            /* paars, net als Alles en Niets; goud is voor de schakelaar Keer/Delen */
+            background: var(--k-4338ca);
+            border-bottom-color: var(--k-2e2a8a);
+            color: #fff;
+            box-shadow: inset 0 0 0 2px var(--k-7c75f0);
         }
         #screen-start .tables-heading {
             color: #ffffff; font-size: 1rem; font-weight: 900;
@@ -5062,10 +5063,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         @keyframes trkPop { 0% { transform: scale(0.7); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: none; } }
         body.no-motion .trk-seg.pop { animation: none; }
         @media (prefers-reduced-motion: reduce) { .trk-seg.pop { animation: none; } }
-        /* smal scherm (en Duits: langere woorden): het aantal sterren onder het woord */
-        html[lang="de"] .trk-seg:not(.hm-tabs) button { flex-wrap: wrap; align-content: center; gap: 2px 4px; }
-        html[lang="de"] .trk-seg:not(.hm-tabs) small { flex: 0 0 100%; }
-        @media (max-width: 400px) { .trk-seg:not(.hm-tabs) button { flex-wrap: wrap; align-content: center; gap: 2px 4px; } .trk-seg:not(.hm-tabs) small { flex: 0 0 100%; } }
+        /* Keer/Delen bovenaan: even groot als de schakelaar die er eerst stond */
+        #trk-seg { padding: 4px; }
+        #trk-seg button { gap: 7px; min-height: 44px; font-size: 0.98rem; }
+        #trk-seg small { font-size: 0.8rem; }
+        #trk-seg em { top: -13px; right: 2px; font-size: 0.62rem; }
+        /* Meerkeuze/Cijfers klein, naast Alles en Niets */
+        #screen-start .tables-heading .mode-switch { grid-template-columns: auto auto; width: 100%; box-sizing: border-box; padding: 3px; gap: 2px; border-radius: 14px; }
+        #screen-start .tables-heading .mode-btn { min-width: 0; height: 34px; padding: 0 5px; border-radius: 10px; border-bottom-width: 3px; font-size: 0.74rem; line-height: 1.05; text-align: center; text-shadow: none; }
+        @media (max-width: 340px) { #screen-start .tables-heading .mode-btn { padding: 0 2px; font-size: 0.7rem; } }
+        .tables-heading .mode-btn > span[aria-hidden] { display: none; }
         .day-chip { float: right; color: #fcd34d; font-size: 0.72rem; }
         .day-chip.hidden { display: none; }
         .table-btn .op { display: none; }
@@ -5229,6 +5236,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Uitdoen",
         "mk.equip": "Gebruiken",
         "close": "Sluiten",
+        "dv.what": "Wat wil je oefenen?",
         "dv.seg.x": "Keer",
         "dv.seg.d": "Delen",
         "dv.tab.x": "Keersommen",
@@ -5735,6 +5743,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Take off",
         "mk.equip": "Use",
         "close": "Close",
+        "dv.what": "What do you want to practise?",
         "dv.seg.x": "Times",
         "dv.seg.d": "Divide",
         "dv.tab.x": "Multiplying",
@@ -6603,6 +6612,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Ablegen",
         "mk.equip": "Benutzen",
         "close": "Schließen",
+        "dv.what": "Was willst du üben?",
         "dv.seg.x": "Mal",
         "dv.seg.d": "Geteilt",
         "dv.tab.x": "Malaufgaben",
@@ -8082,8 +8092,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             <div class="card start-card">
                 <div>
-                    <div class="section-label">Hoe wil je antwoorden?<span id="day-chip" class="day-chip hidden"></span></div>
-                    <div class="mode-switch" role="group" aria-label="Invoermethode">
+                    <div class="section-label"><span id="top-label">Hoe wil je antwoorden?</span><span id="day-chip" class="day-chip hidden"></span></div>
+                    <div id="mode-switch" class="mode-switch" role="group" aria-label="Invoermethode">
                         <button type="button" id="btn-mode-mc" class="mode-btn active" aria-pressed="true">
                             <span aria-hidden="true">🔘</span>
                             <span>Meerkeuze</span>
@@ -15466,6 +15476,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const was = trkSeg.classList.contains('hidden');
                 trkSeg.classList.toggle('hidden', !open);
                 document.getElementById('tables-title').classList.toggle('hidden', !!open);
+                // Is er een deeltafel open, dan staat Keer/Delen groot bovenaan en schuift Meerkeuze/Cijfers naar de regel met Alles en Niets
+                const mode = document.getElementById('mode-switch'), head = document.querySelector('.tables-heading');
+                const two = mode.parentNode === head;
+                if (two !== !!open) {
+                    const top = document.getElementById('top-label').closest('div').parentNode;
+                    top.append(open ? trkSeg : mode);
+                    head.append(open ? mode : trkSeg);
+                    document.getElementById('top-label').textContent = _t(open ? 'dv.what' : 'h.hoe_wil_je_antwoorden');
+                }
                 document.getElementById('screen-start').classList.toggle('dv', isDv());
                 const days = readDayStreak(), chip = document.getElementById('day-chip');
                 chip.classList.toggle('hidden', !open || days < 1);
@@ -22590,7 +22609,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '99.1';
+            const APP_VERSION = '99.2';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
@@ -22605,9 +22624,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const WHATS_NEW = [
                     { v: 99, items: [
                         { if: 'dv',
-                          nl: '➗ Je kunt nu ook delen! Tik boven je tafels op "Delen".',
-                          en: '➗ You can now divide too! Tap "Divide" above your tables.',
-                          de: '➗ Du kannst jetzt auch teilen! Tippe über deinen Reihen auf „Geteilt“.' },
+                          nl: '➗ Je kunt nu ook delen! Tik bovenaan op "Delen".',
+                          en: '➗ You can now divide too! Tap "Divide" at the top.',
+                          de: '➗ Du kannst jetzt auch teilen! Tippe oben auf „Geteilt“.' },
                         { if: 'dv',
                           nl: '🏆 Nieuwe bekers: word ook deelsomkampioen, en daarna rekenkampioen. Prestige doe je als je beide bekers hebt.',
                           en: '🏆 New cups: become division champion too, and then maths champion. You can start prestige once you have both cups.',
