@@ -4,6 +4,14 @@
 
 ## 2026-12-22
 
+- **v99**
+  - Geteiltaufgaben. Das Teilen durch eine Zahl öffnet sich, sobald die passende Reihe genug Sterne hat, und hat eigene Statistiken, Sterne, Belohnungen und eine eigene Bonusrunde, gespeichert unter getrennten Schlüsseln. Bestehender Fortschritt bleibt unverändert.
+  - Die gesamte Logik für Sterne, Fragen und Belohnungen läuft pro Bereich (Malnehmen oder Teilen); XP, Level, Karten und Ladensachen sind gemeinsam. Geteiltaufgaben gibt es in zwei Formen, der normalen Aufgabe und dem fehlenden Faktor, die als dieselbe Aufgabe zählen.
+  - Startbildschirm: Ein Umschalter Mal/Geteilt ersetzt die Überschrift, sobald das erste Teilen offen ist, mit gesperrten Kacheln, die zeigen, was noch fehlt. Pro Profil erscheint einmal eine kurze Erklärung.
+  - Aufgaben haben jetzt gezeichnete Zeichen (Inline-SVG, ohne Filter) und ein Antwortkästchen, das auch zeigt, was du tippst und ob es richtig war.
+  - Die Übersicht hat einen Reiter pro Aufgabenart, und der Endbildschirm zeigt, wenn sich ein neues Teilen geöffnet hat.
+  - Drei Meisterbildschirme statt einem: Einmaleins, Teilen und beides zusammen. Das Profil zeigt die Pokale. Prestige gibt es nach dem letzten Bildschirm und fängt beide Arten neu an; beim Rückgängigmachen kommt beides zurück.
+  - Das Rundenprotokoll speichert die Aufgabenart.
 - **v98**
   - Jede Boosterkarte hat jetzt eine eigene gezeichnete Szene hinter dem Symbol. Die Bilder sind flache Inline-SVGs, im Code aufgebaut, in ruhigen Momenten auf dem Startbildschirm in Blob-Bilder umgewandelt und über ein einziges Stylesheet geteilt, es wird also nichts aus dem Netz geladen.
   - Neuer Kartenaufbau: oben ein Bild, darunter ein Namensschild und auf der Naht ein Edelstein. Rahmen, Edelstein und Beschriftung folgen der Seltenheit. Die große Karte bewegt sich sanft, nur mit Transforms. Die Kartenrückseite hat ein neues Design, und Karten, die du noch nicht gefunden hast, zeigen einen schwachen Umriss ihrer Szene.
