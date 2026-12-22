@@ -2,6 +2,15 @@
 
 Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van technische wijzigingen. De versie (`v1.N`) staat in de app, onderaan het profielscherm en in de instellingen. Dit is de Nederlandse vertaling van `CHANGELOG.md`.
 
+## 2026-12-22
+
+- **v98**
+  - Elke boosterkaart heeft nu een eigen getekend tafereel achter het icoon. De tekeningen zijn vlakke inline SVG, in code opgebouwd, in rustige momenten op het startscherm omgezet naar blob-plaatjes en gedeeld via één stylesheet, dus er wordt niets van het netwerk geladen.
+  - Nieuwe kaartindeling: bovenin een tekening, daaronder een naambord en op de naad een edelsteen. Kader, edelsteen en label volgen de zeldzaamheid. De grote kaart beweegt zachtjes, alleen met transforms. De achterkant van de kaart heeft een nieuw ontwerp, en kaarten die je nog niet hebt gevonden tonen een vage schim van hun tekening.
+  - Lege vakjes en kaarten zijn even hoog tijdens het openen van een pakje, zodat niets verspringt.
+  - Smalle en lage telefoons: lange kaartnamen, het saldo in de winkel, de kop van het startscherm, de naam van de speler en de labels op het eindscherm worden niet meer afgekapt, en de heatmap in de samenvatting houdt zijn formaat en schuift als dat nodig is.
+  - Leesbare tekstkleuren in het lichte thema voor vensters, de samenvatting, de details van de heatmap, de winkel en de kampioenskaart.
+
 ## 2026-12-21
 
 - **v97**

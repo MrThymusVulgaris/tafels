@@ -3037,73 +3037,86 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .r-rare { --rc: #38bdf8; --rg: rgba(56, 189, 248, 0.55); }
         .r-epic { --rc: #c084fc; --rg: rgba(192, 132, 252, 0.65); }
         .r-legend { --rc: #fbbf24; --rg: rgba(251, 191, 36, 0.75); }
-        /* ----- kaartontwerp: kader en glans per zeldzaamheid, achtergrond en patroon per effect ----- */
-        .bx-card { --t1: #2b2a7a; --t2: #10124a; position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 6px 7px; min-width: 0; text-align: center; border-radius: 14px; background: linear-gradient(180deg, rgba(6, 4, 32, 0) 30%, rgba(6, 4, 32, 0.62) 100%), linear-gradient(165deg, var(--t1), var(--t2)); border: 2px solid var(--rc); box-shadow: 0 0 12px -3px var(--rg); color: #fff; overflow: hidden; font: inherit; }
-        .bx-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--pat, none); background-size: var(--pat-size, auto); -webkit-mask-image: linear-gradient(180deg, #000 0, #000 22%, rgba(0, 0, 0, 0.16) 58%, rgba(0, 0, 0, 0.1) 100%); mask-image: linear-gradient(180deg, #000 0, #000 22%, rgba(0, 0, 0, 0.16) 58%, rgba(0, 0, 0, 0.1) 100%); }
+        /* ----- kaartontwerp (v98): bovenin een eigen tekening per kaart (BX_ART), daaronder een naambord met een edelsteen op de naad.
+           Het kader, de naad, de edelsteen en het kleine label krijgen de kleur van de zeldzaamheid; het naambord de tint van het effect. ----- */
+        .bx-card { --t1: #2b2a7a; --t2: #10124a; --fr: linear-gradient(160deg, #bbf7d0, #22c55e 35%, #15803d 70%, #4ade80); position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; min-width: 0; text-align: center; border-radius: 14px; background: linear-gradient(180deg, var(--t1), var(--t2)) padding-box, var(--fr) border-box; border: 2px solid transparent; box-shadow: 0 0 12px -3px var(--rg); color: #fff; overflow: hidden; font: inherit; }
         .bx-card::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-        .t-xp { --t1: var(--k-2b2a7a); --t2: var(--k-10124a); --pat: radial-gradient(circle, rgba(255, 255, 255, 0.3) 1.2px, transparent 1.8px); --pat-size: 14px 14px; }
-        .t-speed { --t1: #0e6377; --t2: #082f49; --pat: repeating-linear-gradient(115deg, rgba(125, 211, 252, 0.28) 0 2px, transparent 2px 13px); }
-        .t-hard { --t1: #8a1c1c; --t2: #3b0a0a; --pat: repeating-linear-gradient(45deg, rgba(251, 146, 60, 0.24) 0 3px, transparent 3px 12px), repeating-linear-gradient(-45deg, rgba(251, 146, 60, 0.14) 0 2px, transparent 2px 12px); }
-        .t-streak { --t1: #a3410f; --t2: #450a0a; --pat: radial-gradient(ellipse at 50% 26%, rgba(253, 224, 71, 0.6), transparent 58%), radial-gradient(circle at 18% 14%, rgba(251, 146, 60, 0.4), transparent 40%); }
-        .t-timing { --t1: #166534; --t2: #052e16; --pat: linear-gradient(rgba(134, 239, 172, 0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(134, 239, 172, 0.22) 1px, transparent 1px); --pat-size: 15px 15px; }
-        .t-treasure { --t1: #854d0e; --t2: #2d1503; --pat: repeating-conic-gradient(rgba(251, 191, 36, 0.22) 0 25%, transparent 0 50%); --pat-size: 18px 18px; }
-        .t-guard { --t1: #1e4a7a; --t2: #0b1b34; --pat: radial-gradient(circle, transparent 5px, rgba(147, 197, 253, 0.3) 5.5px, rgba(147, 197, 253, 0.3) 7px, transparent 7.5px); --pat-size: 20px 20px; }
-        .t-star { --t1: #7e22ce; --t2: #2e0a4f; --pat: radial-gradient(circle, rgba(244, 114, 182, 0.45) 2px, transparent 2.6px); --pat-size: 17px 17px; }
-        .t-combo { --t1: #9d174d; --t2: #2a0a4a; --pat: repeating-conic-gradient(from 0deg at 50% 38%, rgba(255, 255, 255, 0.14) 0 9deg, transparent 9deg 18deg); }
-        .r-common.bx-card { border-color: #16a34a; }
+        .r-rare.bx-card { --fr: linear-gradient(160deg, #e0f2fe, #38bdf8 30%, #0369a1 65%, #7dd3fc); }
+        .r-epic.bx-card { --fr: linear-gradient(160deg, #f5d0fe, #c084fc 28%, #7e22ce 60%, #f0abfc 85%, #a855f7); }
+        .r-legend.bx-card { --fr: linear-gradient(140deg, #fff3b0, #f59e0b 30%, #b45309 55%, #fde68a 80%, #f59e0b); }
+        .t-xp { --t1: #2f2a86; --t2: #14124d; }
+        .t-speed { --t1: #0e5a70; --t2: #072a40; }
+        .t-hard { --t1: #7c1d1d; --t2: #350a0a; }
+        .t-streak { --t1: #8a350f; --t2: #3b0a0a; }
+        .t-timing { --t1: #14582f; --t2: #052a14; }
+        .t-treasure { --t1: #744310; --t2: #2d1503; }
+        .t-guard { --t1: #1d4470; --t2: #0b1b34; }
+        .t-star { --t1: #6b21a8; --t2: #2a0a4a; }
+        .t-combo { --t1: #86184a; --t2: #2a0a3a; }
+        .bx-art { position: relative; flex: 1 1 auto; display: grid; place-items: center; min-height: 64px; overflow: hidden; }
+        .bx-bg { position: absolute; inset: 0; background-position: 50% 50%; background-size: cover; background-repeat: no-repeat; }
+        .bx-art::after { content: ''; position: absolute; inset: 3px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 9px 9px 3px 3px; pointer-events: none; }
+        .bx-body { position: relative; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 10px 6px 6px; border-top: 2px solid var(--rc); box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.35); }
+        .bx-gem { position: absolute; left: 50%; top: -1px; width: 44px; height: 18px; transform: translate(-50%, -50%); overflow: visible; }
         /* v78: glans = laag zo breed als één verlooptegel, verschoven met transform (was background-position: elk beeld opnieuw tekenen). Ruststand = oude background-position. */
-        .r-rare.bx-card::after { inset: 0 auto 0 0; width: 260%; background: linear-gradient(115deg, transparent 40%, rgba(186, 230, 253, 0.3) 50%, transparent 60%); transform: translateX(-70.77%); }
-        .r-epic.bx-card { box-shadow: 0 0 14px -2px var(--rg), inset 0 0 12px rgba(192, 132, 252, 0.35); }
-        .r-epic.bx-card::after { background: linear-gradient(115deg, transparent 15%, rgba(244, 114, 182, 0.2) 30%, rgba(103, 232, 249, 0.2) 45%, rgba(253, 224, 71, 0.18) 60%, transparent 75%); inset: 0 auto 0 0; width: 300%; transform: translateX(-26.67%); mix-blend-mode: screen; }
-        .r-legend.bx-card { border: 3px solid transparent; background: linear-gradient(180deg, rgba(6, 4, 32, 0) 30%, rgba(6, 4, 32, 0.62) 100%) padding-box, linear-gradient(165deg, var(--t1), var(--t2)) padding-box, linear-gradient(140deg, #fff3b0, #f59e0b 30%, #b45309 55%, #fde68a 80%, #f59e0b) border-box; box-shadow: 0 0 18px -1px var(--rg), inset 0 0 14px rgba(251, 191, 36, 0.3); }
+        .r-rare.bx-card::after { inset: 0 auto 0 0; width: 260%; background: linear-gradient(115deg, transparent 40%, rgba(186, 230, 253, 0.3) 50%, transparent 60%); transform: translateX(-92.31%); }
+        .r-epic.bx-card { box-shadow: 0 0 14px -2px var(--rg); }
+        .r-epic.bx-card::after { background: linear-gradient(115deg, transparent 15%, rgba(244, 114, 182, 0.2) 30%, rgba(103, 232, 249, 0.2) 45%, rgba(253, 224, 71, 0.18) 60%, transparent 75%); inset: 0 auto 0 0; width: 300%; transform: translateX(-100%); mix-blend-mode: screen; }
+        .r-legend.bx-card { border-width: 3px; box-shadow: 0 0 18px -1px var(--rg); }
         .r-legend.bx-card::after { inset: 0 auto 0 0; width: 250%; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.42) 50%, transparent 65%); animation: bxShineL 3s linear infinite; }
         @keyframes bxShineL { from { transform: translateX(-90%); } to { transform: translateX(60%); } }
         @keyframes bxShineR { from { transform: translateX(-92.31%); } to { transform: translateX(61.54%); } }
         @keyframes bxShineE { from { transform: translateX(-100%); } to { transform: translateX(66.67%); } }
         .bx-card.big.r-rare::after, .bxo-front .r-rare.bx-card::after { animation: bxShineR 3.6s linear infinite; }
         .bx-card.big.r-epic::after, .bxo-front .r-epic.bx-card::after { animation: bxShineE 3.6s linear infinite; }
-        .bx-ico { display: grid; place-items: center; width: 1.45em; height: 1.45em; font-size: 1.9rem; line-height: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.24), transparent 70%); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45)); }
-        .r-rare .bx-ico { background: radial-gradient(circle, rgba(125, 211, 252, 0.4), transparent 70%); }
-        .r-epic .bx-ico { background: radial-gradient(circle, rgba(240, 171, 252, 0.5), transparent 70%); }
-        .r-legend .bx-ico { background: radial-gradient(circle, rgba(255, 240, 170, 0.6), rgba(251, 191, 36, 0.2) 55%, transparent 72%); }
-        .bx-name { font-size: 0.8rem; font-weight: 900; line-height: 1.1; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 8px rgba(0, 0, 0, 0.5); }
+        .bx-ico { position: relative; z-index: 1; display: grid; place-items: center; width: 1.45em; height: 1.45em; font-size: 2.1rem; line-height: 1; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5)); }
+        .bx-ico.own { visibility: hidden; }   /* de tekening is hier zelf het icoon */
+        .bx-name { font-size: 0.8rem; font-weight: 900; line-height: 1.1; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
         .r-rare .bx-name { color: #bae6fd; }
-        .r-epic .bx-name, .r-legend .bx-name { text-shadow: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 5px rgba(0, 0, 0, 0.45)); }
-        .r-epic .bx-name { background-image: linear-gradient(90deg, #f0abfc, #93c5fd, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+        .r-epic .bx-name, .r-legend .bx-name { text-shadow: none; }
+        .r-epic .bx-name { background-image: linear-gradient(90deg, #f5d0fe, #bfdbfe, #f5d0fe); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
         /* Gouden naam staat stil (een stromend verloop moet elk beeld opnieuw getekend worden); de glans over de kaart (bxShineL) beweegt wel */
-        .r-legend .bx-name { background-image: linear-gradient(100deg, #fde68a, #fff7c2 40%, #f59e0b 60%, #fde68a); background-size: 200% 100%; background-position: 40% 0; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-        .bx-type { display: none; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--k-e0e7ff); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
-        .bx-text { font-size: 0.64rem; font-weight: 700; color: var(--k-f1f5ff); line-height: 1.2; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.55); }
-        .bx-rar { margin-top: 3px; padding: 1px 7px; border-radius: 999px; font-size: 0.56rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--k-0b1020); background: var(--rc); }
-        .bx-rar::before { content: '●'; margin-right: 3px; }
-        .r-rare .bx-rar::before { content: '◆'; }
-        .r-epic .bx-rar::before { content: '✦'; }
-        .r-legend .bx-rar { background: linear-gradient(90deg, #fde68a, #f59e0b); }
-        .r-legend .bx-rar::before { content: '★'; }
-        .bx-count { position: absolute; top: 4px; right: 6px; z-index: 2; font-size: 0.7rem; font-weight: 900; color: #fde047; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
-        .bx-tick { display: none; position: absolute; top: 3px; left: 6px; z-index: 2; font-size: 0.8rem; font-weight: 900; color: #4ade80; }
+        .r-legend .bx-name { background-image: linear-gradient(100deg, #fde68a, #fff7c2 45%, #fbbf24); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+        .bx-type { display: none; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #c7d2fe; }
+        .bx-text { text-wrap: balance; font-size: 0.66rem; font-weight: 700; color: #f1f5ff; line-height: 1.22; }
+        .bx-rar { margin-top: 1px; font-size: 0.56rem; font-weight: 900; letter-spacing: 0.1em; margin-right: -0.1em; text-transform: uppercase; color: var(--rc); }
+        .bx-count { position: absolute; top: 5px; right: 5px; z-index: 2; padding: 1px 6px; border-radius: 999px; font-size: 0.68rem; line-height: 1.35; font-weight: 900; color: #fde047; background: rgba(8, 5, 40, 0.78); }
+        .bx-tick { display: none; position: absolute; top: 5px; left: 5px; z-index: 4; width: 20px; height: 20px; border-radius: 50%; font-size: 0.74rem; line-height: 20px; font-weight: 900; color: #052e16; background: #4ade80; }
         .bx-card.sel .bx-tick { display: block; }
-        .bx-card.lock, .bx-card.lock.r-legend { --t1: #2a2f4a; --t2: #1b1e36; --pat: none; border: 2px solid #475569; background: linear-gradient(165deg, #2a2f4a, #1b1e36); box-shadow: none; }
-        .bx-card.lock::before, .bx-card.lock::after { display: none; animation: none; }
+        /* nog niet gevonden: alleen een schim van de tekening */
+        .bx-card.lock, .bx-card.lock.r-legend { --t1: #2a2f4a; --t2: #1b1e36; border: 2px solid #475569; background: linear-gradient(165deg, var(--t1), var(--t2)); box-shadow: none; }
+        .bx-card.lock::after { display: none; animation: none; }
+        .bx-card.lock .bx-bg { opacity: 0.16; filter: grayscale(1); }
+        .bx-card.lock .bx-art::after { border-color: rgba(255, 255, 255, 0.1); }
+        .bx-card.lock .bx-body { border-top-color: rgba(148, 163, 184, 0.35); box-shadow: none; }
         .bx-card.lock .bx-name, .bx-card.lock.r-legend .bx-name, .bx-card.lock.r-epic .bx-name { background-image: none; -webkit-text-fill-color: #94a3b8; color: #94a3b8; animation: none; }
-        .bx-card.lock .bx-ico { background: radial-gradient(circle, rgba(255, 255, 255, 0.09), transparent 70%); opacity: 0.7; }
-        .bx-card.lock .bx-rar { display: none; }
+        .bx-card.lock .bx-ico { opacity: 0.7; }
+        .bx-card.lock :is(.bx-rar, .bx-gem) { display: none; }
         .bx-card.pickable { cursor: pointer; }
         .bx-card.sel { transform: translateY(-2px); box-shadow: 0 0 0 3px #4ade80, 0 0 16px rgba(74, 222, 128, 0.6); }
         .bx-card.dim { opacity: 0.4; }
         button.bx-card { cursor: pointer; }
-        .bx-card.mini { min-height: 116px; justify-content: center; gap: 3px; padding: 8px 3px 6px; }
+        .bx-card.mini { min-height: 132px; }
         .bx-card.mini .bx-text { display: none; }
-        .bx-card.mini .bx-rar { letter-spacing: 0.03em; font-size: 0.52rem; padding: 1px 6px; }
-        .bx-card.mini::before { -webkit-mask-image: linear-gradient(180deg, #000 0, #000 14%, rgba(0, 0, 0, 0.14) 50%, rgba(0, 0, 0, 0.08) 100%); mask-image: linear-gradient(180deg, #000 0, #000 14%, rgba(0, 0, 0, 0.14) 50%, rgba(0, 0, 0, 0.08) 100%); }
+        .bx-card.mini .bx-body { min-height: 46px; padding: 9px 3px 5px; }
+        .bx-card.mini .bx-rar { letter-spacing: 0.05em; margin-right: -0.05em; font-size: 0.52rem; }
         .bx-card.mini .bx-name { font-size: 0.7rem; }
         .bx-grid.mini { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
-        .bx-card.big { width: min(72vw, 290px); aspect-ratio: 5 / 7; max-height: 62vh; justify-content: center; gap: 9px; padding: 16px 12px; border-radius: 20px; border-width: 4px; animation: bxEnter 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
-        .bx-card.big .bx-ico { font-size: 4.4rem; }
+        .bx-card.big { width: min(72vw, 290px); aspect-ratio: 5 / 7; max-height: 62vh; border-radius: 20px; border-width: 5px; animation: bxEnter 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .bx-card.big .bx-ico { font-size: 5rem; }
         .bx-card.big .bx-name { font-size: 1.4rem; }
         .bx-card.big .bx-type { display: block; }
         .bx-card.big .bx-text { font-size: 1rem; line-height: 1.3; }
-        .bx-card.big .bx-rar { font-size: 0.78rem; padding: 3px 12px; }
+        .bx-card.big .bx-rar { font-size: 0.8rem; margin-top: 3px; }
+        .bx-card.big .bx-body { gap: 6px; padding: 20px 12px 13px; border-top-width: 3px; }
+        :is(.bx-card.big, .bxo-front .bx-card) .bx-gem { width: 88px; height: 36px; top: -2px; }
+        :is(.bx-card.big, .bxo-front .bx-card) .bx-art::after { inset: 6px; border-width: 1.5px; border-radius: 11px 11px 4px 4px; }
+        /* alleen de ene grote kaart leeft: de tekening schuift langzaam, het icoon zweeft (allebei transform) */
+        :is(.bx-card.big, .bxo-front .bx-card):not(.lock) .bx-bg { animation: bxDrift 9s ease-in-out infinite alternate; }
+        :is(.bx-card.big, .bxo-front .bx-card):not(.lock) .bx-ico { animation: bxHover 3.2s ease-in-out infinite alternate; }
+        @keyframes bxDrift { from { transform: scale(1.02); } to { transform: scale(1.14); } }
+        @keyframes bxHover { from { transform: translateY(3px); } to { transform: translateY(-5px); } }
+        body.no-motion :is(.bx-bg, .bx-ico) { animation: none !important; }
         .bxv-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-height: 100%; }
         #bx-view { background: rgba(var(--r-080528), 0.94); }
         .bxv-own { font-size: 0.85rem; font-weight: 800; color: var(--k-e0e7ff); text-align: center; }
@@ -3113,8 +3126,8 @@ body.no-motion .input-zone-bg { animation: none !important; }
         /* ----- NIEUW: gouden gloed en lint voor een kaart die je nog niet eerder had gezien ----- */
         /* Gloed om kaarten: vaste box-shadow. Een box-shadow die zelf ademt, moet de telefoon elk beeld opnieuw tekenen;
            bij de grote kaart ademt in plaats daarvan een los gloedlaagje (.bx-pgl) dat alleen van opacity verandert. */
-        .bx-card.is-new { box-shadow: 0 0 0 2px #fde047, 0 0 12px 1px rgba(253, 224, 71, 0.75), inset 0 0 12px rgba(253, 224, 71, 0.35); }
-        .bx-card.big.is-new, .bxo-front .bx-card.is-new { box-shadow: 0 0 0 3px #fde047, 0 0 22px 3px rgba(253, 224, 71, 0.6), inset 0 0 18px rgba(253, 224, 71, 0.35); }
+        .bx-card.is-new { box-shadow: 0 0 0 2px #fde047, 0 0 12px 1px rgba(253, 224, 71, 0.75); }
+        .bx-card.big.is-new, .bxo-front .bx-card.is-new { box-shadow: 0 0 0 3px #fde047, 0 0 22px 3px rgba(253, 224, 71, 0.6); }
         .bx-pgl { position: absolute; inset: 0; border-radius: 20px; pointer-events: none; opacity: 0; }
         .bxo-big .bx-pgl { border-radius: 18px; }
         .bxo-big:not(.flipped) .bx-pgl { box-shadow: 0 0 46px 10px var(--bk); animation: bxPgl 1.6s ease-in-out infinite; }
@@ -3234,22 +3247,26 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .bxo-big.leaving { animation: bxLeave 0.3s ease-in forwards; }
         @keyframes bxLeave { to { transform: translateY(80px) scale(0.3); opacity: 0; } }
         .bxo-face { position: absolute; inset: 0; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; align-items: center; justify-content: center; }
-        .bxo-back { background: linear-gradient(145deg, #7c3aed, #2563eb 55%, #db2777); border: 4px solid #fde68a; font-size: 4.5rem; box-shadow: 0 0 30px rgba(168, 85, 247, 0.8); }
+        .bxo-back { background: linear-gradient(160deg, #4c1d95, #1e1b6b 55%, #581c87); border: 5px solid #fde68a; box-shadow: 0 0 30px rgba(168, 85, 247, 0.8); }
         .bxo-front { transform: rotateY(180deg); }
-        .bxo-front .bx-card { width: 100%; height: 100%; justify-content: center; gap: 8px; border-width: 4px; border-radius: 18px; padding: 14px 10px; box-shadow: 0 0 36px 4px var(--rg); }
-        .bxo-front .bx-ico { font-size: 4.2rem; }
-        .bxo-front .bx-name { font-size: 1.25rem; }
-        .bxo-front .bx-text { font-size: 0.9rem; }
-        .bxo-front .bx-rar { font-size: 0.78rem; }
+        .bxo-front .bx-card { width: 100%; height: 100%; border-width: 5px; border-radius: 18px; box-shadow: 0 0 36px 4px var(--rg); }
+        .bxo-front .bx-ico { font-size: 4.4rem; }
+        .bxo-front .bx-name { font-size: 1.2rem; }
+        .bxo-front .bx-text { font-size: 0.88rem; }
+        .bxo-front .bx-rar { font-size: 0.74rem; margin-top: 2px; }
+        .bxo-front .bx-body { gap: 5px; padding: 19px 10px 11px; border-top-width: 3px; }
         .bxo-burst { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(circle, #fff 0%, var(--rc, #f0abfc) 35%, transparent 70%); }
         .bxo-burst.go { animation: bxBurst 0.9s ease-out forwards; }
         @keyframes bxBurst { 0% { transform: scale(0.3); opacity: 1; } 100% { transform: scale(14); opacity: 0; } }
         .bxo-slots { position: relative; z-index: 2; width: 100%; max-width: 440px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-        .bxo-slot { min-height: 96px; border-radius: 14px; border: 2px dashed rgba(167, 139, 250, 0.4); }
-        .bxo-slots .bx-card { padding: 6px 4px 5px; animation: bxEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
-        .bxo-slots .bx-ico { font-size: 1.5rem; }
+        .bxo-slot { border-radius: 14px; border: 2px dashed rgba(167, 139, 250, 0.4); }
+        .bxo:not(.done) .bxo-slots > * { height: 118px; }   /* leeg vakje en kaart even hoog: niets verspringt */
+        .bxo-slots .bx-card { animation: bxEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .bxo:not(.done) .bxo-slots .bx-body { padding: 9px 3px 5px; }
+        .bxo-slots .bx-ico { font-size: 1.8rem; }
         .bxo-slots .bx-name { font-size: 0.7rem; }
-        .bxo-slots .bx-text { font-size: 0.58rem; }
+        .bxo:not(.done) .bxo-slots .bx-text { display: none; }
+        .bxo:not(.done) .bxo-slots .bx-rar { font-size: 0.52rem; letter-spacing: 0.05em; margin-right: -0.05em; }
         .bxo-actions { position: relative; z-index: 2; display: flex; gap: 10px; min-height: 46px; width: 100%; max-width: 440px; justify-content: center; }
         .bxo-actions .bx-btn { flex: 1; font-size: 0.92rem; padding: 0 10px; white-space: nowrap; }
         .bxo-actions .hidden { display: none; }
@@ -3257,11 +3274,13 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .bxo.done .bxo-stage { display: none; }
         .bxo.done .bxo-top { padding-top: 30px; }
         .bxo.done .bxo-slots { flex: 1; grid-template-columns: 1fr; align-content: center; max-width: 340px; gap: 10px; }
-        .bxo.done .bxo-slots .bx-card { display: grid; grid-template-columns: 52px 1fr; grid-template-areas: 'ico name' 'ico text' 'ico rar'; column-gap: 12px; row-gap: 1px; align-items: center; text-align: left; padding: 10px 14px; }
-        .bxo.done .bxo-slots .bx-ico { grid-area: ico; font-size: 2.2rem; text-align: center; }
-        .bxo.done .bxo-slots .bx-name { grid-area: name; font-size: 0.95rem; }
-        .bxo.done .bxo-slots .bx-text { grid-area: text; display: block; font-size: 0.72rem; }
-        .bxo.done .bxo-slots .bx-rar { grid-area: rar; justify-self: start; }
+        .bxo.done .bxo-slots .bx-card { flex-direction: row; text-align: left; min-height: 92px; }
+        .bxo.done .bxo-slots .bx-art { flex: 0 0 92px; }
+        .bxo.done .bxo-slots .bx-ico { font-size: 2.4rem; }
+        .bxo.done .bxo-slots .bx-body { flex: 1 1 0; min-width: 0; align-items: flex-start; gap: 3px; padding: 9px 12px 9px 17px; border-top: 0; border-left: 2px solid var(--rc); }
+        .bxo.done .bxo-slots .bx-gem { left: -1px; top: 50%; width: 40px; height: 16px; transform: translate(-50%, -50%) rotate(90deg); }
+        .bxo.done .bxo-slots .bx-name { font-size: 0.95rem; }
+        .bxo.done .bxo-slots .bx-text { font-size: 0.74rem; }
 
         /* ----- BOOSTER-ANIMATIES: pakje, onthulling per zeldzaamheid, lijst en verzameling ----- */
         @keyframes bxTwinkle { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.16) rotate(9deg); } }
@@ -3284,7 +3303,10 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .bxo-big.r-legend { --bk: rgba(251, 191, 36, 0.95); }
         .bxo-back { overflow: hidden; }
         .bxo-back::before { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, 0.5) 50%, transparent 64%); transform: translateX(-120%); animation: bxShineX 2.4s linear infinite; will-change: transform; }
-        .bxo-back span { position: relative; display: inline-block; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.4)); animation: bxTwinkle 1.5s ease-in-out infinite; }
+        .bxo-bk { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .bxo-back span { position: relative; display: block; width: 34%; animation: bxBackPulse 1.5s ease-in-out infinite; }
+        .bxo-back span svg { display: block; width: 100%; height: auto; }
+        @keyframes bxBackPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
         .bxo-big .bxo-back { box-shadow: 0 0 24px 0 var(--bk); }
 
         /* onthulling: landing, pulserende gloed per zeldzaamheid, label met pop en glans, sprankels */
@@ -3294,9 +3316,6 @@ body.no-motion .input-zone-bg { animation: none !important; }
         @keyframes bxLandSm { 0%, 100% { transform: rotateY(180deg) scale(1); } 40% { transform: rotateY(180deg) scale(1.04); } }
         .bxo-big.flipped .bxo-front .bx-rar { animation: bxRarPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s backwards; }
         @keyframes bxRarPop { from { transform: scale(0) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
-        .r-rare .bx-rar, .r-epic .bx-rar, .r-legend .bx-rar { position: relative; overflow: hidden; }
-        .bxo-front .bx-rar::after, .bx-card.big .bx-rar::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; --shw: 0.4; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: bxNewShine 2.4s ease-in-out 1.2s infinite; }
-        .r-common .bx-rar::after { display: none; }
         .bx-spark { position: absolute; left: 50%; top: 50%; z-index: 6; width: var(--s, 12px); height: var(--s, 12px); margin: calc(var(--s, 12px) / -2) 0 0 calc(var(--s, 12px) / -2); background: var(--c, #fff); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); pointer-events: none; opacity: 0; animation: bxSpark var(--t, 1.1s) ease-out var(--w, 0s) forwards; }
         @keyframes bxSpark {
             0% { transform: translate(0, 0) scale(0) rotate(0deg); opacity: 0; }
@@ -3360,7 +3379,6 @@ body.no-motion .bxo-back span,
 body.no-motion .bxo-big.flipped .bxo-front,
 body.no-motion .bxo-big .bxo-front .bx-card,
 body.no-motion .bxo-big .bxo-front .bx-rar,
-body.no-motion .bx-rar::after,
 body.no-motion .bxo.done .bxo-title,
 body.no-motion .bxo.done .bxo-slots .bx-card,
 body.no-motion .bxo.done .bxo-actions .bx-btn,
@@ -3381,7 +3399,7 @@ body.no-motion .r-legend.bx-card::after,
 body.no-motion .bx-pack.big,
 body.no-motion .bxo-rays { animation: none !important; }
         @media (max-width: 405px) { #btn-open-heatmap span:last-child { display: none; } }
-        @media (max-height: 680px) { .bxo:not(.done) .bxo-slots .bx-text { display: none; } .bxo-slot { min-height: 70px; } .bxo-top { padding-top: 28px; } }
+        @media (max-height: 680px) { .bxo:not(.done) .bxo-slots > * { height: 96px; } .bxo-slots .bx-art { min-height: 40px; } .bxo-top { padding-top: 28px; } }
 
 
         /* ============================================================================
@@ -4533,7 +4551,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 radial-gradient(125% 92% at var(--cx) var(--cy), #0e5530 0%, #0a3d22 28%, #04190d 66%, #010904 100%);
         }
         /* nog niet gevonden kaarten in de verzameling: groen in plaats van grijsblauw */
-        html.xmas .bx-card.lock, html.xmas .bx-card.lock.r-legend { --t1: #1b4a31; --t2: #0b2a1a; border-color: #3d7a58; background: linear-gradient(165deg, #1b4a31, #0b2a1a); }
+        html.xmas .bx-card.lock, html.xmas .bx-card.lock.r-legend { --t1: #1b4a31; --t2: #0b2a1a; border-color: #3d7a58; }
         html.xmas .bx-card.lock .bx-name { -webkit-text-fill-color: #9fc7b0; color: #9fc7b0; }
         /* logo: groen met een kerstmuts. De muts zit in het logo-symbool (in de <use>-kopie werken alleen geërfde waarden, vandaar --xm-hat) */
         .lgm-hat { display: var(--xm-hat, none); }
@@ -4850,6 +4868,73 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         @keyframes nyNum { 0% { opacity: 0; transform: scale(1.7); } 18% { opacity: 1; transform: scale(1); } 78% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0.85); } }
         @keyframes nyFade { 0%, 100% { opacity: 0; } 8%, 86% { opacity: 1; } }
         body.no-motion .ny-in { animation-name: nyFade; }
+        /* ============================================================================
+           17. LAATSTE OPMAAKRONDE (v98): smalle en lage telefoons, en leesbare tekst in het eenhoornthema
+           ============================================================================ */
+        /* met pakjes op de teller is er geen plek voor het woord "Overzicht": anders schuift de knop over de titel */
+        @media (max-width: 460px) { .btn-boost.has-packs + #btn-open-heatmap span:last-child { display: none; } }
+        @media (max-width: 350px) {
+            #screen-start .brand { gap: 5px; }
+            #screen-start .brand-icon { width: 28px; height: 28px; }
+            #screen-start .brand-title { font-size: 0.84rem; }
+            #screen-start .btn-header { padding: 0 7px; }
+            #screen-start .btn-boost.has-packs { padding: 0 4px 0 6px; gap: 3px; }
+            .header-actions { gap: 4px; }
+            .hp-bar { display: none; }
+            .hp-xp { margin-left: auto; }
+            .hero-profile .hp-name { flex-shrink: 0; max-width: 40%; }
+            .mk-head { gap: 5px; }
+            .mk-title { font-size: 1rem; }
+            .mk-wallet { padding: 0 9px 0 6px; gap: 4px; font-size: 0.82rem; }
+            .mk-wallet small { display: none; }
+            #screen-heatmap .heatmap-top { gap: 5px; }
+            #screen-heatmap .heatmap-heading { font-size: 0.74rem; }
+            #screen-heatmap .btn-reset-stats { padding: 0 6px; font-size: 0.62rem; }
+            .bx-card.mini .bx-name { font-size: 0.66rem; }
+        }
+        .bn-quit.armed, #btn-quit.armed { font-size: 0.62rem; padding: 0 2px; }
+        .bn-later { min-height: 40px; }
+        .bx-link { min-height: 36px; }
+        /* eindscherm met twee kolommen: het hele woord op twee regels in plaats van "Boost..." */
+        .vx-stage.vx-2col .vx-lab { white-space: normal; text-overflow: clip; font-size: clamp(9px, calc(var(--rh) * 0.32), 11.5px); line-height: 1.05; }
+        @media (max-width: 350px) { .vx-stage.vx-2col .vx-lab { font-size: 9px; letter-spacing: -0.02em; } }
+        @media (max-width: 400px) {
+            .vx-stage.vx-2col .vx-row { grid-template-columns: minmax(0, 1fr) auto; padding-left: 7px; }
+            .vx-stage.vx-2col .vx-ico { position: absolute; left: 2px; opacity: 0; }   /* blijft bestaan: de vonken vertrekken hier */
+        }
+        /* samenvatting: de heatmap wordt nooit platgedrukt; past het niet, dan schuift het venster en blijven de knoppen staan */
+        #screen-summary .card { overflow-y: auto; overscroll-behavior: contain; }
+        #screen-summary .heatmap-panel { flex: 1 0 auto; }
+        #screen-summary .heatmap-matrix-wrap { flex: 1 0 clamp(250px, 72vw, 300px); }
+        #screen-summary .heatmap-grid { height: auto; align-self: stretch; }
+        #screen-summary .end-actions { position: sticky; bottom: 0; z-index: 3; background: var(--k-0f0c3a); box-shadow: 0 6px 0 8px var(--k-0f0c3a); }
+        /* kampioenskaart: vijf vakjes als 3 + 2, met de onderste twee in het midden */
+        .chc-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        .chc-t { grid-column: span 2; }
+        .chc-t:nth-child(4):nth-last-child(2) { grid-column: 2 / span 2; }
+        .chc-t b { white-space: normal; line-height: 1.1; text-wrap: balance; }
+
+        /* eenhoornthema: wit en geel op pastel was niet te lezen */
+        html.uni :is(.bx-sheet .bx-h, .wn-list li, .heatmap-detail strong) { color: #5b1a5e; text-shadow: none; }
+        html.uni .wn-list li { background: rgba(255, 255, 255, 0.55); border-color: #e3a6cf; }
+        html.uni :is(.heatmap-heading, .hm-title-n, #screen-summary .stat-val-time, #screen-summary .extra-chip, .heatmap-detail .hd-need, .heatmap-detail .hd-count, .chest-text) { color: #b4460f; -webkit-text-fill-color: currentColor; text-shadow: none; }
+        html.uni #screen-summary .extra-chip { background: rgba(255, 255, 255, 0.6); border-color: #e9a13b; }
+        html.uni :is(#screen-summary .stat-val-score, #screen-summary .mistake-chip .good, .heatmap-detail .hd-time) { color: #15803d; }
+        html.uni :is(#screen-summary .mistakes-title, #screen-summary .mistake-chip .bad) { color: #be123c; }
+        html.uni :is(#screen-summary .stat-label, #screen-summary .stat-val-score span + span, .pp-s-lab, .hm-head) { color: #7a3f76; }
+        html.uni .hm-cell:not(.fast, .slow, .hard) { color: #8a4a8f; }
+        html.uni .table-btn:not(.selected) { color: #8a4a8f; }
+        html.uni .bx-link { color: #a21caf; }
+        html.uni .st-tip-stars, html.uni .st-tip-list .st-ic { color: #d97706; text-shadow: none; }
+        html.uni .bx-card.lock :is(.bx-type, .bx-text) { color: #8a4a8f; }
+        html.uni #bx-open :is(.st-back, .bx-btn.ghost) { color: #fff; background: rgba(15, 12, 58, 0.7); border-color: rgba(196, 181, 253, 0.6); }
+        html.uni .mk-card.r-common .mk-rar { color: #15803d; }
+        html.uni .mk-card.r-rare .mk-rar { color: #0369a1; }
+        html.uni .mk-card.r-epic .mk-rar { color: #7e22ce; }
+        html.uni .ch-card { background: linear-gradient(160deg, #6d28d9, #86198f); }
+        html.uni .chc-t { background: rgba(46, 10, 79, 0.5); }
+        html.uni .chc-t small { color: #f5d0fe; }
+        html.uni .streak-pill-badge { right: 32px; }   /* naast het eenhoorntje op de hoek, niet eronder */
 </style>
     <script>
     /* ===== Talen: Nederlands, Engels en Duits =====
@@ -6687,9 +6772,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "card.xp50.text": "+75 % XP auf jede richtige Antwort",
         "card.speed200.name": "Blitzschlag",
         "card.speed200.text": "Tempobonus +350 %",
-        "card.hard200.name": "Drachenzähmer",
+        "card.hard200.name": "Drachen\u00adzähmer",
         "card.hard200.text": "+300 % XP auf scharfe Aufgaben und Endgegner",
-        "card.chest3.name": "Schatzkammer",
+        "card.chest3.name": "Schatz\u00adkammer",
         "card.chest3.text": "Schatztruhen bringen 5× so viel",
         "card.perfect2.name": "Kronenbonus",
         "card.perfect2.text": "Perfekte Runde: +1.000 XP extra",
@@ -6699,7 +6784,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "card.star100.text": "Neuer Reihenstern: +150 % Sternbonus",
         "card.team.name": "Teamgeist",
         "card.team.text": "Für jede weitere eingesetzte Karte: +20 % XP auf richtige Antworten",
-        "card.boss.name": "Endgegnerbrecher",
+        "card.boss.name": "Endgegner\u00adbrecher",
         "card.boss.text": "Richtige Antwort bei einem Endgegner: +150 XP",
         "card.rainbow.name": "Farbset",
         "card.rainbow.text": "3 Karten verschiedener Seltenheit: +500 XP",
@@ -6707,11 +6792,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "card.perftime.text": "Perfekte Runde mit Zeitbonus: +600 XP",
         "card.xp100.name": "Goldene Runde",
         "card.xp100.text": "+150 % XP auf jede richtige Antwort",
-        "card.hard300.name": "Endgegnerjäger",
+        "card.hard300.name": "Endgegner\u00adjäger",
         "card.hard300.text": "+500 % XP auf scharfe Aufgaben und Endgegner",
-        "card.chest5.name": "Drachenschatz",
+        "card.chest5.name": "Drachen\u00adschatz",
         "card.chest5.text": "Schatztruhen bringen 8× so viel",
-        "card.speed400.name": "Kometenfinger",
+        "card.speed400.name": "Kometen\u00adfinger",
         "card.speed400.text": "Tempobonus +700 %",
         "card.hot.name": "Feuerschweif",
         "card.hot.text": "Ab einer Serie von 10: +60 % XP auf richtige Antworten",
@@ -7044,6 +7129,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 </head>
 <body>
     <div class="sky-tw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <!-- edelstenen op de naad van de boosterkaarten: hoe zeldzamer, hoe rijker -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="bxg-back" viewBox="0 0 100 140"><path d="M50 70L159.6 61.2L159.6 78.8ZM50 70L157 95.5L151.6 112.2ZM50 70L143.9 127.3L133.5 141.6ZM50 70L121.6 153.5L107.3 163.9ZM50 70L92.2 171.6L75.5 177ZM50 70L58.8 179.6L41.2 179.6ZM50 70L24.5 177L7.8 171.6ZM50 70L-7.3 163.9L-21.6 153.5ZM50 70L-33.5 141.6L-43.9 127.3ZM50 70L-51.6 112.2L-57 95.5ZM50 70L-59.6 78.8L-59.6 61.2ZM50 70L-57 44.5L-51.6 27.8ZM50 70L-43.9 12.7L-33.5 -1.6ZM50 70L-21.6 -13.5L-7.3 -23.9ZM50 70L7.8 -31.6L24.5 -37ZM50 70L41.2 -39.6L58.8 -39.6ZM50 70L75.5 -37L92.2 -31.6ZM50 70L107.3 -23.9L121.6 -13.5ZM50 70L133.5 -1.6L143.9 12.7ZM50 70L151.6 27.8L157 44.5Z" fill="#a78bfa" opacity=".16"/><rect x="5" y="5" width="90" height="130" rx="7" fill="none" stroke="#fde68a" stroke-width=".8" opacity=".8"/><rect x="8" y="8" width="84" height="124" rx="5" fill="none" stroke="#a78bfa" stroke-width=".6" opacity=".7"/><circle cx="50" cy="70" r="30" fill="#1e1b4b" stroke="#fde68a" stroke-width="1.2"/><circle cx="50" cy="70" r="26.500" fill="none" stroke="#fde68a" stroke-width="1.600" stroke-dasharray=".5 4.125" stroke-linecap="round"/><path d="M18 15Q18 20 23 20Q18 20 18 25Q18 20 13 20Q18 20 18 15ZM82 15Q82 20 87 20Q82 20 82 25Q82 20 77 20Q82 20 82 15ZM18 115Q18 120 23 120Q18 120 18 125Q18 120 13 120Q18 120 18 115ZM82 115Q82 120 87 120Q82 120 82 125Q82 120 77 120Q82 120 82 115ZM50 22Q50 26 54 26Q50 26 50 30Q50 26 46 26Q50 26 50 22ZM50 110Q50 114 54 114Q50 114 50 118Q50 114 46 114Q50 114 50 110Z" fill="#fde68a"/><path d="M28 40l3 3m0-3l-3 3M69 40l3 3m0-3l-3 3M28 97l3 3m0-3l-3 3M69 97l3 3m0-3l-3 3M14 68l3 3m0-3l-3 3M83 68l3 3m0-3l-3 3" fill="none" stroke="#c4b5fd" stroke-width="1.100" stroke-linecap="round"/></symbol>
+        <symbol id="bxg-common" viewBox="-44 -18 88 36" overflow="visible"><circle r="11" fill="#052e16"/><circle r="8.500" fill="#22c55e"/><path d="M-6-3A7 7 0 0 1 3-6.500A10 10 0 0 0-6-3Z" fill="#dcfce7"/></symbol>
+        <symbol id="bxg-rare" viewBox="-44 -18 88 36" overflow="visible"><path d="M0-16L16 0L0 16L-16 0Z" fill="#082f49"/><path d="M0-12L12 0L0 12L-12 0Z" fill="#0ea5e9"/><path d="M0-12L12 0H-12Z" fill="#7dd3fc"/><path d="M0-12L4 0L0 12L-4 0Z" fill="#e0f2fe" opacity=".75"/></symbol>
+        <symbol id="bxg-epic" viewBox="-44 -18 88 36" overflow="visible"><path d="M-34 0l7-6l7 6l-7 6ZM34 0l-7-6l-7 6l7 6Z" fill="#f0abfc" stroke="#2e1065" stroke-width="2"/><path d="M0-18L15-7V7L0 18L-15 7V-7Z" fill="#2e1065"/><path d="M0-14L12-5.500V5.500L0 14L-12 5.500V-5.500Z" fill="#a855f7"/><path d="M0-14L12-5.500L0-1L-12-5.500Z" fill="#f5d0fe"/><path d="M0-1L12-5.500V5.500L0 14Z" fill="#7e22ce"/></symbol>
+        <symbol id="bxg-legend" viewBox="-44 -18 88 36" overflow="visible"><path d="M-8 6Q-30 12-43-8Q-32-4-27-6Q-34-10-35-15Q-22-8-10-8ZM8 6Q30 12 43-8Q32-4 27-6Q34-10 35-15Q22-8 10-8Z" fill="#fbbf24" stroke="#451a03" stroke-width="2" stroke-linejoin="round"/><path d="M0-18L5.300-6.500L17.500-5L8.500 3.500L11 16L0 9.500L-11 16L-8.500 3.500L-17.500-5L-5.300-6.500Z" fill="#fde047" stroke="#451a03" stroke-width="2.500" stroke-linejoin="round"/><path d="M0-13L3.600-4.500L0 0L-3.600-4.500ZM0 0L12-3.500L6 2.500Z" fill="#fffbeb"/></symbol>
+    </svg>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo-mark" viewBox="0 0 512 512" overflow="visible"><defs>
   <linearGradient id="lgm-bg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#5b54f2"/>
@@ -8159,7 +8252,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             <div id="bxo-big" class="bxo-big hidden">
                 <i class="bx-pgl" aria-hidden="true"></i>
                 <div class="bxo-inner">
-                    <div class="bxo-face bxo-back"><span>⭐</span></div>
+                    <div class="bxo-face bxo-back"><svg class="bxo-bk" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bxg-back"/></svg><span><svg viewBox="0 0 512 512"><use href="#logo-mark"/></svg></span></div>
                     <div id="bxo-front" class="bxo-face bxo-front"></div>
                 </div>
             </div>
@@ -19253,7 +19346,104 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
             // ----- weergave -----
+            // ----- kaarttekeningen (v98): elke boosterkaart heeft een eigen landschapje als achtergrond van het icoon -----
+            // Vlakke SVG zonder filters of tekst, in code opgebouwd en één keer als achtergrondplaatje in een <style> gezet (bxArtInit).
+            // Vak 160×160; het midden (y 45..115) is in elke kaartvorm zichtbaar en het icoon staat op 80,80.
+            const BX_ART = (() => {
+                const f = (n) => +n.toFixed(1);
+                const rnd = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+                const p = (d, c, o) => `<path d="${d}" fill="${c}"${o ? ` opacity="${o}"` : ''}/>`;
+                const ln = (d, c, w, o, x) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${o ? ` opacity="${o}"` : ''}${x || ''}/>`;
+                const ci = (x, y, r, c, o) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${c}"${o ? ` opacity="${o}"` : ''}/>`;
+                const el = (x, y, a, b, c, o) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}"${o ? ` opacity="${o}"` : ''}/>`;
+                const re = (x, y, w, h, c, o, r) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}"${r ? ` rx="${r}"` : ''} fill="${c}"${o ? ` opacity="${o}"` : ''}/>`;
+                const mir = (s) => s + `<g transform="matrix(-1 0 0 1 160 0)">${s}</g>`;
+                const at = (x, y, k, s, r) => `<g transform="translate(${x} ${y})${r ? ` rotate(${r})` : ''} scale(${k})">${s}</g>`;
+                let gi = 0;
+                const sky = (...c) => { const id = 'g' + (++gi); return `<linearGradient id="${id}" x2="0" y2="1">${c.map((k, i) => `<stop offset="${f(i / (c.length - 1))}" stop-color="${k}"/>`).join('')}</linearGradient><rect width="160" height="160" fill="url(#${id})"/>`; };
+                const glow = (x, y, r, c, o) => { const id = 'g' + (++gi); return `<radialGradient id="${id}"><stop stop-color="${c}" stop-opacity="${o || 0.8}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id})"/>`; };
+                const stars = (n, s, h, c) => { const q = rnd(s); let o = ''; for (let i = 0; i < n; i++) o += ci(q() * 160, q() * h, 0.5 + q() * 1.1, c || '#fff', f(0.4 + q() * 0.6)); return o; };
+                const spark = (x, y, r, c, o) => p(`M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z`, c, o);
+                const rays = (x, y, n, c, o, a0) => { let d = ''; for (let i = 0; i < n; i++) { const a = (i / n) * 6.2832 + (a0 || 0), w = 3.1416 / n / 1.1; d += `M${x} ${y}L${f(x + 170 * Math.cos(a - w / 2))} ${f(y + 170 * Math.sin(a - w / 2))}L${f(x + 170 * Math.cos(a + w / 2))} ${f(y + 170 * Math.sin(a + w / 2))}Z`; } return p(d, c, o); };
+                const ridge = (y, a, w, s, c) => { const q = rnd(s); let d = `M-5 160V${y}`; for (let x = 0, i = 0; x <= 170; x += w * (0.7 + q() * 0.6), i++) d += `L${f(x)} ${f(y - (i % 2 ? a * (0.55 + q() * 0.45) : a * 0.15 * q()))}`; return p(d + 'L175 ' + y + 'V160Z', c); };
+                const hill = (y, a, c, ph) => { let d = `M-5 165V${y}`; for (let x = 0; x <= 165; x += 11) d += `L${x} ${f(y + a * Math.sin(x / 26 + (ph || 0)))}`; return p(d + 'V165Z', c); };
+                const cloud = (x, y, k, c, o) => at(x, y, k, p('M-22 8a8 8 0 0 1 2-15a11 11 0 0 1 20-5a9 9 0 0 1 15 6a7.500 7.500 0 0 1 4 14Z', c, o));
+                const pine = (x, y, k, c) => at(x, y, k, p('M0-30L8-17H4L11-6H5L13 5H2V10H-2V5H-13L-5-6H-11L-4-17H-8Z', c));
+                const bolt = (x, y, k, c, o) => at(x, y, k, p('M4-30L-10 3H-1L-7 30L12-6H2L10-30Z', c, o));
+                const gear = (x, y, r, n, c, o, h) => { let d = ''; for (let i = 0; i < n; i++) { const a = (i / n) * 6.2832, b = 3.1416 / n; [[r * 0.8, -b * 0.95], [r, -b * 0.55], [r, b * 0.55], [r * 0.8, b * 0.95]].forEach(([q, e], j) => { d += `${i || j ? 'L' : 'M'}${f(x + q * Math.cos(a + e))} ${f(y + q * Math.sin(a + e))}`; }); } return p(d + 'Z', c, o) + ci(x, y, r * 0.52, h) + ci(x, y, r * 0.2, c, o); };
+                const coins = (x0, x1, y, s) => { const q = rnd(s); let o = ''; for (let i = 0; i < 34; i++) { const x = x0 + q() * (x1 - x0), m = (x0 + x1) / 2, up = 1 - Math.abs(x - m) / ((x1 - x0) / 2); const cy = y - up * 20 * q(); o += el(f(x), f(cy + 1.6), 6, 3.2, '#92400e') + el(f(x), f(cy), 6, 3.2, i % 3 ? '#fbbf24' : '#fde68a'); } return o; };
+                const flags = (y, c) => { let o = ln(`M-4 ${y}Q80 ${y + 26} 164 ${y}`, '#fff', 0.8, 0.5); for (let i = 0; i < 9; i++) { const x = 8 + i * 18, t = x / 160, yy = y + 52 * t * (1 - t); o += p(`M${x - 5} ${f(yy)}H${x + 5}L${x} ${f(yy + 11)}Z`, c[i % c.length]); } return o; };
+                const A = {
+                    // gewoon
+                    xp10: () => sky('#0b1040', '#3b2a8c', '#c084fc') + stars(34, 5, 110) + el(80, 78, 74, 15, '#a78bfa', 0.28) + el(80, 78, 54, 9, '#fde68a', 0.3) + spark(28, 58, 9, '#fef3c7') + spark(130, 66, 7, '#fff') + spark(120, 42, 4, '#fde68a') + hill(122, 6, '#2e1f73', 1) + hill(134, 5, '#1b1250', 3),
+                    speed50: () => sky('#38bdf8', '#bae6fd', '#fef9c3') + cloud(32, 50, 0.9, '#fff', 0.9) + cloud(132, 42, 0.7, '#fff', 0.8) + hill(94, 5, '#4ade80', 0) + p('M-10 160L62 98H98L170 160Z', '#c2410c') + [0, 1, 2, 3].map((i) => ln(`M${65 + i * 10} 98L${2 + i * 52} 162`, '#fff', 1.3, 0.85)).join('') + ln('M4 76H34M12 86H40M126 72H156M122 84H146', '#fff', 2.4, 0.8),
+                    hard50: () => sky('#f97316', '#fdba74', '#fef3c7') + ci(80, 76, 38, '#fef08a', 0.75) + ridge(100, 26, 30, 9, '#c2410c') + hill(112, 3, '#9a3412', 1) + mir(ln('M24 116V72M24 98H13V84M24 92H35V78', '#166534', 8) + ln('M23 112V74', '#4ade80', 1.4, 0.6)) + hill(128, 3, '#7c2d12', 2),
+                    streak100: () => sky('#0c1445', '#312e81', '#7c2d12') + stars(22, 11, 70) + glow(80, 96, 70, '#fb923c', 0.95) + [10, 30, 50, 112, 132, 152].map((x, i) => pine(x, 104 + (i % 2) * 5, 1.5, i % 2 ? '#14243f' : '#0b1730')).join('') + hill(114, 2, '#1c1917', 1) + ln('M58 118L104 108M56 108L102 118', '#78350f', 7) + ln('M58 117L102 108', '#b45309', 2),
+                    warm5: () => sky('#0ea5e9', '#7dd3fc', '#e0f2fe') + p('M0 66H42V104H0ZM118 66H160V104H118Z', '#475569') + (() => { const q = rnd(4); let o = ''; for (let r = 0; r < 4; r++) for (let i = 0; i < 5; i++) { const c = ['#f87171', '#fde047', '#4ade80', '#fff', '#c084fc'][Math.floor(q() * 5)]; o += ci(4 + i * 8.4, 72 + r * 8, 2.7, c) + ci(156 - i * 8.4, 72 + r * 8, 2.7, c); } return o; })() + re(0, 100, 160, 60, '#16a34a') + p('M-4 160L52 102H108L164 160Z', '#334155') + (() => { let o = ''; for (let r = 0; r < 2; r++) for (let i = 0; i < 12; i++) o += re(38 + i * 7, 108 + r * 6, 7, 6, (i + r) % 2 ? '#fff' : '#0f172a'); return o; })(),
+                    sprint50: () => sky('#4c1d95', '#db2777', '#fdba74') + mir(p('M-4 58L48 84V100H-4Z', '#3b0764') + ln('M-2 68L46 90M-2 78L46 94', '#f9a8d4', 1.4, 0.5) + ln('M20 68V34', '#1e1b4b', 3) + re(10, 26, 20, 11, '#fef9c3', 0, 2) + glow(20, 32, 26, '#fef9c3', 0.8)) + p('M-30 164L70 98H90L190 164Z', '#e11d48') + ln('M75 98L36 164M80 98V164M85 98L124 164', '#fff', 1.6, 0.9) + ln('M30 104Q80 112 130 104', '#fde047', 3.2),
+                    mile: () => sky('#0369a1', '#7dd3fc', '#fef3c7') + cloud(126, 50, 0.8, '#fff', 0.85) + ridge(104, 40, 26, 21, '#7c9cc9') + p('M80 44L140 124H20Z', '#1e40af') + p('M80 44L97 67L88 63L81 72L72 63L64 66Z', '#f8fafc') + p('M80 44L140 124H84Z', '#172554', 0.45) + hill(120, 4, '#15803d', 2) + ln('M80 160Q30 142 74 132T86 112', '#fde68a', 4.5, 0, ' stroke-dasharray="6 6"'),
+                    last: () => sky('#1e1b4b', '#4c1d95', '#1e1b4b') + p('M20 0L64 118H-20ZM140 0L180 118H96Z', '#fef9c3', 0.25) + p('M80 -8L122 118H38Z', '#fff', 0.2) + re(-2, 116, 164, 46, '#cbd5e1') + el(80, 122, 62, 8, '#fff', 0.7) + mir(re(12, 58, 7, 64, '#dc2626') + re(10, 54, 11, 6, '#fecaca')) + ln('M16 70Q80 78 144 70', '#ef4444', 3) + ln('M16 86Q80 94 144 86', '#f8fafc', 3) + ln('M16 102Q80 110 144 102', '#3b82f6', 3),
+                    // zeldzaam
+                    xp25: () => sky('#020617', '#1e3a8a', '#38bdf8') + stars(26, 17, 90) + [[36, 46, 1], [70, 30, 0.7], [128, 40, 1.1], [150, 74, 0.8], [22, 88, 0.7], [104, 24, 0.6]].map(([x, y, k]) => at(x, y, k, ln('M0 0L26-20', '#bae6fd', 2.6, 0.55) + ln('M0 0L15-11.500', '#fff', 1.6) + spark(0, 0, 8, '#fef08a'))).join('') + hill(114, 7, '#1e3a5f', 2) + hill(128, 6, '#0b1f3a', 0.4) + pine(20, 126, 0.8, '#07152b') + pine(138, 128, 1, '#07152b'),
+                    speed100: () => sky('#0f0a3c', '#7e22ce', '#fb7185') + ci(80, 82, 34, '#fde047') + re(40, 86, 80, 3, '#e14f8a') + re(40, 94, 80, 4, '#ec5f85') + (() => { const q = rnd(31); let o = ''; for (let x = -2; x < 160; x += 13) { if (x > 44 && x < 104) continue; const h = 18 + q() * 34; o += re(x, 104 - h, 12, h, '#1e1065'); for (let i = 0; i < 5; i++) o += re(x + 2 + 5 * Math.floor(q() * 2), 104 - h + 4 + q() * (h - 10), 2.4, 2.4, '#67e8f9', 0.9); } return o; })() + re(0, 103, 160, 60, '#14082e') + ln([-120, -60, -24, 24, 60, 120].map((d) => `M${80 + d * 0.4} 103L${80 + d * 2} 160`).join(''), '#22d3ee', 1.2, 0.75) + ln('M0 103H160M0 110H160M0 121H160M0 137H160', '#22d3ee', 1.1, 0.6),
+                    hard100: () => sky('#1c0a0a', '#7f1d1d', '#f97316') + cloud(34, 46, 1, '#3f1111', 0.9) + cloud(128, 42, 1.1, '#3f1111', 0.9) + glow(80, 74, 58, '#fde047', 0.75) + ridge(108, 34, 24, 13, '#450a0a') + hill(118, 2, '#f97316', 1) + ln('M0 124Q30 118 52 126T104 124T160 126', '#fde047', 2.6) + p('M-4 134L26 124L40 133L66 127L96 136L128 125L164 134V164H-4Z', '#220707') + (() => { const q = rnd(8); let o = ''; for (let i = 0; i < 18; i++) o += ci(q() * 160, 34 + q() * 80, 0.8 + q() * 1.4, '#fdba74', 0.9); return o; })(),
+                    chest2: () => sky('#0ea5e9', '#67e8f9', '#cffafe') + ci(126, 48, 12, '#fef08a') + re(0, 92, 160, 30, '#0284c7') + ln('M6 100H30M44 106H66M104 99H132M130 107H154', '#e0f2fe', 1.6, 0.8) + el(80, 128, 104, 26, '#fcd34d') + el(80, 134, 94, 24, '#fde68a') + mir(ln('M20 122Q18 90 30 66', '#92400e', 6) + p('M30 66Q14 52 2 66Q16 60 30 66Q16 68 8 82Q22 72 30 66Q28 80 36 90Q38 76 30 66Q46 64 52 76Q50 60 30 66Q42 50 54 54Q38 46 30 66Q28 48 14 46Q26 54 30 66Z', '#15803d')) + spark(54, 122, 5, '#fff') + spark(112, 126, 4, '#fff'),
+                    comeback: () => sky('#1e3a8a', '#f472b6', '#fde68a') + rays(80, 100, 18, '#fff', 0.22, 0.17) + ci(80, 100, 30, '#fef08a') + re(0, 101, 160, 60, '#1d4ed8') + p('M58 101H102L112 160H48Z', '#fde68a', 0.45) + ln('M10 108H40M120 110H150M24 118H52M104 122H140', '#93c5fd', 1.8, 0.8) + mir(p('M-4 128Q10 104 30 112Q22 114 24 122Q14 118 14 132Z', '#eff6ff') + p('M-4 164V130Q18 108 36 132T62 164Z', '#1e40af')),
+                    shield: () => sky('#0c4a6e', '#38bdf8', '#e0f2fe') + cloud(80, 38, 0.9, '#fff', 0.6) + (() => { let o = p('M0 74H12V66H24V74H36V66H48V74H112V66H124V74H136V66H148V74H160V160H0Z', '#475569'); for (let r = 0; r < 7; r++) for (let i = 0; i < 9; i++) o += re(i * 20 - (r % 2 ? 10 : 0) + 1, 78 + r * 9, 18, 7, r * i % 4 ? '#5b6b82' : '#73839b', 0, 1.5); return o; })() + mir(re(14, 46, 2.4, 34, '#fde68a') + p('M16 47H40L34 55L40 63H16Z', '#2563eb') + p('M20 86H40V122L30 114L20 122Z', '#1d4ed8') + spark(30, 99, 6, '#fde68a')),
+                    star50: () => sky('#451a03', '#92400e', '#451a03') + (() => { const q = rnd(23), c = ['#dc2626', '#2563eb', '#16a34a', '#f59e0b', '#9333ea', '#0891b2', '#e2e8f0']; let o = ''; for (let r = 0; r < 4; r++) { const y = 26 + r * 34; o += re(0, y, 160, 30, '#2a1002'); for (let x = 1; x < 158;) { const w = 5 + q() * 6, h = 18 + q() * 10; o += re(x, y + 30 - h, w, h, c[Math.floor(q() * 7)], 0, 1) + re(x + 1, y + 34 - h, w - 2, 1.6, '#fef3c7', 0.7); x += w + 0.8; } o += re(0, y + 30, 160, 4, '#b45309'); } return o; })() + glow(80, 80, 62, '#1c0a00', 0.95) + glow(80, 80, 52, '#fef3c7', 0.95),
+                    fasthard: () => sky('#0284c7', '#38bdf8', '#fde047') + rays(80, 84, 16, '#fff', 0.25) + (() => { let o = ''; for (let y = 0; y < 7; y++) for (let x = 0; x < 20; x++) o += ci(x * 8 + (y % 2) * 4, 30 + y * 7, 2.7 - y * 0.35, '#0369a1', 0.5); return o; })() + p('M0 106V88H14V78H28V94H36V70H50V100H110V74H122V90H132V66H146V86H160V160H0Z', '#1e3a8a') + p('M0 122V104H18V112H30V96H44V110H64V116H98V104H116V94H128V110H142V100H160V160H0Z', '#172554') + [[20, 108], [34, 101], [38, 101], [120, 99], [120, 106], [148, 105], [6, 109]].map(([x, y]) => re(x, y, 3, 3, '#fde047')).join(''),
+                    chain: () => sky('#0b1120', '#1e3a5f', '#0e7490') + mir([0, 1, 2, 3].map((i) => `<rect x="${-6 + i * 15}" y="${36 + i * 12}" width="22" height="12" rx="6" fill="none" stroke="${i % 2 ? '#64748b' : '#cbd5e1'}" stroke-width="4" transform="rotate(38 ${5 + i * 15} ${42 + i * 12})"/>`).join('')) + glow(80, 82, 52, '#a5f3fc', 0.95) + ln('M-2 108L22 98L34 112L58 96L74 110L96 96L112 112L134 98L162 110', '#67e8f9', 6, 0.35) + ln('M-2 108L22 98L34 112L58 96L74 110L96 96L112 112L134 98L162 110', '#ecfeff', 2) + ridge(142, 16, 20, 7, '#0b1120'),
+                    total12: () => sky('#1e1b4b', '#4338ca', '#0f172a') + mir(p('M0 0H46Q40 60 14 108Q8 122 10 160H0Z', '#be123c') + ln('M12 0Q12 60 4 104M26 0Q24 60 8 108M38 0Q34 56 14 100', '#881337', 2.4)) + glow(80, 80, 54, '#f5f3ff', 0.95) + [0, 1, 2, 3, 4].map((i) => ln(`M20 ${64 + i * 8}Q50 ${48 + i * 8} 80 ${64 + i * 8}T140 ${64 + i * 8}`, '#e0e7ff', 1.2, 0.75)).join('') + [[42, 72], [118, 88], [130, 66]].map(([x, y]) => ln(`M${x + 4} ${y}V${y - 17}`, '#fde68a', 1.8) + `<ellipse cx="${x}" cy="${y}" rx="4.600" ry="3.400" fill="#fde68a" transform="rotate(-20 ${x} ${y})"/>`).join('') + el(80, 130, 90, 14, '#92400e') + el(80, 127, 90, 11, '#d97706'),
+                    // episch
+                    xp50: () => sky('#0f0a3c', '#5b21b6', '#22d3ee') + glow(80, 86, 64, '#a5f3fc', 0.7) + mir([[14, 122, 1.5, -14, '#a855f7', '#e9d5ff'], [34, 128, 1.15, 8, '#6366f1', '#c7d2fe'], [2, 126, 1.2, -30, '#7c3aed', '#ddd6fe'], [52, 134, 0.7, 14, '#22d3ee', '#cffafe']].map(([x, y, k, r, c, l]) => at(x, y, k, p('M-9 0L-9-34L0-48L9-34L9 0Z', c) + p('M-9-34L0-48L-1-30L-2 0H-9Z', l, 0.75), r)).join('') + at(24, 26, 0.9, p('M-9 0L-6 26L0 36L6 26L9 0Z', '#4c1d95') + p('M-9 0L-6 26L0 36L-1 0Z', '#8b5cf6', 0.8)) + at(48, 14, 0.8, p('M-9 0L-6 26L0 36L6 26L9 0Z', '#3b0764'))) + hill(132, 3, '#1e1065', 1),
+                    speed200: () => sky('#0b1026', '#312e81', '#818cf8') + [[24, 46, 1.4], [70, 36, 1.5], [122, 44, 1.5], [152, 34, 1.2]].map(([x, y, k], i) => cloud(x, y, k, i % 2 ? '#1e1b4b' : '#2a2766')).join('') + glow(30, 84, 40, '#c4b5fd', 0.7) + glow(132, 84, 40, '#c4b5fd', 0.7) + bolt(30, 82, 1.05, '#fef08a') + bolt(134, 80, 1.1, '#fef08a') + ln('M52 60L46 78L54 80L46 98M108 58L114 74L106 78L112 94', '#e0e7ff', 1.6, 0.8) + ridge(122, 18, 22, 5, '#1e1b4b') + ln('M10 62L4 78M60 104L54 118M96 104L90 118M150 100L144 114M76 118L70 132', '#a5b4fc', 1.3, 0.7),
+                    hard200: () => sky('#1a0b2e', '#6b21a8', '#f97316') + ci(118, 58, 22, '#fef3c7') + ci(112, 54, 4, '#fde68a') + ci(124, 64, 3, '#fde68a') + p('M8 70Q24 50 40 62Q44 52 54 56Q48 60 50 66Q60 70 58 82Q48 72 38 76Q24 72 16 84Q18 74 8 70Z', '#2e0f4a') + ridge(112, 46, 24, 27, '#4c1168') + ridge(126, 26, 20, 15, '#2a0a3f') + glow(80, 88, 44, '#fb923c', 0.55) + hill(140, 3, '#16051f', 1),
+                    chest3: () => sky('#292524', '#57534e', '#292524') + ci(80, 74, 58, '#78716c') + ci(80, 74, 50, '#44403c') + ci(80, 74, 42, '#1c1917') + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => ci(80 + 54 * Math.cos(i * 0.6283), 74 + 54 * Math.sin(i * 0.6283), 2.6, '#d6d3d1')).join('') + glow(80, 80, 50, '#fbbf24', 0.8) + coins(-6, 86, 122, 6) + coins(74, 166, 122, 19) + re(0, 122, 160, 40, '#b45309') + coins(10, 150, 132, 12) + spark(34, 100, 6, '#fff') + spark(128, 104, 5, '#fff'),
+                    perfect2: () => sky('#3b0764', '#9d174d', '#4a044e') + rays(80, 74, 20, '#fde68a', 0.2) + mir(p('M0 0H60Q50 70 14 90V160H0Z', '#7e22ce') + ln('M12 0Q14 60 4 88M28 0Q28 58 10 88M46 0Q42 58 18 84', '#581c87', 2.4) + p('M6 86L22 82L24 90L8 95Z', '#fde047')) + p('M44 160L54 116H106L116 160Z', '#dc2626') + p('M40 108H120V118H40Z', '#fde68a') + el(80, 108, 40, 8, '#e11d48') + el(80, 106, 34, 6, '#fb7185') + ln('M44 118V130M116 118V130', '#fde68a', 5),
+                    time100: () => sky('#1e1b4b', '#6d28d9', '#1e1b4b') + gear(24, 58, 32, 12, '#d97706', 0.95, '#3b1f86') + gear(138, 98, 36, 14, '#f59e0b', 0.95, '#3b1f86') + gear(124, 42, 18, 9, '#fcd34d', 0.9, '#3b1f86') + gear(34, 116, 24, 11, '#fcd34d', 0.9, '#3b1f86') + ci(80, 80, 40, '#fef3c7', 0.95) + ci(80, 80, 35, '#c4b5fd') + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => ln(`M${f(80 + 31 * Math.cos(i * 0.5236))} ${f(80 + 31 * Math.sin(i * 0.5236))}L${f(80 + 34 * Math.cos(i * 0.5236))} ${f(80 + 34 * Math.sin(i * 0.5236))}`, '#4c1d95', 2)).join(''),
+                    star100: () => sky('#4a044e', '#c026d3', '#fbbf24') + rays(80, 78, 24, '#fff', 0.2) + mir([0, 1, 2, 3, 4, 5].map((i) => { const a = 2.2 + i * 0.36, x = f(80 + 50 * Math.cos(a)), y = f(76 + 50 * Math.sin(a)); return `<ellipse cx="${x}" cy="${y}" rx="11" ry="5" fill="${i % 2 ? '#22c55e' : '#4ade80'}" transform="rotate(${f(a * 57.3 + 60)} ${x} ${y})"/>`; }).join('')) + re(56, 116, 48, 46, '#f8fafc') + re(8, 126, 48, 36, '#cbd5e1') + re(104, 132, 48, 30, '#fdba74') + spark(34, 44, 7, '#fff') + spark(130, 48, 6, '#fff'),
+                    team: () => sky('#38bdf8', '#bae6fd', '#fef9c3') + cloud(80, 40, 0.8, '#fff', 0.8) + flags(38, ['#f43f5e', '#facc15', '#22c55e', '#3b82f6', '#a855f7']) + re(0, 128, 160, 34, '#0ea5e9') + mir(p('M-4 160V88Q24 84 38 104L50 160Z', '#16a34a') + p('M-4 160V100Q18 96 30 112L40 160Z', '#15803d') + re(6, 74, 14, 14, '#fff') + p('M3 75L13 65L23 75Z', '#e11d48') + re(11, 80, 5, 8, '#92400e')) + ln('M36 104Q80 128 124 104', '#92400e', 5) + ln('M36 92Q80 114 124 92', '#b45309', 1.8) + ln('M48 98V108M60 102V113M72 105V116M88 105V116M100 102V113M112 98V108', '#b45309', 1.6),
+                    boss: () => sky('#0c0a1d', '#4c0519', '#1c1917') + glow(80, 104, 74, '#f43f5e', 0.7) + mir(p('M0 34H26V46L18 54V160H0Z', '#3f3f46') + re(4, 58, 10, 90, '#52525b') + ci(30, 70, 0.1, '#000')) + p('M14 118L40 106L62 114L80 104L100 114L122 106L146 118L160 160H0Z', '#44403c') + ln('M80 106L72 118L82 126L74 140L84 160M72 118L52 122L40 134M82 126L108 122L122 136M52 122L46 112M108 122L116 112', '#fb7185', 3) + ln('M80 106L72 118L82 126L74 140L84 160', '#fff1f2', 1.2) + [[38, 82, 5], [122, 78, 6], [50, 58, 3.500], [112, 54, 4]].map(([x, y, r]) => p(`M${x - r} ${y}L${x} ${y - r}L${x + r * 1.2} ${y - r * 0.2}L${x + r * 0.4} ${y + r}Z`, '#78716c')).join(''),
+                    rainbow: () => sky('#fdf4ff', '#fae8ff', '#e9d5ff') + (() => { const q = rnd(42), c = [['#f43f5e', 26, 58, 26], ['#fb923c', 62, 38, 18], ['#facc15', 104, 40, 20], ['#22c55e', 138, 62, 24], ['#06b6d4', 134, 110, 26], ['#6366f1', 80, 126, 28], ['#d946ef', 24, 108, 24]]; return c.map(([k, x, y, r]) => { let o = ci(x, y, r, k); for (let i = 0; i < 9; i++) { const a = q() * 6.28, d = r * (0.85 + q() * 0.55); o += ci(x + d * Math.cos(a), y + d * Math.sin(a), 1.5 + q() * r * 0.25, k); } return o + el(x - r * 0.35, y - r * 0.4, r * 0.22, r * 0.12, '#fff', 0.6); }).join(''); })() + ci(80, 80, 36, '#fff', 0.75),
+                    perftime: () => sky('#450a0a', '#be123c', '#4a044e') + rays(80, 80, 28, '#fecdd3', 0.35) + [70, 54, 40].map((r, i) => `<circle cx="80" cy="80" r="${r}" fill="none" stroke="${['#fb7185', '#fda4af', '#fff'][i]}" stroke-width="${3 - i * 0.5}" stroke-dasharray="${r * 1.4} ${r * 0.7}" opacity=".85" transform="rotate(${i * 50} 80 80)"/>`).join('') + ci(80, 80, 34, '#4c0519', 0.7) + spark(28, 52, 8, '#fff') + spark(134, 106, 8, '#fff') + spark(126, 46, 5, '#fecdd3'),
+                    // legendarisch
+                    xp100: () => sky('#7c2d12', '#f59e0b', '#fef3c7') + rays(80, 78, 24, '#fff7c2', 0.5) + ci(80, 78, 44, '#fef08a', 0.6) + mir(p('M-6 112L30 70L66 112Z', '#b45309') + p('M30 70L66 112H36Z', '#92400e')) + hill(112, 4, '#fbbf24', 1) + hill(124, 5, '#d97706', 3) + ln('M10 132Q40 124 70 132T130 130', '#fde68a', 1.6, 0.8) + hill(144, 3, '#92400e', 0),
+                    hard300: () => sky('#052e2b', '#0f766e', '#a7f3d0') + p('M58 -4H102L126 122H34Z', '#fef9c3', 0.35) + mir(re(10, 44, 18, 80, '#334155') + re(6, 38, 26, 8, '#475569') + re(13, 48, 3, 72, '#64748b') + p('M10 60Q20 66 28 58V64Q20 72 10 66Z', '#16a34a') + re(38, 74, 13, 50, '#1e3a3a') + re(35, 70, 19, 6, '#28504f')) + p('M44 124L56 108L80 102L106 109L118 124Z', '#64748b') + p('M44 124L56 108L80 102L76 124Z', '#94a3b8') + hill(124, 2, '#14532d', 1) + ln('M20 128L17 118M26 128L28 119M130 128L127 119M138 128L142 118M62 134L60 126M98 134L101 126', '#4ade80', 1.8),
+                    chest5: () => sky('#1e1b4b', '#7e22ce', '#fbbf24') + stars(18, 3, 60) + glow(80, 92, 72, '#fde68a', 0.85) + mir(p('M0 104L16 74L30 90L44 66L60 104Z', '#3b0764') + p('M4 62Q12 50 22 58Q30 48 40 54Q32 56 32 62Q24 60 22 68Q16 60 4 62Z', '#1e1b4b')) + hill(108, 0, '#78350f') + coins(-10, 90, 116, 2) + coins(70, 170, 116, 44) + re(0, 116, 160, 46, '#d97706') + coins(6, 154, 128, 9) + p('M118 112l5-6h8l5 6l-9 10z', '#22d3ee') + p('M26 114l4-5h7l4 5l-7.500 8z', '#f43f5e'),
+                    speed400: () => sky('#020617', '#1e1b4b', '#6d28d9') + stars(40, 29, 130) + ci(128, 118, 40, '#0ea5e9') + p('M92 102Q128 92 164 108V116Q128 100 90 110Z', '#7dd3fc', 0.7) + p('M90 128Q128 118 168 134V142Q128 128 94 136Z', '#0369a1', 0.7) + el(128, 118, 62, 9, '#fde68a', 0.5) + p('M172 -18L140 -22L52 70A26 26 0 0 0 96 104Z', '#fb923c', 0.4) + p('M172 -14L150 -18L58 72A22 22 0 0 0 92 102Z', '#fde047', 0.55) + p('M170 -10L158 -14L66 74A15 15 0 0 0 88 98Z', '#fffbeb', 0.8) + p('M74 62L81 78L98 79L85 90L89 107L74 98L59 107L63 90L50 79L67 78Z', '#f59e0b') + p('M74 67L79.500 80L93 81L83 89.500L86 102L74 95L62 102L65 89.500L55 81L68.500 80Z', '#fef08a') + ci(34, 44, 7, '#f472b6') + ln('M22 48Q34 50 46 39', '#fbcfe8', 2),
+                    hot: () => sky('#1c0505', '#b91c1c', '#fbbf24') + stars(16, 77, 60, '#fdba74') + [[130, 36, 0.9], [26, 40, 0.6], [146, 78, 0.6]].map(([x, y, k]) => at(x, y, k, p('M34-34Q8-22-6-4A8 8 0 1 0 6 6Q22-10 34-34Z', '#fb923c') + p('M24-24Q6-12-3-1A4.500 4.500 0 1 0 3 4Q14-8 24-24Z', '#fef08a'))).join('') + glow(80, 80, 48, '#fef08a', 0.8) + (() => { let o = ''; [['#dc2626', 112, 26, 0], ['#f97316', 122, 20, 9], ['#fde047', 134, 14, 4]].forEach(([c, y, h, s]) => { let d = `M-10 164V${y}`; for (let x = -10 + s; x < 170; x += 20) d += `Q${x + 3} ${y - h * 0.3} ${x + 9} ${y - h}Q${x + 12} ${y - h * 0.4} ${x + 20} ${y}`; o += p(d + 'V164Z', c); }); return o; })(),
+                    shield2: () => sky('#022c22', '#0d9488', '#99f6e4') + ridge(112, 30, 22, 33, '#115e59') + re(54, 84, 52, 40, '#134e4a') + p('M50 84V74H60V80H70V74H90V80H100V74H110V84Z', '#134e4a') + re(0, 122, 160, 40, '#065f46') + [58, 44].map((r, i) => `<circle cx="80" cy="${98}" r="${r}" fill="#5eead4" fill-opacity="${i ? 0.2 : 0.16}" stroke="${i ? '#fef9c3' : '#ccfbf1'}" stroke-width="${i ? 2 : 3}"/>`).join('') + ln('M34 78Q42 56 62 46', '#fff', 3.4, 0.8) + (() => { let d = ''; for (let y = 0; y < 5; y++) for (let x = 0; x < 6; x++) { const cx = 41 + x * 15.6 + (y % 2) * 7.8, cy = 58 + y * 13.5; if (Math.hypot(cx - 80, cy - 98) < 50) d += `M${f(cx)} ${f(cy - 8)}l7 4v8l-7 4l-7-4v-8Z`; } return ln(d, '#ccfbf1', 0.9, 0.55); })(),
+                    time300: () => sky('#0f0a3c', '#86198f', '#fdba74') + stars(20, 13, 70) + [62, 48, 34].map((r, i) => `<circle cx="80" cy="78" r="${r}" fill="none" stroke="#fde68a" stroke-width="${i === 1 ? 5 : 1.6}" opacity="${i === 1 ? 0.55 : 0.85}"${i === 1 ? ' stroke-dasharray="2 10.560"' : ''}/>`).join('') + ln('M80 78L46 46M80 78L128 66', '#fef3c7', 3, 0.7) + hill(116, 7, '#d97706', 2.2) + hill(130, 6, '#92400e', 0.5),
+                    total40: () => sky('#1e1b4b', '#be185d', '#fdba74') + [[34, 50, 22, '#fde047'], [126, 46, 25, '#67e8f9'], [80, 30, 15, '#f9a8d4'], [146, 88, 13, '#fde047'], [12, 88, 12, '#a7f3d0']].map(([x, y, r, c]) => { let d = '', o = ''; for (let i = 0; i < 12; i++) { const a = i * 0.5236; d += `M${f(x + r * 0.35 * Math.cos(a))} ${f(y + r * 0.35 * Math.sin(a))}L${f(x + r * 0.8 * Math.cos(a))} ${f(y + r * 0.8 * Math.sin(a))}`; o += ci(x + r * Math.cos(a), y + r * Math.sin(a), 1.4, c); } return ln(d, c, 1.7, 0.9) + o; }).join('') + glow(80, 98, 66, '#fef08a', 0.85) + rays(80, 100, 22, '#fff7c2', 0.28) + ci(80, 100, 31, '#fbbf24') + ci(80, 100, 25, '#fef9c3') + re(0, 107, 160, 55, '#4c1d95') + p('M52 107H108L122 160H38Z', '#fde68a', 0.5) + ln('M62 114H98M56 121H104M50 129H110', '#fff7c2', 2.2, 0.8) + ln('M8 114H40M118 116H150M20 124H56M102 128H140', '#f9a8d4', 1.8, 0.75) + p('M124 112h24l-5 7h-15zM135 94v16h-12zM137 97v13h9z', '#1e1b4b')
+                };
+                const wrap = (s) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice">${s}</svg>`;
+                return { ids: Object.keys(A), own: { speed400: 1, total40: 1 }, svg: (id) => { gi = 0; return wrap(A[id]()); } };
+            })();
+            // De tekeningen als blob-plaatjes (geen netwerk, geen herhaling in de HTML). Eén voor één gemaakt en alvast ingeladen in rustige
+            // momenten op het startscherm (bxArtWarm); wie sneller is, krijgt de rest zodra er een kaart in beeld komt (bxArtInit).
+            const bxArtUrl = {}, bxArtKeep = [];
+            const bxArtMake = (id) => bxArtUrl[id] || (bxArtUrl[id] = URL.createObjectURL(new Blob([BX_ART.svg(id)], { type: 'image/svg+xml' })));
+            let bxArtDone = false;
+            function bxArtInit() {
+                if (bxArtDone) return;
+                bxArtDone = true;
+                try {
+                    const st = document.createElement('style');
+                    st.textContent = BX_ART.ids.map((id) => `.bx-bg.a-${id}{background-image:url("${bxArtMake(id)}")}`).join('');
+                    document.head.appendChild(st);
+                } catch (e) { /* zonder tekening blijft de effen kleur van het effect staan */ }
+            }
+            function bxArtWarm(i) {
+                if (i >= BX_ART.ids.length) { bxArtInit(); return; }
+                const next = window.requestIdleCallback || ((fn) => setTimeout(fn, 60));
+                next(() => {
+                    try { const im = new Image(); im.src = bxArtMake(BX_ART.ids[i]); bxArtKeep.push(im); } catch (e) { return; }
+                    bxArtWarm(i + 1);
+                });
+            }
+            setTimeout(() => bxArtWarm(0), 3500);
             const bxCardHTML = (c, o = {}) => {
+                bxArtInit();
                 const tag = o.tag || 'div';
                 const lock = !!o.lock;
                 const cls = ['bx-card', `r-${c.r}`, `t-${BX_TYPE[c.k] || 'xp'}`];
@@ -19265,11 +19455,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (o.cls) cls.push(o.cls);
                 return `<${tag}${tag === 'button' ? ' type="button"' : ''} class="${cls.join(' ')}" data-id="${c.id}">`
                     + `<span class="bx-tick" aria-hidden="true">✓</span>`
-                    + `<span class="bx-ico" aria-hidden="true">${lock ? '❔' : c.icon}</span>`
+                    + `<span class="bx-art" aria-hidden="true"><i class="bx-bg a-${c.id}"></i><span class="bx-ico${!lock && BX_ART.own[c.id] ? ' own' : ''}">${lock ? '❔' : c.icon}</span></span>`
+                    + `<span class="bx-body"><svg class="bx-gem" aria-hidden="true"><use href="#bxg-${c.r}"/></svg>`
                     + `<span class="bx-name">${lock ? '???' : c.name}</span>`
                     + (o.big ? `<span class="bx-type">${lock ? _t('bx.unknown') : (BX_TYPE_LABEL[c.k] || '')}</span>` : '')
                     + `<span class="bx-text">${lock ? _t('notFound') : c.text}</span>`
-                    + `<span class="bx-rar">${BX_RARITY[c.r].name}</span>`
+                    + `<span class="bx-rar">${BX_RARITY[c.r].name}</span></span>`
                     + `${o.count > 1 ? `<span class="bx-count">×${o.count}</span>` : ''}`
                     + `${fresh ? `<span class="bx-new">${_t('new')}</span>` : ''}</${tag}>`;
             };
@@ -21371,7 +21562,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '97.0';
+            const APP_VERSION = '98.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
@@ -21384,6 +21575,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ================================================================
             {
                 const WHATS_NEW = [
+                    { v: 98, items: [
+                        { if: 'boost',
+                          nl: '🎨 Elke boosterkaart heeft nu een eigen tekening!',
+                          en: '🎨 Every booster card now has its own picture!',
+                          de: '🎨 Jede Boosterkarte hat jetzt ihr eigenes Bild!' }
+                    ] },
                     { v: 96, items: [
                         { if: 'boost',
                           nl: '📚 In je verzameling staan de kaarten die je hebt nu bovenaan.',

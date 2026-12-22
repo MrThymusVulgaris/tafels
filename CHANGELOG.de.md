@@ -2,6 +2,15 @@
 
 Änderungen an Einmaleins üben (Tafels Oefenen), neueste zuerst, mit einer Liste der technischen Änderungen pro Version. Die Version (`v1.N`) steht in der App, unten auf dem Profilbildschirm und in den Einstellungen. Dies ist die deutsche Übersetzung von `CHANGELOG.md`.
 
+## 2026-12-22
+
+- **v98**
+  - Jede Boosterkarte hat jetzt eine eigene gezeichnete Szene hinter dem Symbol. Die Bilder sind flache Inline-SVGs, im Code aufgebaut, in ruhigen Momenten auf dem Startbildschirm in Blob-Bilder umgewandelt und über ein einziges Stylesheet geteilt, es wird also nichts aus dem Netz geladen.
+  - Neuer Kartenaufbau: oben ein Bild, darunter ein Namensschild und auf der Naht ein Edelstein. Rahmen, Edelstein und Beschriftung folgen der Seltenheit. Die große Karte bewegt sich sanft, nur mit Transforms. Die Kartenrückseite hat ein neues Design, und Karten, die du noch nicht gefunden hast, zeigen einen schwachen Umriss ihrer Szene.
+  - Leere Plätze und Karten sind beim Öffnen eines Päckchens gleich hoch, sodass nichts springt.
+  - Schmale und niedrige Handys: Lange Kartennamen, das Guthaben im Laden, die Kopfzeile des Startbildschirms, der Spielername und die Beschriftungen auf dem Endbildschirm werden nicht mehr abgeschnitten, und die Heatmap in der Zusammenfassung behält ihre Größe und lässt sich bei Bedarf scrollen.
+  - Lesbare Textfarben im hellen Design für Fenster, die Zusammenfassung, die Details der Heatmap, den Laden und die Meisterkarte.
+
 ## 2026-12-21
 
 - **v97**

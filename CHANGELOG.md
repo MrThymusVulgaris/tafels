@@ -2,6 +2,15 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-22
+
+- **v98**
+  - Every booster card now has its own illustrated scene behind the icon. The scenes are flat inline SVG built in code, turned into blob images during idle time on the start screen and shared through one stylesheet, so nothing is loaded from the network.
+  - New card layout: a picture on top, a name plate below, and a gem on the seam between them. Frame, gem and label follow the rarity. The large card moves gently using transforms only. The card back has a new design, and cards you have not found yet show a faint outline of their scene.
+  - Empty slots and cards have the same height while opening a pack, so nothing jumps.
+  - Narrow and low phones: long card names, the shop balance, the start screen header, the player name and the labels on the end screen are no longer cut off, and the heatmap in the round summary keeps its size and scrolls when needed.
+  - Readable text colours in the light theme for dialogs, the round summary, the heatmap details, the shop and the champion card.
+
 ## 2026-12-21
 
 - **v97**
