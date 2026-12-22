@@ -2,6 +2,21 @@
 
 Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van technische wijzigingen. De versie (`v1.N`) staat in de app, onderaan het profielscherm en in de instellingen. Dit is de Nederlandse vertaling van `CHANGELOG.md`.
 
+## 2026-12-22
+
+- **v98**
+  - Elke boosterkaart heeft nu een eigen getekend tafereel achter het icoon. De tekeningen zijn vlakke inline SVG, in code opgebouwd, in rustige momenten op het startscherm omgezet naar blob-plaatjes en gedeeld via één stylesheet, dus er wordt niets van het netwerk geladen.
+  - Nieuwe kaartindeling: bovenin een tekening, daaronder een naambord en op de naad een edelsteen. Kader, edelsteen en label volgen de zeldzaamheid. De grote kaart beweegt zachtjes, alleen met transforms. De achterkant van de kaart heeft een nieuw ontwerp, en kaarten die je nog niet hebt gevonden tonen een vage schim van hun tekening.
+  - Lege vakjes en kaarten zijn even hoog tijdens het openen van een pakje, zodat niets verspringt.
+  - Smalle en lage telefoons: lange kaartnamen, het saldo in de winkel, de kop van het startscherm, de naam van de speler en de labels op het eindscherm worden niet meer afgekapt, en de heatmap in de samenvatting houdt zijn formaat en schuift als dat nodig is.
+  - Leesbare tekstkleuren in het lichte thema voor vensters, de samenvatting, de details van de heatmap, de winkel en de kampioenskaart.
+  - Nieuwe animaties tijdens een ronde: een effect als je een eindbaas of pittige som goed hebt, een vonk die naar de cadeauteller reist, een golf als een reeks groeit, en gekozen kaarten die naar de sommenkaart vliegen.
+  - Nieuwe animaties in de puntenwinkel, de avondmarkt en het profiel: een eigen binnenkomst, munten en items die reizen als je iets koopt, en een avatar die meebeweegt tussen schermen.
+  - Grote boosterkaarten hebben bewegende details in hun tekening, en de edelsteen springt open als een kaart wordt omgedraaid.
+  - Alle nieuwe beweging gebruikt transforms en opacity in een aparte laag, ruimt zichzelf op en blijft uit in de rustige modus.
+  - Nieuw trommelgeluid als er een eindbaas verschijnt. Elke slag wordt één keer als audiobuffer berekend uit de trillingen van een rond trommelvel, met een eigen uitklinktijd per boventoon, een korte daling in toonhoogte en een aparte stokslag. Vier korte ritmes wisselen elkaar af. Dit vervangt de gestapelde oscillators en de lange ruislaag die de slagen in elkaar lieten overlopen.
+  - Puntenwinkel: nieuwe helden, randen, aura's, accessoires, naamstijlen en knopthema's. Eén held is getekend als SVG in plaats van een emoji. Nieuwe profielen beginnen met een kleinere keuze aan helden; de andere zijn naar de winkel verhuisd en bestaande profielen houden de held die ze kozen.
+
 ## 2026-12-21
 
 - **v97**

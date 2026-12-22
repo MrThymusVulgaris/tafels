@@ -2,6 +2,21 @@
 
 Änderungen an Einmaleins üben (Tafels Oefenen), neueste zuerst, mit einer Liste der technischen Änderungen pro Version. Die Version (`v1.N`) steht in der App, unten auf dem Profilbildschirm und in den Einstellungen. Dies ist die deutsche Übersetzung von `CHANGELOG.md`.
 
+## 2026-12-22
+
+- **v98**
+  - Jede Boosterkarte hat jetzt eine eigene gezeichnete Szene hinter dem Symbol. Die Bilder sind flache Inline-SVGs, im Code aufgebaut, in ruhigen Momenten auf dem Startbildschirm in Blob-Bilder umgewandelt und über ein einziges Stylesheet geteilt, es wird also nichts aus dem Netz geladen.
+  - Neuer Kartenaufbau: oben ein Bild, darunter ein Namensschild und auf der Naht ein Edelstein. Rahmen, Edelstein und Beschriftung folgen der Seltenheit. Die große Karte bewegt sich sanft, nur mit Transforms. Die Kartenrückseite hat ein neues Design, und Karten, die du noch nicht gefunden hast, zeigen einen schwachen Umriss ihrer Szene.
+  - Leere Plätze und Karten sind beim Öffnen eines Päckchens gleich hoch, sodass nichts springt.
+  - Schmale und niedrige Handys: Lange Kartennamen, das Guthaben im Laden, die Kopfzeile des Startbildschirms, der Spielername und die Beschriftungen auf dem Endbildschirm werden nicht mehr abgeschnitten, und die Heatmap in der Zusammenfassung behält ihre Größe und lässt sich bei Bedarf scrollen.
+  - Lesbare Textfarben im hellen Design für Fenster, die Zusammenfassung, die Details der Heatmap, den Laden und die Meisterkarte.
+  - Neue Animationen während einer Runde: ein Effekt, wenn du einen Endgegner oder eine scharfe Aufgabe löst, ein Funke, der zum Geschenkzähler reist, eine Welle, wenn eine Serie wächst, und gewählte Karten, die zur Aufgabenkarte fliegen.
+  - Neue Animationen im Punkteladen, auf dem Nachtmarkt und im Profil: eigene Auftritte, Münzen und Gegenstände, die beim Kauf reisen, und ein Avatar, der sich zwischen den Bildschirmen mitbewegt.
+  - Große Boosterkarten haben bewegte Details in ihrer Szene, und der Edelstein springt auf, wenn eine Karte umgedreht wird.
+  - Alle neuen Bewegungen nutzen Transforms und Opacity in einer eigenen Ebene, räumen sich selbst auf und bleiben im Ruhigen Modus aus.
+  - Neuer Trommelklang, wenn ein Endgegner erscheint. Jeder Schlag wird einmal als Audiobuffer aus den Schwingungen eines runden Trommelfells berechnet, mit eigener Ausklingzeit pro Oberton, einem kurzen Abfall der Tonhöhe und einem eigenen Stockanschlag. Vier kurze Rhythmen wechseln sich ab. Das ersetzt die gestapelten Oszillatoren und die lange Rauschschicht, die die Schläge ineinander verschwimmen ließen.
+  - Punkteladen: neue Helden, Rahmen, Auren, Accessoires, Namensstile und Knopfdesigns. Ein Held ist als SVG gezeichnet statt als Emoji. Neue Profile beginnen mit einer kleineren Auswahl an Helden; die anderen sind in den Laden umgezogen, und bestehende Profile behalten ihren gewählten Helden.
+
 ## 2026-12-21
 
 - **v97**

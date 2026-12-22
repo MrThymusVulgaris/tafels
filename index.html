@@ -2024,7 +2024,7 @@
         @keyframes frSpin { to { transform: rotate(360deg); } }
         /* gloed: een vast getekende schaduw op een los laagje; alleen de opacity ademt (geen box-shadow in de animatie) */
         .av-gl { display: none; position: absolute; inset: var(--ring-in); border-radius: 50%; pointer-events: none; z-index: 0; }
-        .av[data-frame="fr_glow"] .av-gl, .av[data-frame="fr_aurora"] .av-gl, .av[data-frame="fr_sun"] .av-gl, .av[data-frame="fr_ember"] .av-gl, .av[data-frame="fr_crystal"] .av-gl, .av[data-frame="fr_royal"] .av-gl, .av[data-frame="fr_rainbow"] .av-gl {
+        .av[data-frame="fr_glow"] .av-gl, .av[data-frame="fr_aurora"] .av-gl, .av[data-frame="fr_sun"] .av-gl, .av[data-frame="fr_ember"] .av-gl, .av[data-frame="fr_crystal"] .av-gl, .av[data-frame="fr_royal"] .av-gl, .av[data-frame="fr_moon"] .av-gl, .av[data-frame="fr_rainbow"] .av-gl {
             display: block; will-change: opacity;
             box-shadow: 0 0 clamp(4px, 0.16em, 8px) clamp(1px, 0.04em, 3px) rgba(var(--glow), 0.95), 0 0 clamp(10px, 0.46em, 24px) clamp(2px, 0.1em, 6px) rgba(var(--glow), 0.75);
             animation: frGlow var(--gl-t, 2.6s) ease-in-out infinite;
@@ -2109,6 +2109,35 @@
         @keyframes accGem { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0.08em rgba(125, 211, 252, 0.6)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45)); } 50% { transform: scale(1.14) rotate(6deg); filter: drop-shadow(0 0 0.2em rgba(186, 230, 253, 1)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45)); } }
         .av.still .av-acc { animation: none; }
 
+        /* --- nieuw in de puntenwinkel (v98.3) --- */
+        .uni-av { display: block; width: 1.16em; height: 1.16em; margin: -0.08em; overflow: visible; }
+        .ua-mane { transform-origin: 66% 60%; animation: uaMane 3.2s ease-in-out infinite alternate; }
+        .ua-tw { transform-box: fill-box; transform-origin: center; animation: uaTw 2.6s ease-in-out infinite; }
+        @keyframes uaMane { from { transform: rotate(-2deg); } to { transform: rotate(3deg) scale(1.03); } }
+        @keyframes uaTw { 0%, 100% { transform: scale(0.35) rotate(0deg); opacity: 0.2; } 50% { transform: scale(1.25) rotate(45deg); opacity: 1; } }
+        .av.still .ua-mane, .av.still .ua-tw { animation: none; }
+        .av[data-frame="fr_candy"]::before { background: repeating-conic-gradient(#ef4444 0 20deg, #fff5f5 20deg 40deg); animation: frSpin 14s linear infinite; }
+        .av[data-frame="fr_moon"]::before { background: conic-gradient(#f1f5f9, #94a3b8, #312e81, #6366f1, #f1f5f9); animation: frSpin 8s linear infinite; }
+        .av[data-frame="fr_moon"]::after { background: radial-gradient(circle at 50% 3px, #fffbeb 0 2.6px, rgba(254, 249, 195, 0.6) 3.6px, rgba(254, 249, 195, 0) 6px); animation: frSpin 6s linear infinite reverse; }
+        .av[data-frame="fr_moon"] { --glow: 165, 180, 252; --gl-t: 3.4s; }
+        .av[data-frame="fr_candy"], .av[data-frame="fr_moon"] { --ring: 4px; }
+        .av[data-aura="au_snow"] .av-bg { background: linear-gradient(180deg, #60a5fa, #bae6fd 70%, #f0f9ff); }
+        .av[data-aura="au_snow"] .av-bg::before { inset: -12%; background-image: radial-gradient(circle at 24% 22%, #fff 0 0.05em, rgba(255, 255, 255, 0) 0.08em), radial-gradient(circle at 74% 30%, #fff 0 0.06em, rgba(255, 255, 255, 0) 0.09em), radial-gradient(circle at 18% 66%, #fff 0 0.05em, rgba(255, 255, 255, 0) 0.08em), radial-gradient(circle at 84% 70%, #fff 0 0.05em, rgba(255, 255, 255, 0) 0.08em); animation: auDrift 5s ease-in-out infinite alternate; }
+        .av[data-aura="au_snow"] .av-bg::after { inset: -12%; background-image: radial-gradient(circle at 48% 14%, #fff 0 0.035em, rgba(255, 255, 255, 0) 0.06em), radial-gradient(circle at 14% 44%, #fff 0 0.035em, rgba(255, 255, 255, 0) 0.06em), radial-gradient(circle at 88% 50%, #fff 0 0.035em, rgba(255, 255, 255, 0) 0.06em), radial-gradient(circle at 60% 88%, #fff 0 0.04em, rgba(255, 255, 255, 0) 0.07em); animation: auDrift 7s ease-in-out -2s infinite alternate-reverse; }
+        .av[data-aura="au_rainbow"] .av-bg { background: radial-gradient(circle at 50% 92%, #e0f2fe 0 44%, #a78bfa 45% 50%, #60a5fa 51% 56%, #4ade80 57% 62%, #fde047 63% 68%, #fb923c 69% 74%, #f87171 75% 80%, #bae6fd 82%); }
+        .av[data-aura="au_rainbow"] .av-bg::before { inset: -6%; background: radial-gradient(circle at 16% 86%, #fff 0 15%, rgba(255, 255, 255, 0) 17%), radial-gradient(circle at 32% 94%, #fff 0 15%, rgba(255, 255, 255, 0) 17%), radial-gradient(circle at 70% 94%, #fff 0 14%, rgba(255, 255, 255, 0) 16%), radial-gradient(circle at 86% 86%, #fff 0 15%, rgba(255, 255, 255, 0) 17%); animation: auCloud 5s ease-in-out infinite alternate; }
+        .av[data-aura="au_rainbow"] .av-bg::after { background-image: radial-gradient(circle at 14% 30%, #fff 0 0.035em, rgba(255, 255, 255, 0) 0.08em), radial-gradient(circle at 84% 26%, #fff 0 0.04em, rgba(255, 255, 255, 0) 0.09em), radial-gradient(circle at 50% 9%, #fff 0 0.03em, rgba(255, 255, 255, 0) 0.07em); animation: auTwinkle 2.2s ease-in-out infinite alternate; }
+        @keyframes auCloud { from { transform: translateX(-5%); } to { transform: translateX(5%); } }
+        .av-acc.flap { animation: accFlap 2.8s ease-in-out infinite; }
+        @keyframes accFlap { 0%, 50%, 100% { transform: rotate(16deg) scaleX(1); } 12%, 36% { transform: rotate(12deg) translateY(-0.08em) scaleX(0.5); } 24% { transform: rotate(18deg) translateY(-0.05em) scaleX(1); } }
+        .nm_cane { background-image: repeating-linear-gradient(110deg, #fb7185 0 0.62em, #fff1f2 0.72em 1em, #fb7185 1.1em); background-size: 100% 100%; filter: drop-shadow(0 0 3px rgba(251, 113, 133, 0.6)); }
+        .nm_aurora { background-image: linear-gradient(90deg, #4ade80, #2dd4bf, #a78bfa, #f0abfc, #4ade80); animation: nmFlow 5.5s linear infinite; filter: drop-shadow(0 0 5px rgba(45, 212, 191, 0.6)); }
+        [data-btn="bt_night"] { --th: 228; --sb-h: 228; }
+        [data-btn="bt_cotton"] { --th: 328; --sb-h: 328; }
+        [data-btn="bt_cotton"] .btn-start { animation: btCotton 6s ease-in-out infinite alternate; }
+        [data-btn="bt_cotton"] .table-btn.selected { animation: btCotton 6s ease-in-out infinite alternate; }
+        @keyframes btCotton { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(-125deg); } }
+
         /* --- knopthema's (tegels + startknop) --- */
         [data-btn^="bt_"] .table-btn { --h: var(--th); }
         [data-btn="bt_peach"] { --th: 22; --sb-h: 22; }
@@ -2169,7 +2198,7 @@
         body.no-motion [data-btn="bt_neon"] .btn-start, body.no-motion[data-btn="bt_neon"] .btn-start, body.no-motion [data-btn="bt_neon"] .table-btn.selected, body.no-motion[data-btn="bt_neon"] .table-btn.selected { filter: brightness(1.1) saturate(1.3) drop-shadow(0 0 5px hsl(295 90% 62% / 0.7)); animation: none; }
         body.no-motion [data-btn="bt_rainbow"] .table-btn.selected, body.no-motion[data-btn="bt_rainbow"] .table-btn.selected, body.no-motion [data-btn="bt_aurora"] .table-btn.selected, body.no-motion[data-btn="bt_aurora"] .table-btn.selected { animation: none; }
         body.no-motion .av-gl { animation: none !important; opacity: 1; }
-        body.no-motion .nm_sunset, body.no-motion .nm_ocean, body.no-motion .nm_rainbow, body.no-motion .nm_galaxy, body.no-motion .nm_fire { background-size: 100% 100%; }
+        body.no-motion .nm_sunset, body.no-motion .nm_ocean, body.no-motion .nm_rainbow, body.no-motion .nm_galaxy, body.no-motion .nm_aurora, body.no-motion .nm_fire { background-size: 100% 100%; }
         body.no-motion .nm_neon { text-shadow: 0 0 6px #67e8f9, 0 0 14px #22d3ee, 0 0 22px #0ea5e9; }
         body.no-motion .nm_galaxy { filter: drop-shadow(0 0 5px rgba(240, 171, 252, 0.8)); }
         @media (prefers-reduced-motion: reduce) {
@@ -2202,7 +2231,7 @@
             [data-btn="bt_neon"] .btn-start, [data-btn="bt_neon"] .table-btn.selected { filter: brightness(1.1) saturate(1.3) drop-shadow(0 0 5px hsl(295 90% 62% / 0.7)); animation: none; }
             [data-btn="bt_rainbow"] .table-btn.selected, [data-btn="bt_aurora"] .table-btn.selected { animation: none; }
             .av-gl { animation: none !important; opacity: 1; }
-            .nm_sunset, .nm_ocean, .nm_rainbow, .nm_galaxy, .nm_fire { background-size: 100% 100%; }
+            .nm_sunset, .nm_ocean, .nm_rainbow, .nm_galaxy, .nm_aurora, .nm_fire { background-size: 100% 100%; }
             .nm_neon { text-shadow: 0 0 6px #67e8f9, 0 0 14px #22d3ee, 0 0 22px #0ea5e9; }
             .nm_galaxy { filter: drop-shadow(0 0 5px rgba(240, 171, 252, 0.8)); }
         }
@@ -3037,73 +3066,86 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .r-rare { --rc: #38bdf8; --rg: rgba(56, 189, 248, 0.55); }
         .r-epic { --rc: #c084fc; --rg: rgba(192, 132, 252, 0.65); }
         .r-legend { --rc: #fbbf24; --rg: rgba(251, 191, 36, 0.75); }
-        /* ----- kaartontwerp: kader en glans per zeldzaamheid, achtergrond en patroon per effect ----- */
-        .bx-card { --t1: #2b2a7a; --t2: #10124a; position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 6px 7px; min-width: 0; text-align: center; border-radius: 14px; background: linear-gradient(180deg, rgba(6, 4, 32, 0) 30%, rgba(6, 4, 32, 0.62) 100%), linear-gradient(165deg, var(--t1), var(--t2)); border: 2px solid var(--rc); box-shadow: 0 0 12px -3px var(--rg); color: #fff; overflow: hidden; font: inherit; }
-        .bx-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--pat, none); background-size: var(--pat-size, auto); -webkit-mask-image: linear-gradient(180deg, #000 0, #000 22%, rgba(0, 0, 0, 0.16) 58%, rgba(0, 0, 0, 0.1) 100%); mask-image: linear-gradient(180deg, #000 0, #000 22%, rgba(0, 0, 0, 0.16) 58%, rgba(0, 0, 0, 0.1) 100%); }
+        /* ----- kaartontwerp (v98): bovenin een eigen tekening per kaart (BX_ART), daaronder een naambord met een edelsteen op de naad.
+           Het kader, de naad, de edelsteen en het kleine label krijgen de kleur van de zeldzaamheid; het naambord de tint van het effect. ----- */
+        .bx-card { --t1: #2b2a7a; --t2: #10124a; --fr: linear-gradient(160deg, #bbf7d0, #22c55e 35%, #15803d 70%, #4ade80); position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; min-width: 0; text-align: center; border-radius: 14px; background: linear-gradient(180deg, var(--t1), var(--t2)) padding-box, var(--fr) border-box; border: 2px solid transparent; box-shadow: 0 0 12px -3px var(--rg); color: #fff; overflow: hidden; font: inherit; }
         .bx-card::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-        .t-xp { --t1: var(--k-2b2a7a); --t2: var(--k-10124a); --pat: radial-gradient(circle, rgba(255, 255, 255, 0.3) 1.2px, transparent 1.8px); --pat-size: 14px 14px; }
-        .t-speed { --t1: #0e6377; --t2: #082f49; --pat: repeating-linear-gradient(115deg, rgba(125, 211, 252, 0.28) 0 2px, transparent 2px 13px); }
-        .t-hard { --t1: #8a1c1c; --t2: #3b0a0a; --pat: repeating-linear-gradient(45deg, rgba(251, 146, 60, 0.24) 0 3px, transparent 3px 12px), repeating-linear-gradient(-45deg, rgba(251, 146, 60, 0.14) 0 2px, transparent 2px 12px); }
-        .t-streak { --t1: #a3410f; --t2: #450a0a; --pat: radial-gradient(ellipse at 50% 26%, rgba(253, 224, 71, 0.6), transparent 58%), radial-gradient(circle at 18% 14%, rgba(251, 146, 60, 0.4), transparent 40%); }
-        .t-timing { --t1: #166534; --t2: #052e16; --pat: linear-gradient(rgba(134, 239, 172, 0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(134, 239, 172, 0.22) 1px, transparent 1px); --pat-size: 15px 15px; }
-        .t-treasure { --t1: #854d0e; --t2: #2d1503; --pat: repeating-conic-gradient(rgba(251, 191, 36, 0.22) 0 25%, transparent 0 50%); --pat-size: 18px 18px; }
-        .t-guard { --t1: #1e4a7a; --t2: #0b1b34; --pat: radial-gradient(circle, transparent 5px, rgba(147, 197, 253, 0.3) 5.5px, rgba(147, 197, 253, 0.3) 7px, transparent 7.5px); --pat-size: 20px 20px; }
-        .t-star { --t1: #7e22ce; --t2: #2e0a4f; --pat: radial-gradient(circle, rgba(244, 114, 182, 0.45) 2px, transparent 2.6px); --pat-size: 17px 17px; }
-        .t-combo { --t1: #9d174d; --t2: #2a0a4a; --pat: repeating-conic-gradient(from 0deg at 50% 38%, rgba(255, 255, 255, 0.14) 0 9deg, transparent 9deg 18deg); }
-        .r-common.bx-card { border-color: #16a34a; }
+        .r-rare.bx-card { --fr: linear-gradient(160deg, #e0f2fe, #38bdf8 30%, #0369a1 65%, #7dd3fc); }
+        .r-epic.bx-card { --fr: linear-gradient(160deg, #f5d0fe, #c084fc 28%, #7e22ce 60%, #f0abfc 85%, #a855f7); }
+        .r-legend.bx-card { --fr: linear-gradient(140deg, #fff3b0, #f59e0b 30%, #b45309 55%, #fde68a 80%, #f59e0b); }
+        .t-xp { --t1: #2f2a86; --t2: #14124d; }
+        .t-speed { --t1: #0e5a70; --t2: #072a40; }
+        .t-hard { --t1: #7c1d1d; --t2: #350a0a; }
+        .t-streak { --t1: #8a350f; --t2: #3b0a0a; }
+        .t-timing { --t1: #14582f; --t2: #052a14; }
+        .t-treasure { --t1: #744310; --t2: #2d1503; }
+        .t-guard { --t1: #1d4470; --t2: #0b1b34; }
+        .t-star { --t1: #6b21a8; --t2: #2a0a4a; }
+        .t-combo { --t1: #86184a; --t2: #2a0a3a; }
+        .bx-art { position: relative; flex: 1 1 auto; display: grid; place-items: center; min-height: 64px; overflow: hidden; }
+        .bx-bg { position: absolute; inset: 0; background-position: 50% 50%; background-size: cover; background-repeat: no-repeat; }
+        .bx-art::after { content: ''; position: absolute; inset: 3px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 9px 9px 3px 3px; pointer-events: none; }
+        .bx-body { position: relative; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 10px 6px 6px; border-top: 2px solid var(--rc); box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.35); }
+        .bx-gem { position: absolute; left: 50%; top: -1px; width: 44px; height: 18px; transform: translate(-50%, -50%); overflow: visible; }
         /* v78: glans = laag zo breed als één verlooptegel, verschoven met transform (was background-position: elk beeld opnieuw tekenen). Ruststand = oude background-position. */
-        .r-rare.bx-card::after { inset: 0 auto 0 0; width: 260%; background: linear-gradient(115deg, transparent 40%, rgba(186, 230, 253, 0.3) 50%, transparent 60%); transform: translateX(-70.77%); }
-        .r-epic.bx-card { box-shadow: 0 0 14px -2px var(--rg), inset 0 0 12px rgba(192, 132, 252, 0.35); }
-        .r-epic.bx-card::after { background: linear-gradient(115deg, transparent 15%, rgba(244, 114, 182, 0.2) 30%, rgba(103, 232, 249, 0.2) 45%, rgba(253, 224, 71, 0.18) 60%, transparent 75%); inset: 0 auto 0 0; width: 300%; transform: translateX(-26.67%); mix-blend-mode: screen; }
-        .r-legend.bx-card { border: 3px solid transparent; background: linear-gradient(180deg, rgba(6, 4, 32, 0) 30%, rgba(6, 4, 32, 0.62) 100%) padding-box, linear-gradient(165deg, var(--t1), var(--t2)) padding-box, linear-gradient(140deg, #fff3b0, #f59e0b 30%, #b45309 55%, #fde68a 80%, #f59e0b) border-box; box-shadow: 0 0 18px -1px var(--rg), inset 0 0 14px rgba(251, 191, 36, 0.3); }
+        .r-rare.bx-card::after { inset: 0 auto 0 0; width: 260%; background: linear-gradient(115deg, transparent 40%, rgba(186, 230, 253, 0.3) 50%, transparent 60%); transform: translateX(-92.31%); }
+        .r-epic.bx-card { box-shadow: 0 0 14px -2px var(--rg); }
+        .r-epic.bx-card::after { background: linear-gradient(115deg, transparent 15%, rgba(244, 114, 182, 0.2) 30%, rgba(103, 232, 249, 0.2) 45%, rgba(253, 224, 71, 0.18) 60%, transparent 75%); inset: 0 auto 0 0; width: 300%; transform: translateX(-100%); mix-blend-mode: screen; }
+        .r-legend.bx-card { border-width: 3px; box-shadow: 0 0 18px -1px var(--rg); }
         .r-legend.bx-card::after { inset: 0 auto 0 0; width: 250%; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.42) 50%, transparent 65%); animation: bxShineL 3s linear infinite; }
         @keyframes bxShineL { from { transform: translateX(-90%); } to { transform: translateX(60%); } }
         @keyframes bxShineR { from { transform: translateX(-92.31%); } to { transform: translateX(61.54%); } }
         @keyframes bxShineE { from { transform: translateX(-100%); } to { transform: translateX(66.67%); } }
         .bx-card.big.r-rare::after, .bxo-front .r-rare.bx-card::after { animation: bxShineR 3.6s linear infinite; }
         .bx-card.big.r-epic::after, .bxo-front .r-epic.bx-card::after { animation: bxShineE 3.6s linear infinite; }
-        .bx-ico { display: grid; place-items: center; width: 1.45em; height: 1.45em; font-size: 1.9rem; line-height: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.24), transparent 70%); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45)); }
-        .r-rare .bx-ico { background: radial-gradient(circle, rgba(125, 211, 252, 0.4), transparent 70%); }
-        .r-epic .bx-ico { background: radial-gradient(circle, rgba(240, 171, 252, 0.5), transparent 70%); }
-        .r-legend .bx-ico { background: radial-gradient(circle, rgba(255, 240, 170, 0.6), rgba(251, 191, 36, 0.2) 55%, transparent 72%); }
-        .bx-name { font-size: 0.8rem; font-weight: 900; line-height: 1.1; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 8px rgba(0, 0, 0, 0.5); }
+        .bx-ico { position: relative; z-index: 1; display: grid; place-items: center; width: 1.45em; height: 1.45em; font-size: 2.1rem; line-height: 1; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5)); }
+        .bx-ico.own { visibility: hidden; }   /* de tekening is hier zelf het icoon */
+        .bx-name { font-size: 0.8rem; font-weight: 900; line-height: 1.1; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
         .r-rare .bx-name { color: #bae6fd; }
-        .r-epic .bx-name, .r-legend .bx-name { text-shadow: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 5px rgba(0, 0, 0, 0.45)); }
-        .r-epic .bx-name { background-image: linear-gradient(90deg, #f0abfc, #93c5fd, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+        .r-epic .bx-name, .r-legend .bx-name { text-shadow: none; }
+        .r-epic .bx-name { background-image: linear-gradient(90deg, #f5d0fe, #bfdbfe, #f5d0fe); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
         /* Gouden naam staat stil (een stromend verloop moet elk beeld opnieuw getekend worden); de glans over de kaart (bxShineL) beweegt wel */
-        .r-legend .bx-name { background-image: linear-gradient(100deg, #fde68a, #fff7c2 40%, #f59e0b 60%, #fde68a); background-size: 200% 100%; background-position: 40% 0; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-        .bx-type { display: none; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--k-e0e7ff); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
-        .bx-text { font-size: 0.64rem; font-weight: 700; color: var(--k-f1f5ff); line-height: 1.2; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.55); }
-        .bx-rar { margin-top: 3px; padding: 1px 7px; border-radius: 999px; font-size: 0.56rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--k-0b1020); background: var(--rc); }
-        .bx-rar::before { content: '●'; margin-right: 3px; }
-        .r-rare .bx-rar::before { content: '◆'; }
-        .r-epic .bx-rar::before { content: '✦'; }
-        .r-legend .bx-rar { background: linear-gradient(90deg, #fde68a, #f59e0b); }
-        .r-legend .bx-rar::before { content: '★'; }
-        .bx-count { position: absolute; top: 4px; right: 6px; z-index: 2; font-size: 0.7rem; font-weight: 900; color: #fde047; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
-        .bx-tick { display: none; position: absolute; top: 3px; left: 6px; z-index: 2; font-size: 0.8rem; font-weight: 900; color: #4ade80; }
+        .r-legend .bx-name { background-image: linear-gradient(100deg, #fde68a, #fff7c2 45%, #fbbf24); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+        .bx-type { display: none; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #c7d2fe; }
+        .bx-text { text-wrap: balance; font-size: 0.66rem; font-weight: 700; color: #f1f5ff; line-height: 1.22; }
+        .bx-rar { margin-top: 1px; font-size: 0.56rem; font-weight: 900; letter-spacing: 0.1em; margin-right: -0.1em; text-transform: uppercase; color: var(--rc); }
+        .bx-count { position: absolute; top: 5px; right: 5px; z-index: 2; padding: 1px 6px; border-radius: 999px; font-size: 0.68rem; line-height: 1.35; font-weight: 900; color: #fde047; background: rgba(8, 5, 40, 0.78); }
+        .bx-tick { display: none; position: absolute; top: 5px; left: 5px; z-index: 4; width: 20px; height: 20px; border-radius: 50%; font-size: 0.74rem; line-height: 20px; font-weight: 900; color: #052e16; background: #4ade80; }
         .bx-card.sel .bx-tick { display: block; }
-        .bx-card.lock, .bx-card.lock.r-legend { --t1: #2a2f4a; --t2: #1b1e36; --pat: none; border: 2px solid #475569; background: linear-gradient(165deg, #2a2f4a, #1b1e36); box-shadow: none; }
-        .bx-card.lock::before, .bx-card.lock::after { display: none; animation: none; }
+        /* nog niet gevonden: alleen een schim van de tekening */
+        .bx-card.lock, .bx-card.lock.r-legend { --t1: #2a2f4a; --t2: #1b1e36; border: 2px solid #475569; background: linear-gradient(165deg, var(--t1), var(--t2)); box-shadow: none; }
+        .bx-card.lock::after { display: none; animation: none; }
+        .bx-card.lock .bx-bg { opacity: 0.16; filter: grayscale(1); }
+        .bx-card.lock .bx-art::after { border-color: rgba(255, 255, 255, 0.1); }
+        .bx-card.lock .bx-body { border-top-color: rgba(148, 163, 184, 0.35); box-shadow: none; }
         .bx-card.lock .bx-name, .bx-card.lock.r-legend .bx-name, .bx-card.lock.r-epic .bx-name { background-image: none; -webkit-text-fill-color: #94a3b8; color: #94a3b8; animation: none; }
-        .bx-card.lock .bx-ico { background: radial-gradient(circle, rgba(255, 255, 255, 0.09), transparent 70%); opacity: 0.7; }
-        .bx-card.lock .bx-rar { display: none; }
+        .bx-card.lock .bx-ico { opacity: 0.7; }
+        .bx-card.lock :is(.bx-rar, .bx-gem) { display: none; }
         .bx-card.pickable { cursor: pointer; }
         .bx-card.sel { transform: translateY(-2px); box-shadow: 0 0 0 3px #4ade80, 0 0 16px rgba(74, 222, 128, 0.6); }
         .bx-card.dim { opacity: 0.4; }
         button.bx-card { cursor: pointer; }
-        .bx-card.mini { min-height: 116px; justify-content: center; gap: 3px; padding: 8px 3px 6px; }
+        .bx-card.mini { min-height: 132px; }
         .bx-card.mini .bx-text { display: none; }
-        .bx-card.mini .bx-rar { letter-spacing: 0.03em; font-size: 0.52rem; padding: 1px 6px; }
-        .bx-card.mini::before { -webkit-mask-image: linear-gradient(180deg, #000 0, #000 14%, rgba(0, 0, 0, 0.14) 50%, rgba(0, 0, 0, 0.08) 100%); mask-image: linear-gradient(180deg, #000 0, #000 14%, rgba(0, 0, 0, 0.14) 50%, rgba(0, 0, 0, 0.08) 100%); }
+        .bx-card.mini .bx-body { min-height: 46px; padding: 9px 3px 5px; }
+        .bx-card.mini .bx-rar { letter-spacing: 0.05em; margin-right: -0.05em; font-size: 0.52rem; }
         .bx-card.mini .bx-name { font-size: 0.7rem; }
         .bx-grid.mini { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
-        .bx-card.big { width: min(72vw, 290px); aspect-ratio: 5 / 7; max-height: 62vh; justify-content: center; gap: 9px; padding: 16px 12px; border-radius: 20px; border-width: 4px; animation: bxEnter 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
-        .bx-card.big .bx-ico { font-size: 4.4rem; }
+        .bx-card.big { width: min(72vw, 290px); aspect-ratio: 5 / 7; max-height: 62vh; border-radius: 20px; border-width: 5px; animation: bxEnter 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .bx-card.big .bx-ico { font-size: 5rem; }
         .bx-card.big .bx-name { font-size: 1.4rem; }
         .bx-card.big .bx-type { display: block; }
         .bx-card.big .bx-text { font-size: 1rem; line-height: 1.3; }
-        .bx-card.big .bx-rar { font-size: 0.78rem; padding: 3px 12px; }
+        .bx-card.big .bx-rar { font-size: 0.8rem; margin-top: 3px; }
+        .bx-card.big .bx-body { gap: 6px; padding: 20px 12px 13px; border-top-width: 3px; }
+        :is(.bx-card.big, .bxo-front .bx-card) .bx-gem { width: 88px; height: 36px; top: -2px; }
+        :is(.bx-card.big, .bxo-front .bx-card) .bx-art::after { inset: 6px; border-width: 1.5px; border-radius: 11px 11px 4px 4px; }
+        /* alleen de ene grote kaart leeft: de tekening schuift langzaam, het icoon zweeft (allebei transform) */
+        :is(.bx-card.big, .bxo-front .bx-card):not(.lock) .bx-bg { animation: bxDrift 9s ease-in-out infinite alternate; }
+        :is(.bx-card.big, .bxo-front .bx-card):not(.lock) .bx-ico { animation: bxHover 3.2s ease-in-out infinite alternate; }
+        @keyframes bxDrift { from { transform: scale(1.02); } to { transform: scale(1.14); } }
+        @keyframes bxHover { from { transform: translateY(3px); } to { transform: translateY(-5px); } }
+        body.no-motion :is(.bx-bg, .bx-ico) { animation: none !important; }
         .bxv-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-height: 100%; }
         #bx-view { background: rgba(var(--r-080528), 0.94); }
         .bxv-own { font-size: 0.85rem; font-weight: 800; color: var(--k-e0e7ff); text-align: center; }
@@ -3113,8 +3155,8 @@ body.no-motion .input-zone-bg { animation: none !important; }
         /* ----- NIEUW: gouden gloed en lint voor een kaart die je nog niet eerder had gezien ----- */
         /* Gloed om kaarten: vaste box-shadow. Een box-shadow die zelf ademt, moet de telefoon elk beeld opnieuw tekenen;
            bij de grote kaart ademt in plaats daarvan een los gloedlaagje (.bx-pgl) dat alleen van opacity verandert. */
-        .bx-card.is-new { box-shadow: 0 0 0 2px #fde047, 0 0 12px 1px rgba(253, 224, 71, 0.75), inset 0 0 12px rgba(253, 224, 71, 0.35); }
-        .bx-card.big.is-new, .bxo-front .bx-card.is-new { box-shadow: 0 0 0 3px #fde047, 0 0 22px 3px rgba(253, 224, 71, 0.6), inset 0 0 18px rgba(253, 224, 71, 0.35); }
+        .bx-card.is-new { box-shadow: 0 0 0 2px #fde047, 0 0 12px 1px rgba(253, 224, 71, 0.75); }
+        .bx-card.big.is-new, .bxo-front .bx-card.is-new { box-shadow: 0 0 0 3px #fde047, 0 0 22px 3px rgba(253, 224, 71, 0.6); }
         .bx-pgl { position: absolute; inset: 0; border-radius: 20px; pointer-events: none; opacity: 0; }
         .bxo-big .bx-pgl { border-radius: 18px; }
         .bxo-big:not(.flipped) .bx-pgl { box-shadow: 0 0 46px 10px var(--bk); animation: bxPgl 1.6s ease-in-out infinite; }
@@ -3234,22 +3276,26 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .bxo-big.leaving { animation: bxLeave 0.3s ease-in forwards; }
         @keyframes bxLeave { to { transform: translateY(80px) scale(0.3); opacity: 0; } }
         .bxo-face { position: absolute; inset: 0; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; align-items: center; justify-content: center; }
-        .bxo-back { background: linear-gradient(145deg, #7c3aed, #2563eb 55%, #db2777); border: 4px solid #fde68a; font-size: 4.5rem; box-shadow: 0 0 30px rgba(168, 85, 247, 0.8); }
+        .bxo-back { background: linear-gradient(160deg, #4c1d95, #1e1b6b 55%, #581c87); border: 5px solid #fde68a; box-shadow: 0 0 30px rgba(168, 85, 247, 0.8); }
         .bxo-front { transform: rotateY(180deg); }
-        .bxo-front .bx-card { width: 100%; height: 100%; justify-content: center; gap: 8px; border-width: 4px; border-radius: 18px; padding: 14px 10px; box-shadow: 0 0 36px 4px var(--rg); }
-        .bxo-front .bx-ico { font-size: 4.2rem; }
-        .bxo-front .bx-name { font-size: 1.25rem; }
-        .bxo-front .bx-text { font-size: 0.9rem; }
-        .bxo-front .bx-rar { font-size: 0.78rem; }
+        .bxo-front .bx-card { width: 100%; height: 100%; border-width: 5px; border-radius: 18px; box-shadow: 0 0 36px 4px var(--rg); }
+        .bxo-front .bx-ico { font-size: 4.4rem; }
+        .bxo-front .bx-name { font-size: 1.2rem; }
+        .bxo-front .bx-text { font-size: 0.88rem; }
+        .bxo-front .bx-rar { font-size: 0.74rem; margin-top: 2px; }
+        .bxo-front .bx-body { gap: 5px; padding: 19px 10px 11px; border-top-width: 3px; }
         .bxo-burst { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(circle, #fff 0%, var(--rc, #f0abfc) 35%, transparent 70%); }
         .bxo-burst.go { animation: bxBurst 0.9s ease-out forwards; }
         @keyframes bxBurst { 0% { transform: scale(0.3); opacity: 1; } 100% { transform: scale(14); opacity: 0; } }
         .bxo-slots { position: relative; z-index: 2; width: 100%; max-width: 440px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-        .bxo-slot { min-height: 96px; border-radius: 14px; border: 2px dashed rgba(167, 139, 250, 0.4); }
-        .bxo-slots .bx-card { padding: 6px 4px 5px; animation: bxEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
-        .bxo-slots .bx-ico { font-size: 1.5rem; }
+        .bxo-slot { border-radius: 14px; border: 2px dashed rgba(167, 139, 250, 0.4); }
+        .bxo:not(.done) .bxo-slots > * { height: 118px; }   /* leeg vakje en kaart even hoog: niets verspringt */
+        .bxo-slots .bx-card { animation: bxEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .bxo:not(.done) .bxo-slots .bx-body { padding: 9px 3px 5px; }
+        .bxo-slots .bx-ico { font-size: 1.8rem; }
         .bxo-slots .bx-name { font-size: 0.7rem; }
-        .bxo-slots .bx-text { font-size: 0.58rem; }
+        .bxo:not(.done) .bxo-slots .bx-text { display: none; }
+        .bxo:not(.done) .bxo-slots .bx-rar { font-size: 0.52rem; letter-spacing: 0.05em; margin-right: -0.05em; }
         .bxo-actions { position: relative; z-index: 2; display: flex; gap: 10px; min-height: 46px; width: 100%; max-width: 440px; justify-content: center; }
         .bxo-actions .bx-btn { flex: 1; font-size: 0.92rem; padding: 0 10px; white-space: nowrap; }
         .bxo-actions .hidden { display: none; }
@@ -3257,11 +3303,13 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .bxo.done .bxo-stage { display: none; }
         .bxo.done .bxo-top { padding-top: 30px; }
         .bxo.done .bxo-slots { flex: 1; grid-template-columns: 1fr; align-content: center; max-width: 340px; gap: 10px; }
-        .bxo.done .bxo-slots .bx-card { display: grid; grid-template-columns: 52px 1fr; grid-template-areas: 'ico name' 'ico text' 'ico rar'; column-gap: 12px; row-gap: 1px; align-items: center; text-align: left; padding: 10px 14px; }
-        .bxo.done .bxo-slots .bx-ico { grid-area: ico; font-size: 2.2rem; text-align: center; }
-        .bxo.done .bxo-slots .bx-name { grid-area: name; font-size: 0.95rem; }
-        .bxo.done .bxo-slots .bx-text { grid-area: text; display: block; font-size: 0.72rem; }
-        .bxo.done .bxo-slots .bx-rar { grid-area: rar; justify-self: start; }
+        .bxo.done .bxo-slots .bx-card { flex-direction: row; text-align: left; min-height: 92px; }
+        .bxo.done .bxo-slots .bx-art { flex: 0 0 92px; }
+        .bxo.done .bxo-slots .bx-ico { font-size: 2.4rem; }
+        .bxo.done .bxo-slots .bx-body { flex: 1 1 0; min-width: 0; align-items: flex-start; gap: 3px; padding: 9px 12px 9px 17px; border-top: 0; border-left: 2px solid var(--rc); }
+        .bxo.done .bxo-slots .bx-gem { left: -1px; top: 50%; width: 40px; height: 16px; transform: translate(-50%, -50%) rotate(90deg); }
+        .bxo.done .bxo-slots .bx-name { font-size: 0.95rem; }
+        .bxo.done .bxo-slots .bx-text { font-size: 0.74rem; }
 
         /* ----- BOOSTER-ANIMATIES: pakje, onthulling per zeldzaamheid, lijst en verzameling ----- */
         @keyframes bxTwinkle { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.16) rotate(9deg); } }
@@ -3284,7 +3332,10 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .bxo-big.r-legend { --bk: rgba(251, 191, 36, 0.95); }
         .bxo-back { overflow: hidden; }
         .bxo-back::before { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, 0.5) 50%, transparent 64%); transform: translateX(-120%); animation: bxShineX 2.4s linear infinite; will-change: transform; }
-        .bxo-back span { position: relative; display: inline-block; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.4)); animation: bxTwinkle 1.5s ease-in-out infinite; }
+        .bxo-bk { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .bxo-back span { position: relative; display: block; width: 34%; animation: bxBackPulse 1.5s ease-in-out infinite; }
+        .bxo-back span svg { display: block; width: 100%; height: auto; }
+        @keyframes bxBackPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
         .bxo-big .bxo-back { box-shadow: 0 0 24px 0 var(--bk); }
 
         /* onthulling: landing, pulserende gloed per zeldzaamheid, label met pop en glans, sprankels */
@@ -3294,9 +3345,6 @@ body.no-motion .input-zone-bg { animation: none !important; }
         @keyframes bxLandSm { 0%, 100% { transform: rotateY(180deg) scale(1); } 40% { transform: rotateY(180deg) scale(1.04); } }
         .bxo-big.flipped .bxo-front .bx-rar { animation: bxRarPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s backwards; }
         @keyframes bxRarPop { from { transform: scale(0) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
-        .r-rare .bx-rar, .r-epic .bx-rar, .r-legend .bx-rar { position: relative; overflow: hidden; }
-        .bxo-front .bx-rar::after, .bx-card.big .bx-rar::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; --shw: 0.4; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: bxNewShine 2.4s ease-in-out 1.2s infinite; }
-        .r-common .bx-rar::after { display: none; }
         .bx-spark { position: absolute; left: 50%; top: 50%; z-index: 6; width: var(--s, 12px); height: var(--s, 12px); margin: calc(var(--s, 12px) / -2) 0 0 calc(var(--s, 12px) / -2); background: var(--c, #fff); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); pointer-events: none; opacity: 0; animation: bxSpark var(--t, 1.1s) ease-out var(--w, 0s) forwards; }
         @keyframes bxSpark {
             0% { transform: translate(0, 0) scale(0) rotate(0deg); opacity: 0; }
@@ -3360,7 +3408,6 @@ body.no-motion .bxo-back span,
 body.no-motion .bxo-big.flipped .bxo-front,
 body.no-motion .bxo-big .bxo-front .bx-card,
 body.no-motion .bxo-big .bxo-front .bx-rar,
-body.no-motion .bx-rar::after,
 body.no-motion .bxo.done .bxo-title,
 body.no-motion .bxo.done .bxo-slots .bx-card,
 body.no-motion .bxo.done .bxo-actions .bx-btn,
@@ -3381,7 +3428,7 @@ body.no-motion .r-legend.bx-card::after,
 body.no-motion .bx-pack.big,
 body.no-motion .bxo-rays { animation: none !important; }
         @media (max-width: 405px) { #btn-open-heatmap span:last-child { display: none; } }
-        @media (max-height: 680px) { .bxo:not(.done) .bxo-slots .bx-text { display: none; } .bxo-slot { min-height: 70px; } .bxo-top { padding-top: 28px; } }
+        @media (max-height: 680px) { .bxo:not(.done) .bxo-slots > * { height: 96px; } .bxo-slots .bx-art { min-height: 40px; } .bxo-top { padding-top: 28px; } }
 
 
         /* ============================================================================
@@ -4533,7 +4580,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 radial-gradient(125% 92% at var(--cx) var(--cy), #0e5530 0%, #0a3d22 28%, #04190d 66%, #010904 100%);
         }
         /* nog niet gevonden kaarten in de verzameling: groen in plaats van grijsblauw */
-        html.xmas .bx-card.lock, html.xmas .bx-card.lock.r-legend { --t1: #1b4a31; --t2: #0b2a1a; border-color: #3d7a58; background: linear-gradient(165deg, #1b4a31, #0b2a1a); }
+        html.xmas .bx-card.lock, html.xmas .bx-card.lock.r-legend { --t1: #1b4a31; --t2: #0b2a1a; border-color: #3d7a58; }
         html.xmas .bx-card.lock .bx-name { -webkit-text-fill-color: #9fc7b0; color: #9fc7b0; }
         /* logo: groen met een kerstmuts. De muts zit in het logo-symbool (in de <use>-kopie werken alleen geërfde waarden, vandaar --xm-hat) */
         .lgm-hat { display: var(--xm-hat, none); }
@@ -4850,6 +4897,129 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         @keyframes nyNum { 0% { opacity: 0; transform: scale(1.7); } 18% { opacity: 1; transform: scale(1); } 78% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0.85); } }
         @keyframes nyFade { 0%, 100% { opacity: 0; } 8%, 86% { opacity: 1; } }
         body.no-motion .ny-in { animation-name: nyFade; }
+        /* ============================================================================
+           17. LAATSTE OPMAAKRONDE (v98): smalle en lage telefoons, en leesbare tekst in het eenhoornthema
+           ============================================================================ */
+        /* met pakjes op de teller is er geen plek voor het woord "Overzicht": anders schuift de knop over de titel */
+        @media (max-width: 460px) { .btn-boost.has-packs + #btn-open-heatmap span:last-child { display: none; } }
+        @media (max-width: 350px) {
+            #screen-start .brand { gap: 5px; }
+            #screen-start .brand-icon { width: 28px; height: 28px; }
+            #screen-start .brand-title { font-size: 0.84rem; }
+            #screen-start .btn-header { padding: 0 7px; }
+            #screen-start .btn-boost.has-packs { padding: 0 4px 0 6px; gap: 3px; }
+            .header-actions { gap: 4px; }
+            .hp-bar { display: none; }
+            .hp-xp { margin-left: auto; }
+            .hero-profile .hp-name { flex-shrink: 0; max-width: 40%; }
+            .mk-head { gap: 5px; }
+            .mk-title { font-size: 1rem; }
+            .mk-wallet { padding: 0 9px 0 6px; gap: 4px; font-size: 0.82rem; }
+            .mk-wallet small { display: none; }
+            #screen-heatmap .heatmap-top { gap: 5px; }
+            #screen-heatmap .heatmap-heading { font-size: 0.74rem; }
+            #screen-heatmap .btn-reset-stats { padding: 0 6px; font-size: 0.62rem; }
+            .bx-card.mini .bx-name { font-size: 0.66rem; }
+        }
+        .bn-quit.armed, #btn-quit.armed { font-size: 0.62rem; padding: 0 2px; }
+        .bn-later { min-height: 40px; }
+        .bx-link { min-height: 36px; }
+        /* eindscherm met twee kolommen: het hele woord op twee regels in plaats van "Boost..." */
+        .vx-stage.vx-2col .vx-lab { white-space: normal; text-overflow: clip; font-size: clamp(9px, calc(var(--rh) * 0.32), 11.5px); line-height: 1.05; }
+        @media (max-width: 350px) { .vx-stage.vx-2col .vx-lab { font-size: 9px; letter-spacing: -0.02em; } }
+        @media (max-width: 400px) {
+            .vx-stage.vx-2col .vx-row { grid-template-columns: minmax(0, 1fr) auto; padding-left: 7px; }
+            .vx-stage.vx-2col .vx-ico { position: absolute; left: 2px; opacity: 0; }   /* blijft bestaan: de vonken vertrekken hier */
+        }
+        /* samenvatting: de heatmap wordt nooit platgedrukt; past het niet, dan schuift het venster en blijven de knoppen staan */
+        #screen-summary .card { overflow-y: auto; overscroll-behavior: contain; }
+        #screen-summary .heatmap-panel { flex: 1 0 auto; }
+        #screen-summary .heatmap-matrix-wrap { flex: 1 0 clamp(250px, 72vw, 300px); }
+        #screen-summary .heatmap-grid { height: auto; align-self: stretch; }
+        #screen-summary .end-actions { position: sticky; bottom: 0; z-index: 3; background: var(--k-0f0c3a); box-shadow: 0 6px 0 8px var(--k-0f0c3a); }
+        /* kampioenskaart: vijf vakjes als 3 + 2, met de onderste twee in het midden */
+        .chc-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        .chc-t { grid-column: span 2; }
+        .chc-t:nth-child(4):nth-last-child(2) { grid-column: 2 / span 2; }
+        .chc-t b { white-space: normal; line-height: 1.1; text-wrap: balance; }
+
+        /* eenhoornthema: wit en geel op pastel was niet te lezen */
+        html.uni :is(.bx-sheet .bx-h, .wn-list li, .heatmap-detail strong) { color: #5b1a5e; text-shadow: none; }
+        html.uni .wn-list li { background: rgba(255, 255, 255, 0.55); border-color: #e3a6cf; }
+        html.uni :is(.heatmap-heading, .hm-title-n, #screen-summary .stat-val-time, #screen-summary .extra-chip, .heatmap-detail .hd-need, .heatmap-detail .hd-count, .chest-text) { color: #b4460f; -webkit-text-fill-color: currentColor; text-shadow: none; }
+        html.uni #screen-summary .extra-chip { background: rgba(255, 255, 255, 0.6); border-color: #e9a13b; }
+        html.uni :is(#screen-summary .stat-val-score, #screen-summary .mistake-chip .good, .heatmap-detail .hd-time) { color: #15803d; }
+        html.uni :is(#screen-summary .mistakes-title, #screen-summary .mistake-chip .bad) { color: #be123c; }
+        html.uni :is(#screen-summary .stat-label, #screen-summary .stat-val-score span + span, .pp-s-lab, .hm-head) { color: #7a3f76; }
+        html.uni .hm-cell:not(.fast, .slow, .hard) { color: #8a4a8f; }
+        html.uni .table-btn:not(.selected) { color: #8a4a8f; }
+        html.uni .bx-link { color: #a21caf; }
+        html.uni .st-tip-stars, html.uni .st-tip-list .st-ic { color: #d97706; text-shadow: none; }
+        html.uni .bx-card.lock :is(.bx-type, .bx-text) { color: #8a4a8f; }
+        html.uni #bx-open :is(.st-back, .bx-btn.ghost) { color: #fff; background: rgba(15, 12, 58, 0.7); border-color: rgba(196, 181, 253, 0.6); }
+        html.uni .mk-card.r-common .mk-rar { color: #15803d; }
+        html.uni .mk-card.r-rare .mk-rar { color: #0369a1; }
+        html.uni .mk-card.r-epic .mk-rar { color: #7e22ce; }
+        html.uni .ch-card { background: linear-gradient(160deg, #6d28d9, #86198f); }
+        html.uni .chc-t { background: rgba(46, 10, 79, 0.5); }
+        html.uni .chc-t small { color: #f5d0fe; }
+        html.uni .streak-pill-badge { right: 32px; }   /* naast het eenhoorntje op de hoek, niet eronder */
+
+        /* ============================================================================
+           18. NIEUWE ANIMATIES (v98.1): rondes, winkels, profielen en levende kaarten
+           Bewegende stukjes die van de ene plek naar de andere vliegen, staan in #an-fx (gemaakt door anLayer in de code).
+           Alles beweegt alleen met transform en opacity en ruimt zichzelf op; in de rustige modus gebeurt er niets.
+           ============================================================================ */
+        #an-fx { position: fixed; inset: 0; z-index: 61; overflow: hidden; pointer-events: none; contain: strict; }
+        #an-fx > * { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+        .an-e { width: 0; height: 0; line-height: 1; white-space: nowrap; }
+        .an-e > i { position: absolute; translate: -50% -50%; font-style: normal; }
+        .an-star { width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: radial-gradient(circle, #fff 0 22%, #fde047 45%, rgba(251, 191, 36, 0) 72%); }
+        .an-coin { width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff7c2 0 16%, #fbbf24 46%, #d97706 100%); border: 1.5px solid #b45309; }
+        .an-ring { width: 84px; height: 84px; margin: -42px 0 0 -42px; }
+        .an-ring > i { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(transparent 12%, var(--c, #fde047) 47%, #fff 49.5%, transparent 50%, transparent 62%, var(--c, #fde047) 97%, #fff 99.5%, transparent 100%); -webkit-mask: radial-gradient(closest-side, transparent 88%, #000 90%); mask: radial-gradient(closest-side, transparent 88%, #000 90%); }
+        .an-box { overflow: hidden; border-radius: 26px; }
+        .an-slash { position: absolute; left: -10%; top: 50%; width: 120%; height: 9px; margin-top: -4.5px; border-radius: 50%; background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff 30%, #fff 70%, rgba(255, 255, 255, 0)); }
+        .an-wave { border-radius: 26px; border: 4px solid var(--c); box-shadow: 0 0 18px var(--c), inset 0 0 18px var(--c); }
+        /* eindbaas: de draak komt omhoog, het vuur slaat aan; verslagen = van de kaart af */
+        .question-card[data-diff="boss"] .qc-wm.pop::before { animation: anBossUp 0.75s cubic-bezier(0.3, 1.4, 0.5, 1); }
+        .question-card[data-diff="boss"] .qc-wm.pop::after { animation: anBossFire 0.6s ease-out 0.25s backwards; }
+        .question-card .qc-wm.ko::before { opacity: 0; }
+        @keyframes anBossUp { from { transform: translateY(75%) scale(0.6) rotate(20deg); opacity: 0; } to { transform: rotate(-12deg); } }
+        @keyframes anBossFire { from { transform: scaleX(-1) scale(0.2); opacity: 0; } }
+        .qc-wm > i { position: absolute; bottom: -8px; font-size: 2.5rem; line-height: 1; font-style: normal; transform-origin: 50% 100%; opacity: 0; }
+        /* de vonk van je antwoord moet eerst aankomen, dan pas kleurt het stukje van de cadeauring */
+        body:not(.no-motion) .qch-s.on { transition-delay: 0.3s; }
+        /* avondmarkt: een fluwelen doek over elk item, die bij binnenkomst wordt weggetrokken */
+        .ev-veil { position: absolute; z-index: 3; inset: -2px -2px -14px; border-radius: 20px 20px 0 0; pointer-events: none; background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 30%), repeating-linear-gradient(90deg, #4a0a1c 0 9px, #7d1430 18px, #a31d3f 24px, #7d1430 30px, #4a0a1c 40px); border-bottom: 5px solid #e0a83c; }
+        /* boosterkaart groot: iets uit de tekening leeft (vonken, vallende sterren, glinstering, confetti) */
+        .bx-live { position: absolute; inset: 0; pointer-events: none; }
+        .bx-live u { position: absolute; left: var(--x); top: var(--y); opacity: 0; text-decoration: none; animation: var(--t, 2.8s) var(--d) infinite; }
+        .bx-live.l-glint u { width: 15px; height: 15px; margin: -7px 0 0 -7px; background: #fff; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); animation-name: bxlGlint; animation-timing-function: ease-in-out; }
+        .bx-live.l-ember u { width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle, #fff7c2, #fb923c 60%, #ef4444); animation-name: bxlEmber; animation-timing-function: ease-out; }
+        .bx-live.l-fall u { width: 62px; height: 2.5px; border-radius: 2px; background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0)); animation-name: bxlFall; animation-timing-function: ease-in; }
+        .bx-live.l-speed u { left: 0; width: 48%; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.9)); animation-name: bxlSpeed; animation-timing-function: linear; }
+        .bx-live.l-conf u { width: 7px; height: 9px; border-radius: 2px; background: var(--c); animation-name: bxlConf; animation-timing-function: linear; }
+        .bx-live.l-flash u { inset: 0; width: auto; background: linear-gradient(180deg, rgba(224, 242, 254, 0.75), rgba(224, 242, 254, 0) 80%); animation-name: bxlFlash; animation-timing-function: linear; }
+        .bx-live.l-flash u:nth-child(n+2) { display: none; }
+        @keyframes bxlGlint { 0%, 55%, 100% { transform: scale(0) rotate(0deg); opacity: 0; } 72% { transform: scale(1.15) rotate(45deg); opacity: 1; } 90% { transform: scale(0.2) rotate(90deg); opacity: 0; } }
+        @keyframes bxlEmber { 0% { transform: translate(0, 0) scale(0.6); opacity: 0; } 12% { opacity: 1; } 55% { transform: translate(9px, -58px) scale(1); opacity: 0.9; } 100% { transform: translate(-7px, -120px) scale(0.2); opacity: 0; } }
+        @keyframes bxlFall { 0%, 40% { transform: rotate(-38deg) translateX(70px); opacity: 0; } 50% { opacity: 1; } 78%, 100% { transform: rotate(-38deg) translateX(-130px); opacity: 0; } }
+        @keyframes bxlSpeed { 0%, 30% { transform: translateX(-110%); opacity: 0; } 40% { opacity: 0.8; } 75%, 100% { transform: translateX(230%); opacity: 0; } }
+        @keyframes bxlConf { 0% { transform: translateY(-30px) rotate(0deg); opacity: 0; } 10%, 80% { opacity: 1; } 100% { transform: translateY(210px) rotate(560deg); opacity: 0; } }
+        @keyframes bxlFlash { 0%, 58%, 63%, 70%, 100% { opacity: 0; } 60% { opacity: 0.9; } 65% { opacity: 0.5; } }
+        body.no-motion .bx-live { display: none; }
+        /* pakje: bij het omdraaien springt de edelsteen open, met een lichtstreep over de naad (zeldzaam en hoger) */
+        .bxo-big.flipped .bxo-front .bx-gem { animation: bxGemPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s backwards; }
+        @keyframes bxGemPop { 0% { transform: translate(-50%, -50%) scale(0) rotate(-180deg); } 55% { transform: translate(-50%, -50%) scale(1.9) rotate(12deg); } 100% { transform: translate(-50%, -50%); } }
+        .bxo-big.flipped:is(.r-rare, .r-epic, .r-legend) .bxo-front .bx-body::before { content: ''; position: absolute; left: -10%; top: -9px; width: 120%; height: 16px; border-radius: 50%; background: radial-gradient(closest-side, #fff, var(--rc) 45%, transparent); opacity: 0; pointer-events: none; animation: bxGemBeam 0.85s ease-out 0.6s; }
+        @keyframes bxGemBeam { 0% { transform: scaleX(0); opacity: 0; } 25% { opacity: 1; } 60% { transform: scaleX(1); opacity: 0.9; } 100% { transform: scale(1.1, 0.1); opacity: 0; } }
+        /* kaart gekozen voor de ronde: glans over de tekening en het vinkje als stempel */
+        .bx-card.sel.pop .bx-art::before { content: ''; position: absolute; z-index: 1; top: 0; bottom: 0; left: -60%; width: 45%; --shw: 0.45; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: sweepOnce 0.6s ease-out both; }
+        .bx-card.sel.pop .bx-tick { animation: anStamp 0.42s cubic-bezier(0.3, 1.5, 0.5, 1); }
+        @keyframes anStamp { 0% { transform: scale(3.4) rotate(-35deg); opacity: 0; } 55% { transform: scale(0.85) rotate(6deg); opacity: 1; } 100% { transform: none; } }
+        body.no-motion :is(.question-card .qc-wm::before, .question-card .qc-wm::after, .bx-gem, .bx-body::before, .bx-art::before, .bx-tick) { animation: none !important; }
+        body.no-motion .bx-card.sel.pop .bx-art::before { display: none; }
 </style>
     <script>
     /* ===== Talen: Nederlands, Engels en Duits =====
@@ -5986,6 +6156,36 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "shop.btn": "Buttons",
         "item.av_frog.name": "Frog",
         "item.av_frog.desc": "Croaks along happily at every correct answer.",
+        "item.av_turtle.name": "Turtle",
+        "item.av_turtle.desc": "Take it easy and every answer is right.",
+        "item.av_rocket.name": "Star rocket",
+        "item.av_rocket.desc": "Ready for lift-off: three, two, one, solve!",
+        "item.av_dragonet.name": "Dragon friend",
+        "item.av_dragonet.desc": "Green, cheerful and mad about tricky tables.",
+        "item.av_wizard.name": "Table wizard",
+        "item.av_wizard.desc": "Conjures up the right answer just like that.",
+        "item.av_unicorn.name": "Magic unicorn",
+        "item.av_unicorn.desc": "With a golden horn and a mane in every colour.",
+        "item.fr_candy.name": "Candy cane",
+        "item.fr_candy.desc": "Red with white stripes, slowly turning round.",
+        "item.fr_moon.name": "Moonlight",
+        "item.fr_moon.desc": "Silver and night blue, with a moon circling your hero.",
+        "item.au_snow.name": "Snowy sky",
+        "item.au_snow.desc": "Soft flakes in a light blue winter sky.",
+        "item.au_rainbow.name": "Rainbow land",
+        "item.au_rainbow.desc": "A big rainbow above drifting clouds.",
+        "item.ac_guitar.name": "Guitar",
+        "item.ac_guitar.desc": "Plays a happy tune with every sum.",
+        "item.ac_butterfly.name": "Butterfly",
+        "item.ac_butterfly.desc": "Flutters along with you, gently flapping its wings.",
+        "item.nm_cane.name": "Candy cane",
+        "item.nm_cane.desc": "Pink and white stripes, good enough to eat.",
+        "item.nm_aurora.name": "Northern lights",
+        "item.nm_aurora.desc": "Green and purple light rippling through your name.",
+        "item.bt_night.name": "Night blue",
+        "item.bt_night.desc": "Deep blue, like the sky just before bedtime.",
+        "item.bt_cotton.name": "Candyfloss",
+        "item.bt_cotton.desc": "From pink to light blue and back again.",
         "item.av_bee.name": "Little bee",
         "item.av_bee.desc": "Buzzes from table to table.",
         "item.av_penguin.name": "Penguin",
@@ -6687,9 +6887,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "card.xp50.text": "+75 % XP auf jede richtige Antwort",
         "card.speed200.name": "Blitzschlag",
         "card.speed200.text": "Tempobonus +350 %",
-        "card.hard200.name": "Drachenzähmer",
+        "card.hard200.name": "Drachen\u00adzähmer",
         "card.hard200.text": "+300 % XP auf scharfe Aufgaben und Endgegner",
-        "card.chest3.name": "Schatzkammer",
+        "card.chest3.name": "Schatz\u00adkammer",
         "card.chest3.text": "Schatztruhen bringen 5× so viel",
         "card.perfect2.name": "Kronenbonus",
         "card.perfect2.text": "Perfekte Runde: +1.000 XP extra",
@@ -6699,7 +6899,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "card.star100.text": "Neuer Reihenstern: +150 % Sternbonus",
         "card.team.name": "Teamgeist",
         "card.team.text": "Für jede weitere eingesetzte Karte: +20 % XP auf richtige Antworten",
-        "card.boss.name": "Endgegnerbrecher",
+        "card.boss.name": "Endgegner\u00adbrecher",
         "card.boss.text": "Richtige Antwort bei einem Endgegner: +150 XP",
         "card.rainbow.name": "Farbset",
         "card.rainbow.text": "3 Karten verschiedener Seltenheit: +500 XP",
@@ -6707,11 +6907,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "card.perftime.text": "Perfekte Runde mit Zeitbonus: +600 XP",
         "card.xp100.name": "Goldene Runde",
         "card.xp100.text": "+150 % XP auf jede richtige Antwort",
-        "card.hard300.name": "Endgegnerjäger",
+        "card.hard300.name": "Endgegner\u00adjäger",
         "card.hard300.text": "+500 % XP auf scharfe Aufgaben und Endgegner",
-        "card.chest5.name": "Drachenschatz",
+        "card.chest5.name": "Drachen\u00adschatz",
         "card.chest5.text": "Schatztruhen bringen 8× so viel",
-        "card.speed400.name": "Kometenfinger",
+        "card.speed400.name": "Kometen\u00adfinger",
         "card.speed400.text": "Tempobonus +700 %",
         "card.hot.name": "Feuerschweif",
         "card.hot.text": "Ab einer Serie von 10: +60 % XP auf richtige Antworten",
@@ -6789,6 +6989,36 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "shop.btn": "Knöpfe",
         "item.av_frog.name": "Frosch",
         "item.av_frog.desc": "Quakt fröhlich mit bei jeder richtigen Antwort.",
+        "item.av_turtle.name": "Schildkröte",
+        "item.av_turtle.desc": "Immer mit der Ruhe, dann stimmt jede Antwort.",
+        "item.av_rocket.name": "Sternenrakete",
+        "item.av_rocket.desc": "Bereit zum Start: drei, zwei, eins, rechnen!",
+        "item.av_dragonet.name": "Drachenfreund",
+        "item.av_dragonet.desc": "Grün, fröhlich und verrückt nach schweren Reihen.",
+        "item.av_wizard.name": "Einmaleinszauberer",
+        "item.av_wizard.desc": "Zaubert die richtige Antwort einfach herbei.",
+        "item.av_unicorn.name": "Magisches Einhorn",
+        "item.av_unicorn.desc": "Mit goldenem Horn und einer Mähne in allen Farben.",
+        "item.fr_candy.name": "Zuckerstange",
+        "item.fr_candy.desc": "Rot mit weißen Streifen, die sich ruhig drehen.",
+        "item.fr_moon.name": "Mondlicht",
+        "item.fr_moon.desc": "Silber und Nachtblau, mit einem Mond, der um deinen Helden kreist.",
+        "item.au_snow.name": "Schneehimmel",
+        "item.au_snow.desc": "Sanfte Flocken an einem hellblauen Winterhimmel.",
+        "item.au_rainbow.name": "Regenbogenland",
+        "item.au_rainbow.desc": "Ein großer Regenbogen über ziehenden Wolken.",
+        "item.ac_guitar.name": "Gitarre",
+        "item.ac_guitar.desc": "Spielt bei jeder Aufgabe eine fröhliche Melodie.",
+        "item.ac_butterfly.name": "Schmetterling",
+        "item.ac_butterfly.desc": "Flattert mit dir mit und schlägt sanft mit den Flügeln.",
+        "item.nm_cane.name": "Zuckerstange",
+        "item.nm_cane.desc": "Rosa und weiße Streifen, zum Anbeißen.",
+        "item.nm_aurora.name": "Nordlicht",
+        "item.nm_aurora.desc": "Grünes und lila Licht, das durch deinen Namen wogt.",
+        "item.bt_night.name": "Nachtblau",
+        "item.bt_night.desc": "Tiefes Blau, wie der Himmel kurz vor dem Schlafengehen.",
+        "item.bt_cotton.name": "Zuckerwatte",
+        "item.bt_cotton.desc": "Von Rosa zu Hellblau und wieder zurück.",
         "item.av_bee.name": "Bienchen",
         "item.av_bee.desc": "Summt von Reihe zu Reihe.",
         "item.av_penguin.name": "Pinguin",
@@ -7044,6 +7274,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 </head>
 <body>
     <div class="sky-tw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <!-- edelstenen op de naad van de boosterkaarten: hoe zeldzamer, hoe rijker -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="bxg-back" viewBox="0 0 100 140"><path d="M50 70L159.6 61.2L159.6 78.8ZM50 70L157 95.5L151.6 112.2ZM50 70L143.9 127.3L133.5 141.6ZM50 70L121.6 153.5L107.3 163.9ZM50 70L92.2 171.6L75.5 177ZM50 70L58.8 179.6L41.2 179.6ZM50 70L24.5 177L7.8 171.6ZM50 70L-7.3 163.9L-21.6 153.5ZM50 70L-33.5 141.6L-43.9 127.3ZM50 70L-51.6 112.2L-57 95.5ZM50 70L-59.6 78.8L-59.6 61.2ZM50 70L-57 44.5L-51.6 27.8ZM50 70L-43.9 12.7L-33.5 -1.6ZM50 70L-21.6 -13.5L-7.3 -23.9ZM50 70L7.8 -31.6L24.5 -37ZM50 70L41.2 -39.6L58.8 -39.6ZM50 70L75.5 -37L92.2 -31.6ZM50 70L107.3 -23.9L121.6 -13.5ZM50 70L133.5 -1.6L143.9 12.7ZM50 70L151.6 27.8L157 44.5Z" fill="#a78bfa" opacity=".16"/><rect x="5" y="5" width="90" height="130" rx="7" fill="none" stroke="#fde68a" stroke-width=".8" opacity=".8"/><rect x="8" y="8" width="84" height="124" rx="5" fill="none" stroke="#a78bfa" stroke-width=".6" opacity=".7"/><circle cx="50" cy="70" r="30" fill="#1e1b4b" stroke="#fde68a" stroke-width="1.2"/><circle cx="50" cy="70" r="26.500" fill="none" stroke="#fde68a" stroke-width="1.600" stroke-dasharray=".5 4.125" stroke-linecap="round"/><path d="M18 15Q18 20 23 20Q18 20 18 25Q18 20 13 20Q18 20 18 15ZM82 15Q82 20 87 20Q82 20 82 25Q82 20 77 20Q82 20 82 15ZM18 115Q18 120 23 120Q18 120 18 125Q18 120 13 120Q18 120 18 115ZM82 115Q82 120 87 120Q82 120 82 125Q82 120 77 120Q82 120 82 115ZM50 22Q50 26 54 26Q50 26 50 30Q50 26 46 26Q50 26 50 22ZM50 110Q50 114 54 114Q50 114 50 118Q50 114 46 114Q50 114 50 110Z" fill="#fde68a"/><path d="M28 40l3 3m0-3l-3 3M69 40l3 3m0-3l-3 3M28 97l3 3m0-3l-3 3M69 97l3 3m0-3l-3 3M14 68l3 3m0-3l-3 3M83 68l3 3m0-3l-3 3" fill="none" stroke="#c4b5fd" stroke-width="1.100" stroke-linecap="round"/></symbol>
+        <symbol id="bxg-common" viewBox="-44 -18 88 36" overflow="visible"><circle r="11" fill="#052e16"/><circle r="8.500" fill="#22c55e"/><path d="M-6-3A7 7 0 0 1 3-6.500A10 10 0 0 0-6-3Z" fill="#dcfce7"/></symbol>
+        <symbol id="bxg-rare" viewBox="-44 -18 88 36" overflow="visible"><path d="M0-16L16 0L0 16L-16 0Z" fill="#082f49"/><path d="M0-12L12 0L0 12L-12 0Z" fill="#0ea5e9"/><path d="M0-12L12 0H-12Z" fill="#7dd3fc"/><path d="M0-12L4 0L0 12L-4 0Z" fill="#e0f2fe" opacity=".75"/></symbol>
+        <symbol id="bxg-epic" viewBox="-44 -18 88 36" overflow="visible"><path d="M-34 0l7-6l7 6l-7 6ZM34 0l-7-6l-7 6l7 6Z" fill="#f0abfc" stroke="#2e1065" stroke-width="2"/><path d="M0-18L15-7V7L0 18L-15 7V-7Z" fill="#2e1065"/><path d="M0-14L12-5.500V5.500L0 14L-12 5.500V-5.500Z" fill="#a855f7"/><path d="M0-14L12-5.500L0-1L-12-5.500Z" fill="#f5d0fe"/><path d="M0-1L12-5.500V5.500L0 14Z" fill="#7e22ce"/></symbol>
+        <symbol id="bxg-legend" viewBox="-44 -18 88 36" overflow="visible"><path d="M-8 6Q-30 12-43-8Q-32-4-27-6Q-34-10-35-15Q-22-8-10-8ZM8 6Q30 12 43-8Q32-4 27-6Q34-10 35-15Q22-8 10-8Z" fill="#fbbf24" stroke="#451a03" stroke-width="2" stroke-linejoin="round"/><path d="M0-18L5.300-6.500L17.500-5L8.500 3.500L11 16L0 9.500L-11 16L-8.500 3.500L-17.500-5L-5.300-6.500Z" fill="#fde047" stroke="#451a03" stroke-width="2.500" stroke-linejoin="round"/><path d="M0-13L3.600-4.500L0 0L-3.600-4.500ZM0 0L12-3.500L6 2.500Z" fill="#fffbeb"/></symbol>
+    </svg>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo-mark" viewBox="0 0 512 512" overflow="visible"><defs>
   <linearGradient id="lgm-bg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#5b54f2"/>
@@ -8159,7 +8397,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             <div id="bxo-big" class="bxo-big hidden">
                 <i class="bx-pgl" aria-hidden="true"></i>
                 <div class="bxo-inner">
-                    <div class="bxo-face bxo-back"><span>⭐</span></div>
+                    <div class="bxo-face bxo-back"><svg class="bxo-bk" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bxg-back"/></svg><span><svg viewBox="0 0 512 512"><use href="#logo-mark"/></svg></span></div>
                     <div id="bxo-front" class="bxo-face bxo-front"></div>
                 </div>
             </div>
@@ -8275,7 +8513,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             playBonusChest: 0.593, playStar: 0.969, playRecord: 0.523, playCountRoll: 0.418,
             playLevelUp: 0.467, playFireIgnite: 0.715, playFirework: 0.419, playWrong: 0.747,
             playChestAnticipation: 0.49, playBeamEscalate: 0.688, playVictoryScore: 0.272, playVictoryX: 0.62, playBonusWin: 0.62,
-            playEveEnter: 0.33, playEveBuy: 0.47, playEveGain: 1.0, playEveLoss: 1.0, playEveCrack: 0.55, playEveToggle: 0.7, playEveFresh: 0.6, playEveDeny: 1.75, playEveLook: 1.0, playBossAppear: 0.85, playSpicyAppear: 0.49,
+            playEveEnter: 0.33, playEveBuy: 0.47, playEveGain: 1.0, playEveLoss: 1.0, playEveCrack: 0.55, playEveToggle: 0.7, playEveFresh: 0.6, playEveDeny: 1.75, playEveLook: 1.0, playBossAppear: 1.0, playSpicyAppear: 0.49,
             playGag: 1.0, playTitleGag: 1.0
         };
         // Pittige som (v92): akkoorden en loopjes van de gitaar als MIDI-nummers (40 = lage E-snaar), vihuela = Mexicaanse kleine gitaar
@@ -8286,10 +8524,20 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         // Vier frasen die elkaar afwisselen; lv = eigen niveau ten opzichte van SFX_LEVEL.playSpicyAppear (gemeten op gelijke luidheid)
         const GTR_SPICY = ['falseta', 'rasgueado', 'cadens', 'mariachi'];
         const GTR_SPICY_LV = { falseta: 1, rasgueado: 0.79, cadens: 0.76, mariachi: 0.78 };
+        // Taikotrommen (v98.2): grondtoon (Hz), zakking na de klap, trillingen van het vel [verhouding, sterkte, uitklinktijd in s],
+        // ruislaagjes [Hz, Q, sterkte, uitklinktijd in s] voor stok, vel en ketel, en het niveau
+        const TAIKO = {
+            odaiko: { f: 72, glide: 0.35, len: 1.8, drive: 1.5, lv: 0.5, modes: [[1, 1, 1.15], [1.59, 0.95, 1.3], [2.14, 0.8, 0.95], [2.3, 0.45, 0.7], [2.65, 0.6, 0.7], [2.92, 0.4, 0.55], [3.5, 0.42, 0.45], [4.06, 0.3, 0.34], [4.6, 0.25, 0.28], [5.4, 0.18, 0.2]], noise: [[260, 1, 3.2, 0.05], [700, 0.8, 3, 0.022], [2400, 0.7, 2.6, 0.005]] },
+            nagado: { f: 104, glide: 0.3, len: 1.1, drive: 1.5, lv: 0.42, modes: [[1, 1, 0.75], [1.59, 0.9, 0.7], [2.14, 0.72, 0.52], [2.3, 0.42, 0.42], [2.65, 0.52, 0.38], [2.92, 0.35, 0.3], [3.5, 0.34, 0.25], [4.2, 0.22, 0.18], [5.1, 0.15, 0.13]], noise: [[330, 1, 3, 0.038], [950, 0.8, 3, 0.016], [2900, 0.7, 2.8, 0.004]] },
+            shime: { f: 345, glide: 0.08, len: 0.35, drive: 1.1, lv: 0.36, modes: [[1, 0.8, 0.16], [1.59, 0.7, 0.13], [2.14, 0.5, 0.1], [2.65, 0.35, 0.08], [3.5, 0.2, 0.06]], noise: [[1100, 0.8, 1.6, 0.014], [3800, 0.7, 1.4, 0.005]] },
+            ka: { f: 610, glide: 0, len: 0.2, drive: 1, lv: 0.42, modes: [[1, 0.6, 0.07], [1.83, 0.7, 0.05], [2.9, 0.5, 0.035], [4.4, 0.3, 0.02]], noise: [[1900, 1, 0.9, 0.006], [4800, 0.8, 0.4, 0.003]] }
+        };
+        // Taiko-inzetten van de eindbaas met hun eigen niveau (gemeten op gelijke luidheid)
+        const TAIKO_BOSS_LV = { groep: 0.316, slagen: 0.281, gong: 0.261, kort: 0.301 };
         // Hoe de muziek wegzakt tijdens een geluid: [seconden, diepte]
         const SFX_DUCK = {
             playPackTear: [1.2, 0.5], playChampFanfare: [2.4, 0.35], playRecord: [1.5, 0.45], playStar: [0.9, 0.55],
-            playCardReveal: (a) => ((a[0] || 0) >= 2 ? [1.5, 0.45] : null), playFirework: [0.6, 0.65], playBossAppear: [3.0, 0.45], playSpicyAppear: [1.0, 0.7],
+            playCardReveal: (a) => ((a[0] || 0) >= 2 ? [1.5, 0.45] : null), playFirework: [0.6, 0.65], playBossAppear: [2.2, 0.45], playSpicyAppear: [1.0, 0.7],
             playJingle: [1.6, 0.6]
         };
 
@@ -8483,7 +8731,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         if (AudioCtx) this.ctx = new AudioCtx();
                     }
                     if (this.ctx && !this.master) this.buildGraph();
-                    if (this.ctx && this.master) this.gtrWarm();
+                    if (this.ctx && this.master) { this.gtrWarm(); this.taikoWarm(); }
                     if (this.ctx && this.ctx.state === 'suspended') {
                         this.ctx.resume().catch(() => {});
                     }
@@ -9246,55 +9494,116 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const sh = [1661.22, 1396.91, 1174.66, 932.33];
                 sh.forEach((f, i) => this.bell(f, now + 0.16 + i * 0.075, 0.5, 0.035, i % 2 ? 0.3 : -0.3));
             }
-            // Bouwsteen: één slag op een grote (taiko-achtige) trom (v80.1, naar Thijmens voorbeelden gemeten).
-            // De energie zit tussen 80 en 250 Hz (hoorbaar op een telefoonspeaker), met een vel-klap rond 300 tot 900 Hz en een stoktik.
-            // Twee trommen een paar ms na elkaar maken het voller, zoals een groep. Geen vaste toonhoogte. k = kracht 0..1
-            taikoHit(t, k = 1, pan = 0) {
-                // v82.3: groter en minder schel: lager gestemd, langer uitklinkend, minder hoge vel-klap
-                const o = { pan, attack: 0.003 };
-                this.tone(140, t, 0.09, 'sine', 0.16 * k, 86, o);                     // inslag: toon die snel zakt
-                this.tone(84, t + 0.01, 0.8 + 0.5 * k, 'sine', 0.17 * k, 70, o);      // romp van de trom
-                this.tone(84, t + 0.01, 0.6 + 0.3 * k, 'triangle', 0.09 * k, 72, o);  // romp, met boventonen (hoorbaar op een telefoon)
-                this.tone(158, t, 0.9, 'sine', 0.12 * k, 136, o);                     // tweede vel-modus
-                this.tone(236, t, 0.5, 'triangle', 0.05 * k, 205, o);                 // houtige boventoon, zachter
-                // tweede trom van de groep: alleen de inslag, iets later en anders gestemd (voller zonder zweving)
-                this.tone(128, t + 0.016, 0.1, 'sine', 0.1 * k, 78, { pan: -pan * 0.8 + 0.2, attack: 0.003 });
-                this.noise(t + 0.016, 0.14, 300, 'bandpass', 0.14 * k);
-                this.noise(t, 0.8, 230, 'bandpass', 1.4 * k);     // vel-klap met nagalm van de ketel, lager
-                this.noise(t, 0.2, 520, 'bandpass', 0.3 * k);
-                this.tone(55, t, 0.7, 'sine', 0.07 * k, 44);      // diepte eronder
+            // Bouwsteen (v98.2): één trommelslag als AudioBuffer, doorgerekend zoals een echt vel trilt: een grondtoon met boventonen
+            // op de verhoudingen van een rond vel (dus niet zuiver), die elk hun eigen tijd uitklinken (hoog eerst), en een toon die
+            // vlak na de klap iets zakt omdat het gespannen vel ontspant. Daarbij de tik van de stok en de houten ketel.
+            // Per trom twee opnames met een net andere raakplek, zodat herhaalde slagen niet identiek klinken. Eén keer berekend en bewaard.
+            taikoBuf(kind, v) {
+                const c = this.ctx, cache = this._tkCache && this._tkCache.ctx === c ? this._tkCache : (this._tkCache = { ctx: c, m: {} });
+                const key = kind + v;
+                if (cache.m[key]) return cache.m[key];
+                const D = TAIKO[kind], sr = 22050, len = Math.ceil(sr * D.len), buf = c.createBuffer(1, len, sr), d = buf.getChannelData(0);
+                let s = 7919 * (v + 1) + D.f * 31;
+                const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+                for (let j = 0; j < 40; j++) rnd();
+                const f = D.f * (v ? 1.012 : 1);
+                D.modes.forEach(([r, a, t60], m) => {
+                    const w = 2 * Math.PI * f * r * (m ? 0.99 + 0.02 * rnd() : 1), am = a * (m ? 0.7 + 0.6 * rnd() : 1), n = Math.min(len, Math.ceil(sr * t60 * 1.2)), k = 6.91 / t60;
+                    for (let i = 0; i < n; i++) { const t = i / sr; d[i] += am * Math.exp(-k * t) * Math.sin(w * (t + D.glide * 0.035 * (1 - Math.exp(-t / 0.035)))); }
+                });
+                // stok op het vel (kort), klap van het vel en de ketel die meeklinkt: gefilterde ruis
+                D.noise.forEach(([fc, q, a, tau]) => {
+                    const g = Math.tan(Math.PI * fc / sr), h = 1 / (1 + g * (g + 1 / q)); let b = 0, l = 0;
+                    const n = Math.min(len, Math.ceil(sr * tau * 7));
+                    for (let i = 0; i < n; i++) { const hp = (rnd() * 2 - 1 - (1 / q + g) * b - l) * h, bp = g * hp + b, lp = g * bp + l; b = g * hp + bp; l = g * bp + lp; d[i] += a * bp / q * Math.exp(-i / sr / tau); }
+                });
+                let mx = 0;
+                for (let i = 0; i < len; i++) { d[i] = Math.tanh(d[i] * D.drive) * Math.min(1, i / (sr * 0.0012)) * Math.min(1, (len - i) / (sr * 0.05)); mx = Math.max(mx, Math.abs(d[i])); }
+                for (let i = 0; i < len; i++) d[i] /= mx;
+                cache.m[key] = buf;
+                return buf;
             }
-            // Bouwsteen: tik op de rand van de trom (ka)
-            taikoRim(t, k = 1, pan = 0) {
-                this.noise(t, 0.035, 1800, 'bandpass', 0.16 * k);
-                this.tone(820, t, 0.04, 'triangle', 0.05 * k, 560, { pan, attack: 0.001 });
+            // Eén slag: kind = odaiko (heel groot), nagado (middel), shime (klein en strak) of ka (rand). k = kracht 0..1: zachter is ook doffer
+            taiko(kind, t, k = 1, pan = 0) {
+                if (!this.ctx || !this.sfxBus) return;
+                try {
+                    const c = this.ctx, src = c.createBufferSource(), n = this._tkN = (this._tkN || 0) + 1;
+                    src.buffer = this.taikoBuf(kind, n % 2);
+                    src.playbackRate.value = 1 + 0.012 * (k - 0.8) + 0.004 * ((n * 7) % 5 - 2);   // harder geslagen = een tikje hoger
+                    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.4; lp.frequency.value = 900 + 8500 * k * k;
+                    const g = c.createGain(); g.gain.value = TAIKO[kind].lv * Math.pow(k, 1.4) * this._lv;
+                    src.connect(lp); lp.connect(g);
+                    let out = g;
+                    if (pan && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = pan; g.connect(p); out = p; }
+                    out.connect(this.sfxBus);
+                    src.start(t);
+                    this.trackNode(src);
+                } catch (e) {}
             }
-            // Bouwsteen: slag op een kleine, strak gespannen trom (shime-daiko): hoog en droog, houdt het ritme bij
-            shimeHit(t, k = 1, pan = 0) {
-                this.tone(560, t, 0.07, 'triangle', 0.05 * k, 430, { pan, attack: 0.001 });
-                this.noise(t, 0.05, 1500, 'bandpass', 0.22 * k);
-                this.noise(t, 0.09, 650, 'bandpass', 0.18 * k);
+            // Alle trommen vooraf berekenen, één per rustig moment (net als de gitaarsnaren)
+            taikoWarm() {
+                if (this._tkWarmed || !this.ctx) return;
+                this._tkWarmed = true;
+                const todo = Object.keys(TAIKO).flatMap((k) => [[k, 0], [k, 1]]);
+                const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 3000 }) : (f) => setTimeout(f, 200);
+                const step = () => {
+                    const n = todo.shift();
+                    if (!n || !this.ctx) return;
+                    try { this.taikoBuf(n[0], n[1]); } catch (e) {}
+                    idle(step);
+                };
+                idle(step);
             }
-            // Er verschijnt een eindbaas (v82.2): een taikogroep, opgebouwd zoals taikoritmes worden uitgesproken (kuchi shoga):
-            // DON = volle slag, do-ko = twee snelle slagen, ka = rand. Eronder houdt een shime-daiko de zestienden bij (ji-uchi)
-            // die aanzwellen naar de slotslag. Grote trom: DON . do-ko DON . do-ko DON-DON ka-ka DOOON
-            playBossAppear() {
-                if (!this.ready()) return;
-                const now = this.ctx.currentTime;
-                const S = 0.13;  // een zestiende (v82.4: 30% trager, ca. 115 bpm)
-                // ji-uchi: shime-daiko in zestienden, zacht beginnen en aanzwellen, om en om links en rechts
-                for (let i = 0; i < 13; i++) {
-                    const acc = i % 2 === 0 ? 1 : 0.6;
-                    this.shimeHit(now + i * S, (0.35 + 0.5 * i / 12) * acc, i % 2 ? 0.3 : -0.3);
+            // Volgende uit een geschudde stapel: alles komt aan de beurt en nooit twee keer dezelfde na elkaar
+            nextOf(key, list) {
+                const b = this._bags || (this._bags = {});
+                const st = b[key] || (b[key] = { bag: [], last: null });
+                if (!st.bag.length) {
+                    const bag = list.slice();
+                    for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
+                    if (bag[0] === st.last) bag.push(bag.shift());
+                    st.bag = bag;
                 }
-                // grote trom
-                const big = [[0, 0.85], [3, 0.45], [4, 0.5], [5, 0.75], [7, 0.45], [8, 0.5], [9, 0.8], [10, 0.85]];
-                big.forEach(([n, k], i) => this.taikoHit(now + n * S, k, i % 2 ? 0.12 : -0.12));
-                this.taikoRim(now + 11 * S, 0.7, -0.25);
-                this.taikoRim(now + 11.5 * S, 0.8, 0.25);
-                // slotslag: twee grote trommen tegelijk, iets uit elkaar gepand
-                this.taikoHit(now + 13 * S, 1, -0.15);
-                this.taikoHit(now + 13 * S + 0.012, 0.8, 0.15);
+                return (st.last = st.bag.shift());
+            }
+            // Er verschijnt een eindbaas (v82.2, trommen vernieuwd in v98.2): vier taiko-inzetten wisselen elkaar af (v98.3).
+            // kind = vaste inzet (meten)
+            playBossAppear(kind) {
+                if (!this.ready()) return;
+                kind = kind || this.nextOf('boss', Object.keys(TAIKO_BOSS_LV));
+                this._lv *= TAIKO_BOSS_LV[kind] || 1;
+                const now = this.ctx.currentTime;
+                // slotslag: de heel grote en de middelste trom samen
+                const slot = (t) => { this.taiko('odaiko', t, 1, -0.1); this.taiko('nagado', t + 0.009, 1, 0.25); };
+                if (kind === 'slagen') {
+                    // drie grote slagen, met een korte roffel op de shime-daiko naar de laatste toe
+                    [[0, 0.85], [0.42, 0.92], [0.84, 1]].forEach(([d, k], i) => { this.taiko('odaiko', now + d, k, 0); this.taiko('nagado', now + d + 0.011, k * 0.9, i % 2 ? 0.3 : -0.3); });
+                    [0.56, 0.63, 0.7, 0.77].forEach((d, i) => this.taiko('shime', now + d, 0.55 + i * 0.1, i % 2 ? 0.35 : -0.35));
+                } else if (kind === 'gong') {
+                    // kort ritme, dan een slag met een lage gong waarvan de boventonen pas na de klap opbloeien
+                    const S = 0.15, e = now + 6 * S;
+                    [[0, 1], [2, 0.65], [3, 0.75], [4, 1]].forEach(([n, k], i) => this.taiko(i % 3 ? 'nagado' : 'odaiko', now + n * S, k, i % 2 ? 0.15 : -0.15));
+                    this.taiko('odaiko', e, 1, 0);
+                    this.taiko('nagado', e + 0.01, 1, 0.2);
+                    [[98, 1.9, 0.055, 0.004], [147.5, 1.7, 0.04, 0.03], [211, 1.6, 0.034, 0.09], [263, 1.5, 0.03, 0.14], [342, 1.4, 0.026, 0.2], [431, 1.2, 0.02, 0.26], [587, 1, 0.013, 0.3], [742, 0.8, 0.009, 0.32]]
+                        .forEach(([f, d, a, at], i) => this.tone(f, e, d, 'sine', a, f * 0.985, { attack: at, pan: i % 2 ? 0.25 : -0.25 }));
+                } else if (kind === 'kort') {
+                    // ka-do-ko-DON
+                    this.taiko('ka', now, 0.7, 0.3);
+                    this.taiko('nagado', now + 0.1, 0.75, 0.15);
+                    this.taiko('nagado', now + 0.2, 0.85, -0.15);
+                    slot(now + 0.36);
+                } else {
+                    // taikogroep, zoals taikoritmes worden uitgesproken (kuchi shoga): DON = volle slag, do-ko = twee snelle slagen,
+                    // ka = rand. De shime-daiko houdt de zestienden bij (ji-uchi) en zwelt aan: DON . do-ko DON . do-ko DON-DON ka-ka DOOON
+                    const S = 0.13;  // een zestiende (ca. 115 bpm)
+                    for (let i = 0; i < 13; i++) this.taiko('shime', now + i * S, (0.45 + 0.45 * i / 12) * (i % 2 ? 0.72 : 1), i % 2 ? 0.35 : -0.35);
+                    [[0, 1, 'odaiko'], [3, 0.6, 'nagado'], [4, 0.7, 'nagado'], [5, 0.95, 'odaiko'], [7, 0.6, 'nagado'], [8, 0.7, 'nagado'], [9, 0.9, 'nagado'], [10, 1, 'odaiko']]
+                        .forEach(([n, k, d], i) => this.taiko(d, now + n * S, k, i % 2 ? 0.12 : -0.12));
+                    this.taiko('ka', now + 11 * S, 0.8, -0.25);
+                    this.taiko('ka', now + 11.5 * S, 0.9, 0.25);
+                    slot(now + 13 * S);
+                }
             }
             // Bouwsteen (v92): één gitaarsnaar als AudioBuffer (Karplus-Strong). Een korte ruisstoot loopt rond in een vertraging
             // van één trillingsperiode en wordt elke ronde iets zachter en doffer, zoals een getokkelde snaar. Geen bestanden nodig.
@@ -9409,16 +9718,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // herkende die). Vier frasen wisselen af in een geschudde volgorde, nooit twee keer dezelfde na elkaar. kind = vaste frase (meten)
             playSpicyAppear(kind) {
                 if (!this.ready()) return;
-                if (!kind) {
-                    if (!this._spicyBag || !this._spicyBag.length) {
-                        const bag = GTR_SPICY.slice();
-                        for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
-                        if (bag[0] === this._spicyLast) bag.push(bag.shift());
-                        this._spicyBag = bag;
-                    }
-                    kind = this._spicyBag.shift();
-                }
-                this._spicyLast = kind;
+                kind = kind || this.nextOf('spicy', GTR_SPICY);
                 this._lv *= GTR_SPICY_LV[kind] || 1;
                 const now = this.ctx.currentTime;
                 if (kind === 'rasgueado') {
@@ -14692,6 +14992,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             let wnClose = () => false;
             function showScreen(name) {
                 const prevScreen = currentScreen;
+                anHeroGrab(prevScreen, name);
+                if (anLayerEl) anLayerEl.textContent = '';   // niets van het vorige scherm blijft hangen
                 currentScreen = name;
                 holdScreen(name === 'quiz' || name === 'victory' || name === 'bonus' || name === 'bonusvictory');
                 if (prevScreen === 'bonus' && name !== 'bonus') bnCleanup();
@@ -14725,6 +15027,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     void entering.offsetWidth;
                     entering.classList.add('scr-in');
                     setTimeout(() => entering.classList.remove('scr-in'), 1000);
+                    anTry(() => { anHeroGo(name, entering); if (name === 'profile' && prevScreen === 'start') anProfileIn(); });
                 }
                 if (navReady) navSync();   // terugknop: stappen bijwerken (zie NAV_RES)
             }
@@ -15669,7 +15972,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 wm.classList.remove('pop'); tag.classList.remove('shake');
                 void tag.offsetWidth;
                 tag.classList.add('on');
-                if (k === 'hard') { wm.classList.add('pop'); tag.classList.add('shake'); }
+                wm.classList.remove('ko');
+                wm.classList.add('pop');
+                if (k === 'hard') tag.classList.add('shake');
                 if (k === 'boss') audio.playBossAppear();
                 else audio.playSpicyAppear();
             }
@@ -15797,6 +16102,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         if (bx > 0) bxShowGain(bx, ox, oy);
                         if (ev.gain > 0 || ev.cut > 0) evShowHit(ev, ox, oy);
                         updateStreakVisuals(prevStreak);
+                        anTry(() => {
+                            anToChest(ox, oy);
+                            if (diffCat === 'boss' || diffCat === 'hard') anKnock(diffCat === 'boss');
+                            const wave = { 3: '#facc15', 5: '#fb923c', 10: '#818cf8', 15: '#c084fc', 18: '#fde047' }[state.streak];
+                            if (wave) anWave(wave);
+                        });
                         if (state.score % 5 === 0 && state.score < TOTAL_QUESTIONS) {
                             state.tally.chests += 1;
                             state.tally.chestXP += CHEST_XP;
@@ -15806,6 +16117,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             if (ebx > 0) { grantXP(ebx); setTimeout(() => { if (currentScreen === 'quiz') evShowChest(ebx); }, 1500); }
                             const cbx = bxChestExtra();
                             if (cbx > 0) { grantXP(cbx); setTimeout(() => { if (currentScreen === 'quiz') { fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.4, `${bxHitIcons(state.boost.cards.filter((id) => BX_BY_ID[id].k === 'chest'))} +${_n(cbx)}`, '#c084fc', 1.1, FX_EFFECT_LIFE); audio.playBoostPing(); } }, 1100); }
+                            setTimeout(() => { if (currentScreen === 'quiz') anTry(anChestUp); }, 460);
                             setTimeout(() => { if (currentScreen === 'quiz') triggerBonusChest(); }, 900);
                         }
 
@@ -15822,6 +16134,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         state.boost.fastRun = 0;
                         if (!bxShieldSave(prevStreak, ox, oy)) state.streak = 0;
                         evOnWrong(ox, oy);
+                        anTry(() => { if (prevStreak >= 5 && state.streak === 0) anStreakBreak(); if (diffCat === 'boss') anBossRoar(); });
                         updateStreakVisuals(prevStreak);
                         audio.playWrong();
                         buzz(30);
@@ -15904,6 +16217,248 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 ['#ffffff', '#fde047', '#f0abfc', '#e879f9', '#67e8f9']
             ];
             const vxCalm = () => reduceMotion || !vfx.motion;            // rustige modus: geen beweging
+
+            /**
+             * ANIMATIES (v98.1): stukjes die over het scherm reizen, in een eigen laag boven alles (#an-fx).
+             * Elke functie is los versiering: gaat er iets mis of staat de rustige modus aan, dan gebeurt er niets en loopt de app door.
+             */
+            const anOn = () => !vxCalm() && !document.hidden;
+            const anTry = (fn) => { if (!anOn()) return; try { fn(); } catch (e) { /* versiering mag nooit iets tegenhouden */ } };
+            let anLayerEl = null;
+            function anLayer() {
+                if (!anLayerEl) {
+                    anLayerEl = document.createElement('div');
+                    anLayerEl.id = 'an-fx';
+                    anLayerEl.setAttribute('aria-hidden', 'true');
+                    document.body.appendChild(anLayerEl);
+                }
+                return anLayerEl;
+            }
+            function anMid(el) {
+                const b = el && el.getBoundingClientRect();
+                return b && b.width ? { x: b.left + b.width / 2, y: b.top + b.height / 2, w: b.width, h: b.height, l: b.left, t: b.top } : null;
+            }
+            function anPut(cls, html) {
+                const el = document.createElement('div');
+                el.className = cls;
+                if (html) el.innerHTML = html;
+                anLayer().appendChild(el);
+                return el;
+            }
+            // Speel af en ruim op (met een vangnet als de browser de animatie afbreekt)
+            function anRun(el, frames, opts, gone) {
+                const a = el.animate(frames, Object.assign({ fill: 'both' }, opts));
+                const end = () => { (gone || el).remove(); };
+                a.onfinish = end; a.oncancel = end;
+                return a;
+            }
+            // Van a naar b met een boogje
+            function anFly(el, a, b, o) {
+                const h = o.arc === undefined ? 60 : o.arc, f = [], s0 = o.s0 || 1, s1 = o.s1 || 1;
+                for (let i = 0; i <= 10; i++) {
+                    const p = i / 10, q = p * p * (3 - 2 * p);
+                    f.push({ transform: `translate(${(a.x + (b.x - a.x) * q).toFixed(1)}px, ${(a.y + (b.y - a.y) * q - h * 4 * p * (1 - p)).toFixed(1)}px) scale(${(s0 + (s1 - s0) * q).toFixed(3)}) rotate(${Math.round((o.rot || 0) * p)}deg)`, opacity: i === 10 ? 0.2 : 1 });
+                }
+                anRun(el, f, { duration: o.ms || 450, delay: o.delay || 0, easing: 'linear', fill: 'both' });
+            }
+            const anEmoji = (ch, px) => { const el = anPut('an-e', '<i></i>'); el.firstChild.textContent = ch; el.style.fontSize = `${px}px`; return el; };
+            const anBump = (el, k, delay) => vxAnim(el, [{ transform: 'scale(1)' }, { transform: `scale(${k})`, offset: 0.4 }, { transform: 'scale(1)' }], { duration: 380, delay: delay || 0, easing: 'cubic-bezier(0.3, 1.4, 0.5, 1)' });
+            function anOrbit(el, col) {
+                const m = anMid(el);
+                if (!m) return;
+                const g = anPut('an-ring', '<i></i>'), k = (Math.max(m.w, m.h) + 22) / 84;
+                g.style.setProperty('--c', col);
+                g.style.transform = `translate(${m.x}px, ${m.y}px) scale(${k})`;
+                anRun(g.firstChild, [{ transform: 'rotate(0deg) scale(0.6)', opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 1, offset: 0.7 }, { transform: 'rotate(620deg) scale(1.15)', opacity: 0 }], { duration: 1100, easing: 'cubic-bezier(0.2, 0.6, 0.4, 1)' }, g);
+            }
+            function anCoins(from, to, n) {
+                const a = anMid(from), b = anMid(to);
+                if (!a || !b) return;
+                for (let i = 0; i < n; i++) anFly(anPut('an-coin'), a, { x: b.x + (i % 3 - 1) * 12, y: b.y + (i % 2) * 10 }, { arc: -30 + (i % 4) * 22, ms: 430, delay: i * 45, s1: 0.7, rot: 300 });
+            }
+
+            // ----- rondes -----
+            // Vonk van je antwoord naar het cadeautje
+            function anToChest(x, y) {
+                const b = anMid(els.qcChest);
+                if (!b) return;
+                anFly(anPut('an-star'), { x, y }, b, { ms: 340, arc: 46, s0: 1.9, s1: 0.9 });
+                anBump(els.qcChest.querySelector('.qch-g'), 1.3, 310);
+            }
+            // Het cadeautje vliegt van de sommenkaart naar de schatkistbalk bovenin
+            function anChestUp() {
+                const a = anMid(els.qcChest), b = anMid(els.chestIco);
+                if (!a || !b) return;
+                // langs de rechterkant omhoog en dan pas naar het midden, zodat hij niet over de som vliegt
+                const y = b.y + 28;
+                anRun(anEmoji('🎁', 26), [{ transform: `translate(${a.x}px, ${a.y}px)` }, { transform: `translate(${a.x + 8}px, ${a.y - (a.y - y) * 0.75}px) scale(1.35) rotate(-14deg)`, offset: 0.5, easing: 'ease-in-out' }, { transform: `translate(${b.x}px, ${y}px) scale(1.25) rotate(-360deg)` }], { duration: 540, easing: 'ease-out' });
+            }
+            // Nieuwe reekstrap: een lichtgolf rolt van de kaart af
+            function anWave(col) {
+                const m = anMid(els.questionCard);
+                if (!m) return;
+                const el = anPut('an-wave');
+                el.style.cssText = `width:${m.w}px;height:${m.h}px;--c:${col}`;
+                const at = `translate(${m.l}px, ${m.t}px)`;
+                anRun(el, [{ transform: `${at} scale(1)`, opacity: 0.95 }, { transform: `${at} scale(1.16, 1.75)`, opacity: 0 }], { duration: 620, easing: 'cubic-bezier(0.15, 0.7, 0.4, 1)' });
+            }
+            // Mooie reeks kwijt: het reekslabel breekt in tweeën en valt
+            function anStreakBreak() {
+                const src = els.streakPillBadge, m = anMid(src);
+                if (!m) return;
+                [['polygon(0 0, 56% 0, 40% 45%, 55% 60%, 44% 100%, 0 100%)', -1], ['polygon(56% 0, 100% 0, 100% 100%, 44% 100%, 55% 60%, 40% 45%)', 1]].forEach(([clip, d]) => {
+                    const c = src.cloneNode(true);
+                    c.removeAttribute('id');
+                    c.style.cssText = `left:0;top:0;margin:0;right:auto;bottom:auto;opacity:1;transition:none;animation:none;clip-path:${clip}`;
+                    anLayer().appendChild(c);
+                    anRun(c, [{ transform: `translate(${m.l}px, ${m.t}px)`, opacity: 1 }, { transform: `translate(${m.l + d * 9}px, ${m.t - 12}px) rotate(${d * 10}deg)`, opacity: 1, offset: 0.25 }, { transform: `translate(${m.l + d * 30}px, ${m.t + 150}px) rotate(${d * 75}deg)`, opacity: 0 }], { duration: 800, easing: 'ease-in' });
+                });
+            }
+            // Eindbaas of pittige som goed: twee houwen over de kaart en de draak (of peper) tolt weg
+            function anKnock(boss) {
+                const card = els.questionCard, m = anMid(card), wm = card.querySelector('.qc-wm');
+                if (!m) return;
+                wm.classList.add('ko');
+                const e = anEmoji(boss ? '🐉' : '🌶️', boss ? 84 : 62);
+                const x = m.l + m.w - (boss ? 52 : 40), y = m.t + m.h - (boss ? 40 : 34);
+                anRun(e, [{ transform: `translate(${x}px, ${y}px) rotate(-12deg)`, opacity: 0.9 }, { transform: `translate(${x - 8}px, ${y}px) rotate(-26deg) scale(1.2)`, opacity: 1, offset: 0.22 }, { transform: `translate(${x + 60}px, ${m.t - 60}px) rotate(240deg) scale(0.35)`, opacity: 0 }], { duration: boss ? 760 : 620, easing: 'cubic-bezier(0.4, 0, 0.7, 0.6)' });
+                if (boss) {
+                    const box = anPut('an-box', '<i class="an-slash"></i><i class="an-slash"></i>');
+                    box.style.cssText = `width:${m.w}px;height:${m.h}px;transform:translate(${m.l}px, ${m.t}px)`;
+                    [...box.children].forEach((s, i) => {
+                        const rot = `rotate(${i ? 20 : -20}deg)`;
+                        const a = s.animate([{ transform: `${rot} translateX(-70%) scaleX(0.1)`, opacity: 0 }, { transform: `${rot} scaleX(1)`, opacity: 1, offset: 0.4 }, { transform: `${rot} translateX(30%) scale(0.6, 0.1)`, opacity: 0 }], { duration: 330, delay: i * 110, fill: 'both', easing: 'ease-out' });
+                        if (i) { a.onfinish = () => box.remove(); a.oncancel = a.onfinish; }
+                    });
+                    vxAnim(card, [{ transform: 'none' }, { transform: 'translate(-6px, 2px) rotate(-0.7deg)', offset: 0.25 }, { transform: 'translate(5px, -2px) rotate(0.6deg)', offset: 0.6 }, { transform: 'none' }], { duration: 340 });
+                }
+                fx.spawnSparkles(x, y, boss ? 18 : 10, boss ? ['#fde047', '#fb923c', '#ffffff'] : ['#ef4444', '#fb923c', '#fde047'], boss ? 1.1 : 0.8);
+            }
+            // Fout bij de eindbaas: hij blaast een rijtje vlammen langs de onderrand (achter de som)
+            function anBossRoar() {
+                const wm = els.questionCard.querySelector('.qc-wm');
+                for (let i = 0; i < 6; i++) {
+                    const f = document.createElement('i');
+                    f.textContent = '🔥';
+                    f.style.left = `${3 + i * 16}%`;
+                    wm.appendChild(f);
+                    anRun(f, [{ transform: 'scale(0.4, 0)', opacity: 0 }, { transform: 'scale(1.05, 1.25)', opacity: 0.5, offset: 0.35 }, { transform: 'scale(0.95, 0.9)', opacity: 0.45, offset: 0.65 }, { transform: 'scale(0.6, 0)', opacity: 0 }], { duration: 760, delay: (5 - i) * 45, easing: 'ease-out' });
+                }
+            }
+            // Gekozen boosterkaarten vliegen van de keuze naar hun plek op de sommenkaart
+            function anCardsGrab() {
+                return anOn() ? [...document.querySelectorAll('#bxp-grid .bx-card.sel')].map((c) => ({ id: c.dataset.id, m: anMid(c.querySelector('.bx-ico')) })).filter((o) => o.m) : [];
+            }
+            function anCardsIn(list) {
+                if (!list.length || currentScreen !== 'quiz') return;
+                const top = anMid(els.questionCard);
+                list.forEach((o, i) => {
+                    const bd = bxKeepB(o.id);
+                    if (bd) bd.style.animation = 'none';      // meten zonder de draai waarmee de badge binnenkomt
+                    const b = anMid(bd && bd.querySelector('.bxk-ic')) || top;
+                    if (bd) bd.style.animation = '';
+                    if (!b) return;
+                    const from = { x: o.m.x, y: Math.max(60, Math.min(o.m.y, window.innerHeight - 60)) };
+                    anFly(anEmoji(BX_BY_ID[o.id].icon, 44), from, b, { ms: 460, delay: i * 60, arc: 0, s0: 1.2, s1: 0.45, rot: 360 });
+                });
+            }
+
+            // ----- puntenwinkel en avondmarkt -----
+            function anMarketIn() {
+                const q = (x) => document.querySelector('#screen-market ' + x);
+                const a = q('.mk-awning');
+                a.style.transformOrigin = '50% 0';
+                a.animate([{ transform: 'scaleY(0.05)' }, { transform: 'scaleY(1.7)', offset: 0.55 }, { transform: 'scaleY(0.85)', offset: 0.8 }, { transform: 'none' }], { duration: 620, easing: 'ease-out' });
+                q('.mk-lights').querySelectorAll('i').forEach((el, i) => el.animate([{ opacity: 0, transform: 'scale(0.2)' }, { opacity: 1, transform: 'scale(2.3)', offset: 0.45 }, { opacity: 0.8, transform: 'scale(1)' }], { duration: 480, delay: 260 + i * 65, fill: 'backwards', easing: 'ease-out' }));
+            }
+            function anVeils() {
+                [...evEl.offers.children].forEach((o, i) => {
+                    const v = document.createElement('i');
+                    v.className = 'ev-veil';
+                    v.setAttribute('aria-hidden', 'true');
+                    o.appendChild(v);
+                    anRun(v, [{ transform: 'none' }, { transform: 'translateY(5%) scaleX(1.02)', offset: 0.2 }, { transform: 'translateY(-108%) skewX(-5deg)' }], { duration: 640, delay: 160 + i * 150, easing: 'cubic-bezier(0.5, 0, 0.3, 1)' });
+                    const orb = o.querySelector('.ev-orb');
+                    if (orb) orb.animate([{ transform: 'scale(0.4) rotate(-40deg)' }, { transform: 'scale(1.22) rotate(6deg)', offset: 0.6 }, { transform: 'none' }], { duration: 520, delay: 470 + i * 150, fill: 'backwards', easing: 'ease-out' });
+                });
+            }
+            // Lantaarns zakken een voor een naar beneden en gaan aan
+            function anEveIn() {
+                document.querySelectorAll('#screen-evening .ev-lan').forEach((l, i) => {
+                    l.animate([{ transform: 'translateY(-70px) rotate(12deg)' }, { transform: 'translateY(5px) rotate(-9deg)', offset: 0.6 }, { transform: 'translateY(0) rotate(4deg)', offset: 0.82 }, { transform: 'rotate(0deg)' }], { duration: 900, delay: i * 90, fill: 'backwards', easing: 'ease-out' });
+                    l.querySelector('s').animate([{ opacity: 0 }, { opacity: 1, offset: 0.3 }, { opacity: 0.15, offset: 0.45 }, { opacity: 1, offset: 0.7 }, { opacity: 0.85 }], { duration: 700, delay: 600 + i * 120, fill: 'backwards' });
+                });
+                if (evU.tab === 'market') anVeils();
+            }
+            // Gekocht op de avondmarkt: munten naar het item, en het item vliegt naar je collectie
+            function anEveBuy(id) {
+                const orb = evEl.offers.querySelector(`.ev-offer[data-id="${id}"] .ev-orb`), a = anMid(orb), to = evEl.tabs.querySelector('[data-tab="coll"]'), b = anMid(to);
+                if (!a || !b) return;
+                anCoins(evEl.wallet, orb, 7);
+                anFly(anEmoji(EV_BY_ID[id].icon, 40), a, b, { ms: 760, delay: 620, arc: 60, s0: 1.3, s1: 0.55, rot: 360 });
+                anBump(to, 1.12, 1340);
+            }
+
+            // ----- profielen -----
+            // Je held reist mee van het ene scherm naar het andere (bron vastgelegd vlak voor de wissel)
+            let anHero = null;
+            function anHeroGrab(from, to) {
+                anHero = null;
+                if (!anOn()) return;
+                const src = from === 'start' && to === 'profile' ? document.getElementById('hp-avatar')
+                    : from === 'profile' && to === 'start' ? ppEl.av
+                    : from === 'profiles' && to === 'start' ? anPicked : null;
+                const m = src && anMid(src);
+                if (m && m.y > 40 && m.y < window.innerHeight) anHero = m;
+            }
+            let anPicked = null;
+            function anHeroGo(to, screen) {
+                const a = anHero;
+                anHero = null; anPicked = null;
+                if (!a) return;
+                const dst = to === 'profile' ? ppEl.av : document.getElementById('hp-avatar');
+                screen.classList.remove('scr-in');           // meten zonder de binnenkomstbeweging
+                const m = anMid(dst), css = getComputedStyle(dst), w = dst.offsetWidth, h = dst.offsetHeight;
+                const c = dst.cloneNode(true);
+                c.removeAttribute('id'); c.removeAttribute('role'); c.removeAttribute('tabindex');
+                c.style.cssText = `margin:0;width:${w}px;height:${h}px;font-size:${css.fontSize};transition:none`;
+                void screen.offsetWidth;
+                screen.classList.add('scr-in');
+                if (!m) return;
+                anLayer().appendChild(c);
+                const ms = 560, x = m.x - w / 2, y = m.y - h / 2, ax = a.x - w / 2, ay = a.y - h / 2, k = a.w / w;
+                anRun(c, [
+                    { transform: `translate(${ax}px, ${ay}px) scale(${k})` },
+                    { transform: `translate(${ax + (x - ax) * 0.62}px, ${ay + (y - ay) * 0.62 - 26}px) scale(${(k + (1 - k) * 0.6) * 1.18}) rotate(8deg)`, offset: 0.55 },
+                    { transform: `translate(${x}px, ${y}px)` }
+                ], { duration: ms, easing: 'ease-in-out' });
+                dst.animate([{ opacity: 0 }, { opacity: 0 }], { duration: ms });
+                setTimeout(() => { if (currentScreen !== to) return; anTry(() => { anBump(dst, 1.12); if (to === 'profile') { anOrbit(dst, '#fde047'); fx.spawnSparkles(m.x, m.y, 14, null, 0.9); } }); }, ms);
+            }
+            // Profielpagina: XP-balk loopt vol en de cijfers tellen op
+            function anProfileIn() {
+                const f = ppEl.fill;
+                f.animate([{ transform: 'scaleX(0)' }, { transform: f.style.transform }], { duration: 900, delay: 320, fill: 'backwards', easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
+                const jobs = [];
+                ppEl.stats.querySelectorAll('.pp-stat').forEach((t, i) => {
+                    t.querySelector('.pp-s-ico').animate([{ transform: 'scale(0.3) rotate(-25deg)' }, { transform: 'scale(1.35) rotate(8deg)', offset: 0.55 }, { transform: 'none' }], { duration: 460, delay: 200 + i * 55, fill: 'backwards', easing: 'ease-out' });
+                    const v = t.querySelector('.pp-s-val'), txt = v.textContent, m = /^[\d.,\s\u00a0\u202f']*\d/.exec(txt);
+                    const n = m ? Number(m[0].replace(/\D/g, '')) : 0;
+                    if (n > 1) jobs.push({ v, txt, rest: txt.slice(m[0].length), n });
+                });
+                const t0 = performance.now() + 220;
+                jobs.forEach((j) => { j.v.textContent = fmtXP(0) + j.rest; });
+                let last = 0;
+                const step = (now) => {
+                    if (now - last < 48 && now - t0 < 800) { requestAnimationFrame(step); return; }   // 20 keer per seconde is genoeg voor tellende cijfers
+                    last = now;
+                    const p = Math.max(0, Math.min(1, (now - t0) / 800)), e = 1 - Math.pow(1 - p, 3), stop = p >= 1 || currentScreen !== 'profile';
+                    jobs.forEach((j) => { if (j.v.isConnected) j.v.textContent = stop ? j.txt : fmtXP(Math.round(j.n * e)) + j.rest; });
+                    if (!stop) requestAnimationFrame(step);
+                };
+                if (jobs.length) requestAnimationFrame(step);
+            }
+
             const vxJolt = () => !vxCalm() && vfx.shake;                 // flits en trilling
             const vxParts = () => !vxCalm() && vfx.particles;            // lichtdeeltjes
             const vxQ = (d) => (d.ema > 26 ? 0.5 : 1);           // 1 = volle pracht; 0,5 als het beeld op deze telefoon onder ~40 beelden per seconde loopt
@@ -17495,7 +18050,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // PROFIELEN (max. 3) met eigen statistieken, XP en voorkeuren
             // ================================================================
             const MAX_PROFILES = 3;
-            const AVATARS = ['🦊', '🐼', '🦄', '🐲', '🐙', '🦖', '🚀', '🧙'];
+            // Startkeuze voor een nieuw profiel. De eenhoorn, draak, raket en tovenaar liggen sinds v98.3 in de puntenwinkel; wie ze al had, houdt ze (loadCos)
+            const AVATARS = ['🦊', '🐼', '🐙', '🦖'];
+            const AVATAR_MOVED = { '🐲': 'av_dragonet', '🚀': 'av_rocket', '🧙': 'av_wizard' };
             const profilesData = (() => {
                 const d = store.loadJSON('tafels_profiles_v1', null);
                 return (d && Array.isArray(d.list)) ? d : { list: [], last: null, legacyDone: false };
@@ -17697,7 +18254,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!b) return;
                 const act = b.dataset.act;
                 if (act === 'new') { audio.playTap(); showProfileCreate(); }
-                else if (act === 'pick') selectProfile(b.dataset.id);
+                else if (act === 'pick') { anPicked = b.querySelector('.av'); selectProfile(b.dataset.id); }
                 else if (act === 'del') { pfPendingDelete = b.dataset.id; renderProfiles(); }
                 else if (act === 'del-no') { pfPendingDelete = null; renderProfiles(); }
                 else if (act === 'del-yes') deleteProfile(b.dataset.id);
@@ -17708,6 +18265,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 pfAvatar = b.dataset.av;
                 audio.playTap();
                 renderAvatarPicker();
+                vxAnim(pfEl.avatars.querySelector('.on'), [{ transform: 'none' }, { transform: 'translateY(-12px) scale(1.25) rotate(-10deg)', offset: 0.35 }, { transform: 'translateY(0) scale(0.92) rotate(5deg)', offset: 0.7 }, { transform: 'none' }], { duration: 480, easing: 'ease-out' });
             });
             pfEl.manage.addEventListener('click', () => { pfManaging = !pfManaging; pfPendingDelete = null; renderProfiles(); });
             document.getElementById('pf-save').addEventListener('click', createProfile);
@@ -17722,23 +18280,30 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ================================================================
             const RARITIES = { common: _t('rar.common'), rare: _t('rar.rare'), epic: _t('rar.epic'), legendary: _t('rar.legend') };
             const TIER = { common: 0, rare: 1, epic: 2, legendary: 3 };
+            // De magische eenhoorn is zelf getekend (geen emoji), zodat hij op elke telefoon hetzelfde is. Effen vlakken: geen verloop-id's die dubbel in de pagina komen
+            const UNI_ART = '<svg class="uni-av" viewBox="0 0 100 100" aria-hidden="true"><g class="ua-mane"><path fill="#a855f7" d="M66 88C80 97 98 94 99 80 92 85 86 82 83 74Z"/><path fill="#3b82f6" d="M70 76C82 86 99 80 98 65 91 70 85 67 81 59Z"/><path fill="#22c55e" d="M72 62C84 71 99 63 96 49 90 54 83 51 79 44Z"/><path fill="#facc15" d="M70 49C82 56 95 47 90 34 85 39 78 37 73 31Z"/><path fill="#fb923c" d="M64 37C75 43 88 32 81 20 77 26 70 25 65 21Z"/></g><path fill="#d9cdf5" d="M42 92C44 86 44 80 41 74L62 56 82 60C78 72 80 82 84 90 72 101 54 101 42 92Z"/><path fill="#fff" d="M42 27C52 19 68 21 76 34 84 48 78 62 80 76 81 82 82 86 84 90 75 98 62 100 50 96 53 87 52 80 47 75 40 77 33 80 27 82 17 85 8 78 9 69 10 61 19 58 25 50 30 42 33 33 42 27Z"/><path fill="#fbcfe8" d="M9 69C10 63 15 60 20 56 25 61 26 71 20 83 12 81 8 75 9 69Z"/><path fill="#fff" d="M56 25C55 15 60 9 67 6 70 14 69 22 64 28Z"/><path fill="#f9a8d4" d="M59 23C59 17 62 13 65 11 67 16 66 20 63 24Z"/><g class="ua-horn"><path fill="#fbbf24" d="M36 32 23 1 49 24Z"/><path fill="#fef3c7" d="M36 32 23 1 40 26Z"/><path fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" d="M28 12.5 33 10M31 20 40 16M34 27 45 21"/></g><path fill="#ec4899" d="M41 30C44 17 58 14 68 24 60 25 58 32 60 40 52 40 48 35 47 30 45 32 43 32 41 30Z"/><path fill="#f472b6" d="M49 27C53 20 61 19 68 24 60 25 58 32 60 40 54 38 51 33 49 27Z"/><ellipse cx="42" cy="50" rx="5" ry="6.5" fill="#4c1d95"/><circle cx="40.5" cy="47.5" r="2" fill="#fff"/><path fill="none" stroke="#4c1d95" stroke-width="2.2" stroke-linecap="round" d="M46 45 50 42M47 48.5 51.5 47"/><circle cx="45" cy="62" r="5" fill="#fda4d4" opacity=".75"/><ellipse cx="15.5" cy="68" rx="1.8" ry="2.4" fill="#be185d"/><path fill="none" stroke="#be185d" stroke-width="2" stroke-linecap="round" d="M17 77C21 78 25 76 28 73"/><path class="ua-tw" fill="#fff7c2" d="M23-3 25 3 31 5 25 7 23 13 21 7 15 5 21 3Z"/></svg>';
             const SHOP = {
                 avatar: { label: 'Helden', icon: '🦊', items: [
                     { id: 'av_frog', name: 'Kikker', r: 'common', price: 2000, emoji: '🐸', desc: 'Kwaakt vrolijk mee bij elk goed antwoord.' },
                     { id: 'av_bee', name: 'Bijtje', r: 'common', price: 2200, emoji: '🐝', desc: 'Zoemt van tafel naar tafel.' },
                     { id: 'av_penguin', name: 'Pinguïn', r: 'common', price: 2400, emoji: '🐧', desc: 'Houdt het hoofd koel, ook bij de 12-tafel.' },
+                    { id: 'av_turtle', name: 'Schildpad', r: 'common', price: 2600, emoji: '🐢', desc: 'Rustig aan, dan klopt elk antwoord.' },
                     { id: 'av_tiger', name: 'Tijger', r: 'common', price: 2800, emoji: '🐯', desc: 'Snel en scherp, zonder haast.' },
                     { id: 'av_lion', name: 'Leeuw', r: 'common', price: 3000, emoji: '🦁', desc: 'Koning van de tafels.' },
                     { id: 'av_owl', name: 'Wijze uil', r: 'rare', price: 7000, emoji: '🦉', desc: 'Ziet elk antwoord al van verre.' },
                     { id: 'av_eagle', name: 'Adelaar', r: 'rare', price: 7500, emoji: '🦅', desc: 'Scherpe ogen en razendsnelle antwoorden.' },
                     { id: 'av_wolf', name: 'Maanwolf', r: 'rare', price: 8000, emoji: '🐺', desc: 'Huilt naar de maan en rekent in het donker.' },
+                    { id: 'av_rocket', name: 'Sterrenraket', r: 'rare', price: 8500, emoji: '🚀', desc: 'Klaar voor de start: drie, twee, een, reken!' },
                     { id: 'av_shark', name: 'Rekenhaai', r: 'rare', price: 9000, emoji: '🦈', desc: 'Ruikt een pittige som op kilometers afstand.' },
+                    { id: 'av_dragonet', name: 'Drakenvriend', r: 'rare', price: 9500, emoji: '🐲', desc: 'Groen, vrolijk en dol op moeilijke tafels.' },
                     { id: 'av_vampire', name: 'Graaf Tafel', r: 'epic', price: 15000, emoji: '🧛', desc: 'Overleeft elke ronde, ook de lange.' },
                     { id: 'av_robot', name: 'Rekenrobot', r: 'epic', price: 16000, emoji: '🤖', desc: 'Piept blij bij elk goed antwoord.' },
                     { id: 'av_ninja', name: 'Schaduwninja', r: 'epic', price: 17500, emoji: '🥷', desc: 'Antwoordt voordat je hem ziet bewegen.' },
+                    { id: 'av_wizard', name: 'Tafeltovenaar', r: 'epic', price: 18500, emoji: '🧙', desc: 'Tovert het juiste antwoord zo tevoorschijn.' },
                     { id: 'av_genie', name: 'Lampgeest', r: 'epic', price: 19500, emoji: '🧞', desc: 'Je eerste wens: een perfecte ronde.' },
                     { id: 'av_peacock', name: 'Gouden pauw', r: 'legendary', price: 36000, emoji: '🦚', desc: 'Een verzamelaarsstuk met een prachtige staart.' },
                     { id: 'av_hero', name: 'Rekenheld', r: 'legendary', price: 42000, emoji: '🦸', desc: 'Vliegt met een supersnel antwoord door elke ronde.' },
+                    { id: 'av_unicorn', name: 'Magische eenhoorn', r: 'legendary', price: 48000, emoji: UNI_ART, desc: 'Met een gouden hoorn en manen in alle kleuren.' },
                     { id: 'av_dragon', name: 'Tafeldraak', r: 'legendary', price: 52000, emoji: '🐉', desc: 'De zeldzaamste held van de hele puntenwinkel.' }
                 ] },
                 frame: { label: 'Randen', icon: '💫', items: [
@@ -17747,9 +18312,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     { id: 'fr_peach', name: 'Perzikrand', r: 'common', price: 2600, desc: 'Zacht als een zomeravond.' },
                     { id: 'fr_glow', name: 'Zachte gloed', r: 'rare', price: 7500, desc: 'Een ring die langzaam ademt.' },
                     { id: 'fr_ember', name: 'Vuurkring', r: 'rare', price: 8200, desc: 'Een gloeiende ring van smeulend vuur.' },
+                    { id: 'fr_candy', name: 'Zuurstok', r: 'rare', price: 8600, desc: 'Rood met witte strepen die rustig ronddraaien.' },
                     { id: 'fr_dusk', name: 'Schemering', r: 'rare', price: 9000, desc: 'Kleuren die rustig om je heen draaien.' },
                     { id: 'fr_orbit', name: 'Sterrenbaan', r: 'epic', price: 15000, desc: 'Een kleine ster cirkelt om je held.' },
                     { id: 'fr_crystal', name: 'Kristalrand', r: 'epic', price: 16500, desc: 'IJskristallen die flonkeren en tegen elkaar in draaien.' },
+                    { id: 'fr_moon', name: 'Maanlicht', r: 'epic', price: 17200, desc: 'Zilver en nachtblauw, met een maan die om je held draait.' },
                     { id: 'fr_aurora', name: 'Aurora', r: 'epic', price: 18000, desc: 'Noorderlicht als lijst.' },
                     { id: 'fr_sun', name: 'Gouden zon', r: 'legendary', price: 38000, desc: 'Stralend goud met twee dwarrelende sterren.' },
                     { id: 'fr_royal', name: 'Koningskrans', r: 'legendary', price: 44000, desc: 'Goud en paars met twee sterren die elkaar achterna zitten.' },
@@ -17767,21 +18334,25 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     { id: 'au_sea', name: 'Zeebries', r: 'common', price: 2600, desc: 'Koel blauw van een rustige zee.' },
                     { id: 'au_dusk', name: 'Avondrood', r: 'rare', price: 7200, desc: 'De lucht vlak nadat de zon is ondergegaan.' },
                     { id: 'au_candy', name: 'Snoepwolk', r: 'rare', price: 7800, desc: 'Roze en lila wolkjes die langzaam voorbijdrijven.' },
+                    { id: 'au_snow', name: 'Sneeuwlucht', r: 'rare', price: 8200, desc: 'Zachte vlokken in een lichtblauwe winterlucht.' },
                     { id: 'au_night', name: 'Sterrennacht', r: 'rare', price: 8500, desc: 'Een donkere hemel vol twinkelende sterren.' },
                     { id: 'au_lava', name: 'Lavastroom', r: 'epic', price: 16000, desc: 'Gloeiende lava die langzaam langs je held stroomt.' },
                     { id: 'au_crystal', name: 'Kristalgrot', r: 'epic', price: 18000, desc: 'Schitterende kristallen die zachtjes ronddraaien.' },
                     { id: 'au_sunburst', name: 'Zonnestralen', r: 'legendary', price: 36000, desc: 'Gouden stralen die als een zon om je held draaien.' },
-                    { id: 'au_nebula', name: 'Sterrennevel', r: 'legendary', price: 40000, desc: 'Een kleurige nevel vol sterren, midden in de ruimte.' }
+                    { id: 'au_nebula', name: 'Sterrennevel', r: 'legendary', price: 40000, desc: 'Een kleurige nevel vol sterren, midden in de ruimte.' },
+                    { id: 'au_rainbow', name: 'Regenboogland', r: 'legendary', price: 44000, desc: 'Een grote regenboog boven drijvende wolken.' }
                 ] },
                 acc: { label: 'Accessoires', icon: '🎩', items: [
                     { id: 'ac_star', name: 'Ster', r: 'common', price: 1800, emoji: '⭐', pos: 'co', desc: 'Een stralende ster voor je held.' },
                     { id: 'ac_bow', name: 'Strik', r: 'common', price: 1900, emoji: '🎀', pos: 'tr', desc: 'Een vrolijke strik, schuin op het hoofd.' },
                     { id: 'ac_cap', name: 'Pet', r: 'common', price: 2300, emoji: '🧢', pos: 'top', desc: 'Stoer en sportief, met de klep vooruit.' },
                     { id: 'ac_flower', name: 'Bloem', r: 'rare', price: 6500, emoji: '🌸', pos: 'tl', desc: 'Een bloesem achter het oor.' },
+                    { id: 'ac_guitar', name: 'Gitaar', r: 'rare', price: 7000, emoji: '🎸', pos: 'co', desc: 'Speelt een vrolijk deuntje bij elke som.' },
                     { id: 'ac_straw', name: 'Strohoed', r: 'rare', price: 7500, emoji: '👒', pos: 'top', desc: 'Perfect voor een zonnige dag vol sommen.' },
                     { id: 'ac_hat', name: 'Hoge hoed', r: 'rare', price: 8200, emoji: '🎩', pos: 'top', desc: 'Voor wie sommen uit zijn hoed tovert.' },
                     { id: 'ac_medal', name: 'Gouden medaille', r: 'epic', price: 14500, emoji: '🥇', pos: 'co', desc: 'Voor de winnaar van elke ronde.' },
                     { id: 'ac_grad', name: 'Geleerdenhoed', r: 'epic', price: 15000, emoji: '🎓', pos: 'top', desc: 'Je bent officieel een tafelprofessor.' },
+                    { id: 'ac_butterfly', name: 'Vlinder', r: 'epic', price: 16200, emoji: '🦋', pos: 'tr', cls: 'flap', desc: 'Fladdert met je mee en slaat zachtjes met de vleugels.' },
                     { id: 'ac_orb', name: 'Kristallen bol', r: 'epic', price: 17500, emoji: '🔮', pos: 'co', desc: 'Voorspelt je volgende goede antwoord.' },
                     { id: 'ac_halo', name: 'Stralenkrans', r: 'legendary', price: 34000, pos: 'halo', desc: 'Een zachte gouden gloed boven je held.' },
                     { id: 'ac_crown', name: 'Gouden kroon', r: 'legendary', price: 38000, emoji: '👑', pos: 'top', cls: 'crown', desc: 'Alleen voor de koning of koningin van de tafels.' },
@@ -17793,10 +18364,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     { id: 'nm_mint', name: 'Munt', r: 'common', price: 2200, desc: 'Je naam in koel muntgroen.' },
                     { id: 'nm_sunset', name: 'Zonsondergang', r: 'rare', price: 7000, desc: 'Kleuren die langzaam door je naam stromen.' },
                     { id: 'nm_frost', name: 'IJskristal', r: 'rare', price: 7800, desc: 'Koud blauw met een glinsterende glans.' },
+                    { id: 'nm_cane', name: 'Zuurstok', r: 'rare', price: 8100, desc: 'Roze en witte strepen, om in te bijten.' },
                     { id: 'nm_ocean', name: 'Oceaan', r: 'rare', price: 8500, desc: 'Een zachte golfbeweging in blauw.' },
                     { id: 'nm_gold', name: 'Goudglans', r: 'epic', price: 15500, desc: 'Gepolijst goud met een glinstering.' },
                     { id: 'nm_fire', name: 'Vuurletters', r: 'epic', price: 16500, desc: 'Vlammende letters die flikkeren.' },
                     { id: 'nm_neon', name: 'Neonlicht', r: 'epic', price: 17000, desc: 'Een gloeiende, ademende neonletter.' },
+                    { id: 'nm_aurora', name: 'Noorderlicht', r: 'epic', price: 18000, desc: 'Groen en paars licht dat door je naam golft.' },
                     { id: 'nm_rainbow', name: 'Regenboog', r: 'legendary', price: 42000, desc: 'Een stromende regenboog met gloed.' },
                     { id: 'nm_royal', name: 'Koninklijk', r: 'legendary', price: 46000, desc: 'Paars en goud, met een glans die langs je naam glijdt.' },
                     { id: 'nm_galaxy', name: 'Sterrenstelsel', r: 'legendary', price: 56000, desc: 'Je naam als een twinkelend sterrenstelsel.' }
@@ -17808,9 +18381,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     { id: 'bt_sea', name: 'Zeeglas', r: 'common', price: 2800, desc: 'Rustig blauwgroen, zoals zeeglas.' },
                     { id: 'bt_rose', name: 'Roze wolk', r: 'rare', price: 7500, desc: 'Donzig roze voor je knoppen.' },
                     { id: 'bt_cherry', name: 'Kersenrood', r: 'rare', price: 8000, desc: 'Sappig rood, als een rijpe kers.' },
+                    { id: 'bt_night', name: 'Nachtblauw', r: 'rare', price: 8400, desc: 'Diep blauw, zoals de lucht vlak voor het slapengaan.' },
                     { id: 'bt_mint', name: 'IJsmunt', r: 'rare', price: 9000, desc: 'Koel en fris muntgroen.' },
                     { id: 'bt_gold', name: 'Gouden uur', r: 'epic', price: 16000, desc: 'Goud dat zacht glanst.' },
                     { id: 'bt_neon', name: 'Neonpaars', r: 'epic', price: 17500, desc: 'Gloeiend paars dat zachtjes pulseert.' },
+                    { id: 'bt_cotton', name: 'Suikerspin', r: 'epic', price: 18200, desc: 'Van roze naar lichtblauw en weer terug.' },
                     { id: 'bt_ember', name: 'Gloeiend vuur', r: 'epic', price: 18500, desc: 'Knoppen als smeulende kolen.' },
                     { id: 'bt_aurora', name: 'Aurora', r: 'legendary', price: 40000, desc: 'Kleuren die langzaam heen en weer zweven.' },
                     { id: 'bt_rainbow', name: 'Regenboog', r: 'legendary', price: 52000, desc: 'Knoppen die door alle kleuren draaien.' }
@@ -17824,6 +18399,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function loadCos(id) {
                 const d = readJSON(`tafels_${id}_cos`, null) || {};
                 const owned = Array.isArray(d.owned) ? d.owned.filter((x) => ITEM[x]) : [];
+                // Held gekozen toen hij nog bij de startkeuze hoorde: die is dus al van dit kind
+                const base = profilesData.list.find((p) => p.id === id);
+                const mine = base && AVATAR_MOVED[base.avatar];
+                if (mine && !owned.includes(mine)) owned.push(mine);
                 const eq = { avatar: null, frame: null, aura: null, acc: null, name: null, btn: null };
                 Object.keys(eq).forEach((k) => { if (d.eq && owned.includes(d.eq[k]) && ITEM[d.eq[k]].cat === k) eq[k] = d.eq[k]; });
                 return { owned, eq, spent: Math.max(0, Number(d.spent) || 0) };
@@ -17964,6 +18543,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 mkTabs.scrollLeft = 0;
                 audio.playTap();
                 showScreen('market');
+                anTry(anMarketIn);
                 flashEl(mkGrid, 'in', 1200);
                 audio.playMarketChime();
             }
@@ -17974,6 +18554,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 mkSheetEl.classList.add('hidden');
                 mkSheetEl.innerHTML = '';
                 mk.sel = null;
+                // Net iets gekocht: de kaart in de winkel danst even
+                const flip = mk.flip && mkGrid.querySelector(`[data-id="${mk.flip}"]`);
+                mk.flip = null;
+                if (flip) vxAnim(flip, [{ transform: 'perspective(500px)' }, { transform: 'perspective(500px) rotateY(-32deg) scale(1.08)', offset: 0.25 }, { transform: 'perspective(500px) rotateY(26deg) scale(1.1)', offset: 0.55 }, { transform: 'perspective(500px) rotateY(-10deg) scale(1.03)', offset: 0.8 }, { transform: 'perspective(500px)' }], { duration: 780, easing: 'ease-in-out' });
             }
 
             function openSheet(id, fresh) {
@@ -18020,6 +18604,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     flashEl(stage, 'eq-pop', 520);
                 } else {
                     flashEl(stage, 'bought', 1100);
+                    mk.flip = it.id;
+                    anTry(() => anCoins(document.getElementById('mk-wallet'), stage, 7 + t * 2));
                     const flash = document.createElement('i');
                     flash.className = 'mk-flash';
                     stage.appendChild(flash);
@@ -18035,7 +18621,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const r = stage.getBoundingClientRect();
                 const x = r.left + r.width / 2;
                 const y = r.top + r.height / 2;
-                if (!bought) { fx.spawnSparkles(x, y, 8, null, 0.8); return; }
+                if (!bought) { fx.spawnSparkles(x, y, 8, null, 0.8); anTry(() => anOrbit(stage.querySelector('.mk-prev'), col)); return; }
                 fx.spawnShockwave(x, y, col, 120 + t * 35);
                 fx.spawnSparkles(x, y, 10 + t * 6, null, 1);
                 fx.spawnCoinFountain(x, y, 8 + t * 6, 0.8);
@@ -18507,6 +19093,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 buzz([20, 30, 20]);
                 evRender(false);
                 evCelebrate(id);
+                anTry(() => anEveBuy(id));
             }
             // true = nu aan, false = nu uit, null = mislukt (al drie aan)
             function evToggle(id) {
@@ -18540,7 +19127,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const now = Date.now();
                 if (now >= evU.next) {
                     const d = evLoad();
-                    if (evRoll(d, now)) { evSave(d); evU.confirm = null; evRender(true); flashEl(evEl.timer, 'fresh', 1500); audio.playEveFresh(); }
+                    if (evRoll(d, now)) { evSave(d); evU.confirm = null; evRender(true); anTry(anVeils); flashEl(evEl.timer, 'fresh', 1500); audio.playEveFresh(); }
                     evU.next = evResetAt(now);
                 }
                 evEl.count.textContent = evFmtLeft(evU.next - now);
@@ -18568,6 +19155,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 evEl.intro.classList.toggle('hidden', !first);
                 if (first) { const o = evEl.intro.querySelector('.ev-orb'); if (o) { o.innerHTML = evIco('🌙'); glyphFix(o); } }
                 showScreen('evening');
+                if (!first) anTry(anEveIn);
                 evStartTick();
                 audio.playEveEnter();
             }
@@ -18600,7 +19188,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 evSetTab(b.dataset.tab);
             });
             document.getElementById('ev-back').addEventListener('click', () => { audio.playTap(); showScreen('profile'); });
-            document.getElementById('ev-intro-go').addEventListener('click', () => { audio.playTap(); evEl.intro.classList.add('hidden'); });
+            document.getElementById('ev-intro-go').addEventListener('click', () => { audio.playTap(); evEl.intro.classList.add('hidden'); anTry(anEveIn); });
             evEl.offers.addEventListener('click', (e) => { const b = e.target.closest('[data-do="buy"]'); if (b) evBuy(b.dataset.id); });
             // Collectie: tik op een item = aan/uit (zoals een kaart kiezen voor een ronde); er kan er één aan, een ander kiezen wisselt.
             // Het i-knopje opent de vergroting met de uitleg.
@@ -18615,6 +19203,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const on = evToggle(id);
                 evU.pop = on ? id : '';
                 evRender(false);
+                if (on) anTry(() => anOrbit(evEl.grid.querySelector(`.ev-card[data-id="${id}"] .ev-orb`), '#fde68a'));
                 evU.pop = '';
             });
             evEl.sheet.addEventListener('click', (e) => {
@@ -19253,7 +19842,116 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
             // ----- weergave -----
+            // ----- kaarttekeningen (v98): elke boosterkaart heeft een eigen landschapje als achtergrond van het icoon -----
+            // Vlakke SVG zonder filters of tekst, in code opgebouwd en één keer als achtergrondplaatje in een <style> gezet (bxArtInit).
+            // Vak 160×160; het midden (y 45..115) is in elke kaartvorm zichtbaar en het icoon staat op 80,80.
+            const BX_ART = (() => {
+                const f = (n) => +n.toFixed(1);
+                const rnd = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+                const p = (d, c, o) => `<path d="${d}" fill="${c}"${o ? ` opacity="${o}"` : ''}/>`;
+                const ln = (d, c, w, o, x) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${o ? ` opacity="${o}"` : ''}${x || ''}/>`;
+                const ci = (x, y, r, c, o) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${c}"${o ? ` opacity="${o}"` : ''}/>`;
+                const el = (x, y, a, b, c, o) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}"${o ? ` opacity="${o}"` : ''}/>`;
+                const re = (x, y, w, h, c, o, r) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}"${r ? ` rx="${r}"` : ''} fill="${c}"${o ? ` opacity="${o}"` : ''}/>`;
+                const mir = (s) => s + `<g transform="matrix(-1 0 0 1 160 0)">${s}</g>`;
+                const at = (x, y, k, s, r) => `<g transform="translate(${x} ${y})${r ? ` rotate(${r})` : ''} scale(${k})">${s}</g>`;
+                let gi = 0;
+                const sky = (...c) => { const id = 'g' + (++gi); return `<linearGradient id="${id}" x2="0" y2="1">${c.map((k, i) => `<stop offset="${f(i / (c.length - 1))}" stop-color="${k}"/>`).join('')}</linearGradient><rect width="160" height="160" fill="url(#${id})"/>`; };
+                const glow = (x, y, r, c, o) => { const id = 'g' + (++gi); return `<radialGradient id="${id}"><stop stop-color="${c}" stop-opacity="${o || 0.8}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id})"/>`; };
+                const stars = (n, s, h, c) => { const q = rnd(s); let o = ''; for (let i = 0; i < n; i++) o += ci(q() * 160, q() * h, 0.5 + q() * 1.1, c || '#fff', f(0.4 + q() * 0.6)); return o; };
+                const spark = (x, y, r, c, o) => p(`M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z`, c, o);
+                const rays = (x, y, n, c, o, a0) => { let d = ''; for (let i = 0; i < n; i++) { const a = (i / n) * 6.2832 + (a0 || 0), w = 3.1416 / n / 1.1; d += `M${x} ${y}L${f(x + 170 * Math.cos(a - w / 2))} ${f(y + 170 * Math.sin(a - w / 2))}L${f(x + 170 * Math.cos(a + w / 2))} ${f(y + 170 * Math.sin(a + w / 2))}Z`; } return p(d, c, o); };
+                const ridge = (y, a, w, s, c) => { const q = rnd(s); let d = `M-5 160V${y}`; for (let x = 0, i = 0; x <= 170; x += w * (0.7 + q() * 0.6), i++) d += `L${f(x)} ${f(y - (i % 2 ? a * (0.55 + q() * 0.45) : a * 0.15 * q()))}`; return p(d + 'L175 ' + y + 'V160Z', c); };
+                const hill = (y, a, c, ph) => { let d = `M-5 165V${y}`; for (let x = 0; x <= 165; x += 11) d += `L${x} ${f(y + a * Math.sin(x / 26 + (ph || 0)))}`; return p(d + 'V165Z', c); };
+                const cloud = (x, y, k, c, o) => at(x, y, k, p('M-22 8a8 8 0 0 1 2-15a11 11 0 0 1 20-5a9 9 0 0 1 15 6a7.500 7.500 0 0 1 4 14Z', c, o));
+                const pine = (x, y, k, c) => at(x, y, k, p('M0-30L8-17H4L11-6H5L13 5H2V10H-2V5H-13L-5-6H-11L-4-17H-8Z', c));
+                const bolt = (x, y, k, c, o) => at(x, y, k, p('M4-30L-10 3H-1L-7 30L12-6H2L10-30Z', c, o));
+                const gear = (x, y, r, n, c, o, h) => { let d = ''; for (let i = 0; i < n; i++) { const a = (i / n) * 6.2832, b = 3.1416 / n; [[r * 0.8, -b * 0.95], [r, -b * 0.55], [r, b * 0.55], [r * 0.8, b * 0.95]].forEach(([q, e], j) => { d += `${i || j ? 'L' : 'M'}${f(x + q * Math.cos(a + e))} ${f(y + q * Math.sin(a + e))}`; }); } return p(d + 'Z', c, o) + ci(x, y, r * 0.52, h) + ci(x, y, r * 0.2, c, o); };
+                const coins = (x0, x1, y, s) => { const q = rnd(s); let o = ''; for (let i = 0; i < 34; i++) { const x = x0 + q() * (x1 - x0), m = (x0 + x1) / 2, up = 1 - Math.abs(x - m) / ((x1 - x0) / 2); const cy = y - up * 20 * q(); o += el(f(x), f(cy + 1.6), 6, 3.2, '#92400e') + el(f(x), f(cy), 6, 3.2, i % 3 ? '#fbbf24' : '#fde68a'); } return o; };
+                const flags = (y, c) => { let o = ln(`M-4 ${y}Q80 ${y + 26} 164 ${y}`, '#fff', 0.8, 0.5); for (let i = 0; i < 9; i++) { const x = 8 + i * 18, t = x / 160, yy = y + 52 * t * (1 - t); o += p(`M${x - 5} ${f(yy)}H${x + 5}L${x} ${f(yy + 11)}Z`, c[i % c.length]); } return o; };
+                const A = {
+                    // gewoon
+                    xp10: () => sky('#0b1040', '#3b2a8c', '#c084fc') + stars(34, 5, 110) + el(80, 78, 74, 15, '#a78bfa', 0.28) + el(80, 78, 54, 9, '#fde68a', 0.3) + spark(28, 58, 9, '#fef3c7') + spark(130, 66, 7, '#fff') + spark(120, 42, 4, '#fde68a') + hill(122, 6, '#2e1f73', 1) + hill(134, 5, '#1b1250', 3),
+                    speed50: () => sky('#38bdf8', '#bae6fd', '#fef9c3') + cloud(32, 50, 0.9, '#fff', 0.9) + cloud(132, 42, 0.7, '#fff', 0.8) + hill(94, 5, '#4ade80', 0) + p('M-10 160L62 98H98L170 160Z', '#c2410c') + [0, 1, 2, 3].map((i) => ln(`M${65 + i * 10} 98L${2 + i * 52} 162`, '#fff', 1.3, 0.85)).join('') + ln('M4 76H34M12 86H40M126 72H156M122 84H146', '#fff', 2.4, 0.8),
+                    hard50: () => sky('#f97316', '#fdba74', '#fef3c7') + ci(80, 76, 38, '#fef08a', 0.75) + ridge(100, 26, 30, 9, '#c2410c') + hill(112, 3, '#9a3412', 1) + mir(ln('M24 116V72M24 98H13V84M24 92H35V78', '#166534', 8) + ln('M23 112V74', '#4ade80', 1.4, 0.6)) + hill(128, 3, '#7c2d12', 2),
+                    streak100: () => sky('#0c1445', '#312e81', '#7c2d12') + stars(22, 11, 70) + glow(80, 96, 70, '#fb923c', 0.95) + [10, 30, 50, 112, 132, 152].map((x, i) => pine(x, 104 + (i % 2) * 5, 1.5, i % 2 ? '#14243f' : '#0b1730')).join('') + hill(114, 2, '#1c1917', 1) + ln('M58 118L104 108M56 108L102 118', '#78350f', 7) + ln('M58 117L102 108', '#b45309', 2),
+                    warm5: () => sky('#0ea5e9', '#7dd3fc', '#e0f2fe') + p('M0 66H42V104H0ZM118 66H160V104H118Z', '#475569') + (() => { const q = rnd(4); let o = ''; for (let r = 0; r < 4; r++) for (let i = 0; i < 5; i++) { const c = ['#f87171', '#fde047', '#4ade80', '#fff', '#c084fc'][Math.floor(q() * 5)]; o += ci(4 + i * 8.4, 72 + r * 8, 2.7, c) + ci(156 - i * 8.4, 72 + r * 8, 2.7, c); } return o; })() + re(0, 100, 160, 60, '#16a34a') + p('M-4 160L52 102H108L164 160Z', '#334155') + (() => { let o = ''; for (let r = 0; r < 2; r++) for (let i = 0; i < 12; i++) o += re(38 + i * 7, 108 + r * 6, 7, 6, (i + r) % 2 ? '#fff' : '#0f172a'); return o; })(),
+                    sprint50: () => sky('#4c1d95', '#db2777', '#fdba74') + mir(p('M-4 58L48 84V100H-4Z', '#3b0764') + ln('M-2 68L46 90M-2 78L46 94', '#f9a8d4', 1.4, 0.5) + ln('M20 68V34', '#1e1b4b', 3) + re(10, 26, 20, 11, '#fef9c3', 0, 2) + glow(20, 32, 26, '#fef9c3', 0.8)) + p('M-30 164L70 98H90L190 164Z', '#e11d48') + ln('M75 98L36 164M80 98V164M85 98L124 164', '#fff', 1.6, 0.9) + ln('M30 104Q80 112 130 104', '#fde047', 3.2),
+                    mile: () => sky('#0369a1', '#7dd3fc', '#fef3c7') + cloud(126, 50, 0.8, '#fff', 0.85) + ridge(104, 40, 26, 21, '#7c9cc9') + p('M80 44L140 124H20Z', '#1e40af') + p('M80 44L97 67L88 63L81 72L72 63L64 66Z', '#f8fafc') + p('M80 44L140 124H84Z', '#172554', 0.45) + hill(120, 4, '#15803d', 2) + ln('M80 160Q30 142 74 132T86 112', '#fde68a', 4.5, 0, ' stroke-dasharray="6 6"'),
+                    last: () => sky('#1e1b4b', '#4c1d95', '#1e1b4b') + p('M20 0L64 118H-20ZM140 0L180 118H96Z', '#fef9c3', 0.25) + p('M80 -8L122 118H38Z', '#fff', 0.2) + re(-2, 116, 164, 46, '#cbd5e1') + el(80, 122, 62, 8, '#fff', 0.7) + mir(re(12, 58, 7, 64, '#dc2626') + re(10, 54, 11, 6, '#fecaca')) + ln('M16 70Q80 78 144 70', '#ef4444', 3) + ln('M16 86Q80 94 144 86', '#f8fafc', 3) + ln('M16 102Q80 110 144 102', '#3b82f6', 3),
+                    // zeldzaam
+                    xp25: () => sky('#020617', '#1e3a8a', '#38bdf8') + stars(26, 17, 90) + [[36, 46, 1], [70, 30, 0.7], [128, 40, 1.1], [150, 74, 0.8], [22, 88, 0.7], [104, 24, 0.6]].map(([x, y, k]) => at(x, y, k, ln('M0 0L26-20', '#bae6fd', 2.6, 0.55) + ln('M0 0L15-11.500', '#fff', 1.6) + spark(0, 0, 8, '#fef08a'))).join('') + hill(114, 7, '#1e3a5f', 2) + hill(128, 6, '#0b1f3a', 0.4) + pine(20, 126, 0.8, '#07152b') + pine(138, 128, 1, '#07152b'),
+                    speed100: () => sky('#0f0a3c', '#7e22ce', '#fb7185') + ci(80, 82, 34, '#fde047') + re(40, 86, 80, 3, '#e14f8a') + re(40, 94, 80, 4, '#ec5f85') + (() => { const q = rnd(31); let o = ''; for (let x = -2; x < 160; x += 13) { if (x > 44 && x < 104) continue; const h = 18 + q() * 34; o += re(x, 104 - h, 12, h, '#1e1065'); for (let i = 0; i < 5; i++) o += re(x + 2 + 5 * Math.floor(q() * 2), 104 - h + 4 + q() * (h - 10), 2.4, 2.4, '#67e8f9', 0.9); } return o; })() + re(0, 103, 160, 60, '#14082e') + ln([-120, -60, -24, 24, 60, 120].map((d) => `M${80 + d * 0.4} 103L${80 + d * 2} 160`).join(''), '#22d3ee', 1.2, 0.75) + ln('M0 103H160M0 110H160M0 121H160M0 137H160', '#22d3ee', 1.1, 0.6),
+                    hard100: () => sky('#1c0a0a', '#7f1d1d', '#f97316') + cloud(34, 46, 1, '#3f1111', 0.9) + cloud(128, 42, 1.1, '#3f1111', 0.9) + glow(80, 74, 58, '#fde047', 0.75) + ridge(108, 34, 24, 13, '#450a0a') + hill(118, 2, '#f97316', 1) + ln('M0 124Q30 118 52 126T104 124T160 126', '#fde047', 2.6) + p('M-4 134L26 124L40 133L66 127L96 136L128 125L164 134V164H-4Z', '#220707') + (() => { const q = rnd(8); let o = ''; for (let i = 0; i < 18; i++) o += ci(q() * 160, 34 + q() * 80, 0.8 + q() * 1.4, '#fdba74', 0.9); return o; })(),
+                    chest2: () => sky('#0ea5e9', '#67e8f9', '#cffafe') + ci(126, 48, 12, '#fef08a') + re(0, 92, 160, 30, '#0284c7') + ln('M6 100H30M44 106H66M104 99H132M130 107H154', '#e0f2fe', 1.6, 0.8) + el(80, 128, 104, 26, '#fcd34d') + el(80, 134, 94, 24, '#fde68a') + mir(ln('M20 122Q18 90 30 66', '#92400e', 6) + p('M30 66Q14 52 2 66Q16 60 30 66Q16 68 8 82Q22 72 30 66Q28 80 36 90Q38 76 30 66Q46 64 52 76Q50 60 30 66Q42 50 54 54Q38 46 30 66Q28 48 14 46Q26 54 30 66Z', '#15803d')) + spark(54, 122, 5, '#fff') + spark(112, 126, 4, '#fff'),
+                    comeback: () => sky('#1e3a8a', '#f472b6', '#fde68a') + rays(80, 100, 18, '#fff', 0.22, 0.17) + ci(80, 100, 30, '#fef08a') + re(0, 101, 160, 60, '#1d4ed8') + p('M58 101H102L112 160H48Z', '#fde68a', 0.45) + ln('M10 108H40M120 110H150M24 118H52M104 122H140', '#93c5fd', 1.8, 0.8) + mir(p('M-4 128Q10 104 30 112Q22 114 24 122Q14 118 14 132Z', '#eff6ff') + p('M-4 164V130Q18 108 36 132T62 164Z', '#1e40af')),
+                    shield: () => sky('#0c4a6e', '#38bdf8', '#e0f2fe') + cloud(80, 38, 0.9, '#fff', 0.6) + (() => { let o = p('M0 74H12V66H24V74H36V66H48V74H112V66H124V74H136V66H148V74H160V160H0Z', '#475569'); for (let r = 0; r < 7; r++) for (let i = 0; i < 9; i++) o += re(i * 20 - (r % 2 ? 10 : 0) + 1, 78 + r * 9, 18, 7, r * i % 4 ? '#5b6b82' : '#73839b', 0, 1.5); return o; })() + mir(re(14, 46, 2.4, 34, '#fde68a') + p('M16 47H40L34 55L40 63H16Z', '#2563eb') + p('M20 86H40V122L30 114L20 122Z', '#1d4ed8') + spark(30, 99, 6, '#fde68a')),
+                    star50: () => sky('#451a03', '#92400e', '#451a03') + (() => { const q = rnd(23), c = ['#dc2626', '#2563eb', '#16a34a', '#f59e0b', '#9333ea', '#0891b2', '#e2e8f0']; let o = ''; for (let r = 0; r < 4; r++) { const y = 26 + r * 34; o += re(0, y, 160, 30, '#2a1002'); for (let x = 1; x < 158;) { const w = 5 + q() * 6, h = 18 + q() * 10; o += re(x, y + 30 - h, w, h, c[Math.floor(q() * 7)], 0, 1) + re(x + 1, y + 34 - h, w - 2, 1.6, '#fef3c7', 0.7); x += w + 0.8; } o += re(0, y + 30, 160, 4, '#b45309'); } return o; })() + glow(80, 80, 62, '#1c0a00', 0.95) + glow(80, 80, 52, '#fef3c7', 0.95),
+                    fasthard: () => sky('#0284c7', '#38bdf8', '#fde047') + rays(80, 84, 16, '#fff', 0.25) + (() => { let o = ''; for (let y = 0; y < 7; y++) for (let x = 0; x < 20; x++) o += ci(x * 8 + (y % 2) * 4, 30 + y * 7, 2.7 - y * 0.35, '#0369a1', 0.5); return o; })() + p('M0 106V88H14V78H28V94H36V70H50V100H110V74H122V90H132V66H146V86H160V160H0Z', '#1e3a8a') + p('M0 122V104H18V112H30V96H44V110H64V116H98V104H116V94H128V110H142V100H160V160H0Z', '#172554') + [[20, 108], [34, 101], [38, 101], [120, 99], [120, 106], [148, 105], [6, 109]].map(([x, y]) => re(x, y, 3, 3, '#fde047')).join(''),
+                    chain: () => sky('#0b1120', '#1e3a5f', '#0e7490') + mir([0, 1, 2, 3].map((i) => `<rect x="${-6 + i * 15}" y="${36 + i * 12}" width="22" height="12" rx="6" fill="none" stroke="${i % 2 ? '#64748b' : '#cbd5e1'}" stroke-width="4" transform="rotate(38 ${5 + i * 15} ${42 + i * 12})"/>`).join('')) + glow(80, 82, 52, '#a5f3fc', 0.95) + ln('M-2 108L22 98L34 112L58 96L74 110L96 96L112 112L134 98L162 110', '#67e8f9', 6, 0.35) + ln('M-2 108L22 98L34 112L58 96L74 110L96 96L112 112L134 98L162 110', '#ecfeff', 2) + ridge(142, 16, 20, 7, '#0b1120'),
+                    total12: () => sky('#1e1b4b', '#4338ca', '#0f172a') + mir(p('M0 0H46Q40 60 14 108Q8 122 10 160H0Z', '#be123c') + ln('M12 0Q12 60 4 104M26 0Q24 60 8 108M38 0Q34 56 14 100', '#881337', 2.4)) + glow(80, 80, 54, '#f5f3ff', 0.95) + [0, 1, 2, 3, 4].map((i) => ln(`M20 ${64 + i * 8}Q50 ${48 + i * 8} 80 ${64 + i * 8}T140 ${64 + i * 8}`, '#e0e7ff', 1.2, 0.75)).join('') + [[42, 72], [118, 88], [130, 66]].map(([x, y]) => ln(`M${x + 4} ${y}V${y - 17}`, '#fde68a', 1.8) + `<ellipse cx="${x}" cy="${y}" rx="4.600" ry="3.400" fill="#fde68a" transform="rotate(-20 ${x} ${y})"/>`).join('') + el(80, 130, 90, 14, '#92400e') + el(80, 127, 90, 11, '#d97706'),
+                    // episch
+                    xp50: () => sky('#0f0a3c', '#5b21b6', '#22d3ee') + glow(80, 86, 64, '#a5f3fc', 0.7) + mir([[14, 122, 1.5, -14, '#a855f7', '#e9d5ff'], [34, 128, 1.15, 8, '#6366f1', '#c7d2fe'], [2, 126, 1.2, -30, '#7c3aed', '#ddd6fe'], [52, 134, 0.7, 14, '#22d3ee', '#cffafe']].map(([x, y, k, r, c, l]) => at(x, y, k, p('M-9 0L-9-34L0-48L9-34L9 0Z', c) + p('M-9-34L0-48L-1-30L-2 0H-9Z', l, 0.75), r)).join('') + at(24, 26, 0.9, p('M-9 0L-6 26L0 36L6 26L9 0Z', '#4c1d95') + p('M-9 0L-6 26L0 36L-1 0Z', '#8b5cf6', 0.8)) + at(48, 14, 0.8, p('M-9 0L-6 26L0 36L6 26L9 0Z', '#3b0764'))) + hill(132, 3, '#1e1065', 1),
+                    speed200: () => sky('#0b1026', '#312e81', '#818cf8') + [[24, 46, 1.4], [70, 36, 1.5], [122, 44, 1.5], [152, 34, 1.2]].map(([x, y, k], i) => cloud(x, y, k, i % 2 ? '#1e1b4b' : '#2a2766')).join('') + glow(30, 84, 40, '#c4b5fd', 0.7) + glow(132, 84, 40, '#c4b5fd', 0.7) + bolt(30, 82, 1.05, '#fef08a') + bolt(134, 80, 1.1, '#fef08a') + ln('M52 60L46 78L54 80L46 98M108 58L114 74L106 78L112 94', '#e0e7ff', 1.6, 0.8) + ridge(122, 18, 22, 5, '#1e1b4b') + ln('M10 62L4 78M60 104L54 118M96 104L90 118M150 100L144 114M76 118L70 132', '#a5b4fc', 1.3, 0.7),
+                    hard200: () => sky('#1a0b2e', '#6b21a8', '#f97316') + ci(118, 58, 22, '#fef3c7') + ci(112, 54, 4, '#fde68a') + ci(124, 64, 3, '#fde68a') + p('M8 70Q24 50 40 62Q44 52 54 56Q48 60 50 66Q60 70 58 82Q48 72 38 76Q24 72 16 84Q18 74 8 70Z', '#2e0f4a') + ridge(112, 46, 24, 27, '#4c1168') + ridge(126, 26, 20, 15, '#2a0a3f') + glow(80, 88, 44, '#fb923c', 0.55) + hill(140, 3, '#16051f', 1),
+                    chest3: () => sky('#292524', '#57534e', '#292524') + ci(80, 74, 58, '#78716c') + ci(80, 74, 50, '#44403c') + ci(80, 74, 42, '#1c1917') + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => ci(80 + 54 * Math.cos(i * 0.6283), 74 + 54 * Math.sin(i * 0.6283), 2.6, '#d6d3d1')).join('') + glow(80, 80, 50, '#fbbf24', 0.8) + coins(-6, 86, 122, 6) + coins(74, 166, 122, 19) + re(0, 122, 160, 40, '#b45309') + coins(10, 150, 132, 12) + spark(34, 100, 6, '#fff') + spark(128, 104, 5, '#fff'),
+                    perfect2: () => sky('#3b0764', '#9d174d', '#4a044e') + rays(80, 74, 20, '#fde68a', 0.2) + mir(p('M0 0H60Q50 70 14 90V160H0Z', '#7e22ce') + ln('M12 0Q14 60 4 88M28 0Q28 58 10 88M46 0Q42 58 18 84', '#581c87', 2.4) + p('M6 86L22 82L24 90L8 95Z', '#fde047')) + p('M44 160L54 116H106L116 160Z', '#dc2626') + p('M40 108H120V118H40Z', '#fde68a') + el(80, 108, 40, 8, '#e11d48') + el(80, 106, 34, 6, '#fb7185') + ln('M44 118V130M116 118V130', '#fde68a', 5),
+                    time100: () => sky('#1e1b4b', '#6d28d9', '#1e1b4b') + gear(24, 58, 32, 12, '#d97706', 0.95, '#3b1f86') + gear(138, 98, 36, 14, '#f59e0b', 0.95, '#3b1f86') + gear(124, 42, 18, 9, '#fcd34d', 0.9, '#3b1f86') + gear(34, 116, 24, 11, '#fcd34d', 0.9, '#3b1f86') + ci(80, 80, 40, '#fef3c7', 0.95) + ci(80, 80, 35, '#c4b5fd') + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => ln(`M${f(80 + 31 * Math.cos(i * 0.5236))} ${f(80 + 31 * Math.sin(i * 0.5236))}L${f(80 + 34 * Math.cos(i * 0.5236))} ${f(80 + 34 * Math.sin(i * 0.5236))}`, '#4c1d95', 2)).join(''),
+                    star100: () => sky('#4a044e', '#c026d3', '#fbbf24') + rays(80, 78, 24, '#fff', 0.2) + mir([0, 1, 2, 3, 4, 5].map((i) => { const a = 2.2 + i * 0.36, x = f(80 + 50 * Math.cos(a)), y = f(76 + 50 * Math.sin(a)); return `<ellipse cx="${x}" cy="${y}" rx="11" ry="5" fill="${i % 2 ? '#22c55e' : '#4ade80'}" transform="rotate(${f(a * 57.3 + 60)} ${x} ${y})"/>`; }).join('')) + re(56, 116, 48, 46, '#f8fafc') + re(8, 126, 48, 36, '#cbd5e1') + re(104, 132, 48, 30, '#fdba74') + spark(34, 44, 7, '#fff') + spark(130, 48, 6, '#fff'),
+                    team: () => sky('#38bdf8', '#bae6fd', '#fef9c3') + cloud(80, 40, 0.8, '#fff', 0.8) + flags(38, ['#f43f5e', '#facc15', '#22c55e', '#3b82f6', '#a855f7']) + re(0, 128, 160, 34, '#0ea5e9') + mir(p('M-4 160V88Q24 84 38 104L50 160Z', '#16a34a') + p('M-4 160V100Q18 96 30 112L40 160Z', '#15803d') + re(6, 74, 14, 14, '#fff') + p('M3 75L13 65L23 75Z', '#e11d48') + re(11, 80, 5, 8, '#92400e')) + ln('M36 104Q80 128 124 104', '#92400e', 5) + ln('M36 92Q80 114 124 92', '#b45309', 1.8) + ln('M48 98V108M60 102V113M72 105V116M88 105V116M100 102V113M112 98V108', '#b45309', 1.6),
+                    boss: () => sky('#0c0a1d', '#4c0519', '#1c1917') + glow(80, 104, 74, '#f43f5e', 0.7) + mir(p('M0 34H26V46L18 54V160H0Z', '#3f3f46') + re(4, 58, 10, 90, '#52525b') + ci(30, 70, 0.1, '#000')) + p('M14 118L40 106L62 114L80 104L100 114L122 106L146 118L160 160H0Z', '#44403c') + ln('M80 106L72 118L82 126L74 140L84 160M72 118L52 122L40 134M82 126L108 122L122 136M52 122L46 112M108 122L116 112', '#fb7185', 3) + ln('M80 106L72 118L82 126L74 140L84 160', '#fff1f2', 1.2) + [[38, 82, 5], [122, 78, 6], [50, 58, 3.500], [112, 54, 4]].map(([x, y, r]) => p(`M${x - r} ${y}L${x} ${y - r}L${x + r * 1.2} ${y - r * 0.2}L${x + r * 0.4} ${y + r}Z`, '#78716c')).join(''),
+                    rainbow: () => sky('#fdf4ff', '#fae8ff', '#e9d5ff') + (() => { const q = rnd(42), c = [['#f43f5e', 26, 58, 26], ['#fb923c', 62, 38, 18], ['#facc15', 104, 40, 20], ['#22c55e', 138, 62, 24], ['#06b6d4', 134, 110, 26], ['#6366f1', 80, 126, 28], ['#d946ef', 24, 108, 24]]; return c.map(([k, x, y, r]) => { let o = ci(x, y, r, k); for (let i = 0; i < 9; i++) { const a = q() * 6.28, d = r * (0.85 + q() * 0.55); o += ci(x + d * Math.cos(a), y + d * Math.sin(a), 1.5 + q() * r * 0.25, k); } return o + el(x - r * 0.35, y - r * 0.4, r * 0.22, r * 0.12, '#fff', 0.6); }).join(''); })() + ci(80, 80, 36, '#fff', 0.75),
+                    perftime: () => sky('#450a0a', '#be123c', '#4a044e') + rays(80, 80, 28, '#fecdd3', 0.35) + [70, 54, 40].map((r, i) => `<circle cx="80" cy="80" r="${r}" fill="none" stroke="${['#fb7185', '#fda4af', '#fff'][i]}" stroke-width="${3 - i * 0.5}" stroke-dasharray="${r * 1.4} ${r * 0.7}" opacity=".85" transform="rotate(${i * 50} 80 80)"/>`).join('') + ci(80, 80, 34, '#4c0519', 0.7) + spark(28, 52, 8, '#fff') + spark(134, 106, 8, '#fff') + spark(126, 46, 5, '#fecdd3'),
+                    // legendarisch
+                    xp100: () => sky('#7c2d12', '#f59e0b', '#fef3c7') + rays(80, 78, 24, '#fff7c2', 0.5) + ci(80, 78, 44, '#fef08a', 0.6) + mir(p('M-6 112L30 70L66 112Z', '#b45309') + p('M30 70L66 112H36Z', '#92400e')) + hill(112, 4, '#fbbf24', 1) + hill(124, 5, '#d97706', 3) + ln('M10 132Q40 124 70 132T130 130', '#fde68a', 1.6, 0.8) + hill(144, 3, '#92400e', 0),
+                    hard300: () => sky('#052e2b', '#0f766e', '#a7f3d0') + p('M58 -4H102L126 122H34Z', '#fef9c3', 0.35) + mir(re(10, 44, 18, 80, '#334155') + re(6, 38, 26, 8, '#475569') + re(13, 48, 3, 72, '#64748b') + p('M10 60Q20 66 28 58V64Q20 72 10 66Z', '#16a34a') + re(38, 74, 13, 50, '#1e3a3a') + re(35, 70, 19, 6, '#28504f')) + p('M44 124L56 108L80 102L106 109L118 124Z', '#64748b') + p('M44 124L56 108L80 102L76 124Z', '#94a3b8') + hill(124, 2, '#14532d', 1) + ln('M20 128L17 118M26 128L28 119M130 128L127 119M138 128L142 118M62 134L60 126M98 134L101 126', '#4ade80', 1.8),
+                    chest5: () => sky('#1e1b4b', '#7e22ce', '#fbbf24') + stars(18, 3, 60) + glow(80, 92, 72, '#fde68a', 0.85) + mir(p('M0 104L16 74L30 90L44 66L60 104Z', '#3b0764') + p('M4 62Q12 50 22 58Q30 48 40 54Q32 56 32 62Q24 60 22 68Q16 60 4 62Z', '#1e1b4b')) + hill(108, 0, '#78350f') + coins(-10, 90, 116, 2) + coins(70, 170, 116, 44) + re(0, 116, 160, 46, '#d97706') + coins(6, 154, 128, 9) + p('M118 112l5-6h8l5 6l-9 10z', '#22d3ee') + p('M26 114l4-5h7l4 5l-7.500 8z', '#f43f5e'),
+                    speed400: () => sky('#020617', '#1e1b4b', '#6d28d9') + stars(40, 29, 130) + ci(128, 118, 40, '#0ea5e9') + p('M92 102Q128 92 164 108V116Q128 100 90 110Z', '#7dd3fc', 0.7) + p('M90 128Q128 118 168 134V142Q128 128 94 136Z', '#0369a1', 0.7) + el(128, 118, 62, 9, '#fde68a', 0.5) + p('M172 -18L140 -22L52 70A26 26 0 0 0 96 104Z', '#fb923c', 0.4) + p('M172 -14L150 -18L58 72A22 22 0 0 0 92 102Z', '#fde047', 0.55) + p('M170 -10L158 -14L66 74A15 15 0 0 0 88 98Z', '#fffbeb', 0.8) + p('M74 62L81 78L98 79L85 90L89 107L74 98L59 107L63 90L50 79L67 78Z', '#f59e0b') + p('M74 67L79.500 80L93 81L83 89.500L86 102L74 95L62 102L65 89.500L55 81L68.500 80Z', '#fef08a') + ci(34, 44, 7, '#f472b6') + ln('M22 48Q34 50 46 39', '#fbcfe8', 2),
+                    hot: () => sky('#1c0505', '#b91c1c', '#fbbf24') + stars(16, 77, 60, '#fdba74') + [[130, 36, 0.9], [26, 40, 0.6], [146, 78, 0.6]].map(([x, y, k]) => at(x, y, k, p('M34-34Q8-22-6-4A8 8 0 1 0 6 6Q22-10 34-34Z', '#fb923c') + p('M24-24Q6-12-3-1A4.500 4.500 0 1 0 3 4Q14-8 24-24Z', '#fef08a'))).join('') + glow(80, 80, 48, '#fef08a', 0.8) + (() => { let o = ''; [['#dc2626', 112, 26, 0], ['#f97316', 122, 20, 9], ['#fde047', 134, 14, 4]].forEach(([c, y, h, s]) => { let d = `M-10 164V${y}`; for (let x = -10 + s; x < 170; x += 20) d += `Q${x + 3} ${y - h * 0.3} ${x + 9} ${y - h}Q${x + 12} ${y - h * 0.4} ${x + 20} ${y}`; o += p(d + 'V164Z', c); }); return o; })(),
+                    shield2: () => sky('#022c22', '#0d9488', '#99f6e4') + ridge(112, 30, 22, 33, '#115e59') + re(54, 84, 52, 40, '#134e4a') + p('M50 84V74H60V80H70V74H90V80H100V74H110V84Z', '#134e4a') + re(0, 122, 160, 40, '#065f46') + [58, 44].map((r, i) => `<circle cx="80" cy="${98}" r="${r}" fill="#5eead4" fill-opacity="${i ? 0.2 : 0.16}" stroke="${i ? '#fef9c3' : '#ccfbf1'}" stroke-width="${i ? 2 : 3}"/>`).join('') + ln('M34 78Q42 56 62 46', '#fff', 3.4, 0.8) + (() => { let d = ''; for (let y = 0; y < 5; y++) for (let x = 0; x < 6; x++) { const cx = 41 + x * 15.6 + (y % 2) * 7.8, cy = 58 + y * 13.5; if (Math.hypot(cx - 80, cy - 98) < 50) d += `M${f(cx)} ${f(cy - 8)}l7 4v8l-7 4l-7-4v-8Z`; } return ln(d, '#ccfbf1', 0.9, 0.55); })(),
+                    time300: () => sky('#0f0a3c', '#86198f', '#fdba74') + stars(20, 13, 70) + [62, 48, 34].map((r, i) => `<circle cx="80" cy="78" r="${r}" fill="none" stroke="#fde68a" stroke-width="${i === 1 ? 5 : 1.6}" opacity="${i === 1 ? 0.55 : 0.85}"${i === 1 ? ' stroke-dasharray="2 10.560"' : ''}/>`).join('') + ln('M80 78L46 46M80 78L128 66', '#fef3c7', 3, 0.7) + hill(116, 7, '#d97706', 2.2) + hill(130, 6, '#92400e', 0.5),
+                    total40: () => sky('#1e1b4b', '#be185d', '#fdba74') + [[34, 50, 22, '#fde047'], [126, 46, 25, '#67e8f9'], [80, 30, 15, '#f9a8d4'], [146, 88, 13, '#fde047'], [12, 88, 12, '#a7f3d0']].map(([x, y, r, c]) => { let d = '', o = ''; for (let i = 0; i < 12; i++) { const a = i * 0.5236; d += `M${f(x + r * 0.35 * Math.cos(a))} ${f(y + r * 0.35 * Math.sin(a))}L${f(x + r * 0.8 * Math.cos(a))} ${f(y + r * 0.8 * Math.sin(a))}`; o += ci(x + r * Math.cos(a), y + r * Math.sin(a), 1.4, c); } return ln(d, c, 1.7, 0.9) + o; }).join('') + glow(80, 98, 66, '#fef08a', 0.85) + rays(80, 100, 22, '#fff7c2', 0.28) + ci(80, 100, 31, '#fbbf24') + ci(80, 100, 25, '#fef9c3') + re(0, 107, 160, 55, '#4c1d95') + p('M52 107H108L122 160H38Z', '#fde68a', 0.5) + ln('M62 114H98M56 121H104M50 129H110', '#fff7c2', 2.2, 0.8) + ln('M8 114H40M118 116H150M20 124H56M102 128H140', '#f9a8d4', 1.8, 0.75) + p('M124 112h24l-5 7h-15zM135 94v16h-12zM137 97v13h9z', '#1e1b4b')
+                };
+                const wrap = (s) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice">${s}</svg>`;
+                return { ids: Object.keys(A), own: { speed400: 1, total40: 1 }, svg: (id) => { gi = 0; return wrap(A[id]()); } };
+            })();
+            // De tekeningen als blob-plaatjes (geen netwerk, geen herhaling in de HTML). Eén voor één gemaakt en alvast ingeladen in rustige
+            // momenten op het startscherm (bxArtWarm); wie sneller is, krijgt de rest zodra er een kaart in beeld komt (bxArtInit).
+            const bxArtUrl = {}, bxArtKeep = [];
+            const bxArtMake = (id) => bxArtUrl[id] || (bxArtUrl[id] = URL.createObjectURL(new Blob([BX_ART.svg(id)], { type: 'image/svg+xml' })));
+            let bxArtDone = false;
+            function bxArtInit() {
+                if (bxArtDone) return;
+                bxArtDone = true;
+                try {
+                    const st = document.createElement('style');
+                    st.textContent = BX_ART.ids.map((id) => `.bx-bg.a-${id}{background-image:url("${bxArtMake(id)}")}`).join('');
+                    document.head.appendChild(st);
+                } catch (e) { /* zonder tekening blijft de effen kleur van het effect staan */ }
+            }
+            function bxArtWarm(i) {
+                if (i >= BX_ART.ids.length) { bxArtInit(); return; }
+                const next = window.requestIdleCallback || ((fn) => setTimeout(fn, 60));
+                next(() => {
+                    try { const im = new Image(); im.src = bxArtMake(BX_ART.ids[i]); bxArtKeep.push(im); } catch (e) { return; }
+                    bxArtWarm(i + 1);
+                });
+            }
+            setTimeout(() => bxArtWarm(0), 3500);
+            // Wat er leeft in de tekening van een grote kaart (v98.1); een kaart die er niet in staat, glinstert
+            const BX_LIVE = {
+                ember: 'hard50 streak100 hard100 hard200 boss hot', fall: 'xp10 xp25 speed400 time300', flash: 'chain speed200',
+                speed: 'speed50 warm5 sprint50 speed100 fasthard', conf: 'mile chest2 team rainbow total12 total40'
+            };
+            const BX_LIVE_POS = { ember: [20, 82, 38, 90, 55, 84, 72, 92, 86, 80, 47, 70], fall: [75, 12, 45, 4, 95, 26, 60, 34, 25, 10, 88, 46], glint: [16, 24, 80, 18, 28, 68, 74, 62, 90, 42, 52, 12], speed: [0, 18, 0, 34, 0, 52, 0, 66, 0, 80, 0, 26], conf: [12, 0, 30, 0, 48, 0, 64, 0, 80, 0, 92, 0], flash: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] };
+            function bxLiveHTML(id) {
+                const k = Object.keys(BX_LIVE).find((x) => BX_LIVE[x].split(' ').includes(id)) || 'glint', p = BX_LIVE_POS[k];
+                let h = '';
+                for (let i = 0; i < 6; i++) h += `<u style="--x:${p[i * 2]}%;--y:${p[i * 2 + 1]}%;--d:${(-(i * 1.13) % 2.8).toFixed(2)}s;--t:${(2.6 + (i % 3) * 0.5).toFixed(1)}s;--c:${['#f472b6', '#fde047', '#34d399', '#38bdf8', '#c084fc', '#fb923c'][i]}"></u>`;
+                return `<i class="bx-live l-${k}">${h}</i>`;
+            }
             const bxCardHTML = (c, o = {}) => {
+                bxArtInit();
                 const tag = o.tag || 'div';
                 const lock = !!o.lock;
                 const cls = ['bx-card', `r-${c.r}`, `t-${BX_TYPE[c.k] || 'xp'}`];
@@ -19265,11 +19963,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (o.cls) cls.push(o.cls);
                 return `<${tag}${tag === 'button' ? ' type="button"' : ''} class="${cls.join(' ')}" data-id="${c.id}">`
                     + `<span class="bx-tick" aria-hidden="true">✓</span>`
-                    + `<span class="bx-ico" aria-hidden="true">${lock ? '❔' : c.icon}</span>`
+                    + `<span class="bx-art" aria-hidden="true"><i class="bx-bg a-${c.id}"></i><span class="bx-ico${!lock && BX_ART.own[c.id] ? ' own' : ''}">${lock ? '❔' : c.icon}</span>${(o.big || o.live) && !lock ? bxLiveHTML(c.id) : ''}</span>`
+                    + `<span class="bx-body"><svg class="bx-gem" aria-hidden="true"><use href="#bxg-${c.r}"/></svg>`
                     + `<span class="bx-name">${lock ? '???' : c.name}</span>`
                     + (o.big ? `<span class="bx-type">${lock ? _t('bx.unknown') : (BX_TYPE_LABEL[c.k] || '')}</span>` : '')
                     + `<span class="bx-text">${lock ? _t('notFound') : c.text}</span>`
-                    + `<span class="bx-rar">${BX_RARITY[c.r].name}</span>`
+                    + `<span class="bx-rar">${BX_RARITY[c.r].name}</span></span>`
                     + `${o.count > 1 ? `<span class="bx-count">×${o.count}</span>` : ''}`
                     + `${fresh ? `<span class="bx-new">${_t('new')}</span>` : ''}</${tag}>`;
             };
@@ -19415,8 +20114,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             });
             document.getElementById('bxp-go').addEventListener('click', () => {
                 const ids = bxPick.sel.slice();
+                const fly = anCardsGrab();
                 bxPickClose();
                 beginRound(bxPick.kind, ids);
+                if (fly.length) requestAnimationFrame(() => anTry(() => anCardsIn(fly)));
             });
             document.getElementById('bxp-cancel').addEventListener('click', () => { audio.playTap(); bxPickClose(); });
             document.getElementById('bxp-packs').addEventListener('click', () => { bxPickClose(); showScreen('boost'); });
@@ -19549,7 +20250,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             function bxoShowBack() {
                 const c = BX_BY_ID[bxo.res.cards[bxo.i]];
-                bxoFront.innerHTML = bxCardHTML(c, { fresh: !!(bxo.res.fresh && bxo.res.fresh[bxo.i]) });
+                bxoFront.innerHTML = bxCardHTML(c, { live: true, fresh: !!(bxo.res.fresh && bxo.res.fresh[bxo.i]) });
                 bxoBig.className = `bxo-big enter r-${c.r}`;
                 bxo.phase = 'back';
                 if (bxo.i === 0) {
@@ -21371,7 +22072,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '97.0';
+            const APP_VERSION = '98.3';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
@@ -21384,6 +22085,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ================================================================
             {
                 const WHATS_NEW = [
+                    { v: 98, items: [
+                        { if: 'boost',
+                          nl: '🎨 Elke boosterkaart heeft nu een eigen tekening!',
+                          en: '🎨 Every booster card now has its own picture!',
+                          de: '🎨 Jede Boosterkarte hat jetzt ihr eigenes Bild!' },
+                        { nl: '🐉 Versla de eindbaas en kijk wat er gebeurt. Ook in de winkel en op je profiel beweegt er meer!',
+                          en: '🐉 Beat the boss and see what happens. There is more movement in the shop and on your profile too!',
+                          de: '🐉 Besiege den Endgegner und schau, was passiert. Auch im Laden und in deinem Profil bewegt sich mehr!' },
+                        { nl: '🛍️ Nieuwe spullen in de puntenwinkel, ook een heel bijzondere held!',
+                          en: '🛍️ New things in the points shop, including a very special hero!',
+                          de: '🛍️ Neue Sachen im Punkteladen, auch ein ganz besonderer Held!' }
+                    ] },
                     { v: 96, items: [
                         { if: 'boost',
                           nl: '📚 In je verzameling staan de kaarten die je hebt nu bovenaan.',

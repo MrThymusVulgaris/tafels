@@ -2,6 +2,21 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-22
+
+- **v98**
+  - Every booster card now has its own illustrated scene behind the icon. The scenes are flat inline SVG built in code, turned into blob images during idle time on the start screen and shared through one stylesheet, so nothing is loaded from the network.
+  - New card layout: a picture on top, a name plate below, and a gem on the seam between them. Frame, gem and label follow the rarity. The large card moves gently using transforms only. The card back has a new design, and cards you have not found yet show a faint outline of their scene.
+  - Empty slots and cards have the same height while opening a pack, so nothing jumps.
+  - Narrow and low phones: long card names, the shop balance, the start screen header, the player name and the labels on the end screen are no longer cut off, and the heatmap in the round summary keeps its size and scrolls when needed.
+  - Readable text colours in the light theme for dialogs, the round summary, the heatmap details, the shop and the champion card.
+  - New animations during a round: an effect for beating a boss or a spicy sum, a spark that travels to the gift counter, a wave when a streak grows, and selected cards that fly to the question card.
+  - New animations in the points shop, the night market and the profile: entrances, coins and items that travel when you buy something, and an avatar that moves along between screens.
+  - Large booster cards have moving details in their scene, and the gem opens when a card is turned over.
+  - All new movement uses transforms and opacity in a separate layer, cleans up after itself and stays off in calm mode.
+  - New drum sound when a boss appears. Each stroke is calculated once as an audio buffer from the vibrations of a round drum skin, with its own decay per overtone, a short pitch drop and a separate stick attack. Four short rhythms take turns. It replaces the stacked oscillators and long noise layer that blurred the strokes together.
+  - Points shop: new heroes, frames, auras, accessories, name styles and button themes. One hero is drawn as an SVG instead of an emoji. New profiles start with a smaller set of heroes; the others moved to the shop, and existing profiles keep the hero they chose.
+
 ## 2026-12-21
 
 - **v97**
