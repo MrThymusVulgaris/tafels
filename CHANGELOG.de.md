@@ -14,6 +14,7 @@
   - Neue Animationen im Punkteladen, auf dem Nachtmarkt und im Profil: eigene Auftritte, Münzen und Gegenstände, die beim Kauf reisen, und ein Avatar, der sich zwischen den Bildschirmen mitbewegt.
   - Große Boosterkarten haben bewegte Details in ihrer Szene, und der Edelstein springt auf, wenn eine Karte umgedreht wird.
   - Alle neuen Bewegungen nutzen Transforms und Opacity in einer eigenen Ebene, räumen sich selbst auf und bleiben im Ruhigen Modus aus.
+  - Neuer Trommelklang, wenn ein Endgegner erscheint. Jeder Schlag wird einmal als Audiobuffer aus den Schwingungen eines runden Trommelfells berechnet, mit eigener Ausklingzeit pro Oberton, einem kurzen Abfall der Tonhöhe und einem eigenen Stockanschlag. Das ersetzt die gestapelten Oszillatoren und die lange Rauschschicht, die die Schläge ineinander verschwimmen ließen.
 
 ## 2026-12-21
 

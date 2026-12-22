@@ -8424,7 +8424,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             playBonusChest: 0.593, playStar: 0.969, playRecord: 0.523, playCountRoll: 0.418,
             playLevelUp: 0.467, playFireIgnite: 0.715, playFirework: 0.419, playWrong: 0.747,
             playChestAnticipation: 0.49, playBeamEscalate: 0.688, playVictoryScore: 0.272, playVictoryX: 0.62, playBonusWin: 0.62,
-            playEveEnter: 0.33, playEveBuy: 0.47, playEveGain: 1.0, playEveLoss: 1.0, playEveCrack: 0.55, playEveToggle: 0.7, playEveFresh: 0.6, playEveDeny: 1.75, playEveLook: 1.0, playBossAppear: 0.85, playSpicyAppear: 0.49,
+            playEveEnter: 0.33, playEveBuy: 0.47, playEveGain: 1.0, playEveLoss: 1.0, playEveCrack: 0.55, playEveToggle: 0.7, playEveFresh: 0.6, playEveDeny: 1.75, playEveLook: 1.0, playBossAppear: 0.316, playSpicyAppear: 0.49,
             playGag: 1.0, playTitleGag: 1.0
         };
         // Pittige som (v92): akkoorden en loopjes van de gitaar als MIDI-nummers (40 = lage E-snaar), vihuela = Mexicaanse kleine gitaar
@@ -8435,6 +8435,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         // Vier frasen die elkaar afwisselen; lv = eigen niveau ten opzichte van SFX_LEVEL.playSpicyAppear (gemeten op gelijke luidheid)
         const GTR_SPICY = ['falseta', 'rasgueado', 'cadens', 'mariachi'];
         const GTR_SPICY_LV = { falseta: 1, rasgueado: 0.79, cadens: 0.76, mariachi: 0.78 };
+        // Taikotrommen (v98.2): grondtoon (Hz), zakking na de klap, trillingen van het vel [verhouding, sterkte, uitklinktijd in s],
+        // ruislaagjes [Hz, Q, sterkte, uitklinktijd in s] voor stok, vel en ketel, en het niveau
+        const TAIKO = {
+            odaiko: { f: 72, glide: 0.35, len: 1.8, drive: 1.5, lv: 0.5, modes: [[1, 1, 1.15], [1.59, 0.95, 1.3], [2.14, 0.8, 0.95], [2.3, 0.45, 0.7], [2.65, 0.6, 0.7], [2.92, 0.4, 0.55], [3.5, 0.42, 0.45], [4.06, 0.3, 0.34], [4.6, 0.25, 0.28], [5.4, 0.18, 0.2]], noise: [[260, 1, 3.2, 0.05], [700, 0.8, 3, 0.022], [2400, 0.7, 2.6, 0.005]] },
+            nagado: { f: 104, glide: 0.3, len: 1.1, drive: 1.5, lv: 0.42, modes: [[1, 1, 0.75], [1.59, 0.9, 0.7], [2.14, 0.72, 0.52], [2.3, 0.42, 0.42], [2.65, 0.52, 0.38], [2.92, 0.35, 0.3], [3.5, 0.34, 0.25], [4.2, 0.22, 0.18], [5.1, 0.15, 0.13]], noise: [[330, 1, 3, 0.038], [950, 0.8, 3, 0.016], [2900, 0.7, 2.8, 0.004]] },
+            shime: { f: 345, glide: 0.08, len: 0.35, drive: 1.1, lv: 0.36, modes: [[1, 0.8, 0.16], [1.59, 0.7, 0.13], [2.14, 0.5, 0.1], [2.65, 0.35, 0.08], [3.5, 0.2, 0.06]], noise: [[1100, 0.8, 1.6, 0.014], [3800, 0.7, 1.4, 0.005]] },
+            ka: { f: 610, glide: 0, len: 0.2, drive: 1, lv: 0.42, modes: [[1, 0.6, 0.07], [1.83, 0.7, 0.05], [2.9, 0.5, 0.035], [4.4, 0.3, 0.02]], noise: [[1900, 1, 0.9, 0.006], [4800, 0.8, 0.4, 0.003]] }
+        };
         // Hoe de muziek wegzakt tijdens een geluid: [seconden, diepte]
         const SFX_DUCK = {
             playPackTear: [1.2, 0.5], playChampFanfare: [2.4, 0.35], playRecord: [1.5, 0.45], playStar: [0.9, 0.55],
@@ -8632,7 +8640,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         if (AudioCtx) this.ctx = new AudioCtx();
                     }
                     if (this.ctx && !this.master) this.buildGraph();
-                    if (this.ctx && this.master) this.gtrWarm();
+                    if (this.ctx && this.master) { this.gtrWarm(); this.taikoWarm(); }
                     if (this.ctx && this.ctx.state === 'suspended') {
                         this.ctx.resume().catch(() => {});
                     }
@@ -9395,55 +9403,81 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const sh = [1661.22, 1396.91, 1174.66, 932.33];
                 sh.forEach((f, i) => this.bell(f, now + 0.16 + i * 0.075, 0.5, 0.035, i % 2 ? 0.3 : -0.3));
             }
-            // Bouwsteen: één slag op een grote (taiko-achtige) trom (v80.1, naar Thijmens voorbeelden gemeten).
-            // De energie zit tussen 80 en 250 Hz (hoorbaar op een telefoonspeaker), met een vel-klap rond 300 tot 900 Hz en een stoktik.
-            // Twee trommen een paar ms na elkaar maken het voller, zoals een groep. Geen vaste toonhoogte. k = kracht 0..1
-            taikoHit(t, k = 1, pan = 0) {
-                // v82.3: groter en minder schel: lager gestemd, langer uitklinkend, minder hoge vel-klap
-                const o = { pan, attack: 0.003 };
-                this.tone(140, t, 0.09, 'sine', 0.16 * k, 86, o);                     // inslag: toon die snel zakt
-                this.tone(84, t + 0.01, 0.8 + 0.5 * k, 'sine', 0.17 * k, 70, o);      // romp van de trom
-                this.tone(84, t + 0.01, 0.6 + 0.3 * k, 'triangle', 0.09 * k, 72, o);  // romp, met boventonen (hoorbaar op een telefoon)
-                this.tone(158, t, 0.9, 'sine', 0.12 * k, 136, o);                     // tweede vel-modus
-                this.tone(236, t, 0.5, 'triangle', 0.05 * k, 205, o);                 // houtige boventoon, zachter
-                // tweede trom van de groep: alleen de inslag, iets later en anders gestemd (voller zonder zweving)
-                this.tone(128, t + 0.016, 0.1, 'sine', 0.1 * k, 78, { pan: -pan * 0.8 + 0.2, attack: 0.003 });
-                this.noise(t + 0.016, 0.14, 300, 'bandpass', 0.14 * k);
-                this.noise(t, 0.8, 230, 'bandpass', 1.4 * k);     // vel-klap met nagalm van de ketel, lager
-                this.noise(t, 0.2, 520, 'bandpass', 0.3 * k);
-                this.tone(55, t, 0.7, 'sine', 0.07 * k, 44);      // diepte eronder
+            // Bouwsteen (v98.2): één trommelslag als AudioBuffer, doorgerekend zoals een echt vel trilt: een grondtoon met boventonen
+            // op de verhoudingen van een rond vel (dus niet zuiver), die elk hun eigen tijd uitklinken (hoog eerst), en een toon die
+            // vlak na de klap iets zakt omdat het gespannen vel ontspant. Daarbij de tik van de stok en de houten ketel.
+            // Per trom twee opnames met een net andere raakplek, zodat herhaalde slagen niet identiek klinken. Eén keer berekend en bewaard.
+            taikoBuf(kind, v) {
+                const c = this.ctx, cache = this._tkCache && this._tkCache.ctx === c ? this._tkCache : (this._tkCache = { ctx: c, m: {} });
+                const key = kind + v;
+                if (cache.m[key]) return cache.m[key];
+                const D = TAIKO[kind], sr = 22050, len = Math.ceil(sr * D.len), buf = c.createBuffer(1, len, sr), d = buf.getChannelData(0);
+                let s = 7919 * (v + 1) + D.f * 31;
+                const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+                for (let j = 0; j < 40; j++) rnd();
+                const f = D.f * (v ? 1.012 : 1);
+                D.modes.forEach(([r, a, t60], m) => {
+                    const w = 2 * Math.PI * f * r * (m ? 0.99 + 0.02 * rnd() : 1), am = a * (m ? 0.7 + 0.6 * rnd() : 1), n = Math.min(len, Math.ceil(sr * t60 * 1.2)), k = 6.91 / t60;
+                    for (let i = 0; i < n; i++) { const t = i / sr; d[i] += am * Math.exp(-k * t) * Math.sin(w * (t + D.glide * 0.035 * (1 - Math.exp(-t / 0.035)))); }
+                });
+                // stok op het vel (kort), klap van het vel en de ketel die meeklinkt: gefilterde ruis
+                D.noise.forEach(([fc, q, a, tau]) => {
+                    const g = Math.tan(Math.PI * fc / sr), h = 1 / (1 + g * (g + 1 / q)); let b = 0, l = 0;
+                    const n = Math.min(len, Math.ceil(sr * tau * 7));
+                    for (let i = 0; i < n; i++) { const hp = (rnd() * 2 - 1 - (1 / q + g) * b - l) * h, bp = g * hp + b, lp = g * bp + l; b = g * hp + bp; l = g * bp + lp; d[i] += a * bp / q * Math.exp(-i / sr / tau); }
+                });
+                let mx = 0;
+                for (let i = 0; i < len; i++) { d[i] = Math.tanh(d[i] * D.drive) * Math.min(1, i / (sr * 0.0012)) * Math.min(1, (len - i) / (sr * 0.05)); mx = Math.max(mx, Math.abs(d[i])); }
+                for (let i = 0; i < len; i++) d[i] /= mx;
+                cache.m[key] = buf;
+                return buf;
             }
-            // Bouwsteen: tik op de rand van de trom (ka)
-            taikoRim(t, k = 1, pan = 0) {
-                this.noise(t, 0.035, 1800, 'bandpass', 0.16 * k);
-                this.tone(820, t, 0.04, 'triangle', 0.05 * k, 560, { pan, attack: 0.001 });
+            // Eén slag: kind = odaiko (heel groot), nagado (middel), shime (klein en strak) of ka (rand). k = kracht 0..1: zachter is ook doffer
+            taiko(kind, t, k = 1, pan = 0) {
+                if (!this.ctx || !this.sfxBus) return;
+                try {
+                    const c = this.ctx, src = c.createBufferSource(), n = this._tkN = (this._tkN || 0) + 1;
+                    src.buffer = this.taikoBuf(kind, n % 2);
+                    src.playbackRate.value = 1 + 0.012 * (k - 0.8) + 0.004 * ((n * 7) % 5 - 2);   // harder geslagen = een tikje hoger
+                    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.4; lp.frequency.value = 900 + 8500 * k * k;
+                    const g = c.createGain(); g.gain.value = TAIKO[kind].lv * Math.pow(k, 1.4) * this._lv;
+                    src.connect(lp); lp.connect(g);
+                    let out = g;
+                    if (pan && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = pan; g.connect(p); out = p; }
+                    out.connect(this.sfxBus);
+                    src.start(t);
+                    this.trackNode(src);
+                } catch (e) {}
             }
-            // Bouwsteen: slag op een kleine, strak gespannen trom (shime-daiko): hoog en droog, houdt het ritme bij
-            shimeHit(t, k = 1, pan = 0) {
-                this.tone(560, t, 0.07, 'triangle', 0.05 * k, 430, { pan, attack: 0.001 });
-                this.noise(t, 0.05, 1500, 'bandpass', 0.22 * k);
-                this.noise(t, 0.09, 650, 'bandpass', 0.18 * k);
+            // Alle trommen vooraf berekenen, één per rustig moment (net als de gitaarsnaren)
+            taikoWarm() {
+                if (this._tkWarmed || !this.ctx) return;
+                this._tkWarmed = true;
+                const todo = Object.keys(TAIKO).flatMap((k) => [[k, 0], [k, 1]]);
+                const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 3000 }) : (f) => setTimeout(f, 200);
+                const step = () => {
+                    const n = todo.shift();
+                    if (!n || !this.ctx) return;
+                    try { this.taikoBuf(n[0], n[1]); } catch (e) {}
+                    idle(step);
+                };
+                idle(step);
             }
-            // Er verschijnt een eindbaas (v82.2): een taikogroep, opgebouwd zoals taikoritmes worden uitgesproken (kuchi shoga):
-            // DON = volle slag, do-ko = twee snelle slagen, ka = rand. Eronder houdt een shime-daiko de zestienden bij (ji-uchi)
-            // die aanzwellen naar de slotslag. Grote trom: DON . do-ko DON . do-ko DON-DON ka-ka DOOON
+            // Er verschijnt een eindbaas (v82.2, trommen vernieuwd in v98.2): een taikogroep, opgebouwd zoals taikoritmes worden
+            // uitgesproken (kuchi shoga): DON = volle slag, do-ko = twee snelle slagen, ka = rand. Eronder houdt een shime-daiko de
+            // zestienden bij (ji-uchi) die aanzwellen naar de slotslag: DON . do-ko DON . do-ko DON-DON ka-ka DOOON
             playBossAppear() {
                 if (!this.ready()) return;
                 const now = this.ctx.currentTime;
-                const S = 0.13;  // een zestiende (v82.4: 30% trager, ca. 115 bpm)
-                // ji-uchi: shime-daiko in zestienden, zacht beginnen en aanzwellen, om en om links en rechts
-                for (let i = 0; i < 13; i++) {
-                    const acc = i % 2 === 0 ? 1 : 0.6;
-                    this.shimeHit(now + i * S, (0.35 + 0.5 * i / 12) * acc, i % 2 ? 0.3 : -0.3);
-                }
-                // grote trom
-                const big = [[0, 0.85], [3, 0.45], [4, 0.5], [5, 0.75], [7, 0.45], [8, 0.5], [9, 0.8], [10, 0.85]];
-                big.forEach(([n, k], i) => this.taikoHit(now + n * S, k, i % 2 ? 0.12 : -0.12));
-                this.taikoRim(now + 11 * S, 0.7, -0.25);
-                this.taikoRim(now + 11.5 * S, 0.8, 0.25);
-                // slotslag: twee grote trommen tegelijk, iets uit elkaar gepand
-                this.taikoHit(now + 13 * S, 1, -0.15);
-                this.taikoHit(now + 13 * S + 0.012, 0.8, 0.15);
+                const S = 0.13;  // een zestiende (ca. 115 bpm)
+                for (let i = 0; i < 13; i++) this.taiko('shime', now + i * S, (0.45 + 0.45 * i / 12) * (i % 2 ? 0.72 : 1), i % 2 ? 0.35 : -0.35);
+                [[0, 1, 'odaiko'], [3, 0.6, 'nagado'], [4, 0.7, 'nagado'], [5, 0.95, 'odaiko'], [7, 0.6, 'nagado'], [8, 0.7, 'nagado'], [9, 0.9, 'nagado'], [10, 1, 'odaiko']]
+                    .forEach(([n, k, d], i) => this.taiko(d, now + n * S, k, i % 2 ? 0.12 : -0.12));
+                this.taiko('ka', now + 11 * S, 0.8, -0.25);
+                this.taiko('ka', now + 11.5 * S, 0.9, 0.25);
+                // slotslag: de heel grote en de middelste trom samen
+                this.taiko('odaiko', now + 13 * S, 1, -0.1);
+                this.taiko('nagado', now + 13 * S + 0.009, 1, 0.25);
             }
             // Bouwsteen (v92): één gitaarsnaar als AudioBuffer (Karplus-Strong). Een korte ruisstoot loopt rond in een vertraging
             // van één trillingsperiode en wordt elke ronde iets zachter en doffer, zoals een getokkelde snaar. Geen bestanden nodig.
@@ -21898,7 +21932,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '98.1';
+            const APP_VERSION = '98.2';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;

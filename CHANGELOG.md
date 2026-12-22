@@ -14,6 +14,7 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
   - New animations in the points shop, the night market and the profile: entrances, coins and items that travel when you buy something, and an avatar that moves along between screens.
   - Large booster cards have moving details in their scene, and the gem opens when a card is turned over.
   - All new movement uses transforms and opacity in a separate layer, cleans up after itself and stays off in calm mode.
+  - New drum sound when a boss appears. Each stroke is calculated once as an audio buffer from the vibrations of a round drum skin, with its own decay per overtone, a short pitch drop and a separate stick attack. It replaces the stacked oscillators and long noise layer that blurred the strokes together.
 
 ## 2026-12-21
 
