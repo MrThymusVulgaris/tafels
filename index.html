@@ -4935,6 +4935,62 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         html.uni .chc-t { background: rgba(46, 10, 79, 0.5); }
         html.uni .chc-t small { color: #f5d0fe; }
         html.uni .streak-pill-badge { right: 32px; }   /* naast het eenhoorntje op de hoek, niet eronder */
+
+        /* ============================================================================
+           18. NIEUWE ANIMATIES (v98.1): rondes, winkels, profielen en levende kaarten
+           Bewegende stukjes die van de ene plek naar de andere vliegen, staan in #an-fx (gemaakt door anLayer in de code).
+           Alles beweegt alleen met transform en opacity en ruimt zichzelf op; in de rustige modus gebeurt er niets.
+           ============================================================================ */
+        #an-fx { position: fixed; inset: 0; z-index: 61; overflow: hidden; pointer-events: none; contain: strict; }
+        #an-fx > * { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+        .an-e { width: 0; height: 0; line-height: 1; white-space: nowrap; }
+        .an-e > i { position: absolute; translate: -50% -50%; font-style: normal; }
+        .an-star { width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: radial-gradient(circle, #fff 0 22%, #fde047 45%, rgba(251, 191, 36, 0) 72%); }
+        .an-coin { width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff7c2 0 16%, #fbbf24 46%, #d97706 100%); border: 1.5px solid #b45309; }
+        .an-ring { width: 84px; height: 84px; margin: -42px 0 0 -42px; }
+        .an-ring > i { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(transparent 12%, var(--c, #fde047) 47%, #fff 49.5%, transparent 50%, transparent 62%, var(--c, #fde047) 97%, #fff 99.5%, transparent 100%); -webkit-mask: radial-gradient(closest-side, transparent 88%, #000 90%); mask: radial-gradient(closest-side, transparent 88%, #000 90%); }
+        .an-box { overflow: hidden; border-radius: 26px; }
+        .an-slash { position: absolute; left: -10%; top: 50%; width: 120%; height: 9px; margin-top: -4.5px; border-radius: 50%; background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff 30%, #fff 70%, rgba(255, 255, 255, 0)); }
+        .an-wave { border-radius: 26px; border: 4px solid var(--c); box-shadow: 0 0 18px var(--c), inset 0 0 18px var(--c); }
+        /* eindbaas: de draak komt omhoog, het vuur slaat aan; verslagen = van de kaart af */
+        .question-card[data-diff="boss"] .qc-wm.pop::before { animation: anBossUp 0.75s cubic-bezier(0.3, 1.4, 0.5, 1); }
+        .question-card[data-diff="boss"] .qc-wm.pop::after { animation: anBossFire 0.6s ease-out 0.25s backwards; }
+        .question-card .qc-wm.ko::before { opacity: 0; }
+        @keyframes anBossUp { from { transform: translateY(75%) scale(0.6) rotate(20deg); opacity: 0; } to { transform: rotate(-12deg); } }
+        @keyframes anBossFire { from { transform: scaleX(-1) scale(0.2); opacity: 0; } }
+        .qc-wm > i { position: absolute; bottom: -8px; font-size: 2.5rem; line-height: 1; font-style: normal; transform-origin: 50% 100%; opacity: 0; }
+        /* de vonk van je antwoord moet eerst aankomen, dan pas kleurt het stukje van de cadeauring */
+        body:not(.no-motion) .qch-s.on { transition-delay: 0.3s; }
+        /* avondmarkt: een fluwelen doek over elk item, die bij binnenkomst wordt weggetrokken */
+        .ev-veil { position: absolute; z-index: 3; inset: -2px -2px -14px; border-radius: 20px 20px 0 0; pointer-events: none; background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 30%), repeating-linear-gradient(90deg, #4a0a1c 0 9px, #7d1430 18px, #a31d3f 24px, #7d1430 30px, #4a0a1c 40px); border-bottom: 5px solid #e0a83c; }
+        /* boosterkaart groot: iets uit de tekening leeft (vonken, vallende sterren, glinstering, confetti) */
+        .bx-live { position: absolute; inset: 0; pointer-events: none; }
+        .bx-live u { position: absolute; left: var(--x); top: var(--y); opacity: 0; text-decoration: none; animation: var(--t, 2.8s) var(--d) infinite; }
+        .bx-live.l-glint u { width: 15px; height: 15px; margin: -7px 0 0 -7px; background: #fff; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); animation-name: bxlGlint; animation-timing-function: ease-in-out; }
+        .bx-live.l-ember u { width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle, #fff7c2, #fb923c 60%, #ef4444); animation-name: bxlEmber; animation-timing-function: ease-out; }
+        .bx-live.l-fall u { width: 62px; height: 2.5px; border-radius: 2px; background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0)); animation-name: bxlFall; animation-timing-function: ease-in; }
+        .bx-live.l-speed u { left: 0; width: 48%; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.9)); animation-name: bxlSpeed; animation-timing-function: linear; }
+        .bx-live.l-conf u { width: 7px; height: 9px; border-radius: 2px; background: var(--c); animation-name: bxlConf; animation-timing-function: linear; }
+        .bx-live.l-flash u { inset: 0; width: auto; background: linear-gradient(180deg, rgba(224, 242, 254, 0.75), rgba(224, 242, 254, 0) 80%); animation-name: bxlFlash; animation-timing-function: linear; }
+        .bx-live.l-flash u:nth-child(n+2) { display: none; }
+        @keyframes bxlGlint { 0%, 55%, 100% { transform: scale(0) rotate(0deg); opacity: 0; } 72% { transform: scale(1.15) rotate(45deg); opacity: 1; } 90% { transform: scale(0.2) rotate(90deg); opacity: 0; } }
+        @keyframes bxlEmber { 0% { transform: translate(0, 0) scale(0.6); opacity: 0; } 12% { opacity: 1; } 55% { transform: translate(9px, -58px) scale(1); opacity: 0.9; } 100% { transform: translate(-7px, -120px) scale(0.2); opacity: 0; } }
+        @keyframes bxlFall { 0%, 40% { transform: rotate(-38deg) translateX(70px); opacity: 0; } 50% { opacity: 1; } 78%, 100% { transform: rotate(-38deg) translateX(-130px); opacity: 0; } }
+        @keyframes bxlSpeed { 0%, 30% { transform: translateX(-110%); opacity: 0; } 40% { opacity: 0.8; } 75%, 100% { transform: translateX(230%); opacity: 0; } }
+        @keyframes bxlConf { 0% { transform: translateY(-30px) rotate(0deg); opacity: 0; } 10%, 80% { opacity: 1; } 100% { transform: translateY(210px) rotate(560deg); opacity: 0; } }
+        @keyframes bxlFlash { 0%, 58%, 63%, 70%, 100% { opacity: 0; } 60% { opacity: 0.9; } 65% { opacity: 0.5; } }
+        body.no-motion .bx-live { display: none; }
+        /* pakje: bij het omdraaien springt de edelsteen open, met een lichtstreep over de naad (zeldzaam en hoger) */
+        .bxo-big.flipped .bxo-front .bx-gem { animation: bxGemPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s backwards; }
+        @keyframes bxGemPop { 0% { transform: translate(-50%, -50%) scale(0) rotate(-180deg); } 55% { transform: translate(-50%, -50%) scale(1.9) rotate(12deg); } 100% { transform: translate(-50%, -50%); } }
+        .bxo-big.flipped:is(.r-rare, .r-epic, .r-legend) .bxo-front .bx-body::before { content: ''; position: absolute; left: -10%; top: -9px; width: 120%; height: 16px; border-radius: 50%; background: radial-gradient(closest-side, #fff, var(--rc) 45%, transparent); opacity: 0; pointer-events: none; animation: bxGemBeam 0.85s ease-out 0.6s; }
+        @keyframes bxGemBeam { 0% { transform: scaleX(0); opacity: 0; } 25% { opacity: 1; } 60% { transform: scaleX(1); opacity: 0.9; } 100% { transform: scale(1.1, 0.1); opacity: 0; } }
+        /* kaart gekozen voor de ronde: glans over de tekening en het vinkje als stempel */
+        .bx-card.sel.pop .bx-art::before { content: ''; position: absolute; z-index: 1; top: 0; bottom: 0; left: -60%; width: 45%; --shw: 0.45; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: sweepOnce 0.6s ease-out both; }
+        .bx-card.sel.pop .bx-tick { animation: anStamp 0.42s cubic-bezier(0.3, 1.5, 0.5, 1); }
+        @keyframes anStamp { 0% { transform: scale(3.4) rotate(-35deg); opacity: 0; } 55% { transform: scale(0.85) rotate(6deg); opacity: 1; } 100% { transform: none; } }
+        body.no-motion :is(.question-card .qc-wm::before, .question-card .qc-wm::after, .bx-gem, .bx-body::before, .bx-art::before, .bx-tick) { animation: none !important; }
+        body.no-motion .bx-card.sel.pop .bx-art::before { display: none; }
 </style>
     <script>
     /* ===== Talen: Nederlands, Engels en Duits =====
@@ -14785,6 +14841,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             let wnClose = () => false;
             function showScreen(name) {
                 const prevScreen = currentScreen;
+                anHeroGrab(prevScreen, name);
+                if (anLayerEl) anLayerEl.textContent = '';   // niets van het vorige scherm blijft hangen
                 currentScreen = name;
                 holdScreen(name === 'quiz' || name === 'victory' || name === 'bonus' || name === 'bonusvictory');
                 if (prevScreen === 'bonus' && name !== 'bonus') bnCleanup();
@@ -14818,6 +14876,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     void entering.offsetWidth;
                     entering.classList.add('scr-in');
                     setTimeout(() => entering.classList.remove('scr-in'), 1000);
+                    anTry(() => { anHeroGo(name, entering); if (name === 'profile' && prevScreen === 'start') anProfileIn(); });
                 }
                 if (navReady) navSync();   // terugknop: stappen bijwerken (zie NAV_RES)
             }
@@ -15762,7 +15821,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 wm.classList.remove('pop'); tag.classList.remove('shake');
                 void tag.offsetWidth;
                 tag.classList.add('on');
-                if (k === 'hard') { wm.classList.add('pop'); tag.classList.add('shake'); }
+                wm.classList.remove('ko');
+                wm.classList.add('pop');
+                if (k === 'hard') tag.classList.add('shake');
                 if (k === 'boss') audio.playBossAppear();
                 else audio.playSpicyAppear();
             }
@@ -15890,6 +15951,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         if (bx > 0) bxShowGain(bx, ox, oy);
                         if (ev.gain > 0 || ev.cut > 0) evShowHit(ev, ox, oy);
                         updateStreakVisuals(prevStreak);
+                        anTry(() => {
+                            anToChest(ox, oy);
+                            if (diffCat === 'boss' || diffCat === 'hard') anKnock(diffCat === 'boss');
+                            const wave = { 3: '#facc15', 5: '#fb923c', 10: '#818cf8', 15: '#c084fc', 18: '#fde047' }[state.streak];
+                            if (wave) anWave(wave);
+                        });
                         if (state.score % 5 === 0 && state.score < TOTAL_QUESTIONS) {
                             state.tally.chests += 1;
                             state.tally.chestXP += CHEST_XP;
@@ -15899,6 +15966,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             if (ebx > 0) { grantXP(ebx); setTimeout(() => { if (currentScreen === 'quiz') evShowChest(ebx); }, 1500); }
                             const cbx = bxChestExtra();
                             if (cbx > 0) { grantXP(cbx); setTimeout(() => { if (currentScreen === 'quiz') { fx.spawnFloatingText(fx.width * 0.5, fx.height * 0.4, `${bxHitIcons(state.boost.cards.filter((id) => BX_BY_ID[id].k === 'chest'))} +${_n(cbx)}`, '#c084fc', 1.1, FX_EFFECT_LIFE); audio.playBoostPing(); } }, 1100); }
+                            setTimeout(() => { if (currentScreen === 'quiz') anTry(anChestUp); }, 460);
                             setTimeout(() => { if (currentScreen === 'quiz') triggerBonusChest(); }, 900);
                         }
 
@@ -15915,6 +15983,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         state.boost.fastRun = 0;
                         if (!bxShieldSave(prevStreak, ox, oy)) state.streak = 0;
                         evOnWrong(ox, oy);
+                        anTry(() => { if (prevStreak >= 5 && state.streak === 0) anStreakBreak(); if (diffCat === 'boss') anBossRoar(); });
                         updateStreakVisuals(prevStreak);
                         audio.playWrong();
                         buzz(30);
@@ -15997,6 +16066,248 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 ['#ffffff', '#fde047', '#f0abfc', '#e879f9', '#67e8f9']
             ];
             const vxCalm = () => reduceMotion || !vfx.motion;            // rustige modus: geen beweging
+
+            /**
+             * ANIMATIES (v98.1): stukjes die over het scherm reizen, in een eigen laag boven alles (#an-fx).
+             * Elke functie is los versiering: gaat er iets mis of staat de rustige modus aan, dan gebeurt er niets en loopt de app door.
+             */
+            const anOn = () => !vxCalm() && !document.hidden;
+            const anTry = (fn) => { if (!anOn()) return; try { fn(); } catch (e) { /* versiering mag nooit iets tegenhouden */ } };
+            let anLayerEl = null;
+            function anLayer() {
+                if (!anLayerEl) {
+                    anLayerEl = document.createElement('div');
+                    anLayerEl.id = 'an-fx';
+                    anLayerEl.setAttribute('aria-hidden', 'true');
+                    document.body.appendChild(anLayerEl);
+                }
+                return anLayerEl;
+            }
+            function anMid(el) {
+                const b = el && el.getBoundingClientRect();
+                return b && b.width ? { x: b.left + b.width / 2, y: b.top + b.height / 2, w: b.width, h: b.height, l: b.left, t: b.top } : null;
+            }
+            function anPut(cls, html) {
+                const el = document.createElement('div');
+                el.className = cls;
+                if (html) el.innerHTML = html;
+                anLayer().appendChild(el);
+                return el;
+            }
+            // Speel af en ruim op (met een vangnet als de browser de animatie afbreekt)
+            function anRun(el, frames, opts, gone) {
+                const a = el.animate(frames, Object.assign({ fill: 'both' }, opts));
+                const end = () => { (gone || el).remove(); };
+                a.onfinish = end; a.oncancel = end;
+                return a;
+            }
+            // Van a naar b met een boogje
+            function anFly(el, a, b, o) {
+                const h = o.arc === undefined ? 60 : o.arc, f = [], s0 = o.s0 || 1, s1 = o.s1 || 1;
+                for (let i = 0; i <= 10; i++) {
+                    const p = i / 10, q = p * p * (3 - 2 * p);
+                    f.push({ transform: `translate(${(a.x + (b.x - a.x) * q).toFixed(1)}px, ${(a.y + (b.y - a.y) * q - h * 4 * p * (1 - p)).toFixed(1)}px) scale(${(s0 + (s1 - s0) * q).toFixed(3)}) rotate(${Math.round((o.rot || 0) * p)}deg)`, opacity: i === 10 ? 0.2 : 1 });
+                }
+                anRun(el, f, { duration: o.ms || 450, delay: o.delay || 0, easing: 'linear', fill: 'both' });
+            }
+            const anEmoji = (ch, px) => { const el = anPut('an-e', '<i></i>'); el.firstChild.textContent = ch; el.style.fontSize = `${px}px`; return el; };
+            const anBump = (el, k, delay) => vxAnim(el, [{ transform: 'scale(1)' }, { transform: `scale(${k})`, offset: 0.4 }, { transform: 'scale(1)' }], { duration: 380, delay: delay || 0, easing: 'cubic-bezier(0.3, 1.4, 0.5, 1)' });
+            function anOrbit(el, col) {
+                const m = anMid(el);
+                if (!m) return;
+                const g = anPut('an-ring', '<i></i>'), k = (Math.max(m.w, m.h) + 22) / 84;
+                g.style.setProperty('--c', col);
+                g.style.transform = `translate(${m.x}px, ${m.y}px) scale(${k})`;
+                anRun(g.firstChild, [{ transform: 'rotate(0deg) scale(0.6)', opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 1, offset: 0.7 }, { transform: 'rotate(620deg) scale(1.15)', opacity: 0 }], { duration: 1100, easing: 'cubic-bezier(0.2, 0.6, 0.4, 1)' }, g);
+            }
+            function anCoins(from, to, n) {
+                const a = anMid(from), b = anMid(to);
+                if (!a || !b) return;
+                for (let i = 0; i < n; i++) anFly(anPut('an-coin'), a, { x: b.x + (i % 3 - 1) * 12, y: b.y + (i % 2) * 10 }, { arc: -30 + (i % 4) * 22, ms: 430, delay: i * 45, s1: 0.7, rot: 300 });
+            }
+
+            // ----- rondes -----
+            // Vonk van je antwoord naar het cadeautje
+            function anToChest(x, y) {
+                const b = anMid(els.qcChest);
+                if (!b) return;
+                anFly(anPut('an-star'), { x, y }, b, { ms: 340, arc: 46, s0: 1.9, s1: 0.9 });
+                anBump(els.qcChest.querySelector('.qch-g'), 1.3, 310);
+            }
+            // Het cadeautje vliegt van de sommenkaart naar de schatkistbalk bovenin
+            function anChestUp() {
+                const a = anMid(els.qcChest), b = anMid(els.chestIco);
+                if (!a || !b) return;
+                // langs de rechterkant omhoog en dan pas naar het midden, zodat hij niet over de som vliegt
+                const y = b.y + 28;
+                anRun(anEmoji('🎁', 26), [{ transform: `translate(${a.x}px, ${a.y}px)` }, { transform: `translate(${a.x + 8}px, ${a.y - (a.y - y) * 0.75}px) scale(1.35) rotate(-14deg)`, offset: 0.5, easing: 'ease-in-out' }, { transform: `translate(${b.x}px, ${y}px) scale(1.25) rotate(-360deg)` }], { duration: 540, easing: 'ease-out' });
+            }
+            // Nieuwe reekstrap: een lichtgolf rolt van de kaart af
+            function anWave(col) {
+                const m = anMid(els.questionCard);
+                if (!m) return;
+                const el = anPut('an-wave');
+                el.style.cssText = `width:${m.w}px;height:${m.h}px;--c:${col}`;
+                const at = `translate(${m.l}px, ${m.t}px)`;
+                anRun(el, [{ transform: `${at} scale(1)`, opacity: 0.95 }, { transform: `${at} scale(1.16, 1.75)`, opacity: 0 }], { duration: 620, easing: 'cubic-bezier(0.15, 0.7, 0.4, 1)' });
+            }
+            // Mooie reeks kwijt: het reekslabel breekt in tweeën en valt
+            function anStreakBreak() {
+                const src = els.streakPillBadge, m = anMid(src);
+                if (!m) return;
+                [['polygon(0 0, 56% 0, 40% 45%, 55% 60%, 44% 100%, 0 100%)', -1], ['polygon(56% 0, 100% 0, 100% 100%, 44% 100%, 55% 60%, 40% 45%)', 1]].forEach(([clip, d]) => {
+                    const c = src.cloneNode(true);
+                    c.removeAttribute('id');
+                    c.style.cssText = `left:0;top:0;margin:0;right:auto;bottom:auto;opacity:1;transition:none;animation:none;clip-path:${clip}`;
+                    anLayer().appendChild(c);
+                    anRun(c, [{ transform: `translate(${m.l}px, ${m.t}px)`, opacity: 1 }, { transform: `translate(${m.l + d * 9}px, ${m.t - 12}px) rotate(${d * 10}deg)`, opacity: 1, offset: 0.25 }, { transform: `translate(${m.l + d * 30}px, ${m.t + 150}px) rotate(${d * 75}deg)`, opacity: 0 }], { duration: 800, easing: 'ease-in' });
+                });
+            }
+            // Eindbaas of pittige som goed: twee houwen over de kaart en de draak (of peper) tolt weg
+            function anKnock(boss) {
+                const card = els.questionCard, m = anMid(card), wm = card.querySelector('.qc-wm');
+                if (!m) return;
+                wm.classList.add('ko');
+                const e = anEmoji(boss ? '🐉' : '🌶️', boss ? 84 : 62);
+                const x = m.l + m.w - (boss ? 52 : 40), y = m.t + m.h - (boss ? 40 : 34);
+                anRun(e, [{ transform: `translate(${x}px, ${y}px) rotate(-12deg)`, opacity: 0.9 }, { transform: `translate(${x - 8}px, ${y}px) rotate(-26deg) scale(1.2)`, opacity: 1, offset: 0.22 }, { transform: `translate(${x + 60}px, ${m.t - 60}px) rotate(240deg) scale(0.35)`, opacity: 0 }], { duration: boss ? 760 : 620, easing: 'cubic-bezier(0.4, 0, 0.7, 0.6)' });
+                if (boss) {
+                    const box = anPut('an-box', '<i class="an-slash"></i><i class="an-slash"></i>');
+                    box.style.cssText = `width:${m.w}px;height:${m.h}px;transform:translate(${m.l}px, ${m.t}px)`;
+                    [...box.children].forEach((s, i) => {
+                        const rot = `rotate(${i ? 20 : -20}deg)`;
+                        const a = s.animate([{ transform: `${rot} translateX(-70%) scaleX(0.1)`, opacity: 0 }, { transform: `${rot} scaleX(1)`, opacity: 1, offset: 0.4 }, { transform: `${rot} translateX(30%) scale(0.6, 0.1)`, opacity: 0 }], { duration: 330, delay: i * 110, fill: 'both', easing: 'ease-out' });
+                        if (i) { a.onfinish = () => box.remove(); a.oncancel = a.onfinish; }
+                    });
+                    vxAnim(card, [{ transform: 'none' }, { transform: 'translate(-6px, 2px) rotate(-0.7deg)', offset: 0.25 }, { transform: 'translate(5px, -2px) rotate(0.6deg)', offset: 0.6 }, { transform: 'none' }], { duration: 340 });
+                }
+                fx.spawnSparkles(x, y, boss ? 18 : 10, boss ? ['#fde047', '#fb923c', '#ffffff'] : ['#ef4444', '#fb923c', '#fde047'], boss ? 1.1 : 0.8);
+            }
+            // Fout bij de eindbaas: hij blaast een rijtje vlammen langs de onderrand (achter de som)
+            function anBossRoar() {
+                const wm = els.questionCard.querySelector('.qc-wm');
+                for (let i = 0; i < 6; i++) {
+                    const f = document.createElement('i');
+                    f.textContent = '🔥';
+                    f.style.left = `${3 + i * 16}%`;
+                    wm.appendChild(f);
+                    anRun(f, [{ transform: 'scale(0.4, 0)', opacity: 0 }, { transform: 'scale(1.05, 1.25)', opacity: 0.5, offset: 0.35 }, { transform: 'scale(0.95, 0.9)', opacity: 0.45, offset: 0.65 }, { transform: 'scale(0.6, 0)', opacity: 0 }], { duration: 760, delay: (5 - i) * 45, easing: 'ease-out' });
+                }
+            }
+            // Gekozen boosterkaarten vliegen van de keuze naar hun plek op de sommenkaart
+            function anCardsGrab() {
+                return anOn() ? [...document.querySelectorAll('#bxp-grid .bx-card.sel')].map((c) => ({ id: c.dataset.id, m: anMid(c.querySelector('.bx-ico')) })).filter((o) => o.m) : [];
+            }
+            function anCardsIn(list) {
+                if (!list.length || currentScreen !== 'quiz') return;
+                const top = anMid(els.questionCard);
+                list.forEach((o, i) => {
+                    const bd = bxKeepB(o.id);
+                    if (bd) bd.style.animation = 'none';      // meten zonder de draai waarmee de badge binnenkomt
+                    const b = anMid(bd && bd.querySelector('.bxk-ic')) || top;
+                    if (bd) bd.style.animation = '';
+                    if (!b) return;
+                    const from = { x: o.m.x, y: Math.max(60, Math.min(o.m.y, window.innerHeight - 60)) };
+                    anFly(anEmoji(BX_BY_ID[o.id].icon, 44), from, b, { ms: 460, delay: i * 60, arc: 0, s0: 1.2, s1: 0.45, rot: 360 });
+                });
+            }
+
+            // ----- puntenwinkel en avondmarkt -----
+            function anMarketIn() {
+                const q = (x) => document.querySelector('#screen-market ' + x);
+                const a = q('.mk-awning');
+                a.style.transformOrigin = '50% 0';
+                a.animate([{ transform: 'scaleY(0.05)' }, { transform: 'scaleY(1.7)', offset: 0.55 }, { transform: 'scaleY(0.85)', offset: 0.8 }, { transform: 'none' }], { duration: 620, easing: 'ease-out' });
+                q('.mk-lights').querySelectorAll('i').forEach((el, i) => el.animate([{ opacity: 0, transform: 'scale(0.2)' }, { opacity: 1, transform: 'scale(2.3)', offset: 0.45 }, { opacity: 0.8, transform: 'scale(1)' }], { duration: 480, delay: 260 + i * 65, fill: 'backwards', easing: 'ease-out' }));
+            }
+            function anVeils() {
+                [...evEl.offers.children].forEach((o, i) => {
+                    const v = document.createElement('i');
+                    v.className = 'ev-veil';
+                    v.setAttribute('aria-hidden', 'true');
+                    o.appendChild(v);
+                    anRun(v, [{ transform: 'none' }, { transform: 'translateY(5%) scaleX(1.02)', offset: 0.2 }, { transform: 'translateY(-108%) skewX(-5deg)' }], { duration: 640, delay: 160 + i * 150, easing: 'cubic-bezier(0.5, 0, 0.3, 1)' });
+                    const orb = o.querySelector('.ev-orb');
+                    if (orb) orb.animate([{ transform: 'scale(0.4) rotate(-40deg)' }, { transform: 'scale(1.22) rotate(6deg)', offset: 0.6 }, { transform: 'none' }], { duration: 520, delay: 470 + i * 150, fill: 'backwards', easing: 'ease-out' });
+                });
+            }
+            // Lantaarns zakken een voor een naar beneden en gaan aan
+            function anEveIn() {
+                document.querySelectorAll('#screen-evening .ev-lan').forEach((l, i) => {
+                    l.animate([{ transform: 'translateY(-70px) rotate(12deg)' }, { transform: 'translateY(5px) rotate(-9deg)', offset: 0.6 }, { transform: 'translateY(0) rotate(4deg)', offset: 0.82 }, { transform: 'rotate(0deg)' }], { duration: 900, delay: i * 90, fill: 'backwards', easing: 'ease-out' });
+                    l.querySelector('s').animate([{ opacity: 0 }, { opacity: 1, offset: 0.3 }, { opacity: 0.15, offset: 0.45 }, { opacity: 1, offset: 0.7 }, { opacity: 0.85 }], { duration: 700, delay: 600 + i * 120, fill: 'backwards' });
+                });
+                if (evU.tab === 'market') anVeils();
+            }
+            // Gekocht op de avondmarkt: munten naar het item, en het item vliegt naar je collectie
+            function anEveBuy(id) {
+                const orb = evEl.offers.querySelector(`.ev-offer[data-id="${id}"] .ev-orb`), a = anMid(orb), to = evEl.tabs.querySelector('[data-tab="coll"]'), b = anMid(to);
+                if (!a || !b) return;
+                anCoins(evEl.wallet, orb, 7);
+                anFly(anEmoji(EV_BY_ID[id].icon, 40), a, b, { ms: 760, delay: 620, arc: 60, s0: 1.3, s1: 0.55, rot: 360 });
+                anBump(to, 1.12, 1340);
+            }
+
+            // ----- profielen -----
+            // Je held reist mee van het ene scherm naar het andere (bron vastgelegd vlak voor de wissel)
+            let anHero = null;
+            function anHeroGrab(from, to) {
+                anHero = null;
+                if (!anOn()) return;
+                const src = from === 'start' && to === 'profile' ? document.getElementById('hp-avatar')
+                    : from === 'profile' && to === 'start' ? ppEl.av
+                    : from === 'profiles' && to === 'start' ? anPicked : null;
+                const m = src && anMid(src);
+                if (m && m.y > 40 && m.y < window.innerHeight) anHero = m;
+            }
+            let anPicked = null;
+            function anHeroGo(to, screen) {
+                const a = anHero;
+                anHero = null; anPicked = null;
+                if (!a) return;
+                const dst = to === 'profile' ? ppEl.av : document.getElementById('hp-avatar');
+                screen.classList.remove('scr-in');           // meten zonder de binnenkomstbeweging
+                const m = anMid(dst), css = getComputedStyle(dst), w = dst.offsetWidth, h = dst.offsetHeight;
+                const c = dst.cloneNode(true);
+                c.removeAttribute('id'); c.removeAttribute('role'); c.removeAttribute('tabindex');
+                c.style.cssText = `margin:0;width:${w}px;height:${h}px;font-size:${css.fontSize};transition:none`;
+                void screen.offsetWidth;
+                screen.classList.add('scr-in');
+                if (!m) return;
+                anLayer().appendChild(c);
+                const ms = 560, x = m.x - w / 2, y = m.y - h / 2, ax = a.x - w / 2, ay = a.y - h / 2, k = a.w / w;
+                anRun(c, [
+                    { transform: `translate(${ax}px, ${ay}px) scale(${k})` },
+                    { transform: `translate(${ax + (x - ax) * 0.62}px, ${ay + (y - ay) * 0.62 - 26}px) scale(${(k + (1 - k) * 0.6) * 1.18}) rotate(8deg)`, offset: 0.55 },
+                    { transform: `translate(${x}px, ${y}px)` }
+                ], { duration: ms, easing: 'ease-in-out' });
+                dst.animate([{ opacity: 0 }, { opacity: 0 }], { duration: ms });
+                setTimeout(() => { if (currentScreen !== to) return; anTry(() => { anBump(dst, 1.12); if (to === 'profile') { anOrbit(dst, '#fde047'); fx.spawnSparkles(m.x, m.y, 14, null, 0.9); } }); }, ms);
+            }
+            // Profielpagina: XP-balk loopt vol en de cijfers tellen op
+            function anProfileIn() {
+                const f = ppEl.fill;
+                f.animate([{ transform: 'scaleX(0)' }, { transform: f.style.transform }], { duration: 900, delay: 320, fill: 'backwards', easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
+                const jobs = [];
+                ppEl.stats.querySelectorAll('.pp-stat').forEach((t, i) => {
+                    t.querySelector('.pp-s-ico').animate([{ transform: 'scale(0.3) rotate(-25deg)' }, { transform: 'scale(1.35) rotate(8deg)', offset: 0.55 }, { transform: 'none' }], { duration: 460, delay: 200 + i * 55, fill: 'backwards', easing: 'ease-out' });
+                    const v = t.querySelector('.pp-s-val'), txt = v.textContent, m = /^[\d.,\s\u00a0\u202f']*\d/.exec(txt);
+                    const n = m ? Number(m[0].replace(/\D/g, '')) : 0;
+                    if (n > 1) jobs.push({ v, txt, rest: txt.slice(m[0].length), n });
+                });
+                const t0 = performance.now() + 220;
+                jobs.forEach((j) => { j.v.textContent = fmtXP(0) + j.rest; });
+                let last = 0;
+                const step = (now) => {
+                    if (now - last < 48 && now - t0 < 800) { requestAnimationFrame(step); return; }   // 20 keer per seconde is genoeg voor tellende cijfers
+                    last = now;
+                    const p = Math.max(0, Math.min(1, (now - t0) / 800)), e = 1 - Math.pow(1 - p, 3), stop = p >= 1 || currentScreen !== 'profile';
+                    jobs.forEach((j) => { if (j.v.isConnected) j.v.textContent = stop ? j.txt : fmtXP(Math.round(j.n * e)) + j.rest; });
+                    if (!stop) requestAnimationFrame(step);
+                };
+                if (jobs.length) requestAnimationFrame(step);
+            }
+
             const vxJolt = () => !vxCalm() && vfx.shake;                 // flits en trilling
             const vxParts = () => !vxCalm() && vfx.particles;            // lichtdeeltjes
             const vxQ = (d) => (d.ema > 26 ? 0.5 : 1);           // 1 = volle pracht; 0,5 als het beeld op deze telefoon onder ~40 beelden per seconde loopt
@@ -17790,7 +18101,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!b) return;
                 const act = b.dataset.act;
                 if (act === 'new') { audio.playTap(); showProfileCreate(); }
-                else if (act === 'pick') selectProfile(b.dataset.id);
+                else if (act === 'pick') { anPicked = b.querySelector('.av'); selectProfile(b.dataset.id); }
                 else if (act === 'del') { pfPendingDelete = b.dataset.id; renderProfiles(); }
                 else if (act === 'del-no') { pfPendingDelete = null; renderProfiles(); }
                 else if (act === 'del-yes') deleteProfile(b.dataset.id);
@@ -17801,6 +18112,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 pfAvatar = b.dataset.av;
                 audio.playTap();
                 renderAvatarPicker();
+                vxAnim(pfEl.avatars.querySelector('.on'), [{ transform: 'none' }, { transform: 'translateY(-12px) scale(1.25) rotate(-10deg)', offset: 0.35 }, { transform: 'translateY(0) scale(0.92) rotate(5deg)', offset: 0.7 }, { transform: 'none' }], { duration: 480, easing: 'ease-out' });
             });
             pfEl.manage.addEventListener('click', () => { pfManaging = !pfManaging; pfPendingDelete = null; renderProfiles(); });
             document.getElementById('pf-save').addEventListener('click', createProfile);
@@ -18057,6 +18369,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 mkTabs.scrollLeft = 0;
                 audio.playTap();
                 showScreen('market');
+                anTry(anMarketIn);
                 flashEl(mkGrid, 'in', 1200);
                 audio.playMarketChime();
             }
@@ -18067,6 +18380,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 mkSheetEl.classList.add('hidden');
                 mkSheetEl.innerHTML = '';
                 mk.sel = null;
+                // Net iets gekocht: de kaart in de winkel danst even
+                const flip = mk.flip && mkGrid.querySelector(`[data-id="${mk.flip}"]`);
+                mk.flip = null;
+                if (flip) vxAnim(flip, [{ transform: 'perspective(500px)' }, { transform: 'perspective(500px) rotateY(-32deg) scale(1.08)', offset: 0.25 }, { transform: 'perspective(500px) rotateY(26deg) scale(1.1)', offset: 0.55 }, { transform: 'perspective(500px) rotateY(-10deg) scale(1.03)', offset: 0.8 }, { transform: 'perspective(500px)' }], { duration: 780, easing: 'ease-in-out' });
             }
 
             function openSheet(id, fresh) {
@@ -18113,6 +18430,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     flashEl(stage, 'eq-pop', 520);
                 } else {
                     flashEl(stage, 'bought', 1100);
+                    mk.flip = it.id;
+                    anTry(() => anCoins(document.getElementById('mk-wallet'), stage, 7 + t * 2));
                     const flash = document.createElement('i');
                     flash.className = 'mk-flash';
                     stage.appendChild(flash);
@@ -18128,7 +18447,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const r = stage.getBoundingClientRect();
                 const x = r.left + r.width / 2;
                 const y = r.top + r.height / 2;
-                if (!bought) { fx.spawnSparkles(x, y, 8, null, 0.8); return; }
+                if (!bought) { fx.spawnSparkles(x, y, 8, null, 0.8); anTry(() => anOrbit(stage.querySelector('.mk-prev'), col)); return; }
                 fx.spawnShockwave(x, y, col, 120 + t * 35);
                 fx.spawnSparkles(x, y, 10 + t * 6, null, 1);
                 fx.spawnCoinFountain(x, y, 8 + t * 6, 0.8);
@@ -18600,6 +18919,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 buzz([20, 30, 20]);
                 evRender(false);
                 evCelebrate(id);
+                anTry(() => anEveBuy(id));
             }
             // true = nu aan, false = nu uit, null = mislukt (al drie aan)
             function evToggle(id) {
@@ -18633,7 +18953,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const now = Date.now();
                 if (now >= evU.next) {
                     const d = evLoad();
-                    if (evRoll(d, now)) { evSave(d); evU.confirm = null; evRender(true); flashEl(evEl.timer, 'fresh', 1500); audio.playEveFresh(); }
+                    if (evRoll(d, now)) { evSave(d); evU.confirm = null; evRender(true); anTry(anVeils); flashEl(evEl.timer, 'fresh', 1500); audio.playEveFresh(); }
                     evU.next = evResetAt(now);
                 }
                 evEl.count.textContent = evFmtLeft(evU.next - now);
@@ -18661,6 +18981,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 evEl.intro.classList.toggle('hidden', !first);
                 if (first) { const o = evEl.intro.querySelector('.ev-orb'); if (o) { o.innerHTML = evIco('🌙'); glyphFix(o); } }
                 showScreen('evening');
+                if (!first) anTry(anEveIn);
                 evStartTick();
                 audio.playEveEnter();
             }
@@ -18693,7 +19014,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 evSetTab(b.dataset.tab);
             });
             document.getElementById('ev-back').addEventListener('click', () => { audio.playTap(); showScreen('profile'); });
-            document.getElementById('ev-intro-go').addEventListener('click', () => { audio.playTap(); evEl.intro.classList.add('hidden'); });
+            document.getElementById('ev-intro-go').addEventListener('click', () => { audio.playTap(); evEl.intro.classList.add('hidden'); anTry(anEveIn); });
             evEl.offers.addEventListener('click', (e) => { const b = e.target.closest('[data-do="buy"]'); if (b) evBuy(b.dataset.id); });
             // Collectie: tik op een item = aan/uit (zoals een kaart kiezen voor een ronde); er kan er één aan, een ander kiezen wisselt.
             // Het i-knopje opent de vergroting met de uitleg.
@@ -18708,6 +19029,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const on = evToggle(id);
                 evU.pop = on ? id : '';
                 evRender(false);
+                if (on) anTry(() => anOrbit(evEl.grid.querySelector(`.ev-card[data-id="${id}"] .ev-orb`), '#fde68a'));
                 evU.pop = '';
             });
             evEl.sheet.addEventListener('click', (e) => {
@@ -19442,6 +19764,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
             setTimeout(() => bxArtWarm(0), 3500);
+            // Wat er leeft in de tekening van een grote kaart (v98.1); een kaart die er niet in staat, glinstert
+            const BX_LIVE = {
+                ember: 'hard50 streak100 hard100 hard200 boss hot', fall: 'xp10 xp25 speed400 time300', flash: 'chain speed200',
+                speed: 'speed50 warm5 sprint50 speed100 fasthard', conf: 'mile chest2 team rainbow total12 total40'
+            };
+            const BX_LIVE_POS = { ember: [20, 82, 38, 90, 55, 84, 72, 92, 86, 80, 47, 70], fall: [75, 12, 45, 4, 95, 26, 60, 34, 25, 10, 88, 46], glint: [16, 24, 80, 18, 28, 68, 74, 62, 90, 42, 52, 12], speed: [0, 18, 0, 34, 0, 52, 0, 66, 0, 80, 0, 26], conf: [12, 0, 30, 0, 48, 0, 64, 0, 80, 0, 92, 0], flash: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] };
+            function bxLiveHTML(id) {
+                const k = Object.keys(BX_LIVE).find((x) => BX_LIVE[x].split(' ').includes(id)) || 'glint', p = BX_LIVE_POS[k];
+                let h = '';
+                for (let i = 0; i < 6; i++) h += `<u style="--x:${p[i * 2]}%;--y:${p[i * 2 + 1]}%;--d:${(-(i * 1.13) % 2.8).toFixed(2)}s;--t:${(2.6 + (i % 3) * 0.5).toFixed(1)}s;--c:${['#f472b6', '#fde047', '#34d399', '#38bdf8', '#c084fc', '#fb923c'][i]}"></u>`;
+                return `<i class="bx-live l-${k}">${h}</i>`;
+            }
             const bxCardHTML = (c, o = {}) => {
                 bxArtInit();
                 const tag = o.tag || 'div';
@@ -19455,7 +19789,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (o.cls) cls.push(o.cls);
                 return `<${tag}${tag === 'button' ? ' type="button"' : ''} class="${cls.join(' ')}" data-id="${c.id}">`
                     + `<span class="bx-tick" aria-hidden="true">✓</span>`
-                    + `<span class="bx-art" aria-hidden="true"><i class="bx-bg a-${c.id}"></i><span class="bx-ico${!lock && BX_ART.own[c.id] ? ' own' : ''}">${lock ? '❔' : c.icon}</span></span>`
+                    + `<span class="bx-art" aria-hidden="true"><i class="bx-bg a-${c.id}"></i><span class="bx-ico${!lock && BX_ART.own[c.id] ? ' own' : ''}">${lock ? '❔' : c.icon}</span>${(o.big || o.live) && !lock ? bxLiveHTML(c.id) : ''}</span>`
                     + `<span class="bx-body"><svg class="bx-gem" aria-hidden="true"><use href="#bxg-${c.r}"/></svg>`
                     + `<span class="bx-name">${lock ? '???' : c.name}</span>`
                     + (o.big ? `<span class="bx-type">${lock ? _t('bx.unknown') : (BX_TYPE_LABEL[c.k] || '')}</span>` : '')
@@ -19606,8 +19940,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             });
             document.getElementById('bxp-go').addEventListener('click', () => {
                 const ids = bxPick.sel.slice();
+                const fly = anCardsGrab();
                 bxPickClose();
                 beginRound(bxPick.kind, ids);
+                if (fly.length) requestAnimationFrame(() => anTry(() => anCardsIn(fly)));
             });
             document.getElementById('bxp-cancel').addEventListener('click', () => { audio.playTap(); bxPickClose(); });
             document.getElementById('bxp-packs').addEventListener('click', () => { bxPickClose(); showScreen('boost'); });
@@ -19740,7 +20076,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             function bxoShowBack() {
                 const c = BX_BY_ID[bxo.res.cards[bxo.i]];
-                bxoFront.innerHTML = bxCardHTML(c, { fresh: !!(bxo.res.fresh && bxo.res.fresh[bxo.i]) });
+                bxoFront.innerHTML = bxCardHTML(c, { live: true, fresh: !!(bxo.res.fresh && bxo.res.fresh[bxo.i]) });
                 bxoBig.className = `bxo-big enter r-${c.r}`;
                 bxo.phase = 'back';
                 if (bxo.i === 0) {
@@ -21562,7 +21898,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '98.0';
+            const APP_VERSION = '98.1';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
@@ -21579,7 +21915,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         { if: 'boost',
                           nl: '🎨 Elke boosterkaart heeft nu een eigen tekening!',
                           en: '🎨 Every booster card now has its own picture!',
-                          de: '🎨 Jede Boosterkarte hat jetzt ihr eigenes Bild!' }
+                          de: '🎨 Jede Boosterkarte hat jetzt ihr eigenes Bild!' },
+                        { nl: '🐉 Versla de eindbaas en kijk wat er gebeurt. Ook in de winkel en op je profiel beweegt er meer!',
+                          en: '🐉 Beat the boss and see what happens. There is more movement in the shop and on your profile too!',
+                          de: '🐉 Besiege den Endgegner und schau, was passiert. Auch im Laden und in deinem Profil bewegt sich mehr!' }
                     ] },
                     { v: 96, items: [
                         { if: 'boost',

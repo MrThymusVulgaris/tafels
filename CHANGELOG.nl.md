@@ -10,6 +10,10 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
   - Lege vakjes en kaarten zijn even hoog tijdens het openen van een pakje, zodat niets verspringt.
   - Smalle en lage telefoons: lange kaartnamen, het saldo in de winkel, de kop van het startscherm, de naam van de speler en de labels op het eindscherm worden niet meer afgekapt, en de heatmap in de samenvatting houdt zijn formaat en schuift als dat nodig is.
   - Leesbare tekstkleuren in het lichte thema voor vensters, de samenvatting, de details van de heatmap, de winkel en de kampioenskaart.
+  - Nieuwe animaties tijdens een ronde: een effect als je een eindbaas of pittige som goed hebt, een vonk die naar de cadeauteller reist, een golf als een reeks groeit, en gekozen kaarten die naar de sommenkaart vliegen.
+  - Nieuwe animaties in de puntenwinkel, de avondmarkt en het profiel: een eigen binnenkomst, munten en items die reizen als je iets koopt, en een avatar die meebeweegt tussen schermen.
+  - Grote boosterkaarten hebben bewegende details in hun tekening, en de edelsteen springt open als een kaart wordt omgedraaid.
+  - Alle nieuwe beweging gebruikt transforms en opacity in een aparte laag, ruimt zichzelf op en blijft uit in de rustige modus.
 
 ## 2026-12-21
 

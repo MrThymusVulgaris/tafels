@@ -10,6 +10,10 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
   - Empty slots and cards have the same height while opening a pack, so nothing jumps.
   - Narrow and low phones: long card names, the shop balance, the start screen header, the player name and the labels on the end screen are no longer cut off, and the heatmap in the round summary keeps its size and scrolls when needed.
   - Readable text colours in the light theme for dialogs, the round summary, the heatmap details, the shop and the champion card.
+  - New animations during a round: an effect for beating a boss or a spicy sum, a spark that travels to the gift counter, a wave when a streak grows, and selected cards that fly to the question card.
+  - New animations in the points shop, the night market and the profile: entrances, coins and items that travel when you buy something, and an avatar that moves along between screens.
+  - Large booster cards have moving details in their scene, and the gem opens when a card is turned over.
+  - All new movement uses transforms and opacity in a separate layer, cleans up after itself and stays off in calm mode.
 
 ## 2026-12-21
 

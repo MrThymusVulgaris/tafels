@@ -10,6 +10,10 @@
   - Leere Plätze und Karten sind beim Öffnen eines Päckchens gleich hoch, sodass nichts springt.
   - Schmale und niedrige Handys: Lange Kartennamen, das Guthaben im Laden, die Kopfzeile des Startbildschirms, der Spielername und die Beschriftungen auf dem Endbildschirm werden nicht mehr abgeschnitten, und die Heatmap in der Zusammenfassung behält ihre Größe und lässt sich bei Bedarf scrollen.
   - Lesbare Textfarben im hellen Design für Fenster, die Zusammenfassung, die Details der Heatmap, den Laden und die Meisterkarte.
+  - Neue Animationen während einer Runde: ein Effekt, wenn du einen Endgegner oder eine scharfe Aufgabe löst, ein Funke, der zum Geschenkzähler reist, eine Welle, wenn eine Serie wächst, und gewählte Karten, die zur Aufgabenkarte fliegen.
+  - Neue Animationen im Punkteladen, auf dem Nachtmarkt und im Profil: eigene Auftritte, Münzen und Gegenstände, die beim Kauf reisen, und ein Avatar, der sich zwischen den Bildschirmen mitbewegt.
+  - Große Boosterkarten haben bewegte Details in ihrer Szene, und der Edelstein springt auf, wenn eine Karte umgedreht wird.
+  - Alle neuen Bewegungen nutzen Transforms und Opacity in einer eigenen Ebene, räumen sich selbst auf und bleiben im Ruhigen Modus aus.
 
 ## 2026-12-21
 
