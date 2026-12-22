@@ -14,7 +14,8 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
   - Nieuwe animaties in de puntenwinkel, de avondmarkt en het profiel: een eigen binnenkomst, munten en items die reizen als je iets koopt, en een avatar die meebeweegt tussen schermen.
   - Grote boosterkaarten hebben bewegende details in hun tekening, en de edelsteen springt open als een kaart wordt omgedraaid.
   - Alle nieuwe beweging gebruikt transforms en opacity in een aparte laag, ruimt zichzelf op en blijft uit in de rustige modus.
-  - Nieuw trommelgeluid als er een eindbaas verschijnt. Elke slag wordt één keer als audiobuffer berekend uit de trillingen van een rond trommelvel, met een eigen uitklinktijd per boventoon, een korte daling in toonhoogte en een aparte stokslag. Dit vervangt de gestapelde oscillators en de lange ruislaag die de slagen in elkaar lieten overlopen.
+  - Nieuw trommelgeluid als er een eindbaas verschijnt. Elke slag wordt één keer als audiobuffer berekend uit de trillingen van een rond trommelvel, met een eigen uitklinktijd per boventoon, een korte daling in toonhoogte en een aparte stokslag. Vier korte ritmes wisselen elkaar af. Dit vervangt de gestapelde oscillators en de lange ruislaag die de slagen in elkaar lieten overlopen.
+  - Puntenwinkel: nieuwe helden, randen, aura's, accessoires, naamstijlen en knopthema's. Eén held is getekend als SVG in plaats van een emoji. Nieuwe profielen beginnen met een kleinere keuze aan helden; de andere zijn naar de winkel verhuisd en bestaande profielen houden de held die ze kozen.
 
 ## 2026-12-21
 

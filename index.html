@@ -2024,7 +2024,7 @@
         @keyframes frSpin { to { transform: rotate(360deg); } }
         /* gloed: een vast getekende schaduw op een los laagje; alleen de opacity ademt (geen box-shadow in de animatie) */
         .av-gl { display: none; position: absolute; inset: var(--ring-in); border-radius: 50%; pointer-events: none; z-index: 0; }
-        .av[data-frame="fr_glow"] .av-gl, .av[data-frame="fr_aurora"] .av-gl, .av[data-frame="fr_sun"] .av-gl, .av[data-frame="fr_ember"] .av-gl, .av[data-frame="fr_crystal"] .av-gl, .av[data-frame="fr_royal"] .av-gl, .av[data-frame="fr_rainbow"] .av-gl {
+        .av[data-frame="fr_glow"] .av-gl, .av[data-frame="fr_aurora"] .av-gl, .av[data-frame="fr_sun"] .av-gl, .av[data-frame="fr_ember"] .av-gl, .av[data-frame="fr_crystal"] .av-gl, .av[data-frame="fr_royal"] .av-gl, .av[data-frame="fr_moon"] .av-gl, .av[data-frame="fr_rainbow"] .av-gl {
             display: block; will-change: opacity;
             box-shadow: 0 0 clamp(4px, 0.16em, 8px) clamp(1px, 0.04em, 3px) rgba(var(--glow), 0.95), 0 0 clamp(10px, 0.46em, 24px) clamp(2px, 0.1em, 6px) rgba(var(--glow), 0.75);
             animation: frGlow var(--gl-t, 2.6s) ease-in-out infinite;
@@ -2109,6 +2109,35 @@
         @keyframes accGem { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0.08em rgba(125, 211, 252, 0.6)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45)); } 50% { transform: scale(1.14) rotate(6deg); filter: drop-shadow(0 0 0.2em rgba(186, 230, 253, 1)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45)); } }
         .av.still .av-acc { animation: none; }
 
+        /* --- nieuw in de puntenwinkel (v98.3) --- */
+        .uni-av { display: block; width: 1.16em; height: 1.16em; margin: -0.08em; overflow: visible; }
+        .ua-mane { transform-origin: 66% 60%; animation: uaMane 3.2s ease-in-out infinite alternate; }
+        .ua-tw { transform-box: fill-box; transform-origin: center; animation: uaTw 2.6s ease-in-out infinite; }
+        @keyframes uaMane { from { transform: rotate(-2deg); } to { transform: rotate(3deg) scale(1.03); } }
+        @keyframes uaTw { 0%, 100% { transform: scale(0.35) rotate(0deg); opacity: 0.2; } 50% { transform: scale(1.25) rotate(45deg); opacity: 1; } }
+        .av.still .ua-mane, .av.still .ua-tw { animation: none; }
+        .av[data-frame="fr_candy"]::before { background: repeating-conic-gradient(#ef4444 0 20deg, #fff5f5 20deg 40deg); animation: frSpin 14s linear infinite; }
+        .av[data-frame="fr_moon"]::before { background: conic-gradient(#f1f5f9, #94a3b8, #312e81, #6366f1, #f1f5f9); animation: frSpin 8s linear infinite; }
+        .av[data-frame="fr_moon"]::after { background: radial-gradient(circle at 50% 3px, #fffbeb 0 2.6px, rgba(254, 249, 195, 0.6) 3.6px, rgba(254, 249, 195, 0) 6px); animation: frSpin 6s linear infinite reverse; }
+        .av[data-frame="fr_moon"] { --glow: 165, 180, 252; --gl-t: 3.4s; }
+        .av[data-frame="fr_candy"], .av[data-frame="fr_moon"] { --ring: 4px; }
+        .av[data-aura="au_snow"] .av-bg { background: linear-gradient(180deg, #60a5fa, #bae6fd 70%, #f0f9ff); }
+        .av[data-aura="au_snow"] .av-bg::before { inset: -12%; background-image: radial-gradient(circle at 24% 22%, #fff 0 0.05em, rgba(255, 255, 255, 0) 0.08em), radial-gradient(circle at 74% 30%, #fff 0 0.06em, rgba(255, 255, 255, 0) 0.09em), radial-gradient(circle at 18% 66%, #fff 0 0.05em, rgba(255, 255, 255, 0) 0.08em), radial-gradient(circle at 84% 70%, #fff 0 0.05em, rgba(255, 255, 255, 0) 0.08em); animation: auDrift 5s ease-in-out infinite alternate; }
+        .av[data-aura="au_snow"] .av-bg::after { inset: -12%; background-image: radial-gradient(circle at 48% 14%, #fff 0 0.035em, rgba(255, 255, 255, 0) 0.06em), radial-gradient(circle at 14% 44%, #fff 0 0.035em, rgba(255, 255, 255, 0) 0.06em), radial-gradient(circle at 88% 50%, #fff 0 0.035em, rgba(255, 255, 255, 0) 0.06em), radial-gradient(circle at 60% 88%, #fff 0 0.04em, rgba(255, 255, 255, 0) 0.07em); animation: auDrift 7s ease-in-out -2s infinite alternate-reverse; }
+        .av[data-aura="au_rainbow"] .av-bg { background: radial-gradient(circle at 50% 92%, #e0f2fe 0 44%, #a78bfa 45% 50%, #60a5fa 51% 56%, #4ade80 57% 62%, #fde047 63% 68%, #fb923c 69% 74%, #f87171 75% 80%, #bae6fd 82%); }
+        .av[data-aura="au_rainbow"] .av-bg::before { inset: -6%; background: radial-gradient(circle at 16% 86%, #fff 0 15%, rgba(255, 255, 255, 0) 17%), radial-gradient(circle at 32% 94%, #fff 0 15%, rgba(255, 255, 255, 0) 17%), radial-gradient(circle at 70% 94%, #fff 0 14%, rgba(255, 255, 255, 0) 16%), radial-gradient(circle at 86% 86%, #fff 0 15%, rgba(255, 255, 255, 0) 17%); animation: auCloud 5s ease-in-out infinite alternate; }
+        .av[data-aura="au_rainbow"] .av-bg::after { background-image: radial-gradient(circle at 14% 30%, #fff 0 0.035em, rgba(255, 255, 255, 0) 0.08em), radial-gradient(circle at 84% 26%, #fff 0 0.04em, rgba(255, 255, 255, 0) 0.09em), radial-gradient(circle at 50% 9%, #fff 0 0.03em, rgba(255, 255, 255, 0) 0.07em); animation: auTwinkle 2.2s ease-in-out infinite alternate; }
+        @keyframes auCloud { from { transform: translateX(-5%); } to { transform: translateX(5%); } }
+        .av-acc.flap { animation: accFlap 2.8s ease-in-out infinite; }
+        @keyframes accFlap { 0%, 50%, 100% { transform: rotate(16deg) scaleX(1); } 12%, 36% { transform: rotate(12deg) translateY(-0.08em) scaleX(0.5); } 24% { transform: rotate(18deg) translateY(-0.05em) scaleX(1); } }
+        .nm_cane { background-image: repeating-linear-gradient(110deg, #fb7185 0 0.62em, #fff1f2 0.72em 1em, #fb7185 1.1em); background-size: 100% 100%; filter: drop-shadow(0 0 3px rgba(251, 113, 133, 0.6)); }
+        .nm_aurora { background-image: linear-gradient(90deg, #4ade80, #2dd4bf, #a78bfa, #f0abfc, #4ade80); animation: nmFlow 5.5s linear infinite; filter: drop-shadow(0 0 5px rgba(45, 212, 191, 0.6)); }
+        [data-btn="bt_night"] { --th: 228; --sb-h: 228; }
+        [data-btn="bt_cotton"] { --th: 328; --sb-h: 328; }
+        [data-btn="bt_cotton"] .btn-start { animation: btCotton 6s ease-in-out infinite alternate; }
+        [data-btn="bt_cotton"] .table-btn.selected { animation: btCotton 6s ease-in-out infinite alternate; }
+        @keyframes btCotton { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(-125deg); } }
+
         /* --- knopthema's (tegels + startknop) --- */
         [data-btn^="bt_"] .table-btn { --h: var(--th); }
         [data-btn="bt_peach"] { --th: 22; --sb-h: 22; }
@@ -2169,7 +2198,7 @@
         body.no-motion [data-btn="bt_neon"] .btn-start, body.no-motion[data-btn="bt_neon"] .btn-start, body.no-motion [data-btn="bt_neon"] .table-btn.selected, body.no-motion[data-btn="bt_neon"] .table-btn.selected { filter: brightness(1.1) saturate(1.3) drop-shadow(0 0 5px hsl(295 90% 62% / 0.7)); animation: none; }
         body.no-motion [data-btn="bt_rainbow"] .table-btn.selected, body.no-motion[data-btn="bt_rainbow"] .table-btn.selected, body.no-motion [data-btn="bt_aurora"] .table-btn.selected, body.no-motion[data-btn="bt_aurora"] .table-btn.selected { animation: none; }
         body.no-motion .av-gl { animation: none !important; opacity: 1; }
-        body.no-motion .nm_sunset, body.no-motion .nm_ocean, body.no-motion .nm_rainbow, body.no-motion .nm_galaxy, body.no-motion .nm_fire { background-size: 100% 100%; }
+        body.no-motion .nm_sunset, body.no-motion .nm_ocean, body.no-motion .nm_rainbow, body.no-motion .nm_galaxy, body.no-motion .nm_aurora, body.no-motion .nm_fire { background-size: 100% 100%; }
         body.no-motion .nm_neon { text-shadow: 0 0 6px #67e8f9, 0 0 14px #22d3ee, 0 0 22px #0ea5e9; }
         body.no-motion .nm_galaxy { filter: drop-shadow(0 0 5px rgba(240, 171, 252, 0.8)); }
         @media (prefers-reduced-motion: reduce) {
@@ -2202,7 +2231,7 @@
             [data-btn="bt_neon"] .btn-start, [data-btn="bt_neon"] .table-btn.selected { filter: brightness(1.1) saturate(1.3) drop-shadow(0 0 5px hsl(295 90% 62% / 0.7)); animation: none; }
             [data-btn="bt_rainbow"] .table-btn.selected, [data-btn="bt_aurora"] .table-btn.selected { animation: none; }
             .av-gl { animation: none !important; opacity: 1; }
-            .nm_sunset, .nm_ocean, .nm_rainbow, .nm_galaxy, .nm_fire { background-size: 100% 100%; }
+            .nm_sunset, .nm_ocean, .nm_rainbow, .nm_galaxy, .nm_aurora, .nm_fire { background-size: 100% 100%; }
             .nm_neon { text-shadow: 0 0 6px #67e8f9, 0 0 14px #22d3ee, 0 0 22px #0ea5e9; }
             .nm_galaxy { filter: drop-shadow(0 0 5px rgba(240, 171, 252, 0.8)); }
         }
@@ -6127,6 +6156,36 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "shop.btn": "Buttons",
         "item.av_frog.name": "Frog",
         "item.av_frog.desc": "Croaks along happily at every correct answer.",
+        "item.av_turtle.name": "Turtle",
+        "item.av_turtle.desc": "Take it easy and every answer is right.",
+        "item.av_rocket.name": "Star rocket",
+        "item.av_rocket.desc": "Ready for lift-off: three, two, one, solve!",
+        "item.av_dragonet.name": "Dragon friend",
+        "item.av_dragonet.desc": "Green, cheerful and mad about tricky tables.",
+        "item.av_wizard.name": "Table wizard",
+        "item.av_wizard.desc": "Conjures up the right answer just like that.",
+        "item.av_unicorn.name": "Magic unicorn",
+        "item.av_unicorn.desc": "With a golden horn and a mane in every colour.",
+        "item.fr_candy.name": "Candy cane",
+        "item.fr_candy.desc": "Red with white stripes, slowly turning round.",
+        "item.fr_moon.name": "Moonlight",
+        "item.fr_moon.desc": "Silver and night blue, with a moon circling your hero.",
+        "item.au_snow.name": "Snowy sky",
+        "item.au_snow.desc": "Soft flakes in a light blue winter sky.",
+        "item.au_rainbow.name": "Rainbow land",
+        "item.au_rainbow.desc": "A big rainbow above drifting clouds.",
+        "item.ac_guitar.name": "Guitar",
+        "item.ac_guitar.desc": "Plays a happy tune with every sum.",
+        "item.ac_butterfly.name": "Butterfly",
+        "item.ac_butterfly.desc": "Flutters along with you, gently flapping its wings.",
+        "item.nm_cane.name": "Candy cane",
+        "item.nm_cane.desc": "Pink and white stripes, good enough to eat.",
+        "item.nm_aurora.name": "Northern lights",
+        "item.nm_aurora.desc": "Green and purple light rippling through your name.",
+        "item.bt_night.name": "Night blue",
+        "item.bt_night.desc": "Deep blue, like the sky just before bedtime.",
+        "item.bt_cotton.name": "Candyfloss",
+        "item.bt_cotton.desc": "From pink to light blue and back again.",
         "item.av_bee.name": "Little bee",
         "item.av_bee.desc": "Buzzes from table to table.",
         "item.av_penguin.name": "Penguin",
@@ -6930,6 +6989,36 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "shop.btn": "Knöpfe",
         "item.av_frog.name": "Frosch",
         "item.av_frog.desc": "Quakt fröhlich mit bei jeder richtigen Antwort.",
+        "item.av_turtle.name": "Schildkröte",
+        "item.av_turtle.desc": "Immer mit der Ruhe, dann stimmt jede Antwort.",
+        "item.av_rocket.name": "Sternenrakete",
+        "item.av_rocket.desc": "Bereit zum Start: drei, zwei, eins, rechnen!",
+        "item.av_dragonet.name": "Drachenfreund",
+        "item.av_dragonet.desc": "Grün, fröhlich und verrückt nach schweren Reihen.",
+        "item.av_wizard.name": "Einmaleinszauberer",
+        "item.av_wizard.desc": "Zaubert die richtige Antwort einfach herbei.",
+        "item.av_unicorn.name": "Magisches Einhorn",
+        "item.av_unicorn.desc": "Mit goldenem Horn und einer Mähne in allen Farben.",
+        "item.fr_candy.name": "Zuckerstange",
+        "item.fr_candy.desc": "Rot mit weißen Streifen, die sich ruhig drehen.",
+        "item.fr_moon.name": "Mondlicht",
+        "item.fr_moon.desc": "Silber und Nachtblau, mit einem Mond, der um deinen Helden kreist.",
+        "item.au_snow.name": "Schneehimmel",
+        "item.au_snow.desc": "Sanfte Flocken an einem hellblauen Winterhimmel.",
+        "item.au_rainbow.name": "Regenbogenland",
+        "item.au_rainbow.desc": "Ein großer Regenbogen über ziehenden Wolken.",
+        "item.ac_guitar.name": "Gitarre",
+        "item.ac_guitar.desc": "Spielt bei jeder Aufgabe eine fröhliche Melodie.",
+        "item.ac_butterfly.name": "Schmetterling",
+        "item.ac_butterfly.desc": "Flattert mit dir mit und schlägt sanft mit den Flügeln.",
+        "item.nm_cane.name": "Zuckerstange",
+        "item.nm_cane.desc": "Rosa und weiße Streifen, zum Anbeißen.",
+        "item.nm_aurora.name": "Nordlicht",
+        "item.nm_aurora.desc": "Grünes und lila Licht, das durch deinen Namen wogt.",
+        "item.bt_night.name": "Nachtblau",
+        "item.bt_night.desc": "Tiefes Blau, wie der Himmel kurz vor dem Schlafengehen.",
+        "item.bt_cotton.name": "Zuckerwatte",
+        "item.bt_cotton.desc": "Von Rosa zu Hellblau und wieder zurück.",
         "item.av_bee.name": "Bienchen",
         "item.av_bee.desc": "Summt von Reihe zu Reihe.",
         "item.av_penguin.name": "Pinguin",
@@ -8424,7 +8513,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             playBonusChest: 0.593, playStar: 0.969, playRecord: 0.523, playCountRoll: 0.418,
             playLevelUp: 0.467, playFireIgnite: 0.715, playFirework: 0.419, playWrong: 0.747,
             playChestAnticipation: 0.49, playBeamEscalate: 0.688, playVictoryScore: 0.272, playVictoryX: 0.62, playBonusWin: 0.62,
-            playEveEnter: 0.33, playEveBuy: 0.47, playEveGain: 1.0, playEveLoss: 1.0, playEveCrack: 0.55, playEveToggle: 0.7, playEveFresh: 0.6, playEveDeny: 1.75, playEveLook: 1.0, playBossAppear: 0.316, playSpicyAppear: 0.49,
+            playEveEnter: 0.33, playEveBuy: 0.47, playEveGain: 1.0, playEveLoss: 1.0, playEveCrack: 0.55, playEveToggle: 0.7, playEveFresh: 0.6, playEveDeny: 1.75, playEveLook: 1.0, playBossAppear: 1.0, playSpicyAppear: 0.49,
             playGag: 1.0, playTitleGag: 1.0
         };
         // Pittige som (v92): akkoorden en loopjes van de gitaar als MIDI-nummers (40 = lage E-snaar), vihuela = Mexicaanse kleine gitaar
@@ -8443,10 +8532,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             shime: { f: 345, glide: 0.08, len: 0.35, drive: 1.1, lv: 0.36, modes: [[1, 0.8, 0.16], [1.59, 0.7, 0.13], [2.14, 0.5, 0.1], [2.65, 0.35, 0.08], [3.5, 0.2, 0.06]], noise: [[1100, 0.8, 1.6, 0.014], [3800, 0.7, 1.4, 0.005]] },
             ka: { f: 610, glide: 0, len: 0.2, drive: 1, lv: 0.42, modes: [[1, 0.6, 0.07], [1.83, 0.7, 0.05], [2.9, 0.5, 0.035], [4.4, 0.3, 0.02]], noise: [[1900, 1, 0.9, 0.006], [4800, 0.8, 0.4, 0.003]] }
         };
+        // Taiko-inzetten van de eindbaas met hun eigen niveau (gemeten op gelijke luidheid)
+        const TAIKO_BOSS_LV = { groep: 0.316, slagen: 0.281, gong: 0.261, kort: 0.301 };
         // Hoe de muziek wegzakt tijdens een geluid: [seconden, diepte]
         const SFX_DUCK = {
             playPackTear: [1.2, 0.5], playChampFanfare: [2.4, 0.35], playRecord: [1.5, 0.45], playStar: [0.9, 0.55],
-            playCardReveal: (a) => ((a[0] || 0) >= 2 ? [1.5, 0.45] : null), playFirework: [0.6, 0.65], playBossAppear: [3.0, 0.45], playSpicyAppear: [1.0, 0.7],
+            playCardReveal: (a) => ((a[0] || 0) >= 2 ? [1.5, 0.45] : null), playFirework: [0.6, 0.65], playBossAppear: [2.2, 0.45], playSpicyAppear: [1.0, 0.7],
             playJingle: [1.6, 0.6]
         };
 
@@ -9463,21 +9554,56 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 };
                 idle(step);
             }
-            // Er verschijnt een eindbaas (v82.2, trommen vernieuwd in v98.2): een taikogroep, opgebouwd zoals taikoritmes worden
-            // uitgesproken (kuchi shoga): DON = volle slag, do-ko = twee snelle slagen, ka = rand. Eronder houdt een shime-daiko de
-            // zestienden bij (ji-uchi) die aanzwellen naar de slotslag: DON . do-ko DON . do-ko DON-DON ka-ka DOOON
-            playBossAppear() {
+            // Volgende uit een geschudde stapel: alles komt aan de beurt en nooit twee keer dezelfde na elkaar
+            nextOf(key, list) {
+                const b = this._bags || (this._bags = {});
+                const st = b[key] || (b[key] = { bag: [], last: null });
+                if (!st.bag.length) {
+                    const bag = list.slice();
+                    for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
+                    if (bag[0] === st.last) bag.push(bag.shift());
+                    st.bag = bag;
+                }
+                return (st.last = st.bag.shift());
+            }
+            // Er verschijnt een eindbaas (v82.2, trommen vernieuwd in v98.2): vier taiko-inzetten wisselen elkaar af (v98.3).
+            // kind = vaste inzet (meten)
+            playBossAppear(kind) {
                 if (!this.ready()) return;
+                kind = kind || this.nextOf('boss', Object.keys(TAIKO_BOSS_LV));
+                this._lv *= TAIKO_BOSS_LV[kind] || 1;
                 const now = this.ctx.currentTime;
-                const S = 0.13;  // een zestiende (ca. 115 bpm)
-                for (let i = 0; i < 13; i++) this.taiko('shime', now + i * S, (0.45 + 0.45 * i / 12) * (i % 2 ? 0.72 : 1), i % 2 ? 0.35 : -0.35);
-                [[0, 1, 'odaiko'], [3, 0.6, 'nagado'], [4, 0.7, 'nagado'], [5, 0.95, 'odaiko'], [7, 0.6, 'nagado'], [8, 0.7, 'nagado'], [9, 0.9, 'nagado'], [10, 1, 'odaiko']]
-                    .forEach(([n, k, d], i) => this.taiko(d, now + n * S, k, i % 2 ? 0.12 : -0.12));
-                this.taiko('ka', now + 11 * S, 0.8, -0.25);
-                this.taiko('ka', now + 11.5 * S, 0.9, 0.25);
                 // slotslag: de heel grote en de middelste trom samen
-                this.taiko('odaiko', now + 13 * S, 1, -0.1);
-                this.taiko('nagado', now + 13 * S + 0.009, 1, 0.25);
+                const slot = (t) => { this.taiko('odaiko', t, 1, -0.1); this.taiko('nagado', t + 0.009, 1, 0.25); };
+                if (kind === 'slagen') {
+                    // drie grote slagen, met een korte roffel op de shime-daiko naar de laatste toe
+                    [[0, 0.85], [0.42, 0.92], [0.84, 1]].forEach(([d, k], i) => { this.taiko('odaiko', now + d, k, 0); this.taiko('nagado', now + d + 0.011, k * 0.9, i % 2 ? 0.3 : -0.3); });
+                    [0.56, 0.63, 0.7, 0.77].forEach((d, i) => this.taiko('shime', now + d, 0.55 + i * 0.1, i % 2 ? 0.35 : -0.35));
+                } else if (kind === 'gong') {
+                    // kort ritme, dan een slag met een lage gong waarvan de boventonen pas na de klap opbloeien
+                    const S = 0.15, e = now + 6 * S;
+                    [[0, 1], [2, 0.65], [3, 0.75], [4, 1]].forEach(([n, k], i) => this.taiko(i % 3 ? 'nagado' : 'odaiko', now + n * S, k, i % 2 ? 0.15 : -0.15));
+                    this.taiko('odaiko', e, 1, 0);
+                    this.taiko('nagado', e + 0.01, 1, 0.2);
+                    [[98, 1.9, 0.055, 0.004], [147.5, 1.7, 0.04, 0.03], [211, 1.6, 0.034, 0.09], [263, 1.5, 0.03, 0.14], [342, 1.4, 0.026, 0.2], [431, 1.2, 0.02, 0.26], [587, 1, 0.013, 0.3], [742, 0.8, 0.009, 0.32]]
+                        .forEach(([f, d, a, at], i) => this.tone(f, e, d, 'sine', a, f * 0.985, { attack: at, pan: i % 2 ? 0.25 : -0.25 }));
+                } else if (kind === 'kort') {
+                    // ka-do-ko-DON
+                    this.taiko('ka', now, 0.7, 0.3);
+                    this.taiko('nagado', now + 0.1, 0.75, 0.15);
+                    this.taiko('nagado', now + 0.2, 0.85, -0.15);
+                    slot(now + 0.36);
+                } else {
+                    // taikogroep, zoals taikoritmes worden uitgesproken (kuchi shoga): DON = volle slag, do-ko = twee snelle slagen,
+                    // ka = rand. De shime-daiko houdt de zestienden bij (ji-uchi) en zwelt aan: DON . do-ko DON . do-ko DON-DON ka-ka DOOON
+                    const S = 0.13;  // een zestiende (ca. 115 bpm)
+                    for (let i = 0; i < 13; i++) this.taiko('shime', now + i * S, (0.45 + 0.45 * i / 12) * (i % 2 ? 0.72 : 1), i % 2 ? 0.35 : -0.35);
+                    [[0, 1, 'odaiko'], [3, 0.6, 'nagado'], [4, 0.7, 'nagado'], [5, 0.95, 'odaiko'], [7, 0.6, 'nagado'], [8, 0.7, 'nagado'], [9, 0.9, 'nagado'], [10, 1, 'odaiko']]
+                        .forEach(([n, k, d], i) => this.taiko(d, now + n * S, k, i % 2 ? 0.12 : -0.12));
+                    this.taiko('ka', now + 11 * S, 0.8, -0.25);
+                    this.taiko('ka', now + 11.5 * S, 0.9, 0.25);
+                    slot(now + 13 * S);
+                }
             }
             // Bouwsteen (v92): één gitaarsnaar als AudioBuffer (Karplus-Strong). Een korte ruisstoot loopt rond in een vertraging
             // van één trillingsperiode en wordt elke ronde iets zachter en doffer, zoals een getokkelde snaar. Geen bestanden nodig.
@@ -9592,16 +9718,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // herkende die). Vier frasen wisselen af in een geschudde volgorde, nooit twee keer dezelfde na elkaar. kind = vaste frase (meten)
             playSpicyAppear(kind) {
                 if (!this.ready()) return;
-                if (!kind) {
-                    if (!this._spicyBag || !this._spicyBag.length) {
-                        const bag = GTR_SPICY.slice();
-                        for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
-                        if (bag[0] === this._spicyLast) bag.push(bag.shift());
-                        this._spicyBag = bag;
-                    }
-                    kind = this._spicyBag.shift();
-                }
-                this._spicyLast = kind;
+                kind = kind || this.nextOf('spicy', GTR_SPICY);
                 this._lv *= GTR_SPICY_LV[kind] || 1;
                 const now = this.ctx.currentTime;
                 if (kind === 'rasgueado') {
@@ -17933,7 +18050,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // PROFIELEN (max. 3) met eigen statistieken, XP en voorkeuren
             // ================================================================
             const MAX_PROFILES = 3;
-            const AVATARS = ['🦊', '🐼', '🦄', '🐲', '🐙', '🦖', '🚀', '🧙'];
+            // Startkeuze voor een nieuw profiel. De eenhoorn, draak, raket en tovenaar liggen sinds v98.3 in de puntenwinkel; wie ze al had, houdt ze (loadCos)
+            const AVATARS = ['🦊', '🐼', '🐙', '🦖'];
+            const AVATAR_MOVED = { '🐲': 'av_dragonet', '🚀': 'av_rocket', '🧙': 'av_wizard' };
             const profilesData = (() => {
                 const d = store.loadJSON('tafels_profiles_v1', null);
                 return (d && Array.isArray(d.list)) ? d : { list: [], last: null, legacyDone: false };
@@ -18161,23 +18280,30 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ================================================================
             const RARITIES = { common: _t('rar.common'), rare: _t('rar.rare'), epic: _t('rar.epic'), legendary: _t('rar.legend') };
             const TIER = { common: 0, rare: 1, epic: 2, legendary: 3 };
+            // De magische eenhoorn is zelf getekend (geen emoji), zodat hij op elke telefoon hetzelfde is. Effen vlakken: geen verloop-id's die dubbel in de pagina komen
+            const UNI_ART = '<svg class="uni-av" viewBox="0 0 100 100" aria-hidden="true"><g class="ua-mane"><path fill="#a855f7" d="M66 88C80 97 98 94 99 80 92 85 86 82 83 74Z"/><path fill="#3b82f6" d="M70 76C82 86 99 80 98 65 91 70 85 67 81 59Z"/><path fill="#22c55e" d="M72 62C84 71 99 63 96 49 90 54 83 51 79 44Z"/><path fill="#facc15" d="M70 49C82 56 95 47 90 34 85 39 78 37 73 31Z"/><path fill="#fb923c" d="M64 37C75 43 88 32 81 20 77 26 70 25 65 21Z"/></g><path fill="#d9cdf5" d="M42 92C44 86 44 80 41 74L62 56 82 60C78 72 80 82 84 90 72 101 54 101 42 92Z"/><path fill="#fff" d="M42 27C52 19 68 21 76 34 84 48 78 62 80 76 81 82 82 86 84 90 75 98 62 100 50 96 53 87 52 80 47 75 40 77 33 80 27 82 17 85 8 78 9 69 10 61 19 58 25 50 30 42 33 33 42 27Z"/><path fill="#fbcfe8" d="M9 69C10 63 15 60 20 56 25 61 26 71 20 83 12 81 8 75 9 69Z"/><path fill="#fff" d="M56 25C55 15 60 9 67 6 70 14 69 22 64 28Z"/><path fill="#f9a8d4" d="M59 23C59 17 62 13 65 11 67 16 66 20 63 24Z"/><g class="ua-horn"><path fill="#fbbf24" d="M36 32 23 1 49 24Z"/><path fill="#fef3c7" d="M36 32 23 1 40 26Z"/><path fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" d="M28 12.5 33 10M31 20 40 16M34 27 45 21"/></g><path fill="#ec4899" d="M41 30C44 17 58 14 68 24 60 25 58 32 60 40 52 40 48 35 47 30 45 32 43 32 41 30Z"/><path fill="#f472b6" d="M49 27C53 20 61 19 68 24 60 25 58 32 60 40 54 38 51 33 49 27Z"/><ellipse cx="42" cy="50" rx="5" ry="6.5" fill="#4c1d95"/><circle cx="40.5" cy="47.5" r="2" fill="#fff"/><path fill="none" stroke="#4c1d95" stroke-width="2.2" stroke-linecap="round" d="M46 45 50 42M47 48.5 51.5 47"/><circle cx="45" cy="62" r="5" fill="#fda4d4" opacity=".75"/><ellipse cx="15.5" cy="68" rx="1.8" ry="2.4" fill="#be185d"/><path fill="none" stroke="#be185d" stroke-width="2" stroke-linecap="round" d="M17 77C21 78 25 76 28 73"/><path class="ua-tw" fill="#fff7c2" d="M23-3 25 3 31 5 25 7 23 13 21 7 15 5 21 3Z"/></svg>';
             const SHOP = {
                 avatar: { label: 'Helden', icon: '🦊', items: [
                     { id: 'av_frog', name: 'Kikker', r: 'common', price: 2000, emoji: '🐸', desc: 'Kwaakt vrolijk mee bij elk goed antwoord.' },
                     { id: 'av_bee', name: 'Bijtje', r: 'common', price: 2200, emoji: '🐝', desc: 'Zoemt van tafel naar tafel.' },
                     { id: 'av_penguin', name: 'Pinguïn', r: 'common', price: 2400, emoji: '🐧', desc: 'Houdt het hoofd koel, ook bij de 12-tafel.' },
+                    { id: 'av_turtle', name: 'Schildpad', r: 'common', price: 2600, emoji: '🐢', desc: 'Rustig aan, dan klopt elk antwoord.' },
                     { id: 'av_tiger', name: 'Tijger', r: 'common', price: 2800, emoji: '🐯', desc: 'Snel en scherp, zonder haast.' },
                     { id: 'av_lion', name: 'Leeuw', r: 'common', price: 3000, emoji: '🦁', desc: 'Koning van de tafels.' },
                     { id: 'av_owl', name: 'Wijze uil', r: 'rare', price: 7000, emoji: '🦉', desc: 'Ziet elk antwoord al van verre.' },
                     { id: 'av_eagle', name: 'Adelaar', r: 'rare', price: 7500, emoji: '🦅', desc: 'Scherpe ogen en razendsnelle antwoorden.' },
                     { id: 'av_wolf', name: 'Maanwolf', r: 'rare', price: 8000, emoji: '🐺', desc: 'Huilt naar de maan en rekent in het donker.' },
+                    { id: 'av_rocket', name: 'Sterrenraket', r: 'rare', price: 8500, emoji: '🚀', desc: 'Klaar voor de start: drie, twee, een, reken!' },
                     { id: 'av_shark', name: 'Rekenhaai', r: 'rare', price: 9000, emoji: '🦈', desc: 'Ruikt een pittige som op kilometers afstand.' },
+                    { id: 'av_dragonet', name: 'Drakenvriend', r: 'rare', price: 9500, emoji: '🐲', desc: 'Groen, vrolijk en dol op moeilijke tafels.' },
                     { id: 'av_vampire', name: 'Graaf Tafel', r: 'epic', price: 15000, emoji: '🧛', desc: 'Overleeft elke ronde, ook de lange.' },
                     { id: 'av_robot', name: 'Rekenrobot', r: 'epic', price: 16000, emoji: '🤖', desc: 'Piept blij bij elk goed antwoord.' },
                     { id: 'av_ninja', name: 'Schaduwninja', r: 'epic', price: 17500, emoji: '🥷', desc: 'Antwoordt voordat je hem ziet bewegen.' },
+                    { id: 'av_wizard', name: 'Tafeltovenaar', r: 'epic', price: 18500, emoji: '🧙', desc: 'Tovert het juiste antwoord zo tevoorschijn.' },
                     { id: 'av_genie', name: 'Lampgeest', r: 'epic', price: 19500, emoji: '🧞', desc: 'Je eerste wens: een perfecte ronde.' },
                     { id: 'av_peacock', name: 'Gouden pauw', r: 'legendary', price: 36000, emoji: '🦚', desc: 'Een verzamelaarsstuk met een prachtige staart.' },
                     { id: 'av_hero', name: 'Rekenheld', r: 'legendary', price: 42000, emoji: '🦸', desc: 'Vliegt met een supersnel antwoord door elke ronde.' },
+                    { id: 'av_unicorn', name: 'Magische eenhoorn', r: 'legendary', price: 48000, emoji: UNI_ART, desc: 'Met een gouden hoorn en manen in alle kleuren.' },
                     { id: 'av_dragon', name: 'Tafeldraak', r: 'legendary', price: 52000, emoji: '🐉', desc: 'De zeldzaamste held van de hele puntenwinkel.' }
                 ] },
                 frame: { label: 'Randen', icon: '💫', items: [
@@ -18186,9 +18312,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     { id: 'fr_peach', name: 'Perzikrand', r: 'common', price: 2600, desc: 'Zacht als een zomeravond.' },
                     { id: 'fr_glow', name: 'Zachte gloed', r: 'rare', price: 7500, desc: 'Een ring die langzaam ademt.' },
                     { id: 'fr_ember', name: 'Vuurkring', r: 'rare', price: 8200, desc: 'Een gloeiende ring van smeulend vuur.' },
+                    { id: 'fr_candy', name: 'Zuurstok', r: 'rare', price: 8600, desc: 'Rood met witte strepen die rustig ronddraaien.' },
                     { id: 'fr_dusk', name: 'Schemering', r: 'rare', price: 9000, desc: 'Kleuren die rustig om je heen draaien.' },
                     { id: 'fr_orbit', name: 'Sterrenbaan', r: 'epic', price: 15000, desc: 'Een kleine ster cirkelt om je held.' },
                     { id: 'fr_crystal', name: 'Kristalrand', r: 'epic', price: 16500, desc: 'IJskristallen die flonkeren en tegen elkaar in draaien.' },
+                    { id: 'fr_moon', name: 'Maanlicht', r: 'epic', price: 17200, desc: 'Zilver en nachtblauw, met een maan die om je held draait.' },
                     { id: 'fr_aurora', name: 'Aurora', r: 'epic', price: 18000, desc: 'Noorderlicht als lijst.' },
                     { id: 'fr_sun', name: 'Gouden zon', r: 'legendary', price: 38000, desc: 'Stralend goud met twee dwarrelende sterren.' },
                     { id: 'fr_royal', name: 'Koningskrans', r: 'legendary', price: 44000, desc: 'Goud en paars met twee sterren die elkaar achterna zitten.' },
@@ -18206,21 +18334,25 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     { id: 'au_sea', name: 'Zeebries', r: 'common', price: 2600, desc: 'Koel blauw van een rustige zee.' },
                     { id: 'au_dusk', name: 'Avondrood', r: 'rare', price: 7200, desc: 'De lucht vlak nadat de zon is ondergegaan.' },
                     { id: 'au_candy', name: 'Snoepwolk', r: 'rare', price: 7800, desc: 'Roze en lila wolkjes die langzaam voorbijdrijven.' },
+                    { id: 'au_snow', name: 'Sneeuwlucht', r: 'rare', price: 8200, desc: 'Zachte vlokken in een lichtblauwe winterlucht.' },
                     { id: 'au_night', name: 'Sterrennacht', r: 'rare', price: 8500, desc: 'Een donkere hemel vol twinkelende sterren.' },
                     { id: 'au_lava', name: 'Lavastroom', r: 'epic', price: 16000, desc: 'Gloeiende lava die langzaam langs je held stroomt.' },
                     { id: 'au_crystal', name: 'Kristalgrot', r: 'epic', price: 18000, desc: 'Schitterende kristallen die zachtjes ronddraaien.' },
                     { id: 'au_sunburst', name: 'Zonnestralen', r: 'legendary', price: 36000, desc: 'Gouden stralen die als een zon om je held draaien.' },
-                    { id: 'au_nebula', name: 'Sterrennevel', r: 'legendary', price: 40000, desc: 'Een kleurige nevel vol sterren, midden in de ruimte.' }
+                    { id: 'au_nebula', name: 'Sterrennevel', r: 'legendary', price: 40000, desc: 'Een kleurige nevel vol sterren, midden in de ruimte.' },
+                    { id: 'au_rainbow', name: 'Regenboogland', r: 'legendary', price: 44000, desc: 'Een grote regenboog boven drijvende wolken.' }
                 ] },
                 acc: { label: 'Accessoires', icon: '🎩', items: [
                     { id: 'ac_star', name: 'Ster', r: 'common', price: 1800, emoji: '⭐', pos: 'co', desc: 'Een stralende ster voor je held.' },
                     { id: 'ac_bow', name: 'Strik', r: 'common', price: 1900, emoji: '🎀', pos: 'tr', desc: 'Een vrolijke strik, schuin op het hoofd.' },
                     { id: 'ac_cap', name: 'Pet', r: 'common', price: 2300, emoji: '🧢', pos: 'top', desc: 'Stoer en sportief, met de klep vooruit.' },
                     { id: 'ac_flower', name: 'Bloem', r: 'rare', price: 6500, emoji: '🌸', pos: 'tl', desc: 'Een bloesem achter het oor.' },
+                    { id: 'ac_guitar', name: 'Gitaar', r: 'rare', price: 7000, emoji: '🎸', pos: 'co', desc: 'Speelt een vrolijk deuntje bij elke som.' },
                     { id: 'ac_straw', name: 'Strohoed', r: 'rare', price: 7500, emoji: '👒', pos: 'top', desc: 'Perfect voor een zonnige dag vol sommen.' },
                     { id: 'ac_hat', name: 'Hoge hoed', r: 'rare', price: 8200, emoji: '🎩', pos: 'top', desc: 'Voor wie sommen uit zijn hoed tovert.' },
                     { id: 'ac_medal', name: 'Gouden medaille', r: 'epic', price: 14500, emoji: '🥇', pos: 'co', desc: 'Voor de winnaar van elke ronde.' },
                     { id: 'ac_grad', name: 'Geleerdenhoed', r: 'epic', price: 15000, emoji: '🎓', pos: 'top', desc: 'Je bent officieel een tafelprofessor.' },
+                    { id: 'ac_butterfly', name: 'Vlinder', r: 'epic', price: 16200, emoji: '🦋', pos: 'tr', cls: 'flap', desc: 'Fladdert met je mee en slaat zachtjes met de vleugels.' },
                     { id: 'ac_orb', name: 'Kristallen bol', r: 'epic', price: 17500, emoji: '🔮', pos: 'co', desc: 'Voorspelt je volgende goede antwoord.' },
                     { id: 'ac_halo', name: 'Stralenkrans', r: 'legendary', price: 34000, pos: 'halo', desc: 'Een zachte gouden gloed boven je held.' },
                     { id: 'ac_crown', name: 'Gouden kroon', r: 'legendary', price: 38000, emoji: '👑', pos: 'top', cls: 'crown', desc: 'Alleen voor de koning of koningin van de tafels.' },
@@ -18232,10 +18364,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     { id: 'nm_mint', name: 'Munt', r: 'common', price: 2200, desc: 'Je naam in koel muntgroen.' },
                     { id: 'nm_sunset', name: 'Zonsondergang', r: 'rare', price: 7000, desc: 'Kleuren die langzaam door je naam stromen.' },
                     { id: 'nm_frost', name: 'IJskristal', r: 'rare', price: 7800, desc: 'Koud blauw met een glinsterende glans.' },
+                    { id: 'nm_cane', name: 'Zuurstok', r: 'rare', price: 8100, desc: 'Roze en witte strepen, om in te bijten.' },
                     { id: 'nm_ocean', name: 'Oceaan', r: 'rare', price: 8500, desc: 'Een zachte golfbeweging in blauw.' },
                     { id: 'nm_gold', name: 'Goudglans', r: 'epic', price: 15500, desc: 'Gepolijst goud met een glinstering.' },
                     { id: 'nm_fire', name: 'Vuurletters', r: 'epic', price: 16500, desc: 'Vlammende letters die flikkeren.' },
                     { id: 'nm_neon', name: 'Neonlicht', r: 'epic', price: 17000, desc: 'Een gloeiende, ademende neonletter.' },
+                    { id: 'nm_aurora', name: 'Noorderlicht', r: 'epic', price: 18000, desc: 'Groen en paars licht dat door je naam golft.' },
                     { id: 'nm_rainbow', name: 'Regenboog', r: 'legendary', price: 42000, desc: 'Een stromende regenboog met gloed.' },
                     { id: 'nm_royal', name: 'Koninklijk', r: 'legendary', price: 46000, desc: 'Paars en goud, met een glans die langs je naam glijdt.' },
                     { id: 'nm_galaxy', name: 'Sterrenstelsel', r: 'legendary', price: 56000, desc: 'Je naam als een twinkelend sterrenstelsel.' }
@@ -18247,9 +18381,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     { id: 'bt_sea', name: 'Zeeglas', r: 'common', price: 2800, desc: 'Rustig blauwgroen, zoals zeeglas.' },
                     { id: 'bt_rose', name: 'Roze wolk', r: 'rare', price: 7500, desc: 'Donzig roze voor je knoppen.' },
                     { id: 'bt_cherry', name: 'Kersenrood', r: 'rare', price: 8000, desc: 'Sappig rood, als een rijpe kers.' },
+                    { id: 'bt_night', name: 'Nachtblauw', r: 'rare', price: 8400, desc: 'Diep blauw, zoals de lucht vlak voor het slapengaan.' },
                     { id: 'bt_mint', name: 'IJsmunt', r: 'rare', price: 9000, desc: 'Koel en fris muntgroen.' },
                     { id: 'bt_gold', name: 'Gouden uur', r: 'epic', price: 16000, desc: 'Goud dat zacht glanst.' },
                     { id: 'bt_neon', name: 'Neonpaars', r: 'epic', price: 17500, desc: 'Gloeiend paars dat zachtjes pulseert.' },
+                    { id: 'bt_cotton', name: 'Suikerspin', r: 'epic', price: 18200, desc: 'Van roze naar lichtblauw en weer terug.' },
                     { id: 'bt_ember', name: 'Gloeiend vuur', r: 'epic', price: 18500, desc: 'Knoppen als smeulende kolen.' },
                     { id: 'bt_aurora', name: 'Aurora', r: 'legendary', price: 40000, desc: 'Kleuren die langzaam heen en weer zweven.' },
                     { id: 'bt_rainbow', name: 'Regenboog', r: 'legendary', price: 52000, desc: 'Knoppen die door alle kleuren draaien.' }
@@ -18263,6 +18399,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function loadCos(id) {
                 const d = readJSON(`tafels_${id}_cos`, null) || {};
                 const owned = Array.isArray(d.owned) ? d.owned.filter((x) => ITEM[x]) : [];
+                // Held gekozen toen hij nog bij de startkeuze hoorde: die is dus al van dit kind
+                const base = profilesData.list.find((p) => p.id === id);
+                const mine = base && AVATAR_MOVED[base.avatar];
+                if (mine && !owned.includes(mine)) owned.push(mine);
                 const eq = { avatar: null, frame: null, aura: null, acc: null, name: null, btn: null };
                 Object.keys(eq).forEach((k) => { if (d.eq && owned.includes(d.eq[k]) && ITEM[d.eq[k]].cat === k) eq[k] = d.eq[k]; });
                 return { owned, eq, spent: Math.max(0, Number(d.spent) || 0) };
@@ -21932,7 +22072,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '98.2';
+            const APP_VERSION = '98.3';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
@@ -21952,7 +22092,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                           de: '🎨 Jede Boosterkarte hat jetzt ihr eigenes Bild!' },
                         { nl: '🐉 Versla de eindbaas en kijk wat er gebeurt. Ook in de winkel en op je profiel beweegt er meer!',
                           en: '🐉 Beat the boss and see what happens. There is more movement in the shop and on your profile too!',
-                          de: '🐉 Besiege den Endgegner und schau, was passiert. Auch im Laden und in deinem Profil bewegt sich mehr!' }
+                          de: '🐉 Besiege den Endgegner und schau, was passiert. Auch im Laden und in deinem Profil bewegt sich mehr!' },
+                        { nl: '🛍️ Nieuwe spullen in de puntenwinkel, ook een heel bijzondere held!',
+                          en: '🛍️ New things in the points shop, including a very special hero!',
+                          de: '🛍️ Neue Sachen im Punkteladen, auch ein ganz besonderer Held!' }
                     ] },
                     { v: 96, items: [
                         { if: 'boost',
