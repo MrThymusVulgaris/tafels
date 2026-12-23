@@ -2,6 +2,13 @@
 
 Änderungen an Einmaleins üben (Tafels Oefenen), neueste zuerst, mit einer Liste der technischen Änderungen pro Version. Die Version (`v1.N`) steht in der App, unten auf dem Profilbildschirm und in den Einstellungen. Dies ist die deutsche Übersetzung von `CHANGELOG.md`.
 
+## 2026-12-23
+
+- **v100**
+  - Weihnachtsdesign: Die Schlittenglocken werden jetzt als Audiobuffer in Stereo berechnet. Jedes Glöckchen hat seinen eigenen Platz zwischen links und rechts und klingt etwas länger nach, und jedes Schütteln unterscheidet sich leicht in Stärke und Timing, mit einem kleinen Raumhall.
+  - Das Glockenspiel ist ebenfalls in Stereo: tiefe Stäbe links, hohe Stäbe rechts.
+  - Im Laden klingen die Glocken leiser, sodass sie die Melodie nicht mehr übertönen.
+
 ## 2026-12-22
 
 - **v99**

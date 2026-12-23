@@ -8867,10 +8867,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
         // Kerstthema, sleebellen: één keer schudden aan een riem met belletjes. Elk belletje is een paar uitklinkende resonatoren
         // (eigen toon met twee boventonen); bij het schudden raken bijna alle balletjes tegelijk hun belletje, daarna rammelen ze
-        // steeds minder na (willekeurige tikken met een afnemend tempo). Geeft de samples terug, piek 0,9.
+        // steeds minder na (willekeurige tikken met een afnemend tempo). Geeft links en rechts terug, samen op een vaste piek.
         function xmShake(sr, strap, rnd, dur, handP, rate, tau) {
             const n = Math.ceil(sr * dur);
-            const out = new Float32Array(n);
+            const out = [new Float32Array(n), new Float32Array(n)];   // links en rechts: elk belletje heeft zijn eigen plek op de riem
             const hits = strap.map(() => []);
             strap.forEach((bl, b) => { if (rnd() < handP) hits[b].push([Math.floor(sr * (0.001 + rnd() * rnd() * 0.022)), 0.6 + rnd() * 0.4]); });
             for (let t = 0.003; ;) {
@@ -8883,12 +8883,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             let ns = 7;
             hits.forEach((hs, b) => {
                 if (!hs.length) return;
+                const [gl, gr] = strap[b].pan, L = out[0], R = out[1];
                 hs.sort((x, y) => x[0] - y[0]);
                 // tikje van het balletje: een heel korte ruisstoot
                 hs.forEach(([i0, a]) => {
                     for (let i = i0, e = a * 0.35; i < Math.min(n, i0 + 48); i++, e *= 0.9) {
                         ns = (ns * 16807) % 2147483647;
-                        out[i] += e * (ns / 1073741823 - 1);
+                        const v = e * (ns / 1073741823 - 1);
+                        L[i] += gl * v;
+                        R[i] += gr * v;
                     }
                 });
                 strap[b].forEach(([f, amp, d]) => {
@@ -8904,7 +8907,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         for (let i = hs[h][0]; i < i1; i++) {
                             const y = a1 * y1 + a2 * y2 + x;
                             x = 0;
-                            out[i] += y;
+                            L[i] += gl * y;
+                            R[i] += gr * y;
                             y2 = y1;
                             y1 = y;
                         }
@@ -8913,12 +8917,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             });
             // lage resten eruit (eerste orde hoogdoorlaat rond 1,5 kHz), uitfaden en op een vaste piek zetten
             const al = 1 / (1 + 2 * Math.PI * 1500 / sr);
-            let px = 0, py = 0, pk = 1e-9;
-            for (let i = 0; i < n; i++) { const x = out[i]; py = al * (py + x - px); px = x; out[i] = py; }
+            let pk = 1e-9;
             const fo = Math.floor(sr * 0.06);
-            for (let i = 0; i < fo; i++) out[n - 1 - i] *= i / fo;
-            for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(out[i]));
-            for (let i = 0; i < n; i++) out[i] *= 0.9 / pk;
+            out.forEach((d) => {
+                let px = 0, py = 0;
+                for (let i = 0; i < n; i++) { const x = d[i]; py = al * (py + x - px); px = x; d[i] = py; }
+                for (let i = 0; i < fo; i++) d[n - 1 - i] *= i / fo;
+            });
+            for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(out[0][i] + out[1][i]) / 2);
+            out.forEach((d) => { for (let i = 0; i < n; i++) d[i] *= 0.68 / pk; });
             return out;
         }
 
@@ -9280,7 +9287,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     for (let b = 0; b < 14; b++) {
                         const f = 2800 * Math.pow(2, (b + rnd() * 0.9) / 14 * 1.32);
                         const d = 0.07 + rnd() * 0.07;
-                        strap.push([[f, 1, d], [f * (1.48 + rnd() * 0.1), 0.5, d * 0.6], [f * (2.12 + rnd() * 0.16), 0.28, d * 0.38]]);
+                        const bell = [[f, 1, d], [f * (1.48 + rnd() * 0.1), 0.5, d * 0.6], [f * (2.12 + rnd() * 0.16), 0.28, d * 0.38]];
+                        bell.push([f * 1.004, 0.45, d * 1.5]);      // een belletje is nooit helemaal rond: een tweede toon vlak ernaast laat het natrillen
+                        const a = Math.PI / 4 * (1 + 0.75 * ((b * 5) % 14 - 6.5) / 6.5);
+                        bell.pan = [Math.SQRT2 * Math.cos(a), Math.SQRT2 * Math.sin(a)];
+                        strap.push(bell);
                     }
                     s = this._slb = { sr: c.sampleRate, rnd, strap, full: [], short: [], busy: false };
                 }
@@ -9288,9 +9299,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const one = () => {
                     if (s.full.length >= 3 && s.short.length >= 3) return false;
                     const full = s.full.length <= s.short.length;
-                    const d = full ? xmShake(s.sr, s.strap, s.rnd, 0.6, 0.85, 650, 0.045) : xmShake(s.sr, s.strap, s.rnd, 0.34, 0.45, 320, 0.022);
-                    const buf = c.createBuffer(1, d.length, s.sr);
-                    buf.getChannelData(0).set(d);
+                    const d = full ? xmShake(s.sr, s.strap, s.rnd, 0.75, 0.85, 650, 0.045) : xmShake(s.sr, s.strap, s.rnd, 0.34, 0.45, 320, 0.022);
+                    const buf = c.createBuffer(2, d[0].length, s.sr);
+                    d.forEach((x, ch) => buf.getChannelData(ch).set(x));
                     (full ? s.full : s.short).push(buf);
                     return s.full.length + s.short.length < 6;
                 };
@@ -13655,7 +13666,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 for (let o = 0; run.length < 6; o++) pcs.forEach((p) => { if (run.length < 6) run.push(r + o * 12 + p); });
                 if (bar % 4 === 3) {
                     const k = slow ? ((s >= 8 && s % 2 === 0 && s <= 14) ? (s - 8) / 2 : -1) : (s >= 8 && s <= 13 ? s - 8 : -1);
-                    if (k >= 0 && k < run.length) this.chime(t, run[slow ? Math.min(5, k + 2) : k], 0.62 + 0.08 * k, k === (slow ? 3 : 5) ? 1.8 : 0.9, 0.18);
+                    if (k >= 0 && k < run.length) this.chime(t, run[slow ? Math.min(5, k + 2) : k], 0.62 + 0.08 * k, k === (slow ? 3 : 5) ? 1.8 : 0.9, 0.18, -0.5 + k / (slow ? 3 : 5));
+                    // een harp loopt een octaaf lager mee; op de laatste noot spat er sterrenstof uiteen
+                    if (k >= 0 && k < run.length) this.harp(t, run[slow ? Math.min(5, k + 2) : k] - 12, 0.7 + 0.06 * k, -0.4 + 0.8 * k / (slow ? 3 : 5));
+                    if (k === (slow ? 3 : 5)) [7, 4, 9, 6].forEach((n, i) => this.chime(t + 0.09 + i * 0.075, Math.min(103, run[n % 6] + (n > 5 ? 12 : 0)), 0.2 - i * 0.035, 0.5, 0.3, i % 2 ? -0.6 : 0.6));
                     if (s === 15 && !slow) this.chime(t, run[5] + 12 > 100 ? run[5] : run[5] + 12, 0.32, 0.6, 0.3);
                 } else if (s === 0 && bar % 4 === 0 && lvl >= 1) {
                     const top = ch.t.slice().sort((a, b) => b - a)[0];
@@ -13664,6 +13678,19 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     while (top + sh > 92) sh -= 12;
                     this.chime(t, top + sh, 0.6, 1.6, 0.25);
                 }
+            }
+
+            // Harp: dezelfde berekende snaar als de gitaar, zacht aangeslagen en zonder klankkast
+            harp(t, midi, vel, pan) {
+                const c = this.ctx, src = this.reg(c.createBufferSource()), g = c.createGain(), p = c.createStereoPanner();
+                src.buffer = this.audio.gtrBuf(mtof(midi), 0.4, 1.6);
+                g.gain.value = 0.15 * vel * this.bellLevel();
+                p.pan.value = pan;
+                src.connect(g);
+                g.connect(p);
+                p.connect(this.out);
+                this.xmVerb(p, 0.5);
+                src.start(t);
             }
 
             // --- kerstthema ---
@@ -13732,37 +13759,34 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 ];
             }
 
-            // Sleebellen: vooraf berekende schudgeluiden (DopamineAudio.xmPrep), om en om iets links en rechts. Naar de drumbus.
+            // Sleebellen: vooraf berekende schudgeluiden in stereo (DopamineAudio.xmPrep), geschud door een hand: net niet elke keer
+            // even hard en even strak. Naar de drumbus, met een klein beetje kamer eromheen.
             sleigh(t, vel, full) {
                 const buf = this.audio.xmBuf(full);
                 if (!buf) return;
                 const c = this.ctx;
                 const src = this.reg(c.createBufferSource());
                 src.buffer = buf;
-                src.playbackRate.value = 0.98 + Math.random() * 0.04;
+                src.playbackRate.value = 0.97 + Math.random() * 0.06;
                 const g = c.createGain();
-                g.gain.value = 0.56 * vel;
+                g.gain.value = 0.56 * vel * (0.92 + Math.random() * 0.16) * this.bellLevel();
                 src.connect(g);
-                let o = g;
-                if (c.createStereoPanner) {
-                    this.xmPan = this.xmPan > 0 ? -0.22 : 0.22;
-                    const p = c.createStereoPanner();
-                    p.pan.value = this.xmPan;
-                    g.connect(p);
-                    o = p;
-                }
-                o.connect(this.drumBus);
-                src.start(t);
+                g.connect(this.drumBus);
+                if (full) this.xmVerb(g, 0.22);
+                src.start(t + Math.random() * 0.005);
             }
+
+            // In de winkel is de muziek zelf zacht en open: daar klinken de bellen en klokjes een stapje zachter
+            bellLevel() { return this.trackKey === 'market' ? 0.62 : 1; }
 
             // Klokkenspel (metalen staafjes): grondtoon die lang naklinkt, de boventonen van een staafje (2,76×, 5,4× en 8,9×) die
             // snel wegsterven en een kort hamertikje. Een beetje echo (dl) en een eigen kleine galm, zodat het fonkelt.
-            chime(t, midi, vel = 1, ring = 1.4, dl = 0.22) {
+            chime(t, midi, vel = 1, ring = 1.4, dl = 0.22, pan = null) {
                 const c = this.ctx;
                 const f = mtof(midi);
                 const g = c.createGain();
-                g.gain.value = 0.26 * vel;
-                [[1, 1, ring], [2.76, 0.42, 0.28], [5.4, 0.2, 0.1], [8.93, 0.08, 0.05]].forEach((pt) => {
+                g.gain.value = 0.34 * vel * this.bellLevel();
+                [[1, 1, ring], [1.0025, 0.3, ring], [2.76, 0.42, 0.28], [5.4, 0.2, 0.1], [8.93, 0.08, 0.05]].forEach((pt) => {
                     if (f * pt[0] > 15000) return;
                     const o = this.osc('sine', f * pt[0], t, pt[2]);
                     const pg = c.createGain();
@@ -13783,12 +13807,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 n.connect(bp);
                 bp.connect(ng);
                 ng.connect(g);
-                g.connect(this.out);
+                // laag staafje links, hoog staafje rechts, zoals je voor het klokkenspel staat
+                const p = c.createStereoPanner();
+                p.pan.value = pan === null ? Math.max(-0.6, Math.min(0.6, (midi - 86) / 14)) : pan;
+                g.connect(p);
+                p.connect(this.out);
                 const send = c.createGain();
                 send.gain.value = dl;
-                g.connect(send);
+                p.connect(send);
                 send.connect(this.delaySend);
-                this.xmVerb(g, 0.5);
+                this.xmVerb(p, 0.6);
             }
 
             // Buisklok, zoals in kerstliedjes: de boventonen van een metalen buis. De toon die je hoort (midi) zit er zelf niet in;
@@ -13797,8 +13825,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const c = this.ctx;
                 const f = mtof(midi);
                 const g = c.createGain();
-                g.gain.value = 0.15 * vel;
-                [[1.21, 0.2, 2.2], [2, 1, 4], [2.99, 0.7, 3], [4.17, 0.45, 2], [5.56, 0.22, 1.1], [7.14, 0.1, 0.6]].forEach((pt) => {
+                g.gain.value = 0.2 * vel * this.bellLevel();
+                [[1.21, 0.2, 2.2], [2, 0.75, 4.5], [2.006, 0.45, 4.5], [2.99, 0.7, 3], [4.17, 0.45, 2], [5.56, 0.22, 1.1], [7.14, 0.1, 0.6]].forEach((pt) => {
                     const o = this.osc('sine', f * pt[0], t, pt[2]);
                     const pg = c.createGain();
                     pg.gain.setValueAtTime(0.0001, t);
@@ -13818,8 +13846,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 n.connect(bp);
                 bp.connect(ng);
                 ng.connect(g);
-                g.connect(this.out);
-                this.xmVerb(g, 0.9);
+                const p = c.createStereoPanner();
+                p.pan.value = -0.25;
+                g.connect(p);
+                p.connect(this.out);
+                this.xmVerb(g, 1.1);
             }
 
             // Kleine heldere galm voor de klokjes (dezelfde impulsrespons als de effectengalm). Wordt normaal in een rustig moment
@@ -23289,7 +23320,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '99.11';
+            const APP_VERSION = '100.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;

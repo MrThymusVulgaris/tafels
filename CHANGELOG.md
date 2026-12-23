@@ -2,6 +2,13 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-23
+
+- **v100**
+  - Christmas theme: the sleigh bells are now computed as stereo audio buffers. Every small bell has its own place between left and right and rings on a little longer, and each shake differs slightly in strength and timing, with a small room reverb.
+  - The glockenspiel is in stereo too: low bars on the left, high bars on the right.
+  - In the shop the bells are softer, so they no longer cover the melody.
+
 ## 2026-12-22
 
 - **v99**
