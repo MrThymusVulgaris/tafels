@@ -12,6 +12,7 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
   - Het overzicht heeft een tabblad per soort som, en het eindscherm toont een deeltafel die net is opengegaan.
   - Drie kampioensschermen in plaats van één: tafels, delen, en beide samen. Het profiel toont de bekers. Prestige kan na het laatste scherm en begint beide soorten opnieuw; terugdraaien herstelt ze allebei.
   - Het rondelogboek bewaart de soort som.
+  - De teksten in de kleine knoppen op het startscherm staan precies in het midden.
 - **v98**
   - Elke boosterkaart heeft nu een eigen getekend tafereel achter het icoon. De tekeningen zijn vlakke inline SVG, in code opgebouwd, in rustige momenten op het startscherm omgezet naar blob-plaatjes en gedeeld via één stylesheet, dus er wordt niets van het netwerk geladen.
   - Nieuwe kaartindeling: bovenin een tekening, daaronder een naambord en op de naad een edelsteen. Kader, edelsteen en label volgen de zeldzaamheid. De grote kaart beweegt zachtjes, alleen met transforms. De achterkant van de kaart heeft een nieuw ontwerp, en kaarten die je nog niet hebt gevonden tonen een vage schim van hun tekening.

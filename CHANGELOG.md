@@ -12,6 +12,7 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
   - The overview has a tab for each kind of sum, and the end screen shows a newly opened division table.
   - Three champion screens instead of one: times tables, division, and both together. The profile shows the cups. Prestige is available after the last one and restarts both kinds; undoing it restores both.
   - The round log records the kind of sum.
+  - Labels in the small start screen buttons are vertically centred.
 - **v98**
   - Every booster card now has its own illustrated scene behind the icon. The scenes are flat inline SVG built in code, turned into blob images during idle time on the start screen and shared through one stylesheet, so nothing is loaded from the network.
   - New card layout: a picture on top, a name plate below, and a gem on the seam between them. Frame, gem and label follow the rarity. The large card moves gently using transforms only. The card back has a new design, and cards you have not found yet show a faint outline of their scene.

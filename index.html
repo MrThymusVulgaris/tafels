@@ -1533,7 +1533,7 @@
         .tables-heading { flex: 1 1 auto; line-height: 1.1; }
         @media (max-width: 340px) { .pill-group { grid-template-columns: 1fr 1fr 32px; width: 168px; } }
         .pill-group { grid-template-columns: 1fr 1fr 36px; width: 186px; }
-        .pill-group .st-help { padding: 0; font-weight: 900; font-size: 0.9rem; }
+        #screen-start .st-help { padding: 2px 0 0; font-weight: 900; font-size: 0.9rem; }
         /* melding "Kies minimaal 1 tafel" houdt zijn plek, zodat de knoppen niet verspringen */
         .validation-banner.hidden { display: block !important; visibility: hidden; }
         .st-tip-stars { font-size: 2rem; letter-spacing: 6px; color: #fde047; text-shadow: 0 0 12px rgba(253, 224, 71, 0.7); line-height: 1; margin-bottom: 4px; }
@@ -1721,6 +1721,7 @@
             background: var(--panel); border: 2px solid var(--panel-line);
             box-shadow: 0 2px 0 var(--panel-edge);
             color: var(--k-c7d2fe); height: 32px;
+            padding-top: 2px;   /* het lettertype staat iets hoog: zo staat de tekst echt in het midden */
         }
         .btn-pill-primary { background: var(--k-4338ca); border-color: var(--k-7c75f0); box-shadow: 0 2px 0 var(--k-2e2a8a); color: #fff; }
 
@@ -5072,16 +5073,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         /* Regel erboven: vraag links, dagen op rij en het ?-knopje rechts */
         #screen-start.two .section-label { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
         #screen-start.two #top-label { flex: 1 1 auto; min-width: 0; }
-        #screen-start.two .st-help { position: relative; flex: 0 0 auto; width: 26px; height: 26px; padding: 0; border-radius: 50%; font-weight: 900; font-size: 0.82rem; line-height: 1; }
+        #screen-start.two .st-help { position: relative; flex: 0 0 auto; width: 27px; height: 27px; padding: 2px 0 0; border-radius: 50%; font-weight: 900; font-size: 0.82rem; line-height: 1; }
         #screen-start.two .st-help::after { content: ''; position: absolute; inset: -9px -9px -7px; }
         /* Regel eronder: twee helften op de lijnen van het raster. Links Meerkeuze/Cijfers, rechts Alles en Niets; alles even hoog */
         #screen-start.two .tables-toolbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, 1.2vh, 10px); align-items: stretch; }
         #screen-start.two .pill-group { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, 1.2vh, 10px); width: 100%; }
         #screen-start.two .pill-group .btn-pill { height: 40px; border-radius: 14px; }
         #screen-start .tables-heading .mode-switch { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; height: 40px; box-sizing: border-box; padding: 2px; gap: 2px; border-radius: 14px; }
-        #screen-start .tables-heading .mode-btn { min-width: 0; height: 100%; padding: 0 2px; border: 2px solid transparent; border-radius: 10px; font-size: 0.78rem; line-height: 1.05; text-align: center; text-shadow: none; }
+        #screen-start .tables-heading .mode-btn { min-width: 0; height: 100%; padding: 2px 2px 0; border: 2px solid transparent; border-radius: 10px; font-size: 0.78rem; line-height: 1.05; text-align: center; text-shadow: none; }
         #screen-start .tables-heading .mode-btn.active { border-color: var(--k-7c75f0); box-shadow: none; }
-        @media (max-width: 340px) { #screen-start .tables-heading .mode-btn { padding: 0; font-size: 0.7rem; } }
+        @media (max-width: 340px) { #screen-start .tables-heading .mode-btn { padding: 2px 0 0; font-size: 0.7rem; } }
         .tables-heading .mode-btn > span[aria-hidden] { display: none; }
         html.xmas #screen-start .tables-heading .mode-switch::before { display: none; }
         .day-chip { flex: 0 0 auto; color: #fcd34d; font-size: 0.72rem; }
@@ -22623,7 +22624,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '99.3';
+            const APP_VERSION = '99.4';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
