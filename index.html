@@ -1706,10 +1706,11 @@
         }
         #screen-start .mode-btn { color: var(--k-a5a3e6); border-radius: 13px; font-weight: 800; border-bottom: 4px solid transparent; }
         #screen-start .mode-btn.active {
-            background: linear-gradient(180deg, #fde047, #f59e0b);
-            border-bottom-color: #b45309;
-            color: #422006;
-            box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5);
+            /* paars, net als Alles en Niets; goud is voor de schakelaar Keer/Delen */
+            background: var(--k-4338ca);
+            border-bottom-color: var(--k-2e2a8a);
+            color: #fff;
+            box-shadow: inset 0 0 0 2px var(--k-7c75f0);
         }
         #screen-start .tables-heading {
             color: #ffffff; font-size: 1rem; font-weight: 900;
@@ -1718,10 +1719,10 @@
         #screen-start .mastery-total { color: #fcd34d; }
         .btn-pill {
             background: var(--panel); border: 2px solid var(--panel-line);
-            border-bottom-width: 3px; border-bottom-color: var(--panel-edge);
+            box-shadow: 0 2px 0 var(--panel-edge);
             color: var(--k-c7d2fe); height: 32px;
         }
-        .btn-pill-primary { background: var(--k-4338ca); border-color: var(--k-7c75f0); border-bottom-color: var(--k-2e2a8a); color: #fff; }
+        .btn-pill-primary { background: var(--k-4338ca); border-color: var(--k-7c75f0); box-shadow: 0 2px 0 var(--k-2e2a8a); color: #fff; }
 
         .table-btn {
             --h: 258;
@@ -5020,7 +5021,133 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         @keyframes anStamp { 0% { transform: scale(3.4) rotate(-35deg); opacity: 0; } 55% { transform: scale(0.85) rotate(6deg); opacity: 1; } 100% { transform: none; } }
         body.no-motion :is(.question-card .qc-wm::before, .question-card .qc-wm::after, .bx-gem, .bx-body::before, .bx-art::before, .bx-tick) { animation: none !important; }
         body.no-motion .bx-card.sel.pop .bx-art::before { display: none; }
-</style>
+
+        /* ============================================================================
+           DELEN (v99): tekens van de sommen, schakelaar Keer/Delen, uitleg, bekers
+           ============================================================================ */
+        /* Tekens als vormen; de schaduw zit als tweede lijn in de tekening (geen filter: dat kost te veel op zwakke telefoons) */
+        .op { display: inline-block; height: 0.62em; width: 0.62em; margin: 0 0.16em; vertical-align: -0.02em; overflow: visible; flex: 0 0 auto; }
+        .op-d.dots { width: 0.3em; }
+        .op-eq { width: 0.58em; }
+        .op path { fill: none; stroke: currentColor; stroke-width: 19; stroke-linecap: round; }
+        .op-d path { stroke-width: 28; }
+        .op-d.obel path { stroke-width: 18; }
+        .op .sh { stroke: var(--op-sh, transparent); }
+        .question-math, .bn-q { display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+        .question-math .op { color: #b45309; --op-sh: rgba(255, 255, 255, 0.75); }
+        .ans { display: inline-grid; place-items: center; box-sizing: border-box; min-width: 1.5em; height: 1.16em; padding: 0 0.16em; margin: 0 0.06em; border-radius: 0.26em; line-height: 1; font-size: 0.94em; text-shadow: none; background: #fffdf5; border: 3px dashed #d97706; color: rgba(180, 83, 9, 0.75); }
+        .ans.in { border-style: solid; color: #b45309; }
+        .ans.ok { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+        .ans.bad { background: #ffe4e6; border-color: #e11d48; color: #be123c; }
+        .question-card[data-diff="boss"] .question-math .op { color: #fbbf24; --op-sh: rgba(0, 0, 0, 0.6); }
+        .bn-q .op { --op-sh: rgba(0, 0, 0, 0.35); }
+        .bn-q .ans { background: rgba(0, 0, 0, 0.35); border-color: rgba(255, 255, 255, 0.75); color: rgba(255, 255, 255, 0.8); }
+        .bn-q .ans.in { color: #fff; }
+        .bn-q .ans.ok { background: #166534; border-color: #86efac; }
+        .bn-q .ans.bad { background: #9f1239; border-color: #fda4af; }
+        /* schakelaar */
+        #tables-title { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+        #tables-title.hidden { display: none; }
+        .trk-seg { display: flex; gap: 3px; width: 100%; box-sizing: border-box; padding: 3px; border-radius: 15px; background: rgba(var(--r-0f0c3a), 0.55); border: 2px solid var(--panel-line); }
+        .trk-seg.hidden { display: none; }
+        .trk-seg button { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 36px; padding: 4px 3px 3px; border: 0; border-bottom: 3px solid transparent; border-radius: 11px; background: none; color: var(--k-a5a3e6); font: inherit; font-size: 0.8rem; font-weight: 900; line-height: 1; white-space: nowrap; cursor: pointer; }
+        .trk-seg .op { height: 0.8em; width: 0.8em; margin: 0; }
+        .trk-seg .op-d.dots { width: 0.4em; }
+        .trk-seg small { font-size: 0.66rem; font-weight: 800; color: #fcd34d; }
+        .trk-seg small i { font-style: normal; }
+        .trk-seg button.on { color: #422006; background: linear-gradient(180deg, #fde047, #f59e0b); border-bottom-color: #b45309; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5); }
+        .trk-seg button.on small { color: #7c2d12; }
+        .trk-seg em { padding: 3px 7px; border-radius: 99px; background: #e11d48; color: #fff; font-style: normal; font-size: 0.62rem; line-height: 1; letter-spacing: 0.04em; }
+        .trk-seg.fresh { border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.35), 0 0 18px rgba(251, 191, 36, 0.6); }
+        .trk-seg.pop { animation: trkPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes trkPop { 0% { transform: scale(0.7); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: none; } }
+        body.no-motion .trk-seg.pop { animation: none; }
+        @media (prefers-reduced-motion: reduce) { .trk-seg.pop { animation: none; } }
+        /* Keer/Delen bovenaan: even groot als de schakelaar die er eerst stond; teken, woord en sterren op één tekstlijn */
+        #trk-seg { padding: 4px; }
+        #trk-seg button { flex-wrap: wrap; align-items: baseline; align-content: center; gap: 0 7px; min-height: 44px; font-size: 0.98rem; }
+        #trk-seg .op { height: 0.73em; width: 0.73em; }
+        #trk-seg .op-d.dots { width: 0.36em; }
+        #trk-seg small { font-size: 0.82rem; }
+        /* Regel erboven: vraag links, dagen op rij en het ?-knopje rechts */
+        #screen-start.two .section-label { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+        #screen-start.two #top-label { flex: 1 1 auto; min-width: 0; }
+        #screen-start.two .st-help { position: relative; flex: 0 0 auto; width: 26px; height: 26px; padding: 0; border-radius: 50%; font-weight: 900; font-size: 0.82rem; line-height: 1; }
+        #screen-start.two .st-help::after { content: ''; position: absolute; inset: -9px -9px -7px; }
+        /* Regel eronder: twee helften op de lijnen van het raster. Links Meerkeuze/Cijfers, rechts Alles en Niets; alles even hoog */
+        #screen-start.two .tables-toolbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, 1.2vh, 10px); align-items: stretch; }
+        #screen-start.two .pill-group { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, 1.2vh, 10px); width: 100%; }
+        #screen-start.two .pill-group .btn-pill { height: 40px; border-radius: 14px; }
+        #screen-start .tables-heading .mode-switch { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; height: 40px; box-sizing: border-box; padding: 2px; gap: 2px; border-radius: 14px; }
+        #screen-start .tables-heading .mode-btn { min-width: 0; height: 100%; padding: 0 2px; border: 2px solid transparent; border-radius: 10px; font-size: 0.78rem; line-height: 1.05; text-align: center; text-shadow: none; }
+        #screen-start .tables-heading .mode-btn.active { border-color: var(--k-7c75f0); box-shadow: none; }
+        @media (max-width: 340px) { #screen-start .tables-heading .mode-btn { padding: 0; font-size: 0.7rem; } }
+        .tables-heading .mode-btn > span[aria-hidden] { display: none; }
+        html.xmas #screen-start .tables-heading .mode-switch::before { display: none; }
+        .day-chip { flex: 0 0 auto; color: #fcd34d; font-size: 0.72rem; }
+        .day-chip.hidden { display: none; }
+        .table-btn .op { display: none; }
+        #screen-start.dv .table-btn .op { display: inline-block; margin: 0 0.2em 0 0; }
+        .table-btn.lk { background: rgba(var(--r-0f0c3a), 0.35); }
+        .table-btn.lk .stars, .table-btn.lk .check-dot { display: none; }
+        .lk-i { position: absolute; top: 6px; right: 7px; font-size: 0.8rem; line-height: 1; }
+        /* overzicht */
+        .hm-tabs { flex: 0 0 auto; max-width: 340px; margin: 0 auto; }
+        .hm-lk { opacity: 0.3; }
+        /* uitleg bij de eerste deeltafel */
+        .dv-dots { display: flex; flex-wrap: wrap; gap: 7px 8px; justify-content: center; }
+        .dv-dots u { display: grid; grid-template-columns: repeat(var(--dc), 13px); gap: 5px; align-content: center; padding: 6px 8px; border-radius: 10px; background: rgba(251, 191, 36, 0.12); border: 1.5px solid rgba(251, 191, 36, 0.5); text-decoration: none; }
+        .dv-dots s { width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff7c2, #fbbf24 60%, #d97706); }
+        .dv-eq { display: flex; align-items: center; justify-content: center; font-size: 1.9rem; font-weight: 900; line-height: 1.1; color: #fff; }
+        .dv-eq .op { color: #fbbf24; }
+        .dv-eq b { color: #fde047; }
+        /* bekers op het profiel */
+        .pp-cups { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+        .pp-cup { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; padding: 10px 8px; border-radius: 14px; border: 2px solid var(--cc); background: rgba(var(--r-0f0c3a), 0.5); color: #fff; font: inherit; text-align: center; }
+        .pp-cup.won { cursor: pointer; }
+        .pp-cup.c-x { --cc: #fbbf24; } .pp-cup.c-d { --cc: #2dd4bf; } .pp-cup.c-r { --cc: #6366a8; } .pp-cup.c-r.won { --cc: #e879f9; }
+        .pp-cup .cup { width: 52px; height: 62px; flex: 0 0 auto; }
+        .pp-ct { display: flex; flex-direction: column; gap: 3px; width: 100%; min-width: 0; }
+        .pp-ct b { font-size: 0.8rem; font-weight: 900; line-height: 1.15; overflow-wrap: anywhere; }
+        @media (max-width: 340px) { .pp-ct b { font-size: 0.7rem; } }
+        .pp-ct small { font-size: 0.72rem; font-weight: 800; line-height: 1.25; color: var(--k-c7d2fe); }
+        .pp-cbar { height: 8px; border-radius: 9px; overflow: hidden; background: rgba(0, 0, 0, 0.4); }
+        .pp-cbar i { display: block; height: 100%; border-radius: 9px; background: var(--cc); }
+        .pp-cup.c-r { grid-column: 1 / 3; flex-direction: row; gap: 12px; padding: 10px 14px; text-align: left; }
+        /* kampioensschermen: beker, groen voor delen, paars-goud voor de rekenkampioen */
+        .ch-trophy .cup { display: block; width: 92px; height: 110px; }
+        .trio { display: flex; align-items: flex-end; justify-content: center; }
+        .trio .cup { width: 84px; height: 101px; }
+        .trio .cup-r { width: 152px; height: 182px; margin: 0 -14px; position: relative; z-index: 1; }
+        .trio .cup-x { transform: rotate(-9deg); } .trio .cup-d { transform: rotate(9deg); }
+        @media (max-height: 680px) { .ch-trophy .cup { width: 68px; height: 82px; } .trio .cup { width: 60px; height: 72px; } .trio .cup-r { width: 104px; height: 125px; } }
+        .ch-tiles.duo { grid-template-columns: 1fr; max-width: 340px; gap: 7px; }
+        .duo .ch-tile { flex-direction: row; justify-content: flex-start; gap: 9px; padding: 8px 14px; }
+        .duo .ch-tile .op { color: #fde68a; } .duo .ch-tile span { margin-left: auto; font-size: 0.95rem; font-weight: 900; letter-spacing: 0; color: #fde047; }
+        .duo .ch-tile.c-d .op { color: #99f6e4; }
+        .ch-next { margin: 0; font-size: 0.82rem; font-weight: 800; line-height: 1.35; color: #fde68a; text-wrap: balance; }
+        .ch-next.hidden { display: none; }
+        #screen-champ.ch-d, #screen-champ.ch-r { --ch-ttl: clamp(1.45rem, 7.2vw, 2.1rem); }
+        #screen-champ.ch-d .ch-title, #screen-champ.ch-r .ch-title { font-size: var(--ch-ttl); }
+        #screen-champ.ch-d { background: radial-gradient(circle at 50% 30%, #0e7490 0%, #134e4a 40%, var(--k-0b0830) 100%); }
+        #screen-champ.ch-d .ch-glow { background: radial-gradient(circle, rgba(94, 234, 212, 0.5), rgba(20, 184, 166, 0.16) 35%, transparent 65%); }
+        #screen-champ.ch-d .ch-rays { background: repeating-conic-gradient(from 0deg, rgba(153, 246, 228, 0.17) 0 7deg, transparent 7deg 18deg); }
+        #screen-champ.ch-d .ch-title { background-image: linear-gradient(100deg, #5eead4, #99f6e4 22%, #f0fdfa 40%, #99f6e4 58%, #5eead4); }
+        #screen-champ.ch-d :is(.ch-tile.lit, .duo .c-d.lit), #screen-champ.ch-r .ch-tile.c-d.lit { border-color: #5eead4; background: linear-gradient(180deg, rgba(45, 212, 191, 0.42), rgba(15, 118, 110, 0.4)); box-shadow: 0 0 14px rgba(45, 212, 191, 0.7); }
+        #screen-champ.ch-d .ch-tile .op { margin: 0 0.16em 0 0; color: #99f6e4; }
+        #screen-champ.ch-d .ch-card { border-color: #5eead4; }
+        #screen-champ.ch-d :is(.chc-line, .chc-foot, .ch-next) { color: #99f6e4; }
+        #screen-champ.ch-r { background: radial-gradient(circle at 50% 34%, #a21caf 0%, #5b21b6 34%, #1e1b4b 68%, var(--k-0b0830) 100%); }
+        #screen-champ.ch-r .ch-rays { background: repeating-conic-gradient(from 0deg, rgba(253, 224, 71, 0.24) 0 7deg, transparent 7deg 18deg, rgba(94, 234, 212, 0.2) 18deg 25deg, transparent 25deg 36deg); }
+        /* licht eenhoornthema */
+        html.uni .trk-seg { background: rgba(255, 255, 255, 0.6); border-color: #f3c6ea; }
+        html.uni .trk-seg button:not(.on) { color: #8a4a8f; }
+        html.uni .trk-seg button:not(.on) small, html.uni .day-chip { color: #b4460f; }
+        html.uni .sh-msg-text { color: #6b2a70; }
+        html.uni .pp-cup { background: rgba(255, 255, 255, 0.75); color: #5b1a5e; }
+        html.uni .pp-ct small { color: #7a3b80; }
+        html.uni .dv-eq { color: #5b1a5e; } html.uni .dv-eq .op, html.uni .dv-eq b { color: #b4460f; }
+    </style>
     <script>
     /* ===== Talen: Nederlands, Engels en Duits =====
        _t('sleutel', { n: 3 }) geeft de tekst in de gekozen taal ({n}, {x}, ... worden ingevuld; een tekst met one/other is
@@ -5120,6 +5247,42 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Uitdoen",
         "mk.equip": "Gebruiken",
         "close": "Sluiten",
+        "dv.what": "Wat wil je oefenen?",
+        "dv.seg.x": "Keer",
+        "dv.seg.d": "Delen",
+        "dv.tab.x": "Keersommen",
+        "dv.tab.d": "Deelsommen",
+        "dv.of": "Delen door {t}",
+        "dv.locked": "Haal eerst 2 sterren in de tafel van {t}",
+        "dv.row": "Nieuw: delen door {t}!",
+        "dv.rowSub": "Je hebt 2 sterren in de tafel van {t}",
+        "dv.title": "Deelsommen",
+        "dv.stars": "Sterren",
+        "dv.help": "Met 2 sterren in een tafel gaat dezelfde deeltafel open. Die heeft zijn eigen 3 sterren.",
+        "dv.intro": "Je kunt nu delen door {t}!",
+        "dv.introMany": "Je kunt nu ook delen!",
+        "dv.introQ": "{p} munten in groepjes van {t}. Hoeveel groepjes zijn dat?",
+        "dv.introA": "Want {n} × {t} = {p}. Delen is keer, maar dan andersom.",
+        "dv.try": "Probeer het",
+        "dv.later": "Later",
+        "aria.cellD": "{a} gedeeld door {b} is {c}",
+        "bn.resumeD": "Hervatten · delen door {t} · nog {s} s",
+        "bn.unlockedD": "Gefeliciteerd! Je hebt 3 sterren bij delen door {t}. Je kunt nu een bonusronde starten.",
+        "bn.kickerD": "Bonusronde · delen door {t}",
+        "h.kampioenen": "🏆 Kampioenen",
+        "cp.x": "Tafelkampioen",
+        "cp.d": "Deelsomkampioen",
+        "cp.r": "Rekenkampioen",
+        "cp.rLock": "Haal beide bekers. Daarna kun je prestige doen.",
+        "cp.rWon": "Alle sterren van keer en delen!",
+        "ch.titleD": "DEELSOMKAMPIOEN!",
+        "ch.titleR": "REKENKAMPIOEN!",
+        "ch.msgD": "Alle {n} deeltafels op 3 sterren: {m} van de {m}! Jij kunt delen door 1 tot en met {n}. Hartelijk gefeliciteerd!",
+        "ch.msgR": "Alle {m} sterren! Jij kent alle keersommen én alle deelsommen. Hartelijk gefeliciteerd, {name}!",
+        "ch.nextD": "Haal ook alle sterren bij delen en word rekenkampioen. Daarna kun je prestige doen.",
+        "ch.nextX": "Haal ook alle sterren van de tafels en word rekenkampioen. Daarna kun je prestige doen.",
+        "chc.titleD": "je bent een deelsomkampioen!",
+        "chc.footD": "Delen door 1 t/m {n} · {m}/{m} ⭐",
         "ev.found": "{a}/{b} gevonden",
         "ev.hintMarket": "Elk item geeft een boost én een straf. In je collectie zet je er één tegelijk aan.",
         "ev.hintColl": "Tik op een item om het aan of uit te zetten. Er kan er één tegelijk aan. Met i lees je wat het doet.",
@@ -5232,7 +5395,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ev.isOn": "Staat aan op je profiel",
         "ev.full": { one: "Je hebt al een item aan", other: "Je hebt al {n} items aan" },
         "pk.title": "Zo verdien je nu pakjes",
-        "pk.l1": "Je hebt alle sterren. Nieuwe pakjes verdien je nu door te blijven spelen.",
+        "pk.l1": "Je hebt alle sterren van de tafels. Nieuwe pakjes verdien je nu met de sterren van delen en door te blijven spelen.",
         "pk.l2": "Elke {x} XP die je in rondes verdient, levert een pakje op.",
         "pk.l3": "Een snelle ronde levert ook pakjes op: onder {a} seconden 1 pakje, onder {b} seconden 2. Daarvoor heb je minstens {m} goed nodig, met minstens {t} tafels of een slimme ronde.",
         "pk.l4": "Hoe ver je bent, zie je bij je pakjes onder \"Volgend pakje\".",
@@ -5591,6 +5754,42 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Take off",
         "mk.equip": "Use",
         "close": "Close",
+        "dv.what": "What do you want to practise?",
+        "dv.seg.x": "Times",
+        "dv.seg.d": "Divide",
+        "dv.tab.x": "Multiplying",
+        "dv.tab.d": "Dividing",
+        "dv.of": "Dividing by {t}",
+        "dv.locked": "First get 2 stars in the {t} times table",
+        "dv.row": "New: dividing by {t}!",
+        "dv.rowSub": "You have 2 stars in the {t} times table",
+        "dv.title": "Dividing",
+        "dv.stars": "Stars",
+        "dv.help": "2 stars in a times table open the matching division table. That one has its own 3 stars.",
+        "dv.intro": "You can now divide by {t}!",
+        "dv.introMany": "You can now divide too!",
+        "dv.introQ": "{p} coins in groups of {t}. How many groups is that?",
+        "dv.introA": "Because {n} × {t} = {p}. Dividing is multiplying the other way round.",
+        "dv.try": "Try it",
+        "dv.later": "Later",
+        "aria.cellD": "{a} divided by {b} is {c}",
+        "bn.resumeD": "Resume · dividing by {t} · {s} s left",
+        "bn.unlockedD": "Well done! You got 3 stars in dividing by {t}. You can now start a bonus round.",
+        "bn.kickerD": "Bonus round · dividing by {t}",
+        "h.kampioenen": "🏆 Champions",
+        "cp.x": "Times table champion",
+        "cp.d": "Division champion",
+        "cp.r": "Maths champion",
+        "cp.rLock": "Win both cups. After that you can start prestige.",
+        "cp.rWon": "All the stars for times and dividing!",
+        "ch.titleD": "DIVISION CHAMPION!",
+        "ch.titleR": "MATHS CHAMPION!",
+        "ch.msgD": "All {n} division tables at 3 stars: {m} out of {m}! You can divide by 1 to {n}. Congratulations!",
+        "ch.msgR": "All {m} stars! You know every times table and every division sum. Congratulations, {name}!",
+        "ch.nextD": "Get all the stars for dividing too and become maths champion. After that you can start prestige.",
+        "ch.nextX": "Get all the times table stars too and become maths champion. After that you can start prestige.",
+        "chc.titleD": "you are a division champion!",
+        "chc.footD": "Dividing by 1 to {n} · {m}/{m} ⭐",
         "ev.found": "{a}/{b} found",
         "ev.hintMarket": "Every item gives a boost and a penalty. In your collection you can turn on one at a time.",
         "ev.hintColl": "Tap an item to turn it on or off. One can be on at a time. Tap i to read what it does.",
@@ -5713,7 +5912,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ev.isOn": "On for your profile",
         "ev.full": { one: "You already have an item on", other: "You already have {n} items on" },
         "pk.title": "How you earn packs now",
-        "pk.l1": "You have all the stars. You now earn new packs by playing on.",
+        "pk.l1": "You have all the times table stars. You now earn new packs with the division stars and by playing on.",
         "pk.l2": "Every {x} XP you earn in rounds gives you a pack.",
         "pk.l3": "A fast round earns packs too: under {a} seconds 1 pack, under {b} seconds 2. You need at least {m} correct, with at least {t} tables or a smart round.",
         "pk.l4": "You can see how far along you are with your packs, under \"Next pack\".",
@@ -6424,6 +6623,42 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mk.unequip": "Ablegen",
         "mk.equip": "Benutzen",
         "close": "Schließen",
+        "dv.what": "Was willst du üben?",
+        "dv.seg.x": "Mal",
+        "dv.seg.d": "Geteilt",
+        "dv.tab.x": "Malaufgaben",
+        "dv.tab.d": "Geteiltaufgaben",
+        "dv.of": "Geteilt durch {t}",
+        "dv.locked": "Hol dir zuerst 2 Sterne in der {t}er-Reihe",
+        "dv.row": "Neu: geteilt durch {t}!",
+        "dv.rowSub": "Du hast 2 Sterne in der {t}er-Reihe",
+        "dv.title": "Geteiltaufgaben",
+        "dv.stars": "Sterne",
+        "dv.help": "Mit 2 Sternen in einer Reihe öffnet sich das Teilen durch dieselbe Zahl. Dafür gibt es eigene 3 Sterne.",
+        "dv.intro": "Du kannst jetzt durch {t} teilen!",
+        "dv.introMany": "Du kannst jetzt auch teilen!",
+        "dv.introQ": "{p} Münzen in {t}er-Gruppen. Wie viele Gruppen sind das?",
+        "dv.introA": "Denn {n} × {t} = {p}. Teilen ist Malnehmen, nur andersherum.",
+        "dv.try": "Probier es aus",
+        "dv.later": "Später",
+        "aria.cellD": "{a} geteilt durch {b} ist {c}",
+        "bn.resumeD": "Fortsetzen · geteilt durch {t} · noch {s} s",
+        "bn.unlockedD": "Glückwunsch! Du hast 3 Sterne bei geteilt durch {t}. Jetzt kannst du eine Bonusrunde starten.",
+        "bn.kickerD": "Bonusrunde · geteilt durch {t}",
+        "h.kampioenen": "🏆 Meister",
+        "cp.x": "Einmaleins-Meister",
+        "cp.d": "Geteilt-Meister",
+        "cp.r": "Rechenmeister",
+        "cp.rLock": "Hol dir beide Pokale. Danach kannst du Prestige starten.",
+        "cp.rWon": "Alle Sterne beim Malnehmen und Teilen!",
+        "ch.titleD": "GETEILT-MEISTER!",
+        "ch.titleR": "RECHENMEISTER!",
+        "ch.msgD": "Geteilt durch 1 bis {n}, alles mit 3 Sternen: {m} von {m}! Du kannst das Teilen in- und auswendig. Herzlichen Glückwunsch!",
+        "ch.msgR": "Alle {m} Sterne! Du kannst alle Malaufgaben und alle Geteiltaufgaben. Herzlichen Glückwunsch, {name}!",
+        "ch.nextD": "Hol dir auch alle Sterne beim Teilen und werde Rechenmeister. Danach kannst du Prestige starten.",
+        "ch.nextX": "Hol dir auch alle Sterne der Reihen und werde Rechenmeister. Danach kannst du Prestige starten.",
+        "chc.titleD": "du bist ein Geteilt-Meister!",
+        "chc.footD": "Geteilt durch 1 bis {n} · {m}/{m} ⭐",
         "ev.found": "{a}/{b} gefunden",
         "ev.hintMarket": "Jedes Item gibt einen Boost und eine Strafe. In deiner Sammlung schaltest du immer nur eins ein.",
         "ev.hintColl": "Tippe auf ein Item, um es ein- oder auszuschalten. Es kann immer nur eins an sein. Mit i liest du, was es macht.",
@@ -6546,7 +6781,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "ev.isOn": "In deinem Profil an",
         "ev.full": { one: "Du hast schon ein Item an", other: "Du hast schon {n} Items an" },
         "pk.title": "So verdienst du jetzt Päckchen",
-        "pk.l1": "Du hast alle Sterne. Neue Päckchen verdienst du jetzt, indem du weiterspielst.",
+        "pk.l1": "Du hast alle Sterne der Reihen. Neue Päckchen verdienst du jetzt mit den Sternen beim Teilen und indem du weiterspielst.",
         "pk.l2": "Für alle {x} XP, die du in Runden verdienst, bekommst du ein Päckchen.",
         "pk.l3": "Eine schnelle Runde bringt auch Päckchen: unter {a} Sekunden 1 Päckchen, unter {b} Sekunden 2. Dafür brauchst du mindestens {m} richtige Antworten, mit mindestens {t} Reihen oder einer schlauen Runde.",
         "pk.l4": "Wie weit du bist, siehst du bei deinen Päckchen unter „Nächstes Päckchen“.",
@@ -7538,7 +7773,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 <h2 id="ch-title" class="ch-title">TAFELKAMPIOEN!</h2>
                 <div id="ch-tiles" class="ch-tiles" aria-hidden="true"></div>
                 <div class="ch-mid" aria-hidden="true">
-                    <div id="ch-trophy" class="ch-trophy">🏆</div>
+                    <div id="ch-trophy" class="ch-trophy"></div>
                     <div id="ch-count" class="ch-count"><b>0</b><span>/36</span></div>
                 </div>
                 <p id="ch-msg" class="ch-msg">Alle 12 tafels op 3 sterren: 36 van de 36! Jij kent de tafels van 1 tot en met 12 door en door. Hartelijk gefeliciteerd!</p>
@@ -7549,6 +7784,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         <button type="button" id="ch-back" class="bx-btn ghost">Terug</button>
                         <button type="button" id="ch-prest" class="bx-btn go hidden">🏅 Prestige</button>
                     </div>
+                    <p id="ch-next" class="ch-next hidden"></p>
                 </div>
             </div>
         </section>
@@ -7725,6 +7961,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         <div class="pp-lvlrow"><span id="pp-lvl" class="hp-lvl">LVL 1</span><span id="pp-xp" class="pp-xp">0 / 100 XP</span></div>
                         <div class="pp-bar"><div id="pp-fill" class="pp-fill"></div></div>
                     </div>
+                    <div id="pp-champ" class="st-card hidden">
+                        <h3 class="st-h">🏆 Kampioenen</h3>
+                        <div id="pp-cups" class="pp-cups"></div>
+                    </div>
                     <div class="st-card">
                         <h3 class="st-h">📊 Statistieken</h3>
                         <div id="pp-stats" class="pp-stats"></div>
@@ -7863,8 +8103,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             <div class="card start-card">
                 <div>
-                    <div class="section-label">Hoe wil je antwoorden?</div>
-                    <div class="mode-switch" role="group" aria-label="Invoermethode">
+                    <div class="section-label"><span id="top-label">Hoe wil je antwoorden?</span><span id="day-chip" class="day-chip hidden"></span></div>
+                    <div id="mode-switch" class="mode-switch" role="group" aria-label="Invoermethode">
                         <button type="button" id="btn-mode-mc" class="mode-btn active" aria-pressed="true">
                             <span aria-hidden="true">🔘</span>
                             <span>Meerkeuze</span>
@@ -7877,7 +8117,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 </div>
 
                 <div class="tables-toolbar">
-                    <span class="tables-heading">Kies je tafels<span id="mastery-total" class="mastery-total"></span></span>
+                    <span class="tables-heading"><span id="tables-title">Kies je tafels<span id="mastery-total" class="mastery-total"></span></span><span id="trk-seg" class="trk-seg hidden" role="group"><button type="button" data-op="x"></button><button type="button" data-op="d"></button></span></span>
                     <div class="pill-group">
                         <button type="button" id="btn-select-all" class="btn-pill btn-pill-primary">Alles</button>
                         <button type="button" id="btn-select-none" class="btn-pill">Niets</button>
@@ -8336,6 +8576,20 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         </div>
     </div>
 
+    <!-- Eerste deeltafel open: uitleg over delen (één keer per profiel) -->
+    <div id="dv-msg" class="bx-modal hidden" role="dialog" aria-modal="true">
+        <div class="bx-sheet bx-intro sh-msgsheet dv-sheet">
+            <div class="sh-msg-ico" aria-hidden="true">🔓</div>
+            <h3 id="dv-msg-h" class="bx-h"></h3>
+            <div id="dv-dots" class="dv-dots" aria-hidden="true"></div>
+            <p id="dv-msg-q" class="sh-msg-text"></p>
+            <div id="dv-msg-eq" class="dv-eq" role="img"></div>
+            <p id="dv-msg-a" class="sh-msg-text"></p>
+            <button type="button" id="dv-msg-go" class="bx-btn go"></button>
+            <button type="button" id="dv-msg-later" class="bx-btn ghost"></button>
+        </div>
+    </div>
+
     <!-- Uitleg sterren per tafel (?-knopje bij "Kies je tafels") -->
     <div id="st-tip" class="bx-modal hidden" role="dialog" aria-modal="true" aria-labelledby="st-tip-h">
         <div class="bx-sheet bx-intro">
@@ -8429,6 +8683,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         <button type="button" id="btn-modal-confirm-no" class="btn-confirm-no">Nee</button>
                     </div>
                 </div>
+
+                <div id="hm-tabs" class="trk-seg hm-tabs hidden" role="group"><button type="button" data-op="x"></button><button type="button" data-op="d"></button></div>
 
                 <div class="heatmap-legend">
                     <span class="legend-item"><span class="legend-dot ld-new"></span>Nieuw</span>
@@ -14009,15 +14265,22 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
         class StatsStore {
             constructor() {
-                this.statsKey = null;
+                this.id = null;
                 this.prefsKey = null;
-                this.data = {};
+                // Twee sporen: 'x' = keersommen, 'd' = deelsommen. Elk heeft zijn eigen statistiek; op = het spoor dat nu aan staat.
+                // Een deelsom staat onder dezelfde sleutel als zijn keersom: 56 : 7 = 8 hoort bij '8x7' in het spoor 'd'.
+                this.op = 'x';
+                this.sets = { x: {}, d: {} };
             }
+            get data() { return this.sets[this.op]; }
+            set data(v) { this.sets[this.op] = v; }
+            get statsKey() { return this.id ? `tafels_${this.id}_${this.op === 'd' ? 'd_' : ''}heatmap` : null; }
 
             useProfile(id) {
-                this.statsKey = `tafels_${id}_heatmap`;
+                this.id = id;
                 this.prefsKey = `tafels_${id}_prefs`;
-                this.data = this.loadJSON(this.statsKey, {});
+                this.op = 'x';
+                this.sets = { x: this.loadJSON(`tafels_${id}_heatmap`, {}), d: this.loadJSON(`tafels_${id}_d_heatmap`, {}) };
             }
 
             loadJSON(key, fallback) {
@@ -14211,7 +14474,64 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // Bereik van een speler (10 of 12). Wat buiten het bereik valt blijft bewaard, maar is verborgen.
             function rangeOf(id) { const r = readJSON(`tafels_${id}_range`, null); return r && r.max === 10 ? 10 : 12; }
             const activeTables = () => ALL_TABLES.filter((t) => t <= state.maxN);
-            const activeSelected = () => [...state.selectedTables].filter((t) => t >= 1 && t <= state.maxN);
+            const activeSelected = () => [...state.selectedTables].filter((t) => t >= 1 && t <= state.maxN && (!isDv() || dvOpen(t)));
+            // ----- sporen: keersommen ('x') en deelsommen ('d') -----
+            // Sterren, plafond, grootboek, bonusrondes en kampioen staan per spoor in een eigen sleutel (tk); XP, level, kaarten en
+            // winkel zijn gedeeld. inTrack(op, fn) rekent iets uit in een ander spoor en zet daarna alles terug.
+            const isDv = () => store.op === 'd';
+            const tk = (name) => pk((isDv() ? 'd_' : '') + name);
+            function inTrack(op, fn) {
+                const was = store.op;
+                store.op = op;
+                try { return fn(); } finally { store.op = was; }
+            }
+            let trkCaches = {};
+            const trkC = () => { const k = `${state.profileId}|${store.op}`; return trkCaches[k] || (trkCaches[k] = {}); };
+            // Een deeltafel gaat open bij DV_STARS sterren in dezelfde keertafel (in welk bereik dan ook) en blijft dan open
+            const DV_STARS = 2;
+            const dvOpen = (t) => inTrack('x', () => {
+                if (starsForTable(t) >= DV_STARS) return true;
+                const k = starKeepLoad();
+                return Math.max(Number(k[10][t]) || 0, Number(k[12][t]) || 0) >= DV_STARS;
+            });
+            const dvList = () => activeTables().filter(dvOpen);
+            const dvAny = () => !!state.profileId && dvList().length > 0;
+            const trkFull = (op) => inTrack(op, () => bxStarTotal() >= bxStarsMax());
+            const tblName = (t, op = store.op) => _t(op === 'd' ? 'dv.of' : 'tableOf', { t });
+            // ----- sommen tonen: tekens als eigen vormen (altijd rond en even dik) en een vakje voor het antwoord -----
+            // form: 'x' = 7 × 8 = ?   'd' = 56 : 7 = ?   'm' = ? × 7 = 56 (hoort bij delen)
+            const DV_SIGN = I18N.lang === 'en' ? '÷' : ':';
+            const opSvg = (cls, vb, d) => `<svg class="op ${cls}" viewBox="0 0 ${vb} 100" aria-hidden="true"><path class="sh" d="${d}" transform="translate(0 7)"/><path d="${d}"/></svg>`;
+            const OP_X = opSvg('op-x', 100, 'M16 16L84 84M84 16L16 84');
+            const OP_EQ = opSvg('op-eq', 94, 'M12 32H82M12 70H82');
+            const OP_D = DV_SIGN === ':' ? opSvg('op-d dots', 48, 'M24 22h.01M24 78h.01') : opSvg('op-d obel', 100, 'M12 50H88M50 14h.01M50 86h.01');
+            const ansBox = (v) => `<span class="ans${v === undefined ? '' : ' in'}">${v === undefined ? '?' : v}</span>`;
+            function sumHTML(q, v) {
+                const p = q.factor * q.table;
+                if (q.form === 'd') return `<span>${p}</span>${OP_D}<span>${q.table}</span>${OP_EQ}${ansBox(v)}`;
+                if (q.form === 'm') return `${ansBox(v)}${OP_X}<span>${q.table}</span>${OP_EQ}<span>${p}</span>`;
+                return `<span>${q.factor}</span>${OP_X}<span>${q.table}</span>${OP_EQ}${ansBox(v)}`;
+            }
+            function sumText(q, v) {
+                const p = q.factor * q.table;
+                if (q.form === 'd') return `${p} ${DV_SIGN} ${q.table} = ${v}`;
+                if (q.form === 'm') return `${v} × ${q.table} = ${p}`;
+                return `${q.factor} × ${q.table} = ${v}`;
+            }
+            const sumLine = (q) => sumText(q, q.answer);
+            function showSum(el, q) { el.innerHTML = sumHTML(q); el.setAttribute('aria-label', sumText(q, '?')); }
+            function fillAns(el, txt, cls) {
+                const b = el.querySelector('.ans');
+                if (!b) return;
+                b.textContent = txt === '' ? '?' : txt;
+                b.className = `ans${txt === '' ? '' : ' in'}${cls ? ' ' + cls : ''}`;
+            }
+            // Maakt van factor en tafel een vraag in het spoor dat aan staat; bij delen wisselen 56 : 7 en ? × 7 = 56 elkaar af
+            function makeSum(factor, table) {
+                if (!isDv()) return { factor, table, form: 'x', answer: factor * table };
+                return { factor, table, form: Math.random() < 0.5 ? 'd' : 'm', answer: factor };
+            }
+            const makeQuestion = (factor, table) => { const q = makeSum(factor, table); q.options = createDistractors(factor, table, q.answer); return q; };
             const saveXP = () => { try { if (state.profileId) safeStorage.set(pk('xp'), JSON.stringify({ xp: state.xp, level: state.level })); } catch (e) {} };
             // Prestige per speler: n = aantal keer (max PR_MAX), bank = XP van vóór de prestige (blijft uit te geven),
             // top = hoogste level ooit (avondmarkt blijft open). prhm = oude overzichten, pundo = terugzetpunt tot de volgende ronde.
@@ -14245,7 +14565,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 maxN: 12,
                 settingsFrom: 'profiles',
                 rangePending: 0,
-                selectedTables: new Set(ALL_TABLES),
+                sel: { x: new Set(ALL_TABLES), d: new Set(ALL_TABLES) },   // gekozen tafels per spoor
+                get selectedTables() { return this.sel[store.op]; },
                 inputMode: 'num',
                 questions: [],
                 currentIndex: 0,
@@ -14915,7 +15236,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             function persistPrefs() {
                 store.savePrefs({
-                    tables: Array.from(state.selectedTables),
+                    tables: Array.from(state.sel.x),
+                    tablesD: Array.from(state.sel.d),
+                    op: store.op,
                     mode: state.inputMode,
                     modeDefault: 2
                 });
@@ -15006,7 +15329,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (name === 'settings' && audio.ctx) audio.xmPrep();
                 document.body.classList.toggle('ev-night', name === 'evening');
                 sbSync(name);
-                if (name === 'start') { renderMastery(); bnRenderBanner(); setTimeout(() => { if (uniMaybeUnlock()) return; if (wnMaybeShow()) return; bnMaybeAnnounce(); evMaybeAnnounce(); shMaybeAnnounce(); nyOnStart(); }, 700); } else nyClear();
+                if (name === 'start') { renderMastery(); bnRenderBanner(); setTimeout(() => { if (uniMaybeUnlock()) return; if (wnMaybeShow()) return; bnMaybeAnnounce(); dvMaybeAnnounce(); evMaybeAnnounce(); shMaybeAnnounce(); nyOnStart(); }, 700); } else nyClear();
                 if (prevScreen === 'evening' && name !== 'evening') evLeave();
                 if (name === 'profiles') { renderProfiles(); xmBuddyIdle(); }
                 if (name === 'profile') { renderProfilePage(); setTimeout(() => { if (currentScreen === 'profile') uniMaybeUnlock(); }, 500); }
@@ -15048,17 +15371,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // van de laatste RECENT_N pogingen (oude fouten tellen na een tijdje niet meer mee).
             // Sommen die vóór v59 al gekend waren (toen was 2 keer genoeg), blijven onder de oude regel meetellen.
             const KNOWN_MIN = 4, KNOWN_ACC = 0.8;
-            let knownOld = null, knownOldFor = null;
             function knownOldLoad() {
-                if (knownOld && knownOldFor === state.profileId) return knownOld;
-                let d = readJSON(pk('known2'), null);
+                const c = trkC();
+                if (c.known) return c.known;
+                let d = readJSON(tk('known2'), null);
                 if (!Array.isArray(d)) {
                     d = [];
                     for (let t = 1; t <= 12; t++) for (let f = 1; f <= 12; f++) { const g = store.get(f, t); if (g && g.attempts >= 2 && g.accuracy >= KNOWN_ACC) d.push(`${f}x${t}`); }
-                    try { if (state.profileId) safeStorage.set(pk('known2'), JSON.stringify(d)); } catch (e) {}
+                    try { if (state.profileId) safeStorage.set(tk('known2'), JSON.stringify(d)); } catch (e) {}
                 }
-                knownOld = new Set(d); knownOldFor = state.profileId;
-                return knownOld;
+                c.known = new Set(d);
+                return c.known;
             }
             const isKnownStat = (g, key, old) => !!g && g.racc >= KNOWN_ACC - 1e-9 && (g.attempts >= KNOWN_MIN || (g.attempts >= 2 && !!old && old.has(key)));
             const isKnown = (f, t) => isKnownStat(store.get(f, t), `${f}x${t}`, knownOldLoad());
@@ -15080,39 +15403,47 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             // Sterrenplafond: per ronde kan er hoogstens één ster bij komen. starcap = per tafel het aantal sterren
             // dat je al "verdiend" hebt; de getoonde sterren zijn nooit meer dan dat. Bestaande profielen houden wat ze hebben.
-            let starCapCache = null, starCapFor = null;
             function starCapLoad() {
-                if (starCapCache && starCapFor === state.profileId) return starCapCache;
-                let d = readJSON(pk('starcap'), null);
+                const c = trkC();
+                if (c.cap) return c.cap;
+                let d = readJSON(tk('starcap'), null);
                 if (!d || typeof d !== 'object') {
                     d = {};
                     for (let t = 1; t <= 12; t++) { const v = Math.max(starsRaw(t, 10), starsRaw(t, 12)); if (v > 0) d[t] = v; }
-                    try { if (state.profileId) safeStorage.set(pk('starcap'), JSON.stringify(d)); } catch (e) {}
+                    try { if (state.profileId) safeStorage.set(tk('starcap'), JSON.stringify(d)); } catch (e) {}
                 }
-                starCapCache = d; starCapFor = state.profileId;
+                c.cap = d;
                 return d;
             }
             function starCapReset() {
-                starCapCache = {}; starCapFor = state.profileId;
-                starKeepCache = { 10: {}, 12: {} }; starKeepFor = state.profileId;
-                try { if (state.profileId) safeStorage.set(pk('starcap'), '{}'); } catch (e) {}
-                try { if (state.profileId) safeStorage.set(pk('starkeep'), JSON.stringify(starKeepCache)); } catch (e) {}
+                const c = trkC();
+                c.cap = {}; c.keep = { 10: {}, 12: {} };
+                try { if (state.profileId) safeStorage.set(tk('starcap'), '{}'); } catch (e) {}
+                try { if (state.profileId) safeStorage.set(tk('starkeep'), JSON.stringify(c.keep)); } catch (e) {}
+            }
+            // Statistieken en sterren van beide sporen leegmaken (wisknop en prestige); het grootboek blijft hier buiten
+            function wipeTracks() {
+                ['x', 'd'].forEach((op) => inTrack(op, () => {
+                    store.clearStats();
+                    starCapReset();
+                    trkC().known = new Set();
+                    try { if (state.profileId) safeStorage.set(tk('known2'), '[]'); } catch (e) {}
+                }));
+                trkCheck();
             }
             // Verdiende sterren blijven: per bereik (10/12) onthouden we per tafel de hoogste getoonde sterren (starkeep).
             // Een som die weer fout gaat, kleurt in het overzicht terug, maar de ster gaat niet meer weg.
             // Alleen bewust opnieuw beginnen (statistieken wissen, prestige) zet dit terug via starCapReset.
-            let starKeepCache = null, starKeepFor = null;
-            function starKeepRead(id) {
-                const d = readJSON(`tafels_${id}_starkeep`, null);
+            function starKeepRead(id, op = store.op) {
+                const d = readJSON(`tafels_${id}_${op === 'd' ? 'd_' : ''}starkeep`, null);
                 const o = (d && typeof d === 'object') ? d : {};
                 if (!o[10] || typeof o[10] !== 'object') o[10] = {};
                 if (!o[12] || typeof o[12] !== 'object') o[12] = {};
                 return o;
             }
             function starKeepLoad() {
-                if (starKeepCache && starKeepFor === state.profileId) return starKeepCache;
-                starKeepCache = starKeepRead(state.profileId); starKeepFor = state.profileId;
-                return starKeepCache;
+                const c = trkC();
+                return c.keep || (c.keep = starKeepRead(state.profileId));
             }
             function starsForTable(t, n = state.maxN) {
                 const now = Math.min(starsRaw(t, n), Math.floor(Number(starCapLoad()[t]) || 0));
@@ -15120,7 +15451,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const had = Math.min(3, Math.floor(Number(keep[r][t]) || 0));
                 if (now > had) {
                     keep[r][t] = now;
-                    try { if (state.profileId) safeStorage.set(pk('starkeep'), JSON.stringify(keep)); } catch (e) {}
+                    try { if (state.profileId) safeStorage.set(tk('starkeep'), JSON.stringify(keep)); } catch (e) {}
                     return now;
                 }
                 return had;
@@ -15136,7 +15467,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
                 if (!best) return;
                 cap[best] = (Math.floor(Number(cap[best]) || 0)) + 1;
-                try { if (state.profileId) safeStorage.set(pk('starcap'), JSON.stringify(cap)); } catch (e) {}
+                try { if (state.profileId) safeStorage.set(tk('starcap'), JSON.stringify(cap)); } catch (e) {}
             }
 
             function starSnapshot(n = state.maxN) {
@@ -15144,6 +15475,110 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 for (let t = 1; t <= n; t++) o[t] = starsForTable(t, n);
                 return o;
             }
+
+            // ----- schakelaar Keer/Delen (startscherm) -----
+            // Verborgen tot de eerste deeltafel open is. pk('dv') = { intro: uitleg gezien, n: aantal open deeltafels bij het laatste
+            // bezoek aan Delen }; zijn het er meer, dan staat er "nieuw" bij.
+            const trkSeg = document.getElementById('trk-seg');
+            const dvState = () => { const d = readJSON(pk('dv'), null) || {}; return { intro: !!d.intro, n: Math.max(0, Number(d.n) || 0) }; };
+            const dvSave = (d) => { try { if (state.profileId) safeStorage.set(pk('dv'), JSON.stringify(d)); } catch (e) {} };
+            function trkRender() {
+                const open = state.profileId ? dvList().length : 0;
+                const was = trkSeg.classList.contains('hidden');
+                trkSeg.classList.toggle('hidden', !open);
+                document.getElementById('tables-title').classList.toggle('hidden', !!open);
+                // Is er een deeltafel open, dan staat Keer/Delen groot bovenaan en schuift Meerkeuze/Cijfers naar de regel met Alles en Niets
+                const mode = document.getElementById('mode-switch'), head = document.querySelector('.tables-heading');
+                const two = mode.parentNode === head, help = document.getElementById('st-help');
+                if (two !== !!open) {
+                    const top = document.getElementById('top-label').closest('div').parentNode;
+                    top.append(open ? trkSeg : mode);
+                    head.append(open ? mode : trkSeg);
+                    // het ?-knopje (uitleg sterren) gaat mee naar de regel erboven, bij de sterrentellers
+                    (open ? document.getElementById('top-label').parentNode : document.querySelector('.pill-group')).append(help);
+                    document.getElementById('screen-start').classList.toggle('two', !!open);
+                    document.getElementById('top-label').textContent = _t(open ? 'dv.what' : 'h.hoe_wil_je_antwoorden');
+                }
+                document.getElementById('screen-start').classList.toggle('dv', isDv());
+                const days = readDayStreak(), chip = document.getElementById('day-chip');
+                chip.classList.toggle('hidden', !open || days < 1);
+                chip.textContent = days > 0 ? '🔥 ' + _t('days', { n: days }) : '';
+                if (!open) return;
+                const ds = dvState();
+                if (isDv() ? ds.n !== open : ds.n > open) { ds.n = open; dvSave(ds); }
+                const fresh = !isDv() && open > ds.n;
+                trkSeg.classList.toggle('fresh', fresh);
+                trkSeg.querySelectorAll('[data-op]').forEach((b) => {
+                    const op = b.dataset.op, on = op === store.op, n = inTrack(op, () => bxStarTotal());
+                    const full = n >= bxStarsMax();
+                    b.classList.toggle('on', on);
+                    b.setAttribute('aria-pressed', String(on));
+                    b.setAttribute('aria-label', `${_t('dv.seg.' + op)}, ${n}/${bxStarsMax()} ★`);
+                    b.innerHTML = `${op === 'd' ? OP_D : OP_X}<span class="trk-w">${_t('dv.seg.' + op)}</span>${op === 'd' && fresh ? `<em>${_t('new')}</em>` : `<small><i>${full ? '🏆' : '★'}</i>${n}</small>`}`;
+                });
+                if (was && fresh) flashEl(trkSeg, 'pop', 700);
+            }
+            function setTrack(op) {
+                op = op === 'd' && dvAny() ? 'd' : 'x';
+                if (op !== store.op) store.op = op;
+                if (activeSelected().length === 0) (isDv() ? dvList() : activeTables()).forEach((t) => state.selectedTables.add(t));
+                syncTablesUI();
+            }
+            // Zijn alle deeltafels weer dicht (gewist, prestige), dan terug naar de keersommen
+            function trkCheck() { if (isDv() && !dvAny()) setTrack('x'); }
+            trkSeg.addEventListener('click', (e) => {
+                const b = e.target.closest('[data-op]');
+                if (!b) return;
+                const op = b.dataset.op;
+                if (op === store.op) {
+                    // nog een tik op een volle stand opent het kampioensscherm
+                    if (trkFull(op) && champSeen(champLoad(op))) { audio.playTap(); champOpen(op, 'start'); }
+                    return;
+                }
+                audio.playTap();
+                setTrack(op);
+                tableWave();
+            });
+            els.tableButtons.forEach((b) => b.insertAdjacentHTML('afterbegin', OP_D));
+
+            // ----- uitleg bij de eerste deeltafel (één keer) -----
+            const dvMsgEl = document.getElementById('dv-msg');
+            let dvMsgT = 0;
+            function dvMsgClose() { dvMsgEl.classList.add('hidden'); }
+            function dvMaybeAnnounce() {
+                if (!state.profileId || currentScreen !== 'start' || !bxOverlaysClosed() || !bnMsgEl.classList.contains('hidden')) return;
+                const open = dvList(), ds = dvState();
+                if (ds.intro || !open.length) return;
+                ds.intro = true;
+                dvSave(ds);
+                // Bij meer open tafels (bestaande spelers) is een kleine tafel het duidelijkst; door 1 delen legt niets uit
+                const t = dvMsgT = open.find((x) => x > 1) || 1;
+                const n = t > 6 ? 3 : 5;
+                const eq = `${n * t} ${DV_SIGN} ${t} = ${n}`;
+                document.getElementById('dv-msg-h').textContent = open.length > 1 ? _t('dv.introMany') : _t('dv.intro', { t });
+                document.getElementById('dv-dots').innerHTML = `<u style="--dc:${t > 6 ? 4 : (t > 2 ? 2 : 1)}">${'<s></s>'.repeat(t)}</u>`.repeat(n);
+                document.getElementById('dv-msg-q').textContent = _t('dv.introQ', { p: n * t, t });
+                const eqEl = document.getElementById('dv-msg-eq');
+                eqEl.innerHTML = `<span>${n * t}</span>${OP_D}<span>${t}</span>${OP_EQ}<b>${n}</b>`;
+                eqEl.setAttribute('aria-label', eq);
+                document.getElementById('dv-msg-a').textContent = _t('dv.introA', { n, t, p: n * t });
+                document.getElementById('dv-msg-go').textContent = _t('dv.try');
+                document.getElementById('dv-msg-later').textContent = _t('dv.later');
+                dvMsgEl.setAttribute('aria-label', document.getElementById('dv-msg-h').textContent);
+                dvMsgEl.classList.remove('hidden');
+                audio.playBoostPing();
+                buzz([20, 40, 20]);
+            }
+            document.getElementById('dv-msg-go').addEventListener('click', () => {
+                audio.playTap();
+                dvMsgClose();
+                // Alleen deze tafel aan, zodat de eerste ronde klein en duidelijk is
+                dvList().forEach((t) => { if (t !== dvMsgT) state.sel.d.delete(t); });
+                state.sel.d.add(dvMsgT);
+                setTrack('d');
+                tableWave();
+            });
+            document.getElementById('dv-msg-later').addEventListener('click', () => { audio.playTap(); dvMsgClose(); setTimeout(() => { evMaybeAnnounce(); shMaybeAnnounce(); }, 350); });
 
             const dayKey = (offsetDays) => new Date(Date.now() - offsetDays * 864e5).toLocaleDateString('sv-SE');
 
@@ -15167,6 +15602,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             function renderMastery() {
                 const nMax = state.maxN;
+                const dv = isDv();
                 let total = 0;
                 const perTable = els.tableButtons.map((btn) => { const t = Number(btn.dataset.table); return t <= nMax ? starsForTable(t, nMax) : 0; });
                 perTable.forEach((n) => { total += n; });
@@ -15178,7 +15614,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     if (!el) { el = document.createElement('span'); el.className = 'stars'; btn.appendChild(el); }
                     el.innerHTML = [0, 1, 2].map((k) => `<i class="${k < n ? 'on' : ''}">★</i>`).join('');
                     btn.classList.toggle('mastered', allMastered);
+                    // Delen: het deelteken voor het getal, en een slotje zolang de keertafel nog geen 2 sterren heeft
+                    const t = Number(btn.dataset.table), lk = dv && !dvOpen(t);
+                    if (btn.classList.contains('lk') !== lk) {
+                        btn.classList.toggle('lk', lk);
+                        btn.querySelectorAll('.lk-i').forEach((x) => x.remove());
+                        if (lk) btn.insertAdjacentHTML('beforeend', '<span class="lk-i" aria-hidden="true">🔒</span>');
+                    }
+                    if (dv) btn.setAttribute('aria-label', _t(lk ? 'dv.locked' : 'dv.of', { t })); else btn.removeAttribute('aria-label');
                 });
+                trkRender();
                 const ds = readDayStreak();
                 const hpL = document.getElementById('hp-lvl');
                 if (hpL) {
@@ -15228,6 +15673,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     const secs = end === 'ok' ? state.roundElapsedSec
                         : (now - state.roundStartTime - (state.quizHiddenAt ? now - state.quizHiddenAt : 0)) / 1000;
                     const e = Object.assign(rlogBase(state.roundKind === 'smart' ? 's' : 'n', end), {
+                        op: store.op,
                         tb: [...new Set(asked.map((q) => q.table))].sort((a, b) => a - b),
                         r: state.maxN,
                         m: state.inputMode, ty: state.roundNum ? 1 : 0,
@@ -15253,7 +15699,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 try {
                     const el = Math.max(0, ((bn.phase === 'pause' ? bn.pausedAt : performance.now()) - bn.t0) / 1000);
                     rlogPush(Object.assign(rlogBase('b', why), {
-                        tb: [bn.table], r: state.maxN, m: state.inputMode,
+                        op: bn.op, tb: [bn.table], r: state.maxN, m: state.inputMode,
                         q: bn.correct + bn.wrong, c: bn.correct, w: bn.wrong,
                         s: Math.round(Math.min(el, BN_SECONDS) * 10) / 10,
                         xp: bn.xp, lv: [bn.lvlBefore, state.level]
@@ -15271,7 +15717,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const stars = state.score >= 18 ? 3 : (state.score >= 14 ? 2 : (state.score >= 10 ? 1 : 0));
 
                 // Nieuwe tafelsterren (met bonus-XP): alleen wat het grootboek nog niet kent, en alleen voor tafels uit deze ronde
-                const before = state.starsBefore || {};
                 const askedT = new Set(state.questions.map((q) => q.table));
                 starCapAdvance(askedT);
                 const now = starSnapshot();
@@ -15322,7 +15767,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const usedCards = state.boost.cards.slice();
                 let extraGain = 0;
                 let fastPack = false;
-                if (bxStarTotal(before) >= bxStarsMax()) {
+                if (state.endBefore) {
                     bxD.xpAcc = (bxD.xpAcc || 0) + total;
                     const px = Math.floor(bxD.xpAcc / BX_ENDGAME_XP);
                     bxD.xpAcc -= px * BX_ENDGAME_XP;
@@ -15337,9 +15782,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const best = readJSON(pk('best'), { xp: 0 });
                 const last = readJSON(pk('last'), null);
                 const newRecord = (best.xp || 0) > 0 && total > best.xp;
-                const faster = !newRecord && !!last && state.score >= last.score && state.roundElapsedSec < last.time - 1;
+                const faster = !newRecord && !!last && (last.op || 'x') === store.op && state.score >= last.score && state.roundElapsedSec < last.time - 1;
                 safeStorage.set(pk('best'), JSON.stringify({ xp: Math.max(best.xp || 0, total) }));
-                safeStorage.set(pk('last'), JSON.stringify({ score: state.score, time: state.roundElapsedSec }));
+                safeStorage.set(pk('last'), JSON.stringify({ score: state.score, time: state.roundElapsedSec, op: store.op }));
                 // Persoonlijke records voor de profielpagina: langste reeks goede antwoorden en snelste ronde (minstens BX_FAST_MIN goed)
                 const rec = readJSON(pk('rec'), {});
                 const nrec = { streak: Math.max(rec.streak || 0, state.bestStreak || 0), fast: rec.fast || 0 };
@@ -15366,12 +15811,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (typeXP > 0) rows.push({ icon: '⌨️', label: _t('vx.typed'), sub: _t('vx.typedSub'), value: typeXP });
                 if (smartXP > 0) rows.push({ icon: '🧠', label: _t('vx.smart'), sub: _t('vx.smartSub'), value: smartXP });
                 newStars.slice(0, 3).forEach((ns) => {
-                    rows.push({ icon: '⭐', label: _t('tableOf', { t: ns.t }), sub: `${'★'.repeat(ns.n)}${'☆'.repeat(3 - ns.n)} · ${_t('vx.newStar')}`, value: ns.xp, big: true, ns: true });
+                    rows.push({ icon: '⭐', label: tblName(ns.t), sub: `${'★'.repeat(ns.n)}${'☆'.repeat(3 - ns.n)} · ${_t('vx.newStar')}`, value: ns.xp, big: true, ns: true });
                 });
                 if (newStars.length > 3) {
                     const rest = newStars.slice(3);
                     rows.push({ icon: '⭐', label: _t('vx.moreStars', { n: rest.length }), sub: _t('vx.moreStarsSub'), value: rest.reduce((a, x) => a + x.xp, 0), big: true });
                 }
+                // Keertafel op 2 sterren: de deeltafel met hetzelfde getal is nu open
+                if (!isDv()) dvList().filter((x) => !(state.dvBefore || []).includes(x)).slice(0, 2).forEach((x) => {
+                    rows.push({ icon: '🔓', label: _t('dv.row', { t: x }), sub: _t('dv.rowSub', { t: x }), value: 0, txt: _t('new'), big: true, ns: true });
+                });
                 if (usedCards.length && state.boost.total > 0) {
                     rows.push({ icon: '📦', label: _t('vx.boost'), sub: usedCards.map((id) => BX_BY_ID[id].name).join(', '), value: state.boost.total, boost: true });
                 }
@@ -15422,7 +15871,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 renderMastery();
                 els.tableButtons.forEach((btn) => {
                     const num = Number(btn.dataset.table);
-                    const active = state.selectedTables.has(num);
+                    const active = state.selectedTables.has(num) && !btn.classList.contains('lk');
                     btn.classList.toggle('selected', active);
                     btn.setAttribute('aria-pressed', String(active));
                 });
@@ -15444,6 +15893,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             els.tableButtons.forEach((btn) => {
                 const num = Number(btn.dataset.table);
                 bindFastTap(btn, () => {
+                    if (isDv() && !dvOpen(num)) {
+                        audio.playTick();
+                        showToast(_t('dv.locked', { t: num }));
+                        return;
+                    }
                     if (state.selectedTables.has(num)) state.selectedTables.delete(num);
                     else state.selectedTables.add(num);
                     audio.playTick();
@@ -15462,7 +15916,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             });
 
             bindFastTap(els.btnSelectNone, () => {
-                activeTables().forEach((t) => state.selectedTables.delete(t));
+                (isDv() ? dvList() : activeTables()).forEach((t) => state.selectedTables.delete(t));
                 audio.playTick();
                 syncTablesUI();
                 tableWave();
@@ -15645,6 +16099,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             function createDistractors(factor, table, answer) {
                 const set = new Set();
+                // Delen: getallen vlak bij het antwoord (en het getal waardoor je deelt), altijd binnen het bereik
+                if (isDv()) {
+                    const near = shuffle([1, -1, 2, -2]).concat(shuffle([3, -3, table - answer])).map((d) => answer + d);
+                    for (const v of near) if (set.size < 3 && v !== answer && v >= 1 && v <= state.maxN) set.add(v);
+                    return shuffle([answer, ...set]);
+                }
                 const candidates = [
                     (factor + 1) * table,
                     (factor - 1) * table,
@@ -15689,9 +16149,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const all = [];
                 const nMax = state.maxN;
                 for (let table = 1; table <= nMax; table++) {
+                    if (isDv() && !dvOpen(table)) continue;
                     for (let factor = 1; factor <= nMax; factor++) {
                         const st = store.get(factor, table);
-                        all.push({ factor, table, answer: factor * table, st, cat: classifySum(st) });
+                        all.push({ factor, table, st, cat: classifySum(st) });
                     }
                 }
                 const sel = state.selectedTables;
@@ -15739,12 +16200,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             function generateSmartQuestions() {
-                return pickSmartSums().map((it) => ({
-                    factor: it.factor,
-                    table: it.table,
-                    answer: it.answer,
-                    options: createDistractors(it.factor, it.table, it.answer)
-                }));
+                return pickSmartSums().map((it) => makeQuestion(it.factor, it.table));
             }
 
             // Gewone ronde: alleen sommen uit de gekozen tafels. Past alles in de ronde, dan komt eerst elke som één keer;
@@ -15783,7 +16239,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const pool = [];
                 for (const table of tables) {
                     for (let factor = 1; factor <= state.maxN; factor++) {
-                        pool.push({ factor, table, answer: factor * table });
+                        pool.push({ factor, table });
                     }
                 }
                 const w = new Map(pool.map((it) => [sumKey(it), sumWeight(it)]));
@@ -15800,10 +16256,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     for (const it of cand) { r -= w.get(sumKey(it)); if (r < 0) { pick = it; break; } }
                     add(pick);
                 }
-                return spreadOrder(list).map((it) => ({
-                    ...it,
-                    options: createDistractors(it.factor, it.table, it.answer)
-                }));
+                return spreadOrder(list).map((it) => makeQuestion(it.factor, it.table));
             }
 
             // Fout in een gewone ronde: de som komt een paar vragen later nog één keer terug (als hij niet al terugkomt).
@@ -15834,13 +16287,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const okKnown = (p) => isKnown(qs[p].factor, qs[p].table);
                 const p = near.find(okDup) ?? near.find(okKnown) ?? spots.find(okDup) ?? spots.find(okKnown);
                 if (p === undefined) return;
-                qs[p] = { factor: q.factor, table: q.table, answer: q.answer, options: createDistractors(q.factor, q.table, q.answer) };
+                qs[p] = makeQuestion(q.factor, q.table);
             }
 
             /**
              * Numerieke invoer helpers
              */
             function updateNumDisplay() {
+                fillAns(els.questionText, state.numericInput);   // het antwoord verschijnt ook in het vakje van de som
                 if (state.numericInput.length === 0) {
                     els.numValue.textContent = '?';
                     els.numDisplay.classList.add('placeholder');
@@ -15867,7 +16321,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             function appendDigit(digit) {
                 if (!state.isAnswering || state.inputMode !== 'num') return;
-                if (state.numericInput.length >= 3) return;
+                if (state.numericInput.length >= (isDv() ? 2 : 3)) return;
                 state.numericInput = state.numericInput === '0' ? digit : state.numericInput + digit;
                 audio.playTick();
                 updateNumDisplay();
@@ -15916,7 +16370,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 state.roundXP = 0;
                 state.mistakes = [];
                 state.isAnswering = false;
-                state.starsBefore = starSnapshot();
+                state.endBefore = trkFull('x');   // alle tafelsterren al vóór deze ronde: dan tellen ronde-XP en snelle rondes voor pakjes
+                state.dvBefore = dvList();
                 state.levelBefore = state.level;
                 state.xpBefore = state.xp;
                 state.shownLevel = state.level;
@@ -15988,7 +16443,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
                 els.questionNumber.textContent = String(num);
                 setFill(els.progressBar, (num / TOTAL_QUESTIONS) * 100);
-                els.questionText.textContent = `${q.factor} × ${q.table} = ?`;
+                showSum(els.questionText, q);
                 flashEl(els.questionText, 'q-in', 520);
                 els.feedbackBanner.className = 'feedback-line';
                 showDiffLook(classifySum(store.get(q.factor, q.table)));
@@ -16030,6 +16485,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     if (state.ansT) state.ansT.push(Math.round(durationSec * 10));
                     if (!correct) requeueWrong(state.currentIndex);
 
+                    fillAns(els.questionText, String(chosen), correct ? 'ok' : 'bad');
                     if (isNum) {
                         setNumpadDisabled(true);
                         els.numCursor.classList.add('hidden');
@@ -16142,6 +16598,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         state.mistakes.push({
                             factor: q.factor,
                             table: q.table,
+                            form: q.form,
                             answer: q.answer,
                             chosen
                         });
@@ -16156,7 +16613,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             });
                         }
 
-                        els.feedbackBanner.textContent = `${q.factor} × ${q.table} = ${q.answer}`;
+                        els.feedbackBanner.textContent = sumLine(q);
                         els.feedbackBanner.className = 'feedback-line visible err';
                         nextDelay = 1000;
                     }
@@ -16962,7 +17419,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 ], { duration: 240, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)', fill: 'backwards' });
                 vxAnim(row.querySelector('.hl'), [{ opacity: 0.55 }, { opacity: 0 }], { duration: 420, easing: 'ease-out' });
                 vxAnim(row.querySelector('.vx-ico'), [{ transform: 'scale(0.4) rotate(-20deg)' }, { transform: 'scale(1.18) rotate(4deg)', offset: 0.6 }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)', fill: 'backwards' });
-                d.rolls.push({ i, t0: r.t, t1: r.lock, v: Math.abs(d.rowsData[i].value), f: d.fracs[i], el: row.querySelector('.n'), bar: row.querySelector('.bar i'), last: -1 });
+                if (!d.rowsData[i].txt) d.rolls.push({ i, t0: r.t, t1: r.lock, v: Math.abs(d.rowsData[i].value), f: d.fracs[i], el: row.querySelector('.n'), bar: row.querySelector('.bar i'), last: -1 });
                 // een lichtstreep van de waarde naar de kern
                 if (vxParts()) {
                     const p = d.rowPos[i];
@@ -16973,7 +17430,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function vxRowLock(d, i) {
                 const row = d.rowEls[i];
                 d.rolls = d.rolls.filter((r) => r.i !== i);
-                row.querySelector('.n').textContent = fmtN(Math.abs(d.rowsData[i].value));
+                if (!d.rowsData[i].txt) row.querySelector('.n').textContent = fmtN(Math.abs(d.rowsData[i].value));
                 row.querySelector('.bar i').style.transform = `translateX(${(d.fracs[i] - 1) * 100}%)`;
                 row.classList.add('lock');
                 // de cijfers klikken vast: een kleine duw
@@ -17209,7 +17666,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 d.chest.classList.add('open');
                 d.rowEls.forEach((row, i) => {
                     row.classList.add('in', 'lock');
-                    row.querySelector('.n').textContent = fmtN(Math.abs(d.rowsData[i].value));
+                    if (!d.rowsData[i].txt) row.querySelector('.n').textContent = fmtN(Math.abs(d.rowsData[i].value));
                     row.querySelector('.bar i').style.transform = `translateX(${(d.fracs[i] - 1) * 100}%)`;
                 });
                 d.nsRows.forEach((i) => d.rowEls[i].classList.add('glow'));
@@ -17415,7 +17872,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     row.querySelector('.vx-ico').textContent = r.icon;
                     row.querySelector('.vx-lab').textContent = r.label;
                     row.querySelector('.vx-sub').textContent = r.sub;
-                    row.querySelector('.sg').textContent = r.value < 0 ? '−' : '+';
+                    row.querySelector('.sg').textContent = r.txt ? '' : (r.value < 0 ? '−' : '+');
+                    if (r.txt) { row.classList.add('txt'); row.querySelector('.n').textContent = r.txt; }
                     host.appendChild(row);
                     if (r.ns) nsRows.push(i);
                     return row;
@@ -17575,9 +18033,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             function updateHeatmapDetail(detailEl, factor, table) {
                 const stats = store.get(factor, table);
-                const prod = factor * table;
+                const sum = sumLine({ factor, table, form: isDv() ? 'd' : 'x', answer: isDv() ? factor : factor * table });
                 if (!stats) {
-                    detailEl.innerHTML = `<span class="hd-title"><strong>${factor} × ${table} = ${prod}</strong></span><span class="hd-line">${_t('hm.notAsked')}</span>`;
+                    detailEl.innerHTML = `<span class="hd-title"><strong>${sum}</strong></span><span class="hd-line">${_t('hm.notAsked')}</span>`;
                     return;
                 }
                 const known = isKnown(factor, table);
@@ -17591,27 +18049,30 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const dk = classifySum(stats);
                 // v76.1: pittig/eindbaas als vriendelijke zin op de derde regel (die was meestal leeg)
                 const dtx = dk === 'boss' || dk === 'hard' ? `<span class="hd-line hd-dt ${dk}">${DIFF_TIERS[dk].icon} ${_t('hm.dt.' + dk, { x: DIFF_TIERS[dk].mult })}</span>` : '';
-                detailEl.innerHTML = `<span class="hd-title"><strong>${factor} × ${table} = ${prod}</strong> (${info.label})${need > 0 ? ` · <span class="hd-need">${_t('hm.need', { n: need })}</span>` : ''}</span>`
+                detailEl.innerHTML = `<span class="hd-title"><strong>${sum}</strong> (${info.label})${need > 0 ? ` · <span class="hd-need">${_t('hm.need', { n: need })}</span>` : ''}</span>`
                     + `<span class="hd-line"><strong class="hd-count">${times}</strong> · ${_t('hm.right', { n: stats.correct })}`
                     + `${wrong > 0 ? `, ${_t('hm.wrong', { n: wrong })}` : ''} · ${accPct}% · ${_t('hm.avg')} <strong class="hd-time">${avgStr} s</strong></span>` + dtx;
             }
 
-            function renderHeatmapMatrix(gridEl, detailEl) {
+            // In het spoor 'd' is een kolom een deeltafel: het vakje 56 in kolom 7 is de som 56 : 7
+            function renderHeatmapMatrix(gridEl, detailEl, op = store.op) { inTrack(op, () => hmFill(gridEl, detailEl, op)); }
+            function hmFill(gridEl, detailEl, op) {
+                const dv = op === 'd', open = dv ? dvList() : [];
                 const nMax = state.maxN;
                 gridEl.innerHTML = '';
                 gridEl.style.setProperty('--hm-n', String(nMax + 1));
                 gridEl.style.setProperty('--hm-c', String(nMax));
-                document.querySelectorAll('.hm-title-n').forEach((el) => { el.textContent = `${nMax}×${nMax} Heatmap`; });
+                document.querySelectorAll('.hm-title-n').forEach((el) => { el.textContent = dv ? _t('dv.title') : `${nMax}×${nMax} Heatmap`; });
 
                 const corner = document.createElement('div');
                 corner.className = 'hm-head';
-                corner.textContent = '×';
+                corner.textContent = dv ? DV_SIGN : '×';
                 gridEl.appendChild(corner);
 
                 for (let t = 1; t <= nMax; t++) {
                     const colHead = document.createElement('div');
                     colHead.className = 'hm-head col';
-                    colHead.textContent = String(t);
+                    colHead.textContent = dv && !open.includes(t) ? '🔒' : String(t);
                     gridEl.appendChild(colHead);
                 }
 
@@ -17628,6 +18089,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         cell.type = 'button';
                         cell.className = `hm-cell ${info.cls}`.trim();
                         cell.textContent = String(f * t);
+                        if (dv && !open.includes(t)) cell.classList.add('hm-lk');
                         // Eindbazen (zelfde indeling als in de ronde) krijgen een gouden rand en een draakje in de hoek;
                         // pittige sommen (v92) alleen een dun rood streepje onderin, zodat het rooster rustig blijft
                         const dk = classifySum(stats);
@@ -17640,12 +18102,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             mk.textContent = DIFF_TIERS[dk].icon;
                             cell.appendChild(mk);
                         }
-                        cell.setAttribute('aria-label', _t('aria.cell', { a: f, b: t, c: f * t }));
+                        cell.setAttribute('aria-label', dv ? _t('aria.cellD', { a: f * t, b: t, c: f }) : _t('aria.cell', { a: f, b: t, c: f * t }));
 
                         const selectCell = () => {
                             gridEl.querySelectorAll('.active-cell').forEach((c) => c.classList.remove('active-cell'));
                             cell.classList.add('active-cell');
-                            updateHeatmapDetail(detailEl, f, t);
+                            inTrack(op, () => updateHeatmapDetail(detailEl, f, t));
                         };
 
                         cell.addEventListener('mouseenter', selectCell);
@@ -17668,7 +18130,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (rs.newRecord) chips.push('🏆 ' + _t('sum.record'));
                 if (rs.faster) chips.push('⏱️ ' + _t('sum.faster'));
                 if (rs.levelAfter > rs.levelBefore) chips.push(`⬆️ ${_t('sum.level', { n: rs.levelAfter })}`);
-                rs.newStars.forEach((ns) => chips.push(`⭐ ${_t('tableOf', { t: ns.t })}: ${'★'.repeat(ns.n)}`));
+                rs.newStars.forEach((ns) => chips.push(`⭐ ${tblName(ns.t)}: ${'★'.repeat(ns.n)}`));
                 if (rs.dayStreak >= 1) chips.push(`🔥 ${_t('sum.days', { n: rs.dayStreak })}`);
                 const exEl = document.getElementById('summary-extras');
                 exEl.innerHTML = chips.map((c) => `<span class="extra-chip">${c}</span>`).join('');
@@ -17680,7 +18142,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     state.mistakes.forEach((m) => {
                         const chip = document.createElement('span');
                         chip.className = 'mistake-chip';
-                        chip.innerHTML = `${m.factor} × ${m.table} = <span class="bad">${m.chosen}</span><span class="good">${m.answer}</span>`;
+                        chip.innerHTML = sumText(m, `<span class="bad">${m.chosen}</span><span class="good">${m.answer}</span>`);
                         els.mistakesList.appendChild(chip);
                     });
                 } else {
@@ -17754,7 +18216,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             ['pointerup', 'touchend', 'mousedown', 'keydown', 'click'].forEach((t) => window.addEventListener(t, navOnAct, { capture: true, passive: true }));
             function navBackStep() {
                 if (bxCloseTopLayer()) return;
-                if (currentScreen === 'boost' || currentScreen === 'champ') showScreen('start');
+                if (currentScreen === 'champ') champBack();
+                else if (currentScreen === 'boost') showScreen('start');
                 else if (!els.modalHeatmap.classList.contains('hidden')) els.modalHeatmap.classList.add('hidden');
                 else if (currentScreen === 'settings') { state.rangePending = 0; showScreen(state.settingsFrom); }   // zoals de Terug-knop
                 else if (currentScreen === 'evening') {
@@ -17884,10 +18347,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             bindHoldReset(els.btnResetStats, () => els.resetConfirmBar.classList.remove('hidden'));
             bindFastTap(els.btnCancelReset, () => els.resetConfirmBar.classList.add('hidden'));
             bindFastTap(els.btnConfirmReset, () => {
-                store.clearStats();
-                starCapReset();
-                knownOld = new Set(); knownOldFor = state.profileId;
-                try { safeStorage.set(pk('known2'), '[]'); } catch (e) {}
+                wipeTracks();
                 els.resetConfirmBar.classList.add('hidden');
                 renderHeatmapMatrix(els.heatmapGrid, els.heatmapDetail);
                 els.heatmapDetail.innerHTML = `<span style="color:#059669;font-weight:700;">${_t('hm.cleared')}</span>`;
@@ -17896,10 +18356,19 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // Losse Heatmap Modal vanaf startscherm
             bindFastTap(els.btnOpenHeatmap, () => {
                 els.modalResetConfirm.classList.add('hidden');
-                els.modalHeatmapDetail.innerHTML = `<span>${_t('hm.tip')}</span>`;
-                renderHeatmapMatrix(els.modalHeatmapGrid, els.modalHeatmapDetail);
+                hmShow(store.op);
                 els.modalHeatmap.classList.remove('hidden');
             });
+            // Tabbladen Keersommen/Deelsommen, zodra er een deeltafel open is
+            const hmTabs = document.getElementById('hm-tabs');
+            hmTabs.querySelectorAll('[data-op]').forEach((b) => { b.innerHTML = `${b.dataset.op === 'd' ? OP_D : OP_X}<span>${_t('dv.tab.' + b.dataset.op)}</span>`; });
+            function hmShow(op) {
+                hmTabs.classList.toggle('hidden', !dvAny());
+                hmTabs.querySelectorAll('[data-op]').forEach((b) => { b.classList.toggle('on', b.dataset.op === op); b.setAttribute('aria-pressed', String(b.dataset.op === op)); });
+                els.modalHeatmapDetail.innerHTML = `<span>${_t('hm.tip')}</span>`;
+                renderHeatmapMatrix(els.modalHeatmapGrid, els.modalHeatmapDetail, op);
+            }
+            hmTabs.addEventListener('click', (e) => { const b = e.target.closest('[data-op]'); if (b) { audio.playTick(); hmShow(b.dataset.op); } });
 
             bindFastTap(els.btnCloseHeatmap, () => {
                 els.modalHeatmap.classList.add('hidden');
@@ -17908,13 +18377,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             bindHoldReset(els.btnModalResetStats, () => els.modalResetConfirm.classList.remove('hidden'));
             bindFastTap(els.btnModalConfirmNo, () => els.modalResetConfirm.classList.add('hidden'));
             bindFastTap(els.btnModalConfirmYes, () => {
-                store.clearStats();
-                starCapReset();
-                knownOld = new Set(); knownOldFor = state.profileId;
-                try { safeStorage.set(pk('known2'), '[]'); } catch (e) {}
-                renderMastery();
+                wipeTracks();
+                syncTablesUI();
                 els.modalResetConfirm.classList.add('hidden');
-                renderHeatmapMatrix(els.modalHeatmapGrid, els.modalHeatmapDetail);
+                hmShow('x');
                 els.modalHeatmapDetail.innerHTML = `<span style="color:#059669;font-weight:700;">${_t('hm.cleared')}</span>`;
             });
 
@@ -18074,13 +18540,20 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             function profileSummary(id) {
                 const xp = readJSON(`tafels_${id}_xp`, {});
-                const data = readJSON(`tafels_${id}_heatmap`, {});
                 const n = rangeOf(id);
-                const cap = readJSON(`tafels_${id}_starcap`, null);
-                const oldK = readJSON(`tafels_${id}_known2`, null);
-                const keep = starKeepRead(id);
+                const x = trackStars(id, n, 'x');
+                // Deelsterren tellen mee zodra er een deeltafel open is
+                const dv = x.per.some((v) => v >= DV_STARS);
+                return { level: Number(xp.level) || 1, stars: x.sum + (dv ? trackStars(id, n, 'd').sum : 0), max: (dv ? 6 : 3) * n };
+            }
+            function trackStars(id, n, op) {
+                const pre = `tafels_${id}_${op === 'd' ? 'd_' : ''}`;
+                const data = readJSON(`${pre}heatmap`, {});
+                const cap = readJSON(`${pre}starcap`, null);
+                const oldK = readJSON(`${pre}known2`, null);
+                const keep = starKeepRead(id, op);
                 const old = Array.isArray(oldK) ? new Set(oldK) : null;
-                let stars = 0;
+                const per = [];
                 for (let t = 1; t <= n; t++) {
                     let m = 0;
                     for (let f = 1; f <= n; f++) {
@@ -18090,9 +18563,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     }
                     const lv = starLevel(m, n);
                     const now = cap && typeof cap === 'object' ? Math.min(lv, Math.floor(Number(cap[t]) || 0)) : lv;
-                    stars += Math.max(now, Math.min(3, Math.floor(Number(keep[n][t]) || 0)));
+                    per.push(Math.max(now, Math.min(3, Math.floor(Number(keep[n][t]) || 0))));
                 }
-                return { level: Number(xp.level) || 1, stars, max: 3 * n };
+                return { per, sum: per.reduce((a, b) => a + b, 0) };
             }
 
             function renderProfiles() {
@@ -18177,7 +18650,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             function deleteProfile(id) {
-                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ', 'rec', 'eve', 'bonus', 'range', 'paid', 'starcap', 'starkeep', 'known2', 'prest', 'prhm', 'pundo', 'shopann', 'bnrun', 'seenv', 'secret', 'uni', 'rlog'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
+                ['heatmap', 'prefs', 'xp', 'best', 'last', 'daystreak', 'cos', 'boost', 'champ', 'rec', 'eve', 'bonus', 'range', 'paid', 'starcap', 'starkeep', 'known2', 'prest', 'prhm', 'pundo', 'shopann', 'bnrun', 'd_heatmap', 'd_starcap', 'd_starkeep', 'd_paid', 'd_known2', 'd_champ', 'd_bonus', 'champ_r', 'dv', 'seenv', 'secret', 'uni', 'rlog'].forEach((k) => safeStorage.remove(`tafels_${id}_${k}`));
                 // En alles wat later nog bij dit profiel is gekomen (zelfde voorvoegsel)
                 try {
                     const pre = `tafels_${id}_`, ks = [];
@@ -18194,13 +18667,20 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function loadProfile(id) {
                 state.profileId = id;
                 store.useProfile(id);
-                knownOldLoad();   // vóór het grootboek en het plafond: oude gekende sommen blijven tellen
+                trkCaches = {};
                 state.maxN = rangeOf(id);
-                paidLoad();   // profielen van vóór het bereik krijgen hier hun grootboek, vóór er een ronde gespeeld wordt
-                starCapLoad();
+                ['x', 'd'].forEach((op) => inTrack(op, () => {
+                    knownOldLoad();   // vóór het grootboek en het plafond: oude gekende sommen blijven tellen
+                    paidLoad();   // profielen van vóór het bereik krijgen hier hun grootboek, vóór er een ronde gespeeld wordt
+                    starCapLoad();
+                }));
                 const p = store.loadPrefs();
                 const tables = Array.isArray(p.tables) ? p.tables.filter((t) => t >= 1 && t <= 12) : ALL_TABLES;
-                state.selectedTables = new Set(tables.length ? tables : ALL_TABLES);
+                state.sel.x = new Set(tables.length ? tables : ALL_TABLES);
+                // Dichte deeltafels mogen in de keuze blijven staan: zodra ze opengaan, doen ze vanzelf mee
+                const tablesD = Array.isArray(p.tablesD) ? p.tablesD.filter((t) => t >= 1 && t <= 12) : ALL_TABLES;
+                state.sel.d = new Set(tablesD.length ? tablesD : ALL_TABLES);
+                store.op = p.op === 'd' && dvAny() ? 'd' : 'x';
                 // Numeriek is de standaard; oudere profielen (zonder modeDefault) schakelen één keer mee
                 state.inputMode = (p.modeDefault === 2 && p.mode === 'mc') ? 'mc' : 'num';
                 const sx = readJSON(pk('xp'), {});
@@ -18717,7 +19197,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function ppStatTiles(pr) {
                 let att = 0, cor = 0;
                 const arch = readJSON(pk('prhm'), []);
-                [store.data || {}].concat(Array.isArray(arch) ? arch : []).forEach((hm) => Object.values(hm || {}).forEach((e) => {
+                [store.sets.x || {}, store.sets.d || {}].concat(Array.isArray(arch) ? arch : []).forEach((hm) => Object.values(hm || {}).forEach((e) => {
                     if (!e || !e.attempts) return;
                     att += e.attempts;
                     cor += typeof e.correct === 'number' ? e.correct : Math.max(0, e.attempts - (e.wrong || 0));
@@ -18732,7 +19212,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 return [
                     { ico: '🧮', val: fmtXP(att), lab: _t('pp.answered'), empty: att < 1 },
                     { ico: '🎯', val: att ? `${Math.round((cor / att) * 100)}%` : dash, lab: _t('pp.right'), empty: att < 1 },
-                    { ico: '⭐', val: `${stars}/${smr.max}`, lab: _t('pp.stars'), empty: stars < 1 },
+                    { ico: '⭐', val: `${stars}/${smr.max}`, lab: _t(dvAny() ? 'dv.stars' : 'pp.stars'), empty: stars < 1 },
                     { ico: '📅', val: days > 0 ? String(days) : dash, lab: _t('pp.days', { n: days }), empty: days < 1 },
                     { ico: '🔥', val: rec.streak ? String(rec.streak) : dash, lab: _t('pp.streak'), empty: !rec.streak },
                     { ico: '🏆', val: best.xp ? fmtXP(best.xp) : dash, lab: _t('pp.best'), empty: !best.xp },
@@ -18774,6 +19254,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 setFill(ppEl.fill, Math.min(100, (state.xp / need) * 100));
                 ppEl.wallet.textContent = fmtXP(walletFor(pr.id));
                 ppEl.stats.innerHTML = ppStatTiles(pr).map((t) => `<div class="pp-stat${t.empty ? ' empty' : ''}"><span class="pp-s-ico" aria-hidden="true">${t.ico}</span><span class="pp-s-val">${t.val}</span><span class="pp-s-lab">${t.lab}</span></div>`).join('');
+                champRenderProfile();
                 evRenderProfile();
                 spRenderProfile();
                 document.getElementById('pp-scroll').scrollTop = 0;
@@ -19494,9 +19975,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ----- grootboek: per tafel het hoogste sterniveau waarvoor al is uitbetaald (in welk bereik dan ook) -----
             // Het daalt nooit. Ster-XP, bonusrondes en pakjes volgen dit grootboek en niet de sterren van dit moment,
             // zodat wisselen van bereik (of statistieken wissen) nooit iets dubbel kan opleveren.
-            function paidSave(d) { try { if (state.profileId) safeStorage.set(pk('paid'), JSON.stringify(d)); } catch (e) {} }
+            function paidSave(d) { try { if (state.profileId) safeStorage.set(tk('paid'), JSON.stringify(d)); } catch (e) {} }
             function paidLoad() {
-                let d = readJSON(pk('paid'), null);
+                let d = readJSON(tk('paid'), null);
                 if (!d || typeof d !== 'object') {
                     // Eerste keer (profiel van vóór het bereik): wat je nu al hebt is al uitbetaald
                     d = {};
@@ -19509,7 +19990,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 for (let t = 1; t <= 12; t++) { const v = Math.floor(Number(d[t]) || 0); if (v > 0) out[t] = Math.min(3, v); }
                 return out;
             }
-            function paidTotal() { return Object.values(paidLoad()).reduce((a, b) => a + b, 0); }
+            // Beide sporen samen: ook elke deelster geeft een pakje
+            function paidTotal() { return ['x', 'd'].reduce((n, op) => n + inTrack(op, () => Object.values(paidLoad()).reduce((a, b) => a + b, 0)), 0); }
             // Uitbetaling van tafelsterren: elk sterniveau van elke tafel betaalt maximaal één keer,
             // en alleen voor tafels waar je in deze ronde sommen van hebt beantwoord
             function settleStars(now, asked) {
@@ -19998,7 +20480,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const un = bxUnopened(d);
                 document.getElementById('bxs-count').textContent = un < 1 ? _t('bx.none') : _t('packs', { n: un });
                 document.getElementById('bxs-hint').textContent = '⭐ = ' + _t('packs', { n: 1 });
-                const endgame = bxStarTotal() >= bxStarsMax();
+                const endgame = trkFull('x');
                 document.getElementById('bxs-end').classList.toggle('hidden', !endgame);
                 if (endgame) {
                     document.getElementById('bxs-bar-fill').style.width = `${Math.min(100, (d.xpAcc / BX_ENDGAME_XP) * 100)}%`;
@@ -20359,10 +20841,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             document.getElementById('bxo-back').addEventListener('click', () => { audio.playTap(); bxoClose(); });
             document.getElementById('bxo-again').addEventListener('click', () => { bxoOpen(); bxRenderScreen(); });
             function bxOverlaysClosed() {
-                return document.getElementById('wn-msg').classList.contains('hidden') && bxoEl.classList.contains('hidden') && bxPickEl.classList.contains('hidden') && bxIntroEl.classList.contains('hidden') && bxViewEl.classList.contains('hidden') && document.getElementById('pk-tip').classList.contains('hidden') && document.getElementById('st-tip').classList.contains('hidden') && document.getElementById('cl-modal').classList.contains('hidden') && document.getElementById('pr-modal').classList.contains('hidden') && document.getElementById('pr-party').classList.contains('hidden');
+                return document.getElementById('wn-msg').classList.contains('hidden') && dvMsgEl.classList.contains('hidden') && bxoEl.classList.contains('hidden') && bxPickEl.classList.contains('hidden') && bxIntroEl.classList.contains('hidden') && bxViewEl.classList.contains('hidden') && document.getElementById('pk-tip').classList.contains('hidden') && document.getElementById('st-tip').classList.contains('hidden') && document.getElementById('cl-modal').classList.contains('hidden') && document.getElementById('pr-modal').classList.contains('hidden') && document.getElementById('pr-party').classList.contains('hidden');
             }
             function bxCloseTopLayer() {
                 if (wnClose()) return true;
+                if (!dvMsgEl.classList.contains('hidden')) { dvMsgClose(); return true; }
                 if (!document.getElementById('pr-party').classList.contains('hidden')) { prPartyDone(); return true; }
                 if (!document.getElementById('pr-modal').classList.contains('hidden')) { prClose(); return true; }
                 if (!evEl.msg.classList.contains('hidden')) { evMsgClose(); return true; }
@@ -20409,7 +20892,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const bnQuit = $b('bn-quit');
             const bn = {
                 phase: 'idle', // idle | intro | count | play | pause | end
-                table: 0, correct: 0, wrong: 0, xp: 0,
+                op: 'x', table: 0, correct: 0, wrong: 0, xp: 0,
                 t0: 0, pausedAt: 0, stage: -1, sec: 61, raf: 0, uiAt: 0,
                 bag: [], lastF: 0, cur: null, answering: false, typed: '',
                 timers: [], lvlBefore: 1, quitAt: 0
@@ -20420,11 +20903,19 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             // ----- opslag per profiel: got = ooit gekregen, pend = nog te spelen, ann = melding getoond, rec = resultaat per tafel -----
             const bnArr = (a) => (Array.isArray(a) ? a.map(Number).filter((n) => n >= 1 && n <= 12) : []);
-            function bnLoad() {
-                const d = readJSON(pk('bonus'), null) || {};
+            // Per spoor een eigen lijst (tk); op = 'x' of 'd'
+            function bnLoad(op = store.op) {
+                const d = readJSON(inTrack(op, () => tk('bonus')), null) || {};
                 return { got: bnArr(d.got), pend: bnArr(d.pend), ann: bnArr(d.ann), rec: (d.rec && typeof d.rec === 'object') ? d.rec : {} };
             }
-            function bnSave(d) { try { if (state.profileId) safeStorage.set(pk('bonus'), JSON.stringify(d)); } catch (e) {} }
+            function bnSave(d, op = store.op) { try { if (state.profileId) safeStorage.set(inTrack(op, () => tk('bonus')), JSON.stringify(d)); } catch (e) {} }
+            // Alle klaarstaande bonusrondes van beide sporen, eerst die van het spoor dat aan staat.
+            // Bonusrondes van tafels buiten je bereik wachten tot je daar weer bent.
+            function bnPend() {
+                const ops = isDv() ? ['d', 'x'] : ['x', 'd'];
+                return ops.flatMap((op) => { const d = bnLoad(op); return d.pend.filter((t) => t <= state.maxN).map((t) => ({ op, t, ann: d.ann.includes(t) })); });
+            }
+            const bnName = (key, op, t, more) => _t(key, Object.assign({ t, n: tblName(t, op) }, more || {}));
             // ----- lopende bonusronde: tussentijds bewaard (elke seconde, elke som, bij pauze en wegklikken),
             // zodat een crash of een afgesloten app hem niet kost. De XP per som staat al vast; dit bewaart de stand. -----
             function bnRunLoad() {
@@ -20433,12 +20924,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const t = Number(r.t);
                 if (!(t >= 1 && t <= 12)) return null;
                 const num = (x) => Math.max(0, Math.floor(Number(x) || 0));
-                return { t, c: num(r.c), w: num(r.w), xp: num(r.xp), el: Math.min(BN_SECONDS, Math.max(0, Number(r.el) || 0)), lv: Math.max(1, num(r.lv)) };
+                return { o: r.o === 'd' ? 'd' : 'x', t, c: num(r.c), w: num(r.w), xp: num(r.xp), el: Math.min(BN_SECONDS, Math.max(0, Number(r.el) || 0)), lv: Math.max(1, num(r.lv)) };
             }
             function bnRunSave() {
                 if (!state.profileId || (bn.phase !== 'play' && bn.phase !== 'pause')) return;
                 const el = Math.max(0, ((bn.phase === 'pause' ? bn.pausedAt : performance.now()) - bn.t0) / 1000);
-                try { safeStorage.set(pk('bnrun'), JSON.stringify({ t: bn.table, c: bn.correct, w: bn.wrong, xp: bn.xp, el: Math.round(el * 10) / 10, lv: bn.lvlBefore })); } catch (e) {}
+                try { safeStorage.set(pk('bnrun'), JSON.stringify({ o: bn.op, t: bn.table, c: bn.correct, w: bn.wrong, xp: bn.xp, el: Math.round(el * 10) / 10, lv: bn.lvlBefore })); } catch (e) {}
             }
             function bnRunClear() { try { safeStorage.remove(pk('bnrun')); } catch (e) {} }
             window.addEventListener('pagehide', bnRunSave);
@@ -20456,50 +20947,48 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ----- startscherm: knop en melding -----
             const bnBtn = $b('btn-bonus');
             const bnMsgEl = $b('bn-msg');
-            let bnMsgTable = 0;
+            let bnMsgFor = null;
             function bnRenderBanner() {
                 // Een onderbroken bonusronde gaat voor: die kun je hervatten
                 const run = bnRunLoad();
                 bnBtn.classList.toggle('resume', !!run);
                 if (run) {
                     bnBtn.classList.remove('hidden');
-                    $b('bb-sub').textContent = _t('bn.resume', { t: run.t, s: Math.max(1, Math.ceil(BN_SECONDS - run.el)) });
+                    $b('bb-sub').textContent = bnName(run.o === 'd' ? 'bn.resumeD' : 'bn.resume', run.o, run.t, { s: Math.max(1, Math.ceil(BN_SECONDS - run.el)) });
                     return;
                 }
-                const d = bnLoad();
-                // Bonusrondes van tafels buiten je bereik wachten tot je daar weer bent
-                const pend = d.pend.filter((x) => x <= state.maxN);
-                const t = pend[0];
+                const pend = bnPend();
+                const { op, t } = pend[0] || {};
                 bnBtn.classList.toggle('hidden', !t);
                 if (t) {
                     const more = pend.length - 1;
-                    $b('bb-sub').textContent = _t('tableOf', { t }) + (more > 0 ? ' · ' + _t('bn.more', { n: more }) : '');
+                    $b('bb-sub').textContent = tblName(t, op) + (more > 0 ? ' · ' + _t('bn.more', { n: more }) : '');
                 }
             }
             function bnMaybeAnnounce() {
                 if (!state.profileId || currentScreen !== 'start' || !bxOverlaysClosed() || !bnMsgEl.classList.contains('hidden')) return;
                 // Eerst de onderbroken bonusronde afmaken; de melding komt daarna
                 if (bnRunLoad()) return;
-                const d = bnLoad();
-                const t = d.pend.find((x) => x <= state.maxN && !d.ann.includes(x));
-                if (!t) return;
-                d.ann.push(t);
-                bnSave(d);
-                bnMsgTable = t;
-                $b('bn-msg-text').textContent = _t('bn.unlocked', { t });
+                const p = bnPend().find((x) => !x.ann);
+                if (!p) return;
+                const d = bnLoad(p.op);
+                d.ann.push(p.t);
+                bnSave(d, p.op);
+                bnMsgFor = p;
+                $b('bn-msg-text').textContent = _t(p.op === 'd' ? 'bn.unlockedD' : 'bn.unlocked', { t: p.t });
                 bnMsgEl.classList.remove('hidden');
                 audio.playBoostPing();
                 buzz([20, 40, 20]);
                 fx.spawnConfetti(fx.width * 0.5, fx.height * 0.3, 28);
             }
             function bnMsgClose() { bnMsgEl.classList.add('hidden'); }
-            $b('bn-msg-go').addEventListener('click', () => { bnMsgClose(); bnOpen(bnMsgTable); });
+            $b('bn-msg-go').addEventListener('click', () => { bnMsgClose(); if (bnMsgFor) bnOpen(bnMsgFor); });
             $b('bn-msg-later').addEventListener('click', () => { audio.playTap(); bnMsgClose(); setTimeout(bnMaybeAnnounce, 350); });
             bindFastTap(bnBtn, () => {
                 const run = bnRunLoad();
                 if (run) { bnContinue(run); return; }
-                const t = bnLoad().pend.find((x) => x <= state.maxN);
-                if (t) bnOpen(t);
+                const p = bnPend()[0];
+                if (p) bnOpen(p);
             });
 
             // ----- scherm voorbereiden -----
@@ -20579,16 +21068,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     e.classList.toggle('paused', !!paused);
                 });
             }
-            function bnReset(t) {
+            function bnReset(op, t) {
                 bnClearTimers();
                 cancelAnimationFrame(bn.raf);
-                Object.assign(bn, { phase: 'intro', table: t, correct: 0, wrong: 0, xp: 0, stage: 0, sec: 61, bag: [], lastF: 0, cur: null, answering: false, typed: '', quitAt: 0 });
+                Object.assign(bn, { phase: 'intro', op, table: t, correct: 0, wrong: 0, xp: 0, stage: 0, sec: 61, bag: [], lastF: 0, cur: null, answering: false, typed: '', quitAt: 0 });
                 bnSetClasses(0, false, false, false, false);
                 bnSetIntensity(0);
                 bnOrbs.forEach((o) => o.classList.toggle('on', Number(o.dataset.l) <= 1));
-                $b('bn-tag').textContent = _t('tableOf', { t });
-                $b('bn-intro-t').textContent = _t('tableOf', { t });
-                $b('bn-q').textContent = `? × ${t} = ?`;
+                $b('bn-tag').textContent = tblName(t, op);
+                $b('bn-intro-t').textContent = tblName(t, op);
+                $b('bn-q').innerHTML = `<span>?</span>${op === 'd' ? OP_D : OP_X}<span>${t}</span>${OP_EQ}${ansBox()}`;
                 $b('bn-fb').classList.remove('show');
                 bnSecsEl.textContent = String(BN_SECONDS);
                 setFill(bnClock, 100);
@@ -20601,13 +21090,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 $b('bn-intro').classList.remove('hidden');
                 ['bn-cdown', 'bn-pause', 'bn-timeup'].forEach((id) => { $b(id).classList.add('hidden'); $b(id).classList.remove('go'); });
             }
-            function bnOpen(t) {
-                if (!t || t > state.maxN || !bnLoad().pend.includes(t)) return;
+            function bnOpen({ op, t }) {
+                if (!t || t > state.maxN || !bnLoad(op).pend.includes(t)) return;
                 prUndoDrop();
                 audio.unlock();
                 requestFullscreenSafe();
                 bnMsgClose();
-                bnReset(t);
+                bnReset(op, t);
                 showScreen('bonus');
             }
             // Een bewaarde bonusronde weer openen: zelfde stand, zelfde resterende tijd, gepauzeerd tot je 'Verder' tikt
@@ -20617,7 +21106,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 audio.unlock();
                 requestFullscreenSafe();
                 bnMsgClose();
-                bnReset(run.t);
+                bnReset(run.o, run.t);
                 Object.assign(bn, { correct: run.c, wrong: run.w, xp: run.xp, lvlBefore: run.lv });
                 $b('bn-intro').classList.add('hidden');
                 const now = performance.now();
@@ -20690,9 +21179,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 bn.uiAt = 0;
                 bn.lvlBefore = state.level;
                 // De bonusronde is nu begonnen: hij telt als gespeeld
-                const d = bnLoad();
+                const d = bnLoad(bn.op);
                 d.pend = d.pend.filter((x) => x !== bn.table);
-                bnSave(d);
+                bnSave(d, bn.op);
                 bnSetClasses(0, true, false, false, false);
                 audio.startBonusMusic();
                 bnNextQ();
@@ -20752,11 +21241,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const f = bn.bag.pop();
                 bn.lastF = f;
                 const t = bn.table;
-                bn.cur = { factor: f, table: t, answer: f * t };
+                bn.cur = inTrack(bn.op, () => makeQuestion(f, t));
                 bn.answering = true;
                 bn.typed = '';
                 const q = $b('bn-q');
-                q.textContent = `${f} × ${t} = ?`;
+                showSum(q, bn.cur);
                 flashEl(q, 'q-in', 360);
                 if (state.inputMode === 'num') {
                     $b('bn-disp').className = 'bn-disp placeholder';
@@ -20764,7 +21253,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 } else {
                     const host = $b('bn-mc');
                     host.innerHTML = '';
-                    createDistractors(f, t, f * t).forEach((opt) => {
+                    bn.cur.options.forEach((opt) => {
                         const b = document.createElement('button');
                         b.type = 'button';
                         b.className = 'bn-opt';
@@ -20778,13 +21267,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function bnDisp() {
                 const v = $b('bn-val');
                 v.textContent = bn.typed || '?';
+                fillAns($b('bn-q'), bn.typed);
                 $b('bn-disp').classList.toggle('placeholder', !bn.typed);
             }
             function bnKey(k) {
                 if (bn.phase !== 'play' || !bn.answering) return;
                 if (k === 'back') { if (!bn.typed) return; bn.typed = bn.typed.slice(0, -1); audio.playTick(); bnDisp(); return; }
                 if (k === 'ok') { if (bn.typed) bnSubmit(parseInt(bn.typed, 10), null); return; }
-                if (bn.typed.length >= 3) return;
+                if (bn.typed.length >= (bn.op === 'd' ? 2 : 3)) return;
                 bn.typed = bn.typed === '0' ? k : bn.typed + k;
                 audio.playTick();
                 bnDisp();
@@ -20823,6 +21313,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const r = origin.getBoundingClientRect();
                 const ox = r.left + r.width * 0.5;
                 const oy = r.top + r.height * 0.5;
+                fillAns($b('bn-q'), String(chosen), ok ? 'ok' : 'bad');
                 if (isNum) {
                     $b('bn-disp').className = `bn-disp ${ok ? 'correct' : 'wrong'}`;
                 } else {
@@ -20847,7 +21338,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     buzz(25);
                     // Geen straf: het goede antwoord staat even in beeld terwijl de volgende som al klaarstaat
                     const fb = $b('bn-fb');
-                    fb.innerHTML = `<span>${q.factor} × ${q.table} = ${q.answer}</span>`;
+                    fb.innerHTML = `<span>${sumLine(q)}</span>`;
                     fb.classList.add('show');
                     if (bn.fbTimer) clearTimeout(bn.fbTimer);
                     bn.fbTimer = setTimeout(() => fb.classList.remove('show'), 1400);
@@ -20917,9 +21408,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 bnSecsEl.textContent = '0';
                 bnQuitDisarm();
                 $b('bn-pause').classList.add('hidden');
-                const d = bnLoad();
+                const d = bnLoad(bn.op);
                 d.rec[bn.table] = { n: bn.correct, xp: bn.xp };
-                bnSave(d);
+                bnSave(d, bn.op);
                 bnRunClear();
                 rlogBonus(why);
                 if (why === 'time') {
@@ -20953,7 +21444,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 bvPlay();
             }
             function bvFlags() {
-                const d = bnLoad();
+                const d = bnLoad(bn.op);
                 const others = Object.keys(d.rec).filter((k) => Number(k) !== bn.table).map((k) => (d.rec[k] && d.rec[k].n) | 0);
                 return { record: bv.n > 0 && others.length > 0 && bv.n > Math.max.apply(null, others), levelUp: state.level > bn.lvlBefore };
             }
@@ -20995,7 +21486,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const ring = $b('bv-ring');
                 const xpBox = $b('bv-xp');
                 const xpN = $b('bv-xp-n');
-                $b('bv-kicker').textContent = _t('bn.kicker', { t: bn.table });
+                $b('bv-kicker').textContent = _t(bn.op === 'd' ? 'bn.kickerD' : 'bn.kicker', { t: bn.table });
                 $b('bv-head').textContent = bn.why === 'time' ? _t('h.tijd_is_om') : _t('bn.h0');
                 $b('bv-head').classList.remove('verdict');
                 numEl.textContent = '0';
@@ -21097,11 +21588,53 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ================================================================
             const CHAMP_XP = 5000;
             // seen = scherm gezien voor tafels t/m 12 (zo heette het altijd), seen10 = voor tafels t/m 10; de bonus kan maar één keer
-            const champLoad = () => { const d = readJSON(pk('champ'), null) || {}; return { seen: !!d.seen, seen10: !!d.seen10, claimed: !!d.claimed, packTip: !!d.packTip, card: (d.card && typeof d.card === 'object') ? d.card : null }; };
+            // Drie kampioenen: 'x' = tafelkampioen, 'd' = deelsomkampioen, 'r' = rekenkampioen (allebei vol; daarna pas prestige).
+            // Elk heeft zijn eigen scherm, bonus en opslag; chWhich is het scherm dat open is, chFrom waar 'Terug' heen gaat.
+            const CH_KEY = { x: 'champ', d: 'd_champ', r: 'champ_r' };
+            let chWhich = 'x', chFrom = 'start';
+            const chFull = (w) => (w === 'r' ? trkFull('x') && trkFull('d') : trkFull(w));
+            function champOpen(which, from) { chWhich = which; chFrom = from || 'start'; showScreen('champ'); }
+            function champBack() { showScreen(chFrom === 'profile' ? 'profile' : 'start'); }
+            // Beker als tekening: goud met ×, groen met het deelteken, paars-goud met kroon en beide tekens, grijs = nog niet gehaald
+            let cupId = 0;
+            function cupSVG(col, mark) {
+                const g = 'cup' + (++cupId);
+                const P = { x: ['#fff3a8', '#fbbf24', '#b45309', '#7c2d12'], d: ['#ccfbf1', '#2dd4bf', '#0f766e', '#134e4a'], r: ['#fff7c2', '#fbbf24', '#db2777', '#6d28d9'], off: ['#a5b4fc', '#6366a8', '#3f3d7a', '#2b2960'] }[col];
+                const dv = (x, w) => (DV_SIGN === ':' ? `M${x} 42h.01M${x} 60h.01` : `M${x - w} 51h${2 * w}M${x} 40h.01M${x} 62h.01`);
+                const M = {
+                    x: '<path d="M50 41L70 61M70 41L50 61" stroke-width="8"/>',
+                    d: `<path d="${dv(60, 11)}" stroke-width="${DV_SIGN === ':' ? 11 : 8}"/>`,
+                    r: `<path d="M36 43L49 56M49 43L36 56" stroke-width="6.5"/><path d="M60 35V65" stroke-width="2.5" opacity="0.6"/><path d="${dv(76, 7)}" stroke-width="${DV_SIGN === ':' ? 9 : 6}"/>`
+                }[mark];
+                return `<svg class="cup cup-${mark}" viewBox="0 -8 120 144" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset="0.4" stop-color="${P[1]}"/><stop offset="1" stop-color="${P[2]}"/></linearGradient></defs>`
+                    + (mark === 'r' ? `<path d="M40 22L36 4L50 13L60 -4L70 13L84 4L80 22Z" fill="${col === 'off' ? P[1] : '#fde047'}" stroke="${col === 'off' ? P[3] : '#b45309'}" stroke-width="2.5" stroke-linejoin="round"/>` : '')
+                    + `<path d="M28 30H10C10 56 20 66 36 68M92 30H110C110 56 100 66 84 68" fill="none" stroke="${P[2]}" stroke-width="8" stroke-linecap="round"/><path d="M24 20H96C97 56 88 82 60 86C32 82 23 56 24 20Z" fill="url(#${g})" stroke="${P[3]}" stroke-width="2.5"/><path d="M33 27C33 46 36 60 43 69" stroke="#fff" stroke-opacity="0.6" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="20" y="15" width="80" height="10" rx="5" fill="${P[0]}" stroke="${P[3]}" stroke-width="2.5"/><path d="M53 85H67L70 104H50Z" fill="${P[2]}"/><rect x="36" y="102" width="48" height="11" rx="4" fill="${P[1]}" stroke="${P[3]}" stroke-width="2.5"/><rect x="28" y="112" width="64" height="15" rx="5" fill="${P[3]}"/><g fill="none" stroke="#fff" stroke-linecap="round">${M}</g></svg>`;
+            }
+            // Profielkaart met de bekers (zodra er een deeltafel open is); een gewonnen beker opent zijn scherm weer
+            function champRenderProfile() {
+                const card = document.getElementById('pp-champ');
+                const on = dvAny();
+                card.classList.toggle('hidden', !on);
+                if (!on) return;
+                const max = bxStarsMax();
+                const cup = (w) => {
+                    const n = w === 'r' ? 0 : inTrack(w, () => bxStarTotal()), won = chFull(w) && champSeen(champLoad(w));
+                    const col = won || w !== 'r' ? w : 'off', tag = won ? 'button type="button"' : 'div';
+                    const sub = w === 'r' ? _t(won ? 'cp.rWon' : 'cp.rLock') : `★ ${n}/${max}`;
+                    const bar = w === 'r' ? '' : `<span class="pp-cbar"><i style="width:${Math.round((n / max) * 100)}%"></i></span>`;
+                    return `<${tag} class="pp-cup c-${w}${won ? ' won' : ''}"${won ? ` data-cup="${w}"` : ''}>${cupSVG(col, w)}<span class="pp-ct"><b>${_t('cp.' + w)}${w === 'r' && !won ? ' 🔒' : ''}</b><small>${sub}</small>${bar}</span></${won ? 'button' : 'div'}>`;
+                };
+                document.getElementById('pp-cups').innerHTML = cup('x') + cup('d') + cup('r');
+            }
+            document.getElementById('pp-cups').addEventListener('click', (e) => {
+                const b = e.target.closest('[data-cup]');
+                if (b) { audio.playTap(); champOpen(b.dataset.cup, 'profile'); }
+            });
+            const champLoad = (which = 'x') => { const d = readJSON(pk(CH_KEY[which]), null) || {}; return { seen: !!d.seen, seen10: !!d.seen10, claimed: !!d.claimed, packTip: !!d.packTip, card: (d.card && typeof d.card === 'object') ? d.card : null }; };
             const champSeen = (d) => (state.maxN === 12 ? d.seen : (d.seen || d.seen10));
             // Na een wissel van bereik opent het kampioensscherm pas na minstens één gespeelde ronde in dat bereik (geen bonus zonder te spelen)
             const champEligible = () => { const r = readJSON(pk('range'), null); return !r || (Number(r.played) || 0) >= 1; };
-            const champSave = (d) => { try { if (state.profileId) safeStorage.set(pk('champ'), JSON.stringify(d)); } catch (e) {} };
+            const champSave = (d, which = 'x') => { try { if (state.profileId) safeStorage.set(pk(CH_KEY[which]), JSON.stringify(d)); } catch (e) {} };
             const chTimers = [];
             let chPhase = 'idle';
             let chBoomed = true;
@@ -21114,26 +21647,40 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             function champAutoCheck() {
                 if (!state.profileId || currentScreen !== 'start' || !bxOverlaysClosed()) return false;
-                if (bxStarTotal() < bxStarsMax() || champSeen(champLoad()) || !champEligible()) return false;
-                showScreen('champ');
+                if (!champEligible()) return false;
+                const w = ['x', 'd', 'r'].find((k) => chFull(k) && !champSeen(champLoad(k)));
+                if (!w) return false;
+                champOpen(w);
                 return true;
             }
             function champSyncButtons() {
                 const claim = chEl('ch-claim');
-                const done = champLoad().claimed;
+                const done = champLoad(chWhich).claimed;
                 claim.disabled = done;
                 claim.textContent = done ? '✅ ' + _t('ch.claimed') : '🎁 ' + _t('ch.claim', { x: _n(CHAMP_XP) });
-                chEl('ch-prest').classList.toggle('hidden', !prCan());
+                chEl('ch-prest').classList.toggle('hidden', chWhich !== 'r' || !prCan());
+                // Bij de eerste beker: wat er nog te halen valt
+                const next = chWhich !== 'r' && !chFull('r');
+                chEl('ch-next').classList.toggle('hidden', !next);
+                chEl('ch-next').textContent = next ? _t(chWhich === 'x' ? 'ch.nextD' : 'ch.nextX') : '';
             }
             function champReset() {
-                const n = state.maxN;
-                chEl('ch-tiles').classList.toggle('n10', n === 10);
-                chEl('ch-msg').textContent = _t('ch.msg', { n, m: 3 * n });
-                chEl('ch-count').innerHTML = `<b>0</b><span>/${3 * n}</span>`;
+                const n = state.maxN, w = chWhich;
+                const pr = profilesData.list.find((x) => x.id === state.profileId);
+                chEl('screen-champ').classList.toggle('ch-d', w === 'd');
+                chEl('screen-champ').classList.toggle('ch-r', w === 'r');
+                chEl('ch-title').textContent = _t({ x: 'h.tafelkampioen', d: 'ch.titleD', r: 'ch.titleR' }[w]);
+                chEl('ch-trophy').innerHTML = w === 'r' ? `<span class="trio">${cupSVG('x', 'x')}${cupSVG('r', 'r')}${cupSVG('d', 'd')}</span>` : cupSVG(w, w);
+                chEl('ch-tiles').classList.toggle('n10', n === 10 && w !== 'r');
+                chEl('ch-tiles').classList.toggle('duo', w === 'r');
+                chEl('ch-msg').textContent = _t({ x: 'ch.msg', d: 'ch.msgD', r: 'ch.msgR' }[w], { n, m: (w === 'r' ? 6 : 3) * n, name: pr ? pr.name : '' });
+                chEl('ch-count').innerHTML = `<b>0</b><span>/${(w === 'r' ? 6 : 3) * n}</span>`;
                 chEl('ch-count').className = 'ch-count';
                 chEl('screen-champ').querySelector('.ch-wrap').classList.remove('quake');
                 chEl('ch-tiles').classList.remove('wave', 'charge', 'charge2');
-                chEl('ch-tiles').innerHTML = Array.from({ length: n }, (_, i) => `<div class="ch-tile"><b>${i + 1}</b><span>★★★</span></div>`).join('');
+                chEl('ch-tiles').innerHTML = w === 'r'
+                    ? ['x', 'd'].map((op) => `<div class="ch-tile c-${op}">${op === 'd' ? OP_D : OP_X}<b>${_t('dv.tab.' + op)}</b><span>★ ${3 * n}/${3 * n}</span></div>`).join('')
+                    : Array.from({ length: n }, (_, i) => `<div class="ch-tile"><b>${w === 'd' ? OP_D : ''}${i + 1}</b><span>★★★</span></div>`).join('');
                 ['ch-title', 'ch-trophy', 'ch-msg', 'ch-card', 'ch-actions'].forEach((id) => chEl(id).classList.remove('show'));
                 chEl('ch-trophy').classList.remove('slam');
                 chEl('screen-champ').classList.remove('ch-dark', 'ch-build', 'ch-suck', 'ch-boom');
@@ -21196,25 +21743,26 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 tiles.push(['📈', `LVL ${c.lvl}`, _t('chc.level')]);
                 if (c.streak) tiles.push(['🔥', String(c.streak), _t('pp.streak')]);
                 const date = c.at ? new Date(c.at).toLocaleDateString(I18N.lang, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-                el.innerHTML = `<div class="chc-head"><span class="av chc-av"${avAttrs(v.frame, v.aura)}>${avInner(v.emoji, v.aura, v.acc)}</span><div class="chc-who"><b class="chc-name ${v.nameCls}">${escapeHtml(pr.name)},</b><span class="chc-line">${_t('chc.title')}</span></div></div>
+                el.innerHTML = `<div class="chc-head"><span class="av chc-av"${avAttrs(v.frame, v.aura)}>${avInner(v.emoji, v.aura, v.acc)}</span><div class="chc-who"><b class="chc-name ${v.nameCls}">${escapeHtml(pr.name)},</b><span class="chc-line">${_t(chWhich === 'd' ? 'chc.titleD' : 'chc.title')}</span></div></div>
                     <div class="chc-stats">${tiles.map((t) => `<div class="chc-t"><span class="chc-i" aria-hidden="true">${t[0]}</span><b>${t[1]}</b><small>${t[2]}</small></div>`).join('')}</div>
-                    <div class="chc-foot">${c.pr ? prChip(c.pr) : ''}<span>🏆 ${_t('chc.foot', { n: c.n, m: 3 * c.n })}</span>${date ? `<span>· ${date}</span>` : ''}</div>`;
+                    <div class="chc-foot">${c.pr ? prChip(c.pr) : ''}<span>🏆 ${_t(chWhich === 'd' ? 'chc.footD' : 'chc.foot', { n: c.n, m: 3 * c.n })}</span>${date ? `<span>· ${date}</span>` : ''}</div>`;
                 el.classList.remove('hidden');
                 chEl('ch-msg').classList.add('hidden');
             }
             function champPlay() {
                 champStop();
                 champReset();
-                const d = champLoad();
+                const w = chWhich;
+                const d = champLoad(w);
                 const first = !champSeen(d);
                 // Kampioenskaart: de stand op het moment dat je kampioen werd. Wie al kampioen was vóór deze versie,
                 // krijgt de stand van nu, zonder datum en zonder 'van start tot kampioen' (dat moment is niet bewaard).
-                if (!d.card || d.card.n !== state.maxN) { d.card = champCardSnap(first); champSave(d); }
-                champCardRender(d.card);
+                if (w !== 'r' && (!d.card || d.card.n !== state.maxN)) { d.card = inTrack(w, () => champCardSnap(first)); champSave(d, w); }
+                champCardRender(w === 'r' ? null : d.card);
                 // De animatie speelt maar één keer; daarna opent het scherm meteen in de eindstand
                 if (champSeen(d)) { champFinalState(); return; }
                 if (state.maxN === 12) d.seen = true; else d.seen10 = true;
-                champSave(d);
+                champSave(d, w);
                 chPhase = 'playing';
                 const scr = chEl('screen-champ');
                 const tilesEl = chEl('ch-tiles');
@@ -21245,7 +21793,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 tiles.forEach((tile, i) => chLater(tileAt[i], () => {
                     tile.classList.add('lit');
                     audio.playChampPing(i);
-                    cntNum.textContent = String(3 * (i + 1));
+                    cntNum.textContent = String((w === 'r' ? 3 * state.maxN : 3) * (i + 1));
                     cnt.animate([{ transform: 'translate(-50%, -50%) scale(1.35)' }, { transform: 'translate(-50%, -50%) scale(1)' }], { duration: 260, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1)' });
                     if (vfx.particles) {
                         const r = tile.getBoundingClientRect();
@@ -21330,13 +21878,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     audio.playStar(2);
                     if (vfx.particles) fx.spawnCoinFountain(fx.width * 0.5, fx.height * 0.6, 30, 1);
                 });
-                chLater(t1 + 4400, () => { chEl('ch-actions').classList.add('show'); chPhase = 'done'; });
+                chLater(t1 + 4400, () => { champSyncButtons(); chEl('ch-actions').classList.add('show'); chPhase = 'done'; });
             }
             function champClaim() {
-                const d = champLoad();
+                const d = champLoad(chWhich);
                 if (d.claimed) return;
                 d.claimed = true;
-                champSave(d);
+                champSave(d, chWhich);
                 state.xp += CHAMP_XP;
                 while (state.xp >= xpNeededForLevel(state.level)) { state.xp -= xpNeededForLevel(state.level); state.level += 1; }
                 state.shownLevel = state.level;
@@ -21353,12 +21901,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             chEl('ch-claim').addEventListener('click', champClaim);
             chEl('ch-prest').addEventListener('click', () => { audio.playTap(); prOpen(); });
             // ================================================================
-            // PRESTIGE: met alle sterren van je bereik kun je zelf kiezen om opnieuw te beginnen.
+            // PRESTIGE: met alle sterren van je bereik (keer én delen) kun je na het scherm van de rekenkampioen zelf kiezen om opnieuw te beginnen.
             // Opnieuw: level, sterren, grootboek (dus ster-XP, pakjes en bonusrondes), kampioensscherm en het overzicht
             // (het oude overzicht blijft bewaard in prhm). Blijft: cosmetica, kaarten en pakjes, XP-saldo (bank),
             // avondmarkt (top), records en instellingen. Tot de eerste ronde daarna kun je het terugzetten (pundo).
             // ================================================================
-            const PR_KEYS = ['heatmap', 'xp', 'starcap', 'starkeep', 'paid', 'known2', 'champ', 'bonus', 'prest', 'prhm', 'eve'];
+            const PR_KEYS = ['heatmap', 'xp', 'starcap', 'starkeep', 'paid', 'known2', 'champ', 'bonus', 'prest', 'prhm', 'eve',
+                'd_heatmap', 'd_starcap', 'd_starkeep', 'd_paid', 'd_known2', 'd_champ', 'd_bonus', 'champ_r', 'dv'];
             const PR_HOLD_MS = 3000;
             const prModalEl = document.getElementById('pr-modal');
             const prSheetEl = document.getElementById('pr-sheet');
@@ -21368,7 +21917,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const prBadgeHTML = (n, lvl, cls) => `<span class="hp-lvl ${cls || ''}" data-pr="${n}">LVL ${lvl}${prShine(n)}</span>`;
             function prCan() {
                 if (!state.profileId || prLevel() >= PR_MAX) return false;
-                return bxStarTotal() >= bxStarsMax() && champSeen(champLoad());
+                return chFull('r') && champSeen(champLoad('r'));
             }
             const prUndoData = () => { const u = readJSON(pk('pundo'), null); return u && u.keys ? u : null; };
             function prUndoDrop() { try { if (state.profileId) safeStorage.remove(pk('pundo')); } catch (e) {} }
@@ -21388,22 +21937,23 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 // Het oude overzicht bewaren; de profielstatistieken tellen het mee
                 const arch = readJSON(pk('prhm'), []);
                 const list = Array.isArray(arch) ? arch : [];
-                list.push(store.data || {});
+                list.push(store.sets.x || {});
+                if (Object.keys(store.sets.d || {}).length) list.push(store.sets.d);
                 safeStorage.set(pk('prhm'), JSON.stringify(list));
                 // XP van de levels gaat naar de bank (eerst lezen, dan het level terugzetten)
                 safeStorage.set(pk('prest'), JSON.stringify({ n, bank: p.bank + levelXP(id), top: Math.max(p.top, state.level), at: Date.now() }));
                 state.xp = 0; state.level = 1; state.shownLevel = 1; state.roundXP = 0;
                 saveXP();
-                store.clearStats();
-                starCapReset();
-                knownOld = new Set(); knownOldFor = id;
-                safeStorage.set(pk('known2'), '[]');
-                paidSave({});
                 const ch = champLoad();
-                champSave({ seen: false, seen10: false, claimed: false, packTip: ch.packTip });
-                const bn = bnLoad();
-                bn.got = []; bn.ann = [];
-                bnSave(bn);
+                ['x', 'd'].forEach((op) => {
+                    inTrack(op, () => paidSave({}));
+                    const bn = bnLoad(op);
+                    bn.got = []; bn.ann = [];
+                    bnSave(bn, op);
+                });
+                ['x', 'd', 'r'].forEach((w) => champSave({ seen: false, seen10: false, claimed: false, packTip: w === 'x' && ch.packTip }, w));
+                dvSave({ intro: dvState().intro, n: 0 });
+                wipeTracks();
                 bx.pbase = bx.earned;
                 bxSave(bx);
                 if (addFrame) { cos.owned.push(frame); saveCos(id, cos); }
@@ -21428,7 +21978,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     saveCos(id, cos);
                 }
                 prUndoDrop();
-                knownOld = null; knownOldFor = null; starCapCache = null; starCapFor = null; starKeepCache = null; starKeepFor = null;
+                trkCaches = {};
                 loadProfile(id);
                 renderMastery();
             }
@@ -21675,7 +22225,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const pkTipEl = document.getElementById('pk-tip');
             function pkTipClose() { pkTipEl.classList.add('hidden'); }
             function pkTipMaybe() {
-                if (!state.profileId || currentScreen !== 'start' || bxStarTotal() < bxStarsMax()) return;
+                if (!state.profileId || currentScreen !== 'start' || !trkFull('x')) return;
                 if (!bxOverlaysClosed() || !bnMsgEl.classList.contains('hidden') || !evEl.msg.classList.contains('hidden') || !shMsgEl.classList.contains('hidden')) return;
                 const d = champLoad();
                 if (d.packTip) return;
@@ -21696,8 +22246,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 buzz([20, 40, 20]);
             }
             chEl('pk-tip-go').addEventListener('click', () => { audio.playTap(); pkTipClose(); showScreen('boost'); });
-            chEl('pk-tip-later').addEventListener('click', () => { audio.playTap(); pkTipClose(); setTimeout(() => { bnMaybeAnnounce(); evMaybeAnnounce(); shMaybeAnnounce(); }, 350); });
-            chEl('ch-back').addEventListener('click', () => { audio.playTap(); showScreen('start'); });
+            chEl('pk-tip-later').addEventListener('click', () => { audio.playTap(); pkTipClose(); setTimeout(() => { if (champAutoCheck()) return; bnMaybeAnnounce(); evMaybeAnnounce(); shMaybeAnnounce(); }, 350); });
+            chEl('ch-back').addEventListener('click', () => { audio.playTap(); champBack(); });
             // Uitleg sterren per tafel: ?-knopje naast "Kies je tafels"
             const stTipEl = document.getElementById('st-tip');
             chEl('st-help').setAttribute('aria-label', _t('st.help'));
@@ -21713,6 +22263,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     ['🔁', _t('st.round')],
                     ['💛', _t('st.keep')]
                 ];
+                if (dvAny()) li.push(['🔓', _t('dv.help')]);
                 chEl('st-tip-list').innerHTML = li.map((x) => `<li><span class="st-ic" aria-hidden="true">${x[0]}</span><span>${x[1]}</span></li>`).join('');
                 chEl('st-tip-ok').textContent = _t('st.ok');
                 stTipEl.classList.remove('hidden');
@@ -22050,7 +22601,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             })();
 
             document.getElementById('mastery-total').addEventListener('click', (e) => {
-                if (e.currentTarget.classList.contains('champ-on') && champEligible()) { audio.playTap(); showScreen('champ'); }
+                if (e.currentTarget.classList.contains('champ-on') && champEligible()) { audio.playTap(); champOpen('x'); }
             });
 
             // ================================================================
@@ -22072,7 +22623,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '98.3';
+            const APP_VERSION = '99.3';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
@@ -22085,6 +22636,19 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ================================================================
             {
                 const WHATS_NEW = [
+                    { v: 99, items: [
+                        { if: 'dv',
+                          nl: '➗ Je kunt nu ook delen! Tik bovenaan op "Delen".',
+                          en: '➗ You can now divide too! Tap "Divide" at the top.',
+                          de: '➗ Du kannst jetzt auch teilen! Tippe oben auf „Geteilt“.' },
+                        { if: 'dv',
+                          nl: '🏆 Nieuwe bekers: word ook deelsomkampioen, en daarna rekenkampioen. Prestige doe je als je beide bekers hebt.',
+                          en: '🏆 New cups: become division champion too, and then maths champion. You can start prestige once you have both cups.',
+                          de: '🏆 Neue Pokale: Werde auch Geteilt-Meister und danach Rechenmeister. Prestige startest du, wenn du beide Pokale hast.' },
+                        { nl: '✏️ De sommen zijn duidelijker, en je antwoord verschijnt meteen in het vakje.',
+                          en: '✏️ The sums are clearer, and your answer appears right in the box.',
+                          de: '✏️ Die Aufgaben sind klarer, und deine Antwort erscheint gleich im Kästchen.' }
+                    ] },
                     { v: 98, items: [
                         { if: 'boost',
                           nl: '🎨 Elke boosterkaart heeft nu een eigen tekening!',
@@ -22154,7 +22718,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 ];
                 const wnEl = document.getElementById('wn-msg');
                 const wnSeen = () => { const n = parseInt(safeStorage.get(pk('seenv')) || '0', 10); return isNaN(n) ? 0 : n; };
-                const wnOk = (it) => !it.if || (it.if === 'eve' && evLvlOk()) || (it.if === 'multi' && profilesData.list.length > 1) || (it.if === 'bonus' && bnLoad().got.length > 0) || (it.if === 'boost' && Object.values(bxLoad().got).some((n) => n > 0));
+                const wnOk = (it) => !it.if || (it.if === 'dv' && dvAny()) || (it.if === 'eve' && evLvlOk()) || (it.if === 'multi' && profilesData.list.length > 1) || (it.if === 'bonus' && bnLoad('x').got.length > 0) || (it.if === 'boost' && Object.values(bxLoad().got).some((n) => n > 0));
                 function wnItems() {
                     const seen = wnSeen(), lang = I18N.lang;
                     const out = [];
@@ -22183,7 +22747,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     if (wnEl.classList.contains('hidden')) return false;
                     wnEl.classList.add('hidden');
                     // daarna gewoon de andere meldingen van het startscherm
-                    setTimeout(() => { bnMaybeAnnounce(); evMaybeAnnounce(); shMaybeAnnounce(); bxMaybeIntro(); }, 350);
+                    setTimeout(() => { bnMaybeAnnounce(); dvMaybeAnnounce(); evMaybeAnnounce(); shMaybeAnnounce(); bxMaybeIntro(); }, 350);
                     return true;
                 };
                 document.getElementById('wn-ok').addEventListener('click', () => { audio.playTap(); wnClose(); });

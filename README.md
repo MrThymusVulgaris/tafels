@@ -6,7 +6,7 @@
 
 ## Nederlands
 
-**Tafels Oefenen** is een app waarmee kinderen de tafels van 1 t/m 12 (of t/m 10) oefenen, verpakt als een spel, in het Nederlands, Engels en Duits. Goede antwoorden leveren XP en schatkisten op. Oefenen moet aanvoelen als spelen: **alle beloningen zijn verdiend**.
+**Tafels Oefenen** is een app waarmee kinderen de tafels van 1 t/m 12 (of t/m 10) oefenen, met daarna ook de deelsommen, verpakt als een spel, in het Nederlands, Engels en Duits. Goede antwoorden leveren XP en schatkisten op. Oefenen moet aanvoelen als spelen: **alle beloningen zijn verdiend**.
 
 De app is één HTML-bestand (geen framework, geen build-stap) en een installeerbare webapp (PWA) die na de eerste keer **volledig offline** werkt. Alles blijft op het apparaat: geen account, geen server, geen tracking.
 
@@ -15,6 +15,7 @@ De app is één HTML-bestand (geen framework, geen build-stap) en een installeer
 - **Oefenen:** kies tafels en antwoord met cijfertoetsen (standaard) of meerkeuze. Liever alleen t/m 10? Stel het bereik in bij de instellingen; je voortgang blijft bewaard. Een slimme ronde oefent vooral lastige sommen, en de heatmap en statistieken laten per som zien hoe het gaat.
 - **Spel:** XP, levels, reeksen, sterren per tafel en een overwinningsscherm dat alle beloningen optelt. Sommen die je al goed kent leveren minder op dan lastige. Geluid, muziek en effecten groeien mee met je prestaties en gaan aan of uit in de instellingen (rustige modus).
 - **Boosterkaarten:** tafelsterren leveren pakjes op met kaarten van verschillende zeldzaamheid. Zet kaarten in voor extra XP. Heb je alle sterren, dan blijf je pakjes verdienen door door te spelen en met snelle, goede rondes.
+- **Delen:** ken je een tafel goed genoeg, dan gaat de deeltafel met hetzelfde getal open, met eigen sterren en een eigen overzicht.
 - **Meer:** een bonusronde voor elke tafel met alle sterren, een geheim bonusscherm voor wie alles onder de knie heeft, prestige (opnieuw beginnen met een gouden rand om je level, je spullen houd je), een geheimzinnige avondmarkt op een hoog level (elk item geeft een voordeel én vraagt er iets voor terug) en meerdere profielen met eigen voortgang en een puntenwinkel voor cosmetische spullen.
 - **Kerstsfeer:** rond de feestdagen gaat een kerstthema vanzelf aan: diepgroene kleuren, lichtjes, vallende sneeuw die zich ophoopt, zuurstokken en kerstbellen op de maat van de muziek. In de instellingen zet je het uit, of op elk moment aan.
 - **Talen:** Nederlands, Engels en Duits. De app volgt de taal van het apparaat (anders Engels); in de instellingen kies je zelf een taal.
@@ -53,7 +54,7 @@ Alles staat lokaal in de browser (`localStorage`): profielen, statistieken, XP, 
 
 ## English
 
-**Tafels Oefenen** ("Practice the Tables") is an app that helps kids practise the multiplication tables from 1 to 12 (or up to 10), wrapped in a game, in Dutch, English and German. Correct answers earn XP and treasure chests. Practising should feel like playing: **all rewards are earned**.
+**Tafels Oefenen** ("Practice the Tables") is an app that helps kids practise the multiplication tables from 1 to 12 (or up to 10), and then the matching divisions, wrapped in a game, in Dutch, English and German. Correct answers earn XP and treasure chests. Practising should feel like playing: **all rewards are earned**.
 
 The app is a single HTML file (no framework, no build step) and an installable web app (PWA) that works **fully offline** after the first visit. Everything stays on the device: no account, no server, no tracking.
 
@@ -62,6 +63,7 @@ The app is a single HTML file (no framework, no build step) and an installable w
 - **Practice:** pick tables and answer with the number keypad (default) or multiple choice. Prefer to stop at 10? Choose the range in the settings; your progress is kept. A smart round mainly practises the difficult sums, and the heatmap and statistics show how each sum is going.
 - **Game:** XP, levels, streaks, stars per table and a victory screen that adds up every reward. Sums you already know well earn less than difficult ones. Sound, music and effects grow with your performance. In the settings, sound and music each have a volume slider and effects can be switched off (calm mode).
 - **Booster cards:** table stars earn packs with cards of different rarity. Play cards for extra XP. Once you have all the stars, you keep earning packs by playing on and with fast, accurate rounds.
+- **Division:** once you know a times table well enough, the division table for the same number opens, with its own stars and overview.
 - **More:** a bonus round for every table with all stars, a secret bonus screen for anyone who has mastered everything, prestige (start again with a golden border around your level, keeping your items), a mysterious evening market at a high level (every item gives an advantage and asks something in return), and several profiles, each with its own progress and a points shop for cosmetic items.
 - **Christmas:** around the holidays a Christmas theme turns on by itself: deep green colours, fairy lights, falling snow that builds up, candy canes and sleigh bells on the beat of the music. You can switch it off in the settings, or switch it on at any time.
 - **Languages:** Dutch, English and German. The app follows the device language (English otherwise); you can pick a language yourself in the settings.

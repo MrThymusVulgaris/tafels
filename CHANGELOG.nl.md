@@ -4,6 +4,14 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 
 ## 2026-12-22
 
+- **v99**
+  - Deeltafels. Een deeltafel gaat open zodra de keertafel met hetzelfde getal genoeg sterren heeft, en heeft eigen statistieken, sterren, beloningen en een eigen bonusronde, bewaard onder aparte sleutels. Bestaande voortgang blijft gelijk.
+  - Alle logica voor sterren, vragen en beloningen werkt per spoor (keer of delen); XP, level, kaarten en winkelspullen zijn gedeeld. Deelsommen komen in twee vormen, de gewone deelsom en de ontbrekende factor, die als dezelfde som tellen.
+  - Startscherm: zodra de eerste deeltafel open is, staat de schakelaar Keer/Delen bovenaan en schuift Meerkeuze/Cijfers naar de regel met Alles en Niets, in dezelfde kleuren en op de lijnen van het raster, met een slotje op tegels die nog dicht zijn; een tik erop vertelt wat er nodig is. Per profiel verschijnt één keer een korte uitleg.
+  - Sommen hebben nu getekende tekens (inline SVG, zonder filters) en een antwoordvakje dat ook laat zien wat je typt en of het goed was.
+  - Het overzicht heeft een tabblad per soort som, en het eindscherm toont een deeltafel die net is opengegaan.
+  - Drie kampioensschermen in plaats van één: tafels, delen, en beide samen. Het profiel toont de bekers. Prestige kan na het laatste scherm en begint beide soorten opnieuw; terugdraaien herstelt ze allebei.
+  - Het rondelogboek bewaart de soort som.
 - **v98**
   - Elke boosterkaart heeft nu een eigen getekend tafereel achter het icoon. De tekeningen zijn vlakke inline SVG, in code opgebouwd, in rustige momenten op het startscherm omgezet naar blob-plaatjes en gedeeld via één stylesheet, dus er wordt niets van het netwerk geladen.
   - Nieuwe kaartindeling: bovenin een tekening, daaronder een naambord en op de naad een edelsteen. Kader, edelsteen en label volgen de zeldzaamheid. De grote kaart beweegt zachtjes, alleen met transforms. De achterkant van de kaart heeft een nieuw ontwerp, en kaarten die je nog niet hebt gevonden tonen een vage schim van hun tekening.
