@@ -89,6 +89,15 @@ jobs:
     if: needs.test-app.outputs.proef == 'ja'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 34, gpu: swiftshader_indirect }
+          - { api: 34, gpu: swangle_indirect }
+          - { api: 35, gpu: swiftshader_indirect }
+          - { api: 36, gpu: swangle_indirect }
+          - { api: 36, gpu: guest }
     permissions:
       contents: write
     steps:
@@ -101,6 +110,9 @@ jobs:
           name: test-app
           path: uit
       - name: Nagebootste telefoon starten en de proef draaien
+        env:
+          API: ${{ matrix.api }}
+          GPU: ${{ matrix.gpu }}
         run: bash android/test/emulator.sh uit/Tafels-proef.apk
       - name: Schermbeelden en logboek bij de test-app zetten
         if: always()
@@ -109,8 +121,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: test-app-pr-${{ github.event.pull_request.number }}
         run: |
-          zip -qr proef.zip proef
-          gh release upload "$TAG" proef.zip --clobber
+          zip -qr proef-${{ matrix.api }}-${{ matrix.gpu }}.zip proef
+          gh release upload "$TAG" proef-*.zip --clobber
 
   opruimen:
     if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository

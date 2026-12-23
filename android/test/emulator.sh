@@ -6,7 +6,8 @@ set -euo pipefail
 apk=${1:?apk ontbreekt}
 sdk=${ANDROID_HOME:?ANDROID_HOME ontbreekt}
 export PATH="$sdk/cmdline-tools/latest/bin:$sdk/platform-tools:$sdk/emulator:$PATH"
-img="system-images;android-36;google_apis;x86_64"
+img="system-images;android-${API:-36};google_apis;x86_64"
+gpu=${GPU:-swiftshader_indirect}
 
 # avdmanager en emulator zoeken standaard niet altijd op dezelfde plek
 export ANDROID_AVD_HOME="$HOME/.android/avd"
@@ -16,7 +17,7 @@ yes | sdkmanager --licenses >/dev/null || true
 sdkmanager --install "$img" emulator platform-tools >/dev/null
 echo no | avdmanager create avd -n proef -k "$img" -d pixel_6 --force >/dev/null
 # Zonder Vulkan: de softwareversie daarvan laat de emulator crashen zodra Chrome tekent
-emulator -avd proef -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -feature -Vulkan -cores 4 -memory 6144 >proef/emulator.log 2>&1 &
+emulator -avd proef -no-window -no-audio -no-boot-anim -no-snapshot -gpu "$gpu" -feature -Vulkan -cores 4 -memory 6144 >proef/emulator.log 2>&1 &
 emu=$!
 klaar() {
   kill "$emu" 2>/dev/null || true
@@ -39,4 +40,4 @@ adb shell wm density 210
 adb logcat > proef/logcat.txt 2>/dev/null &
 sleep 20   # Android is na het opstarten nog even druk
 adb install -r "$apk"
-timeout 600 node android/test/verhuis.mjs
+timeout 360 node android/test/verhuis.mjs
