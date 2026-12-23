@@ -1533,7 +1533,7 @@
         .tables-heading { flex: 1 1 auto; line-height: 1.1; }
         @media (max-width: 340px) { .pill-group { grid-template-columns: 1fr 1fr 32px; width: 168px; } }
         .pill-group { grid-template-columns: 1fr 1fr 36px; width: 186px; }
-        .pill-group .st-help { padding: 0; font-weight: 900; font-size: 0.9rem; }
+        #screen-start .st-help { padding: 2px 0 0; font-weight: 900; font-size: 0.9rem; }
         /* melding "Kies minimaal 1 tafel" houdt zijn plek, zodat de knoppen niet verspringen */
         .validation-banner.hidden { display: block !important; visibility: hidden; }
         .st-tip-stars { font-size: 2rem; letter-spacing: 6px; color: #fde047; text-shadow: 0 0 12px rgba(253, 224, 71, 0.7); line-height: 1; margin-bottom: 4px; }
@@ -1615,33 +1615,35 @@
             --parch-ink: #451a03;
         }
         html, body { background-color: var(--night-2); }
-        /* Sterrenhemel: staat stil in de achtergrond van body zelf. Vroeger was het een schermvullende laag die eindeloos
-           twinkelde; dan moest de telefoon elk beeld het hele scherm opnieuw samenstellen, ook op een stilstaand scherm.
-           De kleuren zijn die van toen, met de gemiddelde helderheid (0,7) erin verrekend. Een paar losse sterretjes twinkelen nog (.sky-tw). */
-        :root {
-            --stars:
-                radial-gradient(1.6px 1.6px at 22px 34px, rgba(255, 255, 255, 0.665), transparent) 0 0 / 190px 170px,
-                radial-gradient(1px 1px at 96px 88px, rgba(255, 255, 255, 0.49), transparent) 0 0 / 190px 170px,
-                radial-gradient(2px 2px at 154px 22px, rgba(253, 230, 138, 0.665), transparent) 0 0 / 190px 170px,
-                radial-gradient(1px 1px at 64px 146px, rgba(255, 255, 255, 0.56), transparent) 0 0 / 190px 170px,
-                radial-gradient(1.4px 1.4px at 128px 120px, rgba(196, 181, 253, 0.63), transparent) 0 0 / 190px 170px;
-        }
+        /* Sterrenhemel: losse deeltjes (.sky-tw b, gemaakt door het script direct na <body>) die elk hun eigen baan zweven, waarvan
+           zes heldere ook twinkelen (.sky-tw i). Elk deeltje is een laagje van een paar pixels dat alleen transform/translate/opacity
+           verandert: de hoofdthread doet niets en er wordt niets opnieuw getekend. Geen schermvullende sterrenlaag maken: die is zwaarder. */
         body {
             background:
-                var(--stars),
                 radial-gradient(120% 60% at 50% -8%, var(--k-4a3bb8) 0%, rgba(var(--r-4a3bb8), 0) 62%),
                 radial-gradient(100% 45% at 50% 112%, #86307f 0%, rgba(134, 48, 127, 0) 68%),
                 linear-gradient(180deg, var(--night-1), var(--night-2));
         }
         /* losse twinkelende sterretjes: kleine laagjes die alleen opacity veranderen */
         .sky-tw { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-        .sky-tw i { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 22%, rgba(255, 255, 255, 0.3) 38%, rgba(255, 255, 255, 0) 70%); opacity: 0.15; animation: starTwinkle 5s ease-in-out infinite alternate; }
+        .sky-tw i { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 22%, rgba(255, 255, 255, 0.3) 38%, rgba(255, 255, 255, 0) 70%); opacity: 0.15; animation: starTwinkle 5s ease-in-out infinite alternate, skyX1 13s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate, skyY2 17s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
         .sky-tw i:nth-child(1) { left: 12%; top: 9%; }
-        .sky-tw i:nth-child(2) { left: 83%; top: 16%; animation-duration: 6.2s; animation-delay: -2s; }
-        .sky-tw i:nth-child(3) { left: 31%; top: 41%; animation-duration: 4.4s; animation-delay: -3.1s; background: radial-gradient(circle, rgba(253, 230, 138, 0.95) 0 22%, rgba(253, 230, 138, 0.3) 38%, rgba(253, 230, 138, 0) 70%); }
-        .sky-tw i:nth-child(4) { left: 92%; top: 58%; animation-duration: 5.6s; animation-delay: -1.2s; }
-        .sky-tw i:nth-child(5) { left: 7%; top: 74%; animation-duration: 6.8s; animation-delay: -4.4s; background: radial-gradient(circle, rgba(196, 181, 253, 0.95) 0 22%, rgba(196, 181, 253, 0.3) 38%, rgba(196, 181, 253, 0) 70%); }
-        .sky-tw i:nth-child(6) { left: 64%; top: 89%; animation-duration: 4.9s; animation-delay: -0.6s; }
+        .sky-tw i:nth-child(2) { left: 83%; top: 16%; animation-duration: 6.2s, 16s, 12s; animation-delay: -2s, -5s, -9s; }
+        .sky-tw i:nth-child(3) { left: 31%; top: 41%; animation-duration: 4.4s, 12s, 15s; animation-delay: -3.1s, -8s, -3s; background: radial-gradient(circle, rgba(253, 230, 138, 0.95) 0 22%, rgba(253, 230, 138, 0.3) 38%, rgba(253, 230, 138, 0) 70%); }
+        .sky-tw i:nth-child(4) { left: 92%; top: 58%; animation-duration: 5.6s, 15s, 19s; animation-delay: -1.2s, -11s, -14s; }
+        .sky-tw i:nth-child(5) { left: 7%; top: 74%; animation-duration: 6.8s, 18s, 13s; animation-delay: -4.4s, -2s, -6s; background: radial-gradient(circle, rgba(196, 181, 253, 0.95) 0 22%, rgba(196, 181, 253, 0.3) 38%, rgba(196, 181, 253, 0) 70%); }
+        .sky-tw i:nth-child(6) { left: 64%; top: 89%; animation-duration: 4.9s, 14s, 16s; animation-delay: -0.6s, -9s, -21s; }
+        /* zweven: heen en weer in x (translate) en in y (transform), met verschillende duur per deeltje; samen geeft dat een kromme baan die zich niet zichtbaar herhaalt */
+        .sky-tw b { position: absolute; border-radius: 50%; will-change: transform, translate; animation: skyX1 11s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate, skyY1 14s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+        @keyframes skyX1 { from { translate: -8px 0; } to { translate: 8px 0; } }
+        @keyframes skyX2 { from { translate: 13px 0; } to { translate: -13px 0; } }
+        @keyframes skyX3 { from { translate: -18px 0; } to { translate: 18px 0; } }
+        @keyframes skyY1 { from { transform: translateY(10px); } to { transform: translateY(-10px); } }
+        @keyframes skyY2 { from { transform: translateY(-15px); } to { transform: translateY(15px); } }
+        @keyframes skyY3 { from { transform: translateY(21px); } to { transform: translateY(-21px); } }
+        /* waar een eigen achtergrond de sterren bedekt, hoeven ze niet te bewegen */
+        body[data-scr="market"] .sky-tw :is(i, b) { animation-play-state: paused; }
+        body[data-scr="bonus"] .sky-tw b, html.uni .sky-tw b { display: none; }
         @keyframes starTwinkle { from { opacity: 0.15; } to { opacity: 0.95; } }
 
         /* ---------- Startscherm ---------- */
@@ -1721,6 +1723,7 @@
             background: var(--panel); border: 2px solid var(--panel-line);
             box-shadow: 0 2px 0 var(--panel-edge);
             color: var(--k-c7d2fe); height: 32px;
+            padding-top: 2px;   /* het lettertype staat iets hoog: zo staat de tekst echt in het midden */
         }
         .btn-pill-primary { background: var(--k-4338ca); border-color: var(--k-7c75f0); box-shadow: 0 2px 0 var(--k-2e2a8a); color: #fff; }
 
@@ -3026,6 +3029,7 @@
 
         /* Rustige modus: decoratieve, eindeloze animaties uit */
         body.no-motion .sky-tw i,
+        body.no-motion .sky-tw b,
 body.no-motion .btn-start,
 body.no-motion .table-btn.selected,
 body.no-motion .av,
@@ -3889,7 +3893,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .sm-icon { font-size: 1.25rem; line-height: 1; }
         .sm-main { font-size: clamp(0.78rem, 3.3vw, 0.95rem); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.05; }
         @media (prefers-reduced-motion: reduce) {
-            .sky-tw i, .btn-start { animation: none !important; }
+            .sky-tw i, .sky-tw b, .btn-start { animation: none !important; }
         }
 
         /* ====================================================================
@@ -4545,7 +4549,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         html.xmas, html.xmas body { background-color: #03150c; }
         html.xmas body {
             background:
-                var(--stars),
                 radial-gradient(120% 60% at 50% -8%, #1d6b43 0%, rgba(29, 107, 67, 0) 62%),
                 radial-gradient(100% 45% at 50% 112%, #7a1626 0%, rgba(122, 22, 38, 0) 68%),
                 linear-gradient(180deg, #0a3a22, #03150c);
@@ -4608,31 +4611,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .xm-snow.near { z-index: 11; }
         /* vlokken in groepjes: elk groepje (i) is één laagje dat valt en heen en weer zwaait, de vlokken (b) erin staan stil.
            Zo zijn het maar tien animaties in plaats van één per vlok (minder werk per beeld voor de telefoon). */
-        .xm-snow i { position: absolute; top: 0; width: 72px; height: 36vh; will-change: transform; animation: xmFallA 18s ease-in-out infinite; }
-        .xm-snow i.b { animation-name: xmFallB; }
-        .xm-snow i.c { animation-name: xmFallC; }
+        .xm-snow i { position: absolute; top: 0; width: 72px; height: 36vh; will-change: transform; animation: xmFall 18s linear infinite, xmSwayA 5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+        .xm-snow i.b { animation-name: xmFall, xmSwayB; }
+        .xm-snow i.c { animation-name: xmFall, xmSwayC; }
         .xm-snow b { position: absolute; display: block; border-radius: 50%; background: radial-gradient(circle, #fff 0 38%, rgba(255, 255, 255, 0.55) 56%, rgba(255, 255, 255, 0) 72%); }
         .xm-snow b.flk { background: none; border-radius: 0; color: #fff; font-weight: 400; line-height: 1; text-align: center; text-shadow: 0 0 4px rgba(190, 230, 255, 0.7); }
-        @keyframes xmFallA {
-            0% { transform: translate3d(0, -38vh, 0); }
-            25% { transform: translate3d(14px, -2vh, 0); }
-            50% { transform: translate3d(-4px, 34vh, 0); }
-            75% { transform: translate3d(12px, 70vh, 0); }
-            100% { transform: translate3d(0, 106vh, 0); }
-        }
-        @keyframes xmFallB {
-            0% { transform: translate3d(0, -38vh, 0); }
-            25% { transform: translate3d(-12px, -2vh, 0); }
-            50% { transform: translate3d(6px, 34vh, 0); }
-            75% { transform: translate3d(-14px, 70vh, 0); }
-            100% { transform: translate3d(0, 106vh, 0); }
-        }
-        @keyframes xmFallC {
-            0% { transform: translate3d(0, -38vh, 0); }
-            33% { transform: translate3d(18px, 10vh, 0); }
-            66% { transform: translate3d(-8px, 58vh, 0); }
-            100% { transform: translate3d(6px, 106vh, 0); }
-        }
+        /* vallen gaat lineair, dus elke vlok houdt één vaste snelheid; het zwaaien opzij is een aparte animatie (translate) die daar niets aan verandert */
+        @keyframes xmFall { from { transform: translate3d(0, -38vh, 0); } to { transform: translate3d(0, 106vh, 0); } }
+        @keyframes xmSwayA { from { translate: -4px 0; } to { translate: 13px 0; } }
+        @keyframes xmSwayB { from { translate: 6px 0; } to { translate: -13px 0; } }
+        @keyframes xmSwayC { from { translate: 15px 0; } to { translate: -7px 0; } }
         /* tijdens het rekenen alleen de sneeuw achter de knoppen; in de bonusronde (zwaarste scherm, tekent elk beeld) geen vallende sneeuw */
         body[data-scr="quiz"] .xm-snow.near, body[data-scr="bonus"] .xm-snow { display: none; }
 
@@ -4848,8 +4836,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         }
         .uni-float { position: fixed; inset: 0; z-index: 11; pointer-events: none; overflow: hidden; }
         /* glinsters in groepjes: elk groepje is één laagje dat omhoog zweeft en wiegt (zes animaties in totaal) */
-        .uni-float i { position: absolute; bottom: 0; width: 64px; height: 40vh; will-change: transform; animation: uniRiseA 22s ease-in-out infinite; }
-        .uni-float i.b { animation-name: uniRiseB; }
+        .uni-float i { position: absolute; bottom: 0; width: 64px; height: 40vh; will-change: transform; animation: uniRise 22s linear infinite, uniSwayA 6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+        .uni-float i.b { animation-name: uniRise, uniSwayB; }
         .uni-float b { position: absolute; display: block; font-weight: 400; line-height: 1; font-style: normal; text-shadow: 0 0 6px rgba(255, 255, 255, 0.9); }
         .uni-float b.em { text-shadow: none; filter: drop-shadow(0 2px 3px rgba(150, 60, 140, 0.3)); }
         /* wolkjes aan de zijkant en een kleine regenboog rechtsonder (staan stil) */
@@ -4861,22 +4849,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .uni-cl.c3 { left: -30px; top: 72%; transform: scale(0.85); }
         .uni-rb2 { position: fixed; right: -50px; bottom: 30px; width: 200px; height: 100px; z-index: 6; pointer-events: none; border-radius: 100px 100px 0 0;
             background: radial-gradient(100% 200% at 50% 100%, transparent 0 46%, #c49bff 46% 54%, #7cc4ff 54% 62%, #7ee8a0 62% 70%, #ffe36b 70% 78%, #ffb36b 78% 86%, #ff8fc8 86% 94%, transparent 94%); opacity: 0.9; }
-        @keyframes uniRiseA {
+        /* stijgen gaat lineair (één vaste snelheid per groepje); het wiegen opzij is een aparte animatie (translate) */
+        @keyframes uniRise {
             0% { transform: translate3d(0, 42vh, 0); opacity: 0; }
-            10% { opacity: 1; }
-            35% { transform: translate3d(14px, 6vh, 0); }
-            65% { transform: translate3d(-10px, -34vh, 0); }
-            90% { opacity: 1; }
-            100% { transform: translate3d(6px, -72vh, 0); opacity: 0; }
+            10%, 90% { opacity: 1; }
+            100% { transform: translate3d(0, -72vh, 0); opacity: 0; }
         }
-        @keyframes uniRiseB {
-            0% { transform: translate3d(0, 42vh, 0); opacity: 0; }
-            10% { opacity: 1; }
-            35% { transform: translate3d(-12px, 6vh, 0); }
-            65% { transform: translate3d(12px, -34vh, 0); }
-            90% { opacity: 1; }
-            100% { transform: translate3d(-4px, -72vh, 0); opacity: 0; }
-        }
+        @keyframes uniSwayA { from { translate: -10px 0; } to { translate: 14px 0; } }
+        @keyframes uniSwayB { from { translate: 12px 0; } to { translate: -12px 0; } }
         /* tijdens het rekenen en in de bonusronde geen zwevende glinsters */
         body:is([data-scr="quiz"], [data-scr="bonus"], [data-scr="victory"], [data-scr="bonusvictory"], [data-scr="champ"]) .uni-float { display: none; }
         html.uni :is(.st-scroll, .mk-scroll, .ev-scroll, .bx-scroll, .ch-wrap) { padding-bottom: 56px; }
@@ -5072,16 +5052,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         /* Regel erboven: vraag links, dagen op rij en het ?-knopje rechts */
         #screen-start.two .section-label { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
         #screen-start.two #top-label { flex: 1 1 auto; min-width: 0; }
-        #screen-start.two .st-help { position: relative; flex: 0 0 auto; width: 26px; height: 26px; padding: 0; border-radius: 50%; font-weight: 900; font-size: 0.82rem; line-height: 1; }
+        #screen-start.two .st-help { position: relative; flex: 0 0 auto; width: 27px; height: 27px; padding: 2px 0 0; border-radius: 50%; font-weight: 900; font-size: 0.82rem; line-height: 1; }
         #screen-start.two .st-help::after { content: ''; position: absolute; inset: -9px -9px -7px; }
         /* Regel eronder: twee helften op de lijnen van het raster. Links Meerkeuze/Cijfers, rechts Alles en Niets; alles even hoog */
         #screen-start.two .tables-toolbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, 1.2vh, 10px); align-items: stretch; }
         #screen-start.two .pill-group { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, 1.2vh, 10px); width: 100%; }
         #screen-start.two .pill-group .btn-pill { height: 40px; border-radius: 14px; }
         #screen-start .tables-heading .mode-switch { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; height: 40px; box-sizing: border-box; padding: 2px; gap: 2px; border-radius: 14px; }
-        #screen-start .tables-heading .mode-btn { min-width: 0; height: 100%; padding: 0 2px; border: 2px solid transparent; border-radius: 10px; font-size: 0.78rem; line-height: 1.05; text-align: center; text-shadow: none; }
+        #screen-start .tables-heading .mode-btn { min-width: 0; height: 100%; padding: 2px 2px 0; border: 2px solid transparent; border-radius: 10px; font-size: 0.78rem; line-height: 1.05; text-align: center; text-shadow: none; }
         #screen-start .tables-heading .mode-btn.active { border-color: var(--k-7c75f0); box-shadow: none; }
-        @media (max-width: 340px) { #screen-start .tables-heading .mode-btn { padding: 0; font-size: 0.7rem; } }
+        @media (max-width: 340px) { #screen-start .tables-heading .mode-btn { padding: 2px 0 0; font-size: 0.7rem; } }
         .tables-heading .mode-btn > span[aria-hidden] { display: none; }
         html.xmas #screen-start .tables-heading .mode-switch::before { display: none; }
         .day-chip { flex: 0 0 auto; color: #fcd34d; font-size: 0.72rem; }
@@ -7509,6 +7489,21 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 </head>
 <body>
     <div class="sky-tw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <script>
+    /* Zwevende sterretjes: verdeeld over een raster van 5 x 8 vakken met een vaste verspringing, zodat ze er altijd zijn, los staan en nooit klonteren */
+    (function () {
+        var sky = document.querySelector('.sky-tw'), n = 20260, h = '';
+        function rnd() { n = (n * 16807) % 2147483647; return n / 2147483647; }
+        var kind = [[1.3, '255, 255, 255, 0.6'], [1.6, '255, 255, 255, 0.7'], [2, '253, 230, 138, 0.7'], [1.1, '255, 255, 255, 0.55'], [1.5, '196, 181, 253, 0.7']];
+        for (var i = 0; i < 40; i++) {
+            var k = kind[(i * 3 + Math.floor(i / 5)) % 5], m = k[0] + 1, x = (i % 5 + 0.12 + rnd() * 0.76) * 20, y = (Math.floor(i / 5) + 0.12 + rnd() * 0.76) * 12.5;
+            var dx = 9 + rnd() * 9, dy = 10 + rnd() * 11;
+            h += '<b style="left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) + '%;width:' + 2 * m + 'px;height:' + 2 * m + 'px;background:radial-gradient(' + k[0] + 'px ' + k[0] + 'px at center, rgba(' + k[1] + '), transparent);' +
+                'animation-name:skyX' + (1 + Math.floor(rnd() * 3)) + ',skyY' + (1 + Math.floor(rnd() * 3)) + ';animation-duration:' + dx.toFixed(1) + 's,' + dy.toFixed(1) + 's;animation-delay:-' + (rnd() * 2 * dx).toFixed(1) + 's,-' + (rnd() * 2 * dy).toFixed(1) + 's"></b>';
+        }
+        sky.insertAdjacentHTML('beforeend', h);
+    })();
+    </script>
     <!-- edelstenen op de naad van de boosterkaarten: hoe zeldzamer, hoe rijker -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <symbol id="bxg-back" viewBox="0 0 100 140"><path d="M50 70L159.6 61.2L159.6 78.8ZM50 70L157 95.5L151.6 112.2ZM50 70L143.9 127.3L133.5 141.6ZM50 70L121.6 153.5L107.3 163.9ZM50 70L92.2 171.6L75.5 177ZM50 70L58.8 179.6L41.2 179.6ZM50 70L24.5 177L7.8 171.6ZM50 70L-7.3 163.9L-21.6 153.5ZM50 70L-33.5 141.6L-43.9 127.3ZM50 70L-51.6 112.2L-57 95.5ZM50 70L-59.6 78.8L-59.6 61.2ZM50 70L-57 44.5L-51.6 27.8ZM50 70L-43.9 12.7L-33.5 -1.6ZM50 70L-21.6 -13.5L-7.3 -23.9ZM50 70L7.8 -31.6L24.5 -37ZM50 70L41.2 -39.6L58.8 -39.6ZM50 70L75.5 -37L92.2 -31.6ZM50 70L107.3 -23.9L121.6 -13.5ZM50 70L133.5 -1.6L143.9 12.7ZM50 70L151.6 27.8L157 44.5Z" fill="#a78bfa" opacity=".16"/><rect x="5" y="5" width="90" height="130" rx="7" fill="none" stroke="#fde68a" stroke-width=".8" opacity=".8"/><rect x="8" y="8" width="84" height="124" rx="5" fill="none" stroke="#a78bfa" stroke-width=".6" opacity=".7"/><circle cx="50" cy="70" r="30" fill="#1e1b4b" stroke="#fde68a" stroke-width="1.2"/><circle cx="50" cy="70" r="26.500" fill="none" stroke="#fde68a" stroke-width="1.600" stroke-dasharray=".5 4.125" stroke-linecap="round"/><path d="M18 15Q18 20 23 20Q18 20 18 25Q18 20 13 20Q18 20 18 15ZM82 15Q82 20 87 20Q82 20 82 25Q82 20 77 20Q82 20 82 15ZM18 115Q18 120 23 120Q18 120 18 125Q18 120 13 120Q18 120 18 115ZM82 115Q82 120 87 120Q82 120 82 125Q82 120 77 120Q82 120 82 115ZM50 22Q50 26 54 26Q50 26 50 30Q50 26 46 26Q50 26 50 22ZM50 110Q50 114 54 114Q50 114 50 118Q50 114 46 114Q50 114 50 110Z" fill="#fde68a"/><path d="M28 40l3 3m0-3l-3 3M69 40l3 3m0-3l-3 3M28 97l3 3m0-3l-3 3M69 97l3 3m0-3l-3 3M14 68l3 3m0-3l-3 3M83 68l3 3m0-3l-3 3" fill="none" stroke="#c4b5fd" stroke-width="1.100" stroke-linecap="round"/></symbol>
@@ -8987,7 +8982,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         if (AudioCtx) this.ctx = new AudioCtx();
                     }
                     if (this.ctx && !this.master) this.buildGraph();
-                    if (this.ctx && this.master) { this.gtrWarm(); this.taikoWarm(); }
+                    if (this.ctx && this.master) { this.gtrWarm(); this.taikoWarm(); this.shopWarm(); this.mzWarm(); }
                     if (this.ctx && this.ctx.state === 'suspended') {
                         this.ctx.resume().catch(() => {});
                     }
@@ -9806,6 +9801,112 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     const n = todo.shift();
                     if (!n || !this.ctx) return;
                     try { this.taikoBuf(n[0], n[1]); } catch (e) {}
+                    idle(step);
+                };
+                idle(step);
+            }
+            // Bouwsteen (v99.6): klanken van de winkelmuziek als AudioBuffer. Speelgoedpiano en klokjes zijn staafjes met hun eigen
+            // boventonen, het slagwerk is gefilterde ruis met een paar trillingen erbij. Eén keer berekend en bewaard.
+            shopBuf(kind, midi = 0) {
+                const c = this.ctx, sr = c.sampleRate;
+                const cache = this._shopCache && this._shopCache.ctx === c ? this._shopCache : (this._shopCache = { ctx: c, m: {} });
+                const key = kind + midi;
+                if (cache.m[key]) return cache.m[key];
+                // trillingen [Hz, sterkte, uitklinktijd in s], vanaf tijdstip at
+                const modal = (d, modes, k = 1, at = 0) => {
+                    const o = Math.floor(at * sr);
+                    modes.forEach(([f, a, t60]) => { const q = 6.91 / t60 / sr, w = 2 * Math.PI * f / sr; for (let i = 0; o + i < d.length; i++) d[o + i] += k * a * Math.min(1, i / 40) * Math.exp(-q * i) * Math.sin(w * i); });
+                };
+                // ruistik door een bandfilter [Hz, Q, uitklinktijd in s], op piek k
+                const hit = (d, fc, q, tau, k, at = 0) => {
+                    const o = Math.floor(at * sr), n = Math.min(d.length - o, Math.ceil(sr * tau * 7)), x = new Float32Array(n);
+                    const w = 2 * Math.PI * fc / sr, al = Math.sin(w) / (2 * q), a0 = 1 + al, b = al / a0, a1 = -2 * Math.cos(w) / a0, a2 = (1 - al) / a0;
+                    let x1 = 0, x2 = 0, y1 = 0, y2 = 0, mx = 0;
+                    for (let i = 0; i < n; i++) { const v = (Math.random() * 2 - 1) * Math.exp(-i / sr / tau), y = b * (v - x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = v; y2 = y1; y1 = y; x[i] = y; mx = Math.max(mx, Math.abs(y)); }
+                    for (let i = 0; i < n; i++) d[o + i] += k * x[i] / (mx || 1) * Math.min(1, (n - i) / 200);
+                };
+                const f = midi ? mtof(midi) : 0, sc = midi ? Math.pow(523 / f, 0.45) : 1;
+                const len = { piano: 0.84 * sc, klokje: 1.55 * sc, shaker: 0.2, knip: 0.2, plop: 0.09, blok: 0.14, bloklaag: 0.14, bel: 1.25 }[kind];
+                const buf = c.createBuffer(1, Math.ceil(sr * len), sr), d = buf.getChannelData(0);
+                const bars = (l) => modal(d, l.map(([r, a, t]) => [f * r, a, t * sc]).filter((m) => m[0] < 14000));
+                if (kind === 'piano') { bars([[1, 1, 0.8], [2, 0.25, 0.5], [2.77, 0.3, 0.3], [5.4, 0.22, 0.14], [8.9, 0.1, 0.06]]); hit(d, 2600, 0.7, 0.004, 0.35); }
+                else if (kind === 'klokje') { bars([[1, 1, 1.5], [2.76, 0.28, 0.5], [5.4, 0.14, 0.2]]); hit(d, 5000, 0.7, 0.002, 0.08); }
+                else if (kind === 'shaker') { hit(d, 6500, 0.8, 0.03, 1); for (let i = 0; i < sr * 0.012; i++) d[i] *= i / (sr * 0.012); }
+                else if (kind === 'knip') { hit(d, 1900, 2.2, 0.012, 0.9); hit(d, 3400, 1.5, 0.006, 0.4); hit(d, 1500, 1, 0.025, 0.12); }
+                else if (kind === 'plop') { let p = 0; for (let i = 0; i < d.length; i++) { const t = i / sr; p += (380 + 900 * Math.pow(t / 0.09, 1.5)) / sr; d[i] = Math.sin(2 * Math.PI * p) * Math.min(1, t / 0.004) * Math.exp(-t / 0.028); } }
+                else if (kind === 'blok') modal(d, [[820, 1, 0.09], [2050, 0.35, 0.04]]);
+                else if (kind === 'bloklaag') modal(d, [[560, 1, 0.1], [1400, 0.35, 0.045]]);
+                else [[0.6, 0], [0.45, 0.13], [0.25, 0.25]].forEach(([k, at]) => modal(d, [[2093, 1, 0.9], [3148, 0.5, 0.6], [5588, 0.3, 0.3]], k, at));
+                const fo = Math.min(d.length, Math.floor(sr * 0.02));
+                for (let i = 0; i < fo; i++) d[d.length - 1 - i] *= i / fo;
+                cache.m[key] = buf;
+                return buf;
+            }
+            // Snaren en klanken van de winkelmuziek vooraf berekenen, één per rustig moment (net als gitaar en trommen)
+            shopWarm() {
+                if (this._shopWarmed || !this.ctx || this.musicVol <= 0.001) return;
+                this._shopWarmed = true;
+                const todo = [], seen = {};
+                shopScore(MUSIC_TRACKS.market).forEach((st) => st.forEach((e) => (e.ms || [e.m || 0]).forEach((m) => {
+                    if (e.k === 'fluit') return;
+                    const id = [e.k, m, e.br, e.ring, e.d <= 0.3].join();
+                    if (!seen[id]) { seen[id] = 1; todo.push(e.br ? () => this.gtrBuf(mtof(m), e.br, e.ring, e.d <= 0.3) : () => this.shopBuf(e.k, m)); }
+                })));
+                const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 3000 }) : (f) => setTimeout(f, 200);
+                const step = () => {
+                    const f = todo.shift();
+                    if (!f || !this.ctx) return;
+                    try { f(); } catch (e) {}
+                    idle(step);
+                };
+                idle(step);
+            }
+            // Bouwsteen (v99): trommels (n = opname 0..2) en synthesizertonen (n = MIDI-nummer) van de muziek als AudioBuffer. Eén keer berekend en bewaard
+            mzBuf(name, n) {
+                const c = this.ctx, sr = c.sampleRate, cache = this._mzCache && this._mzCache.ctx === c ? this._mzCache : (this._mzCache = { ctx: c, m: {} });
+                const key = name + n;
+                if (cache.m[key]) return cache.m[key];
+                const d = MZ_SYNTH[name] ? mzSynth(sr, name, mtof(n)) : mzDrum(sr, name, n), buf = c.createBuffer(1, d.length, sr);
+                buf.getChannelData(0).set(d);
+                return (cache.m[key] = buf);
+            }
+            // Korte kamer als impulsrespons: losse eerste weerkaatsingen en een doffer wordende staart, links en rechts verschillend
+            mzRoom() {
+                const c = this.ctx, sr = c.sampleRate;
+                if (this._mzIR && this._mzIR.sampleRate === sr) return this._mzIR;
+                const n = Math.floor(sr * 1.5), ir = c.createBuffer(2, n, sr);
+                for (let ch = 0; ch < 2; ch++) {
+                    const d = ir.getChannelData(ch); let l = 0;
+                    for (let i = Math.floor(sr * 0.016); i < n; i++) { const t = i / sr; l += ((Math.random() * 2 - 1) - l) * (0.62 * Math.exp(-t / 0.7) + 0.08); d[i] = l * Math.exp(-t / 0.27) * Math.min(1, (t - 0.016) / 0.012); }
+                    [[0.011, 0.5], [0.019, -0.4], [0.027, 0.36], [0.041, -0.25]].forEach(([t, a]) => { d[Math.floor(sr * (t + ch * 0.0023))] += a; });
+                }
+                return (this._mzIR = ir);
+            }
+            // Alles wat de nummers nodig hebben vooraf berekenen, één klank per rustig moment (net als gitaar, trommen en winkel)
+            mzWarm() {
+                if (this._mzWarmed || !this.ctx || this.musicVol <= 0.001) return;
+                this._mzWarmed = true;
+                const todo = [], seen = {}, add = (id, f) => { if (!seen[id]) { seen[id] = 1; todo.push(f); } };
+                add('kamer', () => this.mzRoom());
+                Object.keys(MZ_DRUM).forEach((k) => (k === 'crash' ? [0] : [0, 1, 2]).forEach((v) => add(k + v, () => this.mzBuf(k, v))));
+                Object.keys(MZ).forEach((key) => {
+                    const T = MUSIC_TRACKS[key], kit = MZ[key].kit;
+                    const string = (m, b) => add('s' + m + b, () => this.gtrBuf(mtof(m), b, 1.6)), syn = (k, m) => add(k + m, () => this.mzBuf(k, m));
+                    T.prog.forEach((ch) => {
+                        T.bass.forEach((b) => { if (b === null) return; if (kit === 'taiko') string(ch.r + b, 0.6); else if ((T.bassType || 'saw') === 'saw') syn('bas', ch.r + b); });
+                        T.arp.forEach((a) => {
+                            if (a === null) return;
+                            const m = ch.t[a % 3] + 12 * Math.floor(a / 3);
+                            if (kit === 'taiko' || kit === 'nacht') string(m, kit === 'taiko' ? 0.8 : 0.6);
+                            else if (T.arpType !== 'bell') syn(T.arpType === 'square' ? 'blok' : 'zaag', m);
+                        });
+                    });
+                });
+                const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 3000 }) : (f) => setTimeout(f, 200);
+                const step = () => {
+                    const f = todo.shift();
+                    if (!f || !this.ctx) return;
+                    try { f(); } catch (e) {}
                     idle(step);
                 };
                 idle(step);
@@ -10921,14 +11022,22 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (this.engine) this.engine.setIntensity(streak);
             }
 
+            // De motor die bij dit nummer hoort: menu en winkel op MusicEngine, de rest op RichMusicEngine. Hergebruikt de vorige als die past.
+            useEngine(key) {
+                const Cls = key === 'menu' || key === 'market' ? MusicEngine : RichMusicEngine, old = this.engine;
+                if (old && old.constructor === Cls) return old;
+                if (old) setTimeout(() => { try { old.levelBus.disconnect(); } catch (e) {} }, 1500);
+                return (this.engine = new Cls(this));
+            }
+
             // at: audiotijd waarop het nummer begint (het splash-geluid laat de menumuziek zo op de eerste tel van de maat binnenkomen);
             // fadeSec: dan fadet het nummer vanaf stilte in
             startMusic(themeOverride, at, fadeSec) {
                 if (!this.musicEnabled) return;
                 this.unlock();
                 if (!this.ctx || !this.master) return;
-                if (!this.engine) this.engine = new MusicEngine(this);
-                if (this.engine.playing) return;
+                if (this.engine && this.engine.playing) return;
+                this.useEngine(themeOverride || this.musicTheme);
                 this.engine.streak = 0;
                 // De eerste keer dat de menumuziek begint (bij het openen van de app, op de profielkeuze), komt ze binnen met een zachte intro.
                 // Mag de telefoon nog geen geluid maken (nog geen aanraking), dan staat de intro klaar en klinkt hij vanaf de eerste tik.
@@ -10943,7 +11052,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     g.cancelScheduledValues(now);
                     g.setValueAtTime(0, now);
                     g.setValueAtTime(0, e.startAt);
-                    g.linearRampToValueAtTime(Math.max(LEVEL_GAIN[e.intensity] * (e.track.vol || 1), 0.0001), e.startAt + (fadeSec || 0.8));
+                    g.linearRampToValueAtTime(Math.max(e.level(), 0.0001), e.startAt + (fadeSec || 0.8));
                 }
             }
 
@@ -11077,12 +11186,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 og.setValueAtTime(og.value, now);
                 og.setValueAtTime(og.value, fadeFrom);
                 og.linearRampToValueAtTime(0, T);
-                const ne = new MusicEngine(this);
-                this.engine = ne;
+                this.engine = null;
+                const ne = this.useEngine(key);
                 ne.streak = 0;
                 if (key === 'menu') this.menuIntroDone = true;
                 ne.start(key, T);
-                const tgt = LEVEL_GAIN[ne.intensity] * (ne.track.vol || 1);
+                const tgt = ne.level();
                 const ng = ne.levelBus.gain;
                 ng.cancelScheduledValues(now);
                 ng.setValueAtTime(0, now);
@@ -11099,15 +11208,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!this.ctx || !this.master) return;
                 clearTimeout(this._smTimer);
                 clearTimeout(this._pvTimer);
-                if (!this.engine) this.engine = new MusicEngine(this);
                 const begin = () => {
-                    if (this.engine.playing) this.engine.stop();
+                    if (this.engine && this.engine.playing) this.engine.stop();
+                    this.useEngine(key);
                     this.engine.streak = 6;
                     this.engine.start(key);
                     this.rampMusic(0.3);
                     this._pvTimer = setTimeout(() => { this.engine.streak = 0; this.setScreenMusic(this.screenTarget); }, 7000);
                 };
-                if (this.engine.playing) { this.stopMusic(0.15); this._smTimer = setTimeout(begin, 170); } else begin();
+                if (this.engine && this.engine.playing) { this.stopMusic(0.15); this._smTimer = setTimeout(begin, 170); } else begin();
             }
 
             stopMusic(fadeSec = 0.5) {
@@ -12287,33 +12396,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 ,
             market: {
-                // Alleen voor de puntenwinkel (niet in Mix of de muziekknop): zacht, warm, met een herkenbaar belmotief
-                name: 'Lantaarnwinkel', vol: 1.35, bpm: 76, swing: 0.25, pump: 0.8, fixedLevel: 2, filter: 4500,
-                noCrash: true, noFill: true, noHatFill: true, rimSnare: true,
-                leadType: 'ep', arpType: 'bell', bassType: 'walk', padType: 'soft', stab: [],
-                prog: [
-                    { r: 43, t: [59, 62, 66] }, { r: 40, t: [59, 62, 67] }, { r: 48, t: [64, 67, 71] }, { r: 50, t: [62, 66, 69] },
-                    { r: 43, t: [59, 62, 66] }, { r: 47, t: [62, 66, 69] }, { r: 48, t: [64, 67, 71] }, { r: 50, t: [62, 67, 69] }
-                ],
-                kick:  [1,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0],
-                snare: [0,0,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0],
-                hat:   [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
-                open:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
-                clap: false,
-                bass:  [0,N,N,N, N,N,7,N, N,N,0,N, N,N,N,N],
-                arp:   [N,N,0,N, N,N,2,N, N,N,1,N, N,N,4,N],
-                lead: [
-                    [[0,71,2],[2,74,2],[4,79,6],[10,78,2],[12,74,4]],
-                    [[0,71,2],[2,74,2],[4,76,6],[10,74,2],[12,71,4]],
-                    [[0,72,2],[2,76,2],[4,79,6],[10,76,2],[12,72,4]],
-                    [[0,74,2],[2,78,2],[4,81,4],[8,79,4],[12,78,4]],
-                    [[0,79,2],[2,83,2],[4,86,6],[10,83,2],[12,79,4]],
-                    [[0,78,2],[2,81,2],[4,86,6],[10,81,2],[12,78,4]],
-                    [[0,76,2],[2,79,2],[4,83,6],[10,79,2],[12,76,4]],
-                    [[0,81,4],[4,78,4],[8,74,4],[12,71,4]]
+                // Alleen voor de puntenwinkel (niet in Mix of de muziekknop): de fluitende winkelier (v99.6). Een zacht swingend deuntje van 32 maten
+                // op nagebouwde instrumenten (zie shopScore): fluiter, ukelele, contrabas, vingerknippen en wat winkelspulletjes.
+                // Melodie per deel: noot:tellen, r = rust, v = de toon zakt weg (buiten adem). Akkoorden per maat, '/' = halverwege wisselen.
+                name: 'Fluitende winkelier', vol: 1.65, bpm: 92, swing: 0, shuffle: 0.15, fixedLevel: 2, filter: 4500,
+                form: [
+                    { ch: 'C6 A7 D7 G7 C6 E7/Am D7/G7 C6', mel: 'r:.5 E5:.5 G5:.5 A5:.5 C6:1 A5:.5 G5:.5 | E6:1 C#6:.5 A5:1.5 r:1 | r:.5 F#5:.5 A5:.5 C6:.5 E6:1 D6:.5 C6:.5 | B5:1 G5:.5 D5:.5 r:2 | r:.5 E5:.5 G5:.5 A5:.5 C6:1 A5:.5 G5:.5 | B5:1 G#5:1 C6:1 E6:1 | D6:.5 C6:.5 A5:.5 F#5:.5 G5:.5 A5:.5 B5:.5 D6:.5 | C6:2 r:2' },
+                    { ch: 'C6 A7 D7 G7 C6 E7/Am D7/G7 C6/C7', mel: 'r:.5 E5:.5 G5:.5 A5:.5 C6:1 A5:.5 G5:.5 | E6:1 G6:.5 E6:1.5 r:1 | r:.5 F#5:.5 A5:.5 C6:.5 E6:1 D6:.5 C6:.5 | B5:1 D6:.5 G5:.5 r:2 | r:.5 E5:.5 G5:.5 A5:.5 C6:1 E6:1 | D6:1 B5:1 C6:1 A5:1 | F#5:.5 A5:.5 C6:.5 E6:.5 D6:1 B5:1 | C6:1.5 G5:.5 C6:1 r:1' },
+                    { bridge: true, ch: 'F6 F#o C6 A7 D7 D7 G7 G7', mel: 'A5:1.5 C6:.5 D6:1 C6:1 | A5:1.5 C6:.5 D#6:1 C6:1 | E6:1.5 D6:.5 C6:1 G5:1 | A5:3 r:1 | F#5:.5 G5:.5 A5:.5 C6:.5 E6:1 D6:1 | C6:.5 A5:.5 F#5:.5 A5:.5 D5:2 | G5:.5 G#5:.5 A5:.5 A#5:.5 B5:1 D6:1 | F6:2v r:2' },
+                    { piano: true, ch: 'C6 A7 D7 G7 C6 E7/Am D7/G7 C6/G7', mel: 'r:.5 E5:.5 G5:.5 A5:.5 C6:1 A5:.5 G5:.5 | E6:1 C#6:.5 A5:1.5 r:1 | r:.5 F#5:.5 A5:.5 C6:.5 E6:1 D6:.5 C6:.5 | B5:1 G5:.5 D5:.5 r:2 | r:.5 E5:.5 G5:.5 A5:.5 C6:1 A5:.5 G5:.5 | B5:1 G#5:1 C6:1 E6:1 | D6:.5 C6:.5 A5:.5 F#5:.5 G5:.5 A5:.5 B5:.5 D6:.5 | C6:1.5 r:2.5' }
                 ]
-            }
-,
+            },
             evening: {
                 // Alleen voor de avondmarkt (niet in Mix of de muziekknop): donker en geheimzinnig. Een trage grondtoon op d die één keer per maat zwelt,
                 // zwevende akkoorden die nergens echt thuiskomen (mineur met grote septiem, een halve toon hoger, hele-toonsakkoorden, dominant),
@@ -12421,6 +12514,68 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         // telefoon mag vastlopen zonder dat de muziek hapert (vroeger 0,2 s / 30 ms)
         const MUSIC_AHEAD = 0.4;
         const MUSIC_TICK_MS = 50;
+        // Winkelmuziek uitwerken: van akkoordnamen en melodie naar gebeurtenissen per zestiende stap. Vult ook T.prog (akkoord per maat,
+        // voor de kerst- en eenhoornklanken) en T.steps (lengte van het nummer). Eén keer berekend en bij het nummer bewaard.
+        // k = klank, m/ms = toon(en), d = duur in s, g = sterkte, br/ring = helderheid en uitklinktijd van een snaar
+        const shopScore = (T) => {
+            if (T.score) return T.score;
+            const PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, Q = { 6: [0, 4, 7, 9], 7: [0, 4, 7, 10], m: [0, 3, 7], o: [0, 3, 6, 9] };
+            const pc = (l, x) => PC[l] + (x === '#' ? 1 : x === 'b' ? -1 : 0);
+            const up = (m, lo) => { while (m < lo) m += 12; return m; };
+            const chord = (n) => {
+                const [, l, x, q] = n.match(/^([A-G])([#b]?)(.*)$/), r = pc(l, x), iv = Q[q];
+                return { r: up(r, 33), fifth: up((r + (iv.includes(7) ? 7 : 6)) % 12, 31), t: iv.map((i) => up(r + i, 60)).sort((a, b) => a - b) };
+            };
+            const spb = 60 / T.bpm, score = [], prog = [];
+            const ev = (beat, e) => { const i = Math.round(beat * 4); (score[i] = score[i] || []).push(e); };
+            T.form.forEach((F, fi) => {
+                const b0 = fi * 32, last = fi === T.form.length - 1;
+                F.ch.split(' ').forEach((names, i) => {
+                    const b = b0 + i * 4, cs = names.split('/').map(chord);
+                    prog.push(cs[0]);
+                    // stop = de band houdt even in voor een grapje; slot = laatste maat van een deel
+                    const stop = i === (F.bridge ? 7 : 3), slot = !F.bridge && i === 7;
+                    for (let h = 0; h < (stop ? 1 : 2); h++) {
+                        const c = cs[h] || cs[0], bb = b + h * 2, uke = (at, d, g, rev) => ev(bb + at, { k: 'uke', ms: c.t, d, g, rev, br: 0.55, ring: 0.9 });
+                        ev(bb, { k: 'bas', m: h && !cs[1] ? c.fifth : c.r, d: spb * 0.95, g: 0.62, br: 0.35, ring: 1.3 });
+                        if (slot && h) break;
+                        uke(0, 0.1, 0.085); uke(1, 0.2, 0.2);
+                        if (!stop) uke(1.5, 0.12, 0.11, true);
+                        ev(bb + 1, { k: 'knip', g: 0.2, pan: 0.35 });
+                        for (let k = 0; k < 4; k++) ev(bb + k / 2, { k: 'shaker', g: k % 2 ? 0.09 : 0.05, pan: 0.45 });
+                    }
+                    if (stop) {
+                        ev(b + 2, { k: 'klokje', m: 79, g: 0.13, pan: 0.35 }); ev(b + 2.5, { k: 'klokje', m: 83, g: 0.13, pan: 0.35 });
+                        ev(b + 3, { k: 'plop', g: 0.5, pan: 0.1 });
+                        if (F.bridge) ev(b + 3.5, { k: 'plop', g: 0.4, pan: -0.2 });
+                    }
+                    if (slot) {
+                        ev(b + 2.5, { k: 'bloklaag', g: 0.25, pan: 0.2 }); ev(b + 3, { k: 'blok', g: 0.28, pan: 0.2 });
+                        if (last) ev(b + 2, { k: 'bel', g: 0.12, pan: 0.4 });
+                    }
+                });
+                F.mel.split('|').forEach((bar, i) => {
+                    let b = b0 + i * 4, prev = null;
+                    bar.trim().split(/\s+/).forEach((x) => {
+                        const [n, len] = x.split(':'), d = parseFloat(len);
+                        if (n === 'r') prev = null;
+                        else {
+                            const m = pc(n[0], n[1]) + 12 * (+n[n.length - 1] + 1);
+                            ev(b, { k: 'fluit', m, beats: d, off: b % 1 > 0, prev, fall: len.endsWith('v') });
+                            if (F.piano) ev(b, { k: 'piano', m, g: 0.1, pan: 0.3 });
+                            if (F.bridge && i < 7 && d >= 1) ev(b, { k: 'uke', ms: [m - 12], d: 0.5, g: 0.22, br: 0.6, ring: 1.2 });
+                            prev = m;
+                        }
+                        b += d;
+                    });
+                });
+            });
+            T.prog = prog;
+            T.steps = prog.length * 16;
+            for (let i = 0; i < T.steps; i++) score[i] = score[i] || [];
+            return (T.score = score);
+        };
+
         class MusicEngine {
             constructor(audio) {
                 this.audio = audio;
@@ -12469,7 +12624,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.bassIn = this.pump;
                 this.synthIn = this.filt;
 
-                // Ping-pong-achtig delay (gepunteerde achtste) voor arp en lead
+                this.buildDelay();
+            }
+
+            // Echo (gepunteerde achtste) voor arp en lead
+            buildDelay() {
+                const c = this.ctx;
                 this.delay = c.createDelay(1.0);
                 this.delay.delayTime.value = 0.75 * 60 / this.bpm;
                 const fb = c.createGain();
@@ -12486,6 +12646,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 dlp.connect(fb);
                 fb.connect(this.delay);
                 dlp.connect(wet);
+                this.delays = [this.delay];
                 wet.connect(this.pump);
             }
 
@@ -13163,9 +13324,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.intensity = fixed !== undefined ? fixed : (streak >= 10 ? 3 : (streak >= 5 ? 2 : (streak >= 2 ? 1 : 0)));
                 const tgt = fixed !== undefined ? (this.track.filter || 4500) : [1800, 3600, 7500, 16000][this.intensity];
                 this.filt.frequency.setTargetAtTime(tgt, this.ctx.currentTime, 0.25);
-                this.levelBus.gain.setTargetAtTime(LEVEL_GAIN[this.intensity] * (this.track.vol || 1), this.ctx.currentTime, 0.3);
+                this.levelBus.gain.setTargetAtTime(this.level(), this.ctx.currentTime, 0.3);
                 if (fixed === undefined && this.intensity > prev) this.impact();
             }
+
+            level() { return LEVEL_GAIN[this.intensity] * (this.track.vol || 1); }
 
             pickTrack(theme) {
                 let key = theme;
@@ -13176,6 +13339,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.lastMixKey = key;
                 this.trackKey = key;
                 this.track = MUSIC_TRACKS[key];
+                if (this.track.form) shopScore(this.track);
+            }
+
+            // De acht akkoorden van het deel waarin deze stap valt
+            progAt(step) {
+                const P = this.track.prog;
+                return P.length > 8 ? P.slice(Math.floor(step / 128) * 8).slice(0, 8) : P;
             }
 
             // intro: eerst de maten van track.intro (als het nummer die heeft); die lopen als negatieve stappen vóór stap 0
@@ -13207,7 +13377,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             introSwell(I) {
                 const now = this.ctx.currentTime, t0 = this.startAt;
                 const loopAt = this.introEnd = t0 + this.introSteps * 15 / this.bpm;
-                const tgt = Math.max(LEVEL_GAIN[this.intensity] * (this.track.vol || 1), 0.0001);
+                const tgt = Math.max(this.level(), 0.0001);
                 const g = this.levelBus.gain;
                 g.cancelScheduledValues(now);
                 g.setValueAtTime(0.0001, now);
@@ -13246,14 +13416,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     if (this.endAt && this.nextTime >= this.endAt) { this.stop(false); return; }
                     const sd = 60 / this.bpm / 4;
                     const s = ((this.step % 16) + 16) % 16;
-                    const swingDelay = (s % 2 === 1) ? this.track.swing * sd : 0;
+                    const q = s % 4, sh = this.track.shuffle;   // shuffle: de achtste tussen twee tellen komt later (deel van een tel)
+                    const swingDelay = sh ? (q < 3 ? q / 2 : 0.5) * sh * sd * 4 : ((s % 2 === 1) ? this.track.swing * sd : 0);
                     if (this.step < 0) this.scheduleIntro(this.step + this.introSteps, this.nextTime + swingDelay);
                     else this.scheduleStep(this.step, this.nextTime + swingDelay);
                     this.nextTime += sd;
-                    this.step = (this.step + 1) % 128;
+                    this.step = (this.step + 1) % (this.track.steps || 128);
                     if (this.step % 16 === 0) {
                         this.bpm = this.track.bpm + Math.min(this.streak, 12) * 1.5;
-                        this.delay.delayTime.setTargetAtTime(0.75 * 60 / this.bpm, this.ctx.currentTime, 0.1);
+                        this.delays.forEach((d) => d.delayTime.setTargetAtTime(0.75 * 60 / this.bpm, this.ctx.currentTime, 0.1));
                     }
                 }
             }
@@ -13274,6 +13445,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             scheduleStep(step, t) {
                 const T = this.track;
+                if (T.score) {
+                    T.score[step].forEach((e) => { if (e.k === 'fluit') this.whistle(t, e); else this.shopNote(t, e); });
+                    this.themeBells(step, t);
+                    return;
+                }
                 const lvl = this.intensity;
                 const bar = Math.floor(step / 16) % 8;
                 const s = step % 16;
@@ -13343,10 +13519,123 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (T.wind && T.wind[bar] && s === 0) this.wind(t, bd * 4, T.wind[bar]);
                 if (T.toll) T.toll.forEach((n) => { if (n[0] === bar && n[1] === s) this.toll(t, n[2], n[3]); });
 
+                this.themeBells(step, t);
+            }
+
+            themeBells(step, t) {
                 // kerstthema: sleebellen en klokjes op de maat van dit nummer
                 if (this.audio.xmas) this.xmasBells(step, t);
                 // eenhoornthema: glinsterloopjes op het klokkenspel
                 else if (this.audio.uni) this.uniSparkle(step, t);
+            }
+
+            // --- winkelmuziek ---
+            // Eén ingang per instrument: klankkast (filters) en hoeveel ervan de kleine kamer in gaat
+            shopIn(kind) {
+                const B = this.shopBus || (this.shopBus = {});
+                const type = kind === 'uke' || kind === 'bas' || kind === 'fluit' ? kind : (kind === 'bel' || kind === 'klokje' || kind === 'piano' ? 'bel' : 'slag');
+                if (B[type]) return B[type];
+                const c = this.ctx, inp = c.createGain();
+                let out = inp;
+                const fil = (ty, f, q, g) => { const b = c.createBiquadFilter(); b.type = ty; b.frequency.value = f; b.Q.value = q; b.gain.value = g || 0; out.connect(b); out = b; };
+                if (type === 'uke') { fil('highpass', 150, -3); fil('peaking', 260, 1.3, 5); fil('peaking', 480, 1.4, 4); fil('peaking', 2800, 1, 1); fil('lowpass', 5500, -4); }
+                if (type === 'bas') { fil('highpass', 35, -3); fil('peaking', 70, 1.2, 5); fil('peaking', 160, 1.1, 4); fil('peaking', 900, 0.8, 2); fil('lowpass', 2200, -4); }
+                out.connect(this.out);
+                const send = c.createGain();
+                send.gain.value = { uke: 0.18, bas: 0.08, fluit: 0.4, bel: 0.24, slag: 0.17 }[type];
+                out.connect(send);
+                send.connect(this.shopRoom());
+                return (B[type] = inp);
+            }
+
+            // Kleine kamer: het antwoord van acht vertragingen die elkaar voeden (0,75 s), eenmalig berekend en gedeeld
+            shopRoom() {
+                if (this.roomIn) return this.roomIn;
+                const c = this.ctx, au = this.audio, sr = c.sampleRate;
+                if (!au.roomIR || au.roomIR.sampleRate !== sr) {
+                    const len = Math.floor(sr * 0.8), ir = c.createBuffer(2, len, sr), L = ir.getChannelData(0), R = ir.getChannelData(1);
+                    const N = [1031, 1327, 1523, 1801, 2053, 2311, 2621, 2903].map((n) => Math.round(n * sr / 44100));
+                    const D = N.map((n) => new Float32Array(n)), gs = N.map((n) => Math.pow(0.001, n / sr / 0.75)), lp = new Float32Array(8), o = new Float32Array(8);
+                    for (let i = 0; i < len; i++) {
+                        let sum = 0;
+                        for (let j = 0; j < 8; j++) sum += (o[j] = D[j][i % N[j]]);
+                        sum *= 0.25;
+                        for (let j = 0; j < 8; j++) { lp[j] += (o[j] - sum - lp[j]) * 0.55; D[j][i % N[j]] = (i ? 0 : 1) + lp[j] * gs[j]; }
+                        const k = 0.42 * Math.min(1, (len - i) / (sr * 0.1));
+                        L[i] = (o[0] - o[2] + o[4] - o[6]) * k;
+                        R[i] = (o[1] - o[3] + o[5] - o[7]) * k;
+                    }
+                    au.roomIR = ir;
+                }
+                const conv = c.createConvolver(), hp = c.createBiquadFilter();
+                conv.normalize = false;
+                conv.buffer = au.roomIR;
+                hp.type = 'highpass';
+                hp.frequency.value = 220;
+                hp.Q.value = -3;
+                hp.connect(conv);
+                conv.connect(this.out);
+                return (this.roomIn = hp);
+            }
+
+            // Een snaar, akkoord of tik: met een heel klein tijd- en krachtverschil, alsof iemand het speelt
+            shopNote(t, e) {
+                const c = this.ctx, au = this.audio, g = c.createGain(), k = e.g * (0.92 + 0.16 * Math.random());
+                t = Math.max(c.currentTime, t + (Math.random() - 0.5) * 0.012);
+                g.gain.setValueAtTime(k, t);
+                let out = g;
+                const pan = e.pan || (e.k === 'uke' ? -0.3 : 0);
+                if (pan && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = pan; g.connect(p); out = p; }
+                out.connect(this.shopIn(e.k));
+                const list = e.ms || [e.m || 0], n = list.length;
+                const end = e.d ? t + e.d + 0.09 + (n - 1) * 0.011 : 0;
+                if (end) { g.gain.setValueAtTime(k, end - 0.07); g.gain.linearRampToValueAtTime(0, end); }   // de hand dempt de snaren
+                list.forEach((m, i) => {
+                    const src = this.reg(c.createBufferSource());
+                    src.buffer = e.br ? au.gtrBuf(mtof(m), e.br, e.ring, e.d <= 0.3) : au.shopBuf(e.k, m);
+                    src.connect(g);
+                    src.start(t + (e.rev ? n - 1 - i : i) * 0.011);
+                    if (end) src.stop(end + 0.01);
+                });
+            }
+
+            // De fluiter: een bijna zuivere toon met wat adem. Glijdt van noot naar noot en krijgt op lange noten een lichte triller
+            whistle(t, e) {
+                const c = this.ctx, f = mtof(e.m), beat = 60 / this.bpm;
+                // de noot duurt tot de volgende, dus ook de verschoven achtsten tellen mee
+                const dur = beat * (e.beats + (e.beats % 1 ? (e.off ? -1 : 1) * this.track.shuffle : 0)) * (e.beats >= 1 ? 0.92 : 0.98);
+                t = Math.max(c.currentTime, t + (Math.random() - 0.5) * 0.012);
+                const end = t + dur + 0.06;
+                if (!this.whWave) this.whWave = c.createPeriodicWave(new Float32Array(4), new Float32Array([0, 1, 0.045, 0.012]), { disableNormalization: true });
+                const o = this.reg(c.createOscillator());
+                o.setPeriodicWave(this.whWave);
+                o.frequency.value = f;
+                o.detune.setValueAtTime(e.prev === null ? -130 : (e.prev - e.m) * 100, t);
+                o.detune.setTargetAtTime(0, t, 0.022);
+                if (e.fall) { o.detune.setValueAtTime(0, t + dur * 0.2); o.detune.linearRampToValueAtTime(-300, t + dur * 0.5); o.detune.linearRampToValueAtTime(-900, t + dur); }
+                const g = c.createGain(), k = 0.17 * (0.92 + 0.16 * Math.random());
+                g.gain.setValueAtTime(0, t);
+                g.gain.linearRampToValueAtTime(k, t + 0.035);
+                g.gain.setValueAtTime(k, t + dur);
+                g.gain.linearRampToValueAtTime(0, end);
+                if (dur > 0.4) {
+                    const lfo = this.osc('sine', 5.3, t, dur), depth = c.createGain();
+                    depth.gain.setValueAtTime(0, t + 0.2);
+                    depth.gain.linearRampToValueAtTime(20, t + 0.45);
+                    lfo.connect(depth);
+                    depth.connect(o.detune);
+                }
+                const og = c.createGain(), ng = c.createGain(), bp = c.createBiquadFilter(), n = this.noiseSrc(t, dur + 0.06);
+                og.gain.value = 0.6;
+                ng.gain.value = 0.16;
+                bp.type = 'bandpass';
+                bp.frequency.value = f * 1.05;
+                bp.Q.value = 3;
+                o.connect(og); og.connect(g);
+                n.connect(bp); bp.connect(ng); ng.connect(g);
+                g.connect(this.shopIn('fluit'));
+                o.start(t);
+                o.stop(end);
             }
 
             // --- eenhoornthema ---
@@ -13355,7 +13644,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // Alles op tonen uit het akkoord, dus altijd in de toonsoort. Trage nummers (bpm < 70): het loopje op de achtsten.
             uniSparkle(step, t) {
                 const T = this.track, lvl = this.intensity;
-                const bar = Math.floor(step / 16) % 8, s = step % 16, ch = T.prog[bar];
+                const bar = Math.floor(step / 16) % 8, s = step % 16, P = this.progAt(step), ch = P[bar];
                 if (!ch) return;
                 const slow = this.bpm < 70;
                 const pcs = Array.from(new Set(ch.t.concat(ch.r).map((m) => (((m - ch.r) % 12) + 12) % 12))).sort((a, b) => a - b);
@@ -13385,14 +13674,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // in maat 4 en 8 een loopje van drie akkoordtonen naar beneden.
             xmasBells(step, t) {
                 const T = this.track, lvl = this.intensity;
-                const bar = Math.floor(step / 16) % 8, s = step % 16, ch = T.prog[bar];
+                const bar = Math.floor(step / 16) % 8, s = step % 16, P = this.progAt(step), ch = P[bar];
                 const slow = this.bpm < 70;
                 if (bar === 0 && s === 0) this.xmLoop = (this.xmLoop || 0) + 1;
                 if (s % 4 === 0) this.sleigh(t, (s === 4 || s === 12) ? 1 : 0.7, true);
                 else if (s % 4 === 2 && lvl >= 1 && !slow) this.sleigh(t, 0.42, false);
                 if (bar === 0 && s === 0 && !T.toll) this.tubular(t, xmPlace(ch.r, 62));
                 if (!slow && this.xmLoop % 2 === 1 && bar >= 4) {
-                    if (bar === 4 && s === 0) this.xmMot = { T, notes: this.xmMotif(T.prog) };
+                    if (bar === 4 && s === 0) this.xmMot = { T, notes: this.xmMotif(P) };
                     const m = this.xmMot;
                     if (m && m.T === T) m.notes.forEach((n) => { if (n[0] === bar && n[1] === s) this.chime(t, n[2], n[3], n[4], 0.08); });
                     return;
@@ -13555,6 +13844,383 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 sg.gain.value = amt;
                 node.connect(sg);
                 sg.connect(this.xmV);
+            }
+        }
+
+        // mel = niveau van de melodie, kf en tk = grondtoon van de basdrum en de drie trommen, gestemd op de toonsoort.
+        // Per nummer: drumstel, ruimte (galm), diepte van de sidechain, menselijke spreiding (s), en niveau (gemeten op gelijke luidheid)
+        const MZ = {
+            arcade:  { kit: 'chip',   room: 0.16, pump: 0.5,  hum: 0,     lv: 0.96, mel: 3.09, tk: [82.41, 110, 329.6], kf: 65.4 },
+            neon:    { kit: 'retro',  room: 0.24, pump: 0.42, hum: 0,     lv: 0.84, mel: 1.67, tk: [73.42, 110, 349.2], kf: 58.3 },
+            crypt:   { kit: 'taiko',  room: 0.26, pump: 0.85, hum: 0.004, lv: 0.74, mel: 3.57, tk: [61.74, 98, 329.6], kf: 61.7 },
+            pulse:   { kit: 'edm',    room: 0.2,  pump: 0.22, hum: 0,     lv: 0.88, mel: 1.55, tk: [69.3, 92.5, 370], kf: 55 },
+            booster: { kit: 'feest',  room: 0.24, pump: 0.6,  hum: 0,     lv: 1.00, mel: 1.55, tk: [82.41, 110, 329.6], kf: 65.4 },
+            evening: { kit: 'nacht',  room: 0.5,  pump: 1,    hum: 0.008, lv: 1.02, mel: 1.61, tk: [73.42, 110, 349.2], kf: 73.4 }
+        };
+        // Niveau van alle slagwerk behalve de kick: iets lager, zodat de melodie erbovenuit komt
+        const MZ_PERC = 0.84;
+        // Trommels als korte vooraf berekende geluiden. modes: [Hz, sterkte, uitklinktijd]; noise: [Hz, Q, sterkte, uitklinktijd, soort]
+        const MZ_DRUM = {
+            kickE:  { len: 0.42, kick: [61, 105, 0.024, 420, 0.005, 0.075], drive: 2.2, noise: [[3200, 0.7, 0.5, 0.0022, 'bp']] },
+            kickD:  { len: 0.45, kick: [60, 130, 0.026, 900, 0.004, 0.085], drive: 2.8, noise: [[4200, 0.7, 0.8, 0.0025, 'bp']] },
+            kickS:  { len: 0.4,  kick: [66, 48, 0.02, 90, 0.006, 0.08], drive: 1.5, noise: [[1100, 0.8, 0.5, 0.005, 'bp']] },
+            snareE: { len: 0.34, modes: [[192, 1, 0.12], [331, 0.55, 0.08], [476, 0.25, 0.05]], glide: 0.3, noise: [[1900, 0.6, 0.9, 0.05, 'bp'], [5200, 0.5, 1.1, 0.065, 'bp'], [2600, 0.7, 1.5, 0.004, 'hp']], drive: 1.5 },
+            hatC:   { len: 0.09, metal: [1, 0.016], noise: [[8200, 0.7, 0.5, 0.014, 'hp']], drive: 1 },
+            hatO:   { len: 0.4,  metal: [1, 0.09], noise: [[7600, 0.7, 0.45, 0.085, 'hp']], drive: 1 },
+            crash:  { len: 1.5,  metal: [0.55, 0.42], noise: [[5200, 0.6, 0.8, 0.45, 'hp'], [3000, 0.8, 0.5, 0.12, 'bp']], drive: 1 },
+            rimW:   { len: 0.16, modes: [[455, 1, 0.05], [1090, 0.75, 0.032], [1710, 0.55, 0.022], [2870, 0.3, 0.012]], glide: 0, noise: [[2600, 0.8, 0.6, 0.0025, 'bp']], drive: 1.1 },
+            shake:  { len: 0.12, noise: [[6400, 0.8, 1, 0.022, 'bp']], soft: 0.014, drive: 1 }
+        };
+        function mzDrum(sr, name, v) {
+            const D = MZ_DRUM[name], len = Math.ceil(sr * D.len), d = new Float32Array(len);
+            let s = 4801 * (v + 1) + name.length * 977 + name.charCodeAt(0) * 131 + name.charCodeAt(name.length - 1) * 17;
+            const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+            for (let j = 0; j < 30; j++) rnd();
+            const vr = (a) => 1 + a * (rnd() * 2 - 1);
+            if (D.kick) {
+                const [f0, a1, t1, a2, t2, dec] = D.kick; let ph = 0;
+                for (let i = 0; i < len; i++) {
+                    const t = i / sr;
+                    ph += 2 * Math.PI * (f0 + a1 * Math.exp(-t / t1) + a2 * Math.exp(-t / t2)) / sr;
+                    d[i] = Math.sin(ph) * (t < 0.02 ? 1 : Math.exp(-(t - 0.02) / dec));
+                }
+            }
+            (D.modes || []).forEach(([f, a, t60]) => {
+                const w = 2 * Math.PI * f * vr(0.012), am = a * vr(0.12), k = 5 / t60, gl = (D.glide || 0) * 0.02;
+                for (let i = 0; i < len; i++) { const t = i / sr; d[i] += am * Math.exp(-k * t) * Math.sin(w * (t + gl * (1 - Math.exp(-t / 0.02)))); }
+            });
+            if (D.metal) {
+                // bekken: zes blokgolven op verhoudingen die nergens zuiver op elkaar passen, alleen het hoge deel
+                const fs = [263, 400, 421, 474, 587, 845], ph = fs.map(() => rnd()), x = new Float32Array(len), al = 1 / (1 + 2 * Math.PI * 7200 / sr);
+                for (let i = 0; i < len; i++) { let y = 0; for (let j = 0; j < 6; j++) { ph[j] += fs[j] * 2.1 / sr; y += (ph[j] % 1) < 0.5 ? 1 : -1; } x[i] = y / 6; }
+                for (let p = 0; p < 2; p++) { let px = 0, py = 0; for (let i = 0; i < len; i++) { const q = x[i]; py = al * (py + q - px); px = q; x[i] = py; } }
+                for (let i = 0; i < len; i++) d[i] += D.metal[0] * x[i] * Math.exp(-i / sr / D.metal[1]);
+            }
+            (D.noise || []).forEach(([fc, q, a, tau, ty]) => {
+                const g = Math.tan(Math.PI * Math.min(0.45, fc * vr(0.04) / sr)), h = 1 / (1 + g * (g + 1 / q)); let b = 0, l = 0;
+                for (let i = 0; i < len; i++) {
+                    const t = i / sr, e = Math.exp(-t / tau) * (D.soft ? Math.min(1, t / D.soft) : 1);
+                    const hp = (rnd() * 2 - 1 - (1 / q + g) * b - l) * h, bp = g * hp + b, lp = g * bp + l; b = g * hp + bp; l = g * bp + lp;
+                    d[i] += a * e * (ty === 'hp' ? hp : bp / q);
+                }
+            });
+            let mx = 0;
+            for (let i = 0; i < len; i++) {
+                d[i] = Math.tanh(d[i] * D.drive) * Math.min(1, i / (sr * 0.0006)) * Math.min(1, (len - i) / (sr * 0.02));
+                mx = Math.max(mx, Math.abs(d[i]));
+            }
+            for (let i = 0; i < len; i++) d[i] /= mx;
+            return d;
+        }
+        // Synthesizertoon vooraf berekend: twee licht ontstemde golven door een filter dat dichtvalt, plus een zuivere grondtoon (sub).
+        // S: soort golf (b = blok, z = zaagtand), verstemming, filter van/naar (Hz) en in hoeveel s, lengte, loslaten, sterkte, sub
+        const MZ_SYNTH = {
+            blok: { b: true,  det: [-5, 6], fc: [6500, 700], len: 0.24, pluck: true, lv: 0.085, sub: 0 },
+            zaag: { b: false, det: [-5, 6], fc: [6500, 700], len: 0.26, pluck: true, lv: 0.085, sub: 0 },
+            bas:  { b: false, det: [-7, 7], fc: [2100, 420], len: 0.22, rel: 0.05, lv: 0.24, sub: 0.2 }
+        };
+        function mzSynth(sr, name, f) {
+            const S = MZ_SYNTH[name], n = Math.ceil(sr * (S.len + (S.rel || 0))), d = new Float32Array(n);
+            const inc = S.det.map((c) => f * Math.pow(2, c / 1200) / sr), ph = [0.5, 0.5];   // begint op nul, zodat hij gelijk op gaat met de sub
+            // zaagtand zonder vouwtonen: de sprong wordt over twee samples afgerond
+            const saw = (p, i) => { p -= Math.floor(p); let y = 2 * p - 1; if (p < i) { const x = p / i; y -= x + x - x * x - 1; } else if (p > 1 - i) { const x = (p - 1) / i; y -= x * x + x + x + 1; } return y; };
+            let x1 = 0, x2 = 0, y1 = 0, y2 = 0, b0 = 0, a1 = 0, a2 = 0;
+            for (let i = 0; i < n; i++) {
+                const t = i / sr;
+                if (i % 32 === 0) {
+                    const w = 2 * Math.PI * S.fc[0] * Math.pow(S.fc[1] / S.fc[0], Math.min(1, t / (S.pluck ? S.len : S.len * 0.7))) / sr, al = Math.sin(w) / (2 * 1.33), a0 = 1 + al;
+                    b0 = (1 - Math.cos(w)) / 2 / a0; a1 = -2 * Math.cos(w) / a0; a2 = (1 - al) / a0;
+                }
+                let x = 0;
+                for (let j = 0; j < 2; j++) { const q = ph[j]; x += S.b ? (saw(q, inc[j]) - saw(q + (j ? 0.5 : 0.25), inc[j])) * (j ? 1 : 0.6) : saw(q, inc[j]); ph[j] += inc[j]; }
+                const y = b0 * (x + 2 * x1 + x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y;
+                const e = S.pluck ? Math.exp(-9 * t / S.len) : (t < S.len - S.rel ? 1 : Math.exp(-8 * (t - S.len + S.rel) / (2 * S.rel)));
+                d[i] = (y * S.lv + S.sub * Math.sin(2 * Math.PI * f * t)) * e * Math.min(1, t / 0.004) * Math.min(1, (n - i) / 60);
+            }
+            return d;
+        }
+        // ============================================================================
+        // MUZIEKMOTOR MET NAGEBOUWDE INSTRUMENTEN (v99): dezelfde nummers en dezelfde klok als MusicEngine, maar met vooraf berekende
+        // trommels, snaren en taiko's, in stereo en met een kamer eromheen. Het menu en de puntenwinkel blijven op MusicEngine.
+        // ============================================================================
+        class RichMusicEngine extends MusicEngine {
+            build() {
+                super.build();
+                const c = this.ctx;
+                // ruimte
+                const conv = c.createConvolver(); conv.buffer = this.audio.mzRoom();
+                const rh = this.flt(); rh.type = 'highpass'; rh.frequency.value = 260;
+                this.room = c.createGain(); this.room.connect(rh); rh.connect(conv); conv.connect(this.out);
+                // klankkast van de gitaar (zelfde als bij de pittige som, maar naar de muziek)
+                const eq = [['highpass', 75, 0.7, 0], ['peaking', 105, 1.4, 3], ['peaking', 230, 1.2, 2.5], ['peaking', 2500, 0.9, 2], ['highshelf', 5000, 0.7, -4]].map(([ty, f, q, g]) => { const b = this.flt(); b.type = ty; b.frequency.value = f; b.Q.value = q; b.gain.value = g; return b; });
+                eq.reduce((a, b) => { a.connect(b); return b; });
+                this.gIn = eq[0]; eq[4].connect(this.synthIn);
+                this.gRoom = c.createGain(); eq[4].connect(this.gRoom); this.gRoom.connect(this.room);
+                this.sendTo(eq[4], 0, 0.18);
+                this.waves = {
+                    pulse: this.wave((n) => 2 / (n * Math.PI) * Math.sin(Math.PI * n * 0.25), 40),
+                    organ: this.wave((n) => ({ 1: 1, 2: 0.62, 3: 0.5, 4: 0.28, 6: 0.14, 8: 0.12 })[n] || 0, 9),
+                    string: this.wave((n) => Math.pow(n, -1.25), 40)
+                };
+                this.loopN = 0;
+            }
+            // stereo-echo die van links naar rechts springt, in plaats van de echo in het midden
+            buildDelay() {
+                const c = this.ctx, dl = c.createDelay(1), dr = c.createDelay(1), lp = this.flt(), hp = this.flt(), fb = c.createGain(), wet = c.createGain(), mg = c.createChannelMerger(2);
+                lp.type = 'lowpass'; lp.frequency.value = 3400; hp.type = 'highpass'; hp.frequency.value = 320; fb.gain.value = 0.34; wet.gain.value = 0.4;
+                this.delaySend = c.createGain();
+                this.delaySend.connect(hp); hp.connect(lp); lp.connect(dl); dl.connect(dr); dr.connect(fb); fb.connect(lp);
+                dl.connect(mg, 0, 0); dr.connect(mg, 0, 1); mg.connect(wet); wet.connect(this.pump);
+                this.delays = [dl, dr];
+                this.delays.forEach((d) => { d.delayTime.value = 0.75 * 60 / this.bpm; });
+            }
+            // filter en toon die per blokje van 3 ms sturen in plaats van per sample: hoorbaar gelijk, veel lichter voor de telefoon
+            flt() { const f = this.ctx.createBiquadFilter(); try { f.frequency.automationRate = 'k-rate'; f.Q.automationRate = 'k-rate'; f.gain.automationRate = 'k-rate'; f.detune.automationRate = 'k-rate'; } catch (e) {} return f; }
+            osc(type, freq, t, dur, det = 0) { const o = super.osc(type, freq, t, dur, det); try { o.detune.automationRate = 'k-rate'; if (type !== 'sine') o.frequency.automationRate = 'k-rate'; } catch (e) {} return o; }
+            wave(fn, n) { const re = new Float32Array(n + 1), im = new Float32Array(n + 1); for (let i = 1; i <= n; i++) im[i] = fn(i); return this.ctx.createPeriodicWave(re, im); }
+            get M() { return MZ[this.trackKey]; }
+            h(t) { const j = this.M.hum; return j ? t + Math.random() * j : t; }
+            synth(name, midi) { return this.audio.mzBuf(name, midi); }
+            // vaste groepen met hun eigen plek links/rechts, galm en echo: alle noten met dezelfde plek delen er een
+            group(pan, room, delay, out) {
+                const c = this.ctx, G = this.groups || (this.groups = new Map()); let m = G.get(out); if (!m) G.set(out, m = {});
+                const k = pan + '|' + room + '|' + delay; if (m[k]) return m[k];
+                const i = m[k] = c.createGain(); let n = i;
+                if (pan) { n = c.createStereoPanner(); n.pan.value = pan; i.connect(n); }
+                n.connect(out); this.sendTo(n, room, delay);
+                return i;
+            }
+            // een vooraf berekend geluid afspelen; room = aandeel galm, ring = na zoveel seconden gedempt
+            hit(buffer, t, gain, o = {}) {
+                const c = this.ctx, src = this.reg(c.createBufferSource()), g = c.createGain(), bus = o.bus || this.drumBus;
+                src.buffer = buffer; src.playbackRate.value = o.rate || 1; g.gain.value = gain;
+                let n = src;
+                if (o.lp) { const f = this.flt(); f.type = 'lowpass'; f.frequency.value = o.lp; f.Q.value = 0.4; n.connect(f); n = f; }
+                n.connect(g);
+                if (o.ring) { g.gain.setValueAtTime(gain, t + o.ring * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t + o.ring); }
+                g.connect(o.pan || o.room || o.delay ? this.group(o.pan || 0, o.room || 0, o.delay || 0, bus) : bus);
+                src.start(t);
+                if (o.ring) src.stop(t + o.ring + 0.05);
+                return g;
+            }
+            drum(name, t, gain, o = {}) {
+                this.rr = ((this.rr || 0) + 1) % 3;
+                this.hit(this.audio.mzBuf(name, name === 'crash' ? 0 : this.rr), t, gain * (o.kick ? 1 : MZ_PERC), Object.assign({}, o, { rate: (o.rate || 1) * (0.99 + Math.random() * 0.02) }));
+            }
+            tk(kind, t, k, pan = 0, ring = 0, kick = false) {
+                this.tn = (this.tn || 0) + 1;
+                this.hit(this.audio.taikoBuf(kind, this.tn % 2), t, TAIKO[kind].lv * Math.pow(k, 1.4) * 1.25 * (kick ? 1 : MZ_PERC), { lp: 900 + 8500 * k * k, pan, ring, room: 0.22, rate: (kind === 'ka' ? 1 : this.M.tk[['odaiko', 'nagado', 'shime'].indexOf(kind)] / TAIKO[kind].f) * (1 + 0.006 * (k - 0.8)) });
+            }
+            duckK(t) {
+                const g = this.pump.gain, beat = 60 / this.bpm;
+                g.setTargetAtTime(this.M.pump, t, 0.004);
+                g.setTargetAtTime(1, t + 0.035, beat * 0.17);
+            }
+            kick(t, vel = 1) {
+                const kit = this.M.kit;
+                this.duckK(t);
+                if (kit === 'taiko') { this.drum('kickS', t, 0.36 * vel, { rate: this.M.kf / 66, kick: true }); this.tk('odaiko', t, 0.78 * vel, -0.08, 0.42, true); }
+                else if (kit === 'edm') this.drum('kickD', t, 0.44 * vel, { rate: this.M.kf / 60, kick: true });
+                else this.drum('kickE', t, 0.42 * vel, { rate: this.M.kf / 61, kick: true });
+            }
+            // slag op tel 2 en 4: de droge snare en klap van MusicEngine, zonder galm
+            back(t, vel = 1) {
+                const kit = this.M.kit;
+                if (kit === 'chip' || kit === 'taiko') { this.snare(t, MZ_PERC * vel); return; }
+                this.clap(t, MZ_PERC * vel); this.snare(t, 0.55 * MZ_PERC * vel);
+            }
+            hat(t, vel = 1, open = false) {
+                const kit = this.M.kit;
+                if (kit === 'taiko' && !open) { this.tk('shime', this.h(t), 0.2 + 0.2 * vel, 0.3); this.drum('shake', this.h(t), 0.07 * vel, { pan: -0.3 }); return; }
+                this.drum(open ? 'hatO' : 'hatC', t, (open ? 0.095 : 0.115) * vel, { pan: 0.2 });
+            }
+            crash(t) { this.drum('crash', t, 0.15, { pan: -0.2, room: 0.2 }); }
+            impact() {
+                // niveau omhoog: grote taikoslag en een bekken
+                if (!this.playing) return;
+                const t = this.ctx.currentTime + 0.02;
+                this.tk('odaiko', t, 1, 0); this.tk('nagado', t + 0.009, 0.9, 0.2);
+                this.crash(t + 0.01);
+            }
+            fill(t, s, lvl) {
+                const i = s - 12, kit = this.M.kit;
+                if (kit === 'edm') { this.drum('snareE', t, 0.16 + i * 0.07, { room: 0.25 }); return; }
+                if (i === 0) this.drum('snareE', t, 0.34, { room: 0.25 });
+                this.tk(i === 3 ? 'odaiko' : 'nagado', t, 0.68 + i * 0.09, [-0.3, 0, 0.3, 0][i]);
+                if (lvl >= 2 && i === 1) this.tk('nagado', t + 7.5 / this.bpm, 0.6, 0.1);
+            }
+            // stereostem: links en rechts een eigen, licht ontstemde toon
+            pair(wave, f, t, dur, det, to, dets) {
+                const c = this.ctx, m = c.createChannelMerger(2);
+                [-det, det].forEach((d, i) => { const o = this.osc('sine', f, t, dur, d); if (typeof wave === 'string') o.type = wave; else o.setPeriodicWave(wave); o.connect(m, 0, i); if (dets) dets.push(o.detune); });
+                m.connect(to); return m;
+            }
+            vib(t, dur, cents, rate, dets) {
+                if (dur < 0.22) return;
+                const l = this.osc('sine', rate, t, dur), g = this.ctx.createGain();
+                g.gain.setValueAtTime(0, t); g.gain.setValueAtTime(0, t + 0.12); g.gain.linearRampToValueAtTime(cents, t + Math.min(dur, 0.35));
+                l.connect(g); dets.forEach((d) => g.connect(d));
+            }
+            sendTo(node, room, delay) {
+                const c = this.ctx;
+                if (room) { const s = c.createGain(); s.gain.value = room; node.connect(s); s.connect(this.room); }
+                if (delay) { const s = c.createGain(); s.gain.value = delay; node.connect(s); s.connect(this.delaySend); }
+            }
+            // gitaarsnaar (zelfde berekende snaar als bij de pittige som)
+            gtr(t, midi, vel, ring, pan = 0, bright = 0.6) {
+                this.hit(this.audio.gtrBuf(mtof(midi), bright, 1.6), this.h(t), 0.19 * vel, { ring: Math.min(1.25, ring), pan, bus: this.gIn });
+            }
+            bass(t, midi, dur) {
+                const c = this.ctx, f = mtof(midi), kit = this.M.kit, bt = this.track.bassType || 'saw';
+                if (kit === 'taiko') {
+                    // contrabas: een zware snaar, met een zuivere grondtoon eronder die zorgt voor body
+                    const tt = this.h(t), len = Math.max(0.3, dur * 1.15), g = c.createGain();
+                    this.sendTo(this.hit(this.audio.gtrBuf(f, 0.6, 1.6), tt, 0.42, { ring: Math.min(1.25, len), lp: 2300, bus: this.bassIn }), 0.06, 0);
+                    this.osc('sine', f, tt, len).connect(g); g.connect(this.bassIn);
+                    g.gain.setValueAtTime(0.0001, tt); g.gain.linearRampToValueAtTime(0.15, tt + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, tt + len);
+                    return;
+                }
+                if (bt === 'saw') { this.hit(this.synth('bas', midi), t, 1, { bus: this.bassIn }); return; }
+                // wobbelbas: het filter golft op de maat
+                const lp = this.flt(), g = c.createGain(), sg = c.createGain();
+                lp.type = 'lowpass';
+                lp.Q.value = 5; lp.frequency.value = 900;
+                const l = this.osc('sine', (this.bpm / 60) * 2, t, dur), lg = c.createGain(); lg.gain.value = 620; l.connect(lg); lg.connect(lp.frequency);
+                this.env(g, t, 0.01, 0.17, dur, 0.06);
+                this.osc('sawtooth', f, t, dur, -7).connect(lp);
+                this.osc('sawtooth', f, t, dur, 7).connect(lp);
+                lp.connect(g); g.connect(this.bassIn);
+                this.env(sg, t, 0.006, 0.2, dur, 0.05);
+                this.osc('sine', f, t, dur).connect(sg); sg.connect(this.bassIn);
+            }
+            pad(t, midis, dur, level = 1, stab = false) {
+                const c = this.ctx, T = this.track, soft = T.padType === 'soft', g = c.createGain(), lp = this.flt();
+                lp.type = 'lowpass';
+                if (stab) {
+                    lp.frequency.setValueAtTime(5200, t); lp.frequency.exponentialRampToValueAtTime(1500, t + dur);
+                    this.env(g, t, 0.004, 0.05 * level, dur, 0.1);
+                } else {
+                    const rel = T.padRelease || 0.4, att = T.padAttack || 0.22, pk = (soft ? 0.05 : 0.041) * level * (T.padVol || 1), hold = Math.max(att, dur);
+                    lp.frequency.setValueAtTime(soft ? 900 : 1300, t); lp.frequency.linearRampToValueAtTime(soft ? 1500 : 2300, t + dur * 0.6); lp.frequency.linearRampToValueAtTime(soft ? 1000 : 1500, t + dur);
+                    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(pk, t + att); g.gain.setValueAtTime(pk, t + hold); g.gain.linearRampToValueAtTime(0.0001, t + hold + rel);
+                }
+                const run = stab ? dur + 0.2 : Math.max(dur, T.padAttack || 0) + (T.padRelease || 0.4) + 0.05;
+                midis.forEach((m, i) => this.pair(stab ? 'sawtooth' : this.waves.string, mtof(m), t, run, 7 + i * 1.5, lp));
+                if (!stab) midis.forEach((m) => { const o = this.osc('sine', mtof(m), t, run), x = c.createGain(); o.setPeriodicWave(this.waves.string); x.gain.value = 0.8; o.connect(x); x.connect(lp); });
+                lp.connect(g); g.connect(this.group(0, this.M.room * 1.4, stab ? 0.3 : 0, this.synthIn));
+                this.verbTap(g, 1);
+            }
+            pluck(t, midi, dur, type, vel = 1) {
+                const c = this.ctx, f = mtof(midi), kit = this.M.kit;
+                this.side = -(this.side || 1);
+                const pan = this.side * 0.45;
+                if (kit === 'taiko') { this.gtr(t, midi, 0.62 * vel, dur * 3.2, pan * 0.6, 0.8); return; }
+                if (kit === 'nacht') { this.gtr(t, midi, 0.85 * vel, 1.25, pan, 0.6); return; }
+                if (type !== 'bell') { this.hit(this.synth(type === 'square' ? 'blok' : 'zaag', midi), t, vel, { bus: this.synthIn, pan, room: this.M.room, delay: 0.4 }); return; }
+                const g = c.createGain(), od = dur * 3, pk = 0.08 * vel;
+                g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(pk, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + od);
+                [[1, 1, od], [2.76, 0.3, dur * 0.9], [5.4, 0.13, 0.09]].forEach(([r, a, d]) => { const x = c.createGain(); x.gain.setValueAtTime(a, t); x.gain.exponentialRampToValueAtTime(0.001, t + d); this.osc('sine', f * r, t, d).connect(x); x.connect(g); });
+                g.connect(this.group(pan, this.M.room, 0.4, this.synthIn));
+            }
+            lead(t, midi, dur, type, level = 1) {
+                const c = this.ctx, f = mtof(midi), pk = 0.125 * level * this.M.mel, g = c.createGain(), lp = this.flt(), dets = [];
+                lp.type = 'lowpass';
+                if (type === 'box') {
+                    // speeldoos: een stalen tandje (zuivere toon, hoge tik) in een houten kastje; om en om links en rechts
+                    const od = Math.max(2.2, dur + 1), p = c.createStereoPanner(); this.bs = -(this.bs || 1); p.pan.value = 0.35 * this.bs;
+                    [[1, 1, od], [2.004, 0.16, 0.8], [6.27, 0.17, 0.16], [3.01, 0.05, 0.4]].forEach(([r, a, d]) => { const x = c.createGain(); x.gain.setValueAtTime(0.0001, t); x.gain.linearRampToValueAtTime(a * pk * 1.15, t + 0.002); x.gain.exponentialRampToValueAtTime(0.0001, t + d); this.osc('sine', f * r, t, d).connect(x); x.connect(g); });
+                    this.drum('rimW', t, 0.012 * level, { pan: 0.35 * this.bs });
+                    g.connect(p); p.connect(this.synthIn); this.sendTo(p, 0.2, 0.45); this.verbTap(p, 1);
+                    return;
+                }
+                if (type === 'super') {
+                    lp.frequency.setValueAtTime(3500, t); lp.frequency.linearRampToValueAtTime(7500, t + 0.05); lp.frequency.linearRampToValueAtTime(4200, t + Math.max(0.12, dur));
+                    this.env(g, t, 0.008, pk * 0.5, dur, 0.12);
+                    (level < 0.5 ? [9] : [6, 14, 23]).forEach((d) => this.pair('sawtooth', f, t, dur, d, lp, dets));
+                    if (level >= 0.5) this.osc('sawtooth', f, t, dur).connect(lp);
+                } else if (type === 'saw') {
+                    lp.frequency.setValueAtTime(1800, t); lp.frequency.linearRampToValueAtTime(6200, t + 0.07); lp.frequency.linearRampToValueAtTime(3200, t + Math.max(0.12, dur));
+                    this.env(g, t, 0.018, pk * 0.85, dur, 0.16);
+                    this.pair('sawtooth', f, t, dur, 10, lp, dets);
+                    const o = this.osc('sawtooth', f, t, dur); dets.push(o.detune); o.connect(lp);
+                } else if (type === 'organ') {
+                    lp.frequency.value = 4200;
+                    this.env(g, t, 0.008, pk * 0.45, dur, 0.09);
+                    this.pair(this.waves.organ, f, t, dur, 5, lp, dets);
+                    const o = this.osc('sine', f, t, dur), x = c.createGain(); o.setPeriodicWave(this.waves.organ); x.gain.value = 0.9; dets.push(o.detune); o.connect(x); x.connect(lp);
+                    this.drum('rimW', t, 0.02 * level, { lp: 3000 });
+                } else {
+                    // chipmelodie: smalle blokgolf met een echte toonhoogte-vibrato op lange noten
+                    lp.frequency.value = 6800;
+                    this.env(g, t, 0.004, pk * 0.8, dur, 0.06);
+                    this.pair(this.waves.pulse, f, t, dur, 5, lp, dets);
+                    const o = this.osc('square', f, t, dur), x = c.createGain(); x.gain.value = 0.35; dets.push(o.detune); o.connect(x); x.connect(lp);
+                }
+                this.vib(t, dur, type === 'organ' ? 14 : (type === 'super' ? 8 : 18), type === 'organ' ? 6.3 : 5.4, dets);
+                lp.connect(g); g.connect(this.group(0, this.M.room, 0.36, this.synthIn));
+            }
+            heart(t, vel = 1) { this.tk('odaiko', this.h(t), 0.62 * Math.pow(vel, 0.6), 0, 0.7, true); }
+            start(...a) {
+                this.loopN = 0;
+                super.start(...a);
+                if (!this.playing) return;
+                this.gRoom.gain.value = this.M.room;
+                if (this.track.verb && !this.gVerb) { this.ensureVerb(); this.gVerb = this.ctx.createGain(); this.gVerb.gain.value = 0.5; this.gRoom.connect(this.gVerb); this.gVerb.connect(this.verbIn); }
+            }
+            level() { return super.level() * this.M.lv; }
+            // tweede stem: de dichtstbijzijnde akkoordtoon onder de melodie (minstens een kleine terts lager)
+            under(ch, m) { let b = null; ch.t.forEach((x) => { for (let y = x - 12; y < m; y += 12) if (m - y >= 3 && m - y <= 9 && (b === null || y > b)) b = y; }); return b; }
+            scheduleStep(step, t) {
+                const T = this.track, lvl = this.intensity, bar = Math.floor(step / 16) % 8, s = step % 16, ch = T.prog[bar], key = this.trackKey;
+                if (step === 0) this.loopN++;
+                const B = this.loopN % 2 === 0;       // om de ronde een andere bezetting
+                const sd = 15 / this.bpm, bd = sd * 4, turn = bar === 3 || bar === 7;
+                const acc = [1, 0.5, 0.8, 0.55][s % 4];
+                // slagwerk
+                if (T.kick[s]) this.kick(t, s % 4 === 0 ? 1 : 0.8);
+                const filling = lvl >= 1 && turn && s >= 12 && !T.noFill;
+                if (lvl >= 1) {
+                    if (T.snare[s] && !filling) this.back(this.h(t), s % 4 === 0 ? 1 : 0.5);
+                    if (T.hat[s]) this.hat(t, s % 4 === 2 ? 1 : (key === 'crypt' ? acc : 0.7));
+                    if (filling) this.fill(t, s, lvl);
+                }
+                if (lvl >= 2 && T.open[s]) this.hat(t, 0.9, true);
+                if (lvl >= 3 && !T.hat[s] && !T.noHatFill) this.hat(t, 0.4 * acc + 0.12);
+                if (lvl >= 2 && !T.noCrash && s === 0 && (bar === 0 || bar === 4)) this.crash(t);
+                // zachte tussenslagjes, zodat het ritme rolt
+                if (lvl >= 2 && (key === 'arcade' || key === 'neon' || key === 'crypt') && (s === 7 || (B && s === 9))) this.snare(this.h(t), 0.12 * MZ_PERC);
+                // bas
+                const bn = T.bass[s];
+                if (bn !== null && bn !== undefined) this.bass(t, ch.r + bn, sd * (T.bassLen || 1.8));
+                // akkoorden
+                const pl = lvl >= 3 ? 1.4 : 1;
+                if (s === 0) { if (T.padBars) { if (T.padBars[bar]) this.pad(t, ch.t, bd * 4 * T.padBars[bar], pl); } else this.pad(t, ch.t, bd * 4 * 0.98, pl); }
+                // begeleidend patroon
+                if (lvl >= 1) {
+                    const ai = T.arp[s];
+                    if (ai !== null && ai !== undefined) this.pluck(t, ch.t[ai % 3] + 12 * Math.floor(ai / 3), sd * 1.6, T.arpType, (lvl >= 2 ? 1 : 0.8) * (T.arpVol || 1) * (0.8 + 0.2 * acc));
+                }
+                if (key === 'booster') {
+                    // trommen bouwen de spanning op naar de vijfde en de eerste maat
+                    if (s === 0 && bar % 2 === 0) this.tk('odaiko', t, 0.95, 0);
+                    if (turn && s >= 8) this.tk(s >= 14 ? 'nagado' : 'shime', t, 0.42 + (s - 8) * 0.075, s % 2 ? 0.35 : -0.35);
+                }
+                // melodie
+                if (lvl >= 2) T.lead[bar].forEach((n) => {
+                    if (n[0] !== s) return;
+                    const d = n[2] * sd * 0.96, lv = T.leadVol || 1;
+                    this.lead(t, n[1], d, T.leadType, lv);
+                    if (lvl >= 3 && T.fixedLevel === undefined) this.lead(t, n[1] + 12, d, T.leadType, 0.26);
+                    const u = B || lvl >= 3 ? this.under(ch, n[1]) : null;
+                    if (u !== null && key !== 'evening' && n[2] >= 2) this.lead(t, u, d, T.leadType, 0.42 * lv);
+                });
+                if (lvl >= 3 && T.stab.indexOf(s) !== -1) this.pad(t, ch.t.map((m) => m + 12), sd * 1.5, 1, true);
+                // sfeerlagen
+                if (T.drone && s === 0) this.drone(t, ch.r, bd * 4);
+                if (T.heartBars && T.heartBars[bar]) { if (s % 4 === 0) this.heart(t, T.heartVol || 1); else if (s % 4 === 1) this.heart(t, 0.55 * (T.heartVol || 1)); }
+                if (T.wind && T.wind[bar] && s === 0) this.wind(t, bd * 4, T.wind[bar]);
+                if (T.toll) T.toll.forEach((n) => { if (n[0] === bar && n[1] === s) this.toll(t, n[2], n[3]); });
+                this.themeBells(step, t);
             }
         }
 
@@ -14737,7 +15403,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     let h = '';
                     for (let g = 0; g < groups; g++) {
                         const dur = (near ? 15 : 20) + rnd() * (near ? 6 : 9);
-                        h += `<i class="${'abc'[g % 3]}" style="left:${((g + rnd() * 0.8) * 100 / groups - 4).toFixed(1)}%;animation-duration:${dur.toFixed(1)}s;animation-delay:${(-rnd() * dur).toFixed(1)}s">`;
+                        h += `<i class="${'abc'[g % 3]}" style="left:${((g + rnd() * 0.8) * 100 / groups - 4).toFixed(1)}%;animation-duration:${dur.toFixed(1)}s,${(4.6 + g * 0.37).toFixed(1)}s;animation-delay:${(-rnd() * dur).toFixed(1)}s,${(-g * 1.9).toFixed(1)}s">`;
                         for (let k = 0; k < per; k++) {
                             const big = near && k === 0 && g % 2 === 0;
                             const size = big ? 12 + rnd() * 6 : (near ? 4 + rnd() * 3.5 : 2.2 + rnd() * 3);
@@ -14843,7 +15509,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 let h = '';
                 for (let g = 0; g < 7; g++) {
                     const dur = 18 + rnd() * 10;
-                    h += `<i class="${g % 2 ? 'b' : ''}" style="left:${((g + 0.15 + rnd() * 0.7) * 100 / 7 - 5).toFixed(1)}%;animation-duration:${dur.toFixed(1)}s;animation-delay:${(-rnd() * dur).toFixed(1)}s">`;
+                    h += `<i class="${g % 2 ? 'b' : ''}" style="left:${((g + 0.15 + rnd() * 0.7) * 100 / 7 - 5).toFixed(1)}%;animation-duration:${dur.toFixed(1)}s,${(5.6 + g * 0.41).toFixed(1)}s;animation-delay:${(-rnd() * dur).toFixed(1)}s,${(-g * 2.3).toFixed(1)}s">`;
                     h += `<b class="em" style="left:${(rnd() * 20).toFixed(0)}px;top:${(rnd() * 20).toFixed(0)}%;font-size:${(24 + rnd() * 10).toFixed(0)}px">${big[g]}</b>`;
                     for (let k = 1; k < 3; k++) {
                         const gl = glyphs[Math.floor(rnd() * glyphs.length)];
@@ -22623,7 +23289,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '99.3';
+            const APP_VERSION = '99.11';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;

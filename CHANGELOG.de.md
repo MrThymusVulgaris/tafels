@@ -12,6 +12,15 @@
   - Die Übersicht hat einen Reiter pro Aufgabenart, und der Endbildschirm zeigt, wenn sich ein neues Teilen geöffnet hat.
   - Drei Meisterbildschirme statt einem: Einmaleins, Teilen und beides zusammen. Das Profil zeigt die Pokale. Prestige gibt es nach dem letzten Bildschirm und fängt beide Arten neu an; beim Rückgängigmachen kommt beides zurück.
   - Das Rundenprotokoll speichert die Aufgabenart.
+  - Die Beschriftungen in den kleinen Knöpfen auf dem Startbildschirm sitzen genau in der Mitte.
+  - Der Sternenhintergrund besteht jetzt aus einzelnen kleinen Teilchen, die jeweils auf einer eigenen gebogenen Bahn schweben, statt aus einem wiederholten Muster im Seitenhintergrund.
+  - Jedes Teilchen ist eine kleine Ebene, die nur transform, translate und opacity animiert, es wird also nichts neu gezeichnet. Im Ruhigen Modus und bei reduzierter Bewegung stehen sie still.
+  - Der Punkteladen hat neue Musik: ein pfeifender Ladenbesitzer mit Ukulele und Kontrabass. Die Saiten nutzen dasselbe Saitenmodell wie die Gitarre, das Pfeifen läuft über Oszillatoren, und Spielzeugklavier, Glöckchen und Schlagwerk werden in ruhigen Momenten als Audiopuffer berechnet.
+  - Die Musik-Engine kann jetzt längere Stücke spielen, die als Notentext geschrieben sind, mit eigenem Aufbau, Swing und einem kleinen gemeinsamen Raumhall. Die Weihnachts- und Einhornklänge folgen den Akkorden des Teils, der gerade spielt.
+  - Weihnachtsdesign: Jede Schneeflocke fällt jetzt mit einer gleichbleibenden Geschwindigkeit. Fallen und Schwanken sind zwei getrennte Animationen, und nahe Flocken fallen weiterhin schneller als ferne.
+  - Auch andere langsam schwebende Verzierungen bewegen sich mit gleichbleibender Geschwindigkeit.
+  - Die vier Stücke während einer Runde, die Musik bei den Päckchen und die des Nachtmarkts haben dieselben Melodien und Akkorde, aber neue Instrumente. Trommeln, Taikos, Saiten und Synthesizertöne werden einmal in ruhigen Momenten als Audiobuffer berechnet, statt für jede Note aus Oszillatoren aufgebaut zu werden.
+  - Diese Stücke sind jetzt in Stereo, mit einem kleinen Raumhall und einem Echo, das von links nach rechts wandert, und die Besetzung wechselt bei jeder zweiten Wiederholung. Die Melodie liegt etwas über dem Schlagwerk, während die Kickdrum ihren Pegel behält. Die Musik im Menü und im Laden ist unverändert.
 - **v98**
   - Jede Boosterkarte hat jetzt eine eigene gezeichnete Szene hinter dem Symbol. Die Bilder sind flache Inline-SVGs, im Code aufgebaut, in ruhigen Momenten auf dem Startbildschirm in Blob-Bilder umgewandelt und über ein einziges Stylesheet geteilt, es wird also nichts aus dem Netz geladen.
   - Neuer Kartenaufbau: oben ein Bild, darunter ein Namensschild und auf der Naht ein Edelstein. Rahmen, Edelstein und Beschriftung folgen der Seltenheit. Die große Karte bewegt sich sanft, nur mit Transforms. Die Kartenrückseite hat ein neues Design, und Karten, die du noch nicht gefunden hast, zeigen einen schwachen Umriss ihrer Szene.
