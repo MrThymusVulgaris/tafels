@@ -5315,7 +5315,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "lag.copied": "Copied",
         "lag.fail": "Failed",
         "h.snelheid": "⏱️ Speed report",
-        "h.snelheid_uitleg": "Where the app stutters. No names, stays here until you share it",
+        "h.snelheid_uitleg": "Where the app stutters and whether the sound stops. No names, stays here until you share it",
         "bk.title": "💾 Backup",
         "bk.askOne": "Restore {name}'s backup from {date}? The progress of {here} on this device will be replaced. Other profiles stay as they are. This can't be undone.",
         "bk.askAdd": "Add {name} from the backup of {date} to this device? Other profiles stay as they are.",
@@ -6195,7 +6195,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "lag.copied": "Kopiert",
         "lag.fail": "Fehler",
         "h.snelheid": "⏱️ Tempobericht",
-        "h.snelheid_uitleg": "Wo die App ruckelt. Ohne Namen, bleibt hier, bis du ihn teilst",
+        "h.snelheid_uitleg": "Wo die App ruckelt und ob der Ton stoppt. Ohne Namen, bleibt hier, bis du ihn teilst",
         "bk.title": "💾 Sicherung",
         "bk.askOne": "Sicherung von {name} vom {date} zurückholen? Der Fortschritt von {here} auf diesem Gerät wird ersetzt. Andere Profile bleiben erhalten. Das kann man nicht rückgängig machen.",
         "bk.askAdd": "{name} aus der Sicherung vom {date} zu diesem Gerät hinzufügen? Andere Profile bleiben erhalten.",
@@ -7082,7 +7082,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "lag.copied": "Gekopieerd",
         "lag.fail": "Mislukt",
         "h.snelheid": "⏱️ Snelheidsverslag",
-        "h.snelheid_uitleg": "Waar de app hapert. Zonder namen, blijft hier tot je het deelt",
+        "h.snelheid_uitleg": "Waar de app hapert en of het geluid stopt. Zonder namen, blijft hier tot je het deelt",
         "bk.title": "💾 Back-up",
         "bk.askOne": "Back-up van {name} van {date} terugzetten? De voortgang van {here} op dit toestel wordt vervangen. De andere profielen blijven staan. Dit kun je niet ongedaan maken.",
         "bk.askAdd": "{name} uit de back-up van {date} toevoegen aan dit toestel? De andere profielen blijven staan.",
@@ -7996,7 +7996,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             <span id="st-ver" class="st-val-txt"></span>
                         </div>
                         <div class="st-row">
-                            <span class="st-label">⏱️ Snelheidsverslag<small>Waar de app hapert. Zonder namen, blijft hier tot je het deelt</small></span>
+                            <span class="st-label">⏱️ Snelheidsverslag<small>Waar de app hapert en of het geluid stopt. Zonder namen, blijft hier tot je het deelt</small></span>
                             <button type="button" id="st-lag" class="st-chip"></button>
                         </div>
                         <button type="button" id="cl-open" class="st-row cl-row" aria-haspopup="dialog"><span id="cl-open-txt" class="st-label"></span><span class="cl-chev" aria-hidden="true">›</span></button>
@@ -9235,6 +9235,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     if (!this.ctx) {
                         const AudioCtx = window.AudioContext || window.webkitAudioContext;
                         if (AudioCtx) this.ctx = new AudioCtx({ latencyHint: this.slack() });
+                        if (this.ctx && this.onCtx) this.onCtx(this.ctx);
                     }
                     if (this.ctx && !this.master) this.buildGraph();
                     if (this.ctx && this.master) this.warmSoon();
@@ -16144,7 +16145,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
-            const APP_VERSION = '102.0';
+            const APP_VERSION = '102.1';
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             // Visuele effecten (apparaatinstelling): rustige modus = alles uit
             const vfx = (() => {
@@ -16208,7 +16209,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // rondelogboek (hp en eco). Met de knop in de instellingen deel je het als kort verslag, zonder namen of voortgang.
             // ================================================================
             const LAG_KEY = 'haperlog_v1';             // hoort bij deze telefoon, dus niet in de back-up
-            const lagNew = () => ({ v: APP_VERSION, t: Math.round(Date.now() / 1000), n: 0, s: {}, f: {}, gat: 0 });
+            const lagNew = () => ({ v: APP_VERSION, t: Math.round(Date.now() / 1000), n: 0, s: {}, f: {}, gat: 0, bg: [0, 0, 0], ev: [] });
             let lag = lagNew(), lagR = [0, 0, 0, 0, 0], lagScr = 'opstarten', lagAt = performance.now(), lagGat = 0;
             try { const d = JSON.parse(localStorage.getItem(LAG_KEY)); if (d && d.v === APP_VERSION && d.s && d.f) lag = Object.assign(lagNew(), d); } catch (e) {}
             lag.n++;                                   // zo vaak geopend
@@ -16253,6 +16254,58 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // terug in beeld: de tijd dat de app weg was, telt niet mee
             document.addEventListener('visibilitychange', () => { if (document.hidden) { lagOf(lagScr)[0] += (performance.now() - lagAt) / 1000; lagAt = performance.now(); lagSave(); } else lagAt = performance.now(); });
             setInterval(() => { if (!document.hidden && !['quiz', 'bonus'].includes(lagScr)) lagSave(); }, 60000);
+            // Geluid op de achtergrond: stopt het echt als de app uit beeld gaat? bg = [keer weg, keer dat het geluid langer dan 2 s doorliep,
+            // langste s], ev = de laatste 60 gebeurtenissen als [tijd, tekst]. De klok van de AudioContext loopt alleen als er geluid gemaakt
+            // wordt; bij terugkomst is dus te zien hoe lang dat doorging, ook als de telefoon onze timers had stilgezet.
+            const bgNow = { seen: Date.now(), at: 0, ct: 0, timers: [] };
+            function bgLog(txt) {
+                lag.ev.push([Date.now(), txt]);
+                if (lag.ev.length > 60) lag.ev.splice(0, lag.ev.length - 60);
+                if (document.hidden) lagSave();        // nu bewaren: de telefoon kan de app zo afsluiten
+            }
+            function bgSound() {
+                const c = audio.ctx, e = audio.engine;
+                return c ? `geluid ${c.state}, muziek ${e && e.playing ? e.trackKey : 'uit'}${audio.bonus ? ' + bonus' : ''}` : 'geen geluid';
+            }
+            function bgHide() {
+                bgNow.at = Date.now();
+                bgNow.ct = audio.ctx ? audio.ctx.currentTime : 0;
+                bgNow.timers.forEach(clearTimeout);
+                bgNow.timers = [1, 5, 20, 60].map((s) => setTimeout(() => {
+                    if (document.hidden && audio.ctx && audio.ctx.state !== 'suspended') bgLog(`na ${Math.round((Date.now() - bgNow.at) / 1000)} s nog ${bgSound()}, ${(audio.ctx.currentTime - bgNow.ct).toFixed(1)} s doorgelopen`);
+                }, s * 1000));
+                bgLog(`uit beeld op ${lagScr}, na ${Math.round((bgNow.at - bgNow.seen) / 1000)} s in beeld: ${bgSound()}`);
+            }
+            function bgShow() {
+                bgNow.timers.forEach(clearTimeout);
+                if (!bgNow.at) return;
+                const away = (Date.now() - bgNow.at) / 1000, on = audio.ctx ? Math.max(0, audio.ctx.currentTime - bgNow.ct) : 0;
+                bgNow.at = 0;
+                bgNow.seen = Date.now();
+                lag.bg[0]++;
+                if (on > 2) lag.bg[1]++;
+                lag.bg[2] = Math.max(lag.bg[2], on);
+                bgLog(`terug na ${Math.round(away)} s, geluid liep ${on.toFixed(1)} s door${on > 2 ? ' (!)' : ''}`);
+            }
+            // In de opvangfase, dus vóór de app zelf het geluid stilzet of weer aanzet
+            document.addEventListener('visibilitychange', () => { if (document.hidden) bgHide(); else bgShow(); }, true);
+            ['freeze', 'resume'].forEach((k) => document.addEventListener(k, () => bgLog(k === 'freeze' ? 'bevroren door de telefoon' : 'ontdooid')));
+            ['pagehide', 'pageshow', 'blur', 'focus'].forEach((k) => window.addEventListener(k, (e) => { if (e.target === window || e.target === document) bgLog(`${k}${document.hidden ? '' : ' (in beeld)'}`); }));
+            // Wie zet het geluid aan of uit terwijl de app niet in beeld is? De namen van de aanroepende functies gaan mee
+            audio.onCtx = (c) => {
+                c.addEventListener('statechange', () => bgLog(`geluid werd ${c.state}${document.hidden ? ', uit beeld' : ''}`));
+                ['resume', 'suspend'].forEach((k) => {
+                    const raw = c[k];
+                    c[k] = function () {
+                        if (document.hidden) {
+                            const who = String(new Error().stack || '').split('\n').slice(2, 6).map((l) => (/at (?:async )?(?:new )?([\w$.<>]+) \(/.exec(l) || [0, (/:(\d+:\d+)\)?$/.exec(l) || [0, '?'])[1]])[1]).join(' < ');
+                            bgLog(`${k}() bij ${c.state}, door ${who}`);
+                        }
+                        return raw.call(this);
+                    };
+                });
+            };
+            if (audio.ctx) audio.onCtx(audio.ctx);
             // Kort verslag als gewone tekst: past in een berichtje
             async function lagReport() {
                 lagSave();
@@ -16262,10 +16315,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const L = [`Tafels Oefenen v1.${APP_VERSION}, snelheidsverslag`,
                     `Toestel: ${model}, ${os}, ${br}, geheugen ${navigator.deviceMemory || '?'} GB, ${navigator.hardwareConcurrency || '?'} kernen, scherm ${innerWidth}x${innerHeight}x${R(devicePixelRatio * 100) / 100}`,
                     `Sinds ${new Date(lag.t * 1000).toISOString().slice(0, 10)}, ${lag.n}x geopend. Zuinige stand: ${eco.mode || 'niet nodig'}. Geluid: ${lag.gat} gaten, buffer stap ${audio._slack || 0}`,
+                    `Geopend als ${matchMedia('(display-mode: browser)').matches ? 'tabblad in de browser' : 'losse app'}. Op de achtergrond: ${lag.bg[0]}x, geluid liep ${lag.bg[1]}x door, langst ${R(lag.bg[2])} s`,
                     '', 'Scherm: minuten | haperingen | samen ms | langste ms | beelden/s gemiddeld, laagste'];
                 Object.entries(lag.s).sort((a, b) => b[1][2] - a[1][2]).forEach(([k, o]) => L.push(`${k}: ${R(o[0] / 6) / 10} | ${o[1]} | ${R(o[2])} | ${R(o[3])} | ${o[4] ? `${R(o[5] / o[4])}, ${R(o[6])}` : '-'}`));
                 const fn = Object.entries(lag.f).sort((a, b) => b[1][1] - a[1][1]).slice(0, 12);
                 if (fn.length) L.push('', 'Zwaarste stukken: keer | ms', ...fn.map(([k, f]) => `${k}: ${f[0]} | ${R(f[1])}`));
+                if (lag.ev.length) L.push('', 'Geluid en achtergrond, laatste gebeurtenissen:', ...lag.ev.map(([t, x]) => `${new Date(t).toLocaleString('nl-NL', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' })} ${x}`));
                 return L.join('\n');
             }
             let lagText = '';                          // van tevoren klaarzetten: delen mag alleen meteen na een tik
