@@ -4,6 +4,10 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 
 ## 2026-12-23
 
+- **v103**
+  - Voorbereiding op een zelfstandig Android-pakket: een kleine WebView-schil in `android/` toont de ongewijzigde `index.html` uit het pakket zelf, zonder netwerktoestemming. In de schil slaat de app de service worker en de knop voor volledig scherm over, en volgen de systeembalken de themakleur.
+  - Voortgang meenemen: het pakket heeft eigen opslag en opent daarom bij de eerste start de oude app in de browser. Die geeft alle profielen terug als ingepakte back-up, via een intent die alleen bij ons eigen pakket aankomt. Een eenmalige code koppelt vraag en antwoord.
+  - Een back-up bewaren, delen en terugzetten loopt in de schil via de systeemvensters van Android. In de browser verandert er niets.
 - **v101**
   - Muziekmotor: melodienoten, akkoorden, tokkels en droge slagen worden één keer in een OfflineAudioContext berekend en daarna als audiobuffer afgespeeld. Tot een noot klaar is, klinkt de rechtstreekse versie uit dezelfde code, dus de klank blijft gelijk terwijl de audiothread tijdens lange reeksen veel minder werk heeft.
   - Trommels, snaren, belletjes en de impulsresponsen van de galm worden nu in een Web Worker berekend (gemaakt uit een blob, dus nog steeds één offline bestand) in plaats van in rustige momenten op de hoofdthread.

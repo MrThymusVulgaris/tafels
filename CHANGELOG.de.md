@@ -4,6 +4,10 @@
 
 ## 2026-12-23
 
+- **v103**
+  - Vorbereitung auf ein eigenständiges Android-Paket: Eine kleine WebView-Hülle in `android/` zeigt die unveränderte `index.html` aus dem Paket selbst, ohne Netzwerkberechtigung. In der Hülle überspringt die App den Service Worker und die Vollbildtaste, und die Systemleisten folgen der Designfarbe.
+  - Fortschritt mitnehmen: Das Paket hat einen eigenen Speicher und öffnet deshalb beim ersten Start die alte App im Browser. Diese gibt alle Profile als komprimierte Sicherung zurück, über einen Intent, der nur bei unserem eigenen Paket ankommt. Ein einmaliger Code verbindet Anfrage und Antwort.
+  - Eine Sicherung speichern, teilen und zurückholen läuft in der Hülle über die Systemfenster von Android. Im Browser ändert sich nichts.
 - **v101**
   - Musik-Engine: Melodietöne, Akkorde, gezupfte Töne und trockene Schläge werden einmal in einem OfflineAudioContext berechnet und danach als Audiopuffer abgespielt. Bis ein Ton fertig ist, erklingt die direkte Version aus demselben Code; der Klang bleibt also gleich, während der Audio-Thread bei langen Reihen viel weniger Arbeit hat.
   - Trommeln, Saiten, Glöckchen und die Impulsantworten des Halls werden jetzt in einem Web Worker berechnet (aus einem Blob erzeugt, also weiterhin eine einzige Offline-Datei) statt in ruhigen Momenten im Haupt-Thread.

@@ -1,0 +1,97 @@
+plugins {
+    id 'com.android.application'
+}
+
+// De app zelf is index.html in de hoofdmap van de repo. Die gaat ongewijzigd mee in het pakket.
+def webRoot = rootProject.file('..')
+def appVersion = (new File(webRoot, 'index.html').getText('UTF-8') =~ /const APP_VERSION = '(\d+)\.(\d+)'/)
+if (!appVersion.find()) throw new GradleException('APP_VERSION niet gevonden in index.html')
+def major = appVersion.group(1).toInteger()
+def minor = appVersion.group(2).toInteger()
+
+// Adres van de oude app in de browser, waar de voortgang vandaan komt.
+def oudeUrl = findProperty('oudeUrl') ?: 'https://mrthymusvulgaris.github.io/tafels/'
+
+android {
+    namespace 'com.tafelsoefenen.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.tafelsoefenen.app'
+        minSdk 26
+        targetSdk 36
+        versionCode major * 1000 + minor          // 102.3 -> 102003
+        versionName "1.${major}.${minor}"
+        buildConfigField 'String', 'OUDE_URL', "\"${oudeUrl}\""
+        buildConfigField 'String', 'OUDE_NAAR', '""'
+    }
+
+    buildFeatures { buildConfig true }
+
+    signingConfigs {
+        // Alleen voor de losse test-app: een vaste sleutel, zodat een nieuwe testversie over de vorige heen kan.
+        // Niet geheim en niet bruikbaar voor de echte app; die heeft een andere sleutel en een andere naam.
+        test {
+            storeFile file('test.keystore')
+            storePassword 'tafels-test'
+            keyAlias 'test'
+            keyPassword 'tafels-test'
+        }
+        // De echte uploadsleutel komt uit omgevingsvariabelen (geheimen van GitHub) en staat nooit in de repo.
+        if (System.getenv('KEYSTORE_FILE')) {
+            upload {
+                storeFile file(System.getenv('KEYSTORE_FILE'))
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix '.test'
+            signingConfig signingConfigs.test
+            buildConfigField 'String', 'OUDE_NAAR', '"test"'
+            resValue 'string', 'app_name', 'Tafels test'
+        }
+        release {
+            minifyEnabled false
+            if (System.getenv('KEYSTORE_FILE')) signingConfig signingConfigs.upload
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            assets.srcDir layout.buildDirectory.dir('web/assets')
+            res.srcDir layout.buildDirectory.dir('web/res')
+        }
+    }
+
+    // De taal kies je in de app zelf; alle talen zitten altijd in het pakket.
+    bundle { language { enableSplit = false } }
+}
+
+def copyWeb = tasks.register('copyWeb', Sync) {
+    from(webRoot) {
+        include 'index.html', 'CHANGELOG.md', 'CHANGELOG.nl.md', 'CHANGELOG.de.md', 'icons/**'
+        into 'assets'
+    }
+    from(new File(webRoot, 'icons/maskable-512.png')) {
+        into 'res/drawable-nodpi'
+        rename { 'ic_app.png' }
+    }
+    into layout.buildDirectory.dir('web')
+}
+tasks.named('preBuild') { dependsOn copyWeb }
+
+dependencies {
+    implementation 'androidx.activity:activity:1.10.1'
+    implementation 'androidx.core:core:1.16.0'
+    implementation 'androidx.webkit:webkit:1.14.0'
+}

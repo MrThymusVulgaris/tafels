@@ -30,6 +30,10 @@ De app moet via **https** worden aangeboden, anders installeert Android hem niet
 - **iPhone/iPad (Safari):** open de link, tik op *Delen* en kies *Zet op beginscherm* (niet uitgebreid getest).
 - **Play Store (optioneel):** met <https://www.pwabuilder.com> maak je van de link een Android-pakket (TWA).
 
+### Android-pakket
+
+De map `android/` bevat een kleine schil die `index.html` in een zelfstandig Android-pakket zet, zonder netwerktoestemming. Bouwen: `cd android && ./gradlew assembleDebug` (test-app) of via de workflow *Android-pakket*. Het interne adres in `MainActivity.java` mag nooit veranderen: daar hangt de opgeslagen voortgang aan.
+
 ### Een update uitrollen
 
 1. Verhoog het nummer in `sw.js` (`const CACHE = 'tafels-vN';`) en zet `APP_VERSION` in `index.html` op hetzelfde nummer. Dat staat onderaan het profielscherm en in de instellingen, zodat je ziet welke versie een apparaat draait.
@@ -77,6 +81,10 @@ The app must be served over **https**, otherwise Android will not install it.
 - **Android (Chrome):** open the link, tap the menu and choose **Install app** (or **Add to Home screen**). The app then starts full screen and works without internet.
 - **iPhone/iPad (Safari):** open the link, tap *Share* and choose *Add to Home Screen* (not tested extensively).
 - **Play Store (optional):** with <https://www.pwabuilder.com> you can turn the link into an Android package (TWA).
+
+### Android package
+
+The `android/` folder holds a small shell that puts `index.html` into a standalone Android package, without network permission. Build it with `cd android && ./gradlew assembleDebug` (test app) or through the *Android-pakket* workflow. Never change the internal address in `MainActivity.java`: saved progress is tied to it.
 
 ### Rolling out an update
 
