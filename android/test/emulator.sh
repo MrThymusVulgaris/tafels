@@ -15,7 +15,8 @@ sudo chmod 666 /dev/kvm || true
 yes | sdkmanager --licenses >/dev/null || true
 sdkmanager --install "$img" emulator platform-tools >/dev/null
 echo no | avdmanager create avd -n proef -k "$img" -d pixel_6 --force >/dev/null
-emulator -avd proef -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 >proef/emulator.log 2>&1 &
+# Zonder Vulkan: de softwareversie daarvan laat de emulator crashen zodra Chrome tekent
+emulator -avd proef -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -feature -Vulkan -memory 4096 >proef/emulator.log 2>&1 &
 emu=$!
 klaar() {
   timeout 20 adb logcat -d > proef/logcat.txt 2>/dev/null || true
