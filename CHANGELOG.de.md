@@ -13,6 +13,8 @@
   - Drei Meisterbildschirme statt einem: Einmaleins, Teilen und beides zusammen. Das Profil zeigt die Pokale. Prestige gibt es nach dem letzten Bildschirm und fängt beide Arten neu an; beim Rückgängigmachen kommt beides zurück.
   - Das Rundenprotokoll speichert die Aufgabenart.
   - Die Beschriftungen in den kleinen Knöpfen auf dem Startbildschirm sitzen genau in der Mitte.
+  - Die größeren Sterne im Hintergrund ziehen jetzt sehr langsam an den kleinen vorbei. Sie liegen in einer eigenen Ebene, die einmal gezeichnet wird und sich nur per Transform bewegt.
+  - Das Ziehen und das Funkeln laufen in kleinen Schritten, sodass ein Bildschirm, auf dem sich sonst nichts bewegt, weniger Bilder braucht als vorher. Im Ruhigen Modus und bei reduzierter Bewegung stehen die Sterne still.
 - **v98**
   - Jede Boosterkarte hat jetzt eine eigene gezeichnete Szene hinter dem Symbol. Die Bilder sind flache Inline-SVGs, im Code aufgebaut, in ruhigen Momenten auf dem Startbildschirm in Blob-Bilder umgewandelt und über ein einziges Stylesheet geteilt, es wird also nichts aus dem Netz geladen.
   - Neuer Kartenaufbau: oben ein Bild, darunter ein Namensschild und auf der Naht ein Edelstein. Rahmen, Edelstein und Beschriftung folgen der Seltenheit. Die große Karte bewegt sich sanft, nur mit Transforms. Die Kartenrückseite hat ein neues Design, und Karten, die du noch nicht gefunden hast, zeigen einen schwachen Umriss ihrer Szene.
