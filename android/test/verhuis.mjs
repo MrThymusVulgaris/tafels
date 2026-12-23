@@ -148,8 +148,9 @@ try {
         const top = top0(); adb('shell', 'input', 'tap', String(Math.round(r.x)), String(Math.round(r.y + top)));
         await sleep(1500);
     };
-    const top0 = () => { const m = /type=statusBars[^\n]*frame=\[0,0\]\[\d+,(\d+)\]/.exec(adb('shell', 'dumpsys window')); return m ? +m[1] : 0; };
-    console.log('scherm', size && size[0], 'statusbalk', top0());
+    // Waar de WebView op het scherm begint (onder de statusbalk), uit de lijst met vensteronderdelen
+    const top0 = () => { const m = /android\.webkit\.WebView\{[^}]*? \d+,(\d+)-\d+,\d+[^}]*\}/.exec(adb('shell', `dumpsys activity ${PKG}/com.tafelsoefenen.app.MainActivity`)); return m ? +m[1] : 0; };
+    console.log('scherm', size && size[0], 'app begint op', top0());
     const scr = () => a.eval('document.body.dataset.scr');
     await tap('.pf-main');
     await sleep(2500);
