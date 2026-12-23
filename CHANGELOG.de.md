@@ -7,6 +7,7 @@
 - **v102**
   - Tempobericht: Der Browser meldet Bilder, die länger als 50 ms dauern, und die App zählt sie pro Bildschirm zusammen, nur auf dem Gerät selbst. Mit einem Knopf in den Einstellungen teilst du einen kurzen Text ohne Namen oder Fortschritt. Jede Runde im lokalen Rundenprotokoll bekommt eine Zusammenfassung.
   - Der Tempobericht hält auch fest, wann die App in den Hintergrund geht, ob der Ton dann wirklich stoppt und welcher Teil der App ihn wieder startet.
+  - Der Tempobericht nennt technische Daten, die der Browser liefert: Gerätemodell, Android- und Browserversion, Grafikchip, Bildschirm, Tonverzögerung und Einstellungen.
   - Speicher: Berechnete Töne von Musik, die eine Weile nicht erklungen ist, werden freigegeben, und die Klänge der Ladenmusik werden erst vorbereitet, wenn das Profil geöffnet wird. Im Hintergrund behält die App viel weniger Klänge im Speicher.
   - Ton im Hintergrund: Timer, die ablaufen, nachdem die App nicht mehr sichtbar ist, können den Audiokontext nicht mehr starten, und das Pausieren hängt nicht mehr von einem Status ab, der nachhinkt, solange ein Fortsetzen noch läuft. Effekte, die im Hintergrund fällig werden, werden übersprungen.
 - **v101**
