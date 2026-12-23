@@ -16,10 +16,9 @@ yes | sdkmanager --licenses >/dev/null || true
 sdkmanager --install "$img" emulator platform-tools >/dev/null
 echo no | avdmanager create avd -n proef -k "$img" -d pixel_6 --force >/dev/null
 # Zonder Vulkan: de softwareversie daarvan laat de emulator crashen zodra Chrome tekent
-emulator -avd proef -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -feature -Vulkan -memory 4096 >proef/emulator.log 2>&1 &
+emulator -avd proef -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -feature -Vulkan -cores 4 -memory 6144 >proef/emulator.log 2>&1 &
 emu=$!
 klaar() {
-  timeout 20 adb logcat -d > proef/logcat.txt 2>/dev/null || true
   kill "$emu" 2>/dev/null || true
 }
 trap klaar EXIT
@@ -33,6 +32,11 @@ done
 if ! gestart; then echo "De emulator start niet op:"; tail -40 proef/emulator.log; exit 1; fi
 echo "Telefoon gestart"
 adb shell input keyevent 82
-adb shell settings put global window_animation_scale 0
+# Alles wordt in software getekend: klein scherm en minder beweging houden de emulator vlot
+for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $a 0; done
+adb shell wm size 540x1200
+adb shell wm density 210
+adb logcat > proef/logcat.txt 2>/dev/null &
+sleep 20   # Android is na het opstarten nog even druk
 adb install -r "$apk"
 timeout 600 node android/test/verhuis.mjs

@@ -38,7 +38,7 @@ async function page(socket, port, match, tries = 40) {
                 url: t.url,
                 eval: (expression) => new Promise((ok, no) => {
                     const n = ++id;
-                    const timer = setTimeout(() => no(new Error('geen antwoord op: ' + expression.slice(0, 80))), 15000);
+                    const timer = setTimeout(() => no(new Error('geen antwoord op: ' + expression.slice(0, 80))), 60000);
                     wait.set(n, (d) => {
                         clearTimeout(timer);
                         if (d.error || d.result.exceptionDetails) no(new Error(JSON.stringify(d.error || d.result.exceptionDetails)));
@@ -83,6 +83,7 @@ try {
     })()`);
     const before = await c.eval("JSON.stringify(Object.keys(localStorage).filter((k) => /^tafels_p\\d_/.test(k)).sort().map((k) => [k, localStorage.getItem(k)]))");
     c.close();
+    adb('shell', 'am force-stop com.android.chrome');
 
     // 2. De nieuwe app: leeg, stelt de vraag
     adb('shell', `am start -W -n ${PKG}/com.tafelsoefenen.app.MainActivity`);
