@@ -4,6 +4,9 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 
 ## 2026-12-23
 
+- **v102**
+  - Snelheidsverslag: de browser meldt beelden die langer dan 50 ms duren, en de app telt die per scherm op, alleen op het toestel zelf. Met een knop in de instellingen deel je een korte tekst zonder namen of voortgang. Elke ronde in het lokale rondelogboek krijgt een samenvatting.
+  - Geheugen: berekende noten van muziek die een tijd niet heeft geklonken worden vrijgegeven, en de klanken van de winkelmuziek worden pas klaargezet als je het profiel opent. Op de achtergrond houdt de app veel minder klanken in het geheugen.
 - **v101**
   - Muziekmotor: melodienoten, akkoorden, tokkels en droge slagen worden één keer in een OfflineAudioContext berekend en daarna als audiobuffer afgespeeld. Tot een noot klaar is, klinkt de rechtstreekse versie uit dezelfde code, dus de klank blijft gelijk terwijl de audiothread tijdens lange reeksen veel minder werk heeft.
   - Trommels, snaren, belletjes en de impulsresponsen van de galm worden nu in een Web Worker berekend (gemaakt uit een blob, dus nog steeds één offline bestand) in plaats van in rustige momenten op de hoofdthread.
