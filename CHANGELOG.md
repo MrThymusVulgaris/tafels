@@ -4,6 +4,8 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 ## 2026-12-23
 
+- **v104**
+  - Backup: the file now also contains the speed report of the device, including the log of sound in the background, so one file is enough to look into a problem. Restoring ignores the report, and older versions can still read the file.
 - **v103**
   - Groundwork for a standalone Android package: a small WebView shell in `android/` serves the unchanged `index.html` from the package itself, without network permission. Inside the shell the app skips the service worker and the fullscreen button, and the system bars follow the theme colour.
   - Moving progress along: the package has its own storage, so on first start it opens the old app in the browser, which hands back all profiles as a compressed backup through an intent that only reaches our own package. A one-time code ties request and answer together.

@@ -4,6 +4,8 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 
 ## 2026-12-23
 
+- **v104**
+  - Back-up: het bestand bevat nu ook het snelheidsverslag van het toestel, met het logboek van geluid op de achtergrond, zodat één bestand genoeg is om een probleem uit te zoeken. Terugzetten slaat het verslag over, en oudere versies kunnen het bestand nog lezen.
 - **v103**
   - Voorbereiding op een zelfstandig Android-pakket: een kleine WebView-schil in `android/` toont de ongewijzigde `index.html` uit het pakket zelf, zonder netwerktoestemming. In de schil slaat de app de service worker en de knop voor volledig scherm over, en volgen de systeembalken de themakleur.
   - Voortgang meenemen: het pakket heeft eigen opslag en opent daarom bij de eerste start de oude app in de browser. Die geeft alle profielen terug als ingepakte back-up, via een intent die alleen bij ons eigen pakket aankomt. Een eenmalige code koppelt vraag en antwoord.
