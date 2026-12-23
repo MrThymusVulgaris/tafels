@@ -5,7 +5,7 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 ## 2026-12-23
 
 - **v105**
-  - The separate button for the speed report is gone: progress and report now go together in the backup, with one button. The settings mention that the report is included.
+  - The separate button for the speed report is gone: progress and report now go together in the backup, with one button.
 - **v104**
   - Backup: the file now also contains the speed report of the device, including the log of sound in the background, so one file is enough to look into a problem. Restoring ignores the report, and older versions can still read the file.
 - **v103**

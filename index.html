@@ -5324,7 +5324,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.help": "About stars",
         "st.ok": "OK!",
         "bk.title": "💾 Backup",
-        "bk.info": "The backup also includes a report on how smoothly the app runs on this device.",
         "bk.askOne": "Restore {name}'s backup from {date}? The progress of {here} on this device will be replaced. Other profiles stay as they are. This can't be undone.",
         "bk.askAdd": "Add {name} from the backup of {date} to this device? Other profiles stay as they are.",
         "bk.max": "There are already {n} profiles on this device. Delete a profile first and try again.",
@@ -6217,7 +6216,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.help": "Erklärung Sterne",
         "st.ok": "Okay!",
         "bk.title": "💾 Sicherung",
-        "bk.info": "In der Sicherung steckt auch ein Bericht, wie flüssig die App auf diesem Gerät läuft.",
         "bk.askOne": "Sicherung von {name} vom {date} zurückholen? Der Fortschritt von {here} auf diesem Gerät wird ersetzt. Andere Profile bleiben erhalten. Das kann man nicht rückgängig machen.",
         "bk.askAdd": "{name} aus der Sicherung vom {date} zu diesem Gerät hinzufügen? Andere Profile bleiben erhalten.",
         "bk.max": "Auf diesem Gerät sind schon {n} Profile. Lösche zuerst ein Profil und versuche es noch einmal.",
@@ -7117,7 +7115,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.help": "Uitleg sterren",
         "st.ok": "Oké!",
         "bk.title": "💾 Back-up",
-        "bk.info": "In de back-up zit ook een verslag over hoe soepel de app op dit toestel werkt.",
         "bk.askOne": "Back-up van {name} van {date} terugzetten? De voortgang van {here} op dit toestel wordt vervangen. De andere profielen blijven staan. Dit kun je niet ongedaan maken.",
         "bk.askAdd": "{name} uit de back-up van {date} toevoegen aan dit toestel? De andere profielen blijven staan.",
         "bk.max": "Er staan al {n} profielen op dit toestel. Verwijder eerst een profiel en probeer het opnieuw.",
@@ -8031,7 +8028,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             <button type="button" id="bk-share" class="st-chip hidden"></button>
                             <button type="button" id="bk-load" class="st-chip"></button>
                         </div>
-                        <div id="bk-info" class="st-sub"></div>
                         <div id="bk-move-row" class="st-chips bk-btns hidden"><button type="button" id="bk-move" class="st-chip"></button></div>
                         <input type="file" id="bk-file" class="hidden" accept=".txt,.json,text/plain,application/json">
                         <div id="bk-confirm" class="st-range-confirm hidden">
@@ -16201,7 +16197,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
-            const APP_VERSION = '105.0';
+            const APP_VERSION = '105.1';
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             // Visuele effecten (apparaatinstelling): rustige modus = alles uit
             const vfx = (() => {
@@ -24612,7 +24608,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         sc.children[1].textContent = _t('bk.all');
                     }
                     bkEl('bk-h').textContent = _t('bk.title');
-                    bkEl('bk-info').textContent = _t('bk.info');
                     bkEl('bk-save').textContent = _t('bk.save');
                     bkEl('bk-share').textContent = _t('bk.share');
                     bkEl('bk-load').textContent = _t('bk.load');
