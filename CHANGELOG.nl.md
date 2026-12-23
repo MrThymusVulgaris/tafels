@@ -4,6 +4,19 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 
 ## 2026-12-23
 
+- **v101**
+  - Muziekmotor: melodienoten, akkoorden, tokkels en droge slagen worden één keer in een OfflineAudioContext berekend en daarna als audiobuffer afgespeeld. Tot een noot klaar is, klinkt de rechtstreekse versie uit dezelfde code, dus de klank blijft gelijk terwijl de audiothread tijdens lange reeksen veel minder werk heeft.
+  - Trommels, snaren, belletjes en de impulsresponsen van de galm worden nu in een Web Worker berekend (gemaakt uit een blob, dus nog steeds één offline bestand) in plaats van in rustige momenten op de hoofdthread.
+  - Lichtere vaste geluidsketen: de galm stopt waar hij niet meer te horen is, de begrenzer werkt zonder oversampling, en uitgespeelde muziekmotoren worden hergebruikt bij het wisselen van scherm.
+  - De audiocontext vraagt om een iets ruimere buffer, en de volgende keer om een nog ruimere als de browser gaten in het geluid meldt. Na een vastloper wordt de muziek tijdelijk verder vooruit klaargezet.
+  - Puntenwinkel en avondmarkt: doorlopende animaties gaan na hun binnenkomst terug naar de compositor, zodat een stilstaand scherm niet meer elk beeld de stijlen herberekent.
+  - De gloed van de bonusrondeknop en één bewegende avatarachtergrond animeren alleen nog opacity en transform, en trage animaties buiten beeld staan stil.
+  - Deeltjes tijdens lange reeksen: de plek van de sommenkaart wordt een paar keer per seconde gemeten in plaats van elk beeld, en een toestel dat blijft haperen tekent de deeltjes op een iets grover canvas.
+  - Deeltjes, vlammen, zwevende teksten en de lichteffecten van het eindscherm worden in een Web Worker op een OffscreenCanvas getekend; browsers die dat niet kunnen, gebruiken dezelfde code op de hoofdthread. Een zwevende tekst met zijn gloed wordt één keer getekend en daarna als plaatje verplaatst.
+  - Na een antwoord worden eerst alle posities gemeten voordat er iets verandert, en de versiering volgt één beeld na de knop en het geluid. De bewegende kleuren achter de antwoordknoppen en de gloed van de knop op het eindscherm animeren alleen nog opacity en transform.
+  - Tijdens het openen van een pakje staat alles eronder stil. De lage grondtoon en de klok in de muziek van de avondmarkt komen nu ook uit buffers.
+  - Sneller opstarten: alleen de gekozen taal wordt gelezen (de andere woordenboeken staan als JSON in de pagina), een nieuw scherm dwingt geen extra layout meer af, nieuwe animaties worden samen gecontroleerd, en de klanken voor de rondes en de puntenwinkel worden pas na het opstartscherm klaargezet.
+  - Zuinige stand: een toestel dat blijft haperen krijgt minder deeltjes, 30 keer per seconde getekend, en minder bewegende versiering; tijdens het rekenen staat de achtergrond stil. Hij gaat vanzelf aan, wordt per toestel onthouden en heeft een eigen schakelaar in de instellingen.
 - **v100**
   - Kerstthema: de sleebellen worden nu als audiobuffers in stereo berekend. Elk belletje heeft een eigen plek tussen links en rechts en trilt iets langer na, en elke keer schudden verschilt een beetje in kracht en timing, met een kleine kamergalm.
   - Het klokkenspel is ook in stereo: lage staafjes links, hoge staafjes rechts.
