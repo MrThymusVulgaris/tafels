@@ -13,8 +13,8 @@
   - Drei Meisterbildschirme statt einem: Einmaleins, Teilen und beides zusammen. Das Profil zeigt die Pokale. Prestige gibt es nach dem letzten Bildschirm und fängt beide Arten neu an; beim Rückgängigmachen kommt beides zurück.
   - Das Rundenprotokoll speichert die Aufgabenart.
   - Die Beschriftungen in den kleinen Knöpfen auf dem Startbildschirm sitzen genau in der Mitte.
-  - Die größeren Sterne im Hintergrund ziehen jetzt sehr langsam an den kleinen vorbei. Sie liegen in einer eigenen Ebene, die einmal gezeichnet wird und sich nur per Transform bewegt.
-  - Das Ziehen und das Funkeln laufen in kleinen Schritten, sodass ein Bildschirm, auf dem sich sonst nichts bewegt, weniger Bilder braucht als vorher. Im Ruhigen Modus und bei reduzierter Bewegung stehen die Sterne still.
+  - Der Sternenhintergrund besteht jetzt aus einzelnen kleinen Teilchen, die jeweils auf einer eigenen gebogenen Bahn schweben, statt aus einem wiederholten Muster im Seitenhintergrund.
+  - Jedes Teilchen ist eine kleine Ebene, die nur transform, translate und opacity animiert, es wird also nichts neu gezeichnet. Im Ruhigen Modus und bei reduzierter Bewegung stehen sie still.
   - Der Punkteladen hat neue Musik: ein pfeifender Ladenbesitzer mit Ukulele und Kontrabass. Die Saiten nutzen dasselbe Saitenmodell wie die Gitarre, das Pfeifen läuft über Oszillatoren, und Spielzeugklavier, Glöckchen und Schlagwerk werden in ruhigen Momenten als Audiopuffer berechnet.
   - Die Musik-Engine kann jetzt längere Stücke spielen, die als Notentext geschrieben sind, mit eigenem Aufbau, Swing und einem kleinen gemeinsamen Raumhall. Die Weihnachts- und Einhornklänge folgen den Akkorden des Teils, der gerade spielt.
 - **v98**

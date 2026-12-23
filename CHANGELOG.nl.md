@@ -13,8 +13,8 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
   - Drie kampioensschermen in plaats van één: tafels, delen, en beide samen. Het profiel toont de bekers. Prestige kan na het laatste scherm en begint beide soorten opnieuw; terugdraaien herstelt ze allebei.
   - Het rondelogboek bewaart de soort som.
   - De teksten in de kleine knoppen op het startscherm staan precies in het midden.
-  - De grotere sterren in de achtergrond drijven nu heel langzaam langs de kleine. Ze staan in één los laagje dat één keer wordt getekend en alleen met een transform beweegt.
-  - Het drijven en het twinkelen gaan in kleine stapjes, zodat een scherm waar verder niets beweegt minder beelden nodig heeft dan eerst. In de rustige modus en bij minder beweging staan de sterren stil.
+  - De sterrenachtergrond bestaat nu uit losse kleine deeltjes die elk in een eigen kromme baan zweven, in plaats van een herhalend patroon in de achtergrond van de pagina.
+  - Elk deeltje is een klein laagje dat alleen transform, translate en opacity animeert, dus er wordt niets opnieuw getekend. In de rustige modus en bij minder beweging staan ze stil.
   - De puntenwinkel heeft nieuwe muziek: een fluitende winkelier met ukelele en contrabas. De snaren gebruiken hetzelfde snaarmodel als de gitaar, het fluiten loopt op oscillators, en speelgoedpiano, belletjes en slagwerk worden in rustige momenten berekend als audiobuffers.
   - De muziekmotor kan nu langere stukken spelen die als nootteksten zijn geschreven, met een eigen opbouw, swing en een kleine gedeelde kamergalm. De kerst- en eenhoornklanken volgen de akkoorden van het deel dat speelt.
 - **v98**
