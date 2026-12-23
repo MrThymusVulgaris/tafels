@@ -4836,8 +4836,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         }
         .uni-float { position: fixed; inset: 0; z-index: 11; pointer-events: none; overflow: hidden; }
         /* glinsters in groepjes: elk groepje is één laagje dat omhoog zweeft en wiegt (zes animaties in totaal) */
-        .uni-float i { position: absolute; bottom: 0; width: 64px; height: 40vh; will-change: transform; animation: uniRiseA 22s ease-in-out infinite; }
-        .uni-float i.b { animation-name: uniRiseB; }
+        .uni-float i { position: absolute; bottom: 0; width: 64px; height: 40vh; will-change: transform; animation: uniRise 22s linear infinite, uniSwayA 6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+        .uni-float i.b { animation-name: uniRise, uniSwayB; }
         .uni-float b { position: absolute; display: block; font-weight: 400; line-height: 1; font-style: normal; text-shadow: 0 0 6px rgba(255, 255, 255, 0.9); }
         .uni-float b.em { text-shadow: none; filter: drop-shadow(0 2px 3px rgba(150, 60, 140, 0.3)); }
         /* wolkjes aan de zijkant en een kleine regenboog rechtsonder (staan stil) */
@@ -4849,22 +4849,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .uni-cl.c3 { left: -30px; top: 72%; transform: scale(0.85); }
         .uni-rb2 { position: fixed; right: -50px; bottom: 30px; width: 200px; height: 100px; z-index: 6; pointer-events: none; border-radius: 100px 100px 0 0;
             background: radial-gradient(100% 200% at 50% 100%, transparent 0 46%, #c49bff 46% 54%, #7cc4ff 54% 62%, #7ee8a0 62% 70%, #ffe36b 70% 78%, #ffb36b 78% 86%, #ff8fc8 86% 94%, transparent 94%); opacity: 0.9; }
-        @keyframes uniRiseA {
+        /* stijgen gaat lineair (één vaste snelheid per groepje); het wiegen opzij is een aparte animatie (translate) */
+        @keyframes uniRise {
             0% { transform: translate3d(0, 42vh, 0); opacity: 0; }
-            10% { opacity: 1; }
-            35% { transform: translate3d(14px, 6vh, 0); }
-            65% { transform: translate3d(-10px, -34vh, 0); }
-            90% { opacity: 1; }
-            100% { transform: translate3d(6px, -72vh, 0); opacity: 0; }
+            10%, 90% { opacity: 1; }
+            100% { transform: translate3d(0, -72vh, 0); opacity: 0; }
         }
-        @keyframes uniRiseB {
-            0% { transform: translate3d(0, 42vh, 0); opacity: 0; }
-            10% { opacity: 1; }
-            35% { transform: translate3d(-12px, 6vh, 0); }
-            65% { transform: translate3d(12px, -34vh, 0); }
-            90% { opacity: 1; }
-            100% { transform: translate3d(-4px, -72vh, 0); opacity: 0; }
-        }
+        @keyframes uniSwayA { from { translate: -10px 0; } to { translate: 14px 0; } }
+        @keyframes uniSwayB { from { translate: 12px 0; } to { translate: -12px 0; } }
         /* tijdens het rekenen en in de bonusronde geen zwevende glinsters */
         body:is([data-scr="quiz"], [data-scr="bonus"], [data-scr="victory"], [data-scr="bonusvictory"], [data-scr="champ"]) .uni-float { display: none; }
         html.uni :is(.st-scroll, .mk-scroll, .ev-scroll, .bx-scroll, .ch-wrap) { padding-bottom: 56px; }
@@ -15074,7 +15066,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 let h = '';
                 for (let g = 0; g < 7; g++) {
                     const dur = 18 + rnd() * 10;
-                    h += `<i class="${g % 2 ? 'b' : ''}" style="left:${((g + 0.15 + rnd() * 0.7) * 100 / 7 - 5).toFixed(1)}%;animation-duration:${dur.toFixed(1)}s;animation-delay:${(-rnd() * dur).toFixed(1)}s">`;
+                    h += `<i class="${g % 2 ? 'b' : ''}" style="left:${((g + 0.15 + rnd() * 0.7) * 100 / 7 - 5).toFixed(1)}%;animation-duration:${dur.toFixed(1)}s,${(5.6 + g * 0.41).toFixed(1)}s;animation-delay:${(-rnd() * dur).toFixed(1)}s,${(-g * 2.3).toFixed(1)}s">`;
                     h += `<b class="em" style="left:${(rnd() * 20).toFixed(0)}px;top:${(rnd() * 20).toFixed(0)}%;font-size:${(24 + rnd() * 10).toFixed(0)}px">${big[g]}</b>`;
                     for (let k = 1; k < 3; k++) {
                         const gl = glyphs[Math.floor(rnd() * glyphs.length)];
@@ -22854,7 +22846,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '99.8';
+            const APP_VERSION = '99.9';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
