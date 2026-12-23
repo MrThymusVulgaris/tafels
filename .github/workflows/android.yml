@@ -35,6 +35,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
       - name: Bouwen
         working-directory: android
         env:
@@ -132,6 +133,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
       - name: Pakket bouwen en ondertekenen
         working-directory: android
         env:
