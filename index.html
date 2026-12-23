@@ -1536,6 +1536,20 @@
         .table-btn.selected .stars i.on { color: #fde047; text-shadow: 0 0 6px rgba(253, 224, 71, 0.8); }
         .start-footer { flex-wrap: wrap; justify-content: flex-end; }
         @media (display-mode: standalone) { #btn-fullscreen { display: none; } }
+        html.in-app #btn-fullscreen { display: none; }
+        /* Verhuizing van de voortgang naar het Android-pakket: venster boven alles, ook boven de splash */
+        .mv { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 18px; background: #1e1b4b; }
+        .mv-card { width: 100%; max-width: 360px; max-height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 22px 18px 18px; border-radius: 24px; background: #312e81; border: 1.5px solid #6366f1; color: #fff; text-align: center; }
+        html.xmas .mv { background: #06301c; }
+        html.xmas .mv-card { background: #0b4a2c; border-color: #2f8f5b; }
+        html.xmas .mv-txt { color: #d9f5e4; }
+        html.xmas .mv-btns button:not(.go) { background: #11663d; border-color: #4bbf80; }
+        .mv-icon { font-size: 2.6rem; line-height: 1; }
+        .mv-title { font-size: 1.3rem; font-weight: 900; line-height: 1.2; }
+        .mv-txt { font-size: 0.95rem; font-weight: 600; line-height: 1.45; color: #e0e7ff; overflow-wrap: anywhere; }
+        .mv-btns { display: flex; flex-direction: column; gap: 10px; }
+        .mv-btns button { min-height: 48px; padding: 8px 14px; border-radius: 16px; font-size: 1rem; font-weight: 800; color: #fff; background: #4338ca; border: 1.5px solid #818cf8; }
+        .mv-btns button.go { color: #422006; background: linear-gradient(180deg, #fde047, #f59e0b); border-color: #fff3b0; }
         .table-btn.mastered { border-color: #f59e0b; box-shadow: 0 0 12px rgba(245, 158, 11, 0.55); }
         /* v68.6: titel met daaronder sterren en reeks; ?-knop als derde pil naast Alles en Niets */
         .tables-heading { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; }
@@ -5338,6 +5352,24 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "bk.all": "👥 All profiles",
         "bk.askMany": "Restore the backup from {date} with {names}? Profiles with the same name will be replaced, the others will be added. This can't be undone.",
         "bk.first": "📂 Restore progress",
+        "mv.hi": "Welcome!",
+        "mv.ask": "Have you played on this phone before? Bring your profiles, stars and cards over from the old app.",
+        "mv.yes": "Yes, bring everything",
+        "mv.no": "No, start fresh",
+        "mv.wait": "The old app will open. Tap \"Bring everything\" there.",
+        "mv.again": "Try again",
+        "mv.chrome": "Try with Chrome",
+        "mv.backup": "Restore a backup",
+        "mv.close": "Close",
+        "mv.old": "Bring your progress along",
+        "mv.oldAsk": "This goes to the new app: {names}. Everything stays here too.",
+        "mv.oldGo": "Bring everything",
+        "mv.oldNone": "There is no progress in this browser. Go back to the new app and choose another way.",
+        "mv.oldBig": "There is too much to bring along this way. Save a backup here and restore it in the new app.",
+        "mv.done": "Done! Your progress is in the new app.",
+        "mv.fail": "That did not work. Try again, or use a backup.",
+        "mv.get": "📦 Get it from the old app",
+        "mv.saved": "Backup saved as {file}.",
         "toast.quiz": "Press back again to stop the round",
         "wn.title": "New in the app",
         "wn.ok": "Great!",
@@ -6218,6 +6250,24 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "bk.all": "👥 Alle Profile",
         "bk.askMany": "Sicherung vom {date} mit {names} zurückholen? Profile mit demselben Namen werden ersetzt, die anderen kommen dazu. Das kann man nicht rückgängig machen.",
         "bk.first": "📂 Fortschritt zurückholen",
+        "mv.hi": "Willkommen!",
+        "mv.ask": "Hast du auf diesem Handy schon gespielt? Dann nimm deine Profile, Sterne und Karten aus der alten App mit.",
+        "mv.yes": "Ja, alles mitnehmen",
+        "mv.no": "Nein, neu anfangen",
+        "mv.wait": "Die alte App öffnet sich. Tippe dort auf \"Alles mitnehmen\".",
+        "mv.again": "Noch einmal",
+        "mv.chrome": "Mit Chrome versuchen",
+        "mv.backup": "Sicherung zurückholen",
+        "mv.close": "Schließen",
+        "mv.old": "Nimm deinen Fortschritt mit",
+        "mv.oldAsk": "Das geht in die neue App: {names}. Hier bleibt auch alles erhalten.",
+        "mv.oldGo": "Alles mitnehmen",
+        "mv.oldNone": "In diesem Browser gibt es keinen Fortschritt. Geh zurück zur neuen App und wähle einen anderen Weg.",
+        "mv.oldBig": "Das ist zu viel, um es so mitzunehmen. Speichere hier eine Sicherung und hole sie in der neuen App zurück.",
+        "mv.done": "Geschafft! Dein Fortschritt ist in der neuen App.",
+        "mv.fail": "Das hat nicht geklappt. Versuche es noch einmal oder nimm eine Sicherung.",
+        "mv.get": "📦 Aus der alten App holen",
+        "mv.saved": "Sicherung als {file} gespeichert.",
         "toast.quiz": "Noch einmal Zurück drücken, um die Runde zu beenden",
         "wn.title": "Neu in der App",
         "wn.ok": "Super!",
@@ -7105,6 +7155,24 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "bk.all": "👥 Alle profielen",
         "bk.askMany": "Back-up van {date} met {names} terugzetten? Profielen met dezelfde naam worden vervangen, de andere komen erbij. Dit kun je niet ongedaan maken.",
         "bk.first": "📂 Voortgang terugzetten",
+        "mv.hi": "Welkom!",
+        "mv.ask": "Speelde je al op deze telefoon? Neem dan je profielen, sterren en kaarten mee uit de oude app.",
+        "mv.yes": "Ja, neem alles mee",
+        "mv.no": "Nee, begin nieuw",
+        "mv.wait": "De oude app gaat open. Tik daar op \"Neem alles mee\".",
+        "mv.again": "Nog een keer",
+        "mv.chrome": "Probeer met Chrome",
+        "mv.backup": "Back-up terugzetten",
+        "mv.close": "Sluiten",
+        "mv.old": "Neem je voortgang mee",
+        "mv.oldAsk": "Dit gaat naar de nieuwe app: {names}. Hier blijft ook alles staan.",
+        "mv.oldGo": "Neem alles mee",
+        "mv.oldNone": "In deze browser staat geen voortgang. Ga terug naar de nieuwe app en kies een andere manier.",
+        "mv.oldBig": "Er staat te veel in om zo mee te nemen. Bewaar hier een back-up en zet die terug in de nieuwe app.",
+        "mv.done": "Gelukt! Je voortgang staat in de nieuwe app.",
+        "mv.fail": "Dat lukte niet. Probeer het nog eens, of gebruik een back-up.",
+        "mv.get": "📦 Haal op uit de oude app",
+        "mv.saved": "Back-up bewaard als {file}.",
         "toast.quiz": "Nog een keer terug om de ronde te stoppen",
         "wn.title": "Nieuw in de app",
         "wn.ok": "Top!",
@@ -7979,6 +8047,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             <button type="button" id="bk-share" class="st-chip hidden"></button>
                             <button type="button" id="bk-load" class="st-chip"></button>
                         </div>
+                        <div id="bk-move-row" class="st-chips bk-btns hidden"><button type="button" id="bk-move" class="st-chip"></button></div>
                         <input type="file" id="bk-file" class="hidden" accept=".txt,.json,text/plain,application/json">
                         <div id="bk-confirm" class="st-range-confirm hidden">
                             <div id="bk-confirm-txt" class="st-sub"></div>
@@ -16151,7 +16220,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
-            const APP_VERSION = '102.3';
+            const APP_VERSION = '103.1';
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             // Visuele effecten (apparaatinstelling): rustige modus = alles uit
             const vfx = (() => {
@@ -16384,6 +16453,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const b = e.currentTarget;
                 try {
                     const text = lagText || await lagReport();
+                    if (APP) { APP.shareFile('tafels-snelheid.txt', text); return; }       // de schil kent navigator.share niet
                     if (navigator.share) { await navigator.share({ title: _t('lag.title'), text }); return; }
                     await navigator.clipboard.writeText(text);
                     b.textContent = _t('lag.copied');
@@ -16934,7 +17004,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             /**
              * Fullscreen helpers
              */
-            const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+            // Android-pakket: de schil (android/) zet window.TafelsApp klaar. In de browser is APP null.
+            const APP = window.TafelsApp || null;
+            if (APP) {
+                document.documentElement.classList.add('in-app');
+                // De balken van Android volgen de themakleur
+                const tc = document.querySelector('meta[name="theme-color"]');
+                const tint = () => { try { APP.setBarColor(tc.getAttribute('content')); } catch (e) {} };
+                if (tc) { tint(); new MutationObserver(tint).observe(tc, { attributes: true, attributeFilter: ['content'] }); }
+            }
+            const isStandalone = !!APP || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
             function requestFullscreenSafe() {
                 if (isStandalone) return;
                 try {
@@ -19702,9 +19781,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const NAV_RES = 8;
             let navH = (history.state && history.state.tafels && history.state.d) || 0;   // aantal eigen stappen boven de eerste
             let navAct = false, navTrim = false;
+            var mvClose = () => {};   // verhuisvenster (zie het back-upblok)
             var navReady = false;   // var: showScreen loopt al tijdens het opstarten, vóór deze regel
             function navLayerOpen() {
-                return !bxOverlaysClosed() || !evEl.msg.classList.contains('hidden') || !shMsgEl.classList.contains('hidden') || !bnMsgEl.classList.contains('hidden') || !document.getElementById('av-view').classList.contains('hidden') || !els.modalHeatmap.classList.contains('hidden');
+                return !!document.getElementById('mv') || !bxOverlaysClosed() || !evEl.msg.classList.contains('hidden') || !shMsgEl.classList.contains('hidden') || !bnMsgEl.classList.contains('hidden') || !document.getElementById('av-view').classList.contains('hidden') || !els.modalHeatmap.classList.contains('hidden');
             }
             function navAtRoot() {
                 return currentScreen === 'profiles' && !navLayerOpen() && !pfPendingDelete && !pfManaging && (pfEl.create.classList.contains('hidden') || !profilesData.list.length);
@@ -19726,6 +19806,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             };
             ['pointerup', 'touchend', 'mousedown', 'keydown', 'click'].forEach((t) => window.addEventListener(t, navOnAct, { capture: true, passive: true }));
             function navBackStep() {
+                if (document.getElementById('mv')) { mvClose(); return; }
                 if (bxCloseTopLayer()) return;
                 if (currentScreen === 'champ') champBack();
                 else if (currentScreen === 'boost') showScreen('start');
@@ -19776,7 +19857,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 installBtn.classList.add('hidden');
             });
 
-            if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+            if (!APP && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
                 window.addEventListener('load', () => {
                     navigator.serviceWorker.register('./sw.js').catch(() => {});
                 });
@@ -24565,23 +24646,26 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     bkEl('bk-save').textContent = _t('bk.save');
                     bkEl('bk-share').textContent = _t('bk.share');
                     bkEl('bk-load').textContent = _t('bk.load');
+                    bkEl('bk-move').textContent = _t('mv.get');
+                    bkEl('bk-move-row').classList.toggle('hidden', !APP);
                     bkEl('bk-yes').textContent = _t('bk.yes');
                     bkEl('bk-no').textContent = _t('bk.no');
                     bkEl('bk-confirm').classList.toggle('hidden', !bkPending);
                 }
+                function bkBuildAll() {
+                    const profiles = profilesData.list.map((p) => Object.assign({}, p));
+                    const data = {};
+                    bkKeys().forEach((k) => { if (profiles.some((p) => k.indexOf(bkPrefix(p.id)) === 0)) { const v = safeStorage.get(k); if (v != null) data[k] = v; } });
+                    const now = new Date();
+                    const pad = (x) => String(x).padStart(2, '0');
+                    const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+                    const text = JSON.stringify({ app: BK_APP, v: 3, ver: APP_VERSION, at: now.toISOString(), profiles, data });
+                    return { text, name: `tafels-backup-${stamp}.txt` };
+                }
                 function bkBuild() {
                     const cur = bkCur();
                     if (!cur) return null;
-                    if (bkScope === 'all' && profilesData.list.length > 1) {
-                        const profiles = profilesData.list.map((p) => Object.assign({}, p));
-                        const data = {};
-                        bkKeys().forEach((k) => { if (profiles.some((p) => k.indexOf(bkPrefix(p.id)) === 0)) { const v = safeStorage.get(k); if (v != null) data[k] = v; } });
-                        const now = new Date();
-                        const pad = (x) => String(x).padStart(2, '0');
-                        const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-                        const text = JSON.stringify({ app: BK_APP, v: 3, ver: APP_VERSION, at: now.toISOString(), profiles, data });
-                        return { text, name: `tafels-backup-${stamp}.txt` };
-                    }
+                    if (bkScope === 'all' && profilesData.list.length > 1) return bkBuildAll();
                     const pre = bkPrefix(cur.id);
                     const data = {};
                     bkKeys().forEach((k) => { if (k.indexOf(pre) === 0) { const v = safeStorage.get(k); if (v != null) data[k] = v; } });
@@ -24698,6 +24782,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     bkPending = null; bkSync();
                     const b = bkBuild();
                     if (!b) { bkMsg(_t('bk.none'), 'err'); return; }
+                    if (APP) { APP.saveFile(b.name, b.text); return; }
                     try {
                         const url = URL.createObjectURL(new Blob([b.text], { type: 'text/plain' }));
                         const a = document.createElement('a');
@@ -24710,12 +24795,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 // Delen (WhatsApp, Drive, mail...) alleen tonen als de telefoon bestanden kan delen
                 try {
                     const probe = new File(['{}'], 'tafels-backup.txt', { type: 'text/plain' });
-                    if (navigator.canShare && navigator.share && navigator.canShare({ files: [probe] })) bkEl('bk-share').classList.remove('hidden');
+                    if (APP) bkEl('bk-share').classList.remove('hidden');
+                    else if (navigator.canShare && navigator.share && navigator.canShare({ files: [probe] })) bkEl('bk-share').classList.remove('hidden');
                 } catch (e) {}
                 bkEl('bk-share').addEventListener('click', () => {
                     bkPending = null; bkSync();
                     const b = bkBuild();
                     if (!b) { bkMsg(_t('bk.none'), 'err'); return; }
+                    if (APP) { APP.shareFile(b.name, b.text); return; }
                     const file = new File([b.text], b.name, { type: 'text/plain' });
                     navigator.share({ files: [file], title: b.name }).then(() => bkMsg(_t('bk.shared'), 'ok')).catch((e) => {
                         if (e && e.name === 'AbortError') bkMsg('');
@@ -24744,6 +24831,41 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     f.value = '';
                     f.click();
                 });
+                // Laat zien wat er teruggezet wordt en vraag om een ja
+                function bkAsk(b) {
+                    const date = b.at ? b.at.toLocaleDateString(I18N.locale, { day: 'numeric', month: 'long', year: 'numeric' }) : '?';
+                    if (b.many) {
+                        if (!bkPlan(b.profiles).fits) { bkMsg(_t('bk.max', { n: MAX_PROFILES }), 'err'); return; }
+                        bkPending = b;
+                        bkEl('bk-confirm-txt').textContent = profilesData.list.length
+                            ? _t('bk.askMany', { date, names: bkList(b.names) })
+                            : _t('bk.askEmpty', { date, names: bkList(b.names) });
+                        bkMsg('');
+                        bkSync();
+                        bkEl('bk-confirm').scrollIntoView({ block: 'nearest' });
+                        return;
+                    }
+                    if (b.one) {
+                        const tgt = bkTarget(b.profile);
+                        if (!tgt && profilesData.list.length >= MAX_PROFILES) { bkMsg(_t('bk.max', { n: MAX_PROFILES }), 'err'); return; }
+                        bkPending = b;
+                        bkEl('bk-confirm-txt').textContent = tgt
+                            ? _t('bk.askOne', { name: b.profile.name, date, here: tgt.name })
+                            : _t('bk.askAdd', { name: b.profile.name, date });
+                        bkMsg('');
+                        bkSync();
+                        bkEl('bk-confirm').scrollIntoView({ block: 'nearest' });
+                        return;
+                    }
+                    bkPending = b;
+                    const here = bkNames(safeStorage.get('tafels_profiles_v1') || '');
+                    bkEl('bk-confirm-txt').textContent = here.length
+                        ? _t('bk.ask', { date, names: bkList(b.names), here: bkList(here) })
+                        : _t('bk.askEmpty', { date, names: bkList(b.names) });
+                    bkMsg('');
+                    bkSync();
+                    bkEl('bk-confirm').scrollIntoView({ block: 'nearest' });
+                }
                 bkEl('bk-file').addEventListener('change', () => {
                     const file = bkEl('bk-file').files && bkEl('bk-file').files[0];
                     if (!file) return;
@@ -24753,38 +24875,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     rd.onload = () => {
                         const b = bkParse(String(rd.result || ''));
                         if (!b) { bkMsg(_t('bk.bad'), 'err'); return; }
-                        const date = b.at ? b.at.toLocaleDateString(I18N.locale, { day: 'numeric', month: 'long', year: 'numeric' }) : '?';
-                        if (b.many) {
-                            if (!bkPlan(b.profiles).fits) { bkMsg(_t('bk.max', { n: MAX_PROFILES }), 'err'); return; }
-                            bkPending = b;
-                            bkEl('bk-confirm-txt').textContent = profilesData.list.length
-                                ? _t('bk.askMany', { date, names: bkList(b.names) })
-                                : _t('bk.askEmpty', { date, names: bkList(b.names) });
-                            bkMsg('');
-                            bkSync();
-                            bkEl('bk-confirm').scrollIntoView({ block: 'nearest' });
-                            return;
-                        }
-                        if (b.one) {
-                            const tgt = bkTarget(b.profile);
-                            if (!tgt && profilesData.list.length >= MAX_PROFILES) { bkMsg(_t('bk.max', { n: MAX_PROFILES }), 'err'); return; }
-                            bkPending = b;
-                            bkEl('bk-confirm-txt').textContent = tgt
-                                ? _t('bk.askOne', { name: b.profile.name, date, here: tgt.name })
-                                : _t('bk.askAdd', { name: b.profile.name, date });
-                            bkMsg('');
-                            bkSync();
-                            bkEl('bk-confirm').scrollIntoView({ block: 'nearest' });
-                            return;
-                        }
-                        bkPending = b;
-                        const here = bkNames(safeStorage.get('tafels_profiles_v1') || '');
-                        bkEl('bk-confirm-txt').textContent = here.length
-                            ? _t('bk.ask', { date, names: bkList(b.names), here: bkList(here) })
-                            : _t('bk.askEmpty', { date, names: bkList(b.names) });
-                        bkMsg('');
-                        bkSync();
-                        bkEl('bk-confirm').scrollIntoView({ block: 'nearest' });
+                        bkAsk(b);
                     };
                     rd.readAsText(file);
                 });
@@ -24797,11 +24888,116 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 bkSync();
                 bkOnShow = () => bkSync();
                 try {
-                    if (sessionStorage.getItem('tafels_bkdone')) {
+                    const done = sessionStorage.getItem('tafels_bkdone');
+                    if (done) {
                         sessionStorage.removeItem('tafels_bkdone');
-                        bkMsg(_t('bk.restored'), 'ok');
+                        bkMsg(_t(done === 'move' ? 'mv.done' : 'bk.restored'), 'ok');
+                        if (done === 'move') setTimeout(() => showToast(_t('mv.done')), 400);
                     }
                 } catch (e) {}
+
+                // ----------------------------------------------------------------
+                // Verhuizing naar het Android-pakket. Het pakket heeft eigen opslag; de voortgang van vroeger zit in de
+                // browser. Nieuwe app: opent het oude adres met ?verhuis=<code>. Oude app: toont dan een knop die alle
+                // profielen (back-up v: 3, ingepakt) met die code teruggeeft aan de nieuwe app, via een intent die
+                // alleen naar ons eigen pakket kan. De nieuwe app neemt alleen aan wat bij zijn eigen code hoort.
+                // ----------------------------------------------------------------
+                const MV_KEY = 'mv_code', MV_SEEN = 'mv_seen', MV_MAX = 200000;
+                const MV_PKG = { '': 'com.tafelsoefenen.app', test: 'com.tafelsoefenen.app.test' };
+                mvClose = () => { const m = bkEl('mv'); if (m) m.remove(); };
+                function mvShow(icon, title, txt, btns) {
+                    mvClose();
+                    const m = document.createElement('div');
+                    m.id = 'mv'; m.className = 'mv';
+                    m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'mv-title');
+                    m.innerHTML = `<div class="mv-card"><div class="mv-icon" aria-hidden="true">${icon}</div><h2 id="mv-title" class="mv-title"></h2><p class="mv-txt" role="status"></p><div class="mv-btns"></div></div>`;
+                    m.querySelector('.mv-title').textContent = title;
+                    m.querySelector('.mv-txt').textContent = txt;
+                    btns.forEach(([id, label, fn], i) => {
+                        const b = document.createElement('button');
+                        b.type = 'button'; b.id = id; b.textContent = label;
+                        if (!i) b.className = 'go';
+                        b.addEventListener('click', fn);
+                        m.querySelector('.mv-btns').appendChild(b);
+                    });
+                    document.body.appendChild(m);
+                }
+                async function mvPipe(bytes, stream) {
+                    return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
+                }
+                async function mvPack(text) {
+                    const u = await mvPipe(new TextEncoder().encode(text), new CompressionStream('deflate'));
+                    let bin = '';
+                    for (let i = 0; i < u.length; i += 8192) bin += String.fromCharCode.apply(null, u.subarray(i, i + 8192));
+                    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+                }
+                async function mvUnpack(d) {
+                    const u = Uint8Array.from(atob(d.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+                    return new TextDecoder().decode(await mvPipe(u, new DecompressionStream('deflate')));
+                }
+                if (APP) {
+                    const mvBackup = () => { mvClose(); bkEl('pf-restore').click(); };
+                    const mvGo = (chrome) => {
+                        const code = Array.from(crypto.getRandomValues(new Uint8Array(12)), (x) => x.toString(16).padStart(2, '0')).join('');
+                        safeStorage.set(MV_KEY, code);
+                        mvWait(_t('mv.wait'));
+                        if (!APP.openOld(code, chrome)) mvWait(_t('mv.fail'));
+                    };
+                    const mvWait = (txt) => mvShow('📦', _t('mv.old'), txt, [
+                        ['mv-again', _t('mv.again'), () => mvGo(false)],
+                        ['mv-chrome', _t('mv.chrome'), () => mvGo(true)],
+                        ['mv-backup', _t('mv.backup'), mvBackup],
+                        ['mv-close', _t('mv.close'), mvClose]
+                    ]);
+                    const mvTake = async () => {
+                        const got = APP.takeMove();
+                        if (!got) return;
+                        const cut = got.indexOf(':'), code = safeStorage.get(MV_KEY);
+                        if (!code || got.slice(0, cut) !== code) return;   // niet door deze app gevraagd
+                        let b = null;
+                        try { b = bkParse(await mvUnpack(got.slice(cut + 1))); } catch (e) {}
+                        if (!b || !b.many) { mvWait(_t('mv.fail')); return; }
+                        try { localStorage.removeItem(MV_KEY); } catch (e) {}
+                        if (profilesData.list.length) {
+                            // Er is hier al gespeeld: eerst vragen, net als bij een back-up
+                            mvClose();
+                            state.settingsFrom = 'profiles';
+                            showScreen('settings');
+                            bkAsk(b);
+                            return;
+                        }
+                        if (!bkRestoreOne(b)) { mvWait(_t('mv.fail')); return; }
+                        try { sessionStorage.setItem('tafels_bkdone', 'move'); sessionStorage.removeItem('tafels_resume'); } catch (e) {}
+                    };
+                    // Antwoorden van de schil
+                    window.TafelsAppEvent = (kind, ok, name) => {
+                        if (kind === 'move') mvTake();
+                        else if (kind === 'save') bkMsg(ok ? _t('mv.saved', { file: name }) : '', 'ok');
+                        else if (kind === 'fail') bkMsg(_t('bk.fail'), 'err');
+                    };
+                    bkEl('bk-move').addEventListener('click', () => mvGo(false));
+                    if (!profilesData.list.length && !safeStorage.get(MV_SEEN)) {
+                        mvShow('👋', _t('mv.hi'), _t('mv.ask'), [
+                            ['mv-yes', _t('mv.yes'), () => { safeStorage.set(MV_SEEN, '1'); mvGo(false); }],
+                            ['mv-no', _t('mv.no'), () => { safeStorage.set(MV_SEEN, '1'); mvClose(); }]
+                        ]);
+                    }
+                    mvTake();
+                } else {
+                    const q = new URLSearchParams(location.search), code = q.get('verhuis') || '', pkg = MV_PKG[q.get('naar') || ''];
+                    if (/^[0-9a-f]{24}$/.test(code) && pkg) {
+                        const stop = ['mv-close', _t('mv.close'), mvClose];
+                        const names = profilesData.list.map((p) => p.name);
+                        if (!names.length) mvShow('🔍', _t('mv.old'), _t('mv.oldNone'), [stop]);
+                        else mvPack(bkBuildAll().text).then((d) => {
+                            if (d.length > MV_MAX) { mvShow('📦', _t('mv.old'), _t('mv.oldBig'), [stop]); return; }
+                            mvShow('📦', _t('mv.old'), _t('mv.oldAsk', { names: names.join(', ') }), [
+                                ['mv-go', _t('mv.oldGo'), () => { location.href = `intent://verhuis?c=${code}&d=${d}#Intent;scheme=tafelsoefenen;package=${pkg};end`; }],
+                                stop
+                            ]);
+                        }).catch(() => mvShow('📦', _t('mv.old'), _t('mv.oldBig'), [stop]));
+                    }
+                }
             }
 
             // Alle bedienbare onderdelen krijgen een tikje, tenzij de actie zelf al een geluid maakte (dan zou het dubbel klinken)

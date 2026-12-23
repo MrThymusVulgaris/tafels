@@ -1,0 +1,20 @@
+// Maven Central weigert de bouwcomputers van GitHub soms (429, te veel verzoeken).
+// Daarom eerst Google's eigen kopie; ontbreekt daar iets, dan Maven Central zelf.
+pluginManagement {
+    repositories {
+        google()
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
+        mavenCentral()
+    }
+}
+rootProject.name = 'tafels'
+include ':app'

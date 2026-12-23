@@ -1,0 +1,176 @@
+# Android-pakket (map android/): de webapp zit helemaal in het pakket.
+#   - Alleen bij een PR die de schil, de verhuizing of de back-up verandert: een losse test-app ("Tafels test",
+#     naast de echte app te installeren) op https://github.com/<repo>/releases/tag/test-app-pr-N, en een proef
+#     op een nagebootste telefoon. Weg zodra de PR dicht is. Andere PR's test je met de preview op de website.
+#   - Met de hand (Run workflow, op main): het pakket voor Play Console (.aab). Vereist de geheimen
+#     KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS en KEY_PASSWORD (Settings > Secrets > Actions).
+name: Android-pakket
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, closed]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: android-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  wijziging:
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      app: ${{ steps.wijziging.outputs.app }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Is de schil of de verhuizing veranderd?
+        id: wijziging
+        env:
+          BASIS: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if ! git diff --quiet "$BASIS...HEAD" -- android .github/workflows/android.yml || git diff "$BASIS...HEAD" -- index.html | grep -qE '^[+-].*(TafelsApp|\bAPP\b|\bmv[A-Z]|\bbk[A-Z])'; then
+            echo "app=ja" >> "$GITHUB_OUTPUT"
+          fi
+
+  test-app:
+    needs: wijziging
+    if: needs.wijziging.outputs.app == 'ja'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - name: Bouwen
+        working-directory: android
+        env:
+          NR: ${{ github.event.pull_request.number }}
+          EIGENAAR: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          # Voor de telefoon: haalt de voortgang uit de preview van deze PR (een kopie van de echte app)
+          ./gradlew --no-daemon -q lintDebug assembleDebug -PoudeUrl="https://${EIGENAAR,,}.github.io/$REPO/preview/pr-$NR/"
+          mkdir -p ../uit && cp app/build/outputs/apk/debug/app-debug.apk ../uit/Tafels-test.apk
+          # Voor de proef: een oude app op de bouwcomputer
+          ./gradlew --no-daemon -q assembleDebug -PoudeUrl="http://localhost:8080/index.html"
+          cp app/build/outputs/apk/debug/app-debug.apk ../uit/Tafels-proef.apk
+      - uses: actions/upload-artifact@v5
+        with:
+          name: test-app
+          path: uit
+          retention-days: 7
+
+  test-app-link:
+    needs: test-app
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          name: test-app
+      - name: Test-app klaarzetten als download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: test-app-pr-${{ github.event.pull_request.number }}
+          NR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --latest=false --target "$SHA" \
+            --title "Test-app van PR $NR" --notes "Losse test-app, naast de echte app. Alleen om te proberen; verdwijnt als PR $NR dicht is."
+          gh release upload "$TAG" Tafels-test.apk --clobber
+
+  proef:
+    needs: [test-app, test-app-link]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 34, gpu: swangle_indirect }
+          - { api: 36, gpu: guest }
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v6
+        with:
+          name: test-app
+          path: uit
+      - name: Nagebootste telefoon starten en de proef draaien
+        env:
+          API: ${{ matrix.api }}
+          GPU: ${{ matrix.gpu }}
+        run: bash android/test/emulator.sh uit/Tafels-proef.apk
+      - name: Schermbeelden en logboek bij de test-app zetten
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: test-app-pr-${{ github.event.pull_request.number }}
+        run: |
+          zip -qr proef-${{ matrix.api }}-${{ matrix.gpu }}.zip proef
+          gh release upload "$TAG" proef-*.zip --clobber
+
+  opruimen:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: test-app-pr-${{ github.event.pull_request.number }}
+        run: gh release delete "$TAG" --yes --cleanup-tag || true
+
+  play-pakket:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - name: Pakket bouwen en ondertekenen
+        working-directory: android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEYSTORE_FILE: ${{ runner.temp }}/upload.keystore
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then echo "::error::De uploadsleutel staat nog niet bij de geheimen van deze repo."; exit 1; fi
+          printf %s "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
+          ./gradlew --no-daemon -q bundleRelease
+          rm -f "$KEYSTORE_FILE"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: play-pakket
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 30

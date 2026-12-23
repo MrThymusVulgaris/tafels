@@ -4,6 +4,10 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 
 ## 2026-12-23
 
+- **v103**
+  - Voorbereiding op een zelfstandig Android-pakket: een kleine WebView-schil in `android/` toont de ongewijzigde `index.html` uit het pakket zelf, zonder netwerktoestemming. In de schil slaat de app de service worker en de knop voor volledig scherm over, en volgen de systeembalken de themakleur.
+  - Voortgang meenemen: het pakket heeft eigen opslag en opent daarom bij de eerste start de oude app in de browser. Die geeft alle profielen terug als ingepakte back-up, via een intent die alleen bij ons eigen pakket aankomt. Een eenmalige code koppelt vraag en antwoord.
+  - Een back-up bewaren, delen en terugzetten loopt in de schil via de systeemvensters van Android. In de browser verandert er niets.
 - **v102**
   - Snelheidsverslag: de browser meldt beelden die langer dan 50 ms duren, en de app telt die per scherm op, alleen op het toestel zelf. Met een knop in de instellingen deel je een korte tekst zonder namen of voortgang. Elke ronde in het lokale rondelogboek krijgt een samenvatting.
   - Het snelheidsverslag legt ook vast wanneer de app naar de achtergrond gaat, of het geluid dan echt stopt, en welk deel van de app het weer aanzet.
