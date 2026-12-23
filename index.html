@@ -13850,13 +13850,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         // mel = niveau van de melodie, kf en tk = grondtoon van de basdrum en de drie trommen, gestemd op de toonsoort.
         // Per nummer: drumstel, ruimte (galm), diepte van de sidechain, menselijke spreiding (s), en niveau (gemeten op gelijke luidheid)
         const MZ = {
-            arcade:  { kit: 'chip',   room: 0.16, pump: 0.5,  hum: 0,     lv: 0.96, mel: 2.6, tk: [82.41, 110, 329.6], kf: 65.4 },
-            neon:    { kit: 'retro',  room: 0.24, pump: 0.42, hum: 0,     lv: 0.84, mel: 1.4, tk: [73.42, 110, 349.2], kf: 58.3 },
-            crypt:   { kit: 'taiko',  room: 0.26, pump: 0.85, hum: 0.004, lv: 0.74, mel: 3, tk: [61.74, 98, 329.6], kf: 61.7 },
-            pulse:   { kit: 'edm',    room: 0.2,  pump: 0.22, hum: 0,     lv: 0.88, mel: 1.3, tk: [69.3, 92.5, 370], kf: 55 },
-            booster: { kit: 'feest',  room: 0.24, pump: 0.6,  hum: 0,     lv: 1.00, mel: 1.3, tk: [82.41, 110, 329.6], kf: 65.4 },
-            evening: { kit: 'nacht',  room: 0.5,  pump: 1,    hum: 0.008, lv: 1.02, mel: 1.35, tk: [73.42, 110, 349.2], kf: 73.4 }
+            arcade:  { kit: 'chip',   room: 0.16, pump: 0.5,  hum: 0,     lv: 0.96, mel: 3.09, tk: [82.41, 110, 329.6], kf: 65.4 },
+            neon:    { kit: 'retro',  room: 0.24, pump: 0.42, hum: 0,     lv: 0.84, mel: 1.67, tk: [73.42, 110, 349.2], kf: 58.3 },
+            crypt:   { kit: 'taiko',  room: 0.26, pump: 0.85, hum: 0.004, lv: 0.74, mel: 3.57, tk: [61.74, 98, 329.6], kf: 61.7 },
+            pulse:   { kit: 'edm',    room: 0.2,  pump: 0.22, hum: 0,     lv: 0.88, mel: 1.55, tk: [69.3, 92.5, 370], kf: 55 },
+            booster: { kit: 'feest',  room: 0.24, pump: 0.6,  hum: 0,     lv: 1.00, mel: 1.55, tk: [82.41, 110, 329.6], kf: 65.4 },
+            evening: { kit: 'nacht',  room: 0.5,  pump: 1,    hum: 0.008, lv: 1.02, mel: 1.61, tk: [73.42, 110, 349.2], kf: 73.4 }
         };
+        // Niveau van alle slagwerk behalve de kick: iets lager, zodat de melodie erbovenuit komt
+        const MZ_PERC = 0.84;
         // Trommels als korte vooraf berekende geluiden. modes: [Hz, sterkte, uitklinktijd]; noise: [Hz, Q, sterkte, uitklinktijd, soort]
         const MZ_DRUM = {
             kickE:  { len: 0.42, kick: [61, 105, 0.024, 420, 0.005, 0.075], drive: 2.2, noise: [[3200, 0.7, 0.5, 0.0022, 'bp']] },
@@ -14003,11 +14005,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             drum(name, t, gain, o = {}) {
                 this.rr = ((this.rr || 0) + 1) % 3;
-                this.hit(this.audio.mzBuf(name, name === 'crash' ? 0 : this.rr), t, gain, Object.assign({}, o, { rate: (o.rate || 1) * (0.99 + Math.random() * 0.02) }));
+                this.hit(this.audio.mzBuf(name, name === 'crash' ? 0 : this.rr), t, gain * (o.kick ? 1 : MZ_PERC), Object.assign({}, o, { rate: (o.rate || 1) * (0.99 + Math.random() * 0.02) }));
             }
-            tk(kind, t, k, pan = 0, ring = 0) {
+            tk(kind, t, k, pan = 0, ring = 0, kick = false) {
                 this.tn = (this.tn || 0) + 1;
-                this.hit(this.audio.taikoBuf(kind, this.tn % 2), t, TAIKO[kind].lv * Math.pow(k, 1.4) * 1.25, { lp: 900 + 8500 * k * k, pan, ring, room: 0.22, rate: (kind === 'ka' ? 1 : this.M.tk[['odaiko', 'nagado', 'shime'].indexOf(kind)] / TAIKO[kind].f) * (1 + 0.006 * (k - 0.8)) });
+                this.hit(this.audio.taikoBuf(kind, this.tn % 2), t, TAIKO[kind].lv * Math.pow(k, 1.4) * 1.25 * (kick ? 1 : MZ_PERC), { lp: 900 + 8500 * k * k, pan, ring, room: 0.22, rate: (kind === 'ka' ? 1 : this.M.tk[['odaiko', 'nagado', 'shime'].indexOf(kind)] / TAIKO[kind].f) * (1 + 0.006 * (k - 0.8)) });
             }
             duckK(t) {
                 const g = this.pump.gain, beat = 60 / this.bpm;
@@ -14017,15 +14019,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             kick(t, vel = 1) {
                 const kit = this.M.kit;
                 this.duckK(t);
-                if (kit === 'taiko') { this.drum('kickS', t, 0.36 * vel, { rate: this.M.kf / 66 }); this.tk('odaiko', t, 0.78 * vel, -0.08, 0.42); }
-                else if (kit === 'edm') this.drum('kickD', t, 0.44 * vel, { rate: this.M.kf / 60 });
-                else this.drum('kickE', t, 0.42 * vel, { rate: this.M.kf / 61 });
+                if (kit === 'taiko') { this.drum('kickS', t, 0.36 * vel, { rate: this.M.kf / 66, kick: true }); this.tk('odaiko', t, 0.78 * vel, -0.08, 0.42, true); }
+                else if (kit === 'edm') this.drum('kickD', t, 0.44 * vel, { rate: this.M.kf / 60, kick: true });
+                else this.drum('kickE', t, 0.42 * vel, { rate: this.M.kf / 61, kick: true });
             }
             // slag op tel 2 en 4: de droge snare en klap van MusicEngine, zonder galm
             back(t, vel = 1) {
                 const kit = this.M.kit;
-                if (kit === 'chip' || kit === 'taiko') { this.snare(t, vel); return; }
-                this.clap(t, vel); this.snare(t, 0.55 * vel);
+                if (kit === 'chip' || kit === 'taiko') { this.snare(t, MZ_PERC * vel); return; }
+                this.clap(t, MZ_PERC * vel); this.snare(t, 0.55 * MZ_PERC * vel);
             }
             hat(t, vel = 1, open = false) {
                 const kit = this.M.kit;
@@ -14157,7 +14159,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.vib(t, dur, type === 'organ' ? 14 : (type === 'super' ? 8 : 18), type === 'organ' ? 6.3 : 5.4, dets);
                 lp.connect(g); g.connect(this.group(0, this.M.room, 0.36, this.synthIn));
             }
-            heart(t, vel = 1) { this.tk('odaiko', this.h(t), 0.62 * Math.pow(vel, 0.6), 0, 0.7); }
+            heart(t, vel = 1) { this.tk('odaiko', this.h(t), 0.62 * Math.pow(vel, 0.6), 0, 0.7, true); }
             start(...a) {
                 this.loopN = 0;
                 super.start(...a);
@@ -14186,7 +14188,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (lvl >= 3 && !T.hat[s] && !T.noHatFill) this.hat(t, 0.4 * acc + 0.12);
                 if (lvl >= 2 && !T.noCrash && s === 0 && (bar === 0 || bar === 4)) this.crash(t);
                 // zachte tussenslagjes, zodat het ritme rolt
-                if (lvl >= 2 && (key === 'arcade' || key === 'neon' || key === 'crypt') && (s === 7 || (B && s === 9))) this.snare(this.h(t), 0.12);
+                if (lvl >= 2 && (key === 'arcade' || key === 'neon' || key === 'crypt') && (s === 7 || (B && s === 9))) this.snare(this.h(t), 0.12 * MZ_PERC);
                 // bas
                 const bn = T.bass[s];
                 if (bn !== null && bn !== undefined) this.bass(t, ch.r + bn, sd * (T.bassLen || 1.8));
@@ -23287,7 +23289,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '99.10';
+            const APP_VERSION = '99.11';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
