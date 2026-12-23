@@ -8,6 +8,12 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
   - Voorbereiding op een zelfstandig Android-pakket: een kleine WebView-schil in `android/` toont de ongewijzigde `index.html` uit het pakket zelf, zonder netwerktoestemming. In de schil slaat de app de service worker en de knop voor volledig scherm over, en volgen de systeembalken de themakleur.
   - Voortgang meenemen: het pakket heeft eigen opslag en opent daarom bij de eerste start de oude app in de browser. Die geeft alle profielen terug als ingepakte back-up, via een intent die alleen bij ons eigen pakket aankomt. Een eenmalige code koppelt vraag en antwoord.
   - Een back-up bewaren, delen en terugzetten loopt in de schil via de systeemvensters van Android. In de browser verandert er niets.
+- **v102**
+  - Snelheidsverslag: de browser meldt beelden die langer dan 50 ms duren, en de app telt die per scherm op, alleen op het toestel zelf. Met een knop in de instellingen deel je een korte tekst zonder namen of voortgang. Elke ronde in het lokale rondelogboek krijgt een samenvatting.
+  - Het snelheidsverslag legt ook vast wanneer de app naar de achtergrond gaat, of het geluid dan echt stopt, en welk deel van de app het weer aanzet.
+  - Het snelheidsverslag noemt technische gegevens die de browser doorgeeft: toestelmodel, Android- en browserversie, videochip, scherm, geluidsvertraging en instellingen.
+  - Geheugen: berekende noten van muziek die een tijd niet heeft geklonken worden vrijgegeven, en de klanken van de winkelmuziek worden pas klaargezet als je het profiel opent. Op de achtergrond houdt de app veel minder klanken in het geheugen.
+  - Geluid op de achtergrond: timers die aflopen nadat de app uit beeld is, kunnen de audiocontext niet meer aanzetten, en het pauzeren hangt niet meer af van een status die achterloopt zolang een hervatting nog bezig is. Effecten die op de achtergrond aan de beurt zijn, worden overgeslagen.
 - **v101**
   - Muziekmotor: melodienoten, akkoorden, tokkels en droge slagen worden één keer in een OfflineAudioContext berekend en daarna als audiobuffer afgespeeld. Tot een noot klaar is, klinkt de rechtstreekse versie uit dezelfde code, dus de klank blijft gelijk terwijl de audiothread tijdens lange reeksen veel minder werk heeft.
   - Trommels, snaren, belletjes en de impulsresponsen van de galm worden nu in een Web Worker berekend (gemaakt uit een blob, dus nog steeds één offline bestand) in plaats van in rustige momenten op de hoofdthread.

@@ -1,7 +1,7 @@
 # Android-pakket (map android/): de webapp zit helemaal in het pakket.
-#   - Bij elke PR: een losse test-app ("Tafels test", naast de echte app te installeren) als download,
-#     op https://github.com/<repo>/releases/tag/test-app-pr-N. Weg zodra de PR dicht is.
-#   - Verandert de schil of de verhuizing, dan ook een proef op een nagebootste telefoon.
+#   - Alleen bij een PR die de schil, de verhuizing of de back-up verandert: een losse test-app ("Tafels test",
+#     naast de echte app te installeren) op https://github.com/<repo>/releases/tag/test-app-pr-N, en een proef
+#     op een nagebootste telefoon. Weg zodra de PR dicht is. Andere PR's test je met de preview op de website.
 #   - Met de hand (Run workflow, op main): het pakket voor Play Console (.aab). Vereist de geheimen
 #     KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS en KEY_PASSWORD (Settings > Secrets > Actions).
 name: Android-pakket
@@ -19,14 +19,33 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test-app:
+  wijziging:
     if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      app: ${{ steps.wijziging.outputs.app }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Is de schil of de verhuizing veranderd?
+        id: wijziging
+        env:
+          BASIS: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if ! git diff --quiet "$BASIS...HEAD" -- android .github/workflows/android.yml || git diff "$BASIS...HEAD" -- index.html | grep -qE '^[+-].*(TafelsApp|\bAPP\b|\bmv[A-Z]|\bbk[A-Z])'; then
+            echo "app=ja" >> "$GITHUB_OUTPUT"
+          fi
+
+  test-app:
+    needs: wijziging
+    if: needs.wijziging.outputs.app == 'ja'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: read
-    outputs:
-      proef: ${{ steps.wijziging.outputs.proef }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -54,14 +73,6 @@ jobs:
           name: test-app
           path: uit
           retention-days: 7
-      - name: Is de schil of de verhuizing veranderd?
-        id: wijziging
-        env:
-          BASIS: ${{ github.event.pull_request.base.sha }}
-        run: |
-          if ! git diff --quiet "$BASIS...HEAD" -- android .github/workflows/android.yml || git diff "$BASIS...HEAD" -- index.html | grep -qE '^[+-].*(TafelsApp|\bAPP\b|\bmv[A-Z]|\bbk[A-Z])'; then
-            echo "proef=ja" >> "$GITHUB_OUTPUT"
-          fi
 
   test-app-link:
     needs: test-app
@@ -86,7 +97,6 @@ jobs:
 
   proef:
     needs: [test-app, test-app-link]
-    if: needs.test-app.outputs.proef == 'ja'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
