@@ -9234,14 +9234,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 try {
                     if (!this.ctx) {
                         const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                        if (AudioCtx) this.ctx = new AudioCtx({ latencyHint: this.slack() });
+                        if (AudioCtx) {
+                            const c = this.ctx = new AudioCtx({ latencyHint: this.slack() });
+                            // Vangnet: gaat het geluid toch aan terwijl de app niet in beeld is, dan meteen weer stil
+                            c.addEventListener('statechange', () => { if (document.hidden && c.state === 'running') this.suspend(); });
+                        }
                         if (this.ctx && this.onCtx) this.onCtx(this.ctx);
                     }
                     if (this.ctx && !this.master) this.buildGraph();
                     if (this.ctx && this.master) this.warmSoon();
-                    if (this.ctx && this.ctx.state === 'suspended') {
-                        this.ctx.resume().catch(() => {});
-                    }
+                    // Niet in beeld? Dan blijft het stil: een timer die nog afloopt (volgende som, nummerwissel) mag het geluid niet weer aanzetten
+                    if (document.hidden) this.suspend();
+                    else if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
                 } catch (e) {}
             }
 
@@ -9336,11 +9340,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             suspend() {
                 this.slackCheck();
-                try { if (this.ctx && this.ctx.state === 'running') this.ctx.suspend(); } catch (e) {}
+                // Niet eerst naar state kijken: die loopt achter zolang een eerdere resume() of suspend() nog bezig is. De laatste opdracht wint.
+                try { if (this.ctx && this.ctx.state !== 'closed') this.ctx.suspend().catch(() => {}); } catch (e) {}
             }
 
             resumeIfNeeded() {
-                try { if (this.ctx && (this.enabled || this.musicEnabled) && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); } catch (e) {}
+                try { if (this.ctx && (this.enabled || this.musicEnabled) && this.ctx.state !== 'closed' && !document.hidden) this.ctx.resume().catch(() => {}); } catch (e) {}
             }
 
             stopAllScheduled() {
@@ -9450,7 +9455,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             ready() {
-                if (!this.enabled) return false;
+                // Niet in beeld: overslaan. De audioklok staat stil, dus anders klinken alle gemiste effecten tegelijk bij terugkomst.
+                if (!this.enabled || document.hidden) return false;
                 this.unlock();
                 const ok = !!(this.ctx && this.master);
                 if (ok) this.lastSfxPerf = performance.now();
@@ -16145,7 +16151,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
-            const APP_VERSION = '102.1';
+            const APP_VERSION = '102.2';
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             // Visuele effecten (apparaatinstelling): rustige modus = alles uit
             const vfx = (() => {

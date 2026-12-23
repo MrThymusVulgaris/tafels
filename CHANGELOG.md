@@ -8,6 +8,7 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
   - Speed report: the browser reports frames that take longer than 50 ms, and the app adds them up per screen, on the device only. A button in the settings shares a short text without names or progress. Each round in the local round log gets a summary.
   - The speed report also records when the app goes to the background, whether the sound really stops then, and which part of the app starts it again.
   - Memory: rendered notes of music that has not played for a while are released, and the sounds of the shop music are only prepared when the profile is opened. In the background the app keeps far fewer sounds in memory.
+  - Sound in the background: timers that finish after the app has left the screen can no longer restart the audio context, and suspending no longer depends on a state that lags behind while a resume is still pending. Effects that fall due in the background are skipped.
 - **v101**
   - Music engine: melody notes, chords, plucks and dry drum hits are rendered once in an OfflineAudioContext and then played back as audio buffers. Until a note is ready the live version plays, from the same code, so the sound stays the same while the audio thread does far less work during long streaks.
   - Drums, strings, bells and reverb impulse responses are now computed in a Web Worker (created from a blob, so still a single offline file) instead of in idle moments on the main thread.
