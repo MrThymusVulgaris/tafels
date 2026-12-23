@@ -15,6 +15,8 @@
   - Partikel, Flammen, schwebende Texte und die Lichteffekte des Endbildschirms werden in einem Web Worker auf einem OffscreenCanvas gezeichnet; Browser ohne diese Unterstützung nutzen denselben Code im Haupt-Thread. Ein schwebender Text samt Leuchten wird einmal gezeichnet und danach als Bild bewegt.
   - Nach einer Antwort werden zuerst alle Positionen gemessen, bevor sich etwas ändert, und die Verzierung folgt ein Bild nach Knopf und Ton. Die bewegten Farben hinter den Antwortknöpfen und das Leuchten des Knopfs auf dem Endbildschirm animieren nur noch opacity und transform.
   - Während ein Päckchen geöffnet wird, pausiert alles darunter. Der tiefe Grundton und die Glocke in der Musik des Abendmarkts kommen jetzt ebenfalls aus Puffern.
+  - Schnellerer Start: Nur die gewählte Sprache wird gelesen (die anderen Wörterbücher stehen als JSON in der Seite), ein neuer Bildschirm erzwingt kein zusätzliches Layout mehr, neue Animationen werden gemeinsam geprüft, und die Klänge für die Runden und den Punkteladen werden erst nach dem Startbildschirm vorbereitet.
+  - Sparmodus: Ein Gerät, das weiter ruckelt, bekommt weniger Partikel, 30-mal pro Sekunde gezeichnet, und weniger bewegte Dekoration; beim Rechnen steht der Hintergrund still. Er geht von selbst an, wird pro Gerät gemerkt und hat einen eigenen Schalter in den Einstellungen.
 - **v100**
   - Weihnachtsdesign: Die Schlittenglocken werden jetzt als Audiobuffer in Stereo berechnet. Jedes Glöckchen hat seinen eigenen Platz zwischen links und rechts und klingt etwas länger nach, und jedes Schütteln unterscheidet sich leicht in Stärke und Timing, mit einem kleinen Raumhall.
   - Das Glockenspiel ist ebenfalls in Stereo: tiefe Stäbe links, hohe Stäbe rechts.

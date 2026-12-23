@@ -3270,6 +3270,14 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .bxs-found { font-size: 0.75rem; color: var(--k-c7d2fe); font-weight: 800; }
 
         /* Het pakjesscherm dekt alles af: wat eronder beweegt (sterren, sneeuw, het vorige scherm) hoeft dan niet mee te rekenen */
+        /* Zuinige stand (toestel dat blijft haperen, zie 'eco' in het script): zelfde beeld, maar minder dat tegelijk beweegt.
+           Van de sterren zweeft nog een derde, de rest staat stil in de achtergrond; de voorste sneeuw en één draaiende straal vallen weg. */
+        body.eco .sky-tw b:not(:nth-of-type(3n)) { animation: none; will-change: auto; }
+        body.eco .sky-tw b:nth-of-type(3n) { z-index: 1; }
+        body.eco .xm-snow.near, body.eco .bb-rays.r2 { display: none; }
+        /* tijdens het rekenen staan sterren, sneeuw en lampjes helemaal stil: beweegt er niets, dan hoeft de telefoon ook niets te tekenen */
+        body.eco[data-scr="quiz"] :is(.sky-tw i, .sky-tw b, .xm-snow i, .xm-lights .xm-g, .input-zone-bg) { animation-play-state: paused; }
+        body.eco[data-scr="quiz"] :is(#xp-bar-fill, .progress-bar, #ev-stake)::after, body.eco[data-scr="quiz"] .input-zone::before { animation-play-state: paused; }
         body.covered :is(.sky-tw, .sky-tw *, .app-shell, .app-shell *, #xm-deco, #xm-deco *) { visibility: hidden; }
         .bxo { position: fixed; inset: 0; z-index: 55; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom)); background: radial-gradient(circle at 50% 38%, #4c1d95 0%, #1e1065 45%, #08052b 100%); overflow: hidden; }
         /* Draaiende stralen: een klein canvas (1024 px, één keer getekend door bxoDrawRays) dat alleen draait en geschaald wordt.
@@ -5150,537 +5158,23 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         html.uni .pp-ct small { color: #7a3b80; }
         html.uni .dv-eq { color: #5b1a5e; } html.uni .dv-eq .op, html.uni .dv-eq b { color: #b4460f; }
     </style>
-    <script>
-    /* ===== Talen: Nederlands, Engels en Duits =====
-       _t('sleutel', { n: 3 }) geeft de tekst in de gekozen taal ({n}, {x}, ... worden ingevuld; een tekst met one/other is
-       enkelvoud/meervoud en kiest op n). _n(getal) en _d(getal, min, max) schrijven getallen zoals de taal dat doet.
-       Nieuwe tekst? Zet hem in alle drie de woordenboeken onder dezelfde sleutel.
-       Sleutels die met h. beginnen zijn teksten uit de vaste HTML: _applyI18n zoekt de Nederlandse tekst op en zet de vertaling neer.
-       Namen en teksten van kaarten, winkelitems en avonditems staan in het Nederlands in de code; en/de vullen ze aan via _loc.
-       De keuze staat in localStorage (tafels_lang_v1); zonder keuze volgt de app de taal van de telefoon (anders Engels). */
-    var I18N_DICT = {
-    nl: {
-        "ny.eve": "🎆 Oudejaarsavond!",
-        "ny.hours": { one: "Nog 1 uur tot {y}!", other: "Nog {n} uur tot {y}!" },
-        "ny.mins": { one: "Nog 1 minuut tot {y}!", other: "Nog {n} minuten tot {y}!" },
-        "ny.new": "Gelukkig nieuwjaar!",
-        "music.off": "Uit",
-        "days": { one: "{n} dag", other: "{n} dagen" },
-        "vx.correct": "Goede antwoorden",
-        "vx.correctSub": "{a} van {b} goed × 20 XP",
-        "vx.speed": "Snelheidsbonus",
-        "vx.speedSub": "{n}× snel beantwoord · 2,5× XP",
-        "vx.streak": "Reeksbonus",
-        "vx.streakSub": "Beste reeks: {n} op een rij",
-        "vx.chests": { one: "Schatkist", other: "Schatkisten" },
-        "sums": { one: "{n} som", other: "{n} sommen" },
-        "vx.perfect": "Perfecte ronde",
-        "vx.perfectSub": "{a} van {a} goed!",
-        "vx.typed": "Typbonus",
-        "vx.typedSub": "Alles zelf getypt, uit je hoofd",
-        "vx.smart": "Slimme ronde",
-        "vx.smartSub": "Bonus voor oefenen op je zwakke plekken",
-        "tableOf": "Tafel van {t}",
-        "vx.newStar": "nieuwe tafelster!",
-        "vx.moreStarsSub": "Je tafels worden steeds sterker",
-        "vx.moreStars": { one: "Nog 1 tafelster", other: "Nog {n} tafelsterren" },
-        "vx.boost": "Boosterbonus",
-        "vx.timeSub": "Ronde in {s} s · {p} op alles",
-        "aria.tables": "Tafels 1 tot en met {n}",
-        "vx.sr": "Ronde klaar. Totaal {x} XP en {s}.",
-        "stars": { one: "{n} ster", other: "{n} sterren" },
-        "vx.record": "Nieuw XP-record",
-        "vx.faster": "Sneller dan vorige keer",
-        "vx.h.perfect": "ONVERSLAANBAAR!",
-        "vx.h.great": "Geweldige ronde!",
-        "vx.h.done": "Ronde voltooid!",
-        "vx.fastPacks": { one: "⚡ Snelle ronde! Pakje openen", other: "⚡ Snelle ronde! {n} pakjes" },
-        "vx.newPacks": { one: "1 nieuw pakje! Openen", other: "{n} nieuwe pakjes! Openen" },
-        "vx.skip": "Tik om over te slaan",
-        "hm.new": "Nieuw",
-        "hm.fast": "Gekend",
-        "hm.slow": "Bijna",
-        "hm.need": { one: "nog 1× goed voor gekend", other: "nog {n}× goed voor gekend" },
-        "hm.hard": "Oefenen",
-        "qc.hard": "Pittig",
-        "qc.boss": "Eindbaas",
-        "hm.notAsked": "Nog niet gevraagd",
-        "hm.asked": { one: "1× gevraagd", other: "{n}× gevraagd" },
-        "hm.right": "{n} goed",
-        "hm.wrong": "{n} fout",
-        "hm.avg": "gem.",
-        "aria.cell": "{a} keer {b} is {c}",
-        "sum.round": "Ronde:",
-        "sum.record": "Nieuw XP-record!",
-        "sum.faster": "Sneller dan vorige keer!",
-        "sum.level": "Level {n}!",
-        "sum.days": { one: "{n} dag op rij", other: "{n} dagen op rij" },
-        "hm.tip": "Tik op een vakje in de heatmap voor details.",
-        "hm.cleared": "Statistieken gewist.",
-        "hm.holdHint": "Houd 5 tellen vast",
-        "hm.dt.boss": "Dit is jouw eindbaas! Versla hem voor {x}× XP.",
-        "hm.dt.hard": "Een pittige som voor jou. Goed = {x}× XP!",
-        "pf.welcome": "Welkom! Maak je profiel",
-        "pf.who": "Wie speelt er?",
-        "pf.new": "Nieuw profiel",
-        "pf.delQ": "Alles van {name} wissen?",
-        "yesWipe": "Ja, wis",
-        "no": "Nee",
-        "pf.delAria": "Verwijder {name}",
-        "done": "Klaar",
-        "pf.manage": "Profielen beheren",
-        "rar.common": "Gewoon",
-        "rar.rare": "Zeldzaam",
-        "rar.epic": "Episch",
-        "rar.legend": "Legendarisch",
-        "player": "Speler",
-        "start": "Start",
-        "mk.catOwned": "<b>{cat}</b> van jou",
-        "mk.inUse": "In gebruik",
-        "mk.owned": "Van jou",
-        "mk.inUseL": "in gebruik",
-        "mk.ownedL": "van jou",
-        "mk.balance": "Jouw saldo <b>{x}</b>",
-        "mk.toGo": "Nog <b>{x} XP</b> te gaan",
-        "mk.after": "Saldo na aankoop",
-        "mk.need": "Nog {x} XP nodig",
-        "mk.sure": "Zeker weten? Koop voor {x} XP",
-        "mk.buy": "Koop voor {x} XP",
-        "mk.unequip": "Uitdoen",
-        "mk.equip": "Gebruiken",
-        "close": "Sluiten",
-        "dv.what": "Wat wil je oefenen?",
-        "dv.seg.x": "Keer",
-        "dv.seg.d": "Delen",
-        "dv.tab.x": "Keersommen",
-        "dv.tab.d": "Deelsommen",
-        "dv.of": "Delen door {t}",
-        "dv.locked": "Haal eerst 2 sterren in de tafel van {t}",
-        "dv.row": "Nieuw: delen door {t}!",
-        "dv.rowSub": "Je hebt 2 sterren in de tafel van {t}",
-        "dv.title": "Deelsommen",
-        "dv.stars": "Sterren",
-        "dv.help": "Met 2 sterren in een tafel gaat dezelfde deeltafel open. Die heeft zijn eigen 3 sterren.",
-        "dv.intro": "Je kunt nu delen door {t}!",
-        "dv.introMany": "Je kunt nu ook delen!",
-        "dv.introQ": "{p} munten in groepjes van {t}. Hoeveel groepjes zijn dat?",
-        "dv.introA": "Want {n} × {t} = {p}. Delen is keer, maar dan andersom.",
-        "dv.try": "Probeer het",
-        "dv.later": "Later",
-        "aria.cellD": "{a} gedeeld door {b} is {c}",
-        "bn.resumeD": "Hervatten · delen door {t} · nog {s} s",
-        "bn.unlockedD": "Gefeliciteerd! Je hebt 3 sterren bij delen door {t}. Je kunt nu een bonusronde starten.",
-        "bn.kickerD": "Bonusronde · delen door {t}",
-        "h.kampioenen": "🏆 Kampioenen",
-        "cp.x": "Tafelkampioen",
-        "cp.d": "Deelsomkampioen",
-        "cp.r": "Rekenkampioen",
-        "cp.rLock": "Haal beide bekers. Daarna kun je prestige doen.",
-        "cp.rWon": "Alle sterren van keer en delen!",
-        "ch.titleD": "DEELSOMKAMPIOEN!",
-        "ch.titleR": "REKENKAMPIOEN!",
-        "ch.msgD": "Alle {n} deeltafels op 3 sterren: {m} van de {m}! Jij kunt delen door 1 tot en met {n}. Hartelijk gefeliciteerd!",
-        "ch.msgR": "Alle {m} sterren! Jij kent alle keersommen én alle deelsommen. Hartelijk gefeliciteerd, {name}!",
-        "ch.nextD": "Haal ook alle sterren bij delen en word rekenkampioen. Daarna kun je prestige doen.",
-        "ch.nextX": "Haal ook alle sterren van de tafels en word rekenkampioen. Daarna kun je prestige doen.",
-        "chc.titleD": "je bent een deelsomkampioen!",
-        "chc.footD": "Delen door 1 t/m {n} · {m}/{m} ⭐",
-        "ev.found": "{a}/{b} gevonden",
-        "ev.hintMarket": "Elk item geeft een boost én een straf. In je collectie zet je er één tegelijk aan.",
-        "ev.hintColl": "Tik op een item om het aan of uit te zetten. Er kan er één tegelijk aan. Met i lees je wat het doet.",
-        "ev.on": "Aan",
-        "ev.off": "Uit",
-        "ev.info": "Uitleg",
-        "ev.toMarket": "Naar de avondmarkt",
-        "ev.tabMarket": "Avondmarkt",
-        "ev.tabColl": "Collectie",
-        "ev.price": "Kost {x} XP",
-        "cl.btn": "📜 Wat is er nieuw?",
-        "cl.title": "📜 Wat is er nieuw",
-        "cl.note": "Deze lijst is nog niet vertaald en staat in het Engels.",
-        "cl.fail": "De lijst kon nu niet geladen worden. Probeer het later nog eens.",
-        "st.title": "Zo verdien je sterren",
-        "st.l1": "Ken 4 sommen van een tafel",
-        "st.l2": "Ken 8 sommen van een tafel",
-        "st.l3": "Ken alle sommen van een tafel!",
-        "st.known": "Je kent een som als je hem minstens 4 keer goed hebt gedaan, met hooguit 1 foutje in de laatste 8 keer. In het overzicht wordt hij dan groen.",
-        "st.round": "Na elke ronde kan er één nieuwe ster bijkomen.",
-        "st.keep": "Een ster die je hebt verdiend, houd je altijd.",
-        "st.help": "Uitleg sterren",
-        "st.ok": "Oké!",
-        "bk.title": "💾 Back-up",
-        "bk.askOne": "Back-up van {name} van {date} terugzetten? De voortgang van {here} op dit toestel wordt vervangen. De andere profielen blijven staan. Dit kun je niet ongedaan maken.",
-        "bk.askAdd": "{name} uit de back-up van {date} toevoegen aan dit toestel? De andere profielen blijven staan.",
-        "bk.max": "Er staan al {n} profielen op dit toestel. Verwijder eerst een profiel en probeer het opnieuw.",
-        "bk.save": "💾 Bewaren",
-        "bk.share": "📤 Delen",
-        "bk.load": "📂 Terugzetten",
-        "bk.saved": "Back-up bewaard als {file}. Je vindt hem bij Downloads.",
-        "bk.shared": "Back-up gedeeld.",
-        "bk.none": "Er is nog geen voortgang om te bewaren.",
-        "bk.fail": "Dat lukte niet. Probeer het nog eens.",
-        "bk.bad": "Dit bestand is geen back-up van Tafels Oefenen.",
-        "bk.ask": "Back-up van {date} met {names} terugzetten? Alles wat nu op dit toestel staat ({here}) wordt vervangen. Dit kun je niet ongedaan maken. Bewaar eventueel eerst een back-up van dit toestel.",
-        "bk.askEmpty": "Back-up van {date} met {names} terugzetten?",
-        "bk.nobody": "geen profielen",
-        "bk.yes": "Ja, zet terug",
-        "bk.no": "Nee",
-        "bk.full": "Er is niet genoeg ruimte op dit toestel. Er is niets veranderd.",
-        "bk.restored": "De back-up is teruggezet.",
-        "bk.all": "👥 Alle profielen",
-        "bk.askMany": "Back-up van {date} met {names} terugzetten? Profielen met dezelfde naam worden vervangen, de andere komen erbij. Dit kun je niet ongedaan maken.",
-        "bk.first": "📂 Voortgang terugzetten",
-        "toast.quiz": "Nog een keer terug om de ronde te stoppen",
-        "wn.title": "Nieuw in de app",
-        "wn.ok": "Top!",
-        "chc.title": "je bent een tafelkampioen!",
-        "chc.time": "van start tot kampioen",
-        "chc.practice": "oefentijd",
-        "chc.level": "jouw level",
-        "chc.hours": { one: "{n} uur", other: "{n} uur" },
-        "chc.hm": "{h} u {m} min",
-        "chc.min": "{m} min",
-        "chc.foot": "Tafels 1 t/m {n} · {m}/{m} ⭐",
-        "pr.title": "Prestige {n}",
-        "pr.start": "🏅 Prestige {n} starten",
-        "pr.startSub": "Begin opnieuw, met een gouden rand om je level",
-        "pr.have": "Prestige {n} van {m}",
-        "pr.haveSub": "Haal weer alle sterren voor de volgende",
-        "pr.maxSub": "Hoogste prestige gehaald!",
-        "pr.undo": "Prestige terugdraaien",
-        "pr.undoSub": "Kan tot je volgende ronde",
-        "pr.undone": "Prestige teruggedraaid",
-        "pr.intro": "Je hebt alle sterren! Wil je opnieuw beginnen voor een gouden rand om je level?",
-        "pr.keep": "Dit houd je",
-        "pr.lose": "Dit begint opnieuw",
-        "pr.k1": "Alles uit de puntenwinkel",
-        "pr.k2": "Je kaarten en pakjes",
-        "pr.k3": "Je XP om uit te geven",
-        "pr.k4": "Je spullen van de avondmarkt",
-        "pr.l4": "Toegang tot de avondmarkt",
-        "pr.k5": "Nieuwe rand: {name}",
-        "pr.l1": "Alle sterren",
-        "pr.l2": "Je level (terug naar 1)",
-        "pr.l3": "Het overzicht van je sommen",
-        "pr.again": "Sterren, pakjes en bonusrondes kun je allemaal opnieuw verdienen.",
-        "pr.hold": "Houd 3 tellen vast om te starten",
-        "pr.holding": "Blijf vasthouden…",
-        "pr.no": "Nee, toch niet",
-        "pr.party": "PRESTIGE {n}!",
-        "pr.partyMsg": "Je begint weer bij level 1, nu met een gouden rand om je level. Haal alle sterren nog een keer!",
-        "pr.frameNew": "Nieuw in de winkel: {name}",
-        "pr.go": "Aan de slag!",
-        "pr.only": "Alleen met prestige {n}",
-        "h.taal_aria": "Taal",
-        "chest.title": "Schatkist!",
-        "chest.got": "Schatkist! +{x} XP",
-        "chest.ring": "Schatkist: {n} van 5",
-        "h.schatkist": "Schatkist!",
-        "mk.legendBang": "Legendarisch!",
-        "mk.bought": "Gekocht!",
-        "pp.answered": "Sommen beantwoord",
-        "pp.right": "Goed beantwoord",
-        "pp.stars": "Tafelsterren",
-        "pp.streak": "Beste reeks goed",
-        "pp.best": "Beste ronde (XP)",
-        "pp.fast": "Snelste ronde",
-        "pp.cards": "Kaarten verzameld",
-        "pp.earned": "XP verdiend",
-        "pp.days": { one: "Dag op rij", other: "Dagen op rij" },
-        "ev.boost": "Boost",
-        "ev.penalty": "Straf",
-        "ev.need": "Nog {x} XP",
-        "ev.sure": "Zeker weten?",
-        "ev.buy": "Koop",
-        "notFound": "Nog niet gevonden",
-        "ev.market": "Avondmarkt",
-        "ev.isOn": "Staat aan op je profiel",
-        "ev.full": { one: "Je hebt al een item aan", other: "Je hebt al {n} items aan" },
-        "pk.title": "Zo verdien je nu pakjes",
-        "pk.l1": "Je hebt alle sterren van de tafels. Nieuwe pakjes verdien je nu met de sterren van delen en door te blijven spelen.",
-        "pk.l2": "Elke {x} XP die je in rondes verdient, levert een pakje op.",
-        "pk.l3": "Een snelle ronde levert ook pakjes op: onder {a} seconden 1 pakje, onder {b} seconden 2. Daarvoor heb je minstens {m} goed nodig, met minstens {t} tafels of een slimme ronde.",
-        "pk.l4": "Hoe ver je bent, zie je bij je pakjes onder \"Volgend pakje\".",
-        "pk.go": "Naar mijn pakjes",
-        "h.uitleg_pakjes_verdienen": "Uitleg pakjes verdienen",
-        "ev.isOff": "Staat uit",
-        "ev.turnOff": "Zet uit",
-        "ev.turnOn": "Zet aan",
-        "ev.bought": "Gekocht",
-        "ev.sub": "{a}/{b} gevonden · {c}/{d} aan",
-        "ev.mystery": "Geheimzinnige waren",
-        "sp.tile": "Geheim!",
-        "sp.tileSub": "Er wacht iets bijzonders op je",
-        "sp.tileSeen": "Geheime superprijs",
-        "sp.tileSeenSub": "Bekijk het nog eens",
-        "sp.tap": "Tik om te openen",
-        "sp.seal": "Een geheime boodschap!",
-        "sp.title": "Geheime superprijs!",
-        "sp.why": "Jij hebt álle avonditems verzameld én prestige 5 gehaald. Daarom mag jij een geheim weten…",
-        "sp.goal": "Haal <b>level {n}</b> in <b>prestige 5</b> en je ontgrendelt het magische <b>regenboog-eenhoornthema</b>!",
-        "sp.peek": "Voorproefje",
-        "sp.name": "🌈 Regenboog-eenhoorn 🦄",
-        "sp.prog": "Jij bent nu level {a} van {b}",
-        "sp.done": "Je hebt het gehaald! Het regenboog-eenhoornthema is van jou.",
-        "sp.shh": "Sst… niet verder vertellen! 🤫",
-        "sp.go": "Ik ga ervoor!",
-        "sp.tileGot": "Regenboog-eenhoorn",
-        "sp.tileGotSub": "Ontgrendeld! Tik om het aan of uit te zetten",
-        "sp.on": "Zet het thema aan ✨",
-        "sp.off": "Zet het thema uit",
-        "un.title": "Ontgrendeld!",
-        "un.txt": "Level {n} in prestige 5! Het magische <b>regenboog-eenhoornthema</b> is nu van jou.",
-        "un.on": "Zet het aan ✨",
-        "un.later": "Later",
-        "un.where": "Aan- of uitzetten kan altijd in Instellingen of op je profiel.",
-        "ev.yours": "Jouw avonditems",
-        "ev.onCount": "{a}/{b} aan",
-        "ev.bonusRow": "Avondbonus",
-        "ev.penaltyRow": "Avondstraf",
-        "bx.saved": "Reeks gered!",
-        "bx.unknown": "Onbekend",
-        "new": "NIEUW",
-        "bx.cards": "Boosterkaarten",
-        "bx.ariaPacks": { one: "Boosterkaarten, 1 pakje om te openen", other: "Boosterkaarten, {n} pakjes om te openen" },
-        "bx.none": "Geen pakjes",
-        "packs": { one: "1 pakje", other: "{n} pakjes" },
-        "bx.endgame": "Volgend pakje: {a} / {b} XP<br>⚡ Snelle ronde (onder {s} s) = ook pakjes",
-        "bx.play": "Speel voor pakjes",
-        "bx.earn": "Verdien een ster",
-        "bx.open": "Pakje openen",
-        "bx.find": "Vind deze kaart in een pakje",
-        "bx.had": "Al eens gevonden, nu niet in bezit",
-        "bx.have": { one: "Je hebt 1 kaart", other: "Je hebt {n} kaarten" },
-        "bx.gotIt": "Begrepen!",
-        "bx.toPack": "Naar mijn pakje",
-        "bx.startNone": "Start zonder kaarten",
-        "bx.startWith": { one: "Start met 1 kaart", other: "Start met {n} kaarten" },
-        "bx.left": { one: "Je hebt nog 1 pakje om te openen", other: "Je hebt nog {n} pakjes om te openen" },
-        "bx.pack": "Boosterpakje",
-        "bx.tapPack": "Tik op het pakje om het te openen",
-        "bx.yourCards": "Je kaarten!",
-        "bx.flip": "Tik op de kaart om hem om te draaien ({i}/3)",
-        "bx.newCard": "Nieuwe kaart! {r}. Tik om verder te gaan",
-        "bx.nextCard": "{r}! Tik om verder te gaan",
-        "bx.newCards": "Nieuwe kaarten!",
-        "bx.ready": "Ze staan klaar in je verzameling",
-        "bx.again": "Nog een pakje ({n})",
-        "bn.more": "+{n} meer",
-        "bn.resume": "Hervatten · tafel van {t} · nog {s} s",
-        "bn.saved": "Je bonusronde is bewaard. Klaar om verder te gaan?",
-        "bn.unlocked": "Gefeliciteerd! Je hebt 3 sterren in de tafel van {t} behaald. Je kunt nu een bonusronde starten.",
-        "erase": "Wissen",
-        "confirm": "Bevestigen",
-        "bn.s1": "Lekker bezig!",
-        "bn.s2": "Het gaat hard!",
-        "bn.s3": "Bijna daar!",
-        "bn.s4": "Alles geven!",
-        "bn.stop": "Stop?",
-        "bn.best": "JE BESTE BONUSRONDE TOT NU TOE!",
-        "bn.zero": "Dat was een lastige! Blijf oefenen, dan lukt het straks wel.",
-        "bn.kicker": "Bonusronde · tafel van {t}",
-        "bn.h1": "Razendsnel!",
-        "bn.h2": "Geweldig gedaan!",
-        "bn.h3": "Goed gedaan!",
-        "bn.h0": "Bonusronde voorbij",
-        "bn.faster": "Tik op het scherm om te versnellen",
-        "ch.claimed": "Kampioensbonus opgehaald",
-        "ch.claim": "Pak je bonus (+{x} XP)",
-        "ch.msg": "Alle {n} tafels op 3 sterren: {m} van de {m}! Jij kent de tafels van 1 tot en met {n} door en door. Hartelijk gefeliciteerd!",
-        "st.rangeWho": "Tot welke tafel oefent {name}?",
-        "st.rangeYou": "Tot welke tafel oefen je?",
-        "st.rangeNote": "Je sterren, pakjes en bonusrondes blijven bewaard. Elke ster levert maar één keer iets op.",
-        "st.lockLeft": { one: "Wisselen kan weer over ongeveer 1 uur.", other: "Wisselen kan weer over ongeveer {n} uur." },
-        "st.wait": "Daarna kun je {n} uur niet wisselen.",
-        "st.to10": "Tot en met 10 oefenen? De tafels van 11 en 12 en alle sommen met 11 of 12 verdwijnen dan uit de vragen, de tafelknoppen en de heatmap. Je sterren, pakjes en bonusrondes blijven bewaard; elke ster levert maar één keer iets op. {wait}",
-        "st.to12": "Tot en met 12 oefenen? De tafels van 11 en 12 en alle sommen met 11 of 12 komen erbij, dus je sterren staan misschien tijdelijk lager. Je pakjes en bonusrondes blijven bewaard; elke ster levert maar één keer iets op. {wait}",
-        "h.instellingen": "Instellingen",
-        "h.tafels_oefenen": "Tafels Oefenen",
-        "h.wie_speelt_er": "Wie speelt er?",
-        "h.hoe_heet_je": "Hoe heet je?",
-        "h.naam": "Naam",
-        "h.kies_je_held": "Kies je held",
-        "h.terug": "Terug",
-        "h.maak_profiel": "Maak profiel",
-        "h.profielen_beheren": "✏️ Profielen beheren",
-        "h.tafelkampioen": "TAFELKAMPIOEN!",
-        "h.alle_12_tafels_op_3_sterren_36_van_d": "Alle 12 tafels op 3 sterren: 36 van de 36! Jij kent de tafels van 1 tot en met 12 door en door. Hartelijk gefeliciteerd!",
-        "h.pak_je_bonus_5_000_xp": "🎁 Pak je bonus (+5.000 XP)",
-        "h.nog_een_keer": "✨ Nog een keer",
-        "h.terug2": "← Terug",
-        "h.boosters": "📦 Boosters",
-        "h.geen_pakjes": "Geen pakjes",
-        "h.pakje_openen": "Pakje openen",
-        "h.verzameling": "📚 Verzameling",
-        "h.instellingen2": "⚙️ Instellingen",
-        "h.audio": "🔊 Audio",
-        "h.effecten": "Effecten",
-        "h.volume_geluidseffecten": "Volume geluidseffecten",
-        "h.menu": "Menu",
-        "h.volume_menumuziek": "Volume menumuziek",
-        "h.muziek": "Muziek",
-        "h.volume_muziek_tijdens_een_ronde": "Volume muziek tijdens een ronde",
-        "h.effecten2": "✨ Effecten",
-        "h.rustige_modus": "🌿 Rustige modus",
-        "h.alles_hieronder_uit": "Alles hieronder uit",
-        "h.rustige_modus2": "Rustige modus",
-        "h.deeltjes_en_vuurwerk": "Deeltjes en vuurwerk",
-        "h.confetti_munten_edelstenen_vuur": "Confetti, munten, edelstenen, vuur",
-        "h.flitsen_schudden_en_trillen": "Flitsen, schudden en trillen",
-        "h.schermflits_schudden_telefoon_trilt": "Schermflits, schudden, telefoon trilt",
-        "h.bewegende_animaties": "Bewegende animaties",
-        "h.pulserende_knoppen_sterren_randen_na": "Pulserende knoppen, sterren, randen, namen",
-        "h.kerstsfeer": "🎄 Kerstsfeer",
-        "h.kerstthema": "Kerstsfeer",
-        "h.eenhoorn": "🦄 Regenboog-eenhoorn",
-        "h.eenhoornthema": "Regenboog-eenhoorn",
-        "h.taal": "🌐 Taal",
-        "h.tafels": "🔢 Tafels",
-        "h.tot_en_met_10": "Tot en met 10",
-        "h.tot_en_met_12": "Tot en met 12",
-        "h.ja_wissel": "Ja, wissel",
-        "h.nee": "Nee",
-        "h.i_over_de_app": "ℹ️ Over de app",
-        "h.versie_van_de_app": "Versie van de app",
-        "h.privacy": "🔒 Privacy",
-        "h.deze_app_verzamelt_geen_gegevens_nam": "Deze app verzamelt geen gegevens. Namen, voortgang en instellingen blijven alleen op dit toestel. Er zijn geen advertenties, geen accounts en niets wordt naar internet gestuurd.",
-        "h.mijn_profiel": "👤 Mijn profiel",
-        "h.statistieken": "📊 Statistieken",
-        "h.naar_de_puntenwinkel": "Naar de puntenwinkel",
-        "h.koop_upgrades": "Koop upgrades",
-        "h.xp_die_je_kunt_besteden": "XP die je kunt besteden",
-        "h.naar_de_avondmarkt": "Naar de avondmarkt",
-        "h.geheimzinnige_waren": "Geheimzinnige waren",
-        "h.andere_speler_kiezen": "Andere speler kiezen",
-        "h.puntenwinkel": "Puntenwinkel",
-        "h.soorten_upgrades": "Soorten upgrades",
-        "h.helden": "Helden",
-        "h.van_jou": "van jou",
-        "h.je_level_blijft_altijd_staan_alleen": "Je level blijft altijd staan. Alleen je te besteden XP gaat eraf.",
-        "h.avondmarkt": "Avondmarkt",
-        "h.nieuwe_waren_over": "Nieuwe waren over",
-        "h.vanavond_te_koop": "Vanavond te koop",
-        "h.jouw_verzameling": "Jouw collectie",
-        "h.elk_item_geeft_een_boost_en_een_stra": "Elk item geeft een boost én een straf. Op je profiel zet je er één tegelijk aan.",
-        "h.de_avondmarkt": "De avondmarkt",
-        "h.hier_verkopen_schimmige_kooplieden_b": "Hier verkopen schimmige kooplieden bijzondere spullen. Elk item geeft je een boost, maar vraagt er ook iets voor terug.",
-        "h.elke_dag_liggen_er_3_nieuwe_items_ze": "Elke dag liggen er 3 nieuwe items. Ze zijn duur en blijven van jou. Zet ze in je collectie aan of uit, één tegelijk.",
-        "h.naar_binnen": "Naar binnen",
-        "h.boosterkaarten": "Boosterkaarten",
-        "h.overzicht_bekijken": "Overzicht bekijken",
-        "h.overzicht": "Overzicht",
-        "h.volledig_scherm": "Volledig scherm",
-        "h.mijn_profiel2": "Mijn profiel",
-        "h.speler": "Speler",
-        "h.hoe_wil_je_antwoorden": "Hoe wil je antwoorden?",
-        "h.invoermethode": "Invoermethode",
-        "h.meerkeuze": "Meerkeuze",
-        "h.cijfers": "Cijfers",
-        "h.kies_je_tafels": "Kies je tafels",
-        "h.alles": "Alles",
-        "h.niets": "Niets",
-        "h.tafels_1_tot_en_met_12": "Tafels 1 tot en met 12",
-        "h.kies_minimaal_1_tafel_om_de_ronde_te": "Kies minimaal 1 tafel om de ronde te starten.",
-        "h.bonusronde_starten": "Bonusronde starten",
-        "h.bonusronde": "Bonusronde",
-        "h.tafel_van_7": "Tafel van 7",
-        "h.slimme_ronde_oefen_je_zwakke_plekken": "Slimme ronde: oefen je zwakke plekken",
-        "h.slimme_ronde": "Slimme ronde",
-        "h.start": "Start",
-        "h.installeer_app": "Installeer app",
-        "h.ronde_afbreken": "Ronde afbreken",
-        "h.terug_naar_startscherm": "Terug naar startscherm",
-        "h.ervaringsbalk": "Ervaringsbalk",
-        "h.ingezette_kaarten": "Ingezette kaarten",
-        "h.actieve_avonditems": "Actieve avonditems",
-        "h.5_op_een_rij": "🔥 5 OP EEN RIJ!",
-        "h.goed": "Goed!",
-        "h.wissen": "Wissen",
-        "h.bevestigen": "Bevestigen",
-        "h.rondeoverzicht": "Rondeoverzicht",
-        "h.ronde_voltooid": "Ronde voltooid!",
-        "h.sterren_voor_deze_ronde": "Sterren voor deze ronde",
-        "h.tik_om_over_te_slaan": "Tik om over te slaan",
-        "h.home": "Home",
-        "h.statistieken2": "Statistieken",
-        "h.bonusronde_stoppen": "Bonusronde stoppen",
-        "h.sec": "sec",
-        "h.aantal_goed": "Aantal goed",
-        "h.probeer_zoveel_mogelijk_sommen_op_te": "Probeer zoveel mogelijk sommen op te lossen in 1 minuut. Zet 'm op!",
-        "h.start2": "Start!",
-        "h.pauze": "Pauze",
-        "h.de_tijd_staat_stil_klaar_om_verder_t": "De tijd staat stil. Klaar om verder te gaan?",
-        "h.verder": "Verder",
-        "h.tijd": "TIJD!",
-        "h.bonusronde_klaar": "Bonusronde klaar",
-        "h.bonusronde_tafel_van_7": "Bonusronde · tafel van 7",
-        "h.tijd_is_om": "Tijd is om!",
-        "h.sommen_goed": "sommen goed",
-        "h.250_xp": "× 250 XP =",
-        "h.tik_op_het_scherm_om_te_versnellen": "Tik op het scherm om te versnellen",
-        "h.score": "Score",
-        "h.totale_tijd": "Totale tijd",
-        "h.fout_beantwoord_in_deze_ronde": "Fout beantwoord in deze ronde:",
-        "h.1212_heatmap": "12×12 Heatmap",
-        "h.wis_statistieken": "Wis statistieken",
-        "h.alle_statistieken_wissen": "Alle statistieken wissen?",
-        "h.ja_wis": "Ja, wis",
-        "h.nieuw": "Nieuw",
-        "h.gekend": "Gekend",
-        "h.bijna": "Bijna",
-        "h.oefenen": "Oefenen",
-        "h.tik_op_een_vakje_in_de_heatmap_voor": "Tik op een vakje in de heatmap voor details.",
-        "h.home2": "🏠 Home",
-        "h.zelfde_ronde_nogmaals": "↻ Zelfde ronde nogmaals",
-        "h.boosterkaarten_inzetten": "Boosterkaarten inzetten",
-        "h.kaarten_inzetten": "📦 Kaarten inzetten?",
-        "h.annuleren": "Annuleren",
-        "h.kies_maximaal_3_kaarten_voor_deze_ro": "Kies maximaal 3 kaarten voor deze ronde. Ingezette kaarten zijn op zodra de ronde begint, ook als je stopt.",
-        "h.start_zonder_kaarten": "Start zonder kaarten",
-        "h.uitleg_boosterpakjes": "Uitleg boosterpakjes",
-        "h.je_eerste_boosterpakje": "Je eerste boosterpakje!",
-        "h.voor_elke_tafelster_die_je_verdient": "Voor elke tafelster die je verdient krijg je een pakje met 3 kaarten.",
-        "h.zet_voor_een_ronde_maximaal_3_kaarte": "Zet vóór een ronde maximaal 3 kaarten in voor extra XP en bonussen.",
-        "h.een_ingezette_kaart_is_op_na_een_vol": "Een ingezette kaart is op zodra de ronde begint. Zeldzamere kaarten geven grotere bonussen.",
-        "h.welke_kaarten_je_krijgt_ligt_niet_va": "Welke kaarten je krijgt, ligt niet vast. Zeldzame kaarten zijn lastiger te vinden.",
-        "h.naar_mijn_pakje": "Naar mijn pakje",
-        "h.bonusronde_beschikbaar": "Bonusronde beschikbaar",
-        "h.bonusronde2": "Bonusronde!",
-        "h.later": "Later",
-        "h.avondmarkt_geopend": "Avondmarkt geopend",
-        "h.de_avondmarkt_is_open": "De avondmarkt is open",
-        "h.op_level_20_verschijnt_er_s_avonds_e": "Op level 20 verschijnt er 's avonds een geheimzinnige markt. Kooplieden verkopen er bijzondere items, met een boost én een prijs.",
-        "h.puntenwinkel_uitgelegd": "Puntenwinkel uitgelegd",
-        "h.versier_je_profiel": "Versier je profiel!",
-        "h.je_hebt_al_flink_wat_xp_verdiend": "Je hebt al flink wat XP verdiend. Met die XP kun je in de puntenwinkel je profiel versieren. Tik bovenaan op je profielfoto om naar je profiel te gaan.",
-        "h.naar_mijn_profiel": "Naar mijn profiel",
-        "h.profielfoto_bekijken": "Profielfoto bekijken",
-        "h.kaart_bekijken": "Kaart bekijken",
-        "h.sluiten": "Sluiten",
-        "h.boosterpakje_openen": "Boosterpakje openen",
-        "h.overslaan": "Overslaan",
-        "h.boosterpakje": "Boosterpakje",
-        "h.tik_op_het_pakje_om_het_te_openen": "Tik op het pakje om het te openen",
-        "h.nog_een_pakje": "Nog een pakje",
-        "h.klaar": "Klaar",
-        "app.title": "Tafels Oefenen"
-    },
-    en: {
+    <script type="application/json" id="i18n-en">
+    {
         "ny.eve": "🎆 New Year's Eve!",
-        "ny.hours": { one: "1 hour to go until {y}!", other: "{n} hours to go until {y}!" },
-        "ny.mins": { one: "1 minute to go until {y}!", other: "{n} minutes to go until {y}!" },
+        "ny.hours": { "one": "1 hour to go until {y}!", "other": "{n} hours to go until {y}!" },
+        "ny.mins": { "one": "1 minute to go until {y}!", "other": "{n} minutes to go until {y}!" },
         "ny.new": "Happy New Year!",
         "app.title": "Times Tables",
         "music.off": "Off",
-        "days": { one: "{n} day", other: "{n} days" },
+        "days": { "one": "{n} day", "other": "{n} days" },
         "vx.correct": "Correct answers",
         "vx.correctSub": "{a} of {b} correct × 20 XP",
         "vx.speed": "Speed bonus",
         "vx.speedSub": "{n}× answered fast · 2.5× XP",
         "vx.streak": "Streak bonus",
         "vx.streakSub": "Best streak: {n} in a row",
-        "vx.chests": { one: "Treasure chest", other: "Treasure chests" },
-        "sums": { one: "{n} sum", other: "{n} sums" },
+        "vx.chests": { "one": "Treasure chest", "other": "Treasure chests" },
+        "sums": { "one": "{n} sum", "other": "{n} sums" },
         "vx.perfect": "Perfect round",
         "vx.perfectSub": "{a} of {a} correct!",
         "vx.typed": "Typing bonus",
@@ -5690,29 +5184,29 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "tableOf": "{t} times table",
         "vx.newStar": "new table star!",
         "vx.moreStarsSub": "Your tables keep getting stronger",
-        "vx.moreStars": { one: "1 more table star", other: "{n} more table stars" },
+        "vx.moreStars": { "one": "1 more table star", "other": "{n} more table stars" },
         "vx.boost": "Booster bonus",
         "vx.timeSub": "Round in {s} s · {p} on everything",
         "aria.tables": "Tables 1 to {n}",
         "vx.sr": "Round complete. Total {x} XP and {s}.",
-        "stars": { one: "{n} star", other: "{n} stars" },
+        "stars": { "one": "{n} star", "other": "{n} stars" },
         "vx.record": "New XP record",
         "vx.faster": "Faster than last time",
         "vx.h.perfect": "UNBEATABLE!",
         "vx.h.great": "Amazing round!",
         "vx.h.done": "Round complete!",
-        "vx.fastPacks": { one: "⚡ Fast round! Open pack", other: "⚡ Fast round! {n} packs" },
-        "vx.newPacks": { one: "1 new pack! Open", other: "{n} new packs! Open" },
+        "vx.fastPacks": { "one": "⚡ Fast round! Open pack", "other": "⚡ Fast round! {n} packs" },
+        "vx.newPacks": { "one": "1 new pack! Open", "other": "{n} new packs! Open" },
         "vx.skip": "Tap to skip",
         "hm.new": "New",
         "hm.fast": "Known",
         "hm.slow": "Almost",
-        "hm.need": { one: "1 more right answer until known", other: "{n} more right answers until known" },
+        "hm.need": { "one": "1 more right answer until known", "other": "{n} more right answers until known" },
         "hm.hard": "Practise",
         "qc.hard": "Spicy",
         "qc.boss": "Boss",
         "hm.notAsked": "Not asked yet",
-        "hm.asked": { one: "Asked 1×", other: "Asked {n}×" },
+        "hm.asked": { "one": "Asked 1×", "other": "Asked {n}×" },
         "hm.right": "{n} right",
         "hm.wrong": "{n} wrong",
         "hm.avg": "avg.",
@@ -5721,7 +5215,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "sum.record": "New XP record!",
         "sum.faster": "Faster than last time!",
         "sum.level": "Level {n}!",
-        "sum.days": { one: "{n} day in a row", other: "{n} days in a row" },
+        "sum.days": { "one": "{n} day in a row", "other": "{n} days in a row" },
         "hm.tip": "Tap a square in the heatmap for details.",
         "hm.cleared": "Statistics cleared.",
         "hm.holdHint": "Hold for 5 seconds",
@@ -5844,7 +5338,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "chc.time": "from start to champion",
         "chc.practice": "practice time",
         "chc.level": "your level",
-        "chc.hours": { one: "{n} hour", other: "{n} hours" },
+        "chc.hours": { "one": "{n} hour", "other": "{n} hours" },
         "chc.hm": "{h} h {m} min",
         "chc.min": "{m} min",
         "chc.foot": "Times tables 1 to {n} · {m}/{m} ⭐",
@@ -5903,7 +5397,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "pp.fast": "Fastest round",
         "pp.cards": "Cards collected",
         "pp.earned": "XP earned",
-        "pp.days": { one: "Day in a row", other: "Days in a row" },
+        "pp.days": { "one": "Day in a row", "other": "Days in a row" },
         "ev.boost": "Boost",
         "ev.penalty": "Penalty",
         "ev.need": "{x} XP to go",
@@ -5912,7 +5406,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "notFound": "Not found yet",
         "ev.market": "Night market",
         "ev.isOn": "On for your profile",
-        "ev.full": { one: "You already have an item on", other: "You already have {n} items on" },
+        "ev.full": { "one": "You already have an item on", "other": "You already have {n} items on" },
         "pk.title": "How you earn packs now",
         "pk.l1": "You have all the times table stars. You now earn new packs with the division stars and by playing on.",
         "pk.l2": "Every {x} XP you earn in rounds gives you a pack.",
@@ -5958,21 +5452,21 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "bx.unknown": "Unknown",
         "new": "NEW",
         "bx.cards": "Booster cards",
-        "bx.ariaPacks": { one: "Booster cards, 1 pack to open", other: "Booster cards, {n} packs to open" },
+        "bx.ariaPacks": { "one": "Booster cards, 1 pack to open", "other": "Booster cards, {n} packs to open" },
         "bx.none": "No packs",
-        "packs": { one: "1 pack", other: "{n} packs" },
+        "packs": { "one": "1 pack", "other": "{n} packs" },
         "bx.endgame": "Next pack: {a} / {b} XP<br>⚡ Fast round (under {s} s) = packs too",
         "bx.play": "Play for packs",
         "bx.earn": "Earn a star",
         "bx.open": "Open pack",
         "bx.find": "Find this card in a pack",
         "bx.had": "Found before, not in your hand now",
-        "bx.have": { one: "You have 1 card", other: "You have {n} cards" },
+        "bx.have": { "one": "You have 1 card", "other": "You have {n} cards" },
         "bx.gotIt": "Got it!",
         "bx.toPack": "To my pack",
         "bx.startNone": "Start without cards",
-        "bx.startWith": { one: "Start with 1 card", other: "Start with {n} cards" },
-        "bx.left": { one: "You still have 1 pack to open", other: "You still have {n} packs to open" },
+        "bx.startWith": { "one": "Start with 1 card", "other": "Start with {n} cards" },
+        "bx.left": { "one": "You still have 1 pack to open", "other": "You still have {n} packs to open" },
         "bx.pack": "Booster pack",
         "bx.tapPack": "Tap the pack to open it",
         "bx.yourCards": "Your cards!",
@@ -6007,7 +5501,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.rangeWho": "Up to which table does {name} practise?",
         "st.rangeYou": "Up to which table do you practise?",
         "st.rangeNote": "Your stars, packs and bonus rounds are kept. Each star only gives a reward once.",
-        "st.lockLeft": { one: "You can switch again in about 1 hour.", other: "You can switch again in about {n} hours." },
+        "st.lockLeft": { "one": "You can switch again in about 1 hour.", "other": "You can switch again in about {n} hours." },
         "st.wait": "After that you can't switch for {n} hours.",
         "st.to10": "Practise up to 10? The 11 and 12 times tables and all sums with 11 or 12 then disappear from the questions, the table buttons and the heatmap. Your stars, packs and bonus rounds are kept; each star only gives a reward once. {wait}",
         "st.to12": "Practise up to 12? The 11 and 12 times tables and all sums with 11 or 12 are added, so your stars may be lower for a while. Your packs and bonus rounds are kept; each star only gives a reward once. {wait}",
@@ -6038,6 +5532,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.muziek": "Music",
         "h.volume_muziek_tijdens_een_ronde": "Music volume during a round",
         "h.effecten2": "✨ Effects",
+        "h.zuinige_stand": "🍃 Economy mode",
+        "h.zuinig_uitleg": "Turns on by itself if the device stutters",
+        "h.zuinige_stand2": "Economy mode",
         "h.rustige_modus": "🌿 Calm mode",
         "h.alles_hieronder_uit": "Everything below off",
         "h.rustige_modus2": "Calm mode",
@@ -6533,23 +6030,25 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "item.bt_aurora.desc": "Colours slowly drifting back and forth.",
         "item.bt_rainbow.name": "Rainbow",
         "item.bt_rainbow.desc": "Buttons that turn through all the colours."
-    },
-    de: {
+    }
+    </script>
+    <script type="application/json" id="i18n-de">
+    {
         "ny.eve": "🎆 Silvester!",
-        "ny.hours": { one: "Noch 1 Stunde bis {y}!", other: "Noch {n} Stunden bis {y}!" },
-        "ny.mins": { one: "Noch 1 Minute bis {y}!", other: "Noch {n} Minuten bis {y}!" },
+        "ny.hours": { "one": "Noch 1 Stunde bis {y}!", "other": "Noch {n} Stunden bis {y}!" },
+        "ny.mins": { "one": "Noch 1 Minute bis {y}!", "other": "Noch {n} Minuten bis {y}!" },
         "ny.new": "Frohes neues Jahr!",
         "app.title": "Einmaleins üben",
         "music.off": "Aus",
-        "days": { one: "{n} Tag", other: "{n} Tage" },
+        "days": { "one": "{n} Tag", "other": "{n} Tage" },
         "vx.correct": "Richtige Antworten",
         "vx.correctSub": "{a} von {b} richtig × 20 XP",
         "vx.speed": "Tempobonus",
         "vx.speedSub": "{n}× schnell geantwortet · 2,5× XP",
         "vx.streak": "Serienbonus",
         "vx.streakSub": "Beste Serie: {n} am Stück",
-        "vx.chests": { one: "Schatztruhe", other: "Schatztruhen" },
-        "sums": { one: "{n} Aufgabe", other: "{n} Aufgaben" },
+        "vx.chests": { "one": "Schatztruhe", "other": "Schatztruhen" },
+        "sums": { "one": "{n} Aufgabe", "other": "{n} Aufgaben" },
         "vx.perfect": "Perfekte Runde",
         "vx.perfectSub": "{a} von {a} richtig!",
         "vx.typed": "Tippbonus",
@@ -6559,29 +6058,29 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "tableOf": "{t}er-Reihe",
         "vx.newStar": "neuer Reihenstern!",
         "vx.moreStarsSub": "Deine Reihen werden immer stärker",
-        "vx.moreStars": { one: "Noch 1 Reihenstern", other: "Noch {n} Reihensterne" },
+        "vx.moreStars": { "one": "Noch 1 Reihenstern", "other": "Noch {n} Reihensterne" },
         "vx.boost": "Boosterbonus",
         "vx.timeSub": "Runde in {s} s · {p} auf alles",
         "aria.tables": "Reihen 1 bis {n}",
         "vx.sr": "Runde fertig. Insgesamt {x} XP und {s}.",
-        "stars": { one: "{n} Stern", other: "{n} Sterne" },
+        "stars": { "one": "{n} Stern", "other": "{n} Sterne" },
         "vx.record": "Neuer XP-Rekord",
         "vx.faster": "Schneller als letztes Mal",
         "vx.h.perfect": "UNSCHLAGBAR!",
         "vx.h.great": "Super Runde!",
         "vx.h.done": "Runde geschafft!",
-        "vx.fastPacks": { one: "⚡ Schnelle Runde! Päckchen öffnen", other: "⚡ Schnelle Runde! {n} Päckchen" },
-        "vx.newPacks": { one: "1 neues Päckchen! Öffnen", other: "{n} neue Päckchen! Öffnen" },
+        "vx.fastPacks": { "one": "⚡ Schnelle Runde! Päckchen öffnen", "other": "⚡ Schnelle Runde! {n} Päckchen" },
+        "vx.newPacks": { "one": "1 neues Päckchen! Öffnen", "other": "{n} neue Päckchen! Öffnen" },
         "vx.skip": "Tippen zum Überspringen",
         "hm.new": "Neu",
         "hm.fast": "Gekonnt",
         "hm.slow": "Fast geschafft",
-        "hm.need": { one: "noch 1× richtig bis gekonnt", other: "noch {n}× richtig bis gekonnt" },
+        "hm.need": { "one": "noch 1× richtig bis gekonnt", "other": "noch {n}× richtig bis gekonnt" },
         "hm.hard": "Üben",
         "qc.hard": "Scharf",
         "qc.boss": "Endgegner",
         "hm.notAsked": "Noch nicht gefragt",
-        "hm.asked": { one: "1× gefragt", other: "{n}× gefragt" },
+        "hm.asked": { "one": "1× gefragt", "other": "{n}× gefragt" },
         "hm.right": "{n} richtig",
         "hm.wrong": "{n} falsch",
         "hm.avg": "Ø",
@@ -6590,7 +6089,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "sum.record": "Neuer XP-Rekord!",
         "sum.faster": "Schneller als letztes Mal!",
         "sum.level": "Level {n}!",
-        "sum.days": { one: "{n} Tag in Folge", other: "{n} Tage in Folge" },
+        "sum.days": { "one": "{n} Tag in Folge", "other": "{n} Tage in Folge" },
         "hm.tip": "Tippe auf ein Feld der Heatmap für Details.",
         "hm.cleared": "Statistik gelöscht.",
         "hm.holdHint": "5 Sekunden halten",
@@ -6713,7 +6212,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "chc.time": "vom Start bis zum Meister",
         "chc.practice": "Übungszeit",
         "chc.level": "dein Level",
-        "chc.hours": { one: "{n} Stunde", other: "{n} Stunden" },
+        "chc.hours": { "one": "{n} Stunde", "other": "{n} Stunden" },
         "chc.hm": "{h} Std. {m} Min.",
         "chc.min": "{m} Min.",
         "chc.foot": "Reihen 1 bis {n} · {m}/{m} ⭐",
@@ -6772,7 +6271,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "pp.fast": "Schnellste Runde",
         "pp.cards": "Karten gesammelt",
         "pp.earned": "XP verdient",
-        "pp.days": { one: "Tag in Folge", other: "Tage in Folge" },
+        "pp.days": { "one": "Tag in Folge", "other": "Tage in Folge" },
         "ev.boost": "Boost",
         "ev.penalty": "Strafe",
         "ev.need": "Noch {x} XP",
@@ -6781,7 +6280,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "notFound": "Noch nicht gefunden",
         "ev.market": "Nachtmarkt",
         "ev.isOn": "In deinem Profil an",
-        "ev.full": { one: "Du hast schon ein Item an", other: "Du hast schon {n} Items an" },
+        "ev.full": { "one": "Du hast schon ein Item an", "other": "Du hast schon {n} Items an" },
         "pk.title": "So verdienst du jetzt Päckchen",
         "pk.l1": "Du hast alle Sterne der Reihen. Neue Päckchen verdienst du jetzt mit den Sternen beim Teilen und indem du weiterspielst.",
         "pk.l2": "Für alle {x} XP, die du in Runden verdienst, bekommst du ein Päckchen.",
@@ -6827,21 +6326,21 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "bx.unknown": "Unbekannt",
         "new": "NEU",
         "bx.cards": "Boosterkarten",
-        "bx.ariaPacks": { one: "Boosterkarten, 1 Päckchen zum Öffnen", other: "Boosterkarten, {n} Päckchen zum Öffnen" },
+        "bx.ariaPacks": { "one": "Boosterkarten, 1 Päckchen zum Öffnen", "other": "Boosterkarten, {n} Päckchen zum Öffnen" },
         "bx.none": "Keine Päckchen",
-        "packs": { one: "1 Päckchen", other: "{n} Päckchen" },
+        "packs": { "one": "1 Päckchen", "other": "{n} Päckchen" },
         "bx.endgame": "Nächstes Päckchen: {a} / {b} XP<br>⚡ Schnelle Runde (unter {s} s) = auch Päckchen",
         "bx.play": "Spiel für Päckchen",
         "bx.earn": "Verdiene einen Stern",
         "bx.open": "Päckchen öffnen",
         "bx.find": "Finde diese Karte in einem Päckchen",
         "bx.had": "Schon gefunden, gerade nicht im Besitz",
-        "bx.have": { one: "Du hast 1 Karte", other: "Du hast {n} Karten" },
+        "bx.have": { "one": "Du hast 1 Karte", "other": "Du hast {n} Karten" },
         "bx.gotIt": "Alles klar!",
         "bx.toPack": "Zu meinem Päckchen",
         "bx.startNone": "Ohne Karten starten",
-        "bx.startWith": { one: "Mit 1 Karte starten", other: "Mit {n} Karten starten" },
-        "bx.left": { one: "Du hast noch 1 Päckchen zum Öffnen", other: "Du hast noch {n} Päckchen zum Öffnen" },
+        "bx.startWith": { "one": "Mit 1 Karte starten", "other": "Mit {n} Karten starten" },
+        "bx.left": { "one": "Du hast noch 1 Päckchen zum Öffnen", "other": "Du hast noch {n} Päckchen zum Öffnen" },
         "bx.pack": "Boosterpäckchen",
         "bx.tapPack": "Tippe auf das Päckchen, um es zu öffnen",
         "bx.yourCards": "Deine Karten!",
@@ -6876,7 +6375,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.rangeWho": "Bis zu welcher Reihe übt {name}?",
         "st.rangeYou": "Bis zu welcher Reihe übst du?",
         "st.rangeNote": "Deine Sterne, Päckchen und Bonusrunden bleiben erhalten. Jeder Stern bringt nur einmal etwas.",
-        "st.lockLeft": { one: "Wechseln geht wieder in etwa 1 Stunde.", other: "Wechseln geht wieder in etwa {n} Stunden." },
+        "st.lockLeft": { "one": "Wechseln geht wieder in etwa 1 Stunde.", "other": "Wechseln geht wieder in etwa {n} Stunden." },
         "st.wait": "Danach kannst du {n} Stunden nicht wechseln.",
         "st.to10": "Bis 10 üben? Die 11er- und 12er-Reihe und alle Aufgaben mit 11 oder 12 verschwinden dann aus den Fragen, den Reihen-Knöpfen und der Heatmap. Deine Sterne, Päckchen und Bonusrunden bleiben erhalten; jeder Stern bringt nur einmal etwas. {wait}",
         "st.to12": "Bis 12 üben? Die 11er- und 12er-Reihe und alle Aufgaben mit 11 oder 12 kommen dazu, deshalb sind deine Sterne vielleicht eine Weile niedriger. Deine Päckchen und Bonusrunden bleiben erhalten; jeder Stern bringt nur einmal etwas. {wait}",
@@ -6907,6 +6406,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.muziek": "Musik",
         "h.volume_muziek_tijdens_een_ronde": "Lautstärke Musik während einer Runde",
         "h.effecten2": "✨ Effekte",
+        "h.zuinige_stand": "🍃 Sparmodus",
+        "h.zuinig_uitleg": "Geht von selbst an, wenn das Gerät ruckelt",
+        "h.zuinige_stand2": "Sparmodus",
         "h.rustige_modus": "🌿 Ruhiger Modus",
         "h.alles_hieronder_uit": "Alles darunter aus",
         "h.rustige_modus2": "Ruhiger Modus",
@@ -7124,9 +6626,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "card.xp50.text": "+75 % XP auf jede richtige Antwort",
         "card.speed200.name": "Blitzschlag",
         "card.speed200.text": "Tempobonus +350 %",
-        "card.hard200.name": "Drachen\u00adzähmer",
+        "card.hard200.name": "Drachen­zähmer",
         "card.hard200.text": "+300 % XP auf scharfe Aufgaben und Endgegner",
-        "card.chest3.name": "Schatz\u00adkammer",
+        "card.chest3.name": "Schatz­kammer",
         "card.chest3.text": "Schatztruhen bringen 5× so viel",
         "card.perfect2.name": "Kronenbonus",
         "card.perfect2.text": "Perfekte Runde: +1.000 XP extra",
@@ -7136,7 +6638,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "card.star100.text": "Neuer Reihenstern: +150 % Sternbonus",
         "card.team.name": "Teamgeist",
         "card.team.text": "Für jede weitere eingesetzte Karte: +20 % XP auf richtige Antworten",
-        "card.boss.name": "Endgegner\u00adbrecher",
+        "card.boss.name": "Endgegner­brecher",
         "card.boss.text": "Richtige Antwort bei einem Endgegner: +150 XP",
         "card.rainbow.name": "Farbset",
         "card.rainbow.text": "3 Karten verschiedener Seltenheit: +500 XP",
@@ -7144,11 +6646,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "card.perftime.text": "Perfekte Runde mit Zeitbonus: +600 XP",
         "card.xp100.name": "Goldene Runde",
         "card.xp100.text": "+150 % XP auf jede richtige Antwort",
-        "card.hard300.name": "Endgegner\u00adjäger",
+        "card.hard300.name": "Endgegner­jäger",
         "card.hard300.text": "+500 % XP auf scharfe Aufgaben und Endgegner",
-        "card.chest5.name": "Drachen\u00adschatz",
+        "card.chest5.name": "Drachen­schatz",
         "card.chest5.text": "Schatztruhen bringen 8× so viel",
-        "card.speed400.name": "Kometen\u00adfinger",
+        "card.speed400.name": "Kometen­finger",
         "card.speed400.text": "Tempobonus +700 %",
         "card.hot.name": "Feuerschweif",
         "card.hot.text": "Ab einer Serie von 10: +60 % XP auf richtige Antworten",
@@ -7403,6 +6905,525 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "item.bt_rainbow.name": "Regenbogen",
         "item.bt_rainbow.desc": "Knöpfe, die durch alle Farben laufen."
     }
+    </script>
+    <script>
+    /* ===== Talen: Nederlands, Engels en Duits =====
+       _t('sleutel', { n: 3 }) geeft de tekst in de gekozen taal ({n}, {x}, ... worden ingevuld; een tekst met one/other is
+       enkelvoud/meervoud en kiest op n). _n(getal) en _d(getal, min, max) schrijven getallen zoals de taal dat doet.
+       Nieuwe tekst? Zet hem in alle drie de woordenboeken onder dezelfde sleutel. Engels en Duits staan hierboven als JSON: de telefoon
+       leest alleen de taal die gekozen is, dat scheelt bij het opstarten. Nederlands staat hieronder en vult aan wat ergens ontbreekt.        Sleutels die met h. beginnen zijn teksten uit de vaste HTML: _applyI18n zoekt de Nederlandse tekst op en zet de vertaling neer.
+       Namen en teksten van kaarten, winkelitems en avonditems staan in het Nederlands in de code; en/de vullen ze aan via _loc.
+       De keuze staat in localStorage (tafels_lang_v1); zonder keuze volgt de app de taal van de telefoon (anders Engels). */
+    var I18N_DICT = {
+    nl: {
+        "ny.eve": "🎆 Oudejaarsavond!",
+        "ny.hours": { one: "Nog 1 uur tot {y}!", other: "Nog {n} uur tot {y}!" },
+        "ny.mins": { one: "Nog 1 minuut tot {y}!", other: "Nog {n} minuten tot {y}!" },
+        "ny.new": "Gelukkig nieuwjaar!",
+        "music.off": "Uit",
+        "days": { one: "{n} dag", other: "{n} dagen" },
+        "vx.correct": "Goede antwoorden",
+        "vx.correctSub": "{a} van {b} goed × 20 XP",
+        "vx.speed": "Snelheidsbonus",
+        "vx.speedSub": "{n}× snel beantwoord · 2,5× XP",
+        "vx.streak": "Reeksbonus",
+        "vx.streakSub": "Beste reeks: {n} op een rij",
+        "vx.chests": { one: "Schatkist", other: "Schatkisten" },
+        "sums": { one: "{n} som", other: "{n} sommen" },
+        "vx.perfect": "Perfecte ronde",
+        "vx.perfectSub": "{a} van {a} goed!",
+        "vx.typed": "Typbonus",
+        "vx.typedSub": "Alles zelf getypt, uit je hoofd",
+        "vx.smart": "Slimme ronde",
+        "vx.smartSub": "Bonus voor oefenen op je zwakke plekken",
+        "tableOf": "Tafel van {t}",
+        "vx.newStar": "nieuwe tafelster!",
+        "vx.moreStarsSub": "Je tafels worden steeds sterker",
+        "vx.moreStars": { one: "Nog 1 tafelster", other: "Nog {n} tafelsterren" },
+        "vx.boost": "Boosterbonus",
+        "vx.timeSub": "Ronde in {s} s · {p} op alles",
+        "aria.tables": "Tafels 1 tot en met {n}",
+        "vx.sr": "Ronde klaar. Totaal {x} XP en {s}.",
+        "stars": { one: "{n} ster", other: "{n} sterren" },
+        "vx.record": "Nieuw XP-record",
+        "vx.faster": "Sneller dan vorige keer",
+        "vx.h.perfect": "ONVERSLAANBAAR!",
+        "vx.h.great": "Geweldige ronde!",
+        "vx.h.done": "Ronde voltooid!",
+        "vx.fastPacks": { one: "⚡ Snelle ronde! Pakje openen", other: "⚡ Snelle ronde! {n} pakjes" },
+        "vx.newPacks": { one: "1 nieuw pakje! Openen", other: "{n} nieuwe pakjes! Openen" },
+        "vx.skip": "Tik om over te slaan",
+        "hm.new": "Nieuw",
+        "hm.fast": "Gekend",
+        "hm.slow": "Bijna",
+        "hm.need": { one: "nog 1× goed voor gekend", other: "nog {n}× goed voor gekend" },
+        "hm.hard": "Oefenen",
+        "qc.hard": "Pittig",
+        "qc.boss": "Eindbaas",
+        "hm.notAsked": "Nog niet gevraagd",
+        "hm.asked": { one: "1× gevraagd", other: "{n}× gevraagd" },
+        "hm.right": "{n} goed",
+        "hm.wrong": "{n} fout",
+        "hm.avg": "gem.",
+        "aria.cell": "{a} keer {b} is {c}",
+        "sum.round": "Ronde:",
+        "sum.record": "Nieuw XP-record!",
+        "sum.faster": "Sneller dan vorige keer!",
+        "sum.level": "Level {n}!",
+        "sum.days": { one: "{n} dag op rij", other: "{n} dagen op rij" },
+        "hm.tip": "Tik op een vakje in de heatmap voor details.",
+        "hm.cleared": "Statistieken gewist.",
+        "hm.holdHint": "Houd 5 tellen vast",
+        "hm.dt.boss": "Dit is jouw eindbaas! Versla hem voor {x}× XP.",
+        "hm.dt.hard": "Een pittige som voor jou. Goed = {x}× XP!",
+        "pf.welcome": "Welkom! Maak je profiel",
+        "pf.who": "Wie speelt er?",
+        "pf.new": "Nieuw profiel",
+        "pf.delQ": "Alles van {name} wissen?",
+        "yesWipe": "Ja, wis",
+        "no": "Nee",
+        "pf.delAria": "Verwijder {name}",
+        "done": "Klaar",
+        "pf.manage": "Profielen beheren",
+        "rar.common": "Gewoon",
+        "rar.rare": "Zeldzaam",
+        "rar.epic": "Episch",
+        "rar.legend": "Legendarisch",
+        "player": "Speler",
+        "start": "Start",
+        "mk.catOwned": "<b>{cat}</b> van jou",
+        "mk.inUse": "In gebruik",
+        "mk.owned": "Van jou",
+        "mk.inUseL": "in gebruik",
+        "mk.ownedL": "van jou",
+        "mk.balance": "Jouw saldo <b>{x}</b>",
+        "mk.toGo": "Nog <b>{x} XP</b> te gaan",
+        "mk.after": "Saldo na aankoop",
+        "mk.need": "Nog {x} XP nodig",
+        "mk.sure": "Zeker weten? Koop voor {x} XP",
+        "mk.buy": "Koop voor {x} XP",
+        "mk.unequip": "Uitdoen",
+        "mk.equip": "Gebruiken",
+        "close": "Sluiten",
+        "dv.what": "Wat wil je oefenen?",
+        "dv.seg.x": "Keer",
+        "dv.seg.d": "Delen",
+        "dv.tab.x": "Keersommen",
+        "dv.tab.d": "Deelsommen",
+        "dv.of": "Delen door {t}",
+        "dv.locked": "Haal eerst 2 sterren in de tafel van {t}",
+        "dv.row": "Nieuw: delen door {t}!",
+        "dv.rowSub": "Je hebt 2 sterren in de tafel van {t}",
+        "dv.title": "Deelsommen",
+        "dv.stars": "Sterren",
+        "dv.help": "Met 2 sterren in een tafel gaat dezelfde deeltafel open. Die heeft zijn eigen 3 sterren.",
+        "dv.intro": "Je kunt nu delen door {t}!",
+        "dv.introMany": "Je kunt nu ook delen!",
+        "dv.introQ": "{p} munten in groepjes van {t}. Hoeveel groepjes zijn dat?",
+        "dv.introA": "Want {n} × {t} = {p}. Delen is keer, maar dan andersom.",
+        "dv.try": "Probeer het",
+        "dv.later": "Later",
+        "aria.cellD": "{a} gedeeld door {b} is {c}",
+        "bn.resumeD": "Hervatten · delen door {t} · nog {s} s",
+        "bn.unlockedD": "Gefeliciteerd! Je hebt 3 sterren bij delen door {t}. Je kunt nu een bonusronde starten.",
+        "bn.kickerD": "Bonusronde · delen door {t}",
+        "h.kampioenen": "🏆 Kampioenen",
+        "cp.x": "Tafelkampioen",
+        "cp.d": "Deelsomkampioen",
+        "cp.r": "Rekenkampioen",
+        "cp.rLock": "Haal beide bekers. Daarna kun je prestige doen.",
+        "cp.rWon": "Alle sterren van keer en delen!",
+        "ch.titleD": "DEELSOMKAMPIOEN!",
+        "ch.titleR": "REKENKAMPIOEN!",
+        "ch.msgD": "Alle {n} deeltafels op 3 sterren: {m} van de {m}! Jij kunt delen door 1 tot en met {n}. Hartelijk gefeliciteerd!",
+        "ch.msgR": "Alle {m} sterren! Jij kent alle keersommen én alle deelsommen. Hartelijk gefeliciteerd, {name}!",
+        "ch.nextD": "Haal ook alle sterren bij delen en word rekenkampioen. Daarna kun je prestige doen.",
+        "ch.nextX": "Haal ook alle sterren van de tafels en word rekenkampioen. Daarna kun je prestige doen.",
+        "chc.titleD": "je bent een deelsomkampioen!",
+        "chc.footD": "Delen door 1 t/m {n} · {m}/{m} ⭐",
+        "ev.found": "{a}/{b} gevonden",
+        "ev.hintMarket": "Elk item geeft een boost én een straf. In je collectie zet je er één tegelijk aan.",
+        "ev.hintColl": "Tik op een item om het aan of uit te zetten. Er kan er één tegelijk aan. Met i lees je wat het doet.",
+        "ev.on": "Aan",
+        "ev.off": "Uit",
+        "ev.info": "Uitleg",
+        "ev.toMarket": "Naar de avondmarkt",
+        "ev.tabMarket": "Avondmarkt",
+        "ev.tabColl": "Collectie",
+        "ev.price": "Kost {x} XP",
+        "cl.btn": "📜 Wat is er nieuw?",
+        "cl.title": "📜 Wat is er nieuw",
+        "cl.note": "Deze lijst is nog niet vertaald en staat in het Engels.",
+        "cl.fail": "De lijst kon nu niet geladen worden. Probeer het later nog eens.",
+        "st.title": "Zo verdien je sterren",
+        "st.l1": "Ken 4 sommen van een tafel",
+        "st.l2": "Ken 8 sommen van een tafel",
+        "st.l3": "Ken alle sommen van een tafel!",
+        "st.known": "Je kent een som als je hem minstens 4 keer goed hebt gedaan, met hooguit 1 foutje in de laatste 8 keer. In het overzicht wordt hij dan groen.",
+        "st.round": "Na elke ronde kan er één nieuwe ster bijkomen.",
+        "st.keep": "Een ster die je hebt verdiend, houd je altijd.",
+        "st.help": "Uitleg sterren",
+        "st.ok": "Oké!",
+        "bk.title": "💾 Back-up",
+        "bk.askOne": "Back-up van {name} van {date} terugzetten? De voortgang van {here} op dit toestel wordt vervangen. De andere profielen blijven staan. Dit kun je niet ongedaan maken.",
+        "bk.askAdd": "{name} uit de back-up van {date} toevoegen aan dit toestel? De andere profielen blijven staan.",
+        "bk.max": "Er staan al {n} profielen op dit toestel. Verwijder eerst een profiel en probeer het opnieuw.",
+        "bk.save": "💾 Bewaren",
+        "bk.share": "📤 Delen",
+        "bk.load": "📂 Terugzetten",
+        "bk.saved": "Back-up bewaard als {file}. Je vindt hem bij Downloads.",
+        "bk.shared": "Back-up gedeeld.",
+        "bk.none": "Er is nog geen voortgang om te bewaren.",
+        "bk.fail": "Dat lukte niet. Probeer het nog eens.",
+        "bk.bad": "Dit bestand is geen back-up van Tafels Oefenen.",
+        "bk.ask": "Back-up van {date} met {names} terugzetten? Alles wat nu op dit toestel staat ({here}) wordt vervangen. Dit kun je niet ongedaan maken. Bewaar eventueel eerst een back-up van dit toestel.",
+        "bk.askEmpty": "Back-up van {date} met {names} terugzetten?",
+        "bk.nobody": "geen profielen",
+        "bk.yes": "Ja, zet terug",
+        "bk.no": "Nee",
+        "bk.full": "Er is niet genoeg ruimte op dit toestel. Er is niets veranderd.",
+        "bk.restored": "De back-up is teruggezet.",
+        "bk.all": "👥 Alle profielen",
+        "bk.askMany": "Back-up van {date} met {names} terugzetten? Profielen met dezelfde naam worden vervangen, de andere komen erbij. Dit kun je niet ongedaan maken.",
+        "bk.first": "📂 Voortgang terugzetten",
+        "toast.quiz": "Nog een keer terug om de ronde te stoppen",
+        "wn.title": "Nieuw in de app",
+        "wn.ok": "Top!",
+        "chc.title": "je bent een tafelkampioen!",
+        "chc.time": "van start tot kampioen",
+        "chc.practice": "oefentijd",
+        "chc.level": "jouw level",
+        "chc.hours": { one: "{n} uur", other: "{n} uur" },
+        "chc.hm": "{h} u {m} min",
+        "chc.min": "{m} min",
+        "chc.foot": "Tafels 1 t/m {n} · {m}/{m} ⭐",
+        "pr.title": "Prestige {n}",
+        "pr.start": "🏅 Prestige {n} starten",
+        "pr.startSub": "Begin opnieuw, met een gouden rand om je level",
+        "pr.have": "Prestige {n} van {m}",
+        "pr.haveSub": "Haal weer alle sterren voor de volgende",
+        "pr.maxSub": "Hoogste prestige gehaald!",
+        "pr.undo": "Prestige terugdraaien",
+        "pr.undoSub": "Kan tot je volgende ronde",
+        "pr.undone": "Prestige teruggedraaid",
+        "pr.intro": "Je hebt alle sterren! Wil je opnieuw beginnen voor een gouden rand om je level?",
+        "pr.keep": "Dit houd je",
+        "pr.lose": "Dit begint opnieuw",
+        "pr.k1": "Alles uit de puntenwinkel",
+        "pr.k2": "Je kaarten en pakjes",
+        "pr.k3": "Je XP om uit te geven",
+        "pr.k4": "Je spullen van de avondmarkt",
+        "pr.l4": "Toegang tot de avondmarkt",
+        "pr.k5": "Nieuwe rand: {name}",
+        "pr.l1": "Alle sterren",
+        "pr.l2": "Je level (terug naar 1)",
+        "pr.l3": "Het overzicht van je sommen",
+        "pr.again": "Sterren, pakjes en bonusrondes kun je allemaal opnieuw verdienen.",
+        "pr.hold": "Houd 3 tellen vast om te starten",
+        "pr.holding": "Blijf vasthouden…",
+        "pr.no": "Nee, toch niet",
+        "pr.party": "PRESTIGE {n}!",
+        "pr.partyMsg": "Je begint weer bij level 1, nu met een gouden rand om je level. Haal alle sterren nog een keer!",
+        "pr.frameNew": "Nieuw in de winkel: {name}",
+        "pr.go": "Aan de slag!",
+        "pr.only": "Alleen met prestige {n}",
+        "h.taal_aria": "Taal",
+        "chest.title": "Schatkist!",
+        "chest.got": "Schatkist! +{x} XP",
+        "chest.ring": "Schatkist: {n} van 5",
+        "h.schatkist": "Schatkist!",
+        "mk.legendBang": "Legendarisch!",
+        "mk.bought": "Gekocht!",
+        "pp.answered": "Sommen beantwoord",
+        "pp.right": "Goed beantwoord",
+        "pp.stars": "Tafelsterren",
+        "pp.streak": "Beste reeks goed",
+        "pp.best": "Beste ronde (XP)",
+        "pp.fast": "Snelste ronde",
+        "pp.cards": "Kaarten verzameld",
+        "pp.earned": "XP verdiend",
+        "pp.days": { one: "Dag op rij", other: "Dagen op rij" },
+        "ev.boost": "Boost",
+        "ev.penalty": "Straf",
+        "ev.need": "Nog {x} XP",
+        "ev.sure": "Zeker weten?",
+        "ev.buy": "Koop",
+        "notFound": "Nog niet gevonden",
+        "ev.market": "Avondmarkt",
+        "ev.isOn": "Staat aan op je profiel",
+        "ev.full": { one: "Je hebt al een item aan", other: "Je hebt al {n} items aan" },
+        "pk.title": "Zo verdien je nu pakjes",
+        "pk.l1": "Je hebt alle sterren van de tafels. Nieuwe pakjes verdien je nu met de sterren van delen en door te blijven spelen.",
+        "pk.l2": "Elke {x} XP die je in rondes verdient, levert een pakje op.",
+        "pk.l3": "Een snelle ronde levert ook pakjes op: onder {a} seconden 1 pakje, onder {b} seconden 2. Daarvoor heb je minstens {m} goed nodig, met minstens {t} tafels of een slimme ronde.",
+        "pk.l4": "Hoe ver je bent, zie je bij je pakjes onder \"Volgend pakje\".",
+        "pk.go": "Naar mijn pakjes",
+        "h.uitleg_pakjes_verdienen": "Uitleg pakjes verdienen",
+        "ev.isOff": "Staat uit",
+        "ev.turnOff": "Zet uit",
+        "ev.turnOn": "Zet aan",
+        "ev.bought": "Gekocht",
+        "ev.sub": "{a}/{b} gevonden · {c}/{d} aan",
+        "ev.mystery": "Geheimzinnige waren",
+        "sp.tile": "Geheim!",
+        "sp.tileSub": "Er wacht iets bijzonders op je",
+        "sp.tileSeen": "Geheime superprijs",
+        "sp.tileSeenSub": "Bekijk het nog eens",
+        "sp.tap": "Tik om te openen",
+        "sp.seal": "Een geheime boodschap!",
+        "sp.title": "Geheime superprijs!",
+        "sp.why": "Jij hebt álle avonditems verzameld én prestige 5 gehaald. Daarom mag jij een geheim weten…",
+        "sp.goal": "Haal <b>level {n}</b> in <b>prestige 5</b> en je ontgrendelt het magische <b>regenboog-eenhoornthema</b>!",
+        "sp.peek": "Voorproefje",
+        "sp.name": "🌈 Regenboog-eenhoorn 🦄",
+        "sp.prog": "Jij bent nu level {a} van {b}",
+        "sp.done": "Je hebt het gehaald! Het regenboog-eenhoornthema is van jou.",
+        "sp.shh": "Sst… niet verder vertellen! 🤫",
+        "sp.go": "Ik ga ervoor!",
+        "sp.tileGot": "Regenboog-eenhoorn",
+        "sp.tileGotSub": "Ontgrendeld! Tik om het aan of uit te zetten",
+        "sp.on": "Zet het thema aan ✨",
+        "sp.off": "Zet het thema uit",
+        "un.title": "Ontgrendeld!",
+        "un.txt": "Level {n} in prestige 5! Het magische <b>regenboog-eenhoornthema</b> is nu van jou.",
+        "un.on": "Zet het aan ✨",
+        "un.later": "Later",
+        "un.where": "Aan- of uitzetten kan altijd in Instellingen of op je profiel.",
+        "ev.yours": "Jouw avonditems",
+        "ev.onCount": "{a}/{b} aan",
+        "ev.bonusRow": "Avondbonus",
+        "ev.penaltyRow": "Avondstraf",
+        "bx.saved": "Reeks gered!",
+        "bx.unknown": "Onbekend",
+        "new": "NIEUW",
+        "bx.cards": "Boosterkaarten",
+        "bx.ariaPacks": { one: "Boosterkaarten, 1 pakje om te openen", other: "Boosterkaarten, {n} pakjes om te openen" },
+        "bx.none": "Geen pakjes",
+        "packs": { one: "1 pakje", other: "{n} pakjes" },
+        "bx.endgame": "Volgend pakje: {a} / {b} XP<br>⚡ Snelle ronde (onder {s} s) = ook pakjes",
+        "bx.play": "Speel voor pakjes",
+        "bx.earn": "Verdien een ster",
+        "bx.open": "Pakje openen",
+        "bx.find": "Vind deze kaart in een pakje",
+        "bx.had": "Al eens gevonden, nu niet in bezit",
+        "bx.have": { one: "Je hebt 1 kaart", other: "Je hebt {n} kaarten" },
+        "bx.gotIt": "Begrepen!",
+        "bx.toPack": "Naar mijn pakje",
+        "bx.startNone": "Start zonder kaarten",
+        "bx.startWith": { one: "Start met 1 kaart", other: "Start met {n} kaarten" },
+        "bx.left": { one: "Je hebt nog 1 pakje om te openen", other: "Je hebt nog {n} pakjes om te openen" },
+        "bx.pack": "Boosterpakje",
+        "bx.tapPack": "Tik op het pakje om het te openen",
+        "bx.yourCards": "Je kaarten!",
+        "bx.flip": "Tik op de kaart om hem om te draaien ({i}/3)",
+        "bx.newCard": "Nieuwe kaart! {r}. Tik om verder te gaan",
+        "bx.nextCard": "{r}! Tik om verder te gaan",
+        "bx.newCards": "Nieuwe kaarten!",
+        "bx.ready": "Ze staan klaar in je verzameling",
+        "bx.again": "Nog een pakje ({n})",
+        "bn.more": "+{n} meer",
+        "bn.resume": "Hervatten · tafel van {t} · nog {s} s",
+        "bn.saved": "Je bonusronde is bewaard. Klaar om verder te gaan?",
+        "bn.unlocked": "Gefeliciteerd! Je hebt 3 sterren in de tafel van {t} behaald. Je kunt nu een bonusronde starten.",
+        "erase": "Wissen",
+        "confirm": "Bevestigen",
+        "bn.s1": "Lekker bezig!",
+        "bn.s2": "Het gaat hard!",
+        "bn.s3": "Bijna daar!",
+        "bn.s4": "Alles geven!",
+        "bn.stop": "Stop?",
+        "bn.best": "JE BESTE BONUSRONDE TOT NU TOE!",
+        "bn.zero": "Dat was een lastige! Blijf oefenen, dan lukt het straks wel.",
+        "bn.kicker": "Bonusronde · tafel van {t}",
+        "bn.h1": "Razendsnel!",
+        "bn.h2": "Geweldig gedaan!",
+        "bn.h3": "Goed gedaan!",
+        "bn.h0": "Bonusronde voorbij",
+        "bn.faster": "Tik op het scherm om te versnellen",
+        "ch.claimed": "Kampioensbonus opgehaald",
+        "ch.claim": "Pak je bonus (+{x} XP)",
+        "ch.msg": "Alle {n} tafels op 3 sterren: {m} van de {m}! Jij kent de tafels van 1 tot en met {n} door en door. Hartelijk gefeliciteerd!",
+        "st.rangeWho": "Tot welke tafel oefent {name}?",
+        "st.rangeYou": "Tot welke tafel oefen je?",
+        "st.rangeNote": "Je sterren, pakjes en bonusrondes blijven bewaard. Elke ster levert maar één keer iets op.",
+        "st.lockLeft": { one: "Wisselen kan weer over ongeveer 1 uur.", other: "Wisselen kan weer over ongeveer {n} uur." },
+        "st.wait": "Daarna kun je {n} uur niet wisselen.",
+        "st.to10": "Tot en met 10 oefenen? De tafels van 11 en 12 en alle sommen met 11 of 12 verdwijnen dan uit de vragen, de tafelknoppen en de heatmap. Je sterren, pakjes en bonusrondes blijven bewaard; elke ster levert maar één keer iets op. {wait}",
+        "st.to12": "Tot en met 12 oefenen? De tafels van 11 en 12 en alle sommen met 11 of 12 komen erbij, dus je sterren staan misschien tijdelijk lager. Je pakjes en bonusrondes blijven bewaard; elke ster levert maar één keer iets op. {wait}",
+        "h.instellingen": "Instellingen",
+        "h.tafels_oefenen": "Tafels Oefenen",
+        "h.wie_speelt_er": "Wie speelt er?",
+        "h.hoe_heet_je": "Hoe heet je?",
+        "h.naam": "Naam",
+        "h.kies_je_held": "Kies je held",
+        "h.terug": "Terug",
+        "h.maak_profiel": "Maak profiel",
+        "h.profielen_beheren": "✏️ Profielen beheren",
+        "h.tafelkampioen": "TAFELKAMPIOEN!",
+        "h.alle_12_tafels_op_3_sterren_36_van_d": "Alle 12 tafels op 3 sterren: 36 van de 36! Jij kent de tafels van 1 tot en met 12 door en door. Hartelijk gefeliciteerd!",
+        "h.pak_je_bonus_5_000_xp": "🎁 Pak je bonus (+5.000 XP)",
+        "h.nog_een_keer": "✨ Nog een keer",
+        "h.terug2": "← Terug",
+        "h.boosters": "📦 Boosters",
+        "h.geen_pakjes": "Geen pakjes",
+        "h.pakje_openen": "Pakje openen",
+        "h.verzameling": "📚 Verzameling",
+        "h.instellingen2": "⚙️ Instellingen",
+        "h.audio": "🔊 Audio",
+        "h.effecten": "Effecten",
+        "h.volume_geluidseffecten": "Volume geluidseffecten",
+        "h.menu": "Menu",
+        "h.volume_menumuziek": "Volume menumuziek",
+        "h.muziek": "Muziek",
+        "h.volume_muziek_tijdens_een_ronde": "Volume muziek tijdens een ronde",
+        "h.effecten2": "✨ Effecten",
+        "h.zuinige_stand": "🍃 Zuinige stand",
+        "h.zuinig_uitleg": "Gaat vanzelf aan als het toestel hapert",
+        "h.zuinige_stand2": "Zuinige stand",
+        "h.rustige_modus": "🌿 Rustige modus",
+        "h.alles_hieronder_uit": "Alles hieronder uit",
+        "h.rustige_modus2": "Rustige modus",
+        "h.deeltjes_en_vuurwerk": "Deeltjes en vuurwerk",
+        "h.confetti_munten_edelstenen_vuur": "Confetti, munten, edelstenen, vuur",
+        "h.flitsen_schudden_en_trillen": "Flitsen, schudden en trillen",
+        "h.schermflits_schudden_telefoon_trilt": "Schermflits, schudden, telefoon trilt",
+        "h.bewegende_animaties": "Bewegende animaties",
+        "h.pulserende_knoppen_sterren_randen_na": "Pulserende knoppen, sterren, randen, namen",
+        "h.kerstsfeer": "🎄 Kerstsfeer",
+        "h.kerstthema": "Kerstsfeer",
+        "h.eenhoorn": "🦄 Regenboog-eenhoorn",
+        "h.eenhoornthema": "Regenboog-eenhoorn",
+        "h.taal": "🌐 Taal",
+        "h.tafels": "🔢 Tafels",
+        "h.tot_en_met_10": "Tot en met 10",
+        "h.tot_en_met_12": "Tot en met 12",
+        "h.ja_wissel": "Ja, wissel",
+        "h.nee": "Nee",
+        "h.i_over_de_app": "ℹ️ Over de app",
+        "h.versie_van_de_app": "Versie van de app",
+        "h.privacy": "🔒 Privacy",
+        "h.deze_app_verzamelt_geen_gegevens_nam": "Deze app verzamelt geen gegevens. Namen, voortgang en instellingen blijven alleen op dit toestel. Er zijn geen advertenties, geen accounts en niets wordt naar internet gestuurd.",
+        "h.mijn_profiel": "👤 Mijn profiel",
+        "h.statistieken": "📊 Statistieken",
+        "h.naar_de_puntenwinkel": "Naar de puntenwinkel",
+        "h.koop_upgrades": "Koop upgrades",
+        "h.xp_die_je_kunt_besteden": "XP die je kunt besteden",
+        "h.naar_de_avondmarkt": "Naar de avondmarkt",
+        "h.geheimzinnige_waren": "Geheimzinnige waren",
+        "h.andere_speler_kiezen": "Andere speler kiezen",
+        "h.puntenwinkel": "Puntenwinkel",
+        "h.soorten_upgrades": "Soorten upgrades",
+        "h.helden": "Helden",
+        "h.van_jou": "van jou",
+        "h.je_level_blijft_altijd_staan_alleen": "Je level blijft altijd staan. Alleen je te besteden XP gaat eraf.",
+        "h.avondmarkt": "Avondmarkt",
+        "h.nieuwe_waren_over": "Nieuwe waren over",
+        "h.vanavond_te_koop": "Vanavond te koop",
+        "h.jouw_verzameling": "Jouw collectie",
+        "h.elk_item_geeft_een_boost_en_een_stra": "Elk item geeft een boost én een straf. Op je profiel zet je er één tegelijk aan.",
+        "h.de_avondmarkt": "De avondmarkt",
+        "h.hier_verkopen_schimmige_kooplieden_b": "Hier verkopen schimmige kooplieden bijzondere spullen. Elk item geeft je een boost, maar vraagt er ook iets voor terug.",
+        "h.elke_dag_liggen_er_3_nieuwe_items_ze": "Elke dag liggen er 3 nieuwe items. Ze zijn duur en blijven van jou. Zet ze in je collectie aan of uit, één tegelijk.",
+        "h.naar_binnen": "Naar binnen",
+        "h.boosterkaarten": "Boosterkaarten",
+        "h.overzicht_bekijken": "Overzicht bekijken",
+        "h.overzicht": "Overzicht",
+        "h.volledig_scherm": "Volledig scherm",
+        "h.mijn_profiel2": "Mijn profiel",
+        "h.speler": "Speler",
+        "h.hoe_wil_je_antwoorden": "Hoe wil je antwoorden?",
+        "h.invoermethode": "Invoermethode",
+        "h.meerkeuze": "Meerkeuze",
+        "h.cijfers": "Cijfers",
+        "h.kies_je_tafels": "Kies je tafels",
+        "h.alles": "Alles",
+        "h.niets": "Niets",
+        "h.tafels_1_tot_en_met_12": "Tafels 1 tot en met 12",
+        "h.kies_minimaal_1_tafel_om_de_ronde_te": "Kies minimaal 1 tafel om de ronde te starten.",
+        "h.bonusronde_starten": "Bonusronde starten",
+        "h.bonusronde": "Bonusronde",
+        "h.tafel_van_7": "Tafel van 7",
+        "h.slimme_ronde_oefen_je_zwakke_plekken": "Slimme ronde: oefen je zwakke plekken",
+        "h.slimme_ronde": "Slimme ronde",
+        "h.start": "Start",
+        "h.installeer_app": "Installeer app",
+        "h.ronde_afbreken": "Ronde afbreken",
+        "h.terug_naar_startscherm": "Terug naar startscherm",
+        "h.ervaringsbalk": "Ervaringsbalk",
+        "h.ingezette_kaarten": "Ingezette kaarten",
+        "h.actieve_avonditems": "Actieve avonditems",
+        "h.5_op_een_rij": "🔥 5 OP EEN RIJ!",
+        "h.goed": "Goed!",
+        "h.wissen": "Wissen",
+        "h.bevestigen": "Bevestigen",
+        "h.rondeoverzicht": "Rondeoverzicht",
+        "h.ronde_voltooid": "Ronde voltooid!",
+        "h.sterren_voor_deze_ronde": "Sterren voor deze ronde",
+        "h.tik_om_over_te_slaan": "Tik om over te slaan",
+        "h.home": "Home",
+        "h.statistieken2": "Statistieken",
+        "h.bonusronde_stoppen": "Bonusronde stoppen",
+        "h.sec": "sec",
+        "h.aantal_goed": "Aantal goed",
+        "h.probeer_zoveel_mogelijk_sommen_op_te": "Probeer zoveel mogelijk sommen op te lossen in 1 minuut. Zet 'm op!",
+        "h.start2": "Start!",
+        "h.pauze": "Pauze",
+        "h.de_tijd_staat_stil_klaar_om_verder_t": "De tijd staat stil. Klaar om verder te gaan?",
+        "h.verder": "Verder",
+        "h.tijd": "TIJD!",
+        "h.bonusronde_klaar": "Bonusronde klaar",
+        "h.bonusronde_tafel_van_7": "Bonusronde · tafel van 7",
+        "h.tijd_is_om": "Tijd is om!",
+        "h.sommen_goed": "sommen goed",
+        "h.250_xp": "× 250 XP =",
+        "h.tik_op_het_scherm_om_te_versnellen": "Tik op het scherm om te versnellen",
+        "h.score": "Score",
+        "h.totale_tijd": "Totale tijd",
+        "h.fout_beantwoord_in_deze_ronde": "Fout beantwoord in deze ronde:",
+        "h.1212_heatmap": "12×12 Heatmap",
+        "h.wis_statistieken": "Wis statistieken",
+        "h.alle_statistieken_wissen": "Alle statistieken wissen?",
+        "h.ja_wis": "Ja, wis",
+        "h.nieuw": "Nieuw",
+        "h.gekend": "Gekend",
+        "h.bijna": "Bijna",
+        "h.oefenen": "Oefenen",
+        "h.tik_op_een_vakje_in_de_heatmap_voor": "Tik op een vakje in de heatmap voor details.",
+        "h.home2": "🏠 Home",
+        "h.zelfde_ronde_nogmaals": "↻ Zelfde ronde nogmaals",
+        "h.boosterkaarten_inzetten": "Boosterkaarten inzetten",
+        "h.kaarten_inzetten": "📦 Kaarten inzetten?",
+        "h.annuleren": "Annuleren",
+        "h.kies_maximaal_3_kaarten_voor_deze_ro": "Kies maximaal 3 kaarten voor deze ronde. Ingezette kaarten zijn op zodra de ronde begint, ook als je stopt.",
+        "h.start_zonder_kaarten": "Start zonder kaarten",
+        "h.uitleg_boosterpakjes": "Uitleg boosterpakjes",
+        "h.je_eerste_boosterpakje": "Je eerste boosterpakje!",
+        "h.voor_elke_tafelster_die_je_verdient": "Voor elke tafelster die je verdient krijg je een pakje met 3 kaarten.",
+        "h.zet_voor_een_ronde_maximaal_3_kaarte": "Zet vóór een ronde maximaal 3 kaarten in voor extra XP en bonussen.",
+        "h.een_ingezette_kaart_is_op_na_een_vol": "Een ingezette kaart is op zodra de ronde begint. Zeldzamere kaarten geven grotere bonussen.",
+        "h.welke_kaarten_je_krijgt_ligt_niet_va": "Welke kaarten je krijgt, ligt niet vast. Zeldzame kaarten zijn lastiger te vinden.",
+        "h.naar_mijn_pakje": "Naar mijn pakje",
+        "h.bonusronde_beschikbaar": "Bonusronde beschikbaar",
+        "h.bonusronde2": "Bonusronde!",
+        "h.later": "Later",
+        "h.avondmarkt_geopend": "Avondmarkt geopend",
+        "h.de_avondmarkt_is_open": "De avondmarkt is open",
+        "h.op_level_20_verschijnt_er_s_avonds_e": "Op level 20 verschijnt er 's avonds een geheimzinnige markt. Kooplieden verkopen er bijzondere items, met een boost én een prijs.",
+        "h.puntenwinkel_uitgelegd": "Puntenwinkel uitgelegd",
+        "h.versier_je_profiel": "Versier je profiel!",
+        "h.je_hebt_al_flink_wat_xp_verdiend": "Je hebt al flink wat XP verdiend. Met die XP kun je in de puntenwinkel je profiel versieren. Tik bovenaan op je profielfoto om naar je profiel te gaan.",
+        "h.naar_mijn_profiel": "Naar mijn profiel",
+        "h.profielfoto_bekijken": "Profielfoto bekijken",
+        "h.kaart_bekijken": "Kaart bekijken",
+        "h.sluiten": "Sluiten",
+        "h.boosterpakje_openen": "Boosterpakje openen",
+        "h.overslaan": "Overslaan",
+        "h.boosterpakje": "Boosterpakje",
+        "h.tik_op_het_pakje_om_het_te_openen": "Tik op het pakje om het te openen",
+        "h.nog_een_pakje": "Nog een pakje",
+        "h.klaar": "Klaar",
+        "app.title": "Tafels Oefenen"
+    }
     };
     (function () {
         var SUP = ['nl', 'en', 'de'], KEY = 'tafels_lang_v1';
@@ -7419,7 +7440,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         try { lang = localStorage.getItem(KEY); } catch (e) {}
         if (SUP.indexOf(lang) < 0) lang = detect();
         var LOC = { nl: 'nl-NL', en: 'en-GB', de: 'de-DE' }[lang];
-        var D = I18N_DICT[lang], F = I18N_DICT.nl;
+        var F = I18N_DICT.nl, D = F;
+        if (lang !== 'nl') { try { D = JSON.parse(document.getElementById('i18n-' + lang).textContent); } catch (e) {} }
         var pr;
         try { pr = new Intl.PluralRules(LOC); } catch (e) { pr = { select: function (n) { return n === 1 ? 'one' : 'other'; } }; }
         var nf = new Intl.NumberFormat(LOC);
@@ -7872,6 +7894,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     </div>
                     <div class="st-card">
                         <h3 class="st-h">✨ Effecten</h3>
+                        <div class="st-row">
+                            <span class="st-label">🍃 Zuinige stand<small>Gaat vanzelf aan als het toestel hapert</small></span>
+                            <button type="button" id="st-eco" class="st-sw" role="switch" aria-checked="false" data-st="eco" aria-label="Zuinige stand"><i></i></button>
+                        </div>
                         <div class="st-row">
                             <span class="st-label">🌿 Rustige modus<small>Alles hieronder uit</small></span>
                             <button type="button" id="st-calm" class="st-sw" role="switch" aria-checked="false" data-st="calm" aria-label="Rustige modus"><i></i></button>
@@ -9188,7 +9214,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         if (AudioCtx) this.ctx = new AudioCtx({ latencyHint: this.slack() });
                     }
                     if (this.ctx && !this.master) this.buildGraph();
-                    if (this.ctx && this.master) { if (!this._gtrWarmed) this.taikoWarm(); this.gtrWarm(); this.mzWarm(); this.shopWarm(); }
+                    if (this.ctx && this.master) this.warmSoon();
                     if (this.ctx && this.ctx.state === 'suspended') {
                         this.ctx.resume().catch(() => {});
                     }
@@ -10058,6 +10084,18 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!F) return;
                 F.q.forEach((j) => F.m.delete(j.key));
                 F.q = [];
+            }
+            // Klanken voor de rondes, de winkel en de rest pas klaarzetten als het opstartscherm voorbij is; wie eerder doorloopt, krijgt ze meteen
+            warmSoon(now) {
+                if (!this._warmAt) this._warmAt = performance.now() + 2600;
+                clearTimeout(this._warmT);
+                const go = () => {
+                    if (!this.ctx || !this.master) return;
+                    if (!this._gtrWarmed) this.taikoWarm();
+                    this.gtrWarm(); this.mzWarm(); this.shopWarm();
+                };
+                const wait = this._warmAt - performance.now();
+                if (now || wait <= 0) { this._warmAt = 1; go(); } else this._warmT = setTimeout(go, wait);
             }
             taikoWarm() { this.warm(Object.keys(TAIKO).flatMap((k) => [['taiko', [k, 0]], ['taiko', [k, 1]]])); }
             // Bouwsteen (v99.6): klanken van de winkelmuziek als AudioBuffer. Speelgoedpiano en klokjes zijn staafjes met hun eigen
@@ -14558,6 +14596,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.q = 1;
                 this.ft = 16.7;
                 this.qAt = 0;
+                this.top = 1;           // hoogste q; lager in de zuinige stand
                 this.coinGrad = {};
                 // Na de achtergrond kan de telefoon het canvas opnieuw opbouwen: dan maat en schaal opnieuw zetten
                 canvas.addEventListener('contextrestored', () => this.size());
@@ -14572,6 +14611,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             fire(box) { this.fireBox = box; if (box) this.wake(); }
             set(k, v) { this[k] = v; this.clean = false; this.wake(); }
+            // Zuinige stand: ruim de helft van de deeltjes, op een grover canvas
+            eco(v) { this.top = v ? 0.6 : 1; this.q = Math.min(this.q, this.top); this.lite = v; this.slowN = 0; if (this.width) this.size(); }
 
             size(w = this.width, h = this.height, real = this.real) {
                 this.real = real;
@@ -14901,6 +14942,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     else this.raf = 0;
                     return;
                 }
+                // zuinige stand: 30 keer per seconde tekenen, in een vast ritme, is rustiger dan 60 proberen en het niet halen
+                if (this.top < 1 && now - this.lastFrame < 26) { this.raf = requestAnimationFrame((t) => this.loop(t)); return; }
                 const rawMs = now - this.lastFrame;
                 const dt = Math.min(rawMs / 1000, 0.05);
                 this.lastFrame = now;
@@ -14923,10 +14966,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (rawMs > 0 && rawMs < 250) this.ft += (rawMs - this.ft) * 0.08;
                 if (now - this.qAt > 500) {
                     this.qAt = now;
-                    if (this.ft > 26) this.q = Math.max(0.5, this.q - 0.1);
-                    else if (this.ft < 19) this.q = Math.min(1, this.q + 0.05);
+                    if (this.top < 1) this.q = this.top;
+                    else if (this.ft > 26) this.q = Math.max(0.5, this.q - 0.1);
+                    else if (this.ft < 19) this.q = Math.min(this.top, this.q + 0.05);
                     // Helpen minder deeltjes niet genoeg (4 s lang)? Dan de deeltjes op een grover canvas tekenen: de helft van de beeldpunten
-                    this.slowN = this.ft > 26 && this.q <= 0.5 ? (this.slowN || 0) + 1 : 0;
+                    this.slowN = this.top === 1 && this.ft > 26 && this.q <= 0.5 ? (this.slowN || 0) + 1 : 0;
                     if (this.slowN >= 8 && !this.lite) { this.lite = true; this.size(); }
                 }
                 this.wipe();
@@ -15532,6 +15576,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             sync() {
                 this.resize();
                 this.send('set', 'particlesOn', this._on);
+                if (this._eco) this.send('eco', true);
                 this.send('set', 'frozen', this._frozen);
                 this.send('set', 'rain', this._rain);
                 this.send('fire', this._fire ? this.plain(this._fire.getBoundingClientRect()) : null);
@@ -15543,6 +15588,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             get particlesOn() { return this._on; }
             set particlesOn(v) { this._on = v; this.send('set', 'particlesOn', v); }
+            set eco(v) { if (v === !!this._eco) return; this._eco = v; this.send('eco', v); }
             get frozen() { return this._frozen; }
             set frozen(v) { if (v === this._frozen) return; this._frozen = v; this.send('set', 'frozen', v); }
             get sparkRainActive() { return this._rain; }
@@ -16055,6 +16101,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
+            const APP_VERSION = '101.2';
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             // Visuele effecten (apparaatinstelling): rustige modus = alles uit
             const vfx = (() => {
@@ -16064,8 +16111,50 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function applyVfx() {
                 fx.particlesOn = vfx.particles;
                 if (!vfx.particles) fx.clear();
+                ecoApply();
                 document.body.classList.toggle('no-motion', !vfx.motion || reduceMotion); // v78: 'minder beweging' van de telefoon zet ook alle stilstaande versies aan
             }
+
+            // ================================================================
+            // ZUINIGE STAND: gaat vanzelf aan op een toestel dat blijft haperen. We meten het tempo kort (0,9 s) na een antwoord en af en toe
+            // op een stil scherm. Zakt het in 8 van de laatste 12 metingen onder 38 beelden per seconde, dan gaat hij aan bij het volgende
+            // scherm. Loopt alles goed, dan stopt het meten een tijd. Vanzelf aangegaan vervalt na een update of na 14 dagen: misschien
+            // is het dan niet meer nodig. Met de schakelaar in de instellingen kies je zelf, en dan verandert de app er niets meer aan.
+            // ================================================================
+            const ECO_KEY = 'zuinig_v1';               // hoort bij deze telefoon, dus niet in de back-up (die neemt alles met tafels_ mee)
+            const eco = { on: false, mode: '', win: [], busy: false, rest: 8000 };
+            try {
+                const d = JSON.parse(localStorage.getItem(ECO_KEY)) || {};
+                if (d.m === 'aan' || d.m === 'uit' || (d.m === 'auto' && d.v === APP_VERSION && Date.now() - d.t < 14 * 864e5)) eco.mode = d.m;
+            } catch (e) {}
+            function ecoApply() {
+                eco.on = eco.mode === 'aan' || eco.mode === 'auto';
+                fx.eco = eco.on;
+                document.body.classList.toggle('eco', eco.on);
+            }
+            function ecoSet(m) {
+                eco.mode = m;
+                try { localStorage.setItem(ECO_KEY, JSON.stringify({ m, v: APP_VERSION, t: Date.now() })); } catch (e) {}
+            }
+            function ecoLook() {
+                if (eco.mode || eco.busy || document.hidden || performance.now() < eco.rest) return;
+                eco.busy = true;
+                let n = 0, t0 = 0, last = 0;
+                const step = (t) => {
+                    if (!t0) t0 = t; else n++;
+                    if (document.hidden || (last && t - last > 1000)) { eco.busy = false; return; }       // app was even weg: telt niet
+                    last = t;
+                    if (t - t0 < 900) { requestAnimationFrame(step); return; }
+                    eco.busy = false;
+                    eco.win.push((t - t0) / n > 26);
+                    if (eco.win.length > 12) eco.win.shift();
+                    const bad = eco.win.filter(Boolean).length;
+                    if (bad >= 8) ecoSet('auto');
+                    else if (eco.win.length === 12 && !bad) { eco.win = []; eco.rest = performance.now() + 300000; }
+                };
+                requestAnimationFrame(step);
+            }
+            setInterval(() => { if (!['quiz', 'bonus'].includes(currentScreen)) ecoLook(); }, 6000);
 
             // ================================================================
             // KERSTTHEMA: diepgroene kleuren (CSS onder html.xmas), lichtsnoer, vallende sneeuw, sneeuwlaagjes en kerstbellen in de muziek.
@@ -16671,6 +16760,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             let wnClose = () => false;
             function showScreen(name) {
                 const prevScreen = currentScreen;
+                if (eco.mode && !eco.on) ecoApply();
                 anHeroGrab(prevScreen, name);
                 if (anLayerEl) anLayerEl.textContent = '';   // niets van het vorige scherm blijft hangen
                 currentScreen = name;
@@ -16690,6 +16780,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (name === 'profiles') { renderProfiles(); xmBuddyIdle(); }
                 if (name === 'profile') { renderProfilePage(); setTimeout(() => { if (currentScreen === 'profile') uniMaybeUnlock(); }, 500); }
                 // Menumuziek loopt door over profielen, instellingen, tafelkeuze en statistieken; de puntenwinkel heeft een eigen nummer
+                if (name !== 'profiles') audio.warmSoon(true);
                 audio.setScreenMusic(musicKeyFor(name));
                 if (name === 'settings') { syncSettingsUI(); bkOnShow(); }
                 if (name === 'boost') bxMarkBtnSeen();
@@ -16702,8 +16793,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 // Nieuw scherm: zacht binnenvliegen (de speel-, overwinnings- en kampioensschermen hebben hun eigen opkomst)
                 const entering = screens[name];
                 if (entering && prevScreen !== name && !['quiz', 'victory', 'champ', 'bonus', 'bonusvictory'].includes(name)) {
-                    entering.classList.remove('scr-in');
-                    void entering.offsetWidth;
+                    // het scherm stond op display: none, dus de animatie begint vanzelf opnieuw; alleen vlak na een vorige keer is een duwtje nodig
+                    if (entering.classList.contains('scr-in')) { entering.classList.remove('scr-in'); void entering.offsetWidth; }
                     entering.classList.add('scr-in');
                     setTimeout(() => entering.classList.remove('scr-in'), 1000);
                     anTry(() => { anHeroGo(name, entering); if (name === 'profile' && prevScreen === 'start') anProfileIn(); });
@@ -17831,6 +17922,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function submitAnswer(chosen, btnEl) {
                 if (!state.isAnswering) return;
                 state.isAnswering = false;
+                ecoLook();
 
                 let nextDelay = 420;
 
@@ -19604,7 +19696,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!slowAnimTimer) slowAnimTimer = setInterval(slowAnimTick, SLOW_ANIM_MS);
             }
             function slowAnimTick() {
-                if (document.hidden) return;
+                if (document.hidden || eco.on) return;      // zuinige stand: verlopende kleuren staan stil
                 const now = document.timeline.currentTime;
                 slowAnims.forEach((o, a) => {
                     if (!o.el.isConnected) { slowAnims.delete(a); if (slowSee) slowSee.unobserve(o.el); return; }
@@ -19647,16 +19739,30 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // Een CSS-animatie meldt zich met animationstart (ook op ::before/::after); die van vóór het luisteren pakt de eerste ronde
             // Een eindige animatie (sprongetje, tik) onthouden we als 'niets mee doen': getAnimations() laat de stijl bijwerken,
             // en dat willen we niet bij elke tik in een ronde. (Geen animatienaam wordt zowel eindig als oneindig gebruikt.)
+            // Meldingen van hetzelfde beeld samen afhandelen, en eerst alles opzoeken en dan pas stilzetten: stilzetten maakt de stijl
+            // 'vuil', en dan zou de volgende getAnimations() hem weer helemaal laten uitrekenen.
+            let slowNew = [];
+            const splashEl = document.getElementById('splash');
             document.addEventListener('animationstart', (e) => {
                 const el = e.target, nm = e.animationName;
                 if (!el || !el.getAnimations || slowAnimKind.get(nm) === false) return;
-                const pe = e.pseudoElement || null;
-                el.getAnimations({ subtree: !!pe }).forEach((a) => {
-                    if (a.animationName !== nm || ((a.effect && a.effect.pseudoElement) || null) !== pe) return;
-                    if (!a.effect || a.effect.getTiming().iterations !== Infinity) { if (!slowAnimKind.has(nm)) slowAnimKind.set(nm, false); return; }
-                    slowAnimTake(a);
-                });
+                if (splashEl && splashEl.contains(el)) return;      // het opstartscherm is zo weer weg
+                if (!slowNew.length) setTimeout(slowAnimNew, 100);
+                slowNew.push([el, nm, e.pseudoElement || null]);
             }, true);
+            function slowAnimNew() {
+                const list = slowNew, take = [];
+                slowNew = [];
+                list.forEach(([el, nm, pe]) => {
+                    if (slowAnimKind.get(nm) === false) return;
+                    el.getAnimations({ subtree: !!pe }).forEach((a) => {
+                        if (a.animationName !== nm || ((a.effect && a.effect.pseudoElement) || null) !== pe) return;
+                        if (!a.effect || a.effect.getTiming().iterations !== Infinity) { if (!slowAnimKind.has(nm)) slowAnimKind.set(nm, false); return; }
+                        if (slowAnimIs(a)) take.push(a);
+                    });
+                });
+                take.forEach(slowAnimTake);
+            }
             setTimeout(() => { if (document.getAnimations) document.getAnimations().forEach(slowAnimTake); }, 2500);
 
             // Startknop: één rustige puls per maat van de menumuziek (valt de muziek weg, dan elke 2,5 s)
@@ -23841,7 +23947,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '101.1';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;
@@ -24031,6 +24136,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 setSw('st-vfx-particles', vfx.particles);
                 setSw('st-vfx-shake', vfx.shake);
                 setSw('st-vfx-motion', vfx.motion);
+                setSw('st-eco', eco.mode === 'aan' || eco.mode === 'auto');
                 setSw('st-calm', !vfx.particles && !vfx.shake && !vfx.motion);
                 setSw('st-xmas', xm.on);
                 document.getElementById('st-uni-card').classList.toggle('hidden', state.settingsFrom === 'profiles' || !uniGot());
@@ -24055,6 +24161,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 } else if (a === 'particles' || a === 'shake' || a === 'motion') {
                     vfx[a] = !vfx[a];
                     applyVfx(); saveVfx();
+                } else if (a === 'eco') {
+                    ecoSet(eco.mode === 'aan' || eco.mode === 'auto' ? 'uit' : 'aan');
+                    ecoApply();
                 } else if (a === 'uni') {
                     uniSet(!uni.on);
                     syncSoundUI();
