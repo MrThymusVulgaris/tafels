@@ -4,6 +4,11 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 
 ## 2026-12-23
 
+- **v102**
+  - Snelheidsverslag: de browser meldt beelden die langer dan 50 ms duren, en de app telt die per scherm op, alleen op het toestel zelf. Met een knop in de instellingen deel je een korte tekst zonder namen of voortgang. Elke ronde in het lokale rondelogboek krijgt een samenvatting.
+  - Het snelheidsverslag legt ook vast wanneer de app naar de achtergrond gaat, of het geluid dan echt stopt, en welk deel van de app het weer aanzet.
+  - Geheugen: berekende noten van muziek die een tijd niet heeft geklonken worden vrijgegeven, en de klanken van de winkelmuziek worden pas klaargezet als je het profiel opent. Op de achtergrond houdt de app veel minder klanken in het geheugen.
+  - Geluid op de achtergrond: timers die aflopen nadat de app uit beeld is, kunnen de audiocontext niet meer aanzetten, en het pauzeren hangt niet meer af van een status die achterloopt zolang een hervatting nog bezig is. Effecten die op de achtergrond aan de beurt zijn, worden overgeslagen.
 - **v101**
   - Muziekmotor: melodienoten, akkoorden, tokkels en droge slagen worden één keer in een OfflineAudioContext berekend en daarna als audiobuffer afgespeeld. Tot een noot klaar is, klinkt de rechtstreekse versie uit dezelfde code, dus de klank blijft gelijk terwijl de audiothread tijdens lange reeksen veel minder werk heeft.
   - Trommels, snaren, belletjes en de impulsresponsen van de galm worden nu in een Web Worker berekend (gemaakt uit een blob, dus nog steeds één offline bestand) in plaats van in rustige momenten op de hoofdthread.
@@ -17,7 +22,6 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
   - Tijdens het openen van een pakje staat alles eronder stil. De lage grondtoon en de klok in de muziek van de avondmarkt komen nu ook uit buffers.
   - Sneller opstarten: alleen de gekozen taal wordt gelezen (de andere woordenboeken staan als JSON in de pagina), een nieuw scherm dwingt geen extra layout meer af, nieuwe animaties worden samen gecontroleerd, en de klanken voor de rondes en de puntenwinkel worden pas na het opstartscherm klaargezet.
   - Zuinige stand: een toestel dat blijft haperen krijgt minder deeltjes, 30 keer per seconde getekend, en minder bewegende versiering; tijdens het rekenen staat de achtergrond stil. Hij gaat vanzelf aan, wordt per toestel onthouden en heeft een eigen schakelaar in de instellingen.
-  - Geluid op de achtergrond: timers die aflopen nadat de app uit beeld is, kunnen de audiocontext niet meer aanzetten, en het pauzeren hangt niet meer af van een status die achterloopt zolang een hervatting nog bezig is. Effecten die op de achtergrond aan de beurt zijn, worden overgeslagen.
 - **v100**
   - Kerstthema: de sleebellen worden nu als audiobuffers in stereo berekend. Elk belletje heeft een eigen plek tussen links en rechts en trilt iets langer na, en elke keer schudden verschilt een beetje in kracht en timing, met een kleine kamergalm.
   - Het klokkenspel is ook in stereo: lage staafjes links, hoge staafjes rechts.

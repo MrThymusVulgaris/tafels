@@ -4,6 +4,11 @@
 
 ## 2026-12-23
 
+- **v102**
+  - Tempobericht: Der Browser meldet Bilder, die länger als 50 ms dauern, und die App zählt sie pro Bildschirm zusammen, nur auf dem Gerät selbst. Mit einem Knopf in den Einstellungen teilst du einen kurzen Text ohne Namen oder Fortschritt. Jede Runde im lokalen Rundenprotokoll bekommt eine Zusammenfassung.
+  - Der Tempobericht hält auch fest, wann die App in den Hintergrund geht, ob der Ton dann wirklich stoppt und welcher Teil der App ihn wieder startet.
+  - Speicher: Berechnete Töne von Musik, die eine Weile nicht erklungen ist, werden freigegeben, und die Klänge der Ladenmusik werden erst vorbereitet, wenn das Profil geöffnet wird. Im Hintergrund behält die App viel weniger Klänge im Speicher.
+  - Ton im Hintergrund: Timer, die ablaufen, nachdem die App nicht mehr sichtbar ist, können den Audiokontext nicht mehr starten, und das Pausieren hängt nicht mehr von einem Status ab, der nachhinkt, solange ein Fortsetzen noch läuft. Effekte, die im Hintergrund fällig werden, werden übersprungen.
 - **v101**
   - Musik-Engine: Melodietöne, Akkorde, gezupfte Töne und trockene Schläge werden einmal in einem OfflineAudioContext berechnet und danach als Audiopuffer abgespielt. Bis ein Ton fertig ist, erklingt die direkte Version aus demselben Code; der Klang bleibt also gleich, während der Audio-Thread bei langen Reihen viel weniger Arbeit hat.
   - Trommeln, Saiten, Glöckchen und die Impulsantworten des Halls werden jetzt in einem Web Worker berechnet (aus einem Blob erzeugt, also weiterhin eine einzige Offline-Datei) statt in ruhigen Momenten im Haupt-Thread.
@@ -17,7 +22,6 @@
   - Während ein Päckchen geöffnet wird, pausiert alles darunter. Der tiefe Grundton und die Glocke in der Musik des Abendmarkts kommen jetzt ebenfalls aus Puffern.
   - Schnellerer Start: Nur die gewählte Sprache wird gelesen (die anderen Wörterbücher stehen als JSON in der Seite), ein neuer Bildschirm erzwingt kein zusätzliches Layout mehr, neue Animationen werden gemeinsam geprüft, und die Klänge für die Runden und den Punkteladen werden erst nach dem Startbildschirm vorbereitet.
   - Sparmodus: Ein Gerät, das weiter ruckelt, bekommt weniger Partikel, 30-mal pro Sekunde gezeichnet, und weniger bewegte Dekoration; beim Rechnen steht der Hintergrund still. Er geht von selbst an, wird pro Gerät gemerkt und hat einen eigenen Schalter in den Einstellungen.
-  - Ton im Hintergrund: Timer, die ablaufen, nachdem die App nicht mehr sichtbar ist, können den Audiokontext nicht mehr starten, und das Pausieren hängt nicht mehr von einem Status ab, der nachhinkt, solange ein Fortsetzen noch läuft. Effekte, die im Hintergrund fällig werden, werden übersprungen.
 - **v100**
   - Weihnachtsdesign: Die Schlittenglocken werden jetzt als Audiobuffer in Stereo berechnet. Jedes Glöckchen hat seinen eigenen Platz zwischen links und rechts und klingt etwas länger nach, und jedes Schütteln unterscheidet sich leicht in Stärke und Timing, mit einem kleinen Raumhall.
   - Das Glockenspiel ist ebenfalls in Stereo: tiefe Stäbe links, hohe Stäbe rechts.
