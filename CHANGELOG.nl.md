@@ -2,6 +2,13 @@
 
 Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van technische wijzigingen. De versie (`v1.N`) staat in de app, onderaan het profielscherm en in de instellingen. Dit is de Nederlandse vertaling van `CHANGELOG.md`.
 
+## 2026-12-23
+
+- **v100**
+  - Kerstthema: de sleebellen worden nu als audiobuffers in stereo berekend. Elk belletje heeft een eigen plek tussen links en rechts en trilt iets langer na, en elke keer schudden verschilt een beetje in kracht en timing, met een kleine kamergalm.
+  - Het klokkenspel is ook in stereo: lage staafjes links, hoge staafjes rechts.
+  - In de winkel klinken de bellen zachter, zodat ze de melodie niet meer overstemmen.
+
 ## 2026-12-22
 
 - **v99**
