@@ -15,6 +15,8 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
   - Labels in the small start screen buttons are vertically centred.
   - The larger stars in the background now drift very slowly past the small ones. They sit in one separate layer that is painted once and only moves with a transform.
   - The drift and the twinkling stars advance in small steps, so a screen where nothing else moves needs fewer frames than before. In quiet mode, and with reduced motion on, the stars stand still.
+  - The shop has new music: a whistling shopkeeper with ukulele and double bass. The strings use the same plucked-string model as the guitar, the whistle runs on oscillators, and toy piano, bells and percussion are computed as audio buffers during idle time.
+  - The music engine can now play longer pieces written as note text with their own form, swing and a small shared room reverb. The seasonal and unicorn sounds follow the chords of the part that is playing.
 - **v98**
   - Every booster card now has its own illustrated scene behind the icon. The scenes are flat inline SVG built in code, turned into blob images during idle time on the start screen and shared through one stylesheet, so nothing is loaded from the network.
   - New card layout: a picture on top, a name plate below, and a gem on the seam between them. Frame, gem and label follow the rarity. The large card moves gently using transforms only. The card back has a new design, and cards you have not found yet show a faint outline of their scene.

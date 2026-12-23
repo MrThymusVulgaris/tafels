@@ -15,6 +15,8 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
   - De teksten in de kleine knoppen op het startscherm staan precies in het midden.
   - De grotere sterren in de achtergrond drijven nu heel langzaam langs de kleine. Ze staan in één los laagje dat één keer wordt getekend en alleen met een transform beweegt.
   - Het drijven en het twinkelen gaan in kleine stapjes, zodat een scherm waar verder niets beweegt minder beelden nodig heeft dan eerst. In de rustige modus en bij minder beweging staan de sterren stil.
+  - De puntenwinkel heeft nieuwe muziek: een fluitende winkelier met ukelele en contrabas. De snaren gebruiken hetzelfde snaarmodel als de gitaar, het fluiten loopt op oscillators, en speelgoedpiano, belletjes en slagwerk worden in rustige momenten berekend als audiobuffers.
+  - De muziekmotor kan nu langere stukken spelen die als nootteksten zijn geschreven, met een eigen opbouw, swing en een kleine gedeelde kamergalm. De kerst- en eenhoornklanken volgen de akkoorden van het deel dat speelt.
 - **v98**
   - Elke boosterkaart heeft nu een eigen getekend tafereel achter het icoon. De tekeningen zijn vlakke inline SVG, in code opgebouwd, in rustige momenten op het startscherm omgezet naar blob-plaatjes en gedeeld via één stylesheet, dus er wordt niets van het netwerk geladen.
   - Nieuwe kaartindeling: bovenin een tekening, daaronder een naambord en op de naad een edelsteen. Kader, edelsteen en label volgen de zeldzaamheid. De grote kaart beweegt zachtjes, alleen met transforms. De achterkant van de kaart heeft een nieuw ontwerp, en kaarten die je nog niet hebt gevonden tonen een vage schim van hun tekening.
