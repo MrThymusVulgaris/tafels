@@ -2537,7 +2537,6 @@
         .st-range-confirm { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(251, 191, 36, 0.1); border: 1.5px solid rgba(252, 211, 77, 0.45); }
         .st-range-confirm .st-sub { color: #fde68a; line-height: 1.35; }
         .bk-btns { margin-bottom: 4px; flex-wrap: nowrap; }
-        #st-lag { flex-shrink: 0; white-space: nowrap; }
         .bk-btns .st-chip { flex: 1 1 auto; min-width: 0; padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         @media (max-width: 340px) { .bk-btns { gap: 4px; } .bk-btns .st-chip { padding: 0 6px; font-size: 0.74rem; } }
         .cl-row { width: 100%; padding: 0; background: none; border: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
@@ -5324,13 +5323,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.keep": "A star you have earned is yours to keep.",
         "st.help": "About stars",
         "st.ok": "OK!",
-        "lag.title": "Speed report",
-        "lag.share": "📤 Share",
-        "lag.copied": "Copied",
-        "lag.fail": "Failed",
-        "h.snelheid": "⏱️ Speed report",
-        "h.snelheid_uitleg": "Where the app stutters and whether the sound stops. No names. Also included in your backup",
         "bk.title": "💾 Backup",
+        "bk.info": "The backup also includes a report on how smoothly the app runs on this device.",
         "bk.askOne": "Restore {name}'s backup from {date}? The progress of {here} on this device will be replaced. Other profiles stay as they are. This can't be undone.",
         "bk.askAdd": "Add {name} from the backup of {date} to this device? Other profiles stay as they are.",
         "bk.max": "There are already {n} profiles on this device. Delete a profile first and try again.",
@@ -6222,13 +6216,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.keep": "Einen Stern, den du verdient hast, behältst du immer.",
         "st.help": "Erklärung Sterne",
         "st.ok": "Okay!",
-        "lag.title": "Tempobericht",
-        "lag.share": "📤 Teilen",
-        "lag.copied": "Kopiert",
-        "lag.fail": "Fehler",
-        "h.snelheid": "⏱️ Tempobericht",
-        "h.snelheid_uitleg": "Wo die App ruckelt und ob der Ton stoppt. Ohne Namen. Steckt auch in deiner Sicherung",
         "bk.title": "💾 Sicherung",
+        "bk.info": "In der Sicherung steckt auch ein Bericht, wie flüssig die App auf diesem Gerät läuft.",
         "bk.askOne": "Sicherung von {name} vom {date} zurückholen? Der Fortschritt von {here} auf diesem Gerät wird ersetzt. Andere Profile bleiben erhalten. Das kann man nicht rückgängig machen.",
         "bk.askAdd": "{name} aus der Sicherung vom {date} zu diesem Gerät hinzufügen? Andere Profile bleiben erhalten.",
         "bk.max": "Auf diesem Gerät sind schon {n} Profile. Lösche zuerst ein Profil und versuche es noch einmal.",
@@ -7127,13 +7116,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "st.keep": "Een ster die je hebt verdiend, houd je altijd.",
         "st.help": "Uitleg sterren",
         "st.ok": "Oké!",
-        "lag.title": "Snelheidsverslag",
-        "lag.share": "📤 Delen",
-        "lag.copied": "Gekopieerd",
-        "lag.fail": "Mislukt",
-        "h.snelheid": "⏱️ Snelheidsverslag",
-        "h.snelheid_uitleg": "Waar de app hapert en of het geluid stopt. Zonder namen. Zit ook in je back-up",
         "bk.title": "💾 Back-up",
+        "bk.info": "In de back-up zit ook een verslag over hoe soepel de app op dit toestel werkt.",
         "bk.askOne": "Back-up van {name} van {date} terugzetten? De voortgang van {here} op dit toestel wordt vervangen. De andere profielen blijven staan. Dit kun je niet ongedaan maken.",
         "bk.askAdd": "{name} uit de back-up van {date} toevoegen aan dit toestel? De andere profielen blijven staan.",
         "bk.max": "Er staan al {n} profielen op dit toestel. Verwijder eerst een profiel en probeer het opnieuw.",
@@ -8047,6 +8031,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             <button type="button" id="bk-share" class="st-chip hidden"></button>
                             <button type="button" id="bk-load" class="st-chip"></button>
                         </div>
+                        <div id="bk-info" class="st-sub"></div>
                         <div id="bk-move-row" class="st-chips bk-btns hidden"><button type="button" id="bk-move" class="st-chip"></button></div>
                         <input type="file" id="bk-file" class="hidden" accept=".txt,.json,text/plain,application/json">
                         <div id="bk-confirm" class="st-range-confirm hidden">
@@ -8063,10 +8048,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         <div class="st-row">
                             <span class="st-label">Versie van de app</span>
                             <span id="st-ver" class="st-val-txt"></span>
-                        </div>
-                        <div class="st-row">
-                            <span class="st-label">⏱️ Snelheidsverslag<small>Waar de app hapert en of het geluid stopt. Zonder namen. Zit ook in je back-up</small></span>
-                            <button type="button" id="st-lag" class="st-chip"></button>
                         </div>
                         <button type="button" id="cl-open" class="st-row cl-row" aria-haspopup="dialog"><span id="cl-open-txt" class="st-label"></span><span class="cl-chev" aria-hidden="true">›</span></button>
                         <div class="st-row st-privacy">
@@ -16220,7 +16201,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
-            const APP_VERSION = '104.0';
+            const APP_VERSION = '105.0';
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             // Visuele effecten (apparaatinstelling): rustige modus = alles uit
             const vfx = (() => {
@@ -16281,7 +16262,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // HAPERLOGBOEK (alleen op dit toestel, er wordt niets verstuurd): waar blijft het beeld langer dan 50 ms hangen? De browser meldt dat
             // zelf, dus meekijken kost bijna niets. Per scherm: [seconden in beeld, haperingen, ms samen, langste ms, metingen, som, laagste
             // beelden/s]; f = welk stuk code: [keer, ms]. Begint opnieuw bij een nieuwe versie. Per ronde gaat een samenvatting mee in het
-            // rondelogboek (hp en eco). Met de knop in de instellingen deel je het als kort verslag, zonder namen of voortgang; het zit ook in de back-up.
+            // rondelogboek (hp en eco). Het verslag zit in de back-up.
             // ================================================================
             const LAG_KEY = 'haperlog_v1';             // hoort bij deze telefoon: in de back-up staat het alleen als leesbaar verslag, terugzetten doet er niets mee
             const lagNew = () => ({ v: APP_VERSION, t: Math.round(Date.now() / 1000), n: 0, s: {}, f: {}, gat: 0, bg: [0, 0, 0], ev: [] });
@@ -16432,13 +16413,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 await add(async () => { const b = nv.getBattery && await nv.getBattery(); return b && `Accu ${R(b.level * 100)}%, aan de lader ${ja(b.charging)}`; });
                 return L;
             }
-            // Kort verslag als gewone tekst: past in een berichtje. Gaat ook mee in de back-up van een profiel (zie bkBuild), en die moet
+            // Kort verslag als gewone tekst. Gaat mee in de back-up van een profiel (zie bkBuild), en die moet
             // meteen na de tik klaar zijn: de technische gegevens komen daarom uit lagTechL, klaargezet bij het openen van de instellingen.
             let lagTechL = ['Toestelgegevens waren nog niet klaar'];
-            async function lagReport() {
-                lagTechL = await lagTech();
-                return lagLines();
-            }
+            function lagTechSoon() { lagTech().then((l) => { lagTechL = l; }).catch(() => {}); }
             function lagLines() {
                 lagSave();
                 const tech = lagTechL;
@@ -16453,21 +16431,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (fn.length) L.push('', 'Zwaarste stukken: keer | ms', ...fn.map(([k, f]) => `${k}: ${f[0]} | ${R(f[1])}`));
                 if (lag.ev.length) L.push('', 'Geluid en achtergrond, laatste gebeurtenissen:', ...lag.ev.map(([t, x]) => `${new Date(t).toLocaleString('nl-NL', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' })} ${x}`));
                 return L.join('\n');
-            }
-            let lagText = '';                          // van tevoren klaarzetten: delen mag alleen meteen na een tik
-            document.getElementById('st-lag').addEventListener('click', async (e) => {
-                const b = e.currentTarget;
-                try {
-                    const text = lagText || await lagReport();
-                    if (APP) { APP.shareFile('tafels-snelheid.txt', text); return; }       // de schil kent navigator.share niet
-                    if (navigator.share) { await navigator.share({ title: _t('lag.title'), text }); return; }
-                    await navigator.clipboard.writeText(text);
-                    b.textContent = _t('lag.copied');
-                } catch (er) { if (!er || er.name !== 'AbortError') b.textContent = _t('lag.fail'); }
-            });
-            function lagSync() {
-                document.getElementById('st-lag').textContent = _t('lag.share');
-                lagReport().then((t) => { lagText = t; }).catch(() => {});
             }
 
             // ================================================================
@@ -17107,7 +17070,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (name === 'profile' || name === 'market') audio.shopWarm();     // alleen vanaf het profiel kom je in de winkel
                 lagScreen(name);
                 audio.setScreenMusic(musicKeyFor(name));
-                if (name === 'settings') { syncSettingsUI(); bkOnShow(); lagSync(); }
+                if (name === 'settings') { syncSettingsUI(); bkOnShow(); lagTechSoon(); }
                 if (name === 'boost') bxMarkBtnSeen();
                 if (name === 'start' || name === 'boost') { bxRefreshBadge(); if (name === 'boost') bxRenderScreen(); setTimeout(() => { if (!(name === 'start' && champAutoCheck())) bxMaybeIntro(); }, 400); }
                 if (name === 'champ') champPlay(); else champStop();
@@ -24649,6 +24612,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         sc.children[1].textContent = _t('bk.all');
                     }
                     bkEl('bk-h').textContent = _t('bk.title');
+                    bkEl('bk-info').textContent = _t('bk.info');
                     bkEl('bk-save').textContent = _t('bk.save');
                     bkEl('bk-share').textContent = _t('bk.share');
                     bkEl('bk-load').textContent = _t('bk.load');

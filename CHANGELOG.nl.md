@@ -4,6 +4,8 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 
 ## 2026-12-23
 
+- **v105**
+  - De losse knop voor het snelheidsverslag is weg: voortgang en verslag gaan nu samen in de back-up, met één knop. In de instellingen staat dat het verslag erin zit.
 - **v104**
   - Back-up: het bestand bevat nu ook het snelheidsverslag van het toestel, met het logboek van geluid op de achtergrond, zodat één bestand genoeg is om een probleem uit te zoeken. Terugzetten slaat het verslag over, en oudere versies kunnen het bestand nog lezen.
 - **v103**

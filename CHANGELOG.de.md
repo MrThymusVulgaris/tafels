@@ -4,6 +4,8 @@
 
 ## 2026-12-23
 
+- **v105**
+  - Der eigene Knopf für den Tempobericht ist weg: Fortschritt und Bericht stecken jetzt zusammen in der Sicherung, mit einem Knopf. In den Einstellungen steht, dass der Bericht enthalten ist.
 - **v104**
   - Sicherung: Die Datei enthält jetzt auch den Tempobericht des Geräts, samt Protokoll zum Ton im Hintergrund, sodass eine Datei genügt, um ein Problem zu untersuchen. Beim Zurückholen wird der Bericht übersprungen, und ältere Versionen können die Datei weiterhin lesen.
 - **v103**
