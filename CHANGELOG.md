@@ -17,6 +17,7 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
   - While a pack is being opened, everything underneath it is paused. The low drone and the bell of the evening market music are now played from buffers too.
   - Faster start: only the chosen language is read (the other dictionaries are stored as JSON in the page), entering a screen no longer forces an extra layout, new animations are checked together, and the sounds for rounds and the shop are prepared after the splash screen.
   - Economy mode: a device that keeps lagging gets fewer particles, drawn 30 times per second, and less moving decoration; while answering, the background stands still. It turns on by itself, is remembered per device and has its own switch in the settings.
+  - Sound in the background: timers that finish after the app has left the screen can no longer restart the audio context, and suspending no longer depends on a state that lags behind while a resume is still pending. Effects that fall due in the background are skipped.
 - **v100**
   - Christmas theme: the sleigh bells are now computed as stereo audio buffers. Every small bell has its own place between left and right and rings on a little longer, and each shake differs slightly in strength and timing, with a small room reverb.
   - The glockenspiel is in stereo too: low bars on the left, high bars on the right.
