@@ -4,6 +4,14 @@
 
 ## 2026-12-23
 
+- **v101**
+  - Musik-Engine: Melodietöne, Akkorde, gezupfte Töne und trockene Schläge werden einmal in einem OfflineAudioContext berechnet und danach als Audiopuffer abgespielt. Bis ein Ton fertig ist, erklingt die direkte Version aus demselben Code; der Klang bleibt also gleich, während der Audio-Thread bei langen Reihen viel weniger Arbeit hat.
+  - Trommeln, Saiten, Glöckchen und die Impulsantworten des Halls werden jetzt in einem Web Worker berechnet (aus einem Blob erzeugt, also weiterhin eine einzige Offline-Datei) statt in ruhigen Momenten im Haupt-Thread.
+  - Leichtere feste Audiokette: Der Hall endet dort, wo er nicht mehr hörbar ist, der Limiter arbeitet ohne Oversampling, und fertige Musik-Engines werden beim Bildschirmwechsel wiederverwendet.
+  - Der Audiokontext fordert einen etwas größeren Puffer an, und beim nächsten Mal einen noch größeren, wenn der Browser Lücken im Ton meldet. Nach einem Hänger wird die Musik vorübergehend weiter im Voraus geplant.
+  - Punkteladen und Abendmarkt: Endlosanimationen kehren nach ihrem Auftritt zum Compositor zurück, sodass ein ruhender Bildschirm nicht mehr bei jedem Bild die Stile neu berechnet.
+  - Das Leuchten des Bonusrunden-Knopfs und ein bewegter Avatar-Hintergrund animieren nur noch opacity und transform, und langsame Animationen außerhalb des sichtbaren Bereichs pausieren.
+  - Partikel bei langen Reihen: Die Position der Aufgabenkarte wird ein paar Mal pro Sekunde gemessen statt bei jedem Bild, und ein Gerät, das weiter ruckelt, zeichnet die Partikel auf einem etwas gröberen Canvas.
 - **v100**
   - Weihnachtsdesign: Die Schlittenglocken werden jetzt als Audiobuffer in Stereo berechnet. Jedes Glöckchen hat seinen eigenen Platz zwischen links und rechts und klingt etwas länger nach, und jedes Schütteln unterscheidet sich leicht in Stärke und Timing, mit einem kleinen Raumhall.
   - Das Glockenspiel ist ebenfalls in Stereo: tiefe Stäbe links, hohe Stäbe rechts.

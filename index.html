@@ -2084,8 +2084,9 @@
         .av[data-aura="au_night"] .av-bg::after { background-image: radial-gradient(circle at 44% 14%, #fef9c3 0 0.04em, rgba(254, 249, 195, 0) 0.09em), radial-gradient(circle at 12% 62%, #fff 0 0.03em, rgba(255, 255, 255, 0) 0.07em), radial-gradient(circle at 90% 84%, #e0e7ff 0 0.03em, rgba(224, 231, 255, 0) 0.07em); animation: auTwinkle 3.1s ease-in-out -1.2s infinite alternate; }
         .av[data-aura="au_candy"] .av-bg { background: linear-gradient(150deg, #fbcfe8, #c4b5fd 60%, #93c5fd); }
         .av[data-aura="au_candy"] .av-bg::before { background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 42%), radial-gradient(circle at 72% 72%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 36%); animation: auDrift 6s ease-in-out infinite alternate; }
-        .av[data-aura="au_lava"] .av-bg { background: linear-gradient(180deg, #450a0a, #b91c1c 20%, #f97316 45%, #fde047 60%, #f97316 75%, #b91c1c 90%, #450a0a); background-size: 100% 300%; animation: auFlowY 4.5s linear infinite; }
-        .av[data-aura="au_lava"] .av-bg::before { background: radial-gradient(circle, rgba(0, 0, 0, 0) 48%, rgba(60, 0, 0, 0.5)); }
+        .av[data-aura="au_lava"] .av-bg { background: #b91c1c; }
+        .av[data-aura="au_lava"] .av-bg::before { inset: 0 0 auto; height: 600%; border-radius: 0; background: linear-gradient(180deg, #450a0a, #b91c1c 20%, #f97316 45%, #fde047 60%, #f97316 75%, #b91c1c 90%, #450a0a) 0 0 / 100% 50%; animation: auFlowY 4.5s linear infinite; }
+        .av[data-aura="au_lava"] .av-bg::after { background: radial-gradient(circle, rgba(0, 0, 0, 0) 48%, rgba(60, 0, 0, 0.5)); }
         .av[data-aura="au_crystal"] .av-bg { background: #1e1b4b; }
         .av[data-aura="au_crystal"] .av-bg::before { inset: -40%; border-radius: 0; background: conic-gradient(from 0deg, #a5f3fc, #6366f1, #e0f2fe, #38bdf8, #a78bfa, #f0f9ff, #67e8f9, #a5f3fc); animation: auSpin 14s linear infinite; }
         .av[data-aura="au_crystal"] .av-bg::after { background: radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 46%); }
@@ -2098,7 +2099,7 @@
         @keyframes auTwinkle { from { opacity: 0.3; } to { opacity: 1; } }
         @keyframes auDrift { from { transform: translate(-9%, -6%); } to { transform: translate(9%, 6%); } }
         @keyframes auSpin { to { transform: rotate(360deg); } }
-        @keyframes auFlowY { from { background-position: 0 0; } to { background-position: 0 150%; } }
+        @keyframes auFlowY { from { transform: translateY(0); } to { transform: translateY(-50%); } }
         .av.still .av-bg, .av.still .av-bg::before, .av.still .av-bg::after { animation: none !important; }
         .av-acc { position: absolute; z-index: 3; font-style: normal; line-height: 1; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45)); }
         .av-acc.top { left: 50%; top: -0.4em; font-size: 0.68em; transform: translateX(-50%) rotate(-5deg); }
@@ -4168,10 +4169,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         #screen-bonusvictory:not(.hidden) .bv-footer { animation: riseIn 0.6s var(--spring) 0.4s backwards; }
 
         /* ----- startscherm: knop en melding ----- */
-        .btn-bonus { position: relative; overflow: hidden; flex-shrink: 0; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 50px; padding: 6px 14px; border-radius: 18px; text-align: left; color: #fff;
-            background: linear-gradient(100deg, #7c3aed, #db2777 55%, #f59e0b); border: 2px solid #fde68a; border-bottom-width: 5px; border-bottom-color: #7c2d12; box-shadow: 0 0 18px rgba(251, 191, 36, 0.3); animation: bnBtnPulse 2.2s ease-in-out infinite; }
-        @keyframes bnBtnPulse { 0%, 100% { box-shadow: 0 0 14px rgba(251, 191, 36, 0.25); } 50% { box-shadow: 0 0 26px rgba(251, 191, 36, 0.6); } }
-        .btn-bonus::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 30%; --shw: 0.3; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: bxNewShine 2.6s ease-in-out 0.6s infinite; pointer-events: none; }
+        .btn-bonus { position: relative; flex-shrink: 0; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 50px; padding: 6px 14px; border-radius: 18px; text-align: left; color: #fff;
+            background: linear-gradient(100deg, #7c3aed, #db2777 55%, #f59e0b); border: 2px solid #fde68a; border-bottom-width: 5px; border-bottom-color: #7c2d12; box-shadow: 0 0 14px rgba(251, 191, 36, 0.25); }
+        /* ademende gloed: een vaste schaduw waarvan alleen de doorzichtigheid beweegt, zodat er niets opnieuw getekend wordt */
+        .btn-bonus::before { content: ''; position: absolute; inset: -2px -2px -5px; border-radius: 18px; box-shadow: 0 0 26px rgba(251, 191, 36, 0.52); opacity: 0; animation: bnBtnPulse 2.2s ease-in-out infinite; pointer-events: none; }
+        @keyframes bnBtnPulse { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+        .btn-bonus .bb-sh { position: absolute; inset: 0; overflow: hidden; border-radius: 16px 16px 13px 13px; pointer-events: none; }
+        .btn-bonus .bb-sh::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 30%; --shw: 0.3; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)); transform: skewX(-18deg); animation: bxNewShine 2.6s ease-in-out 0.6s infinite; pointer-events: none; }
         .btn-bonus:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 2px; }
         .btn-bonus .bb-ico { font-size: 1.6rem; line-height: 1; filter: drop-shadow(0 0 8px rgba(253, 224, 71, 0.9)); }
         .btn-bonus .bb-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
@@ -4185,11 +4189,11 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
         /* geen beweging / rustige animaties: alles stil, kleur en gloed blijven wel meegroeien */
         body.no-motion .bonus-bg *, body.no-motion .bonus-bg, body.no-motion #screen-bonus, body.no-motion #screen-bonus *, body.no-motion #screen-bonus *::before, body.no-motion #screen-bonus *::after,
-        body.no-motion #screen-bonusvictory *, body.no-motion .btn-bonus, body.no-motion .btn-bonus::after, body.no-motion .bn-msgsheet * { animation: none !important; }
+        body.no-motion #screen-bonusvictory *, body.no-motion .btn-bonus::before, body.no-motion .bb-sh::after, body.no-motion .bn-msgsheet * { animation: none !important; }
         body.no-motion .bonus-bg, body.no-motion #screen-bonus, body.no-motion .bonus-bg *, body.no-motion .bv-ring { transition: none !important; }
         @media (prefers-reduced-motion: reduce) {
             .bonus-bg *, .bonus-bg, #screen-bonus, #screen-bonus *, #screen-bonus *::before, #screen-bonus *::after,
-            #screen-bonusvictory *, .btn-bonus, .btn-bonus::after, .bn-msgsheet * { animation: none !important; }
+            #screen-bonusvictory *, .btn-bonus::before, .bb-sh::after, .bn-msgsheet * { animation: none !important; }
         }
         /* pauze en afronden van het aftellen */
         #screen-bonus.paused, #screen-bonus.paused *, #screen-bonus.paused *::before, #screen-bonus.paused *::after,
@@ -8140,7 +8144,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     Kies minimaal 1 tafel om de ronde te starten.
                 </div>
 
-                <button type="button" id="btn-bonus" class="btn-bonus hidden" aria-label="Bonusronde starten">
+                <button type="button" id="btn-bonus" class="btn-bonus hidden" aria-label="Bonusronde starten"><i class="bb-sh" aria-hidden="true"></i>
                     <span class="bb-ico" aria-hidden="true">⚡</span>
                     <span class="bb-txt"><b>Bonusronde</b><small id="bb-sub">Tafel van 7</small></span>
                     <span class="bb-go" aria-hidden="true">›</span>
@@ -8929,6 +8933,162 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             return out;
         }
 
+        // ============================================================================
+        // KLANKEN VOORAF BEREKENEN (v101): alle rekenfuncties hieronder zijn los van de app (alleen getallen in, samples uit), zodat ze
+        // op een aparte thread kunnen draaien (zie DopamineAudio.warm). De hoofdthread blijft zo vrij voor beeld en aanraking.
+        // ============================================================================
+        function taikoCalc(kind, v) {
+            const D = TAIKO[kind], sr = 22050, len = Math.ceil(sr * D.len), d = new Float32Array(len);
+            let s = 7919 * (v + 1) + D.f * 31;
+            const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+            for (let j = 0; j < 40; j++) rnd();
+            const f = D.f * (v ? 1.012 : 1);
+            D.modes.forEach(([r, a, t60], m) => {
+                const w = 2 * Math.PI * f * r * (m ? 0.99 + 0.02 * rnd() : 1), am = a * (m ? 0.7 + 0.6 * rnd() : 1), n = Math.min(len, Math.ceil(sr * t60 * 1.2)), k = 6.91 / t60;
+                for (let i = 0; i < n; i++) { const t = i / sr; d[i] += am * Math.exp(-k * t) * Math.sin(w * (t + D.glide * 0.035 * (1 - Math.exp(-t / 0.035)))); }
+            });
+            // stok op het vel (kort), klap van het vel en de ketel die meeklinkt: gefilterde ruis
+            D.noise.forEach(([fc, q, a, tau]) => {
+                const g = Math.tan(Math.PI * fc / sr), h = 1 / (1 + g * (g + 1 / q)); let b = 0, l = 0;
+                const n = Math.min(len, Math.ceil(sr * tau * 7));
+                for (let i = 0; i < n; i++) { const hp = (rnd() * 2 - 1 - (1 / q + g) * b - l) * h, bp = g * hp + b, lp = g * bp + l; b = g * hp + bp; l = g * bp + lp; d[i] += a * bp / q * Math.exp(-i / sr / tau); }
+            });
+            let mx = 0;
+            for (let i = 0; i < len; i++) { d[i] = Math.tanh(d[i] * D.drive) * Math.min(1, i / (sr * 0.0012)) * Math.min(1, (len - i) / (sr * 0.05)); mx = Math.max(mx, Math.abs(d[i])); }
+            for (let i = 0; i < len; i++) d[i] /= mx;
+            return d;
+        }
+        function shopCalc(sr, kind, midi) {
+            // trillingen [Hz, sterkte, uitklinktijd in s], vanaf tijdstip at
+            const modal = (d, modes, k = 1, at = 0) => {
+                const o = Math.floor(at * sr);
+                modes.forEach(([f, a, t60]) => { const q = 6.91 / t60 / sr, w = 2 * Math.PI * f / sr; for (let i = 0; o + i < d.length; i++) d[o + i] += k * a * Math.min(1, i / 40) * Math.exp(-q * i) * Math.sin(w * i); });
+            };
+            // ruistik door een bandfilter [Hz, Q, uitklinktijd in s], op piek k
+            const hit = (d, fc, q, tau, k, at = 0) => {
+                const o = Math.floor(at * sr), n = Math.min(d.length - o, Math.ceil(sr * tau * 7)), x = new Float32Array(n);
+                const w = 2 * Math.PI * fc / sr, al = Math.sin(w) / (2 * q), a0 = 1 + al, b = al / a0, a1 = -2 * Math.cos(w) / a0, a2 = (1 - al) / a0;
+                let x1 = 0, x2 = 0, y1 = 0, y2 = 0, mx = 0;
+                for (let i = 0; i < n; i++) { const v = (Math.random() * 2 - 1) * Math.exp(-i / sr / tau), y = b * (v - x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = v; y2 = y1; y1 = y; x[i] = y; mx = Math.max(mx, Math.abs(y)); }
+                for (let i = 0; i < n; i++) d[o + i] += k * x[i] / (mx || 1) * Math.min(1, (n - i) / 200);
+            };
+            const f = midi ? mtof(midi) : 0, sc = midi ? Math.pow(523 / f, 0.45) : 1;
+            const len = { piano: 0.84 * sc, klokje: 1.55 * sc, shaker: 0.2, knip: 0.2, plop: 0.09, blok: 0.14, bloklaag: 0.14, bel: 1.25 }[kind];
+            const d = new Float32Array(Math.ceil(sr * len));
+            const bars = (l) => modal(d, l.map(([r, a, t]) => [f * r, a, t * sc]).filter((m) => m[0] < 14000));
+            if (kind === 'piano') { bars([[1, 1, 0.8], [2, 0.25, 0.5], [2.77, 0.3, 0.3], [5.4, 0.22, 0.14], [8.9, 0.1, 0.06]]); hit(d, 2600, 0.7, 0.004, 0.35); }
+            else if (kind === 'klokje') { bars([[1, 1, 1.5], [2.76, 0.28, 0.5], [5.4, 0.14, 0.2]]); hit(d, 5000, 0.7, 0.002, 0.08); }
+            else if (kind === 'shaker') { hit(d, 6500, 0.8, 0.03, 1); for (let i = 0; i < sr * 0.012; i++) d[i] *= i / (sr * 0.012); }
+            else if (kind === 'knip') { hit(d, 1900, 2.2, 0.012, 0.9); hit(d, 3400, 1.5, 0.006, 0.4); hit(d, 1500, 1, 0.025, 0.12); }
+            else if (kind === 'plop') { let p = 0; for (let i = 0; i < d.length; i++) { const t = i / sr; p += (380 + 900 * Math.pow(t / 0.09, 1.5)) / sr; d[i] = Math.sin(2 * Math.PI * p) * Math.min(1, t / 0.004) * Math.exp(-t / 0.028); } }
+            else if (kind === 'blok') modal(d, [[820, 1, 0.09], [2050, 0.35, 0.04]]);
+            else if (kind === 'bloklaag') modal(d, [[560, 1, 0.1], [1400, 0.35, 0.045]]);
+            else [[0.6, 0], [0.45, 0.13], [0.25, 0.25]].forEach(([k, at]) => modal(d, [[2093, 1, 0.9], [3148, 0.5, 0.6], [5588, 0.3, 0.3]], k, at));
+            const fo = Math.min(d.length, Math.floor(sr * 0.02));
+            for (let i = 0; i < fo; i++) d[d.length - 1 - i] *= i / fo;
+            return d;
+        }
+        function gtrCalc(sr, freq, bright, ring, short) {
+            const len = Math.ceil(sr * (short ? 0.4 : Math.min(1.3, ring + 0.2)));   // langste klank is 1,2 s
+            const d = new Float32Array(len);
+            const S = 0.5 - 0.03 * bright;                           // middeling in de lus (meer = doffer)
+            const P = sr / freq - S, N = Math.floor(P), fr = P - N;  // de middeling vertraagt S samples, de allpass de rest
+            const C = (1 - fr) / (1 + fr);
+            const rho = Math.pow(0.001, 1 / (freq * ring));          // demping per periode
+            // aanslag: gefilterde ruis met een kam voor de plek waar de snaar geraakt wordt
+            const ex = new Float32Array(N + 1);
+            let lp = 0, mean = 0, mx = 0;
+            const a = 0.06 + 0.4 * bright;
+            for (let i = 0; i <= N; i++) { lp += ((Math.random() * 2 - 1) - lp) * a; ex[i] = lp; }
+            const pp = Math.max(1, Math.round(N * 0.14));
+            for (let i = N; i >= pp; i--) ex[i] -= ex[i - pp];
+            for (let i = 0; i <= N; i++) mean += ex[i];
+            mean /= N + 1;
+            for (let i = 0; i <= N; i++) { ex[i] -= mean; mx = Math.max(mx, Math.abs(ex[i])); }
+            let apX = 0, apY = 0;
+            for (let n = 0; n < len; n++) {
+                const x = n <= N ? ex[n] / (mx || 1) : 0;
+                const y1 = n - N >= 0 ? d[n - N] : 0, y2 = n - N - 1 >= 0 ? d[n - N - 1] : 0;
+                const v = rho * ((1 - S) * y1 + S * y2);
+                const ap = C * v + apX - C * apY; apX = v; apY = ap;
+                d[n] = x + ap;
+            }
+            return d;
+        }
+        // Impulsresponsen (galm). De staart is afgekapt waar hij niet meer te horen is: een galm rekent mee zolang hij duurt.
+        // De sterkte is die van de volledige lengte, volgens dezelfde formule als ConvolverNode.normalize (die staat dus uit).
+        function galmCalc(sr, kind) {
+            if (kind === 'winkel') {
+                // kleine kamer: het antwoord van acht vertragingen die elkaar voeden
+                const len = Math.floor(sr * 0.8), L = new Float32Array(len), R = new Float32Array(len);
+                const N = [1031, 1327, 1523, 1801, 2053, 2311, 2621, 2903].map((n) => Math.round(n * sr / 44100));
+                const D = N.map((n) => new Float32Array(n)), gs = N.map((n) => Math.pow(0.001, n / sr / 0.75)), lp = new Float32Array(8), o = new Float32Array(8);
+                for (let i = 0; i < len; i++) {
+                    let sum = 0;
+                    for (let j = 0; j < 8; j++) sum += (o[j] = D[j][i % N[j]]);
+                    sum *= 0.25;
+                    for (let j = 0; j < 8; j++) { lp[j] += (o[j] - sum - lp[j]) * 0.55; D[j][i % N[j]] = (i ? 0 : 1) + lp[j] * gs[j]; }
+                    const k = 0.42 * Math.min(1, (len - i) / (sr * 0.1));
+                    L[i] = (o[0] - o[2] + o[4] - o[6]) * k;
+                    R[i] = (o[1] - o[3] + o[5] - o[7]) * k;
+                }
+                return [L, R];
+            }
+            const [full, keep] = { sfx: [1.5, 1.2], kamer: [1.5, 1], donker: [3.6, 2.8] }[kind];
+            const n = Math.floor(sr * full), m = Math.floor(sr * keep), out = [new Float32Array(n), new Float32Array(n)];
+            let pw = 0;
+            out.forEach((d, ch) => {
+                let l = 0;
+                if (kind === 'sfx') for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6);
+                else if (kind === 'kamer') {
+                    // korte kamer: losse eerste weerkaatsingen en een doffer wordende staart, links en rechts verschillend
+                    for (let i = Math.floor(sr * 0.016); i < n; i++) { const t = i / sr; l += ((Math.random() * 2 - 1) - l) * (0.62 * Math.exp(-t / 0.7) + 0.08); d[i] = l * Math.exp(-t / 0.27) * Math.min(1, (t - 0.016) / 0.012); }
+                    [[0.011, 0.5], [0.019, -0.4], [0.027, 0.36], [0.041, -0.25]].forEach(([t, a]) => { d[Math.floor(sr * (t + ch * 0.0023))] += a; });
+                } else {
+                    // grote, donkere galm die steeds doffer wordt
+                    const pre = Math.floor(sr * 0.025);
+                    for (let i = pre; i < n; i++) { const x = (i - pre) / (n - pre); l += ((Math.random() * 2 - 1) - l) * (0.5 - 0.42 * x); d[i] = l * Math.pow(1 - x, 2.8) * Math.min(1, x * 60); }
+                }
+                for (let i = 0; i < n; i++) pw += d[i] * d[i];
+            });
+            const k = 0.00125 * 44100 / sr / Math.sqrt(pw / (2 * n)), fo = Math.floor(sr * 0.1);
+            return out.map((d) => { const o = d.slice(0, m); for (let i = 0; i < m; i++) o[i] *= k * Math.min(1, (m - i) / fo); return o; });
+        }
+        // Eén keer sleebellen (zie xmShake), links en rechts: i even = stevig, oneven = kort. Altijd dezelfde riem, elke i een eigen beweging
+        function belCalc(sr, i) {
+            let seed = 1220;
+            const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+            // De riem: veertien belletjes tussen 2,8 en 7 kHz, de boventonen sterven sneller uit dan de grondtoon
+            const strap = [];
+            for (let b = 0; b < 14; b++) {
+                const f = 2800 * Math.pow(2, (b + rnd() * 0.9) / 14 * 1.32);
+                const d = 0.07 + rnd() * 0.07;
+                const bell = [[f, 1, d], [f * (1.48 + rnd() * 0.1), 0.5, d * 0.6], [f * (2.12 + rnd() * 0.16), 0.28, d * 0.38]];
+                bell.push([f * 1.004, 0.45, d * 1.5]);      // een belletje is nooit helemaal rond: een tweede toon vlak ernaast laat het natrillen
+                const a = Math.PI / 4 * (1 + 0.75 * ((b * 5) % 14 - 6.5) / 6.5);
+                bell.pan = [Math.SQRT2 * Math.cos(a), Math.SQRT2 * Math.sin(a)];
+                strap.push(bell);
+            }
+            seed += i * 7919;
+            for (let j = 0; j < 9; j++) rnd();
+            return i % 2 ? xmShake(sr, strap, rnd, 0.34, 0.45, 320, 0.022) : xmShake(sr, strap, rnd, 0.75, 0.85, 650, 0.045);
+        }
+        // Eén ingang voor alles: soort + gegevens -> een lijst met kanalen (Float32Array)
+        function calcSound(kind, sr, a) {
+            if (kind === 'trom') return [mzDrum(sr, a[0], a[1])];
+            if (kind === 'synth') return [mzSynth(sr, a[0], mtof(a[1]))];
+            if (kind === 'snaar') return [gtrCalc(sr, ...a)];
+            if (kind === 'taiko') return [taikoCalc(...a)];
+            if (kind === 'winkel') return [shopCalc(sr, ...a)];
+            if (kind === 'galm') return galmCalc(sr, a[0]);
+            return belCalc(sr, a[0]);
+        }
+        // Hetzelfde rekenwerk als tekst voor een Worker (een blob, dus geen los bestand en gewoon offline)
+        const calcWorkerSrc = () => `const TAIKO=${JSON.stringify(TAIKO)},MZ_DRUM=${JSON.stringify(MZ_DRUM)},MZ_SYNTH=${JSON.stringify(MZ_SYNTH)},mtof=${mtof};
+            ${[xmShake, mzDrum, mzSynth, taikoCalc, shopCalc, gtrCalc, galmCalc, belCalc, calcSound].join('\n')}
+            onmessage = (e) => { const [id, kind, sr, a] = e.data; let ch = null; try { ch = calcSound(kind, sr, a); } catch (x) {} postMessage([id, ch], ch ? ch.map((c) => c.buffer) : []); };`;
+
+        const SLACK_KEY = 'geluidsbuffer_v1';      // hoort bij deze telefoon, dus niet in de back-up (die neemt alles met tafels_ mee)
         class DopamineAudio {
             constructor(initialEnabled, initialMusic = 'mix') {
                 this.ctx = null;
@@ -8955,6 +9115,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.xmas = false;   // kerstthema: de muziek speelt er sleebellen en klokjes bij (MusicEngine.xmasBells)
                 this.lastSfxPerf = 0;
                 this._duck = { until: 0, depth: 1 };
+                this.ahead = MUSIC_AHEAD;
                 // Elk spelgeluid krijgt zijn eigen niveau (genormaliseerd op piek) en een eventuele duik van de muziek
                 Object.keys(SFX_LEVEL).forEach((name) => {
                     const orig = this[name];
@@ -8981,15 +9142,35 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 return (g >= t && g - t <= 0.07) ? g : t;
             }
 
+            // Hoeveel speling krijgt het geluid? Standaard vraagt een browser de kleinst mogelijke buffer (een paar ms), en dan kraakt het zodra
+            // een trage telefoon het één keer niet bijhoudt. 'balanced' scheelt een onhoorbaar klein beetje reactietijd en geeft veel meer rust.
+            // Bleef het de vorige keer toch haperen (zie slackCheck), of is het een lichte telefoon, dan een ruimere buffer in seconden.
+            slack() {
+                let n = 0;
+                try { n = Number(localStorage.getItem(SLACK_KEY)) || 0; } catch (e) {}
+                if (!n && ((navigator.deviceMemory || 8) <= 3 || (navigator.hardwareConcurrency || 8) <= 4)) n = 1;
+                return ['balanced', 0.045, 0.08][Math.min(2, this._slack = n)];
+            }
+            // Telt de browser gaten in het geluid (playbackStats, nieuwere Chrome)? Bij te veel gaten volgende keer een stap ruimer
+            slackCheck() {
+                const c = this.ctx, s = c && c.playbackStats;
+                if (!s || this._slackDone || this._slack >= 2 || c.currentTime < 20) return;
+                const n = s.underrunEvents || 0;
+                if (this._slackN === undefined) { this._slackN = n; return; }       // gaten tijdens het opstarten tellen niet mee
+                if (n - this._slackN < 12) return;
+                this._slackDone = true;
+                try { localStorage.setItem(SLACK_KEY, String(this._slack + 1)); } catch (e) {}
+            }
+
             /* ---------- Opbouw van de audio-keten: bussen -> limiter -> uitgang, plus galm ---------- */
             unlock() {
                 try {
                     if (!this.ctx) {
                         const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                        if (AudioCtx) this.ctx = new AudioCtx();
+                        if (AudioCtx) this.ctx = new AudioCtx({ latencyHint: this.slack() });
                     }
                     if (this.ctx && !this.master) this.buildGraph();
-                    if (this.ctx && this.master) { this.gtrWarm(); this.taikoWarm(); this.shopWarm(); this.mzWarm(); }
+                    if (this.ctx && this.master) { if (!this._gtrWarmed) this.taikoWarm(); this.gtrWarm(); this.mzWarm(); this.shopWarm(); }
                     if (this.ctx && this.ctx.state === 'suspended') {
                         this.ctx.resume().catch(() => {});
                     }
@@ -9011,8 +9192,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     const x = (i / 2047) * 2 - 1;
                     lc[i] = 0.9 * Math.tanh(x / 0.9);
                 }
-                lim.curve = lc;
-                try { lim.oversample = '2x'; } catch (e) {}
+                lim.curve = lc;       // zonder oversample: de begrenzer vervormt zo weinig dat het niet te horen is, en het scheelt vast rekenwerk
                 this.master = c.createGain();
                 this.master.gain.value = 0.8;
                 this.master.connect(comp);
@@ -9044,15 +9224,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.musicBus.connect(this.musicLP);
                 this.musicLP.connect(this.master);
 
-                // Zachte galm: gegenereerde impulsrespons (geen extern bestand nodig)
-                const len = Math.floor(c.sampleRate * 1.5);
-                const ir = c.createBuffer(2, len, c.sampleRate);
-                for (let ch = 0; ch < 2; ch++) {
-                    const d = ir.getChannelData(ch);
-                    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
-                }
+                // Zachte galm: gegenereerde impulsrespons (geen extern bestand nodig). Komt van de rekenthread, dus bij het opstarten
+                // een fractie later dan de rest. Een offline context (meten) heeft geen tijd om te wachten.
                 const conv = c.createConvolver();
-                conv.buffer = ir;
+                conv.normalize = false;
+                if (c.startRendering) conv.buffer = this.calcBuf('galm', ['sfx']);
+                else this.warm([['galm', ['sfx'], (b) => { conv.buffer = b; }]]);
                 this.conv = conv;
                 const send = c.createGain();
                 send.gain.value = 0.22;
@@ -9089,6 +9266,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             suspend() {
+                this.slackCheck();
                 try { if (this.ctx && this.ctx.state === 'running') this.ctx.suspend(); } catch (e) {}
             }
 
@@ -9273,59 +9451,23 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.noise(t, 0.014, Math.min(9000, f * 4), 'bandpass', vol * 0.45);
             }
 
-            // Sleebellen vooraf berekenen (xmShake): drie keer stevig schudden en drie keer kort, één geluid per keer als de telefoon
-            // even niets te doen heeft, zodat het nooit hapert. now (de jingle na een tik op de schakelaar): van elk soort één meteen.
+            // Sleebellen vooraf berekenen (belCalc): even nummers stevig geschud, oneven kort, drie van elk.
+            // now (de jingle na een tik op de schakelaar): van elk soort één meteen.
             xmPrep(now) {
-                const c = this.ctx;
-                if (!c) return;
-                let s = this._slb;
-                if (!s || s.sr !== c.sampleRate) {
-                    let seed = 1220;
-                    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-                    // De riem: veertien belletjes tussen 2,8 en 7 kHz, de boventonen sterven sneller uit dan de grondtoon
-                    const strap = [];
-                    for (let b = 0; b < 14; b++) {
-                        const f = 2800 * Math.pow(2, (b + rnd() * 0.9) / 14 * 1.32);
-                        const d = 0.07 + rnd() * 0.07;
-                        const bell = [[f, 1, d], [f * (1.48 + rnd() * 0.1), 0.5, d * 0.6], [f * (2.12 + rnd() * 0.16), 0.28, d * 0.38]];
-                        bell.push([f * 1.004, 0.45, d * 1.5]);      // een belletje is nooit helemaal rond: een tweede toon vlak ernaast laat het natrillen
-                        const a = Math.PI / 4 * (1 + 0.75 * ((b * 5) % 14 - 6.5) / 6.5);
-                        bell.pan = [Math.SQRT2 * Math.cos(a), Math.SQRT2 * Math.sin(a)];
-                        strap.push(bell);
-                    }
-                    s = this._slb = { sr: c.sampleRate, rnd, strap, full: [], short: [], busy: false };
-                }
-                // om en om stevig en kort, zodat er snel van allebei één klaar is
-                const one = () => {
-                    if (s.full.length >= 3 && s.short.length >= 3) return false;
-                    const full = s.full.length <= s.short.length;
-                    const d = full ? xmShake(s.sr, s.strap, s.rnd, 0.75, 0.85, 650, 0.045) : xmShake(s.sr, s.strap, s.rnd, 0.34, 0.45, 320, 0.022);
-                    const buf = c.createBuffer(2, d[0].length, s.sr);
-                    d.forEach((x, ch) => buf.getChannelData(ch).set(x));
-                    (full ? s.full : s.short).push(buf);
-                    return s.full.length + s.short.length < 6;
-                };
-                if (now) while (!s.full.length || !s.short.length) one();
-                if (s.busy) return;
-                const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 400 }) : (f) => setTimeout(f, 40);
+                if (!this.ctx) return;
+                if (now) { this.calcBuf('bel', [0]); this.calcBuf('bel', [1]); }
                 // daarna (als het thema aan staat) ook de galm van de klokjes klaarzetten; het opzetten van een galm kost even rekenwerk
-                const verb = () => { if (this.xmas && this.engine && !this.engine.xmV) idle(() => { if (this.engine) this.engine.xmVerbInit(); }); };
-                if (s.full.length + s.short.length >= 6) { verb(); return; }
-                s.busy = true;
-                const go = () => {
-                    if (this._slb === s && one()) { idle(go); return; }
-                    s.busy = false;
-                    verb();
-                };
-                idle(go);
+                const verb = () => { if (this.xmas && this.engine && !this.engine.xmV) setTimeout(() => { if (this.engine) this.engine.xmVerbInit(); }, 40); };
+                if (this.calcHas('bel', [5])) { verb(); return; }
+                this.warm([0, 1, 2, 3, 4, 5].map((i) => ['bel', [i], i === 5 ? verb : null]));
             }
 
             // Eén schudgeluid (stevig of kort); null zolang ze nog berekend worden
             xmBuf(full) {
-                const s = this._slb;
-                const l = s && this.ctx && s.sr === this.ctx.sampleRate ? (full ? s.full : s.short) : null;
-                if (!l || !l.length) { this.xmPrep(); return null; }
-                return l[Math.floor(Math.random() * l.length)];
+                if (!this.ctx) return null;
+                const l = (full ? [0, 2, 4] : [1, 3, 5]).filter((i) => this.calcHas('bel', [i]));
+                if (!l.length) { this.xmPrep(); return null; }
+                return this.calcBuf('bel', [l[Math.floor(Math.random() * l.length)]]);
             }
 
             sleighHit(t, full, vol, pan = 0) {
@@ -9760,31 +9902,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // op de verhoudingen van een rond vel (dus niet zuiver), die elk hun eigen tijd uitklinken (hoog eerst), en een toon die
             // vlak na de klap iets zakt omdat het gespannen vel ontspant. Daarbij de tik van de stok en de houten ketel.
             // Per trom twee opnames met een net andere raakplek, zodat herhaalde slagen niet identiek klinken. Eén keer berekend en bewaard.
-            taikoBuf(kind, v) {
-                const c = this.ctx, cache = this._tkCache && this._tkCache.ctx === c ? this._tkCache : (this._tkCache = { ctx: c, m: {} });
-                const key = kind + v;
-                if (cache.m[key]) return cache.m[key];
-                const D = TAIKO[kind], sr = 22050, len = Math.ceil(sr * D.len), buf = c.createBuffer(1, len, sr), d = buf.getChannelData(0);
-                let s = 7919 * (v + 1) + D.f * 31;
-                const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-                for (let j = 0; j < 40; j++) rnd();
-                const f = D.f * (v ? 1.012 : 1);
-                D.modes.forEach(([r, a, t60], m) => {
-                    const w = 2 * Math.PI * f * r * (m ? 0.99 + 0.02 * rnd() : 1), am = a * (m ? 0.7 + 0.6 * rnd() : 1), n = Math.min(len, Math.ceil(sr * t60 * 1.2)), k = 6.91 / t60;
-                    for (let i = 0; i < n; i++) { const t = i / sr; d[i] += am * Math.exp(-k * t) * Math.sin(w * (t + D.glide * 0.035 * (1 - Math.exp(-t / 0.035)))); }
-                });
-                // stok op het vel (kort), klap van het vel en de ketel die meeklinkt: gefilterde ruis
-                D.noise.forEach(([fc, q, a, tau]) => {
-                    const g = Math.tan(Math.PI * fc / sr), h = 1 / (1 + g * (g + 1 / q)); let b = 0, l = 0;
-                    const n = Math.min(len, Math.ceil(sr * tau * 7));
-                    for (let i = 0; i < n; i++) { const hp = (rnd() * 2 - 1 - (1 / q + g) * b - l) * h, bp = g * hp + b, lp = g * bp + l; b = g * hp + bp; l = g * bp + lp; d[i] += a * bp / q * Math.exp(-i / sr / tau); }
-                });
-                let mx = 0;
-                for (let i = 0; i < len; i++) { d[i] = Math.tanh(d[i] * D.drive) * Math.min(1, i / (sr * 0.0012)) * Math.min(1, (len - i) / (sr * 0.05)); mx = Math.max(mx, Math.abs(d[i])); }
-                for (let i = 0; i < len; i++) d[i] /= mx;
-                cache.m[key] = buf;
-                return buf;
-            }
+            taikoBuf(kind, v) { return this.calcBuf('taiko', [kind, v]); }
             // Eén slag: kind = odaiko (heel groot), nagado (middel), shime (klein en strak) of ka (rand). k = kracht 0..1: zachter is ook doffer
             taiko(kind, t, k = 1, pan = 0) {
                 if (!this.ctx || !this.sfxBus) return;
@@ -9802,107 +9920,152 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     this.trackNode(src);
                 } catch (e) {}
             }
-            // Alle trommen vooraf berekenen, één per rustig moment (net als de gitaarsnaren)
-            taikoWarm() {
-                if (this._tkWarmed || !this.ctx) return;
-                this._tkWarmed = true;
-                const todo = Object.keys(TAIKO).flatMap((k) => [[k, 0], [k, 1]]);
+            // ----- Vooraf berekende klanken: bewaren, opvragen en klaarzetten -----
+            calcKey(kind, a) { return kind + '|' + a.join('|'); }
+            calcStore() { return this._calc && this._calc.ctx === this.ctx ? this._calc : (this._calc = { ctx: this.ctx, m: {}, asked: {} }); }
+            calcHas(kind, a) { return !!this.calcStore().m[this.calcKey(kind, a)]; }
+            calcPut(kind, a, chs) {
+                const c = this.ctx, buf = c.createBuffer(chs.length, chs[0].length, kind === 'taiko' ? 22050 : c.sampleRate);
+                chs.forEach((d, i) => buf.copyToChannel(d, i));
+                return (this.calcStore().m[this.calcKey(kind, a)] = buf);
+            }
+            // De klank als AudioBuffer. Nog niet klaargezet? Dan nu meteen uitrekenen
+            calcBuf(kind, a) { return this.calcStore().m[this.calcKey(kind, a)] || this.calcPut(kind, a, calcSound(kind, this.ctx.sampleRate, a)); }
+            // Lijst met [soort, gegevens, klaar?] alvast uitrekenen op een aparte thread. Lukt dat niet, dan hier: één per rustig moment
+            warm(todo) {
+                const S = this.calcStore(), c = this.ctx;
+                todo = todo.filter(([k, a]) => { const id = this.calcKey(k, a); return !S.m[id] && !S.asked[id] && (S.asked[id] = true); });
+                if (!todo.length) return;
+                const w = this.calcWorker();
+                if (w) { todo.forEach((o) => { const id = w.n = (w.n || 0) + 1; w.open.set(id, { c, o }); w.postMessage([id, o[0], c.sampleRate, o[1]]); }); return; }
                 const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 3000 }) : (f) => setTimeout(f, 200);
                 const step = () => {
-                    const n = todo.shift();
-                    if (!n || !this.ctx) return;
-                    try { this.taikoBuf(n[0], n[1]); } catch (e) {}
+                    const o = todo.shift();
+                    if (!o || this.ctx !== c) return;
+                    try { const b = this.calcBuf(o[0], o[1]); if (o[2]) o[2](b); } catch (e) {}
                     idle(step);
                 };
                 idle(step);
             }
+            calcWorker() {
+                if (this._cw !== undefined) return this._cw;
+                this._cw = null;
+                try {
+                    const url = URL.createObjectURL(new Blob([calcWorkerSrc()], { type: 'text/javascript' }));
+                    const w = new Worker(url);
+                    w.open = new Map();
+                    w.onmessage = (e) => {
+                        const j = w.open.get(e.data[0]);
+                        w.open.delete(e.data[0]);
+                        if (j && e.data[1] && j.c === this.ctx) {
+                            const [k, a, done] = j.o, b = this.calcStore().m[this.calcKey(k, a)] || this.calcPut(k, a, e.data[1]);
+                            if (done) done(b);
+                        }
+                        // klaar: de thread weer opruimen (een volgende vraag maakt een nieuwe)
+                        clearTimeout(w.bye);
+                        if (!w.open.size) w.bye = setTimeout(() => { if (!w.open.size) { w.terminate(); if (this._cw === w) this._cw = undefined; } }, 5000);
+                    };
+                    w.onerror = () => {
+                        // de telefoon staat geen losse thread toe: het werk alsnog hier doen
+                        const left = [...w.open.values()].filter((j) => j.c === this.ctx).map((j) => j.o), S = this.calcStore();
+                        w.terminate();
+                        this._cw = null;
+                        left.forEach((o) => { delete S.asked[this.calcKey(o[0], o[1])]; });
+                        if (this.ctx) this.warm(left);
+                    };
+                    URL.revokeObjectURL(url);
+                    this._cw = w;
+                } catch (e) {}
+                return this._cw;
+            }
+            // ----- Noten invriezen (v101) -----
+            // Een melodienoot of akkoord bestaat uit wel tien oscillators met filters, en die rekent de telefoon tijdens het spelen uit.
+            // Daarom speelt de app elke noot één keer in een OfflineAudioContext af (op een eigen thread, los van beeld en geluid) en
+            // bewaart het resultaat. Daarna is dezelfde noot nog maar één geluidje. Is hij nog niet klaar, dan klinkt gewoon de
+            // echte versie: beide komen uit dezelfde code, dus het verschil is niet te horen.
+            frozen(key, secs, ch, build, div = 1) {
+                const c = this.ctx, F = this._fz && this._fz.ctx === c ? this._fz : (this._fz = { ctx: c, m: new Map(), q: [], bytes: 0, busy: false, off: !window.OfflineAudioContext });
+                const e = F.m.get(key);
+                if (e) {
+                    if (!e.buf) return null;
+                    F.m.delete(key); F.m.set(key, e);       // laatst gebruikt achteraan: vol = vooraan beginnen met weggooien
+                    return e.buf;
+                }
+                if (F.off) return null;
+                F.m.set(key, { buf: null });
+                F.q.push({ key, secs, ch, build, div });
+                if (!F.busy) { F.busy = true; setTimeout(() => this.freezeNext(F), 20); }
+                return null;
+            }
+            // Een paar noten per keer, achter elkaar in één context: elke nieuwe context moet zijn golfvormen opnieuw opbouwen
+            freezeNext(F) {
+                if (!F.q.length || F.ctx !== this.ctx) { F.busy = false; return; }
+                const next = () => setTimeout(() => this.freezeNext(F), 12);
+                const fail = () => { F.off = true; F.q = []; F.busy = false; };
+                const div = F.q[0].div, sr = F.ctx.sampleRate / div, set = [];
+                let n = 0;
+                while (F.q.length && F.q[0].div === div && set.length < 5 && (!set.length || n / sr + F.q[0].secs < 9)) {
+                    const j = F.q.shift();
+                    j.at = n;
+                    j.len = Math.ceil(sr * j.secs);
+                    n += Math.ceil(j.len / 128 + 1) * 128;       // elke noot begint op een blok van 128 samples, net als op tijd 0
+                    set.push(j);
+                }
+                try {
+                    const oc = new OfflineAudioContext(2, n, sr);
+                    set.forEach((j) => {
+                        const to = oc.createGain();
+                        to.gain.setValueAtTime(1, 0);
+                        to.gain.setValueAtTime(0, (j.at + j.len) / sr);
+                        to.connect(oc.destination);
+                        j.build(oc, to, j.at / sr);
+                    });
+                    oc.startRendering().then((all) => {
+                        set.forEach((j) => {
+                            const e = F.m.get(j.key);
+                            if (!e) return;
+                            const buf = F.ctx.createBuffer(j.ch, j.len, sr);
+                            for (let k = 0; k < j.ch; k++) buf.copyToChannel(all.getChannelData(k).subarray(j.at, j.at + j.len), k);
+                            e.buf = buf;
+                            F.bytes += e.size = j.len * j.ch * 4;
+                        });
+                        for (const [k, o] of F.m) { if (F.bytes <= FREEZE_MAX) break; if (o.buf && !set.some((j) => j.key === k)) { F.bytes -= o.size; F.m.delete(k); } }
+                        next();
+                    }, fail);
+                } catch (e) { fail(); }
+            }
+            // Ander nummer: wat nog in de rij stond voor het vorige hoeft niet meer
+            freezeClear() {
+                const F = this._fz;
+                if (!F) return;
+                F.q.forEach((j) => F.m.delete(j.key));
+                F.q = [];
+            }
+            taikoWarm() { this.warm(Object.keys(TAIKO).flatMap((k) => [['taiko', [k, 0]], ['taiko', [k, 1]]])); }
             // Bouwsteen (v99.6): klanken van de winkelmuziek als AudioBuffer. Speelgoedpiano en klokjes zijn staafjes met hun eigen
             // boventonen, het slagwerk is gefilterde ruis met een paar trillingen erbij. Eén keer berekend en bewaard.
-            shopBuf(kind, midi = 0) {
-                const c = this.ctx, sr = c.sampleRate;
-                const cache = this._shopCache && this._shopCache.ctx === c ? this._shopCache : (this._shopCache = { ctx: c, m: {} });
-                const key = kind + midi;
-                if (cache.m[key]) return cache.m[key];
-                // trillingen [Hz, sterkte, uitklinktijd in s], vanaf tijdstip at
-                const modal = (d, modes, k = 1, at = 0) => {
-                    const o = Math.floor(at * sr);
-                    modes.forEach(([f, a, t60]) => { const q = 6.91 / t60 / sr, w = 2 * Math.PI * f / sr; for (let i = 0; o + i < d.length; i++) d[o + i] += k * a * Math.min(1, i / 40) * Math.exp(-q * i) * Math.sin(w * i); });
-                };
-                // ruistik door een bandfilter [Hz, Q, uitklinktijd in s], op piek k
-                const hit = (d, fc, q, tau, k, at = 0) => {
-                    const o = Math.floor(at * sr), n = Math.min(d.length - o, Math.ceil(sr * tau * 7)), x = new Float32Array(n);
-                    const w = 2 * Math.PI * fc / sr, al = Math.sin(w) / (2 * q), a0 = 1 + al, b = al / a0, a1 = -2 * Math.cos(w) / a0, a2 = (1 - al) / a0;
-                    let x1 = 0, x2 = 0, y1 = 0, y2 = 0, mx = 0;
-                    for (let i = 0; i < n; i++) { const v = (Math.random() * 2 - 1) * Math.exp(-i / sr / tau), y = b * (v - x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = v; y2 = y1; y1 = y; x[i] = y; mx = Math.max(mx, Math.abs(y)); }
-                    for (let i = 0; i < n; i++) d[o + i] += k * x[i] / (mx || 1) * Math.min(1, (n - i) / 200);
-                };
-                const f = midi ? mtof(midi) : 0, sc = midi ? Math.pow(523 / f, 0.45) : 1;
-                const len = { piano: 0.84 * sc, klokje: 1.55 * sc, shaker: 0.2, knip: 0.2, plop: 0.09, blok: 0.14, bloklaag: 0.14, bel: 1.25 }[kind];
-                const buf = c.createBuffer(1, Math.ceil(sr * len), sr), d = buf.getChannelData(0);
-                const bars = (l) => modal(d, l.map(([r, a, t]) => [f * r, a, t * sc]).filter((m) => m[0] < 14000));
-                if (kind === 'piano') { bars([[1, 1, 0.8], [2, 0.25, 0.5], [2.77, 0.3, 0.3], [5.4, 0.22, 0.14], [8.9, 0.1, 0.06]]); hit(d, 2600, 0.7, 0.004, 0.35); }
-                else if (kind === 'klokje') { bars([[1, 1, 1.5], [2.76, 0.28, 0.5], [5.4, 0.14, 0.2]]); hit(d, 5000, 0.7, 0.002, 0.08); }
-                else if (kind === 'shaker') { hit(d, 6500, 0.8, 0.03, 1); for (let i = 0; i < sr * 0.012; i++) d[i] *= i / (sr * 0.012); }
-                else if (kind === 'knip') { hit(d, 1900, 2.2, 0.012, 0.9); hit(d, 3400, 1.5, 0.006, 0.4); hit(d, 1500, 1, 0.025, 0.12); }
-                else if (kind === 'plop') { let p = 0; for (let i = 0; i < d.length; i++) { const t = i / sr; p += (380 + 900 * Math.pow(t / 0.09, 1.5)) / sr; d[i] = Math.sin(2 * Math.PI * p) * Math.min(1, t / 0.004) * Math.exp(-t / 0.028); } }
-                else if (kind === 'blok') modal(d, [[820, 1, 0.09], [2050, 0.35, 0.04]]);
-                else if (kind === 'bloklaag') modal(d, [[560, 1, 0.1], [1400, 0.35, 0.045]]);
-                else [[0.6, 0], [0.45, 0.13], [0.25, 0.25]].forEach(([k, at]) => modal(d, [[2093, 1, 0.9], [3148, 0.5, 0.6], [5588, 0.3, 0.3]], k, at));
-                const fo = Math.min(d.length, Math.floor(sr * 0.02));
-                for (let i = 0; i < fo; i++) d[d.length - 1 - i] *= i / fo;
-                cache.m[key] = buf;
-                return buf;
-            }
-            // Snaren en klanken van de winkelmuziek vooraf berekenen, één per rustig moment (net als gitaar en trommen)
+            shopBuf(kind, midi = 0) { return this.calcBuf('winkel', [kind, midi]); }
+            // Snaren en klanken van de winkelmuziek vooraf berekenen
             shopWarm() {
                 if (this._shopWarmed || !this.ctx || this.musicVol <= 0.001) return;
                 this._shopWarmed = true;
-                const todo = [], seen = {};
+                const todo = [['galm', ['winkel']]];
                 shopScore(MUSIC_TRACKS.market).forEach((st) => st.forEach((e) => (e.ms || [e.m || 0]).forEach((m) => {
-                    if (e.k === 'fluit') return;
-                    const id = [e.k, m, e.br, e.ring, e.d <= 0.3].join();
-                    if (!seen[id]) { seen[id] = 1; todo.push(e.br ? () => this.gtrBuf(mtof(m), e.br, e.ring, e.d <= 0.3) : () => this.shopBuf(e.k, m)); }
+                    if (e.k !== 'fluit') todo.push(e.br ? ['snaar', [mtof(m), e.br, e.ring, e.d <= 0.3]] : ['winkel', [e.k, m]]);
                 })));
-                const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 3000 }) : (f) => setTimeout(f, 200);
-                const step = () => {
-                    const f = todo.shift();
-                    if (!f || !this.ctx) return;
-                    try { f(); } catch (e) {}
-                    idle(step);
-                };
-                idle(step);
+                this.warm(todo);
             }
             // Bouwsteen (v99): trommels (n = opname 0..2) en synthesizertonen (n = MIDI-nummer) van de muziek als AudioBuffer. Eén keer berekend en bewaard
-            mzBuf(name, n) {
-                const c = this.ctx, sr = c.sampleRate, cache = this._mzCache && this._mzCache.ctx === c ? this._mzCache : (this._mzCache = { ctx: c, m: {} });
-                const key = name + n;
-                if (cache.m[key]) return cache.m[key];
-                const d = MZ_SYNTH[name] ? mzSynth(sr, name, mtof(n)) : mzDrum(sr, name, n), buf = c.createBuffer(1, d.length, sr);
-                buf.getChannelData(0).set(d);
-                return (cache.m[key] = buf);
-            }
-            // Korte kamer als impulsrespons: losse eerste weerkaatsingen en een doffer wordende staart, links en rechts verschillend
-            mzRoom() {
-                const c = this.ctx, sr = c.sampleRate;
-                if (this._mzIR && this._mzIR.sampleRate === sr) return this._mzIR;
-                const n = Math.floor(sr * 1.5), ir = c.createBuffer(2, n, sr);
-                for (let ch = 0; ch < 2; ch++) {
-                    const d = ir.getChannelData(ch); let l = 0;
-                    for (let i = Math.floor(sr * 0.016); i < n; i++) { const t = i / sr; l += ((Math.random() * 2 - 1) - l) * (0.62 * Math.exp(-t / 0.7) + 0.08); d[i] = l * Math.exp(-t / 0.27) * Math.min(1, (t - 0.016) / 0.012); }
-                    [[0.011, 0.5], [0.019, -0.4], [0.027, 0.36], [0.041, -0.25]].forEach(([t, a]) => { d[Math.floor(sr * (t + ch * 0.0023))] += a; });
-                }
-                return (this._mzIR = ir);
-            }
-            // Alles wat de nummers nodig hebben vooraf berekenen, één klank per rustig moment (net als gitaar, trommen en winkel)
+            mzBuf(name, n) { return this.calcBuf(MZ_SYNTH[name] ? 'synth' : 'trom', [name, n]); }
+            // Alles wat de nummers nodig hebben vooraf berekenen
             mzWarm() {
                 if (this._mzWarmed || !this.ctx || this.musicVol <= 0.001) return;
                 this._mzWarmed = true;
-                const todo = [], seen = {}, add = (id, f) => { if (!seen[id]) { seen[id] = 1; todo.push(f); } };
-                add('kamer', () => this.mzRoom());
-                Object.keys(MZ_DRUM).forEach((k) => (k === 'crash' ? [0] : [0, 1, 2]).forEach((v) => add(k + v, () => this.mzBuf(k, v))));
+                const todo = [['galm', ['kamer']], ['galm', ['donker']]];
+                Object.keys(MZ_DRUM).forEach((k) => (k === 'crash' ? [0] : [0, 1, 2]).forEach((v) => todo.push(['trom', [k, v]])));
                 Object.keys(MZ).forEach((key) => {
                     const T = MUSIC_TRACKS[key], kit = MZ[key].kit;
-                    const string = (m, b) => add('s' + m + b, () => this.gtrBuf(mtof(m), b, 1.6)), syn = (k, m) => add(k + m, () => this.mzBuf(k, m));
+                    const string = (m, b) => todo.push(['snaar', [mtof(m), b, 1.6, false]]), syn = (k, m) => todo.push(['synth', [k, m]]);
                     T.prog.forEach((ch) => {
                         T.bass.forEach((b) => { if (b === null) return; if (kit === 'taiko') string(ch.r + b, 0.6); else if ((T.bassType || 'saw') === 'saw') syn('bas', ch.r + b); });
                         T.arp.forEach((a) => {
@@ -9913,14 +10076,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         });
                     });
                 });
-                const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 3000 }) : (f) => setTimeout(f, 200);
-                const step = () => {
-                    const f = todo.shift();
-                    if (!f || !this.ctx) return;
-                    try { f(); } catch (e) {}
-                    idle(step);
-                };
-                idle(step);
+                this.warm(todo);
             }
             // Volgende uit een geschudde stapel: alles komt aan de beurt en nooit twee keer dezelfde na elkaar
             nextOf(key, list) {
@@ -9978,38 +10134,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // Per toonhoogte één keer berekend en bewaard. bright 0..1 = hoe dicht bij de kam aangeslagen, ring = seconden tot -60 dB.
             // short = de snaar wordt na hooguit 0,3 s afgedempt: dan volstaat een korte buffer (scheelt geheugen)
             gtrBuf(freq, bright = 0.6, ring = 1.6, short = false) {
-                const c = this.ctx, sr = c.sampleRate;
-                const cache = this._gtrCache || (this._gtrCache = { ctx: c, m: {} });
-                if (cache.ctx !== c) { cache.ctx = c; cache.m = {}; }
-                const key = freq.toFixed(2) + '|' + bright + '|' + ring;
-                if (cache.m[key]) return cache.m[key];
-                if (short && cache.m[key + 's']) return cache.m[key + 's'];
-                const len = Math.ceil(sr * (short ? 0.4 : Math.min(1.3, ring + 0.2)));   // langste klank is 1,2 s
-                const buf = c.createBuffer(1, len, sr), d = buf.getChannelData(0);
-                const S = 0.5 - 0.03 * bright;                           // middeling in de lus (meer = doffer)
-                const P = sr / freq - S, N = Math.floor(P), fr = P - N;  // de middeling vertraagt S samples, de allpass de rest
-                const C = (1 - fr) / (1 + fr);
-                const rho = Math.pow(0.001, 1 / (freq * ring));          // demping per periode
-                // aanslag: gefilterde ruis met een kam voor de plek waar de snaar geraakt wordt
-                const ex = new Float32Array(N + 1);
-                let lp = 0, mean = 0, mx = 0;
-                const a = 0.06 + 0.4 * bright;
-                for (let i = 0; i <= N; i++) { lp += ((Math.random() * 2 - 1) - lp) * a; ex[i] = lp; }
-                const pp = Math.max(1, Math.round(N * 0.14));
-                for (let i = N; i >= pp; i--) ex[i] -= ex[i - pp];
-                for (let i = 0; i <= N; i++) mean += ex[i];
-                mean /= N + 1;
-                for (let i = 0; i <= N; i++) { ex[i] -= mean; mx = Math.max(mx, Math.abs(ex[i])); }
-                let apX = 0, apY = 0;
-                for (let n = 0; n < len; n++) {
-                    const x = n <= N ? ex[n] / (mx || 1) : 0;
-                    const y1 = n - N >= 0 ? d[n - N] : 0, y2 = n - N - 1 >= 0 ? d[n - N - 1] : 0;
-                    const v = rho * ((1 - S) * y1 + S * y2);
-                    const ap = C * v + apX - C * apY; apX = v; apY = ap;
-                    d[n] = x + ap;
-                }
-                cache.m[short ? key + 's' : key] = buf;
-                return buf;
+                if (short && this.calcHas('snaar', [freq, bright, ring, false])) short = false;
+                return this.calcBuf('snaar', [freq, bright, ring, short]);
             }
             // Snaren van het pittige-somgeluid vooraf berekenen (bij het ontgrendelen van geluid, als de telefoon even niets doet),
             // zodat het rekenwerk niet valt op het moment dat de som verschijnt
@@ -10021,14 +10147,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const notes = [].concat(w(GTR.E, 0.7, 1.6), w(GTR.E, 0.75, 1.6), w(GTR.A, 0.6, 1.6), w(GTR.vA, 0.85, 0.8), [[33, 0.45, 1.0]],
                     w(GTR.run, 0.85, 1.6, true), w(GTR.F, 0.6, 1.6, true), w(GTR.E, 0.8, 1.6, true), w(GTR.Am, 0.6, 1.6, true), w(GTR.G, 0.6, 1.6, true),
                     w(GTR.vE7, 0.9, 0.6, true), w(GTR.vE7, 0.85, 0.6, true), [[28, 0.4, 0.8, true]]);
-                const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 3000 }) : (f) => setTimeout(f, 200);
-                const step = () => {
-                    const n = notes.shift();
-                    if (!n || !this.ctx) return;
-                    try { this.gtrBuf(440 * Math.pow(2, (n[0] - 69) / 12), Math.round(n[1] * 5) / 5, n[2], !!n[3]); } catch (e) {}
-                    idle(step);
-                };
-                idle(step);
+                this.warm(notes.map((n) => ['snaar', [440 * Math.pow(2, (n[0] - 69) / 12), Math.round(n[1] * 5) / 5, n[2], !!n[3]]]));
             }
             // Klankkast: resonanties van een houten gitaar (laag rond 100 Hz, warm rond 230 Hz, nagelglans rond 2,5 kHz)
             gtrBody() {
@@ -11037,8 +11156,27 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             useEngine(key) {
                 const Cls = key === 'menu' || key === 'market' ? MusicEngine : RichMusicEngine, old = this.engine;
                 if (old && old.constructor === Cls) return old;
-                if (old) setTimeout(() => { try { old.levelBus.disconnect(); } catch (e) {} }, 1500);
-                return (this.engine = new Cls(this));
+                if (old) this.restEngine(old, 1500);
+                // een motor opzetten kost rekenwerk (de galm vooral): liever een uitgeruste opnieuw gebruiken
+                const i = (this._pool || []).findIndex((e) => e.constructor === Cls && e.ctx === this.ctx);
+                const ne = i >= 0 ? this._pool.splice(i, 1)[0] : new Cls(this);
+                if (i >= 0) ne.wake();
+                return (this.engine = ne);
+            }
+            // Motor met pensioen: na ms stil, dan nog even laten uitklinken (anders blijft er echo in hangen) en bewaren voor later
+            restEngine(e, ms) {
+                setTimeout(() => {
+                    try {
+                        const g = e.levelBus.gain;
+                        g.cancelScheduledValues(0);
+                        g.setValueAtTime(0, this.ctx.currentTime);
+                    } catch (x) {}
+                    setTimeout(() => {
+                        try { e.levelBus.disconnect(); } catch (x) {}
+                        const P = this._pool || (this._pool = []);
+                        if (e.ctx === this.ctx && this.ctx.state === 'running' && P.length < 3) P.push(e);
+                    }, 4500);
+                }, ms);
             }
 
             // at: audiotijd waarop het nummer begint (het splash-geluid laat de menumuziek zo op de eerste tel van de maat binnenkomen);
@@ -11209,7 +11347,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 ng.setValueAtTime(0, T);
                 ng.linearRampToValueAtTime(Math.max(tgt, 0.0001), T + 0.25);
                 this.rampMusic(0.1, T);     // het niveau van het nieuwe nummer pas op de wisseltel (het oude is dan al uitgefadet)
-                setTimeout(() => { try { old.levelBus.disconnect(); } catch (e) {} }, Math.max(1500, (T - now) * 1000 + 1500));
+                this.restEngine(old, Math.max(1500, (T - now) * 1000 + 1500));
             }
 
             // Korte proef van een spelnummer in het instellingenmenu
@@ -11242,7 +11380,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 // Sfeernummers met lange klanken (grondtoon, galm): loskoppelen, zodat hun staart niet in de volgende muziek terugkomt
                 if (e.track && e.track.long) {
                     this.engine = null;
-                    setTimeout(() => { try { e.levelBus.disconnect(); } catch (err) {} }, (fadeSec + 0.4) * 1000);
+                    this.restEngine(e, (fadeSec + 0.4) * 1000);
                 }
             }
 
@@ -12525,6 +12663,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         // telefoon mag vastlopen zonder dat de muziek hapert (vroeger 0,2 s / 30 ms)
         const MUSIC_AHEAD = 0.4;
         const MUSIC_TICK_MS = 50;
+        // Loopt de telefoon vaker vast, dan zet de muziek vanzelf verder vooruit klaar, tot hooguit dit (zie MusicEngine.tick)
+        const MUSIC_AHEAD_MAX = 0.75;
+        // Zoveel geheugen mogen ingevroren noten samen innemen (zie DopamineAudio.frozen)
+        const FREEZE_MAX = 24e6;
         // Winkelmuziek uitwerken: van akkoordnamen en melodie naar gebeurtenissen per zestiende stap. Vult ook T.prog (akkoord per maat,
         // voor de kerst- en eenhoornklanken) en T.steps (lengte van het nummer). Eén keer berekend en bij het nummer bewaard.
         // k = klank, m/ms = toon(en), d = duur in s, g = sterkte, br/ring = helderheid en uitklinktijd van een snaar
@@ -12638,6 +12780,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.buildDelay();
             }
 
+            // Een uitgeruste motor opnieuw in dienst nemen: alles terug in de beginstand
+            wake() {
+                const t = this.ctx.currentTime;
+                [[this.levelBus.gain, LEVEL_GAIN[0]], [this.filt.frequency, 1800], [this.pump.gain, 1]].forEach(([p, v]) => { p.cancelScheduledValues(0); p.setValueAtTime(v, t); });
+                this.playing = false;
+                this.srcs = [];
+                this.intensity = this.streak = this.step = this.endAt = this.introEnd = this.nextTime = 0;
+                this.xmMot = null;
+                this.levelBus.connect(this.audio.musicBus);
+            }
+
             // Echo (gepunteerde achtste) voor arp en lead
             buildDelay() {
                 const c = this.ctx;
@@ -12668,6 +12821,55 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const st = node.start;
                 node.start = (t, ...r) => { this.srcs.push([t || 0, node]); return st.call(node, t, ...r); };
                 return node;
+            }
+            // Een kopie van deze motor die in een offline context speelt: zelfde code, maar alles komt uit op één punt (to)
+            double(oc, to, T, key, bpm) {
+                const d = Object.create(this);
+                d.ctx = oc; d.raw = true; d.srcs = []; d.track = T; d.trackKey = key; d.bpm = bpm;
+                d.drumBus = d.synthIn = d.bassIn = d.out = to;
+                d.delaySend = oc.createGain();
+                d.verbTap = d.xmVerb = () => {};
+                d.bellLevel = () => 1;
+                return d;
+            }
+            // Ingevroren klank (of null als hij nog niet klaar is). fn krijgt de kopie, de uitgang en de begintijd
+            // div = 2: op halve samplesnelheid bewaren (half zoveel geheugen), voor klanken zonder hoge tonen
+            ice(key, secs, ch, fn, div) {
+                const T = this.track, k = this.trackKey, b = this.bpm;
+                return this.audio.frozen(key, secs, ch, (oc, to, t) => fn(this.double(oc, to, T, k, b), to, t), div);
+            }
+            // Hele klank ineens: speel naam(tijd, ...args) vooraf op sterkte 1 af en start hier alleen het resultaat. false = (nog) niet klaar.
+            // outs = [bestemming, aandeel] per uitgang
+            solo(name, t, secs, vel, outs, args, key = args.join()) {
+                if (this.raw) return false;
+                const buf = this.ice(name + '|' + key, secs, 1, (d, to, t0) => d[name](t0, ...args));
+                if (!buf || this.dry) return !!this.dry;
+                const g = this.ctx.createGain(), src = this.reg(this.ctx.createBufferSource());
+                g.gain.value = vel;
+                src.buffer = buf;
+                src.connect(g);
+                outs.forEach(([to, k]) => { if (k === 1) g.connect(to); else { const s = this.ctx.createGain(); s.gain.value = k; g.connect(s); s.connect(to); } });
+                src.start(this.grid(t));
+                return g;
+            }
+            // Precies op een sample beginnen: daartussenin moet de telefoon elk sample middelen (trager en iets doffer).
+            // Naar boven afgerond: een geluid dat net vóór zijn sterkteverloop begint, tikt
+            grid(t) { const sr = this.ctx.sampleRate; return Math.ceil(t * sr + 0.01) / sr; }
+            // Ruisslagen: vier opnames om en om, zodat herhaalde slagen niet identiek klinken
+            take() { return (this.tkN = ((this.tkN || 0) + 1) % 4); }
+            // Droog doorlopen: vraag alle noten van dit nummer alvast op, zodat ze klaar zijn voor de reeks oploopt
+            rehearse() {
+                const T = this.track;
+                if (!this.playing || T.score) return;
+                const d = Object.create(this), no = () => {};
+                d.dry = true; d.bpm = T.bpm; d.srcs = [];
+                ['kick', 'hat', 'crash', 'fill', 'tk', 'drum', 'hit', 'drone', 'heart', 'wind', 'toll', 'themeBells', 'tom', 'gtr'].concat(this.M ? ['bass'] : []).forEach((k) => { d[k] = no; });
+                [1, 3].forEach((lvl, i) => {
+                    if (T.fixedLevel !== undefined && i) return;
+                    d.intensity = T.fixedLevel !== undefined ? T.fixedLevel : lvl;
+                    d.loopN = 1;                // de ronde met alle stemmen
+                    for (let s = 0; s < (T.steps || 128); s++) d.scheduleStep(s, 0);
+                });
             }
             noiseSrc(t, dur) {
                 const src = this.reg(this.ctx.createBufferSource());
@@ -12729,6 +12931,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             snare(t, vel = 1) {
+                if (this.solo('snare', t, 0.21, vel, [[this.drumBus, 1]], [], this.take())) return;
                 const c = this.ctx;
                 const n = this.noiseSrc(t, 0.2);
                 const bp = c.createBiquadFilter();
@@ -12757,6 +12960,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             clap(t, vel = 1) {
+                if (this.solo('clap', t, 0.2, vel, [[this.drumBus, 1]], [], this.take())) return;
                 const c = this.ctx;
                 [0, 0.011, 0.022].forEach((d, i) => {
                     const dur = i === 2 ? 0.15 : 0.03;
@@ -12803,6 +13007,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             rim(t, vel = 1) {
+                if (this.solo('rim', t, 0.08, vel, [[this.drumBus, 1]], [], this.take())) return;
                 const c = this.ctx;
                 const o = this.reg(c.createOscillator());
                 const g = c.createGain();
@@ -12862,6 +13067,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             // --- synths ---
             bass(t, midi, dur) {
+                // het hangt alleen van toon, duur en soort bas af
+                if (this.solo('bass', t, dur + 0.2, 1, [[this.bassIn, 1]], [midi, dur], ['b', this.track.bassType, this.track.bassVol, midi, (dur * 1000).toFixed(), this.track.bassType === 'wobble' ? this.bpm : 0].join())) return;
                 const c = this.ctx;
                 const f = mtof(midi);
                 const bt = this.track.bassType || 'saw';
@@ -12947,6 +13154,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             pad(t, midis, dur, level = 1, stab = false) {
+                const soft = !stab && this.track.padType === 'soft', pg = !this.raw && !this.track.padRelease &&
+                    this.solo('pad', t, dur + 0.5, level, [[this.synthIn, 1]], [midis, dur, 1, stab], ['p', soft, stab, this.track.padVol, midis, (dur * 1000).toFixed()].join());
+                if (pg) { if (soft && !this.dry) this.verbTap(pg, 1); return; }
                 const c = this.ctx;
                 const g = c.createGain();
                 const lp = c.createBiquadFilter();
@@ -13002,6 +13212,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             pluck(t, midi, dur, type, vel = 1) {
+                const ig = this.solo('pluck', t, dur * (type === 'bell' ? 2.4 : (type === 'ep' ? 1.8 : 1.15)) + 0.1, vel, [[this.synthIn, 1], [this.delaySend, 0.45]], [midi, dur, type], [type, midi, (dur * 1000).toFixed()].join());
+                if (ig) { if (!this.dry) this.verbTap(ig, 1); return; }
                 const c = this.ctx;
                 const f = mtof(midi);
                 const g = c.createGain();
@@ -13056,6 +13268,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             lead(t, midi, dur, type, level = 1) {
+                const ig = this.solo('lead', t, (type === 'box' ? Math.max(1.8, dur + 0.8) : dur + 0.5) + 0.1, level,
+                    [[this.synthIn, 1], [this.delaySend, (type === 'saw' || type === 'super') ? 0.5 : (type === 'ep' ? 0.22 : (type === 'box' ? 0.55 : 0.3))]], [midi, dur, type], [type, midi, (dur * 1000).toFixed()].join());
+                if (ig) { if (!this.dry) this.verbTap(ig, 1); return; }
                 const c = this.ctx;
                 const f = mtof(midi);
                 const g = c.createGain();
@@ -13150,24 +13365,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             ensureVerb() {
                 if (this.verbIn) return;
                 const c = this.ctx;
-                const au = this.audio;
-                if (!au.verbIR || au.verbIR.sampleRate !== c.sampleRate) {
-                    const len = Math.floor(c.sampleRate * 3.6);
-                    const pre = Math.floor(c.sampleRate * 0.025);
-                    const ir = c.createBuffer(2, len, c.sampleRate);
-                    for (let ch = 0; ch < 2; ch++) {
-                        const d = ir.getChannelData(ch);
-                        let lp = 0;
-                        for (let i = pre; i < len; i++) {
-                            const x = (i - pre) / (len - pre);
-                            lp += ((Math.random() * 2 - 1) - lp) * (0.5 - 0.42 * x);
-                            d[i] = lp * Math.pow(1 - x, 2.8) * Math.min(1, x * 60);
-                        }
-                    }
-                    au.verbIR = ir;
-                }
                 const conv = c.createConvolver();
-                conv.buffer = au.verbIR;
+                conv.normalize = false;
+                conv.buffer = this.audio.calcBuf('galm', ['donker']);
                 this.verbIn = c.createGain();
                 this.verbIn.gain.value = 1;
                 this.verbIn.connect(conv);
@@ -13381,6 +13581,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.introEnd = 0;
                 this.setIntensity(this.streak);
                 if (I) this.introSwell(I);
+                this.audio.freezeClear();
+                setTimeout(() => { try { this.rehearse(); } catch (e) {} }, 250);
+                this.lastTick = 0;
                 this.timer = setInterval(() => this.tick(), MUSIC_TICK_MS);
             }
 
@@ -13419,10 +13622,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             tick() {
                 if (!this.playing) return;
                 let guard = 0;
-                const now = this.ctx.currentTime;
+                const now = this.ctx.currentTime, pn = performance.now(), au = this.audio;
+                // Kwam deze beurt veel te laat (de telefoon liep vast), dan een tijdje verder vooruit klaarzetten: anders valt er een gat
+                if (this.lastTick && pn - this.lastTick > 220) { au.ahead = Math.min(MUSIC_AHEAD_MAX, Math.max(au.ahead, (pn - this.lastTick) / 1000 + 0.2)); this.lateAt = pn; }
+                else if (au.ahead > MUSIC_AHEAD && pn - (this.lateAt || 0) > 15000) au.ahead = MUSIC_AHEAD;       // al een tijdje rustig: weer vlot op je reeks reageren
+                this.lastTick = document.hidden ? 0 : pn;
+                if (pn > (au._slackAt || 0)) { au._slackAt = pn + 10000; au.slackCheck(); }
                 // Klanken die al begonnen zijn, hoeven niet meer onthouden te worden
                 if (this.srcs.length > 64) this.srcs = this.srcs.filter((e) => e[0] > now);
-                while (this.nextTime < now + MUSIC_AHEAD && guard++ < 12) {
+                while (this.nextTime < now + au.ahead && guard++ < 12) {
                     // Bij een overgang speelt het oude nummer door tot de afgesproken maat en stopt dan zelf
                     if (this.endAt && this.nextTime >= this.endAt) { this.stop(false); return; }
                     const sd = 60 / this.bpm / 4;
@@ -13562,25 +13770,10 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // Kleine kamer: het antwoord van acht vertragingen die elkaar voeden (0,75 s), eenmalig berekend en gedeeld
             shopRoom() {
                 if (this.roomIn) return this.roomIn;
-                const c = this.ctx, au = this.audio, sr = c.sampleRate;
-                if (!au.roomIR || au.roomIR.sampleRate !== sr) {
-                    const len = Math.floor(sr * 0.8), ir = c.createBuffer(2, len, sr), L = ir.getChannelData(0), R = ir.getChannelData(1);
-                    const N = [1031, 1327, 1523, 1801, 2053, 2311, 2621, 2903].map((n) => Math.round(n * sr / 44100));
-                    const D = N.map((n) => new Float32Array(n)), gs = N.map((n) => Math.pow(0.001, n / sr / 0.75)), lp = new Float32Array(8), o = new Float32Array(8);
-                    for (let i = 0; i < len; i++) {
-                        let sum = 0;
-                        for (let j = 0; j < 8; j++) sum += (o[j] = D[j][i % N[j]]);
-                        sum *= 0.25;
-                        for (let j = 0; j < 8; j++) { lp[j] += (o[j] - sum - lp[j]) * 0.55; D[j][i % N[j]] = (i ? 0 : 1) + lp[j] * gs[j]; }
-                        const k = 0.42 * Math.min(1, (len - i) / (sr * 0.1));
-                        L[i] = (o[0] - o[2] + o[4] - o[6]) * k;
-                        R[i] = (o[1] - o[3] + o[5] - o[7]) * k;
-                    }
-                    au.roomIR = ir;
-                }
+                const c = this.ctx;
                 const conv = c.createConvolver(), hp = c.createBiquadFilter();
                 conv.normalize = false;
-                conv.buffer = au.roomIR;
+                conv.buffer = this.audio.calcBuf('galm', ['winkel']);
                 hp.type = 'highpass';
                 hp.frequency.value = 220;
                 hp.Q.value = -3;
@@ -13783,9 +13976,23 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // snel wegsterven en een kort hamertikje. Een beetje echo (dl) en een eigen kleine galm, zodat het fonkelt.
             chime(t, midi, vel = 1, ring = 1.4, dl = 0.22, pan = null) {
                 const c = this.ctx;
+                const g = this.solo('chimeTone', t, ring + 0.1, vel * this.bellLevel(), [], [midi, ring]) || this.chimeTone(t, midi, ring, vel * this.bellLevel());
+                // laag staafje links, hoog staafje rechts, zoals je voor het klokkenspel staat
+                const p = c.createStereoPanner();
+                p.pan.value = pan === null ? Math.max(-0.6, Math.min(0.6, (midi - 86) / 14)) : pan;
+                g.connect(p);
+                p.connect(this.out);
+                const send = c.createGain();
+                send.gain.value = dl;
+                p.connect(send);
+                send.connect(this.delaySend);
+                this.xmVerb(p, 0.6);
+            }
+            chimeTone(t, midi, ring, vel = 1) {
+                const c = this.ctx;
                 const f = mtof(midi);
                 const g = c.createGain();
-                g.gain.value = 0.34 * vel * this.bellLevel();
+                g.gain.value = 0.34 * vel;
                 [[1, 1, ring], [1.0025, 0.3, ring], [2.76, 0.42, 0.28], [5.4, 0.2, 0.1], [8.93, 0.08, 0.05]].forEach((pt) => {
                     if (f * pt[0] > 15000) return;
                     const o = this.osc('sine', f * pt[0], t, pt[2]);
@@ -13807,25 +14014,26 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 n.connect(bp);
                 bp.connect(ng);
                 ng.connect(g);
-                // laag staafje links, hoog staafje rechts, zoals je voor het klokkenspel staat
-                const p = c.createStereoPanner();
-                p.pan.value = pan === null ? Math.max(-0.6, Math.min(0.6, (midi - 86) / 14)) : pan;
-                g.connect(p);
-                p.connect(this.out);
-                const send = c.createGain();
-                send.gain.value = dl;
-                p.connect(send);
-                send.connect(this.delaySend);
-                this.xmVerb(p, 0.6);
+                if (this.raw) g.connect(this.out);
+                return g;
             }
 
             // Buisklok, zoals in kerstliedjes: de boventonen van een metalen buis. De toon die je hoort (midi) zit er zelf niet in;
             // die maakt het oor uit de boventonen op 2×, 3× en 4,17×. De zachte 1,21× geeft het typische klokkengeluid.
             tubular(t, midi, vel = 1) {
                 const c = this.ctx;
+                const g = this.solo('tubularTone', t, 4.6, vel * this.bellLevel(), [], [midi]) || this.tubularTone(t, midi, vel * this.bellLevel());
+                const p = c.createStereoPanner();
+                p.pan.value = -0.25;
+                g.connect(p);
+                p.connect(this.out);
+                this.xmVerb(g, 1.1);
+            }
+            tubularTone(t, midi, vel = 1) {
+                const c = this.ctx;
                 const f = mtof(midi);
                 const g = c.createGain();
-                g.gain.value = 0.2 * vel * this.bellLevel();
+                g.gain.value = 0.2 * vel;
                 [[1.21, 0.2, 2.2], [2, 0.75, 4.5], [2.006, 0.45, 4.5], [2.99, 0.7, 3], [4.17, 0.45, 2], [5.56, 0.22, 1.1], [7.14, 0.1, 0.6]].forEach((pt) => {
                     const o = this.osc('sine', f * pt[0], t, pt[2]);
                     const pg = c.createGain();
@@ -13846,11 +14054,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 n.connect(bp);
                 bp.connect(ng);
                 ng.connect(g);
-                const p = c.createStereoPanner();
-                p.pan.value = -0.25;
-                g.connect(p);
-                p.connect(this.out);
-                this.xmVerb(g, 1.1);
+                if (this.raw) g.connect(this.out);
+                return g;
             }
 
             // Kleine heldere galm voor de klokjes (dezelfde impulsrespons als de effectengalm). Wordt normaal in een rustig moment
@@ -13860,6 +14065,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (this.xmV || !ir) return;
                 const c = this.ctx;
                 const cv = c.createConvolver();
+                cv.normalize = false;
                 cv.buffer = ir;
                 this.xmV = c.createGain();
                 this.xmV.gain.value = 0.5;
@@ -13979,7 +14185,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 super.build();
                 const c = this.ctx;
                 // ruimte
-                const conv = c.createConvolver(); conv.buffer = this.audio.mzRoom();
+                const conv = c.createConvolver(); conv.normalize = false; conv.buffer = this.audio.calcBuf('galm', ['kamer']);
                 const rh = this.flt(); rh.type = 'highpass'; rh.frequency.value = 260;
                 this.room = c.createGain(); this.room.connect(rh); rh.connect(conv); conv.connect(this.out);
                 // klankkast van de gitaar (zelfde als bij de pittige som, maar naar de muziek)
@@ -13988,13 +14194,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.gIn = eq[0]; eq[4].connect(this.synthIn);
                 this.gRoom = c.createGain(); eq[4].connect(this.gRoom); this.gRoom.connect(this.room);
                 this.sendTo(eq[4], 0, 0.18);
-                this.waves = {
+                this.waves = this.makeWaves();
+                this.loopN = 0;
+            }
+            makeWaves() {
+                return {
                     pulse: this.wave((n) => 2 / (n * Math.PI) * Math.sin(Math.PI * n * 0.25), 40),
                     organ: this.wave((n) => ({ 1: 1, 2: 0.62, 3: 0.5, 4: 0.28, 6: 0.14, 8: 0.12 })[n] || 0, 9),
                     string: this.wave((n) => Math.pow(n, -1.25), 40)
                 };
-                this.loopN = 0;
             }
+            double(oc, ...a) { const d = super.double(oc, ...a); if (oc.sampleRate !== this.ctx.sampleRate) d.waves = d.makeWaves(); return d; }
             // stereo-echo die van links naar rechts springt, in plaats van de echo in het midden
             buildDelay() {
                 const c = this.ctx, dl = c.createDelay(1), dr = c.createDelay(1), lp = this.flt(), hp = this.flt(), fb = c.createGain(), wet = c.createGain(), mg = c.createChannelMerger(2);
@@ -14010,6 +14220,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             osc(type, freq, t, dur, det = 0) { const o = super.osc(type, freq, t, dur, det); try { o.detune.automationRate = 'k-rate'; if (type !== 'sine') o.frequency.automationRate = 'k-rate'; } catch (e) {} return o; }
             wave(fn, n) { const re = new Float32Array(n + 1), im = new Float32Array(n + 1); for (let i = 1; i <= n; i++) im[i] = fn(i); return this.ctx.createPeriodicWave(re, im); }
             get M() { return MZ[this.trackKey]; }
+            // Ingevroren bron (melodie, akkoord) starten en op tijd stoppen; de sterkte regelt de noot zelf. Het tempo loopt op met je
+            // reeks: de opname is op het laagste tempo gemaakt en dus altijd lang genoeg.
+            play(buf, t, secs, to) {
+                const src = this.reg(this.ctx.createBufferSource());
+                src.buffer = buf;
+                src.connect(to);
+                // elke noot begint op een net ander punt in de golf (zoals bij losse oscillators), anders tellen stemmen op elkaars octaaf altijd op
+                src.start(this.grid(t), this.grid(Math.random() * 0.0023));
+                src.stop(t + secs);
+            }
+            base(dur) { return dur * this.bpm / this.track.bpm; }
             h(t) { const j = this.M.hum; return j ? t + Math.random() * j : t; }
             synth(name, midi) { return this.audio.mzBuf(name, midi); }
             // vaste groepen met hun eigen plek links/rechts, galm en echo: alle noten met dezelfde plek delen er een
@@ -14023,6 +14244,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             // een vooraf berekend geluid afspelen; room = aandeel galm, ring = na zoveel seconden gedempt
             hit(buffer, t, gain, o = {}) {
+                if (this.dry) return null;
                 const c = this.ctx, src = this.reg(c.createBufferSource()), g = c.createGain(), bus = o.bus || this.drumBus;
                 src.buffer = buffer; src.playbackRate.value = o.rate || 1; g.gain.value = gain;
                 let n = src;
@@ -14125,21 +14347,29 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.osc('sine', f, t, dur).connect(sg); sg.connect(this.bassIn);
             }
             pad(t, midis, dur, level = 1, stab = false) {
-                const c = this.ctx, T = this.track, soft = T.padType === 'soft', g = c.createGain(), lp = this.flt();
-                lp.type = 'lowpass';
-                if (stab) {
-                    lp.frequency.setValueAtTime(5200, t); lp.frequency.exponentialRampToValueAtTime(1500, t + dur);
-                    this.env(g, t, 0.004, 0.05 * level, dur, 0.1);
-                } else {
-                    const rel = T.padRelease || 0.4, att = T.padAttack || 0.22, pk = (soft ? 0.05 : 0.041) * level * (T.padVol || 1), hold = Math.max(att, dur);
-                    lp.frequency.setValueAtTime(soft ? 900 : 1300, t); lp.frequency.linearRampToValueAtTime(soft ? 1500 : 2300, t + dur * 0.6); lp.frequency.linearRampToValueAtTime(soft ? 1000 : 1500, t + dur);
+                const T = this.track, soft = T.padType === 'soft', rel = T.padRelease || 0.4, att = T.padAttack || 0.22, nd = this.base(dur);
+                const len = (d) => (stab ? d + 0.2 : Math.max(d, T.padAttack || 0) + rel + 0.05);
+                const buf = this.ice(['akkoord', this.trackKey, soft, stab, midis, (nd * 1000).toFixed()].join('|'), len(nd), 2, (d, to, t0) => d.padTone(t0, midis, nd, stab, soft, len(nd)).connect(to), stab ? 1 : 2);
+                if (this.dry) return;
+                const g = this.ctx.createGain();
+                if (stab) this.env(g, t, 0.004, 0.05 * level, dur, 0.1);
+                else {
+                    const pk = (soft ? 0.05 : 0.041) * level * (T.padVol || 1), hold = Math.max(att, dur);
                     g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(pk, t + att); g.gain.setValueAtTime(pk, t + hold); g.gain.linearRampToValueAtTime(0.0001, t + hold + rel);
                 }
-                const run = stab ? dur + 0.2 : Math.max(dur, T.padAttack || 0) + (T.padRelease || 0.4) + 0.05;
+                if (buf) this.play(buf, t, len(dur), g); else this.padTone(t, midis, dur, stab, soft, len(dur)).connect(g);
+                g.connect(this.group(0, this.M.room * 1.4, stab ? 0.3 : 0, this.synthIn));
+                this.verbTap(g, 1);
+            }
+            // de klank van een akkoord op volle sterkte: strijkers (of zaagtanden voor een stoot) door een filter
+            padTone(t, midis, dur, stab, soft, run) {
+                const c = this.ctx, lp = this.flt();
+                lp.type = 'lowpass';
+                if (stab) { lp.frequency.setValueAtTime(5200, t); lp.frequency.exponentialRampToValueAtTime(1500, t + dur); }
+                else { lp.frequency.setValueAtTime(soft ? 900 : 1300, t); lp.frequency.linearRampToValueAtTime(soft ? 1500 : 2300, t + dur * 0.6); lp.frequency.linearRampToValueAtTime(soft ? 1000 : 1500, t + dur); }
                 midis.forEach((m, i) => this.pair(stab ? 'sawtooth' : this.waves.string, mtof(m), t, run, 7 + i * 1.5, lp));
                 if (!stab) midis.forEach((m) => { const o = this.osc('sine', mtof(m), t, run), x = c.createGain(); o.setPeriodicWave(this.waves.string); x.gain.value = 0.8; o.connect(x); x.connect(lp); });
-                lp.connect(g); g.connect(this.group(0, this.M.room * 1.4, stab ? 0.3 : 0, this.synthIn));
-                this.verbTap(g, 1);
+                return lp;
             }
             pluck(t, midi, dur, type, vel = 1) {
                 const c = this.ctx, f = mtof(midi), kit = this.M.kit;
@@ -14148,47 +14378,69 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (kit === 'taiko') { this.gtr(t, midi, 0.62 * vel, dur * 3.2, pan * 0.6, 0.8); return; }
                 if (kit === 'nacht') { this.gtr(t, midi, 0.85 * vel, 1.25, pan, 0.6); return; }
                 if (type !== 'bell') { this.hit(this.synth(type === 'square' ? 'blok' : 'zaag', midi), t, vel, { bus: this.synthIn, pan, room: this.M.room, delay: 0.4 }); return; }
-                const g = c.createGain(), od = dur * 3, pk = 0.08 * vel;
+                const od = this.base(dur) * 3, d0 = this.base(dur);
+                const g = this.solo('bellTone', t, od + 0.1, vel, [], [midi, d0], midi + '|' + (d0 * 1000).toFixed());
+                if (this.dry) return;
+                (g || this.bellTone(t, midi, d0, vel)).connect(this.group(pan, this.M.room, 0.4, this.synthIn));
+            }
+            bellTone(t, midi, dur, vel = 1) {
+                const c = this.ctx, f = mtof(midi), g = c.createGain(), od = dur * 3, pk = 0.08 * vel;
                 g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(pk, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + od);
                 [[1, 1, od], [2.76, 0.3, dur * 0.9], [5.4, 0.13, 0.09]].forEach(([r, a, d]) => { const x = c.createGain(); x.gain.setValueAtTime(a, t); x.gain.exponentialRampToValueAtTime(0.001, t + d); this.osc('sine', f * r, t, d).connect(x); x.connect(g); });
-                g.connect(this.group(pan, this.M.room, 0.4, this.synthIn));
+                if (this.raw) g.connect(this.out);
+                return g;
             }
             lead(t, midi, dur, type, level = 1) {
-                const c = this.ctx, f = mtof(midi), pk = 0.125 * level * this.M.mel, g = c.createGain(), lp = this.flt(), dets = [];
-                lp.type = 'lowpass';
+                const c = this.ctx, pk = 0.125 * level * this.M.mel;
                 if (type === 'box') {
-                    // speeldoos: een stalen tandje (zuivere toon, hoge tik) in een houten kastje; om en om links en rechts
-                    const od = Math.max(2.2, dur + 1), p = c.createStereoPanner(); this.bs = -(this.bs || 1); p.pan.value = 0.35 * this.bs;
-                    [[1, 1, od], [2.004, 0.16, 0.8], [6.27, 0.17, 0.16], [3.01, 0.05, 0.4]].forEach(([r, a, d]) => { const x = c.createGain(); x.gain.setValueAtTime(0.0001, t); x.gain.linearRampToValueAtTime(a * pk * 1.15, t + 0.002); x.gain.exponentialRampToValueAtTime(0.0001, t + d); this.osc('sine', f * r, t, d).connect(x); x.connect(g); });
+                    // speeldoos: om en om links en rechts
+                    const od = Math.max(2.2, dur + 1), sg = this.solo('boxTone', t, od + 0.1, pk, [], [midi, od], midi + '|' + (od * 1000).toFixed());
+                    if (this.dry) return;
+                    const g = sg || this.boxTone(t, midi, od, pk), p = c.createStereoPanner(); this.bs = -(this.bs || 1); p.pan.value = 0.35 * this.bs;
                     this.drum('rimW', t, 0.012 * level, { pan: 0.35 * this.bs });
                     g.connect(p); p.connect(this.synthIn); this.sendTo(p, 0.2, 0.45); this.verbTap(p, 1);
                     return;
                 }
+                const nd = this.base(dur), thin = type === 'super' && level < 0.5;
+                const buf = this.ice(['melodie', type, thin, midi, (nd * 1000).toFixed()].join('|'), nd + 0.1, 2, (d, to, t0) => d.leadTone(t0, midi, nd, type, thin).connect(to));
+                if (this.dry) return;
+                const g = c.createGain(), [att, k, rel] = { super: [0.008, 0.5, 0.12], saw: [0.018, 0.85, 0.16], organ: [0.008, 0.45, 0.09] }[type] || [0.004, 0.8, 0.06];
+                this.env(g, t, att, pk * k, dur, rel);
+                if (type === 'organ') this.drum('rimW', t, 0.02 * level, { lp: 3000 });
+                if (buf) this.play(buf, t, dur + 0.1, g); else this.leadTone(t, midi, dur, type, thin).connect(g);
+                g.connect(this.group(0, this.M.room, 0.36, this.synthIn));
+            }
+            // een stalen tandje (zuivere toon, hoge tik) in een houten kastje
+            boxTone(t, midi, od, vel = 1) {
+                const c = this.ctx, f = mtof(midi), g = c.createGain();
+                [[1, 1, od], [2.004, 0.16, 0.8], [6.27, 0.17, 0.16], [3.01, 0.05, 0.4]].forEach(([r, a, d]) => { const x = c.createGain(); x.gain.setValueAtTime(0.0001, t); x.gain.linearRampToValueAtTime(a * vel * 1.15, t + 0.002); x.gain.exponentialRampToValueAtTime(0.0001, t + d); this.osc('sine', f * r, t, d).connect(x); x.connect(g); });
+                if (this.raw) g.connect(this.out);
+                return g;
+            }
+            // de klank van een melodienoot op volle sterkte; thin = de dunne versie van de brede zaagtand (voor zachte tweede stemmen)
+            leadTone(t, midi, dur, type, thin) {
+                const c = this.ctx, f = mtof(midi), lp = this.flt(), dets = [];
+                lp.type = 'lowpass';
                 if (type === 'super') {
                     lp.frequency.setValueAtTime(3500, t); lp.frequency.linearRampToValueAtTime(7500, t + 0.05); lp.frequency.linearRampToValueAtTime(4200, t + Math.max(0.12, dur));
-                    this.env(g, t, 0.008, pk * 0.5, dur, 0.12);
-                    (level < 0.5 ? [9] : [6, 14, 23]).forEach((d) => this.pair('sawtooth', f, t, dur, d, lp, dets));
-                    if (level >= 0.5) this.osc('sawtooth', f, t, dur).connect(lp);
+                    (thin ? [9] : [6, 14, 23]).forEach((d) => this.pair('sawtooth', f, t, dur, d, lp, dets));
+                    if (!thin) this.osc('sawtooth', f, t, dur).connect(lp);
                 } else if (type === 'saw') {
                     lp.frequency.setValueAtTime(1800, t); lp.frequency.linearRampToValueAtTime(6200, t + 0.07); lp.frequency.linearRampToValueAtTime(3200, t + Math.max(0.12, dur));
-                    this.env(g, t, 0.018, pk * 0.85, dur, 0.16);
                     this.pair('sawtooth', f, t, dur, 10, lp, dets);
                     const o = this.osc('sawtooth', f, t, dur); dets.push(o.detune); o.connect(lp);
                 } else if (type === 'organ') {
                     lp.frequency.value = 4200;
-                    this.env(g, t, 0.008, pk * 0.45, dur, 0.09);
                     this.pair(this.waves.organ, f, t, dur, 5, lp, dets);
                     const o = this.osc('sine', f, t, dur), x = c.createGain(); o.setPeriodicWave(this.waves.organ); x.gain.value = 0.9; dets.push(o.detune); o.connect(x); x.connect(lp);
-                    this.drum('rimW', t, 0.02 * level, { lp: 3000 });
                 } else {
                     // chipmelodie: smalle blokgolf met een echte toonhoogte-vibrato op lange noten
                     lp.frequency.value = 6800;
-                    this.env(g, t, 0.004, pk * 0.8, dur, 0.06);
                     this.pair(this.waves.pulse, f, t, dur, 5, lp, dets);
                     const o = this.osc('square', f, t, dur), x = c.createGain(); x.gain.value = 0.35; dets.push(o.detune); o.connect(x); x.connect(lp);
                 }
                 this.vib(t, dur, type === 'organ' ? 14 : (type === 'super' ? 8 : 18), type === 'organ' ? 6.3 : 5.4, dets);
-                lp.connect(g); g.connect(this.group(0, this.M.room, 0.36, this.synthIn));
+                return lp;
             }
             heart(t, vel = 1) { this.tk('odaiko', this.h(t), 0.62 * Math.pow(vel, 0.6), 0, 0.7, true); }
             start(...a) {
@@ -14196,7 +14448,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 super.start(...a);
                 if (!this.playing) return;
                 this.gRoom.gain.value = this.M.room;
-                if (this.track.verb && !this.gVerb) { this.ensureVerb(); this.gVerb = this.ctx.createGain(); this.gVerb.gain.value = 0.5; this.gRoom.connect(this.gVerb); this.gVerb.connect(this.verbIn); }
+                if (this.track.verb && !this.gVerb) { this.ensureVerb(); this.gVerb = this.ctx.createGain(); this.gRoom.connect(this.gVerb); this.gVerb.connect(this.verbIn); }
+                if (this.gVerb) this.gVerb.gain.value = this.track.verb ? 0.5 : 0;
             }
             level() { return super.level() * this.M.lv; }
             // tweede stem: de dichtstbijzijnde akkoordtoon onder de melodie (minstens een kleine terts lager)
@@ -14301,15 +14554,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.raf = requestAnimationFrame((t) => this.loop(t));
             }
             get fireEmitterEl() { return this._fire; }
-            set fireEmitterEl(v) { this._fire = v; if (v) this.wake(); }
+            set fireEmitterEl(v) { if (v !== this._fire) this.fireBox = null; this._fire = v; if (v) this.wake(); }
             get sparkRainActive() { return this._rain; }
             set sparkRainActive(v) { this._rain = v; if (v) this.wake(); }
             get frozen() { return this._frozen; }
             set frozen(v) { this._frozen = v; if (!v) this.wake(); }
 
             resize() {
-                const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+                const dpr = Math.min(window.devicePixelRatio || 1, this.lite ? 1.2 : 1.75);
                 this.dpr = dpr;
+                this.fireBox = null;
                 this.width = window.innerWidth;
                 this.height = window.innerHeight;
                 this.canvas.width = Math.floor(this.width * dpr);
@@ -14558,7 +14812,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             emitCardEdgeFlames(dt) {
                 if (!this.fireEmitterEl || !this.particlesOn) return;
-                const rect = this.fireEmitterEl.getBoundingClientRect();
+                // de kaart staat (bijna) stil: vier keer per seconde meten is genoeg. Elk beeld meten dwingt de telefoon steeds de hele opmaak af te ronden
+                if (!this.fireBox || this.lastFrame - this.fireAt > 250) { this.fireBox = this.fireEmitterEl.getBoundingClientRect(); this.fireAt = this.lastFrame; }
+                const rect = this.fireBox;
                 if (rect.width === 0 || rect.height === 0) return;
 
                 const count = Math.ceil(dt * 38);
@@ -14641,6 +14897,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     this.qAt = now;
                     if (this.ft > 26) this.q = Math.max(0.5, this.q - 0.1);
                     else if (this.ft < 19) this.q = Math.min(1, this.q + 0.05);
+                    // Helpen minder deeltjes niet genoeg (4 s lang)? Dan de deeltjes op een grover canvas tekenen: de helft van de beeldpunten
+                    this.slowN = this.ft > 26 && this.q <= 0.5 ? (this.slowN || 0) + 1 : 0;
+                    if (this.slowN >= 8 && !this.lite) { this.lite = true; this.resize(); }
                 }
                 this.wipe();
 
@@ -19091,6 +19350,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             const slowAnims = new Map();        // animatie -> { ct: currentTime bij overname, t: tijdlijn op dat moment }
             const SLOW_ANIM_OK = ['offset', 'easing', 'composite', 'computedOffset', 'transform', 'opacity', 'translate', 'rotate', 'scale'];
             let slowAnimTimer = 0;
+            // Wat buiten beeld staat (verder naar beneden in de winkel), hoeft niet mee te bewegen; terug in beeld klopt de fase meteen weer
+            const slowOut = new WeakSet();
+            const slowSee = window.IntersectionObserver ? new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) slowOut.delete(e.target); else slowOut.add(e.target); }), { rootMargin: '30px' }) : null;
             function slowAnimIs(a) {
                 const nm = a.animationName;
                 if (!nm) return false;
@@ -19112,20 +19374,54 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const now = document.timeline.currentTime;
                 if (now == null) return;
                 slowAnims.set(a, { ct: a.currentTime || 0, t: now, el: a.effect.target });
+                if (slowSee) slowSee.observe(a.effect.target);
                 a.pause();
                 // Weg zodra de animatie verdwijnt (ander scherm, andere klasse); playState lezen zou elke keer de stijl laten bijwerken.
                 // Kwam er net vóór deze melding nog een tik (die zet hem weer op pauze), dan hier alsnog echt afbreken.
-                a.addEventListener('cancel', () => { slowAnims.delete(a); a.cancel(); });
+                const el = a.effect.target;
+                a.addEventListener('cancel', () => { slowAnims.delete(a); a.cancel(); if (slowSee && ![...slowAnims.values()].some((o) => o.el === el)) slowSee.unobserve(el); });
                 if (!slowAnimTimer) slowAnimTimer = setInterval(slowAnimTick, SLOW_ANIM_MS);
             }
             function slowAnimTick() {
                 if (document.hidden) return;
                 const now = document.timeline.currentTime;
                 slowAnims.forEach((o, a) => {
-                    if (!o.el.isConnected) { slowAnims.delete(a); return; }
+                    if (!o.el.isConnected) { slowAnims.delete(a); if (slowSee) slowSee.unobserve(o.el); return; }
+                    if (slowOut.has(o.el)) return;
                     a.currentTime = o.ct + (now - o.t);
                 });
                 if (!slowAnims.size) { clearInterval(slowAnimTimer); slowAnimTimer = 0; }
+            }
+            // Een sprongetje via animate() op iets dat zelf al eindeloos beweegt (lampjes, lantaarns), zet die eindeloze beweging op de
+            // hoofdthread: twee animaties op dezelfde eigenschap kan de telefoon niet zelf afspelen. Chrome geeft hem daarna niet vanzelf
+            // terug, dus dan blijft het scherm voorgoed elk beeld rekenen. Na het sprongetje de lus opnieuw starten (zelfde fase) helpt wel.
+            const compBack = new Set();
+            const rawAnimate = Element.prototype.animate;
+            if (rawAnimate) Element.prototype.animate = function (...args) {
+                const a = rawAnimate.apply(this, args);
+                const done = () => { if (!compBack.size) setTimeout(compFlush, 60); compBack.add(this); };
+                a.addEventListener('finish', () => {
+                    // de eindstand blijft niet staan? Dan helemaal losmaken: tot het geheugen wordt opgeruimd telt hij anders nog mee
+                    if (a.effect && !/forwards|both/.test(a.effect.getTiming().fill)) { a.effect = null; done(); }
+                });
+                a.addEventListener('cancel', done);
+                return a;
+            };
+            function compFlush() {
+                const list = [];
+                compBack.forEach((el) => {
+                    if (!el.isConnected || el.style.animation) return;
+                    const all = el.getAnimations();
+                    if (all.some((a) => !a.animationName && a.playState === 'running')) return;      // er loopt nog een sprongetje: dat meldt zich straks zelf
+                    const loops = all.filter((a) => a.playState === 'running' && a.animationName && a.effect.getTiming().iterations === Infinity);
+                    if (loops.length) list.push({ el, at: loops.map((a) => [a.animationName, a.currentTime]) });
+                });
+                compBack.clear();
+                if (!list.length) return;
+                list.forEach((o) => { o.el.style.animation = 'none'; });
+                void document.body.offsetWidth;
+                list.forEach((o) => { o.el.style.animation = ''; });
+                list.forEach((o) => o.el.getAnimations().forEach((a) => { const w = o.at.find((x) => x[0] === a.animationName); if (w) a.currentTime = w[1]; }));
             }
             // Een CSS-animatie meldt zich met animationstart (ook op ::before/::after); die van vóór het luisteren pakt de eerste ronde
             // Een eindige animatie (sprongetje, tik) onthouden we als 'niets mee doen': getAnimations() laat de stijl bijwerken,
@@ -23320,7 +23616,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '100.0';
+            const APP_VERSION = '101.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;

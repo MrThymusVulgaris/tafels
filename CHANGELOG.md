@@ -4,6 +4,14 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 ## 2026-12-23
 
+- **v101**
+  - Music engine: melody notes, chords, plucks and dry drum hits are rendered once in an OfflineAudioContext and then played back as audio buffers. Until a note is ready the live version plays, from the same code, so the sound stays the same while the audio thread does far less work during long streaks.
+  - Drums, strings, bells and reverb impulse responses are now computed in a Web Worker (created from a blob, so still a single offline file) instead of in idle moments on the main thread.
+  - Lighter fixed audio chain: reverb tails end where they are no longer audible, the limiter runs without oversampling, and finished music engines are reused when switching screens.
+  - The audio context asks for a slightly larger buffer, and a larger one next time if the browser reports gaps in the sound. After a stall the music is temporarily scheduled further ahead.
+  - Shop and evening market: looping animations return to the compositor after their entrance animation, so a still screen no longer recalculates styles every frame.
+  - The glow of the bonus round button and one moving avatar background now only animate opacity and transform, and slow animations outside the visible area are paused.
+  - Particles during long streaks: the position of the question card is measured a few times per second instead of every frame, and a device that keeps lagging draws the particles on a slightly coarser canvas.
 - **v100**
   - Christmas theme: the sleigh bells are now computed as stereo audio buffers. Every small bell has its own place between left and right and rings on a little longer, and each shake differs slightly in strength and timing, with a small room reverb.
   - The glockenspiel is in stereo too: low bars on the left, high bars on the right.
