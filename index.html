@@ -1540,6 +1540,10 @@
         /* Verhuizing van de voortgang naar het Android-pakket: venster boven alles, ook boven de splash */
         .mv { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 18px; background: #1e1b4b; }
         .mv-card { width: 100%; max-width: 360px; max-height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 22px 18px 18px; border-radius: 24px; background: #312e81; border: 1.5px solid #6366f1; color: #fff; text-align: center; }
+        html.xmas .mv { background: #06301c; }
+        html.xmas .mv-card { background: #0b4a2c; border-color: #2f8f5b; }
+        html.xmas .mv-txt { color: #d9f5e4; }
+        html.xmas .mv-btns button:not(.go) { background: #11663d; border-color: #4bbf80; }
         .mv-icon { font-size: 2.6rem; line-height: 1; }
         .mv-title { font-size: 1.3rem; font-weight: 900; line-height: 1.2; }
         .mv-txt { font-size: 0.95rem; font-weight: 600; line-height: 1.45; color: #e0e7ff; overflow-wrap: anywhere; }

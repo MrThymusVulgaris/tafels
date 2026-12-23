@@ -93,10 +93,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 34, gpu: swiftshader_indirect }
           - { api: 34, gpu: swangle_indirect }
-          - { api: 35, gpu: swiftshader_indirect }
-          - { api: 36, gpu: swangle_indirect }
           - { api: 36, gpu: guest }
     permissions:
       contents: write

@@ -58,12 +58,13 @@ async function until(p, expression, tries = 25) {
     for (let i = 0; i < tries; i++, await sleep(400)) { try { if (await p.eval(expression)) return true; } catch (e) { /* pagina laadt */ } }
     return false;
 }
-const front = () => adb('shell', 'dumpsys activity activities | grep -m1 -E "topResumedActivity|ResumedActivity"');
+const front = () => adb('shell', 'dumpsys activity activities | grep -E "topResumedActivity|ResumedActivity"').split('\n')[0];
 
 try {
     adb('reverse', 'tcp:8080', 'tcp:8080');
     // Chrome zonder welkomstscherm
     adb('shell', "echo '_ --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line");
+    adb('shell', 'pm grant com.android.chrome android.permission.POST_NOTIFICATIONS');   // anders vraagt Chrome daar eerst om
     adb('shell', 'am set-debug-app --persistent com.android.chrome');
 
     // 1. De oude app in Chrome, met drie profielen
@@ -83,6 +84,7 @@ try {
     })()`);
     const before = await c.eval("JSON.stringify(Object.keys(localStorage).filter((k) => /^tafels_p\\d_/.test(k)).sort().map((k) => [k, localStorage.getItem(k)]))");
     c.close();
+    await sleep(10000);   // Chrome schrijft localStorage pas na een paar seconden weg
     adb('shell', 'am force-stop com.android.chrome');
 
     // 2. De nieuwe app: leeg, stelt de vraag
