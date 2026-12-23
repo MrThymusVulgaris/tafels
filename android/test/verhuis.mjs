@@ -7,7 +7,7 @@ import { join, extname, normalize } from 'node:path';
 
 const PKG = 'com.tafelsoefenen.app.test', ROOT = process.cwd(), OUT = 'proef';
 mkdirSync(OUT, { recursive: true });
-const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 1 << 28 }).trim();
+const adb = (...a) => execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 1 << 28, timeout: 60000 }).trim();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const shot = (name) => writeFileSync(join(OUT, name + '.png'), execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 28 }));
 let failed = 0;
@@ -26,7 +26,7 @@ async function page(socket, port, match, tries = 40) {
     for (let i = 0; i < tries; i++, await sleep(1000)) {
         try {
             adb('forward', `tcp:${port}`, `localabstract:${socket()}`);
-            const list = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
+            const list = await (await fetch(`http://127.0.0.1:${port}/json`, { signal: AbortSignal.timeout(5000) })).json();
             const t = list.find((x) => x.type === 'page' && match(x.url));
             if (!t) continue;
             const ws = new WebSocket(t.webSocketDebuggerUrl);

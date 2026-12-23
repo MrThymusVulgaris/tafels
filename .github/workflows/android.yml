@@ -85,12 +85,12 @@ jobs:
           gh release upload "$TAG" Tafels-test.apk --clobber
 
   proef:
-    needs: test-app
+    needs: [test-app, test-app-link]
     if: needs.test-app.outputs.proef == 'ja'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     permissions:
-      contents: read
+      contents: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
@@ -102,12 +102,15 @@ jobs:
           path: uit
       - name: Nagebootste telefoon starten en de proef draaien
         run: bash android/test/emulator.sh uit/Tafels-proef.apk
-      - uses: actions/upload-artifact@v5
+      - name: Schermbeelden en logboek bij de test-app zetten
         if: always()
-        with:
-          name: proef
-          path: proef
-          retention-days: 7
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: test-app-pr-${{ github.event.pull_request.number }}
+        run: |
+          zip -qr proef.zip proef
+          gh release upload "$TAG" proef.zip --clobber
 
   opruimen:
     if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
