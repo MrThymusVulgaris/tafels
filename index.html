@@ -1617,31 +1617,41 @@
         html, body { background-color: var(--night-2); }
         /* Sterrenhemel: staat stil in de achtergrond van body zelf. Vroeger was het een schermvullende laag die eindeloos
            twinkelde; dan moest de telefoon elk beeld het hele scherm opnieuw samenstellen, ook op een stilstaand scherm.
-           De kleuren zijn die van toen, met de gemiddelde helderheid (0,7) erin verrekend. Een paar losse sterretjes twinkelen nog (.sky-tw). */
+           De kleuren zijn die van toen, met de gemiddelde helderheid (0,7) erin verrekend. Een paar losse sterretjes twinkelen nog (.sky-tw).
+           De kleinste sterren (--stars-far) staan in de achtergrond stil; de grotere (--stars-near) schuiven er in één los laagje heel langzaam langs (.sky-dr). */
         :root {
-            --stars:
-                radial-gradient(1.6px 1.6px at 22px 34px, rgba(255, 255, 255, 0.665), transparent) 0 0 / 190px 170px,
+            --stars-far:
                 radial-gradient(1px 1px at 96px 88px, rgba(255, 255, 255, 0.49), transparent) 0 0 / 190px 170px,
+                radial-gradient(1px 1px at 64px 146px, rgba(255, 255, 255, 0.56), transparent) 0 0 / 190px 170px;
+            --stars-near:
+                radial-gradient(1.6px 1.6px at 22px 34px, rgba(255, 255, 255, 0.665), transparent) 0 0 / 190px 170px,
                 radial-gradient(2px 2px at 154px 22px, rgba(253, 230, 138, 0.665), transparent) 0 0 / 190px 170px,
-                radial-gradient(1px 1px at 64px 146px, rgba(255, 255, 255, 0.56), transparent) 0 0 / 190px 170px,
                 radial-gradient(1.4px 1.4px at 128px 120px, rgba(196, 181, 253, 0.63), transparent) 0 0 / 190px 170px;
         }
         body {
             background:
-                var(--stars),
+                var(--stars-far),
                 radial-gradient(120% 60% at 50% -8%, var(--k-4a3bb8) 0%, rgba(var(--r-4a3bb8), 0) 62%),
                 radial-gradient(100% 45% at 50% 112%, #86307f 0%, rgba(134, 48, 127, 0) 68%),
                 linear-gradient(180deg, var(--night-1), var(--night-2));
         }
         /* losse twinkelende sterretjes: kleine laagjes die alleen opacity veranderen */
         .sky-tw { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-        .sky-tw i { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 22%, rgba(255, 255, 255, 0.3) 38%, rgba(255, 255, 255, 0) 70%); opacity: 0.15; animation: starTwinkle 5s ease-in-out infinite alternate; }
+        .sky-tw i { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 22%, rgba(255, 255, 255, 0.3) 38%, rgba(255, 255, 255, 0) 70%); opacity: 0.15; animation: starTwinkle 5s steps(50) infinite alternate; }
         .sky-tw i:nth-child(1) { left: 12%; top: 9%; }
-        .sky-tw i:nth-child(2) { left: 83%; top: 16%; animation-duration: 6.2s; animation-delay: -2s; }
-        .sky-tw i:nth-child(3) { left: 31%; top: 41%; animation-duration: 4.4s; animation-delay: -3.1s; background: radial-gradient(circle, rgba(253, 230, 138, 0.95) 0 22%, rgba(253, 230, 138, 0.3) 38%, rgba(253, 230, 138, 0) 70%); }
-        .sky-tw i:nth-child(4) { left: 92%; top: 58%; animation-duration: 5.6s; animation-delay: -1.2s; }
-        .sky-tw i:nth-child(5) { left: 7%; top: 74%; animation-duration: 6.8s; animation-delay: -4.4s; background: radial-gradient(circle, rgba(196, 181, 253, 0.95) 0 22%, rgba(196, 181, 253, 0.3) 38%, rgba(196, 181, 253, 0) 70%); }
-        .sky-tw i:nth-child(6) { left: 64%; top: 89%; animation-duration: 4.9s; animation-delay: -0.6s; }
+        .sky-tw i:nth-child(2) { left: 83%; top: 16%; animation-duration: 6.2s; animation-timing-function: steps(62); animation-delay: -2s; }
+        .sky-tw i:nth-child(3) { left: 31%; top: 41%; animation-duration: 4.4s; animation-timing-function: steps(44); animation-delay: -3.1s; background: radial-gradient(circle, rgba(253, 230, 138, 0.95) 0 22%, rgba(253, 230, 138, 0.3) 38%, rgba(253, 230, 138, 0) 70%); }
+        .sky-tw i:nth-child(4) { left: 92%; top: 58%; animation-duration: 5.6s; animation-timing-function: steps(56); animation-delay: -1.2s; }
+        .sky-tw i:nth-child(5) { left: 7%; top: 74%; animation-duration: 6.8s; animation-timing-function: steps(68); animation-delay: -4.4s; background: radial-gradient(circle, rgba(196, 181, 253, 0.95) 0 22%, rgba(196, 181, 253, 0.3) 38%, rgba(196, 181, 253, 0) 70%); }
+        .sky-tw i:nth-child(6) { left: 64%; top: 89%; animation-duration: 4.9s; animation-timing-function: steps(49); animation-delay: -0.6s; }
+        /* drijvende sterren: schuift precies één tegel op (190 x 170 px) en begint dan onzichtbaar opnieuw. Alleen transform, wordt één keer getekend.
+           Sterren en twinkeling verspringen tien keer per seconde in stapjes van ongeveer een halve pixel: dat oogt vloeiend,
+           en op een verder stil scherm hoeft de telefoon dan maar tien in plaats van zestig beelden per seconde samen te stellen. */
+        .sky-dr { position: absolute; top: 0; left: 0; right: -190px; bottom: -170px; background: var(--stars-near); animation: starDrift 120s steps(1200) infinite; }
+        @keyframes starDrift { to { transform: translate(-190px, -170px); } }
+        /* waar een eigen achtergrond de sterren bedekt, hoeft het laagje niet te bewegen */
+        body[data-scr="market"] .sky-dr { animation-play-state: paused; }
+        body[data-scr="bonus"] .sky-dr, html.uni .sky-dr { display: none; }
         @keyframes starTwinkle { from { opacity: 0.15; } to { opacity: 0.95; } }
 
         /* ---------- Startscherm ---------- */
@@ -3026,6 +3036,7 @@
 
         /* Rustige modus: decoratieve, eindeloze animaties uit */
         body.no-motion .sky-tw i,
+        body.no-motion .sky-dr,
 body.no-motion .btn-start,
 body.no-motion .table-btn.selected,
 body.no-motion .av,
@@ -3889,7 +3900,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .sm-icon { font-size: 1.25rem; line-height: 1; }
         .sm-main { font-size: clamp(0.78rem, 3.3vw, 0.95rem); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.05; }
         @media (prefers-reduced-motion: reduce) {
-            .sky-tw i, .btn-start { animation: none !important; }
+            .sky-tw i, .sky-dr, .btn-start { animation: none !important; }
         }
 
         /* ====================================================================
@@ -4545,7 +4556,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         html.xmas, html.xmas body { background-color: #03150c; }
         html.xmas body {
             background:
-                var(--stars),
+                var(--stars-far),
                 radial-gradient(120% 60% at 50% -8%, #1d6b43 0%, rgba(29, 107, 67, 0) 62%),
                 radial-gradient(100% 45% at 50% 112%, #7a1626 0%, rgba(122, 22, 38, 0) 68%),
                 linear-gradient(180deg, #0a3a22, #03150c);
@@ -7508,7 +7519,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
     </script>
 </head>
 <body>
-    <div class="sky-tw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sky-tw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b class="sky-dr"></b></div>
     <!-- edelstenen op de naad van de boosterkaarten: hoe zeldzamer, hoe rijker -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <symbol id="bxg-back" viewBox="0 0 100 140"><path d="M50 70L159.6 61.2L159.6 78.8ZM50 70L157 95.5L151.6 112.2ZM50 70L143.9 127.3L133.5 141.6ZM50 70L121.6 153.5L107.3 163.9ZM50 70L92.2 171.6L75.5 177ZM50 70L58.8 179.6L41.2 179.6ZM50 70L24.5 177L7.8 171.6ZM50 70L-7.3 163.9L-21.6 153.5ZM50 70L-33.5 141.6L-43.9 127.3ZM50 70L-51.6 112.2L-57 95.5ZM50 70L-59.6 78.8L-59.6 61.2ZM50 70L-57 44.5L-51.6 27.8ZM50 70L-43.9 12.7L-33.5 -1.6ZM50 70L-21.6 -13.5L-7.3 -23.9ZM50 70L7.8 -31.6L24.5 -37ZM50 70L41.2 -39.6L58.8 -39.6ZM50 70L75.5 -37L92.2 -31.6ZM50 70L107.3 -23.9L121.6 -13.5ZM50 70L133.5 -1.6L143.9 12.7ZM50 70L151.6 27.8L157 44.5Z" fill="#a78bfa" opacity=".16"/><rect x="5" y="5" width="90" height="130" rx="7" fill="none" stroke="#fde68a" stroke-width=".8" opacity=".8"/><rect x="8" y="8" width="84" height="124" rx="5" fill="none" stroke="#a78bfa" stroke-width=".6" opacity=".7"/><circle cx="50" cy="70" r="30" fill="#1e1b4b" stroke="#fde68a" stroke-width="1.2"/><circle cx="50" cy="70" r="26.500" fill="none" stroke="#fde68a" stroke-width="1.600" stroke-dasharray=".5 4.125" stroke-linecap="round"/><path d="M18 15Q18 20 23 20Q18 20 18 25Q18 20 13 20Q18 20 18 15ZM82 15Q82 20 87 20Q82 20 82 25Q82 20 77 20Q82 20 82 15ZM18 115Q18 120 23 120Q18 120 18 125Q18 120 13 120Q18 120 18 115ZM82 115Q82 120 87 120Q82 120 82 125Q82 120 77 120Q82 120 82 115ZM50 22Q50 26 54 26Q50 26 50 30Q50 26 46 26Q50 26 50 22ZM50 110Q50 114 54 114Q50 114 50 118Q50 114 46 114Q50 114 50 110Z" fill="#fde68a"/><path d="M28 40l3 3m0-3l-3 3M69 40l3 3m0-3l-3 3M28 97l3 3m0-3l-3 3M69 97l3 3m0-3l-3 3M14 68l3 3m0-3l-3 3M83 68l3 3m0-3l-3 3" fill="none" stroke="#c4b5fd" stroke-width="1.100" stroke-linecap="round"/></symbol>
@@ -22623,7 +22634,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '99.3';
+            const APP_VERSION = '100.0';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;

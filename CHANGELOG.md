@@ -2,6 +2,12 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-23
+
+- **v100**
+  - The larger stars in the background now drift very slowly past the small ones. They sit in one separate layer that is painted once and only moves with a transform.
+  - The drift and the twinkling stars advance in small steps, so a screen where nothing else moves needs fewer frames than before. In quiet mode, and with reduced motion on, the stars stand still.
+
 ## 2026-12-22
 
 - **v99**

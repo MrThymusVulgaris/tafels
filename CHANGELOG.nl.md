@@ -2,6 +2,12 @@
 
 Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van technische wijzigingen. De versie (`v1.N`) staat in de app, onderaan het profielscherm en in de instellingen. Dit is de Nederlandse vertaling van `CHANGELOG.md`.
 
+## 2026-12-23
+
+- **v100**
+  - De grotere sterren in de achtergrond drijven nu heel langzaam langs de kleine. Ze staan in één los laagje dat één keer wordt getekend en alleen met een transform beweegt.
+  - Het drijven en het twinkelen gaan in kleine stapjes, zodat een scherm waar verder niets beweegt minder beelden nodig heeft dan eerst. In de rustige modus en bij minder beweging staan de sterren stil.
+
 ## 2026-12-22
 
 - **v99**

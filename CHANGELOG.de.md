@@ -2,6 +2,12 @@
 
 Änderungen an Einmaleins üben (Tafels Oefenen), neueste zuerst, mit einer Liste der technischen Änderungen pro Version. Die Version (`v1.N`) steht in der App, unten auf dem Profilbildschirm und in den Einstellungen. Dies ist die deutsche Übersetzung von `CHANGELOG.md`.
 
+## 2026-12-23
+
+- **v100**
+  - Die größeren Sterne im Hintergrund ziehen jetzt sehr langsam an den kleinen vorbei. Sie liegen in einer eigenen Ebene, die einmal gezeichnet wird und sich nur per Transform bewegt.
+  - Das Ziehen und das Funkeln laufen in kleinen Schritten, sodass ein Bildschirm, auf dem sich sonst nichts bewegt, weniger Bilder braucht als vorher. Im Ruhigen Modus und bei reduzierter Bewegung stehen die Sterne still.
+
 ## 2026-12-22
 
 - **v99**
