@@ -4,6 +4,10 @@
 
 ## 2026-12-23
 
+- **v102**
+  - Tempobericht: Der Browser meldet Bilder, die länger als 50 ms dauern, und die App zählt sie pro Bildschirm zusammen, nur auf dem Gerät selbst. Mit einem Knopf in den Einstellungen teilst du einen kurzen Text ohne Namen oder Fortschritt. Jede Runde im lokalen Rundenprotokoll bekommt eine Zusammenfassung.
+  - Der Tempobericht hält auch fest, wann die App in den Hintergrund geht, ob der Ton dann wirklich stoppt und welcher Teil der App ihn wieder startet.
+  - Speicher: Berechnete Töne von Musik, die eine Weile nicht erklungen ist, werden freigegeben, und die Klänge der Ladenmusik werden erst vorbereitet, wenn das Profil geöffnet wird. Im Hintergrund behält die App viel weniger Klänge im Speicher.
 - **v101**
   - Musik-Engine: Melodietöne, Akkorde, gezupfte Töne und trockene Schläge werden einmal in einem OfflineAudioContext berechnet und danach als Audiopuffer abgespielt. Bis ein Ton fertig ist, erklingt die direkte Version aus demselben Code; der Klang bleibt also gleich, während der Audio-Thread bei langen Reihen viel weniger Arbeit hat.
   - Trommeln, Saiten, Glöckchen und die Impulsantworten des Halls werden jetzt in einem Web Worker berechnet (aus einem Blob erzeugt, also weiterhin eine einzige Offline-Datei) statt in ruhigen Momenten im Haupt-Thread.
