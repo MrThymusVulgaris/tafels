@@ -4,6 +4,8 @@
 
 ## 2026-12-23
 
+- **v104**
+  - Sicherung: Die Datei enthält jetzt auch den Tempobericht des Geräts, samt Protokoll zum Ton im Hintergrund, sodass eine Datei genügt, um ein Problem zu untersuchen. Beim Zurückholen wird der Bericht übersprungen, und ältere Versionen können die Datei weiterhin lesen.
 - **v103**
   - Vorbereitung auf ein eigenständiges Android-Paket: Eine kleine WebView-Hülle in `android/` zeigt die unveränderte `index.html` aus dem Paket selbst, ohne Netzwerkberechtigung. In der Hülle überspringt die App den Service Worker und die Vollbildtaste, und die Systemleisten folgen der Designfarbe.
   - Fortschritt mitnehmen: Das Paket hat einen eigenen Speicher und öffnet deshalb beim ersten Start die alte App im Browser. Diese gibt alle Profile als komprimierte Sicherung zurück, über einen Intent, der nur bei unserem eigenen Paket ankommt. Ein einmaliger Code verbindet Anfrage und Antwort.

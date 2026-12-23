@@ -5329,7 +5329,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "lag.copied": "Copied",
         "lag.fail": "Failed",
         "h.snelheid": "⏱️ Speed report",
-        "h.snelheid_uitleg": "Where the app stutters and whether the sound stops. No names, stays here until you share it",
+        "h.snelheid_uitleg": "Where the app stutters and whether the sound stops. No names. Also included in your backup",
         "bk.title": "💾 Backup",
         "bk.askOne": "Restore {name}'s backup from {date}? The progress of {here} on this device will be replaced. Other profiles stay as they are. This can't be undone.",
         "bk.askAdd": "Add {name} from the backup of {date} to this device? Other profiles stay as they are.",
@@ -6227,7 +6227,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "lag.copied": "Kopiert",
         "lag.fail": "Fehler",
         "h.snelheid": "⏱️ Tempobericht",
-        "h.snelheid_uitleg": "Wo die App ruckelt und ob der Ton stoppt. Ohne Namen, bleibt hier, bis du ihn teilst",
+        "h.snelheid_uitleg": "Wo die App ruckelt und ob der Ton stoppt. Ohne Namen. Steckt auch in deiner Sicherung",
         "bk.title": "💾 Sicherung",
         "bk.askOne": "Sicherung von {name} vom {date} zurückholen? Der Fortschritt von {here} auf diesem Gerät wird ersetzt. Andere Profile bleiben erhalten. Das kann man nicht rückgängig machen.",
         "bk.askAdd": "{name} aus der Sicherung vom {date} zu diesem Gerät hinzufügen? Andere Profile bleiben erhalten.",
@@ -7132,7 +7132,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "lag.copied": "Gekopieerd",
         "lag.fail": "Mislukt",
         "h.snelheid": "⏱️ Snelheidsverslag",
-        "h.snelheid_uitleg": "Waar de app hapert en of het geluid stopt. Zonder namen, blijft hier tot je het deelt",
+        "h.snelheid_uitleg": "Waar de app hapert en of het geluid stopt. Zonder namen. Zit ook in je back-up",
         "bk.title": "💾 Back-up",
         "bk.askOne": "Back-up van {name} van {date} terugzetten? De voortgang van {here} op dit toestel wordt vervangen. De andere profielen blijven staan. Dit kun je niet ongedaan maken.",
         "bk.askAdd": "{name} uit de back-up van {date} toevoegen aan dit toestel? De andere profielen blijven staan.",
@@ -8065,7 +8065,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             <span id="st-ver" class="st-val-txt"></span>
                         </div>
                         <div class="st-row">
-                            <span class="st-label">⏱️ Snelheidsverslag<small>Waar de app hapert en of het geluid stopt. Zonder namen, blijft hier tot je het deelt</small></span>
+                            <span class="st-label">⏱️ Snelheidsverslag<small>Waar de app hapert en of het geluid stopt. Zonder namen. Zit ook in je back-up</small></span>
                             <button type="button" id="st-lag" class="st-chip"></button>
                         </div>
                         <button type="button" id="cl-open" class="st-row cl-row" aria-haspopup="dialog"><span id="cl-open-txt" class="st-label"></span><span class="cl-chev" aria-hidden="true">›</span></button>
@@ -16220,7 +16220,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
-            const APP_VERSION = '103.1';
+            const APP_VERSION = '104.0';
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             // Visuele effecten (apparaatinstelling): rustige modus = alles uit
             const vfx = (() => {
@@ -16281,9 +16281,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // HAPERLOGBOEK (alleen op dit toestel, er wordt niets verstuurd): waar blijft het beeld langer dan 50 ms hangen? De browser meldt dat
             // zelf, dus meekijken kost bijna niets. Per scherm: [seconden in beeld, haperingen, ms samen, langste ms, metingen, som, laagste
             // beelden/s]; f = welk stuk code: [keer, ms]. Begint opnieuw bij een nieuwe versie. Per ronde gaat een samenvatting mee in het
-            // rondelogboek (hp en eco). Met de knop in de instellingen deel je het als kort verslag, zonder namen of voortgang.
+            // rondelogboek (hp en eco). Met de knop in de instellingen deel je het als kort verslag, zonder namen of voortgang; het zit ook in de back-up.
             // ================================================================
-            const LAG_KEY = 'haperlog_v1';             // hoort bij deze telefoon, dus niet in de back-up
+            const LAG_KEY = 'haperlog_v1';             // hoort bij deze telefoon: in de back-up staat het alleen als leesbaar verslag, terugzetten doet er niets mee
             const lagNew = () => ({ v: APP_VERSION, t: Math.round(Date.now() / 1000), n: 0, s: {}, f: {}, gat: 0, bg: [0, 0, 0], ev: [] });
             let lag = lagNew(), lagR = [0, 0, 0, 0, 0], lagScr = 'opstarten', lagAt = performance.now(), lagGat = 0;
             try { const d = JSON.parse(localStorage.getItem(LAG_KEY)); if (d && d.v === APP_VERSION && d.s && d.f) lag = Object.assign(lagNew(), d); } catch (e) {}
@@ -16432,10 +16432,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 await add(async () => { const b = nv.getBattery && await nv.getBattery(); return b && `Accu ${R(b.level * 100)}%, aan de lader ${ja(b.charging)}`; });
                 return L;
             }
-            // Kort verslag als gewone tekst: past in een berichtje
+            // Kort verslag als gewone tekst: past in een berichtje. Gaat ook mee in de back-up van een profiel (zie bkBuild), en die moet
+            // meteen na de tik klaar zijn: de technische gegevens komen daarom uit lagTechL, klaargezet bij het openen van de instellingen.
+            let lagTechL = ['Toestelgegevens waren nog niet klaar'];
             async function lagReport() {
+                lagTechL = await lagTech();
+                return lagLines();
+            }
+            function lagLines() {
                 lagSave();
-                const tech = await lagTech();
+                const tech = lagTechL;
                 const R = Math.round;
                 const L = [`Tafels Oefenen v1.${APP_VERSION}, snelheidsverslag`,
                     `Sinds ${new Date(lag.t * 1000).toISOString().slice(0, 10)}, ${lag.n}x geopend. Zuinige stand: ${eco.mode || 'niet nodig'}`,
@@ -24652,14 +24658,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     bkEl('bk-no').textContent = _t('bk.no');
                     bkEl('bk-confirm').classList.toggle('hidden', !bkPending);
                 }
-                function bkBuildAll() {
+                // Het snelheidsverslag van dit toestel, om mee te lezen; terugzetten slaat het over
+                const bkReport = () => { try { return lagLines(); } catch (e) { return ''; } };
+                // slim = zonder verslag: verhuizen naar het Android-pakket gaat via een link met een maximale lengte
+                function bkBuildAll(slim) {
                     const profiles = profilesData.list.map((p) => Object.assign({}, p));
                     const data = {};
                     bkKeys().forEach((k) => { if (profiles.some((p) => k.indexOf(bkPrefix(p.id)) === 0)) { const v = safeStorage.get(k); if (v != null) data[k] = v; } });
                     const now = new Date();
                     const pad = (x) => String(x).padStart(2, '0');
                     const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-                    const text = JSON.stringify({ app: BK_APP, v: 3, ver: APP_VERSION, at: now.toISOString(), profiles, data });
+                    const text = JSON.stringify({ app: BK_APP, v: 3, ver: APP_VERSION, at: now.toISOString(), profiles, verslag: slim ? undefined : bkReport(), data });
                     return { text, name: `tafels-backup-${stamp}.txt` };
                 }
                 function bkBuild() {
@@ -24672,7 +24681,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     const now = new Date();
                     const pad = (x) => String(x).padStart(2, '0');
                     const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-                    const text = JSON.stringify({ app: BK_APP, v: 2, ver: APP_VERSION, at: now.toISOString(), profile: cur, data });
+                    const text = JSON.stringify({ app: BK_APP, v: 2, ver: APP_VERSION, at: now.toISOString(), profile: cur, verslag: bkReport(), data });
                     const fn = String(cur.name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase();
                     return { text, name: `tafels-backup-${fn ? fn + '-' : ''}${stamp}.txt` };
                 }
@@ -24989,7 +24998,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         const stop = ['mv-close', _t('mv.close'), mvClose];
                         const names = profilesData.list.map((p) => p.name);
                         if (!names.length) mvShow('🔍', _t('mv.old'), _t('mv.oldNone'), [stop]);
-                        else mvPack(bkBuildAll().text).then((d) => {
+                        else mvPack(bkBuildAll(true).text).then((d) => {
                             if (d.length > MV_MAX) { mvShow('📦', _t('mv.old'), _t('mv.oldBig'), [stop]); return; }
                             mvShow('📦', _t('mv.old'), _t('mv.oldAsk', { names: names.join(', ') }), [
                                 ['mv-go', _t('mv.oldGo'), () => { location.href = `intent://verhuis?c=${code}&d=${d}#Intent;scheme=tafelsoefenen;package=${pkg};end`; }],
