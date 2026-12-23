@@ -19,6 +19,8 @@
   - Die Musik-Engine kann jetzt längere Stücke spielen, die als Notentext geschrieben sind, mit eigenem Aufbau, Swing und einem kleinen gemeinsamen Raumhall. Die Weihnachts- und Einhornklänge folgen den Akkorden des Teils, der gerade spielt.
   - Weihnachtsdesign: Jede Schneeflocke fällt jetzt mit einer gleichbleibenden Geschwindigkeit. Fallen und Schwanken sind zwei getrennte Animationen, und nahe Flocken fallen weiterhin schneller als ferne.
   - Auch andere langsam schwebende Verzierungen bewegen sich mit gleichbleibender Geschwindigkeit.
+  - Die vier Stücke während einer Runde, die Musik bei den Päckchen und die des Nachtmarkts haben dieselben Melodien und Akkorde, aber neue Instrumente. Trommeln, Taikos, Saiten und Synthesizertöne werden einmal in ruhigen Momenten als Audiobuffer berechnet, statt für jede Note aus Oszillatoren aufgebaut zu werden.
+  - Diese Stücke sind jetzt in Stereo, mit einem kleinen Raumhall und einem Echo, das von links nach rechts wandert, und die Besetzung wechselt bei jeder zweiten Wiederholung. Die Musik im Menü und im Laden ist unverändert.
 - **v98**
   - Jede Boosterkarte hat jetzt eine eigene gezeichnete Szene hinter dem Symbol. Die Bilder sind flache Inline-SVGs, im Code aufgebaut, in ruhigen Momenten auf dem Startbildschirm in Blob-Bilder umgewandelt und über ein einziges Stylesheet geteilt, es wird also nichts aus dem Netz geladen.
   - Neuer Kartenaufbau: oben ein Bild, darunter ein Namensschild und auf der Naht ein Edelstein. Rahmen, Edelstein und Beschriftung folgen der Seltenheit. Die große Karte bewegt sich sanft, nur mit Transforms. Die Kartenrückseite hat ein neues Design, und Karten, die du noch nicht gefunden hast, zeigen einen schwachen Umriss ihrer Szene.

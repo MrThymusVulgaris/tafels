@@ -19,6 +19,8 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
   - The music engine can now play longer pieces written as note text with their own form, swing and a small shared room reverb. The seasonal and unicorn sounds follow the chords of the part that is playing.
   - Christmas theme: every snowflake now falls at one constant speed. Falling and swaying are two separate animations, and nearby flakes still fall faster than distant ones.
   - Other slow floating decorations also move at one constant speed.
+  - The four round tracks, the booster pack music and the night market music have the same melodies and chords but new instruments. Drums, taiko, strings and synth notes are computed once as audio buffers during idle time instead of being built from oscillators for every note.
+  - These tracks are now in stereo, with a small room reverb and an echo that moves from side to side, and the arrangement changes on every other pass. The menu and shop music are unchanged.
 - **v98**
   - Every booster card now has its own illustrated scene behind the icon. The scenes are flat inline SVG built in code, turned into blob images during idle time on the start screen and shared through one stylesheet, so nothing is loaded from the network.
   - New card layout: a picture on top, a name plate below, and a gem on the seam between them. Frame, gem and label follow the rarity. The large card moves gently using transforms only. The card back has a new design, and cards you have not found yet show a faint outline of their scene.
