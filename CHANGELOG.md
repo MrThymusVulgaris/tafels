@@ -12,6 +12,9 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
   - Shop and evening market: looping animations return to the compositor after their entrance animation, so a still screen no longer recalculates styles every frame.
   - The glow of the bonus round button and one moving avatar background now only animate opacity and transform, and slow animations outside the visible area are paused.
   - Particles during long streaks: the position of the question card is measured a few times per second instead of every frame, and a device that keeps lagging draws the particles on a slightly coarser canvas.
+  - Particles, flames, floating texts and the light effects of the end screen are drawn in a Web Worker on an OffscreenCanvas; browsers without that support use the same code on the main thread. A floating text and its glow are rendered once and then moved as an image.
+  - After an answer all positions are read before anything changes, and the decoration follows one frame after the button and the sound. The moving colours behind the answer buttons and the glow of the end screen button only animate opacity and transform.
+  - While a pack is being opened, everything underneath it is paused. The low drone and the bell of the evening market music are now played from buffers too.
 - **v100**
   - Christmas theme: the sleigh bells are now computed as stereo audio buffers. Every small bell has its own place between left and right and rings on a little longer, and each shake differs slightly in strength and timing, with a small room reverb.
   - The glockenspiel is in stereo too: low bars on the left, high bars on the right.

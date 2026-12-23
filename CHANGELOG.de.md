@@ -12,6 +12,9 @@
   - Punkteladen und Abendmarkt: Endlosanimationen kehren nach ihrem Auftritt zum Compositor zurück, sodass ein ruhender Bildschirm nicht mehr bei jedem Bild die Stile neu berechnet.
   - Das Leuchten des Bonusrunden-Knopfs und ein bewegter Avatar-Hintergrund animieren nur noch opacity und transform, und langsame Animationen außerhalb des sichtbaren Bereichs pausieren.
   - Partikel bei langen Reihen: Die Position der Aufgabenkarte wird ein paar Mal pro Sekunde gemessen statt bei jedem Bild, und ein Gerät, das weiter ruckelt, zeichnet die Partikel auf einem etwas gröberen Canvas.
+  - Partikel, Flammen, schwebende Texte und die Lichteffekte des Endbildschirms werden in einem Web Worker auf einem OffscreenCanvas gezeichnet; Browser ohne diese Unterstützung nutzen denselben Code im Haupt-Thread. Ein schwebender Text samt Leuchten wird einmal gezeichnet und danach als Bild bewegt.
+  - Nach einer Antwort werden zuerst alle Positionen gemessen, bevor sich etwas ändert, und die Verzierung folgt ein Bild nach Knopf und Ton. Die bewegten Farben hinter den Antwortknöpfen und das Leuchten des Knopfs auf dem Endbildschirm animieren nur noch opacity und transform.
+  - Während ein Päckchen geöffnet wird, pausiert alles darunter. Der tiefe Grundton und die Glocke in der Musik des Abendmarkts kommen jetzt ebenfalls aus Puffern.
 - **v100**
   - Weihnachtsdesign: Die Schlittenglocken werden jetzt als Audiobuffer in Stereo berechnet. Jedes Glöckchen hat seinen eigenen Platz zwischen links und rechts und klingt etwas länger nach, und jedes Schütteln unterscheidet sich leicht in Stärke und Timing, mit einem kleinen Raumhall.
   - Das Glockenspiel ist ebenfalls in Stereo: tiefe Stäbe links, hohe Stäbe rechts.

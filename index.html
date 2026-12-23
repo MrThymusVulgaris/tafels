@@ -864,6 +864,16 @@
             background-size: 300% 300%;
             border-color: rgba(168, 85, 247, 0.6);
             box-shadow: 0 0 28px rgba(168, 85, 247, 0.4);
+        }
+        /* Het verloop schuift als losse brede strook (transform), zodat de telefoon het vak niet steeds opnieuw hoeft te tekenen */
+        .input-zone.tier-3::before {
+            content: '';
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 300%;
+            z-index: 0;
+            pointer-events: none;
+            background: linear-gradient(125deg, rgba(236, 72, 153, 0.4), rgba(99, 102, 241, 0.4), rgba(16, 185, 129, 0.34), rgba(250, 204, 21, 0.34)) 0 50% / 100% 300%;
             animation: auroraFlow 4s ease infinite;
         }
         .input-zone.tier-3 .input-zone-bg {
@@ -1589,9 +1599,9 @@
         }
 
         @keyframes auroraFlow {
-            0%   { background-position: 0% 50%; }
-            50%  { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+            0%   { transform: translateX(0); }
+            50%  { transform: translateX(-66.6667%); }
+            100% { transform: translateX(0); }
         }
 
         @keyframes spinSlow {
@@ -1871,7 +1881,7 @@
         /* Streak-zones in donkere variant (de basisstijlen waren voor een lichte achtergrond) */
         .input-zone.tier-1 { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.6); box-shadow: inset 0 0 30px rgba(251, 191, 36, 0.22), 0 0 18px rgba(251, 191, 36, 0.25); }
         .input-zone.tier-2 { background: linear-gradient(0deg, rgba(234, 88, 12, 0.6), rgba(127, 29, 29, 0.22) 60%, rgba(0, 0, 0, 0)); border-color: rgba(249, 115, 22, 0.75); box-shadow: 0 0 24px rgba(249, 115, 22, 0.45), inset 0 -18px 34px rgba(234, 88, 12, 0.3); }
-        .input-zone.tier-3 { background: linear-gradient(125deg, rgba(236, 72, 153, 0.4), rgba(99, 102, 241, 0.4), rgba(16, 185, 129, 0.34), rgba(250, 204, 21, 0.34)); background-size: 300% 300%; border-color: rgba(192, 132, 252, 0.8); box-shadow: 0 0 28px rgba(168, 85, 247, 0.5); }
+        .input-zone.tier-3 { background: none; border-color: rgba(192, 132, 252, 0.8); box-shadow: 0 0 28px rgba(168, 85, 247, 0.5); }
         .input-zone.tier-4 { background: linear-gradient(135deg, rgba(168, 85, 247, 0.45), rgba(6, 182, 212, 0.4), rgba(236, 72, 153, 0.45)); border-color: rgba(244, 114, 182, 0.85); box-shadow: 0 0 34px rgba(236, 72, 153, 0.6); }
         .input-zone.tier-5 { background: linear-gradient(180deg, rgba(253, 224, 71, 0.55), rgba(245, 158, 11, 0.35)); border-color: #fde047; box-shadow: 0 0 40px rgba(250, 204, 21, 0.8); }
 
@@ -3042,6 +3052,7 @@ body.no-motion .mk-lights i,
 body.no-motion .mk-card::after,
 body.no-motion [class*="streak-t"],
 body.no-motion .input-zone,
+body.no-motion .input-zone::before,
 body.no-motion .input-zone-bg { animation: none !important; }
         body.no-motion .mk-fireflies { display: none; }
 
@@ -3258,6 +3269,8 @@ body.no-motion .input-zone-bg { animation: none !important; }
         .bxs-endtxt { font-size: 0.68rem; font-weight: 800; color: var(--k-e0e7ff); line-height: 1.3; }
         .bxs-found { font-size: 0.75rem; color: var(--k-c7d2fe); font-weight: 800; }
 
+        /* Het pakjesscherm dekt alles af: wat eronder beweegt (sterren, sneeuw, het vorige scherm) hoeft dan niet mee te rekenen */
+        body.covered :is(.sky-tw, .sky-tw *, .app-shell, .app-shell *, #xm-deco, #xm-deco *) { visibility: hidden; }
         .bxo { position: fixed; inset: 0; z-index: 55; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom)); background: radial-gradient(circle at 50% 38%, #4c1d95 0%, #1e1065 45%, #08052b 100%); overflow: hidden; }
         /* Draaiende stralen: een klein canvas (1024 px, één keer getekend door bxoDrawRays) dat alleen draait en geschaald wordt.
            Vroeger een conic-gradient op schermresolutie: een laag van zo'n 3000×3000 beeldpunten die bij elk openen opnieuw getekend moest worden. */
@@ -4438,16 +4451,21 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .vx-btn { height: clamp(46px, 7vh, 54px); border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 1rem; font-weight: 900; color: #fff; position: relative; overflow: hidden; }
         .vx-btn-home { background: rgba(255, 255, 255, 0.09); border: 1.5px solid rgba(255, 255, 255, 0.24); }
         .vx-btn-next { color: #1b1340; background: linear-gradient(180deg, #fff 0%, var(--a2) 55%, var(--a) 100%); border: 1.5px solid rgba(255, 255, 255, 0.85); box-shadow: 0 0 0 0 rgba(var(--a-rgb), 0.5), 0 8px 22px rgba(var(--a-rgb), 0.28); }
-        .vx-stage.vx-rest .vx-btn-next { animation: vxBtnPulse 2.4s ease-in-out 0.6s infinite; }
-        @keyframes vxBtnPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(var(--a-rgb), 0.45), 0 8px 22px rgba(var(--a-rgb), 0.28); } 50% { box-shadow: 0 0 0 7px rgba(var(--a-rgb), 0), 0 8px 26px rgba(var(--a-rgb), 0.4); } }
+        /* De gloed ademt met twee vaste schaduwen die in- en uitvagen of groeien, zodat de telefoon de knop niet steeds opnieuw tekent */
+        .vx-stage.vx-rest .vx-btn-next { overflow: visible; }
+        .vx-stage.vx-rest .vx-btn-next::before, .vx-stage.vx-rest .vx-btn-next::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; }
+        .vx-stage.vx-rest .vx-btn-next::before { box-shadow: 0 0 0 4px rgba(var(--a-rgb), 0.3); animation: vxBtnPulse 2.4s ease-in-out 0.6s infinite; }
+        .vx-stage.vx-rest .vx-btn-next::after { box-shadow: 0 8px 26px rgba(var(--a-rgb), 0.22); animation: vxBtnGlow 2.4s ease-in-out 0.6s infinite; }
+        @keyframes vxBtnPulse { 0%, 100% { opacity: 0; } 25%, 75% { opacity: 0.75; } 50% { opacity: 0; } }
+        @keyframes vxBtnGlow { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
         .vx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
         /* rustige modus en 'minder beweging': geen vervorming, wel gewoon zichtbaar */
-        body.no-motion .vx-hex, body.no-motion .vx-rays, body.no-motion .vx-bloom, body.no-motion .vx-btn-next, body.no-motion .vx-packs { animation: none !important; }
+        body.no-motion .vx-hex, body.no-motion .vx-rays, body.no-motion .vx-bloom, body.no-motion .vx-btn-next, body.no-motion .vx-btn-next::before, body.no-motion .vx-btn-next::after, body.no-motion .vx-packs { animation: none !important; }
         body.no-motion .vx-hex { transition: opacity 0.3s; transform: none; }
         body.no-motion .vx-rays, body.no-motion .vx-bloom, body.no-motion .vx-fg { display: none; }
         @media (prefers-reduced-motion: reduce) {
-            .vx-hex, .vx-btn-next, .vx-packs { animation: none !important; }
+            .vx-hex, .vx-btn-next, .vx-btn-next::before, .vx-btn-next::after, .vx-packs { animation: none !important; }
             .vx-hex { transition: opacity 0.3s; transform: none; }
             .vx-rays, .vx-bloom, .vx-fg { display: none; }
         }
@@ -12840,9 +12858,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             // Hele klank ineens: speel naam(tijd, ...args) vooraf op sterkte 1 af en start hier alleen het resultaat. false = (nog) niet klaar.
             // outs = [bestemming, aandeel] per uitgang
-            solo(name, t, secs, vel, outs, args, key = args.join()) {
+            solo(name, t, secs, vel, outs, args, key = args.join(), div = 1) {
                 if (this.raw) return false;
-                const buf = this.ice(name + '|' + key, secs, 1, (d, to, t0) => d[name](t0, ...args));
+                const buf = this.ice(name + '|' + key, secs, 1, (d, to, t0) => d[name](t0, ...args), div);
                 if (!buf || this.dry) return !!this.dry;
                 const g = this.ctx.createGain(), src = this.reg(this.ctx.createBufferSource());
                 g.gain.value = vel;
@@ -12863,7 +12881,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!this.playing || T.score) return;
                 const d = Object.create(this), no = () => {};
                 d.dry = true; d.bpm = T.bpm; d.srcs = [];
-                ['kick', 'hat', 'crash', 'fill', 'tk', 'drum', 'hit', 'drone', 'heart', 'wind', 'toll', 'themeBells', 'tom', 'gtr'].concat(this.M ? ['bass'] : []).forEach((k) => { d[k] = no; });
+                ['kick', 'hat', 'crash', 'fill', 'tk', 'drum', 'hit', 'heart', 'wind', 'themeBells', 'tom', 'gtr'].concat(this.M ? ['bass'] : []).forEach((k) => { d[k] = no; });
                 [1, 3].forEach((lvl, i) => {
                     if (T.fixedLevel !== undefined && i) return;
                     d.intensity = T.fixedLevel !== undefined ? T.fixedLevel : lvl;
@@ -13387,6 +13405,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // Donkere grondtoon: twee zaagtanden die precies één trilling per maat uit elkaar liggen (één trage zweving per maat),
             // plus een zuivere sinus. Elke maat sluit in fase op de vorige aan, dus het overlappen geeft geen wegvallers.
             drone(t, midi, dur) {
+                // 0.87: los gespeeld beginnen de drie golven steeds net anders ten opzichte van elkaar en doven ze elkaar gemiddeld iets uit
+                if (this.solo('drone', t, dur + 1.35, 0.87, [[this.bassIn, 1]], [midi, dur], ['dr', midi, this.track.drone, (dur * 1000).toFixed()].join(), 2)) return;
                 const c = this.ctx;
                 const f = mtof(midi);
                 const n = Math.max(1, Math.round(f * dur));
@@ -13472,6 +13492,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             // Diepe, donkere klokslag die lang naklinkt
             toll(t, midi, vel = 1) {
+                const ig = this.solo('toll', t, 6.05, 1, [[this.synthIn, 1], [this.delaySend, 0.3]], [midi, vel], undefined, 2);
+                if (ig) { if (ig !== true) this.verbTap(ig, 1.3); return; }
                 const c = this.ctx;
                 const f = mtof(midi);
                 const g = c.createGain();
@@ -14513,19 +14535,21 @@ body.no-motion .xp-hud.level-up::after { display: none; }
          * 3. VISUELE DEELTJES-, XP-MAGNEET-, VUUR- & VUURWERK-ENGINE (HTML5 Canvas)
          * ============================================================================
          */
-        class DopamineFXEngine {
-            constructor(canvas, audio) {
+        class FXCore {
+            // out.gem(): een edelsteen is aangekomen; out.empty(): er staat niets meer op het canvas
+            constructor(canvas, out) {
                 this.canvas = canvas;
                 this.ctx = canvas.getContext('2d');
-                this.audio = audio;
+                this.out = out;
                 this.particles = [];
                 this.floatingTexts = [];
                 this.shockwaves = [];
                 this.ribbons = [];
-                this._fire = null;
-                this._rain = false;
+                this.fireBox = null;    // plek van de brandende kaart, of null
+                this.rain = false;
                 this.particlesOn = true;
-                this._frozen = false;
+                this.frozen = false;
+                this.pageHidden = false;
                 this.lastFrame = -1;
                 this.raf = 0;
                 // Zuinig met tekenen: een leeg canvas wordt maar één keer gewist (daarna hoeft de telefoon niets te doen),
@@ -14535,39 +14559,28 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.ft = 16.7;
                 this.qAt = 0;
                 this.coinGrad = {};
-
-                this.resize();
-                window.addEventListener('resize', () => this.resize());
                 // Na de achtergrond kan de telefoon het canvas opnieuw opbouwen: dan maat en schaal opnieuw zetten
-                canvas.addEventListener('contextrestored', () => this.resize());
-                document.addEventListener('visibilitychange', () => { if (!document.hidden) { this.clean = false; this.wake(); } });
-                this.wake();
+                canvas.addEventListener('contextrestored', () => this.size());
             }
 
             // De tekenlus slaapt als er niets te tekenen valt (geen beeldjes meer per seconde op een stilstaand scherm);
             // alles wat iets toevoegt of een bron aanzet, maakt hem weer wakker
             wake() {
-                // Een leeg, slapend canvas is onzichtbaar: dan hoeft de telefoon die schermvullende laag niet elk beeld mee te tekenen
-                if (this.hid) { this.hid = false; this.canvas.style.visibility = ''; }
                 if (this.raf) return;
                 this.lastFrame = -1;
                 this.raf = requestAnimationFrame((t) => this.loop(t));
             }
-            get fireEmitterEl() { return this._fire; }
-            set fireEmitterEl(v) { if (v !== this._fire) this.fireBox = null; this._fire = v; if (v) this.wake(); }
-            get sparkRainActive() { return this._rain; }
-            set sparkRainActive(v) { this._rain = v; if (v) this.wake(); }
-            get frozen() { return this._frozen; }
-            set frozen(v) { this._frozen = v; if (!v) this.wake(); }
+            fire(box) { this.fireBox = box; if (box) this.wake(); }
+            set(k, v) { this[k] = v; this.clean = false; this.wake(); }
 
-            resize() {
-                const dpr = Math.min(window.devicePixelRatio || 1, this.lite ? 1.2 : 1.75);
+            size(w = this.width, h = this.height, real = this.real) {
+                this.real = real;
+                const dpr = Math.min(real || 1, this.lite ? 1.2 : 1.75);
                 this.dpr = dpr;
-                this.fireBox = null;
-                this.width = window.innerWidth;
-                this.height = window.innerHeight;
-                this.canvas.width = Math.floor(this.width * dpr);
-                this.canvas.height = Math.floor(this.height * dpr);
+                this.width = w;
+                this.height = h;
+                this.canvas.width = Math.floor(w * dpr);
+                this.canvas.height = Math.floor(h * dpr);
                 this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 this.clean = false;
                 this.wake();
@@ -14590,8 +14603,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 this.floatingTexts = [];
                 this.shockwaves = [];
                 this.ribbons = [];
-                this.fireEmitterEl = null;
-                this.sparkRainActive = false;
+                this.fireBox = null;
+                this.rain = false;
             }
 
             spawnShockwave(x, y, color = '#38bdf8', maxRadius = 110) {
@@ -14630,15 +14643,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             /**
              * Magnetische XP-edelstenen die eerst uitspatten en daarna in de XP-balk vliegen
              */
-            spawnMagneticGems(originX, originY, targetEl, count = 8, rainbow = false, onArrive = null, opts = null) {
+            spawnMagneticGems(originX, originY, tx, ty, count = 8, rainbow = false) {
                 this.wake();
-                if (!this.particlesOn) { if (onArrive) setTimeout(onArrive, 300); return; }
-                const rect = targetEl ? targetEl.getBoundingClientRect() : { left: this.width * 0.5, top: 24, width: 60, height: 20 };
-                const tx = rect.left + rect.width * 0.5;
-                const ty = rect.top + rect.height * 0.5;
-                const palette = (opts && opts.palette) ? opts.palette : (rainbow
+                if (!this.particlesOn) return;
+                const palette = rainbow
                     ? ['#f43f5e', '#f59e0b', '#10b981', '#06b6d4', '#8b5cf6', '#ec4899']
-                    : ['#06b6d4', '#38bdf8', '#22d3ee', '#34d399', '#fbbf24']);
+                    : ['#06b6d4', '#38bdf8', '#22d3ee', '#34d399', '#fbbf24'];
 
                 count = this.n(count);
                 for (let i = 0; i < count; i++) {
@@ -14656,9 +14666,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         size: rainbow ? 8.5 : 7,
                         color: palette[i % palette.length],
                         rot: Math.random() * Math.PI * 2,
-                        rotSpeed: (Math.random() - 0.5) * 10,
-                        onArrive: i === 0 ? onArrive : null,
-                        silent: !!(opts && opts.silent)
+                        rotSpeed: (Math.random() - 0.5) * 10
                     });
                 }
             }
@@ -14811,11 +14819,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             emitCardEdgeFlames(dt) {
-                if (!this.fireEmitterEl || !this.particlesOn) return;
-                // de kaart staat (bijna) stil: vier keer per seconde meten is genoeg. Elk beeld meten dwingt de telefoon steeds de hele opmaak af te ronden
-                if (!this.fireBox || this.lastFrame - this.fireAt > 250) { this.fireBox = this.fireEmitterEl.getBoundingClientRect(); this.fireAt = this.lastFrame; }
                 const rect = this.fireBox;
-                if (rect.width === 0 || rect.height === 0) return;
+                if (!rect || !this.particlesOn || !rect.width || !rect.height) return;
 
                 const count = Math.ceil(dt * 38);
                 const flameColors = ['#ef4444', '#f97316', '#f59e0b', '#fde047'];
@@ -14844,7 +14849,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             emitSparkRain(dt) {
-                if (!this.sparkRainActive || !this.particlesOn) return;
+                if (!this.rain || !this.particlesOn) return;
                 const count = Math.ceil(dt * 26);
                 for (let i = 0; i < count; i++) {
                     this.particles.push({
@@ -14863,13 +14868,36 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 }
             }
 
+            // Een zwevende tekst met rand en gloed: één keer tekenen en daarna als plaatje verplaatsen. Vervagen (de gloed)
+            // is voor een telefoon het duurste wat er is, en anders zou dat voor elke tekst in elk beeld opnieuw gebeuren.
+            textImage(ft) {
+                const k = this.dpr, px = Math.round(17 * ft.scale), font = `900 ${px}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+                this.ctx.font = font;
+                const w = Math.ceil((this.ctx.measureText(ft.text).width + 16) * k) + 52, up = Math.ceil(px * 1.25 * k) + 28, h = up + Math.ceil(px * 0.5 * k) + 28;
+                const im = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(w, h) : Object.assign(document.createElement('canvas'), { width: w, height: h });
+                const g = im.getContext('2d');
+                im.up = up;   // afstand van de bovenkant tot de regel waar de tekst op staat
+                g.setTransform(k, 0, 0, k, w / 2, up);
+                g.font = font;
+                g.textAlign = 'center';
+                g.lineJoin = 'round';
+                g.lineWidth = 4;
+                g.strokeStyle = 'rgba(15, 23, 42, 0.88)';
+                g.strokeText(ft.text, 0, 0);
+                g.shadowColor = ft.color;
+                g.shadowBlur = 12;
+                g.fillStyle = ft.color;
+                g.fillText(ft.text, 0, 0);
+                return im;
+            }
+
             loop(now) {
                 this.raf = -1; // loopt nu: wake() plant tijdens deze beurt geen tweede lus in
                 if (this.lastFrame < 0) this.lastFrame = now - 16.7;
-                if (document.hidden || this.frozen) {
+                if (this.pageHidden || this.frozen) {
                     this.lastFrame = now;
                     // Stilgezet: alleen doorlopen als er nog iets op het canvas staat (wordt weer gewekt bij verder gaan)
-                    if (this.shockwaves.length || this.ribbons.length || this.particles.length || this.floatingTexts.length || this._fire || this._rain) this.raf = requestAnimationFrame((t) => this.loop(t));
+                    if (this.shockwaves.length || this.ribbons.length || this.particles.length || this.floatingTexts.length || this.fireBox || this.rain) this.raf = requestAnimationFrame((t) => this.loop(t));
                     else this.raf = 0;
                     return;
                 }
@@ -14886,8 +14914,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     // Niets te tekenen: één keer wissen en daarna het canvas met rust laten
                     if (!this.clean) { this.wipe(); this.clean = true; }
                     // Een bron die nog aan staat of iets dat net is toegevoegd, houdt de lus gaande
-                    if (this._fire || this._rain || this.particles.length || this.shockwaves.length || this.ribbons.length || this.floatingTexts.length) this.raf = requestAnimationFrame((t) => this.loop(t));
-                    else { this.raf = 0; this.hid = true; this.canvas.style.visibility = 'hidden'; }
+                    if (this.fireBox || this.rain || this.particles.length || this.shockwaves.length || this.ribbons.length || this.floatingTexts.length) this.raf = requestAnimationFrame((t) => this.loop(t));
+                    else { this.raf = 0; this.out.empty(); }
                     return;
                 }
                 this.clean = false;
@@ -14899,7 +14927,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     else if (this.ft < 19) this.q = Math.min(1, this.q + 0.05);
                     // Helpen minder deeltjes niet genoeg (4 s lang)? Dan de deeltjes op een grover canvas tekenen: de helft van de beeldpunten
                     this.slowN = this.ft > 26 && this.q <= 0.5 ? (this.slowN || 0) + 1 : 0;
-                    if (this.slowN >= 8 && !this.lite) { this.lite = true; this.resize(); }
+                    if (this.slowN >= 8 && !this.lite) { this.lite = true; this.size(); }
                 }
                 this.wipe();
 
@@ -14987,8 +15015,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             const dy = p.ty - p.y;
                             const dist = Math.hypot(dx, dy);
                             if (dist < 18 || p.age > 1.8) {
-                                if (!p.silent) this.audio.playGemPickup();
-                                if (p.onArrive) p.onArrive();
+                                this.out.gem();
                                 this.particles.splice(i, 1);
                                 continue;
                             }
@@ -15162,22 +15189,394 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     ctx.globalAlpha = alpha;
                     ctx.translate(ft.x, ft.y);
                     ctx.scale(popS, popS);
-                    ctx.font = `900 ${Math.round(17 * ft.scale)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
-                    ctx.textAlign = 'center';
-                    ctx.lineJoin = 'round';
-                    ctx.lineWidth = 4;
-                    ctx.strokeStyle = 'rgba(15, 23, 42, 0.88)';
-                    ctx.strokeText(ft.text, 0, 0);
-                    ctx.shadowColor = ft.color;
-                    ctx.shadowBlur = 12;
-                    ctx.fillStyle = ft.color;
-                    ctx.fillText(ft.text, 0, 0);
+                    const im = ft.im || (ft.im = this.textImage(ft));
+                    ctx.drawImage(im, -im.width / 2 / this.dpr, -im.up / this.dpr, im.width / this.dpr, im.height / this.dpr);
                     ctx.restore();
                 }
 
                 this.raf = requestAnimationFrame((t) => this.loop(t));
             }
         }
+
+        // De lichtdeeltjes van het eindscherm: schokringen, deeltjes, lichtstrepen, inkomende lichtpuntjes en rustpunten.
+        // Draait net als FXCore op de losse thread of hier, en mag dus niets van de pagina gebruiken.
+        function vxCore() {
+            const o = { cv: null, g: null, W: 0, H: 0, dpr: 1, P: [], R: [], S: [], M: [], D: [], dirty: false, acc: 0, odd: false, drift: false, pal: ['#ffffff'] };
+            const spr = {};
+            const rnd = Math.random;
+            const rgb = (hex) => { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+            function glow(color) {
+                if (spr[color]) return spr[color];
+                const c = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(48, 48) : Object.assign(document.createElement('canvas'), { width: 48, height: 48 });
+                const g = c.getContext('2d');
+                const [r, gg, b] = rgb(color);
+                const gr = g.createRadialGradient(24, 24, 0, 24, 24, 24);
+                gr.addColorStop(0, 'rgba(255,255,255,1)');
+                gr.addColorStop(0.16, `rgba(${r},${gg},${b},0.95)`);
+                gr.addColorStop(0.5, `rgba(${r},${gg},${b},0.22)`);
+                gr.addColorStop(1, `rgba(${r},${gg},${b},0)`);
+                g.fillStyle = gr;
+                g.fillRect(0, 0, 48, 48);
+                spr[color] = c;
+                return c;
+            }
+            function clear() {
+                const g = o.g;
+                g.setTransform(1, 0, 0, 1, 0, 0);
+                g.clearRect(0, 0, o.cv.width, o.cv.height);
+                g.setTransform(o.dpr, 0, 0, o.dpr, 0, 0);
+            }
+            function reset() {
+                o.P.length = 0; o.R.length = 0; o.S.length = 0; o.M.length = 0; o.D.length = 0;
+                o.drift = false; o.acc = 0;
+                if (o.g) { clear(); o.dirty = false; }
+            }
+            function setup(cv, w, h, pal, real) {
+                o.cv = cv;
+                o.g = cv.getContext('2d');
+                o.dpr = Math.min(real, 1.75);
+                o.W = w; o.H = h;
+                cv.width = Math.max(1, Math.floor(w * o.dpr));
+                cv.height = Math.max(1, Math.floor(h * o.dpr));
+                o.pal = pal;
+                reset();
+            }
+            function burst(x, y, n, op) {
+                if (!o.g) return;
+                op = op || {};
+                const pal = o.pal;
+                const sp0 = op.speed || 300;
+                for (let i = 0; i < n && o.P.length < 260; i++) {
+                    const a = op.arc ? op.a0 + rnd() * op.arc : rnd() * Math.PI * 2;
+                    const sp = sp0 * (0.3 + rnd() * 0.9);
+                    const r = rnd();
+                    const life = (op.life || 1) * (0.55 + rnd() * 0.6);
+                    o.P.push({
+                        kind: r < 0.34 ? 0 : (r < 0.56 ? 1 : (r < 0.72 ? 2 : 3)),
+                        x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+                        rot: rnd() * 6.28, vr: (rnd() - 0.5) * 9,
+                        size: (op.size || 5) * (0.6 + rnd() * 0.9),
+                        life, max: life, drag: op.drag || 2.4, g: op.g === undefined ? 40 : op.g,
+                        color: pal[(rnd() * pal.length) | 0]
+                    });
+                }
+            }
+            function ring(x, y, r1, dur, op) {
+                if (!o.g) return;
+                op = op || {};
+                o.R.push({ x, y, r0: op.r0 || 6, r1, t: -(op.delay || 0), dur, lw: op.lw || 3, color: op.color || '#ffffff', a: op.alpha === undefined ? 1 : op.alpha });
+            }
+            function streak(x0, y0, x1, y1, dur, color, w) {
+                if (!o.g) return;
+                o.S.push({ x0, y0, x1, y1, t: 0, dur, color: color || '#ffffff', w: w || 2.6, k: 0.34 });
+            }
+            function mote(x, y, cx, cy, color) {
+                if (!o.g || o.M.length > 120) return;
+                o.M.push({ x0: x, y0: y, x1: cx, y1: cy, t: 0, dur: 0.3 + rnd() * 0.22, color, w: 1 + rnd() * 1.3, k: 0.2 });
+            }
+            function driftOn() {
+                if (!o.g || o.drift) return;
+                o.drift = true;
+                o.D.length = 0;
+                for (let i = 0; i < 22; i++) {
+                    o.D.push({ x: rnd() * o.W, y: rnd() * o.H, vx: (rnd() - 0.5) * 6, vy: -(4 + rnd() * 10), s: 1.6 + rnd() * 2.6, ph: rnd() * 6.28, sp: 0.8 + rnd() * 1.6, color: o.pal[(rnd() * o.pal.length) | 0], a: 0.25 + rnd() * 0.4 });
+                }
+            }
+            const busy = () => !!(o.P.length || o.R.length || o.S.length || o.M.length || o.drift);
+            // een lijn die naar zijn kop toe helderder wordt (vier stukjes, zonder verlopen aan te maken)
+            function trail(g, x0, y0, x1, y1, u, k, w, color) {
+                const u0 = Math.max(0, u - k);
+                g.strokeStyle = color;
+                g.lineCap = 'round';
+                for (let i = 0; i < 4; i++) {
+                    const a = u0 + (u - u0) * (i / 4), b = u0 + (u - u0) * ((i + 1) / 4);
+                    g.globalAlpha = 0.18 + 0.82 * (i / 3);
+                    g.lineWidth = w * (0.45 + 0.55 * (i / 3));
+                    g.beginPath();
+                    g.moveTo(x0 + (x1 - x0) * a, y0 + (y1 - y0) * a);
+                    g.lineTo(x0 + (x1 - x0) * b, y0 + (y1 - y0) * b);
+                    g.stroke();
+                }
+                const s = 10 + w * 3;
+                g.globalAlpha = 1;
+                g.drawImage(glow(color), x0 + (x1 - x0) * u - s / 2, y0 + (y1 - y0) * u - s / 2, s, s);
+            }
+            function frame(dt, freeze) {
+                const g = o.g;
+                if (!g) return;
+                if (freeze) dt = 0;
+                if (!busy()) {
+                    if (o.dirty) { clear(); o.dirty = false; }
+                    return;
+                }
+                const onlyDrift = o.drift && !o.P.length && !o.R.length && !o.S.length && !o.M.length;
+                if (onlyDrift) {                       // alleen rustpunten: halve beeldsnelheid
+                    o.acc += dt;
+                    o.odd = !o.odd;
+                    if (o.odd) return;
+                    dt = o.acc;
+                    o.acc = 0;
+                }
+                clear();
+                o.dirty = true;
+                g.globalCompositeOperation = 'lighter';
+                // schokringen
+                for (let i = o.R.length - 1; i >= 0; i--) {
+                    const r = o.R[i];
+                    r.t += dt;
+                    if (r.t < 0) continue;
+                    const p = r.t / r.dur;
+                    if (p >= 1) { o.R[i] = o.R[o.R.length - 1]; o.R.pop(); continue; }
+                    const e = 1 - Math.pow(1 - p, 4);
+                    const rad = r.r0 + (r.r1 - r.r0) * e;
+                    const al = Math.pow(1 - p, 1.4) * r.a;
+                    g.beginPath();
+                    g.arc(r.x, r.y, rad, 0, 6.2832);
+                    g.strokeStyle = r.color;
+                    g.globalAlpha = al;
+                    g.lineWidth = r.lw * (1 - p * 0.55);
+                    g.stroke();
+                    g.strokeStyle = '#ffffff';
+                    g.globalAlpha = al * 0.6;
+                    g.lineWidth = Math.max(0.8, r.lw * 0.32);
+                    g.stroke();
+                }
+                // lichtstrepen van de regels naar de kern
+                for (let i = o.S.length - 1; i >= 0; i--) {
+                    const s = o.S[i];
+                    s.t += dt;
+                    const p = s.t / s.dur;
+                    if (p >= 1) { o.S[i] = o.S[o.S.length - 1]; o.S.pop(); continue; }
+                    trail(g, s.x0, s.y0, s.x1, s.y1, p * p, s.k, s.w, s.color);
+                }
+                // inkomende lichtpuntjes (de opbouw klapt naar binnen)
+                for (let i = o.M.length - 1; i >= 0; i--) {
+                    const m = o.M[i];
+                    m.t += dt;
+                    const p = m.t / m.dur;
+                    if (p >= 1) { o.M[i] = o.M[o.M.length - 1]; o.M.pop(); continue; }
+                    trail(g, m.x0, m.y0, m.x1, m.y1, Math.pow(p, 2.1), m.k, m.w, m.color);
+                }
+                // deeltjes
+                const dpr = o.dpr;
+                for (let i = o.P.length - 1; i >= 0; i--) {
+                    const p = o.P[i];
+                    p.life -= dt;
+                    if (p.life <= 0) { o.P[i] = o.P[o.P.length - 1]; o.P.pop(); continue; }
+                    const k = Math.exp(-p.drag * dt);
+                    p.vx *= k; p.vy = p.vy * k + p.g * dt;
+                    p.x += p.vx * dt; p.y += p.vy * dt;
+                    p.rot += p.vr * dt;
+                    const a = Math.min(1, p.life / (p.max * 0.45));
+                    g.globalAlpha = a;
+                    if (p.kind === 0) {
+                        const s = p.size * 2.8;
+                        g.drawImage(glow(p.color), p.x - s / 2, p.y - s / 2, s, s);
+                    } else if (p.kind === 3) {
+                        g.strokeStyle = p.color;
+                        g.lineCap = 'round';
+                        g.lineWidth = Math.max(1.2, p.size * 0.42);
+                        g.beginPath();
+                        g.moveTo(p.x, p.y);
+                        g.lineTo(p.x - p.vx * 0.055, p.y - p.vy * 0.055);
+                        g.stroke();
+                    } else {
+                        const c = Math.cos(p.rot) * dpr, s = Math.sin(p.rot) * dpr;
+                        g.setTransform(c, s, -s, c, p.x * dpr, p.y * dpr);
+                        g.fillStyle = p.color;
+                        const h = p.size * 0.5;
+                        if (p.kind === 1) {
+                            g.fillRect(-h, -h, p.size, p.size);
+                            g.globalAlpha = a * 0.3;
+                            g.fillRect(-p.size, -p.size, p.size * 2, p.size * 2);
+                        } else {
+                            g.beginPath();
+                            g.moveTo(0, -p.size * 0.75);
+                            g.lineTo(p.size * 0.65, p.size * 0.5);
+                            g.lineTo(-p.size * 0.65, p.size * 0.5);
+                            g.closePath();
+                            g.fill();
+                        }
+                        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    }
+                }
+                // rustpunten: zacht zwevend en flonkerend
+                if (o.drift) {
+                    for (let i = 0; i < o.D.length; i++) {
+                        const d = o.D[i];
+                        d.x += d.vx * dt; d.y += d.vy * dt; d.ph += d.sp * dt;
+                        if (d.y < -8) { d.y = o.H + 8; d.x = rnd() * o.W; }
+                        if (d.x < -8) d.x = o.W + 8; else if (d.x > o.W + 8) d.x = -8;
+                        g.globalAlpha = d.a * (0.55 + 0.45 * Math.sin(d.ph));
+                        const s = d.s * 6;
+                        g.drawImage(glow(d.color), d.x - s / 2, d.y - s / 2, s, s);
+                    }
+                }
+                g.globalAlpha = 1;
+                g.globalCompositeOperation = 'source-over';
+            }
+            return { setup, reset, burst, ring, streak, mote, driftOn, frame, busy };
+        }
+
+        // De deeltjes op een eigen thread (v101.1): de hoofdthread stuurt alleen opdrachten ("confetti hier"), het rekenen en tekenen
+        // gebeurt ernaast. Toetsen en sommen hoeven er dus niet op te wachten, en de deeltjes haperen niet als de app even druk is.
+        // FXCore is dezelfde code als op de hoofdthread en mag daarom niets van de pagina gebruiken (geen document of window).
+        const fxWorkerSrc = () => `'use strict';\n${FXCore.toString()}
+            ${vxCore.toString()}
+            let core = null, seq = 0;
+            const out = { gem: () => postMessage(['gem']), empty: () => postMessage(['empty', seq]) };
+            // eindscherm: eigen canvas en eigen lus, die stopt zodra er niets meer beweegt
+            const vx = vxCore();
+            let vxCanvas = null, vxRaf = 0, vxLast = 0, vxFreeze = false;
+            const vxLoop = (now) => {
+                const dt = vxLast ? Math.min(0.05, (now - vxLast) / 1000) : 0.0167;
+                vxLast = now;
+                vx.frame(dt, vxFreeze);
+                vxRaf = vx.busy() ? requestAnimationFrame(vxLoop) : 0;
+            };
+            const vxDo = (n, ...a) => {
+                if (n === 'freeze') vxFreeze = a[0];
+                else if (n === 'setup') vx.setup(vxCanvas, ...a);
+                else vx[n](...a);
+                if (!vxRaf) { vxLast = 0; vxRaf = requestAnimationFrame(vxLoop); }
+            };
+            onmessage = (e) => {
+                if (e.data.canvas) { core = new FXCore(e.data.canvas, out); return; }
+                if (e.data.vx) { vxCanvas = e.data.vx; return; }
+                if (e.data[0]) seq = e.data[0];
+                e.data[1].forEach((m) => { if (m[0] === 'vx') vxDo(...m[1]); else core[m[0]](...m[1]); });
+            };
+            postMessage(['ready', typeof requestAnimationFrame]);`;
+
+        // Wat de rest van de app gebruikt: dezelfde opdrachten, waar ze ook uitgevoerd worden. Begint op de hoofdthread en stapt over
+        // zodra de losse thread draait en er niets in beeld is. Lukt dat niet, dan blijft alles gewoon hier.
+        class DopamineFXEngine {
+            constructor(canvas, audio) {
+                this.canvas = canvas;
+                this.audio = audio;
+                this._fire = null;
+                this._rain = false;
+                this._on = true;
+                this._frozen = false;
+                this.w = null;          // de losse thread, zodra die tekent
+                this.seq = 0;
+                this.todo = [];
+                this.idle = false;
+                this.local();
+                this.resize();
+                window.addEventListener('resize', () => this.resize());
+                document.addEventListener('visibilitychange', () => this.send('set', 'pageHidden', document.hidden));
+            }
+            out() { return { gem: () => this.audio.playGemPickup(), empty: () => this.empty() }; }
+            local() { this.core = new FXCore(this.canvas, this.out()); }
+            // Een leeg, slapend canvas is onzichtbaar: dan hoeft de telefoon die schermvullende laag niet elk beeld mee te tekenen
+            empty() {
+                this.idle = true;
+                this.canvas.style.visibility = 'hidden';
+                if (this.ready && !this.w && !this._fire && !this._rain) this.moveOut();
+            }
+            send(...m) {
+                const f = m.shift();
+                if (this.idle) { this.idle = false; this.canvas.style.visibility = ''; }
+                if (!this.w) { this.core[f](...m); return; }
+                // alles van dezelfde beurt gaat in één bericht
+                if (!this.todo.length) queueMicrotask(() => { const t = this.todo; this.todo = []; if (this.w && t.length) this.w.postMessage([++this.seq, t]); });
+                this.todo.push([f, m]);
+            }
+            // De losse thread alvast starten
+            startWorker() {
+                if (this.ready !== undefined || !window.OffscreenCanvas || !this.canvas.transferControlToOffscreen) return;
+                this.ready = false;
+                try {
+                    const url = URL.createObjectURL(new Blob([fxWorkerSrc()], { type: 'text/javascript' }));
+                    const w = this.nw = new Worker(url);
+                    URL.revokeObjectURL(url);
+                    w.onmessage = (e) => {
+                        const [k, v] = e.data;
+                        if (k === 'gem') this.audio.playGemPickup();
+                        else if (k === 'empty') { if (v === this.seq && !this.todo.length) this.empty(); }
+                        else if (k === 'ready' && v === 'function') { this.ready = true; if (this.idle) this.moveOut(); }
+                    };
+                    w.onerror = () => this.moveBack();
+                } catch (e) {}
+            }
+            // Een canvas dat al in gebruik is kan niet verhuizen: er komt een nieuw canvas op dezelfde plek
+            fresh() {
+                const c = this.canvas.cloneNode(false);
+                this.canvas.replaceWith(c);
+                this.canvas = c;
+            }
+            moveOut() {
+                try {
+                    const old = this.canvas;
+                    this.fresh();
+                    try {
+                        const o = this.canvas.transferControlToOffscreen();
+                        this.nw.postMessage({ canvas: o }, [o]);
+                    } catch (e) { this.canvas.replaceWith(old); this.canvas = old; throw e; }
+                    this.w = this.nw;
+                    this.core = null;
+                    this.sync();
+                } catch (e) { this.ready = false; }
+            }
+            moveBack() {
+                this.ready = false;
+                this.nw.terminate();
+                if (!this.w) return;
+                this.w = null;
+                this.todo = [];
+                this.fresh();
+                this.local();
+                this.sync();
+            }
+            sync() {
+                this.resize();
+                this.send('set', 'particlesOn', this._on);
+                this.send('set', 'frozen', this._frozen);
+                this.send('set', 'rain', this._rain);
+                this.send('fire', this._fire ? this.plain(this._fire.getBoundingClientRect()) : null);
+            }
+            resize() {
+                this.width = window.innerWidth;
+                this.height = window.innerHeight;
+                this.send('size', this.width, this.height, window.devicePixelRatio || 1);
+            }
+            get particlesOn() { return this._on; }
+            set particlesOn(v) { this._on = v; this.send('set', 'particlesOn', v); }
+            get frozen() { return this._frozen; }
+            set frozen(v) { if (v === this._frozen) return; this._frozen = v; this.send('set', 'frozen', v); }
+            get sparkRainActive() { return this._rain; }
+            set sparkRainActive(v) { if (v === this._rain) return; this._rain = v; this.send('set', 'rain', v); }
+            // De brandende kaart staat (bijna) stil: vier keer per seconde kijken waar hij is, is genoeg
+            get fireEmitterEl() { return this._fire; }
+            set fireEmitterEl(v) {
+                if (v === this._fire) return;
+                this._fire = v;
+                clearInterval(this.fireT);
+                this.fireK = '';
+                if (!v) { this.send('fire', null); return; }
+                // Een IntersectionObserver geeft de plek door bij het eerstvolgende beeld; zelf meten zou de telefoon dwingen de opmaak tussendoor af te ronden
+                const io = this.fireIO = this.fireIO || new IntersectionObserver((l) => {
+                    const e = l[l.length - 1], b = e.boundingClientRect, k = [b.left, b.top, b.width, b.height].join();
+                    if (e.target !== this._fire || k === this.fireK) return;
+                    this.fireK = k;
+                    this.send('fire', this.plain(b));
+                });
+                const look = () => { io.disconnect(); io.observe(v); };
+                look();
+                this.fireT = setInterval(() => { if (!document.hidden && !this._frozen) look(); }, 250);
+            }
+            plain(r) { return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }; }
+            clear() {
+                clearInterval(this.fireT);
+                this._fire = null;
+                this._rain = false;
+                this.send('clear');
+            }
+        }
+        ['Shockwave', 'MagneticGems', 'FloatingText', 'CoinFountain', 'Confetti', 'Firework', 'Sparkles', 'SpiralRibbons'].forEach((n) => {
+            DopamineFXEngine.prototype['spawn' + n] = function (...a) { this.send('spawn' + n, ...a); };
+        });
 
         /**
          * ============================================================================
@@ -15424,6 +15823,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // Splashscreen: het openingsgeluid brengt de menumuziek binnen (vóór het eerste scherm, dat de menumuziek aanvraagt)
             try { audio.splashPlan(window.__splash); } catch (e) { audio._hold = false; }
             const fx = new DopamineFXEngine(document.getElementById('fx-canvas'), audio);
+            setTimeout(() => fx.startWorker(), 2500);   // na het opstarten, dan is het rustig
 
             const readJSON = (k, fb) => { try { return JSON.parse(safeStorage.get(k) || 'null') || fb; } catch (e) { return fb; } };
             const pk = (name) => `tafels_${state.profileId}_${name}`;
@@ -17372,6 +17772,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             function showDiffLook(cat) {
                 const card = els.questionCard, tag = els.qcTag;
                 const k = cat === 'boss' || cat === 'hard' ? cat : '';
+                const again = tag.classList.contains('on');
                 tag.classList.remove('on');
                 if (!k) { delete card.dataset.diff; tag.setAttribute('aria-hidden', 'true'); return; }
                 card.dataset.diff = k;
@@ -17381,7 +17782,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 tag.removeAttribute('aria-hidden');
                 const wm = card.querySelector('.qc-wm');
                 wm.classList.remove('pop'); tag.classList.remove('shake');
-                void tag.offsetWidth;
+                if (again) void tag.offsetWidth;
                 tag.classList.add('on');
                 wm.classList.remove('ko');
                 wm.classList.add('pop');
@@ -17424,6 +17825,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
+            // Doe iets pas nadat het volgende beeld (of n beelden) getekend is
+            function afterPaint(fn, n = 1) { requestAnimationFrame(() => { if (n > 1) afterPaint(fn, n - 1); else setTimeout(fn, 0); }); }
+
             function submitAnswer(chosen, btnEl) {
                 if (!state.isAnswering) return;
                 state.isAnswering = false;
@@ -17435,6 +17839,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     const q = state.questions[state.currentIndex];
                     const correct = chosen === q.answer;
                     const isNum = state.inputMode === 'num';
+
+                    // Eerst alles opmeten, dan pas veranderen: anders moet de telefoon de opmaak een paar keer tussendoor afronden
+                    const rect = (btnEl || (isNum ? els.numDisplay : els.questionCard)).getBoundingClientRect();
+                    const ox = rect.left + rect.width * 0.5;
+                    const oy = rect.top + rect.height * 0.5;
+                    const hud = els.xpHud.getBoundingClientRect(), chestAt = anMid(els.qcChest), cardAt = anMid(els.questionCard);
 
                     const diffCat = classifySum(store.get(q.factor, q.table));
                     store.record(q.factor, q.table, correct, durationSec);
@@ -17448,11 +17858,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     } else {
                         els.mcContainer.querySelectorAll('.mc-btn').forEach((b) => { b.disabled = true; });
                     }
-
-                    const originEl = btnEl || (isNum ? els.numDisplay : els.questionCard);
-                    const rect = originEl.getBoundingClientRect();
-                    const ox = rect.left + rect.width * 0.5;
-                    const oy = rect.top + rect.height * 0.5;
 
                     if (correct) {
                         buzz(15);
@@ -17508,22 +17913,28 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
                         const bx = bxOnCorrect({ earnedXP, streakXP, speedPart: speedXP + multiXP, diffCat, idx: state.currentIndex, streak: state.streak });
                         const gemCount = isJackpot ? 14 : (isCrit ? 10 : Math.min(5 + Math.floor(state.streak / 2), 11));
-                        fx.spawnMagneticGems(ox, oy, els.xpHud, gemCount, state.streak >= 10);
+                        fx.spawnMagneticGems(ox, oy, hud.left + hud.width * 0.5, hud.top + hud.height * 0.5, gemCount, state.streak >= 10);
                         const ev = evOnCorrect({ earnedXP, bx, streakXP, speedPart: speedXP + multiXP, diffCat, idx: state.currentIndex, streak: state.streak, sec: durationSec });
                         addXP(earnedXP + bx + ev.gain - ev.cut);
                         if (bx > 0) bxShowGain(bx, ox, oy);
                         if (ev.gain > 0 || ev.cut > 0) evShowHit(ev, ox, oy);
-                        updateStreakVisuals(prevStreak);
-                        anTry(() => {
-                            anToChest(ox, oy);
-                            if (diffCat === 'boss' || diffCat === 'hard') anKnock(diffCat === 'boss');
-                            const wave = { 3: '#facc15', 5: '#fb923c', 10: '#818cf8', 15: '#c084fc', 18: '#fde047' }[state.streak];
-                            if (wave) anWave(wave);
+                        const chestDue = state.score % 5 === 0 && state.score < TOTAL_QUESTIONS;
+                        // De tik zelf moet meteen te zien en te horen zijn; de versiering eromheen komt een beeld later, in een eigen beurt
+                        afterPaint(() => {
+                            if (currentScreen !== 'quiz') return;
+                            updateStreakVisuals(prevStreak);
+                            if (chestDue) chestRing(5, true);
                         });
-                        if (state.score % 5 === 0 && state.score < TOTAL_QUESTIONS) {
+                        afterPaint(() => anTry(() => {
+                            if (currentScreen !== 'quiz') return;
+                            anToChest(ox, oy, chestAt);
+                            if (diffCat === 'boss' || diffCat === 'hard') anKnock(diffCat === 'boss', cardAt);
+                            const wave = { 3: '#facc15', 5: '#fb923c', 10: '#818cf8', 15: '#c084fc', 18: '#fde047' }[state.streak];
+                            if (wave) anWave(wave, cardAt);
+                        }), 2);
+                        if (chestDue) {
                             state.tally.chests += 1;
                             state.tally.chestXP += CHEST_XP;
-                            chestRing(5, true);
                             grantXP(CHEST_XP);
                             const ebx = evChestExtra();
                             if (ebx > 0) { grantXP(ebx); setTimeout(() => { if (currentScreen === 'quiz') evShowChest(ebx); }, 1500); }
@@ -17611,8 +18022,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // Korte animatieklasse die zichzelf weer opruimt (anders speelt hij opnieuw af zodra het scherm terugkomt)
             function flashEl(el, cls, ms) {
                 if (!el) return;
-                el.classList.remove(cls);
-                void el.offsetWidth;
+                // staat de klasse er nog op, dan eerst echt weghalen; anders is dat extra rondje opmaken niet nodig
+                if (el.classList.contains(cls)) { el.classList.remove(cls); void el.offsetWidth; }
                 el.classList.add(cls);
                 setTimeout(() => el.classList.remove(cls), ms);
             }
@@ -17692,8 +18103,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             // ----- rondes -----
             // Vonk van je antwoord naar het cadeautje
-            function anToChest(x, y) {
-                const b = anMid(els.qcChest);
+            function anToChest(x, y, b) {
                 if (!b) return;
                 anFly(anPut('an-star'), { x, y }, b, { ms: 340, arc: 46, s0: 1.9, s1: 0.9 });
                 anBump(els.qcChest.querySelector('.qch-g'), 1.3, 310);
@@ -17707,8 +18117,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 anRun(anEmoji('🎁', 26), [{ transform: `translate(${a.x}px, ${a.y}px)` }, { transform: `translate(${a.x + 8}px, ${a.y - (a.y - y) * 0.75}px) scale(1.35) rotate(-14deg)`, offset: 0.5, easing: 'ease-in-out' }, { transform: `translate(${b.x}px, ${y}px) scale(1.25) rotate(-360deg)` }], { duration: 540, easing: 'ease-out' });
             }
             // Nieuwe reekstrap: een lichtgolf rolt van de kaart af
-            function anWave(col) {
-                const m = anMid(els.questionCard);
+            function anWave(col, m) {
                 if (!m) return;
                 const el = anPut('an-wave');
                 el.style.cssText = `width:${m.w}px;height:${m.h}px;--c:${col}`;
@@ -17728,8 +18137,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
             // Eindbaas of pittige som goed: twee houwen over de kaart en de draak (of peper) tolt weg
-            function anKnock(boss) {
-                const card = els.questionCard, m = anMid(card), wm = card.querySelector('.qc-wm');
+            function anKnock(boss, m) {
+                const card = els.questionCard, wm = card.querySelector('.qc-wm');
                 if (!m) return;
                 wm.classList.add('ko');
                 const e = anEmoji(boss ? '🐉' : '🌶️', boss ? 84 : 62);
@@ -17897,224 +18306,36 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 ], { duration: ms, easing: 'linear' });
             }
 
-            /** Lichtdeeltjes op een eigen canvas: schokringen, deeltjes, lichtstrepen, inkomende lichtpuntjes en rustpunten */
+            /** Lichtdeeltjes op een eigen canvas (vxCore). Tekent de losse thread, dan gaan alleen de opdrachten erheen en loopt daar een eigen lus */
             const vxfx = (() => {
-                const o = { cv: null, g: null, W: 0, H: 0, dpr: 1, P: [], R: [], S: [], M: [], D: [], dirty: false, acc: 0, odd: false, drift: false, pal: VX_PAL[1] };
-                const spr = {};
-                const rnd = Math.random;
-                const rgb = (hex) => { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
-                function glow(color) {
-                    if (spr[color]) return spr[color];
-                    const c = document.createElement('canvas');
-                    c.width = c.height = 48;
-                    const g = c.getContext('2d');
-                    const [r, gg, b] = rgb(color);
-                    const gr = g.createRadialGradient(24, 24, 0, 24, 24, 24);
-                    gr.addColorStop(0, 'rgba(255,255,255,1)');
-                    gr.addColorStop(0.16, `rgba(${r},${gg},${b},0.95)`);
-                    gr.addColorStop(0.5, `rgba(${r},${gg},${b},0.22)`);
-                    gr.addColorStop(1, `rgba(${r},${gg},${b},0)`);
-                    g.fillStyle = gr;
-                    g.fillRect(0, 0, 48, 48);
-                    spr[color] = c;
-                    return c;
-                }
-                function clear() {
-                    const g = o.g;
-                    g.setTransform(1, 0, 0, 1, 0, 0);
-                    g.clearRect(0, 0, o.cv.width, o.cv.height);
-                    g.setTransform(o.dpr, 0, 0, o.dpr, 0, 0);
-                }
-                function reset() {
-                    o.P.length = 0; o.R.length = 0; o.S.length = 0; o.M.length = 0; o.D.length = 0;
-                    o.drift = false; o.acc = 0;
-                    if (o.g) { clear(); o.dirty = false; }
-                }
-                function setup(cv, w, h, pal) {
-                    o.cv = cv;
-                    o.g = cv.getContext('2d');
-                    o.dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-                    o.W = w; o.H = h;
-                    cv.width = Math.max(1, Math.floor(w * o.dpr));
-                    cv.height = Math.max(1, Math.floor(h * o.dpr));
-                    o.pal = pal;
-                    reset();
-                }
-                function burst(x, y, n, op) {
-                    if (!o.g) return;
-                    op = op || {};
-                    const pal = o.pal;
-                    const sp0 = op.speed || 300;
-                    for (let i = 0; i < n && o.P.length < 260; i++) {
-                        const a = op.arc ? op.a0 + rnd() * op.arc : rnd() * Math.PI * 2;
-                        const sp = sp0 * (0.3 + rnd() * 0.9);
-                        const r = rnd();
-                        const life = (op.life || 1) * (0.55 + rnd() * 0.6);
-                        o.P.push({
-                            kind: r < 0.34 ? 0 : (r < 0.56 ? 1 : (r < 0.72 ? 2 : 3)),
-                            x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
-                            rot: rnd() * 6.28, vr: (rnd() - 0.5) * 9,
-                            size: (op.size || 5) * (0.6 + rnd() * 0.9),
-                            life, max: life, drag: op.drag || 2.4, g: op.g === undefined ? 40 : op.g,
-                            color: pal[(rnd() * pal.length) | 0]
-                        });
-                    }
-                }
-                function ring(x, y, r1, dur, op) {
-                    if (!o.g) return;
-                    op = op || {};
-                    o.R.push({ x, y, r0: op.r0 || 6, r1, t: -(op.delay || 0), dur, lw: op.lw || 3, color: op.color || '#ffffff', a: op.alpha === undefined ? 1 : op.alpha });
-                }
-                function streak(x0, y0, x1, y1, dur, color, w) {
-                    if (!o.g) return;
-                    o.S.push({ x0, y0, x1, y1, t: 0, dur, color: color || '#ffffff', w: w || 2.6, k: 0.34 });
-                }
-                function mote(x, y, cx, cy, color) {
-                    if (!o.g || o.M.length > 120) return;
-                    o.M.push({ x0: x, y0: y, x1: cx, y1: cy, t: 0, dur: 0.3 + rnd() * 0.22, color, w: 1 + rnd() * 1.3, k: 0.2 });
-                }
-                function driftOn() {
-                    if (!o.g || o.drift) return;
-                    o.drift = true;
-                    o.D.length = 0;
-                    for (let i = 0; i < 22; i++) {
-                        o.D.push({ x: rnd() * o.W, y: rnd() * o.H, vx: (rnd() - 0.5) * 6, vy: -(4 + rnd() * 10), s: 1.6 + rnd() * 2.6, ph: rnd() * 6.28, sp: 0.8 + rnd() * 1.6, color: o.pal[(rnd() * o.pal.length) | 0], a: 0.25 + rnd() * 0.4 });
-                    }
-                }
-                const busy = () => !!(o.P.length || o.R.length || o.S.length || o.M.length || o.drift);
-                // een lijn die naar zijn kop toe helderder wordt (vier stukjes, zonder verlopen aan te maken)
-                function trail(g, x0, y0, x1, y1, u, k, w, color) {
-                    const u0 = Math.max(0, u - k);
-                    g.strokeStyle = color;
-                    g.lineCap = 'round';
-                    for (let i = 0; i < 4; i++) {
-                        const a = u0 + (u - u0) * (i / 4), b = u0 + (u - u0) * ((i + 1) / 4);
-                        g.globalAlpha = 0.18 + 0.82 * (i / 3);
-                        g.lineWidth = w * (0.45 + 0.55 * (i / 3));
-                        g.beginPath();
-                        g.moveTo(x0 + (x1 - x0) * a, y0 + (y1 - y0) * a);
-                        g.lineTo(x0 + (x1 - x0) * b, y0 + (y1 - y0) * b);
-                        g.stroke();
-                    }
-                    const s = 10 + w * 3;
-                    g.globalAlpha = 1;
-                    g.drawImage(glow(color), x0 + (x1 - x0) * u - s / 2, y0 + (y1 - y0) * u - s / 2, s, s);
-                }
-                function frame(dt, freeze) {
-                    const g = o.g;
-                    if (!g) return;
-                    if (freeze) dt = 0;
-                    if (!busy()) {
-                        if (o.dirty) { clear(); o.dirty = false; }
-                        return;
-                    }
-                    const onlyDrift = o.drift && !o.P.length && !o.R.length && !o.S.length && !o.M.length;
-                    if (onlyDrift) {                       // alleen rustpunten: halve beeldsnelheid
-                        o.acc += dt;
-                        o.odd = !o.odd;
-                        if (o.odd) return;
-                        dt = o.acc;
-                        o.acc = 0;
-                    }
-                    clear();
-                    o.dirty = true;
-                    g.globalCompositeOperation = 'lighter';
-                    // schokringen
-                    for (let i = o.R.length - 1; i >= 0; i--) {
-                        const r = o.R[i];
-                        r.t += dt;
-                        if (r.t < 0) continue;
-                        const p = r.t / r.dur;
-                        if (p >= 1) { o.R[i] = o.R[o.R.length - 1]; o.R.pop(); continue; }
-                        const e = 1 - Math.pow(1 - p, 4);
-                        const rad = r.r0 + (r.r1 - r.r0) * e;
-                        const al = Math.pow(1 - p, 1.4) * r.a;
-                        g.beginPath();
-                        g.arc(r.x, r.y, rad, 0, 6.2832);
-                        g.strokeStyle = r.color;
-                        g.globalAlpha = al;
-                        g.lineWidth = r.lw * (1 - p * 0.55);
-                        g.stroke();
-                        g.strokeStyle = '#ffffff';
-                        g.globalAlpha = al * 0.6;
-                        g.lineWidth = Math.max(0.8, r.lw * 0.32);
-                        g.stroke();
-                    }
-                    // lichtstrepen van de regels naar de kern
-                    for (let i = o.S.length - 1; i >= 0; i--) {
-                        const s = o.S[i];
-                        s.t += dt;
-                        const p = s.t / s.dur;
-                        if (p >= 1) { o.S[i] = o.S[o.S.length - 1]; o.S.pop(); continue; }
-                        trail(g, s.x0, s.y0, s.x1, s.y1, p * p, s.k, s.w, s.color);
-                    }
-                    // inkomende lichtpuntjes (de opbouw klapt naar binnen)
-                    for (let i = o.M.length - 1; i >= 0; i--) {
-                        const m = o.M[i];
-                        m.t += dt;
-                        const p = m.t / m.dur;
-                        if (p >= 1) { o.M[i] = o.M[o.M.length - 1]; o.M.pop(); continue; }
-                        trail(g, m.x0, m.y0, m.x1, m.y1, Math.pow(p, 2.1), m.k, m.w, m.color);
-                    }
-                    // deeltjes
-                    const dpr = o.dpr;
-                    for (let i = o.P.length - 1; i >= 0; i--) {
-                        const p = o.P[i];
-                        p.life -= dt;
-                        if (p.life <= 0) { o.P[i] = o.P[o.P.length - 1]; o.P.pop(); continue; }
-                        const k = Math.exp(-p.drag * dt);
-                        p.vx *= k; p.vy = p.vy * k + p.g * dt;
-                        p.x += p.vx * dt; p.y += p.vy * dt;
-                        p.rot += p.vr * dt;
-                        const a = Math.min(1, p.life / (p.max * 0.45));
-                        g.globalAlpha = a;
-                        if (p.kind === 0) {
-                            const s = p.size * 2.8;
-                            g.drawImage(glow(p.color), p.x - s / 2, p.y - s / 2, s, s);
-                        } else if (p.kind === 3) {
-                            g.strokeStyle = p.color;
-                            g.lineCap = 'round';
-                            g.lineWidth = Math.max(1.2, p.size * 0.42);
-                            g.beginPath();
-                            g.moveTo(p.x, p.y);
-                            g.lineTo(p.x - p.vx * 0.055, p.y - p.vy * 0.055);
-                            g.stroke();
-                        } else {
-                            const c = Math.cos(p.rot) * dpr, s = Math.sin(p.rot) * dpr;
-                            g.setTransform(c, s, -s, c, p.x * dpr, p.y * dpr);
-                            g.fillStyle = p.color;
-                            const h = p.size * 0.5;
-                            if (p.kind === 1) {
-                                g.fillRect(-h, -h, p.size, p.size);
-                                g.globalAlpha = a * 0.3;
-                                g.fillRect(-p.size, -p.size, p.size * 2, p.size * 2);
-                            } else {
-                                g.beginPath();
-                                g.moveTo(0, -p.size * 0.75);
-                                g.lineTo(p.size * 0.65, p.size * 0.5);
-                                g.lineTo(-p.size * 0.65, p.size * 0.5);
-                                g.closePath();
-                                g.fill();
-                            }
-                            g.setTransform(dpr, 0, 0, dpr, 0, 0);
+                const here = vxCore();
+                let w = null, froz = false, todo = [];
+                const send = (...m) => {
+                    if (!todo.length) queueMicrotask(() => { const t = todo; todo = []; if (w && w === fx.w) w.postMessage([0, t]); });
+                    todo.push(['vx', m]);
+                };
+                const o = {
+                    setup(cv, W, H, pal) {
+                        const real = window.devicePixelRatio || 1;
+                        if (w !== fx.w) {
+                            // een canvas dat al in gebruik was, kan niet mee: neem een nieuw op dezelfde plek
+                            const c = cv.cloneNode(false);
+                            cv.replaceWith(c);
+                            cv = c;
+                            w = fx.w;
+                            froz = false;
+                            if (w) { const off = c.transferControlToOffscreen(); w.postMessage({ vx: off }, [off]); }
                         }
-                    }
-                    // rustpunten: zacht zwevend en flonkerend
-                    if (o.drift) {
-                        for (let i = 0; i < o.D.length; i++) {
-                            const d = o.D[i];
-                            d.x += d.vx * dt; d.y += d.vy * dt; d.ph += d.sp * dt;
-                            if (d.y < -8) { d.y = o.H + 8; d.x = rnd() * o.W; }
-                            if (d.x < -8) d.x = o.W + 8; else if (d.x > o.W + 8) d.x = -8;
-                            g.globalAlpha = d.a * (0.55 + 0.45 * Math.sin(d.ph));
-                            const s = d.s * 6;
-                            g.drawImage(glow(d.color), d.x - s / 2, d.y - s / 2, s, s);
-                        }
-                    }
-                    g.globalAlpha = 1;
-                    g.globalCompositeOperation = 'source-over';
-                }
-                return { setup, reset, burst, ring, streak, mote, driftOn, frame, busy };
+                        if (w) send('setup', W, H, pal, real); else here.setup(cv, W, H, pal, real);
+                    },
+                    frame(dt, freeze) {
+                        if (!w) here.frame(dt, freeze);
+                        else if (!!freeze !== froz) { froz = !!freeze; send('freeze', froz); }
+                    },
+                    busy: () => !w && here.busy()
+                };
+                ['reset', 'burst', 'ring', 'streak', 'mote', 'driftOn'].forEach((n) => { o[n] = (...a) => { if (w) send(n, ...a); else here[n](...a); }; });
+                return o;
             })();
 
             function vxStop() {
@@ -21682,6 +21903,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById('bxo-close').classList.add('hidden');
                 document.getElementById('bxo-skip').classList.remove('hidden');
                 bxoEl.classList.remove('hidden');
+                clearTimeout(bxo.cover);
+                bxo.cover = setTimeout(() => { if (!bxoEl.classList.contains('hidden')) document.body.classList.add('covered'); }, 400);
                 audio.setScreenMusic('booster');
             }
             function bxoBurstAt(rank, rar) {
@@ -21817,6 +22040,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 bxoClearTimers();
                 bxoClearSparks();
                 bxo.phase = 'idle';
+                clearTimeout(bxo.cover);
+                document.body.classList.remove('covered');
                 bxoEl.classList.add('hidden');
                 audio.setScreenMusic(musicKeyFor(currentScreen));
                 bxRefreshBadge();
@@ -23616,7 +23841,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '101.0';
+            const APP_VERSION = '101.1';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;

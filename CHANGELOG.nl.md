@@ -12,6 +12,9 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
   - Puntenwinkel en avondmarkt: doorlopende animaties gaan na hun binnenkomst terug naar de compositor, zodat een stilstaand scherm niet meer elk beeld de stijlen herberekent.
   - De gloed van de bonusrondeknop en één bewegende avatarachtergrond animeren alleen nog opacity en transform, en trage animaties buiten beeld staan stil.
   - Deeltjes tijdens lange reeksen: de plek van de sommenkaart wordt een paar keer per seconde gemeten in plaats van elk beeld, en een toestel dat blijft haperen tekent de deeltjes op een iets grover canvas.
+  - Deeltjes, vlammen, zwevende teksten en de lichteffecten van het eindscherm worden in een Web Worker op een OffscreenCanvas getekend; browsers die dat niet kunnen, gebruiken dezelfde code op de hoofdthread. Een zwevende tekst met zijn gloed wordt één keer getekend en daarna als plaatje verplaatst.
+  - Na een antwoord worden eerst alle posities gemeten voordat er iets verandert, en de versiering volgt één beeld na de knop en het geluid. De bewegende kleuren achter de antwoordknoppen en de gloed van de knop op het eindscherm animeren alleen nog opacity en transform.
+  - Tijdens het openen van een pakje staat alles eronder stil. De lage grondtoon en de klok in de muziek van de avondmarkt komen nu ook uit buffers.
 - **v100**
   - Kerstthema: de sleebellen worden nu als audiobuffers in stereo berekend. Elk belletje heeft een eigen plek tussen links en rechts en trilt iets langer na, en elke keer schudden verschilt een beetje in kracht en timing, met een kleine kamergalm.
   - Het klokkenspel is ook in stereo: lage staafjes links, hoge staafjes rechts.
