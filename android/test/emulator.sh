@@ -37,6 +37,8 @@ adb shell input keyevent 82
 for a in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $a 0; done
 adb shell wm size 540x1200
 adb shell wm density 210
+# Zonder netwerk gaat Android zichzelf niet bijwerken (dat sluit onderweg apps); de proef loopt via adb reverse
+adb shell svc wifi disable; adb shell svc data disable
 adb logcat > proef/logcat.txt 2>/dev/null &
 sleep 20   # Android is na het opstarten nog even druk
 adb install -r "$apk"

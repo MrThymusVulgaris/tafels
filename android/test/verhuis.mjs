@@ -77,6 +77,10 @@ try {
         const names = ['Sanne', 'Bram', 'Zoë'];
         L.setItem('tafels_profiles_v1', JSON.stringify({ list: names.map((name, i) => ({ id: 'p' + i, name, avatar: '🦊' })), last: 'p1', legacyDone: true }));
         names.forEach((n, i) => {
+            // Uitleg en nieuws al gezien, anders ligt er een venster over het startscherm
+            L.setItem('tafels_p' + i + '_seenv', '999');
+            L.setItem('tafels_p' + i + '_shopann', '1');
+            L.setItem('tafels_p' + i + '_boost', JSON.stringify({ intro: true, btnSeen: true }));
             L.setItem('tafels_p' + i + '_xp', JSON.stringify({ xp: 100 + i, level: 10 + i }));
             L.setItem('tafels_p' + i + '_rlog', JSON.stringify(Array.from({ length: 300 }, (_, k) => ({ t: 1766000000 + k * 977, at: Array.from({ length: 20 }, () => Math.floor(Math.random() * 90)), xp: Math.floor(Math.random() * 900) }))));
         });
@@ -91,10 +95,11 @@ try {
     adb('shell', `am start -W -n ${PKG}/com.tafelsoefenen.app.MainActivity`);
     let a = await app();
     check('app start uit het pakket', await until(a, "!!document.getElementById('mv-yes')"), a.url);
+    check('vraag in de taal van de telefoon', await a.eval("document.getElementById('mv-yes').textContent") === 'Yes, bring everything');
     check('eigen opslag is leeg', await a.eval("!localStorage.getItem('tafels_profiles_v1')"));
     check('geen service worker nodig', await a.eval("navigator.serviceWorker.getRegistrations().then((r) => r.length === 0)"));
     check('changelog leesbaar', await a.eval("fetch('./CHANGELOG.nl.md').then((r) => r.ok)"));
-    check('geen internet vanuit de app', await a.eval("fetch('https://example.com/', { mode: 'no-cors' }).then(() => false, () => true)"));
+    check('geen internettoestemming', !adb('shell', 'dumpsys', 'package', PKG).includes('android.permission.INTERNET'));
     await sleep(6000);
     shot('1-vraag');
 
@@ -103,7 +108,7 @@ try {
     a.close();
     c = await chrome((u) => u.includes('verhuis='));
     check('oude app toont de knop', await until(c, "!!document.getElementById('mv-go')"));
-    await sleep(1500);
+    await sleep(4000);
     shot('2-oude-app');
     await c.eval("document.getElementById('mv-go').click()").catch(() => {});
     c.close();
