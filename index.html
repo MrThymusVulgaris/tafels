@@ -4611,31 +4611,16 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         .xm-snow.near { z-index: 11; }
         /* vlokken in groepjes: elk groepje (i) is één laagje dat valt en heen en weer zwaait, de vlokken (b) erin staan stil.
            Zo zijn het maar tien animaties in plaats van één per vlok (minder werk per beeld voor de telefoon). */
-        .xm-snow i { position: absolute; top: 0; width: 72px; height: 36vh; will-change: transform; animation: xmFallA 18s ease-in-out infinite; }
-        .xm-snow i.b { animation-name: xmFallB; }
-        .xm-snow i.c { animation-name: xmFallC; }
+        .xm-snow i { position: absolute; top: 0; width: 72px; height: 36vh; will-change: transform; animation: xmFall 18s linear infinite, xmSwayA 5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate; }
+        .xm-snow i.b { animation-name: xmFall, xmSwayB; }
+        .xm-snow i.c { animation-name: xmFall, xmSwayC; }
         .xm-snow b { position: absolute; display: block; border-radius: 50%; background: radial-gradient(circle, #fff 0 38%, rgba(255, 255, 255, 0.55) 56%, rgba(255, 255, 255, 0) 72%); }
         .xm-snow b.flk { background: none; border-radius: 0; color: #fff; font-weight: 400; line-height: 1; text-align: center; text-shadow: 0 0 4px rgba(190, 230, 255, 0.7); }
-        @keyframes xmFallA {
-            0% { transform: translate3d(0, -38vh, 0); }
-            25% { transform: translate3d(14px, -2vh, 0); }
-            50% { transform: translate3d(-4px, 34vh, 0); }
-            75% { transform: translate3d(12px, 70vh, 0); }
-            100% { transform: translate3d(0, 106vh, 0); }
-        }
-        @keyframes xmFallB {
-            0% { transform: translate3d(0, -38vh, 0); }
-            25% { transform: translate3d(-12px, -2vh, 0); }
-            50% { transform: translate3d(6px, 34vh, 0); }
-            75% { transform: translate3d(-14px, 70vh, 0); }
-            100% { transform: translate3d(0, 106vh, 0); }
-        }
-        @keyframes xmFallC {
-            0% { transform: translate3d(0, -38vh, 0); }
-            33% { transform: translate3d(18px, 10vh, 0); }
-            66% { transform: translate3d(-8px, 58vh, 0); }
-            100% { transform: translate3d(6px, 106vh, 0); }
-        }
+        /* vallen gaat lineair, dus elke vlok houdt één vaste snelheid; het zwaaien opzij is een aparte animatie (translate) die daar niets aan verandert */
+        @keyframes xmFall { from { transform: translate3d(0, -38vh, 0); } to { transform: translate3d(0, 106vh, 0); } }
+        @keyframes xmSwayA { from { translate: -4px 0; } to { translate: 13px 0; } }
+        @keyframes xmSwayB { from { translate: 6px 0; } to { translate: -13px 0; } }
+        @keyframes xmSwayC { from { translate: 15px 0; } to { translate: -7px 0; } }
         /* tijdens het rekenen alleen de sneeuw achter de knoppen; in de bonusronde (zwaarste scherm, tekent elk beeld) geen vallende sneeuw */
         body[data-scr="quiz"] .xm-snow.near, body[data-scr="bonus"] .xm-snow { display: none; }
 
@@ -14983,7 +14968,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     let h = '';
                     for (let g = 0; g < groups; g++) {
                         const dur = (near ? 15 : 20) + rnd() * (near ? 6 : 9);
-                        h += `<i class="${'abc'[g % 3]}" style="left:${((g + rnd() * 0.8) * 100 / groups - 4).toFixed(1)}%;animation-duration:${dur.toFixed(1)}s;animation-delay:${(-rnd() * dur).toFixed(1)}s">`;
+                        h += `<i class="${'abc'[g % 3]}" style="left:${((g + rnd() * 0.8) * 100 / groups - 4).toFixed(1)}%;animation-duration:${dur.toFixed(1)}s,${(4.6 + g * 0.37).toFixed(1)}s;animation-delay:${(-rnd() * dur).toFixed(1)}s,${(-g * 1.9).toFixed(1)}s">`;
                         for (let k = 0; k < per; k++) {
                             const big = near && k === 0 && g % 2 === 0;
                             const size = big ? 12 + rnd() * 6 : (near ? 4 + rnd() * 3.5 : 2.2 + rnd() * 3);
@@ -22869,7 +22854,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 document.getElementById(valId).textContent = `${r.value}%`;
             }
             // Versienummer: hoort gelijk te lopen met CACHE in sw.js ('tafels-v' + dit nummer)
-            const APP_VERSION = '99.7';
+            const APP_VERSION = '99.8';
             const APP_VERSION_LABEL = `v1.${APP_VERSION}`;
             const APP_MAJOR = parseInt(APP_VERSION, 10);
             document.getElementById('pf-ver').textContent = APP_VERSION_LABEL;

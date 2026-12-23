@@ -17,6 +17,7 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
   - Elk deeltje is een klein laagje dat alleen transform, translate en opacity animeert, dus er wordt niets opnieuw getekend. In de rustige modus en bij minder beweging staan ze stil.
   - De puntenwinkel heeft nieuwe muziek: een fluitende winkelier met ukelele en contrabas. De snaren gebruiken hetzelfde snaarmodel als de gitaar, het fluiten loopt op oscillators, en speelgoedpiano, belletjes en slagwerk worden in rustige momenten berekend als audiobuffers.
   - De muziekmotor kan nu langere stukken spelen die als nootteksten zijn geschreven, met een eigen opbouw, swing en een kleine gedeelde kamergalm. De kerst- en eenhoornklanken volgen de akkoorden van het deel dat speelt.
+  - Kerstthema: elke sneeuwvlok valt nu met één vaste snelheid. Vallen en zwaaien zijn twee aparte animaties, en vlokken dichtbij vallen nog steeds sneller dan vlokken ver weg.
 - **v98**
   - Elke boosterkaart heeft nu een eigen getekend tafereel achter het icoon. De tekeningen zijn vlakke inline SVG, in code opgebouwd, in rustige momenten op het startscherm omgezet naar blob-plaatjes en gedeeld via één stylesheet, dus er wordt niets van het netwerk geladen.
   - Nieuwe kaartindeling: bovenin een tekening, daaronder een naambord en op de naad een edelsteen. Kader, edelsteen en label volgen de zeldzaamheid. De grote kaart beweegt zachtjes, alleen met transforms. De achterkant van de kaart heeft een nieuw ontwerp, en kaarten die je nog niet hebt gevonden tonen een vage schim van hun tekening.

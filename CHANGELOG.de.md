@@ -17,6 +17,7 @@
   - Jedes Teilchen ist eine kleine Ebene, die nur transform, translate und opacity animiert, es wird also nichts neu gezeichnet. Im Ruhigen Modus und bei reduzierter Bewegung stehen sie still.
   - Der Punkteladen hat neue Musik: ein pfeifender Ladenbesitzer mit Ukulele und Kontrabass. Die Saiten nutzen dasselbe Saitenmodell wie die Gitarre, das Pfeifen läuft über Oszillatoren, und Spielzeugklavier, Glöckchen und Schlagwerk werden in ruhigen Momenten als Audiopuffer berechnet.
   - Die Musik-Engine kann jetzt längere Stücke spielen, die als Notentext geschrieben sind, mit eigenem Aufbau, Swing und einem kleinen gemeinsamen Raumhall. Die Weihnachts- und Einhornklänge folgen den Akkorden des Teils, der gerade spielt.
+  - Weihnachtsdesign: Jede Schneeflocke fällt jetzt mit einer gleichbleibenden Geschwindigkeit. Fallen und Schwanken sind zwei getrennte Animationen, und nahe Flocken fallen weiterhin schneller als ferne.
 - **v98**
   - Jede Boosterkarte hat jetzt eine eigene gezeichnete Szene hinter dem Symbol. Die Bilder sind flache Inline-SVGs, im Code aufgebaut, in ruhigen Momenten auf dem Startbildschirm in Blob-Bilder umgewandelt und über ein einziges Stylesheet geteilt, es wird also nichts aus dem Netz geladen.
   - Neuer Kartenaufbau: oben ein Bild, darunter ein Namensschild und auf der Naht ein Edelstein. Rahmen, Edelstein und Beschriftung folgen der Seltenheit. Die große Karte bewegt sich sanft, nur mit Transforms. Die Kartenrückseite hat ein neues Design, und Karten, die du noch nicht gefunden hast, zeigen einen schwachen Umriss ihrer Szene.
