@@ -7,6 +7,7 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 - **v102**
   - Speed report: the browser reports frames that take longer than 50 ms, and the app adds them up per screen, on the device only. A button in the settings shares a short text without names or progress. Each round in the local round log gets a summary.
   - The speed report also records when the app goes to the background, whether the sound really stops then, and which part of the app starts it again.
+  - The speed report lists technical details the browser provides: device model, Android and browser version, graphics chip, screen, audio latency and settings.
   - Memory: rendered notes of music that has not played for a while are released, and the sounds of the shop music are only prepared when the profile is opened. In the background the app keeps far fewer sounds in memory.
   - Sound in the background: timers that finish after the app has left the screen can no longer restart the audio context, and suspending no longer depends on a state that lags behind while a resume is still pending. Effects that fall due in the background are skipped.
 - **v101**

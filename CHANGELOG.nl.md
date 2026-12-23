@@ -7,6 +7,7 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 - **v102**
   - Snelheidsverslag: de browser meldt beelden die langer dan 50 ms duren, en de app telt die per scherm op, alleen op het toestel zelf. Met een knop in de instellingen deel je een korte tekst zonder namen of voortgang. Elke ronde in het lokale rondelogboek krijgt een samenvatting.
   - Het snelheidsverslag legt ook vast wanneer de app naar de achtergrond gaat, of het geluid dan echt stopt, en welk deel van de app het weer aanzet.
+  - Het snelheidsverslag noemt technische gegevens die de browser doorgeeft: toestelmodel, Android- en browserversie, videochip, scherm, geluidsvertraging en instellingen.
   - Geheugen: berekende noten van muziek die een tijd niet heeft geklonken worden vrijgegeven, en de klanken van de winkelmuziek worden pas klaargezet als je het profiel opent. Op de achtergrond houdt de app veel minder klanken in het geheugen.
   - Geluid op de achtergrond: timers die aflopen nadat de app uit beeld is, kunnen de audiocontext niet meer aanzetten, en het pauzeren hangt niet meer af van een status die achterloopt zolang een hervatting nog bezig is. Effecten die op de achtergrond aan de beurt zijn, worden overgeslagen.
 - **v101**

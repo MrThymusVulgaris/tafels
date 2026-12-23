@@ -16151,7 +16151,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
-            const APP_VERSION = '102.2';
+            const APP_VERSION = '102.3';
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             // Visuele effecten (apparaatinstelling): rustige modus = alles uit
             const vfx = (() => {
@@ -16312,16 +16312,66 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             };
             if (audio.ctx) audio.onCtx(audio.ctx);
+            // Hoe is de app geopend? Nu vastleggen: met de knop voor volledig scherm verandert het antwoord
+            const lagOpen = (() => {
+                const is = (m) => matchMedia(`(display-mode: ${m})`).matches;
+                if (/^android-app:/.test(document.referrer)) return 'app uit een Android-pakket';
+                return navigator.standalone === true || is('standalone') || is('fullscreen') || is('minimal-ui') ? 'losse app (op het beginscherm gezet)' : 'tabblad in de browser';
+            })();
+            // Technische gegevens van het toestel. Wat de browser niet wil zeggen, blijft weg; de volledige browserregel staat er als vangnet bij
+            async function lagTech() {
+                const nv = navigator, ua = nv.userAgent, R = Math.round, L = [], ja = (v) => (v ? 'ja' : 'nee');
+                const add = async (f) => { try { const x = await f(); if (x) L.push(x); } catch (e) {} };
+                let h = {};
+                try { h = await nv.userAgentData.getHighEntropyValues(['model', 'platformVersion', 'fullVersionList', 'architecture', 'bitness']); } catch (e) {}
+                await add(() => {
+                    const old = /Android ([\d.]+)(?:; ([^;)]+))?/.exec(ua) || [], ver = h.platformVersion ? h.platformVersion.replace(/(\.0)+$/, '') : old[2] === 'K' ? '(versie verborgen)' : old[1];      // 'Android 10; K' is een vaste schuilnaam van Chrome
+                    const sys = (nv.userAgentData && nv.userAgentData.platform) || (old[0] ? 'Android' : nv.platform) || '?';
+                    const model = h.model || (old[2] && !/^(K|Mobile|Tablet)$/.test(old[2]) ? old[2].replace(/ Build.*/, '') : '');
+                    return `Toestel: ${model || 'model onbekend'}, ${sys} ${ver || ''}`.trim() + (h.architecture ? `, ${h.architecture} ${h.bitness || ''} bit` : '');
+                });
+                await add(() => {
+                    const list = (h.fullVersionList || []).filter((b) => !/not.?a.?brand/i.test(b.brand.replace(/[^a-z]/gi, ' ').replace(/ +/g, ' ')));
+                    const sam = /SamsungBrowser\/([\d.]+)/.exec(ua), web = /; wv\)/.test(ua) ? ' (ingebouwd in een andere app)' : '';
+                    const own = /(Firefox|Chrome|Version)\/([\d.]+)/.exec(ua) || [];
+                    const txt = list.length ? list.map((b) => `${b.brand} ${b.version}`).join(', ') : `${own[1] || '?'} ${own[2] || ''}`;
+                    return `Browser: ${txt}${sam && !/samsung/i.test(txt) ? `, Samsung Internet ${sam[1]}` : ''}${web}`;
+                });
+                await add(() => `Browserregel: ${ua}`);
+                await add(() => `Geopend als ${lagOpen}, taal ${I18N.lang}, bestanden offline klaar: ${ja(nv.serviceWorker && nv.serviceWorker.controller)}`);
+                await add(() => `Geheugen ${nv.deviceMemory || '?'} GB, ${nv.hardwareConcurrency || '?'} kernen` + (performance.memory ? `, app gebruikt ${R(performance.memory.usedJSHeapSize / 1e6)} MB` : ''));
+                await add(() => {
+                    const c = document.createElement('canvas'), g = c.getContext('webgl');
+                    if (!g) return 'Videochip: geen WebGL';
+                    const x = g.getExtension('WEBGL_debug_renderer_info'), nm = g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER), out = g.getExtension('WEBGL_lose_context');
+                    if (out) out.loseContext();
+                    return `Videochip: ${nm}`;
+                });
+                await add(async () => {
+                    const d = [];
+                    let last = 0;
+                    if (!document.hidden) await new Promise((ok) => { const f = (t) => { if (last) d.push(t - last); last = t; if (d.length < 30) requestAnimationFrame(f); else ok(); }; requestAnimationFrame(f); setTimeout(ok, 1500); });
+                    d.sort((a, b) => a - b);
+                    return `Scherm ${innerWidth}x${innerHeight} (${screen.width}x${screen.height}), dichtheid ${R(devicePixelRatio * 100) / 100}` + (d.length > 9 ? `, ongeveer ${R(1000 / d[d.length >> 1])} Hz` : '');
+                });
+                await add(() => {
+                    const c = audio.ctx, ms = (v) => (v ? `${R(v * 1000)} ms` : '?');
+                    return c && `Geluid: ${c.sampleRate} Hz, vertraging ${ms(c.baseLatency)} + ${ms(c.outputLatency)}, buffer stap ${audio._slack || 0}, ${lag.gat} gaten`;
+                });
+                await add(() => `Volume: effecten ${R(audio.sfxVol * 100)}, menu ${R(audio.menuVol * 100)}, muziek ${R(audio.musicVol * 100)}, nummer ${audio.musicTheme}`);
+                await add(() => `Effecten: deeltjes ${ja(vfx.particles)}, flitsen ${ja(vfx.shake)}, beweging ${ja(vfx.motion)}, kerst ${ja(xm.on)}, minder beweging op het toestel ${ja(reduceMotion)}`);
+                await add(async () => { const b = nv.getBattery && await nv.getBattery(); return b && `Accu ${R(b.level * 100)}%, aan de lader ${ja(b.charging)}`; });
+                return L;
+            }
             // Kort verslag als gewone tekst: past in een berichtje
             async function lagReport() {
                 lagSave();
-                let model = '?', os = '';
-                try { const h = await navigator.userAgentData.getHighEntropyValues(['model', 'platformVersion']); model = h.model || '?'; os = `${navigator.userAgentData.platform} ${h.platformVersion}`; } catch (e) {}
-                const R = Math.round, br = (/(Chrome|Firefox|Version)\/(\d+)/.exec(navigator.userAgent) || []).slice(1).join(' ');
+                const tech = await lagTech();
+                const R = Math.round;
                 const L = [`Tafels Oefenen v1.${APP_VERSION}, snelheidsverslag`,
-                    `Toestel: ${model}, ${os}, ${br}, geheugen ${navigator.deviceMemory || '?'} GB, ${navigator.hardwareConcurrency || '?'} kernen, scherm ${innerWidth}x${innerHeight}x${R(devicePixelRatio * 100) / 100}`,
-                    `Sinds ${new Date(lag.t * 1000).toISOString().slice(0, 10)}, ${lag.n}x geopend. Zuinige stand: ${eco.mode || 'niet nodig'}. Geluid: ${lag.gat} gaten, buffer stap ${audio._slack || 0}`,
-                    `Geopend als ${matchMedia('(display-mode: browser)').matches ? 'tabblad in de browser' : 'losse app'}. Op de achtergrond: ${lag.bg[0]}x, geluid liep ${lag.bg[1]}x door, langst ${R(lag.bg[2])} s`,
+                    `Sinds ${new Date(lag.t * 1000).toISOString().slice(0, 10)}, ${lag.n}x geopend. Zuinige stand: ${eco.mode || 'niet nodig'}`,
+                    `Op de achtergrond: ${lag.bg[0]}x, geluid liep ${lag.bg[1]}x door, langst ${R(lag.bg[2])} s`,
+                    '', ...tech,
                     '', 'Scherm: minuten | haperingen | samen ms | langste ms | beelden/s gemiddeld, laagste'];
                 Object.entries(lag.s).sort((a, b) => b[1][2] - a[1][2]).forEach(([k, o]) => L.push(`${k}: ${R(o[0] / 6) / 10} | ${o[1]} | ${R(o[2])} | ${R(o[3])} | ${o[4] ? `${R(o[5] / o[4])}, ${R(o[6])}` : '-'}`));
                 const fn = Object.entries(lag.f).sort((a, b) => b[1][1] - a[1][1]).slice(0, 12);
@@ -16331,9 +16381,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             let lagText = '';                          // van tevoren klaarzetten: delen mag alleen meteen na een tik
             document.getElementById('st-lag').addEventListener('click', async (e) => {
-                const b = e.currentTarget, text = lagText;
-                if (!text) return;
+                const b = e.currentTarget;
                 try {
+                    const text = lagText || await lagReport();
                     if (navigator.share) { await navigator.share({ title: _t('lag.title'), text }); return; }
                     await navigator.clipboard.writeText(text);
                     b.textContent = _t('lag.copied');
