@@ -86,10 +86,10 @@ try {
         });
         return true;
     })()`);
-    const before = await c.eval("JSON.stringify(Object.keys(localStorage).filter((k) => /^tafels_p\\d_/.test(k)).sort().map((k) => [k, localStorage.getItem(k)]))");
+    const before = await c.eval("JSON.stringify(Object.keys(localStorage).filter((k) => /^tafels_p\\d_(xp|rlog|seenv)$/.test(k)).sort().map((k) => [k, localStorage.getItem(k)]))");
     c.close();
-    await sleep(10000);   // Chrome schrijft localStorage pas na een paar seconden weg
-    adb('shell', 'am force-stop com.android.chrome');
+    adb('shell', 'input keyevent KEYCODE_HOME');   // Chrome naar de achtergrond, zoals op een echte telefoon
+    await sleep(4000);
 
     // 2. De nieuwe app: leeg, stelt de vraag
     adb('shell', `am start -W -n ${PKG}/com.tafelsoefenen.app.MainActivity`);
@@ -125,7 +125,7 @@ try {
     check('terug in de nieuwe app', front().includes(PKG), front());
     a = await app();
     check('profielen staan er', await until(a, "document.querySelectorAll('.pf-main').length === 3"));
-    const after = await a.eval("JSON.stringify(Object.keys(localStorage).filter((k) => /^tafels_p\\d_(xp|rlog)$/.test(k)).sort().map((k) => [k, localStorage.getItem(k)]))");
+    const after = await a.eval("JSON.stringify(Object.keys(localStorage).filter((k) => /^tafels_p\\d_(xp|rlog|seenv)$/.test(k)).sort().map((k) => [k, localStorage.getItem(k)]))");
     check('voortgang is precies gelijk', after === before, `${before.length} tekens`);
     shot('3-profielen');
 
