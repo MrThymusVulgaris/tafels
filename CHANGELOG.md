@@ -2,6 +2,11 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-27
+
+- **v106**
+  - Sound in the background: some phones thaw the app in the background and report it as visible while nothing is drawn on the screen. Sound, round clock and wake lock now only continue once frames are really drawn, the app gets focus or the screen is touched. The speed report notes when this happens.
+
 ## 2026-12-23
 
 - **v105**

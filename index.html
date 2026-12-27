@@ -9276,6 +9276,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             /* ---------- Opbouw van de audio-keten: bussen -> limiter -> uitgang, plus galm ---------- */
+            // away: de app is weg geweest en nog niet echt terug op het scherm (zie appBack)
+            offScreen() { return document.hidden || !!this.away; }
+
             unlock() {
                 try {
                     if (!this.ctx) {
@@ -9283,14 +9286,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         if (AudioCtx) {
                             const c = this.ctx = new AudioCtx({ latencyHint: this.slack() });
                             // Vangnet: gaat het geluid toch aan terwijl de app niet in beeld is, dan meteen weer stil
-                            c.addEventListener('statechange', () => { if (document.hidden && c.state === 'running') this.suspend(); });
+                            c.addEventListener('statechange', () => { if (this.offScreen() && c.state === 'running') this.suspend(); });
                         }
                         if (this.ctx && this.onCtx) this.onCtx(this.ctx);
                     }
                     if (this.ctx && !this.master) this.buildGraph();
                     if (this.ctx && this.master) this.warmSoon();
                     // Niet in beeld? Dan blijft het stil: een timer die nog afloopt (volgende som, nummerwissel) mag het geluid niet weer aanzetten
-                    if (document.hidden) this.suspend();
+                    if (this.offScreen()) this.suspend();
                     else if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
                 } catch (e) {}
             }
@@ -9391,7 +9394,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             resumeIfNeeded() {
-                try { if (this.ctx && (this.enabled || this.musicEnabled) && this.ctx.state !== 'closed' && !document.hidden) this.ctx.resume().catch(() => {}); } catch (e) {}
+                try { if (this.ctx && (this.enabled || this.musicEnabled) && this.ctx.state !== 'closed' && !this.offScreen()) this.ctx.resume().catch(() => {}); } catch (e) {}
             }
 
             stopAllScheduled() {
@@ -9502,7 +9505,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             ready() {
                 // Niet in beeld: overslaan. De audioklok staat stil, dus anders klinken alle gemiste effecten tegelijk bij terugkomst.
-                if (!this.enabled || document.hidden) return false;
+                if (!this.enabled || this.offScreen()) return false;
                 this.unlock();
                 const ok = !!(this.ctx && this.master);
                 if (ok) this.lastSfxPerf = performance.now();
@@ -16197,7 +16200,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
-            const APP_VERSION = '105.1';
+            const APP_VERSION = '106.0';
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             // Visuele effecten (apparaatinstelling): rustige modus = alles uit
             const vfx = (() => {
@@ -16282,7 +16285,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 lagR[2]++; lagR[3] += v; lagR[4] = lagR[4] ? Math.min(lagR[4], v) : v;
             }
             function lagHit(e) {
-                if (document.hidden) return;
+                if (document.hidden || (e.startTime >= bgNow.ghost[0] - 100 && e.startTime <= bgNow.ghost[1])) return;      // zichtbaar gemeld zonder beeld: geen hapering
                 const o = lagOf(e.startTime < 5000 ? 'opstarten' : document.body.classList.contains('covered') ? 'pakje' : lagScr), ms = e.duration;
                 o[1]++; o[2] += ms; o[3] = Math.max(o[3], ms);
                 lagR[0]++; lagR[1] += ms;
@@ -16309,7 +16312,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // Geluid op de achtergrond: stopt het echt als de app uit beeld gaat? bg = [keer weg, keer dat het geluid langer dan 2 s doorliep,
             // langste s], ev = de laatste 60 gebeurtenissen als [tijd, tekst]. De klok van de AudioContext loopt alleen als er geluid gemaakt
             // wordt; bij terugkomst is dus te zien hoe lang dat doorging, ook als de telefoon onze timers had stilgezet.
-            const bgNow = { seen: Date.now(), at: 0, ct: 0, timers: [] };
+            const bgNow = { seen: Date.now(), at: 0, ct: 0, vis: 0, ghost: [0, 0], timers: [] };
             function bgLog(txt) {
                 lag.ev.push([Date.now(), txt]);
                 if (lag.ev.length > 60) lag.ev.splice(0, lag.ev.length - 60);
@@ -16333,11 +16336,20 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!bgNow.at) return;
                 const away = (Date.now() - bgNow.at) / 1000, on = audio.ctx ? Math.max(0, audio.ctx.currentTime - bgNow.ct) : 0;
                 bgNow.at = 0;
+                bgNow.vis = performance.now();
                 bgNow.seen = Date.now();
                 lag.bg[0]++;
                 if (on > 2) lag.bg[1]++;
                 lag.bg[2] = Math.max(lag.bg[2], on);
                 bgLog(`terug na ${Math.round(away)} s, geluid liep ${on.toFixed(1)} s door${on > 2 ? ' (!)' : ''}`);
+            }
+            // Echt terug op het scherm (zie appBack). Duurde dat langer dan een seconde, dan meldde de telefoon de app te vroeg als zichtbaar
+            function bgSeen() {
+                const now = performance.now(), late = (now - bgNow.vis) / 1000;
+                if (!bgNow.vis || late <= 1) return;
+                bgNow.ghost = [bgNow.vis, now];
+                bgNow.seen = Date.now();
+                bgLog(`pas na ${Math.round(late)} s echt op het scherm, geluid liep tot dan ${(audio.ctx ? Math.max(0, audio.ctx.currentTime - bgNow.ct) : 0).toFixed(1)} s door`);
             }
             // In de opvangfase, dus vóór de app zelf het geluid stilzet of weer aanzet
             document.addEventListener('visibilitychange', () => { if (document.hidden) bgHide(); else bgShow(); }, true);
@@ -17655,8 +17667,27 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 tableWave();
             });
 
+            // Sommige telefoons ontdooien de app op de achtergrond en melden haar dan als zichtbaar, terwijl er minutenlang niets op het scherm
+            // komt. Terug zijn we daarom pas als er echt beelden getekend worden, de app de focus krijgt of iemand het scherm aanraakt.
+            // Tot dan blijft het stil en staat de klok van de ronde stil.
+            let backNr = 0;
+            function appBack() {
+                if (!audio.away || document.hidden) return;
+                audio.away = false;
+                bgSeen();
+                if (state.quizHiddenAt) {
+                    const away = performance.now() - state.quizHiddenAt;
+                    state.quizHiddenAt = 0;
+                    if (currentScreen === 'quiz' && away > 0) { state.roundStartTime += away; state.questionStartTime += away; }
+                }
+                if (bn.phase !== 'pause') audio.resumeIfNeeded();
+                if (currentScreen === 'quiz' || currentScreen === 'victory' || currentScreen === 'bonus' || currentScreen === 'bonusvictory') holdScreen(true);
+            }
+            window.addEventListener('focus', appBack);
             document.addEventListener('visibilitychange', () => {
+                const nr = ++backNr;
                 if (document.hidden) {
+                    audio.away = true;
                     audio.suspend();
                     // Gewone ronde: de klok staat stil zolang de app niet in beeld is (telefoontje, scherm uit)
                     if (currentScreen === 'quiz' && !state.quizHiddenAt) state.quizHiddenAt = performance.now();
@@ -17664,13 +17695,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     if (bn.phase === 'play') bnPause();
                     else if (bn.phase === 'count') bnToIntro();
                 } else {
-                    if (state.quizHiddenAt) {
-                        const away = performance.now() - state.quizHiddenAt;
-                        state.quizHiddenAt = 0;
-                        if (currentScreen === 'quiz' && away > 0) { state.roundStartTime += away; state.questionStartTime += away; }
-                    }
-                    if (bn.phase !== 'pause') audio.resumeIfNeeded();
-                    if (currentScreen === 'quiz' || currentScreen === 'victory' || currentScreen === 'bonus' || currentScreen === 'bonusvictory') holdScreen(true);
+                    // Het tweede beeld komt pas als het eerste echt getekend is
+                    requestAnimationFrame(() => requestAnimationFrame(() => { if (nr === backNr) appBack(); }));
                 }
             });
 
@@ -24985,7 +25011,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (hit) audio.playTap();
             });
             // Eerste aanraking: audio ontgrendelen zodat de menumuziek kan starten
-            document.addEventListener('pointerdown', () => { if (!document.hidden) audio.unlock(); }, true);
+            document.addEventListener('pointerdown', () => { if (!document.hidden) { appBack(); audio.unlock(); } }, true);
 
             applyVfx();
             themeSync();
