@@ -2,6 +2,11 @@
 
 Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van technische wijzigingen. De versie (`v1.N`) staat in de app, onderaan het profielscherm en in de instellingen. Dit is de Nederlandse vertaling van `CHANGELOG.md`.
 
+## 2026-12-27
+
+- **v106**
+  - Geluid op de achtergrond: sommige telefoons ontdooien de app op de achtergrond en melden haar als zichtbaar terwijl er niets op het scherm komt. Geluid, rondeklok en schermvergrendeling gaan nu pas verder als er echt beelden getekend worden, de app de focus krijgt of het scherm wordt aangeraakt. Het snelheidsverslag noteert wanneer dit gebeurt.
+
 ## 2026-12-23
 
 - **v105**

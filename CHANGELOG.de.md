@@ -2,6 +2,11 @@
 
 Änderungen an Einmaleins üben (Tafels Oefenen), neueste zuerst, mit einer Liste der technischen Änderungen pro Version. Die Version (`v1.N`) steht in der App, unten auf dem Profilbildschirm und in den Einstellungen. Dies ist die deutsche Übersetzung von `CHANGELOG.md`.
 
+## 2026-12-27
+
+- **v106**
+  - Ton im Hintergrund: Manche Handys tauen die App im Hintergrund auf und melden sie als sichtbar, obwohl nichts auf dem Bildschirm erscheint. Ton, Rundenuhr und Bildschirmsperre laufen jetzt erst weiter, wenn wirklich Bilder gezeichnet werden, die App den Fokus bekommt oder der Bildschirm berührt wird. Der Tempobericht vermerkt, wann das passiert.
+
 ## 2026-12-23
 
 - **v105**
