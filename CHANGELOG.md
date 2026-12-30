@@ -2,6 +2,15 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-30
+
+- **v107**
+  - New card style: everything looks like cut paper on a coloured table, with flat colours, two embedded fonts and a drawing for every table. It covers every screen, all shop items, cards, dialogs and the combination with the Christmas theme. A switch in the settings turns it on or off; all rules live under one class, so the old style is unchanged.
+  - Animations for the card style: the sum is a stack of cards that slide away, wrong answers swing, the round ends with the last sum being cut in two, and particles are paper shapes. Fire, peppers and the boss move in steps, everything else moves smoothly. In a test with a slowed-down processor, drawing during a round takes about half the work of the old style.
+  - New sounds for the card style, computed in the app itself: marimba, ukulele, double bass, thumb piano, chimes and whistling. Every sound is set to a fixed loudness for its role, measured the way a phone speaker plays it. Each table has its own note.
+  - The four round tracks are played by a small band of the same instruments in the card style. As before, instruments join in as your streak grows. The music of the menu, shop, packs, evening market and bonus round is unchanged.
+  - The end of a round runs on a fixed beat in the card style, so picture and music land together.
+
 ## 2026-12-27
 
 - **v106**

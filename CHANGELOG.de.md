@@ -2,6 +2,15 @@
 
 Änderungen an Einmaleins üben (Tafels Oefenen), neueste zuerst, mit einer Liste der technischen Änderungen pro Version. Die Version (`v1.N`) steht in der App, unten auf dem Profilbildschirm und in den Einstellungen. Dies ist die deutsche Übersetzung von `CHANGELOG.md`.
 
+## 2026-12-30
+
+- **v107**
+  - Neuer Kartenstil: Alles sieht aus wie geschnittenes Papier auf einem farbigen Tisch, mit flachen Farben, zwei eingebetteten Schriften und einer Zeichnung zu jeder Reihe. Der Stil gilt für jeden Bildschirm, alle Sachen im Laden, Karten, Fenster und die Kombination mit dem Weihnachtsdesign. Ein Schalter in den Einstellungen schaltet ihn ein oder aus; alle Regeln hängen an einer Klasse, der alte Stil ist also unverändert.
+  - Animationen für den Kartenstil: Die Aufgabe ist ein Stapel Karten, die wegrutschen, bei einer falschen Antwort schaukelt die Karte, am Ende der Runde wird die letzte Aufgabe durchgeschnitten, und Partikel sind Papierformen. Feuer, Chilis und der Endgegner bewegen sich in Schritten, alles andere fließend. In einem Test mit gebremstem Prozessor kostet das Zeichnen während einer Runde etwa halb so viel wie im alten Stil.
+  - Neue Klänge für den Kartenstil, in der App selbst berechnet: Marimba, Ukulele, Kontrabass, Daumenklavier, Glöckchen und Pfeifen. Jeder Klang hat eine feste Lautstärke passend zu seiner Rolle, gemessen so, wie ein Handylautsprecher ihn wiedergibt. Jede Reihe hat ihren eigenen Ton.
+  - Die vier Musikstücke der Runden spielt im Kartenstil eine kleine Band mit denselben Instrumenten. Wie bisher kommen Instrumente dazu, wenn deine Serie wächst. Die Musik im Menü, im Laden, bei den Päckchen, auf dem Abendmarkt und in der Bonusrunde ist unverändert.
+  - Das Ende einer Runde läuft im Kartenstil auf einem festen Takt, sodass Bild und Musik zusammenfallen.
+
 ## 2026-12-27
 
 - **v106**

@@ -2,6 +2,15 @@
 
 Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van technische wijzigingen. De versie (`v1.N`) staat in de app, onderaan het profielscherm en in de instellingen. Dit is de Nederlandse vertaling van `CHANGELOG.md`.
 
+## 2026-12-30
+
+- **v107**
+  - Nieuwe kaartenstijl: alles ziet eruit als geknipt papier op een gekleurde tafel, met vlakke kleuren, twee ingebouwde lettertypen en een tekening bij elke tafel. De stijl geldt voor elk scherm, alle winkelspullen, kaarten, vensters en de combinatie met het kerstthema. Een schakelaar in de instellingen zet hem aan of uit; alle regels vallen onder één klasse, dus de oude stijl is ongewijzigd.
+  - Animaties voor de kaartenstijl: de som is een stapel kaarten die wegschuiven, een fout antwoord laat de kaart schommelen, aan het einde van de ronde wordt de laatste som doormidden geknipt, en deeltjes zijn papieren vormpjes. Vuur, pepers en de eindbaas bewegen in stapjes, al het andere vloeiend. In een proef met een geremde processor kost het tekenen tijdens een ronde ongeveer de helft van de oude stijl.
+  - Nieuwe geluiden voor de kaartenstijl, berekend in de app zelf: marimba, ukelele, contrabas, duimpiano, klokjes en gefluit. Elk geluid staat op een vast volume dat bij zijn rol past, gemeten zoals een telefoonluidspreker het laat horen. Elke tafel heeft een eigen toon.
+  - De vier nummers van de rondes worden in de kaartenstijl gespeeld door een bandje met dezelfde instrumenten. Net als eerst komen er instrumenten bij als je reeks groeit. De muziek van het menu, de winkel, de pakjes, de avondmarkt en de bonusronde is ongewijzigd.
+  - Het einde van een ronde loopt in de kaartenstijl op een vaste tel, zodat beeld en muziek samenvallen.
+
 ## 2026-12-27
 
 - **v106**
