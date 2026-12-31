@@ -5326,7 +5326,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "bk.title": "💾 Backup",
         "bk.askOne": "Restore {name}'s backup from {date}? The progress of {here} on this device will be replaced. Other profiles stay as they are. This can't be undone.",
         "bk.askAdd": "Add {name} from the backup of {date} to this device? Other profiles stay as they are.",
-        "bk.max": "There are already {n} profiles on this device. Delete a profile first and try again.",
+        "bk.max": "This would make too many profiles. Coming in: {names}. Already here: {here}. There is room for {n}. Save a backup first, then delete a profile here and try again.",
         "bk.save": "💾 Save",
         "bk.share": "📤 Share",
         "bk.load": "📂 Restore",
@@ -6219,7 +6219,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "bk.title": "💾 Sicherung",
         "bk.askOne": "Sicherung von {name} vom {date} zurückholen? Der Fortschritt von {here} auf diesem Gerät wird ersetzt. Andere Profile bleiben erhalten. Das kann man nicht rückgängig machen.",
         "bk.askAdd": "{name} aus der Sicherung vom {date} zu diesem Gerät hinzufügen? Andere Profile bleiben erhalten.",
-        "bk.max": "Auf diesem Gerät sind schon {n} Profile. Lösche zuerst ein Profil und versuche es noch einmal.",
+        "bk.max": "Das wären zu viele Profile. Neu dazu: {names}. Schon hier: {here}. Es passen {n}. Speichere zuerst eine Sicherung, lösche dann hier ein Profil und versuche es noch einmal.",
         "bk.save": "💾 Speichern",
         "bk.share": "📤 Teilen",
         "bk.load": "📂 Zurückholen",
@@ -7119,7 +7119,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "bk.title": "💾 Back-up",
         "bk.askOne": "Back-up van {name} van {date} terugzetten? De voortgang van {here} op dit toestel wordt vervangen. De andere profielen blijven staan. Dit kun je niet ongedaan maken.",
         "bk.askAdd": "{name} uit de back-up van {date} toevoegen aan dit toestel? De andere profielen blijven staan.",
-        "bk.max": "Er staan al {n} profielen op dit toestel. Verwijder eerst een profiel en probeer het opnieuw.",
+        "bk.max": "Dit worden te veel profielen. Erbij komen: {names}. Hier staan al: {here}. Er passen er {n}. Bewaar eerst een back-up, verwijder dan hier een profiel en probeer het opnieuw.",
         "bk.save": "💾 Bewaren",
         "bk.share": "📤 Delen",
         "bk.load": "📂 Terugzetten",
@@ -16203,7 +16203,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
-            const APP_VERSION = '108.0';
+            const APP_VERSION = '108.1';
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             // Visuele effecten (apparaatinstelling): rustige modus = alles uit
             const vfx = (() => {
@@ -24828,11 +24828,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     f.value = '';
                     f.click();
                 });
+                // Namen uit de back-up die hier nog niet staan
+                const bkNew = (b) => bkPlan(b.profiles).plan.filter((x) => !x.tgt).map((x) => x.p.name);
                 // Laat zien wat er teruggezet wordt en vraag om een ja
                 function bkAsk(b) {
                     const date = b.at ? b.at.toLocaleDateString(I18N.locale, { day: 'numeric', month: 'long', year: 'numeric' }) : '?';
                     if (b.many) {
-                        if (!bkPlan(b.profiles).fits) { bkMsg(_t('bk.max', { n: MAX_PROFILES }), 'err'); return; }
+                        if (!bkPlan(b.profiles).fits) { bkMsg(_t('bk.max', { n: MAX_PROFILES, names: bkList(bkNew(b)), here: bkList(profilesData.list.map((p) => p.name)) }), 'err'); return; }
                         bkPending = b;
                         bkEl('bk-confirm-txt').textContent = profilesData.list.length
                             ? _t('bk.askMany', { date, names: bkList(b.names) })
@@ -24844,7 +24846,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     }
                     if (b.one) {
                         const tgt = bkTarget(b.profile);
-                        if (!tgt && profilesData.list.length >= MAX_PROFILES) { bkMsg(_t('bk.max', { n: MAX_PROFILES }), 'err'); return; }
+                        if (!tgt && profilesData.list.length >= MAX_PROFILES) { bkMsg(_t('bk.max', { n: MAX_PROFILES, names: bkList(bkNew(b)), here: bkList(profilesData.list.map((p) => p.name)) }), 'err'); return; }
                         bkPending = b;
                         bkEl('bk-confirm-txt').textContent = tgt
                             ? _t('bk.askOne', { name: b.profile.name, date, here: tgt.name })

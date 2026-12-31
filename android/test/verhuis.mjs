@@ -132,6 +132,9 @@ try {
     check('voortgang is precies gelijk', after === before, `${before.length} tekens`);
     shot('3-profielen');
 
+    check('melding noemt de profielen', await until(a, "!!document.getElementById('mv') && document.querySelector('.mv-txt').textContent.includes(JSON.parse(localStorage.getItem('tafels_profiles_v1')).list[0].name)"));
+    await a.eval("document.getElementById('mv-close').click()");
+
     // 4. Een vreemde link mag niets veranderen
     adb('shell', `am start -a android.intent.action.VIEW -d 'tafelsoefenen://verhuis?c=${'0'.repeat(24)}\\&d=abc' ${PKG}`);
     await sleep(1500);

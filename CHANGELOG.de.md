@@ -6,6 +6,7 @@
 
 - **v108**
   - Fortschritt in das Android-Paket mitnehmen: Jeder Browser hat eigenen Speicher, deshalb zeigt die App jetzt die Browser auf dem Handy und lässt dich wählen, wo sie sucht. Die alte App und die Meldung danach nennen die Profile und sagen, was zu tun ist, wenn eines fehlt.
+  - Die Meldung bei einer Sicherung mit zu vielen Profilen nennt jetzt, wer dazukäme und wer schon da ist.
 
 ## 2026-12-27
 

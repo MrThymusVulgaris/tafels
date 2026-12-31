@@ -6,6 +6,7 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
 
 - **v108**
   - Moving progress to the Android package: every browser has its own storage, so the app now lists the browsers on the phone and lets you choose where to look. The old app and the message afterwards name the profiles and say what to do if one is missing.
+  - The message for a backup with too many profiles now names who would come in and who is already here.
 
 ## 2026-12-27
 
