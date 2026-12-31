@@ -10,7 +10,7 @@ def major = appVersion.group(1).toInteger()
 def minor = appVersion.group(2).toInteger()
 
 // Adres van de oude app in de browser, waar de voortgang vandaan komt.
-def oudeUrl = findProperty('oudeUrl') ?: 'https://mrthymusvulgaris.github.io/tafels/'
+def oudeUrl = findProperty('oudeUrl') ?: 'https://mrthymusvulgaris.github.io/tafels/verhuis.html'
 
 android {
     namespace 'com.tafelsoefenen.app'

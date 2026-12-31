@@ -2,6 +2,14 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-31
+
+- **v108**
+  - Moving progress to the Android package: every browser has its own storage, so the app now lists the browsers on the phone and lets you choose where to look. The old app and the message afterwards name the profiles and say what to do if one is missing.
+  - The message for a backup with too many profiles now names who would come in and who is already here.
+  - The old app now hands over progress from a small page of its own, `verhuis.html`. The service worker of an old version does not know that address, so it always comes fresh from the server; via `index.html` a cached old version without the button could appear first. The page lists the profiles with their level and can also save a backup file.
+  - Packages that still open `index.html` are sent on to that page as well, also when an old version from the cache is on screen.
+
 ## 2026-12-27
 
 - **v106**

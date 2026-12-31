@@ -1,6 +1,6 @@
 // Offline-first service worker: alles wordt bij de eerste keer gecachet,
 // daarna start de app direct en ververst op de achtergrond (stale-while-revalidate).
-const CACHE = 'tafels-v106.0';
+const CACHE = 'tafels-v108.3';
 const ASSETS = [
   './',
   './index.html',
@@ -22,12 +22,19 @@ self.addEventListener('activate', (e) => {
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => k.startsWith('tafels-v') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
+      // Vroeg het Android-pakket om de voortgang en staat er nog een oude versie uit de cache open? Dan door naar de juiste pagina
+      .then(() => self.clients.matchAll({ type: 'window' }))
+      .then((cs) => cs.forEach((c) => {
+        const u = new URL(c.url);
+        if (/[?&]verhuis=/.test(u.search) && !u.pathname.endsWith('/verhuis.html')) c.navigate('./verhuis.html' + u.search).catch(() => {});
+      }))
   );
 });
 
 self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname.endsWith('/verhuis.html')) return;      // altijd vers van de server, zie die pagina
   const cacheP = caches.open(CACHE);
   // Achtergrondverversing altijd bij de server navragen (no-cache): anders kan de browsercache
   // (GitHub Pages: 10 minuten) een oude versie teruggeven en is er na een update twee keer herstarten nodig.

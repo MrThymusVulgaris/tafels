@@ -105,6 +105,9 @@ try {
 
     // 3. Verhuizen: app -> Chrome -> app
     await a.eval("document.getElementById('mv-yes').click()");
+    const browsers = JSON.parse(await a.eval('TafelsApp.browsers()'));
+    check('Chrome staat in de lijst met browsers', browsers.some((b) => b.p === 'com.android.chrome'), JSON.stringify(browsers));
+    if (browsers.length > 1) await a.eval(`document.getElementById('mv-b${browsers.findIndex((b) => b.p === 'com.android.chrome')}').click()`);
     a.close();
     c = await chrome((u) => u.includes('verhuis='));
     check('oude app toont de knop', await until(c, "!!document.getElementById('mv-go')"));
@@ -128,6 +131,9 @@ try {
     const after = await a.eval("JSON.stringify(Object.keys(localStorage).filter((k) => /^tafels_p\\d_(xp|rlog|seenv)$/.test(k)).sort().map((k) => [k, localStorage.getItem(k)]))");
     check('voortgang is precies gelijk', after === before, `${before.length} tekens`);
     shot('3-profielen');
+
+    check('melding noemt de profielen', await until(a, "!!document.getElementById('mv') && document.querySelector('.mv-txt').textContent.includes(JSON.parse(localStorage.getItem('tafels_profiles_v1')).list[0].name)"));
+    await a.eval("document.getElementById('mv-close').click()");
 
     // 4. Een vreemde link mag niets veranderen
     adb('shell', `am start -a android.intent.action.VIEW -d 'tafelsoefenen://verhuis?c=${'0'.repeat(24)}\\&d=abc' ${PKG}`);
