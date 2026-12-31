@@ -5350,16 +5350,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mv.yes": "Yes, bring everything",
         "mv.no": "No, start fresh",
         "mv.wait": "The old app will open. Tap \"Bring everything\" there.",
-        "mv.again": "Try again",
-        "mv.chrome": "Try with Chrome",
+        "mv.pick": "Which browser did you play in?",
+        "mv.pickTxt": "Each browser keeps its own progress. Not sure? Try them one by one. You always see which profiles are there first.",
+        "mv.other": "Look in another browser",
         "mv.backup": "Restore a backup",
         "mv.close": "Close",
         "mv.old": "Bring your progress along",
-        "mv.oldAsk": "This goes to the new app: {names}. Everything stays here too.",
+        "mv.oldAsk": "This goes to the new app: {names}. Everything stays here too. Not your own profiles? Then close this and pick another browser in the new app.",
         "mv.oldGo": "Bring everything",
-        "mv.oldNone": "There is no progress in this browser. Go back to the new app and choose another way.",
+        "mv.oldNone": "There is no progress in this browser. Go back to the new app and pick another browser.",
         "mv.oldBig": "There is too much to bring along this way. Save a backup here and restore it in the new app.",
-        "mv.done": "Done! Your progress is in the new app.",
+        "mv.done": "Done! Brought over: {names}. Missing someone? Go to Backup in the settings.",
         "mv.fail": "That did not work. Try again, or use a backup.",
         "mv.get": "📦 Get it from the old app",
         "mv.saved": "Backup saved as {file}.",
@@ -6242,16 +6243,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mv.yes": "Ja, alles mitnehmen",
         "mv.no": "Nein, neu anfangen",
         "mv.wait": "Die alte App öffnet sich. Tippe dort auf \"Alles mitnehmen\".",
-        "mv.again": "Noch einmal",
-        "mv.chrome": "Mit Chrome versuchen",
+        "mv.pick": "In welchem Browser hast du gespielt?",
+        "mv.pickTxt": "Jeder Browser hat seinen eigenen Fortschritt. Nicht sicher? Probiere sie nacheinander. Du siehst immer zuerst, welche Profile dort sind.",
+        "mv.other": "In einem anderen Browser suchen",
         "mv.backup": "Sicherung zurückholen",
         "mv.close": "Schließen",
         "mv.old": "Nimm deinen Fortschritt mit",
-        "mv.oldAsk": "Das geht in die neue App: {names}. Hier bleibt auch alles erhalten.",
+        "mv.oldAsk": "Das geht in die neue App: {names}. Hier bleibt auch alles erhalten. Nicht deine eigenen Profile? Dann schließe das und wähle in der neuen App einen anderen Browser.",
         "mv.oldGo": "Alles mitnehmen",
-        "mv.oldNone": "In diesem Browser gibt es keinen Fortschritt. Geh zurück zur neuen App und wähle einen anderen Weg.",
+        "mv.oldNone": "In diesem Browser ist kein Fortschritt. Geh zurück zur neuen App und wähle einen anderen Browser.",
         "mv.oldBig": "Das ist zu viel, um es so mitzunehmen. Speichere hier eine Sicherung und hole sie in der neuen App zurück.",
-        "mv.done": "Geschafft! Dein Fortschritt ist in der neuen App.",
+        "mv.done": "Geschafft! Mitgenommen: {names}. Fehlt jemand? Geh in den Einstellungen zu Sicherung.",
         "mv.fail": "Das hat nicht geklappt. Versuche es noch einmal oder nimm eine Sicherung.",
         "mv.get": "📦 Aus der alten App holen",
         "mv.saved": "Sicherung als {file} gespeichert.",
@@ -7141,16 +7143,17 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "mv.yes": "Ja, neem alles mee",
         "mv.no": "Nee, begin nieuw",
         "mv.wait": "De oude app gaat open. Tik daar op \"Neem alles mee\".",
-        "mv.again": "Nog een keer",
-        "mv.chrome": "Probeer met Chrome",
+        "mv.pick": "In welke browser speelde je?",
+        "mv.pickTxt": "Elke browser heeft eigen voortgang. Weet je het niet? Probeer ze één voor één. Je ziet altijd eerst welke profielen er staan.",
+        "mv.other": "Zoek in een andere browser",
         "mv.backup": "Back-up terugzetten",
         "mv.close": "Sluiten",
         "mv.old": "Neem je voortgang mee",
-        "mv.oldAsk": "Dit gaat naar de nieuwe app: {names}. Hier blijft ook alles staan.",
+        "mv.oldAsk": "Dit gaat naar de nieuwe app: {names}. Hier blijft ook alles staan. Zijn dit niet je eigen profielen? Sluit dit dan en kies in de nieuwe app een andere browser.",
         "mv.oldGo": "Neem alles mee",
-        "mv.oldNone": "In deze browser staat geen voortgang. Ga terug naar de nieuwe app en kies een andere manier.",
+        "mv.oldNone": "In deze browser staat geen voortgang. Ga terug naar de nieuwe app en kies een andere browser.",
         "mv.oldBig": "Er staat te veel in om zo mee te nemen. Bewaar hier een back-up en zet die terug in de nieuwe app.",
-        "mv.done": "Gelukt! Je voortgang staat in de nieuwe app.",
+        "mv.done": "Gelukt! Meegenomen: {names}. Mis je iemand? Ga dan in de instellingen naar Back-up.",
         "mv.fail": "Dat lukte niet. Probeer het nog eens, of gebruik een back-up.",
         "mv.get": "📦 Haal op uit de oude app",
         "mv.saved": "Back-up bewaard als {file}.",
@@ -16200,7 +16203,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
-            const APP_VERSION = '106.0';
+            const APP_VERSION = '108.0';
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             // Visuele effecten (apparaatinstelling): rustige modus = alles uit
             const vfx = (() => {
@@ -24881,12 +24884,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
                 bkSync();
                 bkOnShow = () => bkSync();
+                let mvDone = '';
                 try {
                     const done = sessionStorage.getItem('tafels_bkdone');
                     if (done) {
                         sessionStorage.removeItem('tafels_bkdone');
-                        bkMsg(_t(done === 'move' ? 'mv.done' : 'bk.restored'), 'ok');
-                        if (done === 'move') setTimeout(() => showToast(_t('mv.done')), 400);
+                        const mv = done.indexOf('move:') === 0 ? _t('mv.done', { names: done.slice(5) }) : '';
+                        bkMsg(mv || _t('bk.restored'), 'ok');
+                        mvDone = mv;
                     }
                 } catch (e) {}
 
@@ -24931,15 +24936,25 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 }
                 if (APP) {
                     const mvBackup = () => { mvClose(); bkEl('pf-restore').click(); };
-                    const mvGo = (chrome) => {
+                    // Elke browser heeft eigen opslag: staan er meer op de telefoon, laat dan kiezen waar we zoeken
+                    const mvPick = () => {
+                        let l = [];
+                        try { l = JSON.parse(APP.browsers()); } catch (e) {}
+                        if (l.length < 2) { mvGo(''); return; }
+                        mvShow('🔍', _t('mv.pick'), _t('mv.pickTxt'), [
+                            ...l.slice(0, 6).map((b, i) => ['mv-b' + i, b.n, () => mvGo(b.p)]),
+                            ['mv-backup', _t('mv.backup'), mvBackup],
+                            ['mv-close', _t('mv.close'), mvClose]
+                        ]);
+                    };
+                    const mvGo = (browser) => {
                         const code = Array.from(crypto.getRandomValues(new Uint8Array(12)), (x) => x.toString(16).padStart(2, '0')).join('');
                         safeStorage.set(MV_KEY, code);
                         mvWait(_t('mv.wait'));
-                        if (!APP.openOld(code, chrome)) mvWait(_t('mv.fail'));
+                        if (!APP.openOld(code, browser)) mvWait(_t('mv.fail'));
                     };
                     const mvWait = (txt) => mvShow('📦', _t('mv.old'), txt, [
-                        ['mv-again', _t('mv.again'), () => mvGo(false)],
-                        ['mv-chrome', _t('mv.chrome'), () => mvGo(true)],
+                        ['mv-again', _t('mv.other'), mvPick],
                         ['mv-backup', _t('mv.backup'), mvBackup],
                         ['mv-close', _t('mv.close'), mvClose]
                     ]);
@@ -24961,7 +24976,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             return;
                         }
                         if (!bkRestoreOne(b)) { mvWait(_t('mv.fail')); return; }
-                        try { sessionStorage.setItem('tafels_bkdone', 'move'); sessionStorage.removeItem('tafels_resume'); } catch (e) {}
+                        try { sessionStorage.setItem('tafels_bkdone', 'move:' + bkList(b.names)); sessionStorage.removeItem('tafels_resume'); } catch (e) {}
                     };
                     // Antwoorden van de schil
                     window.TafelsAppEvent = (kind, ok, name) => {
@@ -24969,13 +24984,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         else if (kind === 'save') bkMsg(ok ? _t('mv.saved', { file: name }) : '', 'ok');
                         else if (kind === 'fail') bkMsg(_t('bk.fail'), 'err');
                     };
-                    bkEl('bk-move').addEventListener('click', () => mvGo(false));
+                    bkEl('bk-move').addEventListener('click', mvPick);
                     if (!profilesData.list.length && !safeStorage.get(MV_SEEN)) {
                         mvShow('👋', _t('mv.hi'), _t('mv.ask'), [
-                            ['mv-yes', _t('mv.yes'), () => { safeStorage.set(MV_SEEN, '1'); mvGo(false); }],
+                            ['mv-yes', _t('mv.yes'), () => { safeStorage.set(MV_SEEN, '1'); mvPick(); }],
                             ['mv-no', _t('mv.no'), () => { safeStorage.set(MV_SEEN, '1'); mvClose(); }]
                         ]);
                     }
+                    // Net meegenomen: noem de profielen, met een weg verder als er iemand mist
+                    if (mvDone) mvShow('✅', _t('mv.old'), mvDone, [['mv-close', _t('mv.close'), mvClose], ['mv-again', _t('mv.other'), mvPick]]);
                     mvTake();
                 } else {
                     const q = new URLSearchParams(location.search), code = q.get('verhuis') || '', pkg = MV_PKG[q.get('naar') || ''];

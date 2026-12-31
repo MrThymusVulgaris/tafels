@@ -2,6 +2,11 @@
 
 Änderungen an Einmaleins üben (Tafels Oefenen), neueste zuerst, mit einer Liste der technischen Änderungen pro Version. Die Version (`v1.N`) steht in der App, unten auf dem Profilbildschirm und in den Einstellungen. Dies ist die deutsche Übersetzung von `CHANGELOG.md`.
 
+## 2026-12-31
+
+- **v108**
+  - Fortschritt in das Android-Paket mitnehmen: Jeder Browser hat eigenen Speicher, deshalb zeigt die App jetzt die Browser auf dem Handy und lässt dich wählen, wo sie sucht. Die alte App und die Meldung danach nennen die Profile und sagen, was zu tun ist, wenn eines fehlt.
+
 ## 2026-12-27
 
 - **v106**

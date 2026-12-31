@@ -105,6 +105,9 @@ try {
 
     // 3. Verhuizen: app -> Chrome -> app
     await a.eval("document.getElementById('mv-yes').click()");
+    const browsers = JSON.parse(await a.eval('TafelsApp.browsers()'));
+    check('Chrome staat in de lijst met browsers', browsers.some((b) => b.p === 'com.android.chrome'), JSON.stringify(browsers));
+    if (browsers.length > 1) await a.eval(`document.getElementById('mv-b${browsers.findIndex((b) => b.p === 'com.android.chrome')}').click()`);
     a.close();
     c = await chrome((u) => u.includes('verhuis='));
     check('oude app toont de knop', await until(c, "!!document.getElementById('mv-go')"));

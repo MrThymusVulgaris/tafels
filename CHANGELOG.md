@@ -2,6 +2,11 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2026-12-31
+
+- **v108**
+  - Moving progress to the Android package: every browser has its own storage, so the app now lists the browsers on the phone and lets you choose where to look. The old app and the message afterwards name the profiles and say what to do if one is missing.
+
 ## 2026-12-27
 
 - **v106**

@@ -2,6 +2,11 @@
 
 Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van technische wijzigingen. De versie (`v1.N`) staat in de app, onderaan het profielscherm en in de instellingen. Dit is de Nederlandse vertaling van `CHANGELOG.md`.
 
+## 2026-12-31
+
+- **v108**
+  - Voortgang meenemen naar het Android-pakket: elke browser heeft eigen opslag, dus de app toont nu de browsers op de telefoon en laat je kiezen waar hij zoekt. De oude app en de melding na afloop noemen de profielen en zeggen wat je doet als er een mist.
+
 ## 2026-12-27
 
 - **v106**
