@@ -35,7 +35,7 @@ jobs:
         env:
           BASIS: ${{ github.event.pull_request.base.sha }}
         run: |
-          if ! git diff --quiet "$BASIS...HEAD" -- android .github/workflows/android.yml || git diff "$BASIS...HEAD" -- index.html | grep -qE '^[+-].*(TafelsApp|\bAPP\b|\bmv[A-Z]|\bbk[A-Z])'; then
+          if ! git diff --quiet "$BASIS...HEAD" -- android verhuis.html .github/workflows/android.yml || git diff "$BASIS...HEAD" -- index.html | grep -qE '^[+-].*(TafelsApp|\bAPP\b|\bmv[A-Z]|\bbk[A-Z])'; then
             echo "app=ja" >> "$GITHUB_OUTPUT"
           fi
 
@@ -63,10 +63,10 @@ jobs:
           REPO: ${{ github.event.repository.name }}
         run: |
           # Voor de telefoon: haalt de voortgang uit de preview van deze PR (een kopie van de echte app)
-          ./gradlew --no-daemon -q lintDebug assembleDebug -PoudeUrl="https://${EIGENAAR,,}.github.io/$REPO/preview/pr-$NR/"
+          ./gradlew --no-daemon -q lintDebug assembleDebug -PoudeUrl="https://${EIGENAAR,,}.github.io/$REPO/preview/pr-$NR/verhuis.html"
           mkdir -p ../uit && cp app/build/outputs/apk/debug/app-debug.apk ../uit/Tafels-test.apk
           # Voor de proef: een oude app op de bouwcomputer
-          ./gradlew --no-daemon -q assembleDebug -PoudeUrl="http://localhost:8080/index.html"
+          ./gradlew --no-daemon -q assembleDebug -PoudeUrl="http://localhost:8080/verhuis.html"
           cp app/build/outputs/apk/debug/app-debug.apk ../uit/Tafels-proef.apk
       - uses: actions/upload-artifact@v5
         with:

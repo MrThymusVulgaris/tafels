@@ -2,14 +2,20 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
-## 2026-12-30
+## 2026-12-31
 
-- **v107**
+- **v109**
   - New card style: everything looks like cut paper on a coloured table, with flat colours, two embedded fonts and a drawing for every table. It covers every screen, all shop items, cards, dialogs and the combination with the Christmas theme. A switch in the settings turns it on or off; all rules live under one class, so the old style is unchanged.
   - Animations for the card style: the sum is a stack of cards that slide away, wrong answers swing, the round ends with the last sum being cut in two, and particles are paper shapes. Fire, peppers and the boss move in steps, everything else moves smoothly. In a test with a slowed-down processor, drawing during a round takes about half the work of the old style.
   - New sounds for the card style, computed in the app itself: marimba, ukulele, double bass, thumb piano, chimes and whistling. Every sound is set to a fixed loudness for its role, measured the way a phone speaker plays it. Each table has its own note.
   - The four round tracks are played by a small band of the same instruments in the card style. As before, instruments join in as your streak grows. The music of the menu, shop, packs, evening market and bonus round is unchanged.
   - The end of a round runs on a fixed beat in the card style, so picture and music land together.
+  - The screens for bringing progress along in the Android package, and the page `verhuis.html`, follow the card style too.
+- **v108**
+  - Moving progress to the Android package: every browser has its own storage, so the app now lists the browsers on the phone and lets you choose where to look. The old app and the message afterwards name the profiles and say what to do if one is missing.
+  - The message for a backup with too many profiles now names who would come in and who is already here.
+  - The old app now hands over progress from a small page of its own, `verhuis.html`. The service worker of an old version does not know that address, so it always comes fresh from the server; via `index.html` a cached old version without the button could appear first. The page lists the profiles with their level and can also save a backup file.
+  - Packages that still open `index.html` are sent on to that page as well, also when an old version from the cache is on screen.
 
 ## 2026-12-27
 

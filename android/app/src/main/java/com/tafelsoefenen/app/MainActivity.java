@@ -5,6 +5,8 @@ import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -32,12 +34,19 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.webkit.WebViewAssetLoader;
 
+import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 /**
  * Schil om de webapp. index.html zit in het pakket en draait in een WebView; er is geen netwerk nodig.
@@ -251,15 +260,38 @@ public class MainActivity extends ComponentActivity {
 
     /** Wat de webapp aan de schil kan vragen. Deze methodes lopen niet op de hoofdthread. */
     private class Bridge {
+        /** De browsers op deze telefoon, de standaardbrowser eerst: [{"p": pakket, "n": naam}]. Elke browser heeft eigen opslag. */
+        @JavascriptInterface
+        public String browsers() {
+            JSONArray out = new JSONArray();
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com/")).addCategory(Intent.CATEGORY_BROWSABLE);
+            PackageManager pm = getPackageManager();
+            ResolveInfo std = pm.resolveActivity(i, PackageManager.MATCH_DEFAULT_ONLY);
+            String eerst = std == null ? "" : std.activityInfo.packageName;
+            Set<String> gezien = new HashSet<>();
+            List<ResolveInfo> alle = new ArrayList<>(pm.queryIntentActivities(i, PackageManager.MATCH_ALL));
+            alle.sort(Comparator.comparing(r -> !r.activityInfo.packageName.equals(eerst)));
+            for (ResolveInfo r : alle) {
+                String p = r.activityInfo.packageName;
+                if (!gezien.add(p)) continue;
+                try {
+                    out.put(new JSONObject().put("p", p).put("n", r.activityInfo.applicationInfo.loadLabel(pm).toString()));
+                } catch (JSONException e) {
+                    // deze browser overslaan
+                }
+            }
+            return out.toString();
+        }
+
         /** Opent de oude app in de browser, met de code waarmee die de voortgang mag teruggeven. */
         @JavascriptInterface
-        public boolean openOld(String code, boolean chrome) {
+        public boolean openOld(String code, String browser) {
             if (code == null || !code.matches("[0-9a-f]{24}")) return false;
             Uri.Builder u = Uri.parse(BuildConfig.OUDE_URL).buildUpon().appendQueryParameter("verhuis", code);
             if (!BuildConfig.OUDE_NAAR.isEmpty()) u.appendQueryParameter("naar", BuildConfig.OUDE_NAAR);
             Intent i = new Intent(Intent.ACTION_VIEW, u.build());
             i.addCategory(Intent.CATEGORY_BROWSABLE);
-            if (chrome) i.setPackage("com.android.chrome");
+            if (browser != null && !browser.isEmpty()) i.setPackage(browser);
             return start(i);
         }
 

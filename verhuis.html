@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1e1b4b">
+<title>Tafels Oefenen</title>
+<!--
+  Verhuizing naar het Android-pakket, de kant van de oude app. Een losse pagina met een eigen adres:
+  de service worker van een oude versie kent dit adres niet en haalt het dus altijd vers van de server.
+  Via index.html kreeg wie lang niet gespeeld had eerst nog een oude versie uit de cache, zonder deze knop.
+  De pagina leest alleen; ze verandert niets aan de voortgang.
+-->
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 18px; background: #1e1b4b; color: #fff; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+main { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 14px; padding: 22px 18px 18px; border-radius: 24px; background: #312e81; border: 1.5px solid #6366f1; text-align: center; }
+h1 { font-size: 1.3rem; font-weight: 900; line-height: 1.2; }
+p { font-size: 0.95rem; font-weight: 600; line-height: 1.45; color: #e0e7ff; overflow-wrap: anywhere; }
+ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+li { padding: 10px 12px; border-radius: 14px; background: #1e1b4b; font-weight: 800; overflow-wrap: anywhere; }
+button { min-height: 48px; padding: 8px 14px; border-radius: 16px; font: inherit; font-size: 1rem; font-weight: 800; color: #fff; background: #4338ca; border: 1.5px solid #818cf8; cursor: pointer; }
+button.go { color: #422006; background: linear-gradient(180deg, #fde047, #f59e0b); border-color: #fff3b0; }
+button:focus-visible { outline: 3px solid #fde047; outline-offset: 2px; }
+[hidden] { display: none !important; }
+/* Kaartenstijl: zelfde kleuren als de app, met de letters van het toestel */
+.krt body { background: #F8C32B; color: #1C1A19; }
+.krt main { background: #fff; border: 0; border-radius: 0; clip-path: polygon(0 .6%, 99.6% 0, 100% 99.4%, .5% 100%); }
+.krt p { color: #1C1A19; }
+.krt li { background: #F1ECE4; border-radius: 0; }
+.krt button { background: #1C1A19; border: 0; border-radius: 0; clip-path: polygon(0 3%, 100% 0, 99.4% 100%, .5% 97%); }
+.krt button.go { background: #D93A25; color: #fff; }
+</style>
+<script>
+/* Zelfde keuze als de app: kaartenstijl, tenzij uitgezet */
+try { if ((JSON.parse(localStorage.getItem('tafels_vfx_v1')) || {}).krt === false) throw 0; document.documentElement.classList.add('krt'); document.querySelector('meta[name="theme-color"]').content = '#F8C32B'; } catch (e) {}
+</script>
+</head>
+<body>
+<main>
+    <h1 id="titel"></h1>
+    <p id="tekst" role="status"></p>
+    <ul id="lijst" hidden></ul>
+    <button type="button" id="mv-go" class="go" hidden></button>
+    <button type="button" id="mv-file" hidden></button>
+    <p id="onder" hidden></p>
+</main>
+<script>
+(async () => {
+    const T = {
+        nl: {
+            title: 'Neem je voortgang mee', ask: 'Deze profielen staan in deze browser:', level: 'level', go: 'Neem alles mee', file: 'Bewaar als back-upbestand',
+            stay: 'Hier blijft ook alles staan. Zijn dit niet je eigen profielen? Ga terug naar de nieuwe app en kies een andere browser.',
+            none: 'In deze browser staat geen voortgang. Ga terug naar de nieuwe app en kies een andere browser.',
+            big: 'Er staat te veel in om zo mee te nemen. Bewaar een back-upbestand en zet dat terug in de nieuwe app, bij Back-up in de instellingen.',
+            saved: 'Bewaard bij je downloads. Zet het bestand terug in de nieuwe app, bij Back-up in de instellingen.',
+            open: 'Open deze pagina vanuit de nieuwe app, bij Back-up in de instellingen.'
+        },
+        en: {
+            title: 'Bring your progress', ask: 'These profiles are in this browser:', level: 'level', go: 'Bring everything', file: 'Save as a backup file',
+            stay: 'Everything stays here too. Not your own profiles? Go back to the new app and pick another browser.',
+            none: 'There is no progress in this browser. Go back to the new app and pick another browser.',
+            big: 'There is too much to bring over this way. Save a backup file and restore it in the new app, under Backup in the settings.',
+            saved: 'Saved to your downloads. Restore the file in the new app, under Backup in the settings.',
+            open: 'Open this page from the new app, under Backup in the settings.'
+        },
+        de: {
+            title: 'Nimm deinen Fortschritt mit', ask: 'Diese Profile sind in diesem Browser:', level: 'Level', go: 'Alles mitnehmen', file: 'Als Sicherungsdatei speichern',
+            stay: 'Hier bleibt auch alles erhalten. Nicht deine eigenen Profile? Geh zurück zur neuen App und wähle einen anderen Browser.',
+            none: 'In diesem Browser ist kein Fortschritt. Geh zurück zur neuen App und wähle einen anderen Browser.',
+            big: 'Es ist zu viel, um es so mitzunehmen. Speichere eine Sicherungsdatei und stelle sie in der neuen App in den Einstellungen unter Sicherung wieder her.',
+            saved: 'Bei deinen Downloads gespeichert. Stelle die Datei in der neuen App in den Einstellungen unter Sicherung wieder her.',
+            open: 'Öffne diese Seite aus der neuen App, in den Einstellungen unter Sicherung.'
+        }
+    };
+    const $ = (id) => document.getElementById(id);
+    const get = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    const json = (raw) => { try { return JSON.parse(raw); } catch (e) { return null; } };
+    const lang = [get('tafels_lang_v1'), (navigator.language || '').slice(0, 2)].find((l) => T[l]) || 'en', t = T[lang];
+    const show = (id, txt) => { $(id).textContent = txt; $(id).hidden = !txt; };
+    document.documentElement.lang = lang;
+    show('titel', t.title);
+
+    const saved = json(get('tafels_profiles_v1'));
+    const profiles = saved && Array.isArray(saved.list) ? saved.list.filter((p) => p && p.id && p.name) : [];
+    if (!profiles.length) { show('tekst', t.none); return; }
+    show('tekst', t.ask);
+    profiles.forEach((p) => {
+        const li = document.createElement('li'), xp = json(get(`tafels_${p.id}_xp`)) || {};
+        li.textContent = `${p.name} (${t.level} ${Number(xp.level) || 1})`;
+        $('lijst').appendChild(li);
+    });
+    $('lijst').hidden = false;
+
+    // Zelfde vorm als een back-up van alle profielen (v: 3) uit de app
+    const data = {};
+    try {
+        for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (profiles.some((p) => k.indexOf(`tafels_${p.id}_`) === 0)) data[k] = localStorage.getItem(k);
+        }
+    } catch (e) {}
+    const now = new Date(), pad = (x) => String(x).padStart(2, '0');
+    const text = JSON.stringify({ app: 'tafels-oefenen', v: 3, ver: 'verhuis', at: now.toISOString(), profiles, data });
+    show('mv-file', t.file);
+    $('mv-file').addEventListener('click', () => {
+        const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' })), a = document.createElement('a');
+        a.href = url; a.download = `tafels-backup-${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}.txt`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+        show('onder', t.saved);
+    });
+
+    // Het antwoord gaat via een intent die alleen bij ons eigen pakket kan aankomen, met de code waar de nieuwe app om vroeg
+    const q = new URLSearchParams(location.search), code = q.get('verhuis') || '';
+    const pkg = { '': 'com.tafelsoefenen.app', test: 'com.tafelsoefenen.app.test' }[q.get('naar') || ''];
+    if (!/^[0-9a-f]{24}$/.test(code) || !pkg) { show('onder', t.open); return; }
+    try {
+        const u = new Uint8Array(await new Response(new Blob([text]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());
+        let bin = '';
+        for (let i = 0; i < u.length; i += 8192) bin += String.fromCharCode.apply(null, u.subarray(i, i + 8192));
+        const d = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        if (d.length > 200000) throw new Error('te groot');
+        show('mv-go', t.go);
+        show('onder', t.stay);
+        $('mv-go').addEventListener('click', () => { location.href = `intent://verhuis?c=${code}&d=${d}#Intent;scheme=tafelsoefenen;package=${pkg};end`; });
+    } catch (e) { show('onder', t.big); }
+})();
+</script>
+</body>
+</html>
