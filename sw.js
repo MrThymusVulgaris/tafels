@@ -1,6 +1,6 @@
 // Offline-first service worker: alles wordt bij de eerste keer gecachet,
 // daarna start de app direct en ververst op de achtergrond (stale-while-revalidate).
-const CACHE = 'tafels-v108.2';
+const CACHE = 'tafels-v108.3';
 const ASSETS = [
   './',
   './index.html',
@@ -22,6 +22,12 @@ self.addEventListener('activate', (e) => {
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => k.startsWith('tafels-v') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
+      // Vroeg het Android-pakket om de voortgang en staat er nog een oude versie uit de cache open? Dan door naar de juiste pagina
+      .then(() => self.clients.matchAll({ type: 'window' }))
+      .then((cs) => cs.forEach((c) => {
+        const u = new URL(c.url);
+        if (/[?&]verhuis=/.test(u.search) && !u.pathname.endsWith('/verhuis.html')) c.navigate('./verhuis.html' + u.search).catch(() => {});
+      }))
   );
 });
 

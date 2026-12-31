@@ -8,6 +8,7 @@
   - Fortschritt in das Android-Paket mitnehmen: Jeder Browser hat eigenen Speicher, deshalb zeigt die App jetzt die Browser auf dem Handy und lässt dich wählen, wo sie sucht. Die alte App und die Meldung danach nennen die Profile und sagen, was zu tun ist, wenn eines fehlt.
   - Die Meldung bei einer Sicherung mit zu vielen Profilen nennt jetzt, wer dazukäme und wer schon da ist.
   - Die alte App gibt den Fortschritt jetzt über eine eigene kleine Seite weiter, `verhuis.html`. Der Service Worker einer alten Version kennt diese Adresse nicht, also kommt sie immer frisch vom Server; über `index.html` konnte zuerst eine alte Version ohne den Knopf aus dem Cache erscheinen. Die Seite nennt die Profile mit ihrem Level und kann auch eine Sicherungsdatei speichern.
+  - Pakete, die noch `index.html` öffnen, werden ebenfalls zu dieser Seite weitergeleitet, auch wenn eine alte Version aus dem Cache angezeigt wird.
 
 ## 2026-12-27
 
