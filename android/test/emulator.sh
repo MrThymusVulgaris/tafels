@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Start een nagebootste telefoon (standaard Android 16, met Chrome) en draait verhuis.mjs erop.
 # Gebruik, vanuit de hoofdmap van de repo: bash android/test/emulator.sh <proef.apk>
-# De apk moet gebouwd zijn met -PoudeUrl=http://localhost:8080/index.html. Schermbeelden komen in proef/.
+# De apk moet gebouwd zijn met -PoudeUrl=http://localhost:8080/verhuis.html. Schermbeelden komen in proef/.
 set -euo pipefail
 apk=${1:?apk ontbreekt}
 sdk=${ANDROID_HOME:?ANDROID_HOME ontbreekt}

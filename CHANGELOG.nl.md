@@ -7,6 +7,7 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
 - **v108**
   - Voortgang meenemen naar het Android-pakket: elke browser heeft eigen opslag, dus de app toont nu de browsers op de telefoon en laat je kiezen waar hij zoekt. De oude app en de melding na afloop noemen de profielen en zeggen wat je doet als er een mist.
   - De melding bij een back-up met te veel profielen noemt nu wie erbij zou komen en wie er al staat.
+  - De oude app geeft de voortgang nu mee vanaf een eigen kleine pagina, `verhuis.html`. De service worker van een oude versie kent dat adres niet, dus het komt altijd vers van de server; via `index.html` kon eerst een oude versie zonder de knop uit de cache verschijnen. De pagina noemt de profielen met hun level en kan ook een back-upbestand bewaren.
 
 ## 2026-12-27
 

@@ -16203,7 +16203,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
-            const APP_VERSION = '108.1';
+            const APP_VERSION = '108.2';
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             // Visuele effecten (apparaatinstelling): rustige modus = alles uit
             const vfx = (() => {
@@ -24997,6 +24997,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     if (mvDone) mvShow('✅', _t('mv.old'), mvDone, [['mv-close', _t('mv.close'), mvClose], ['mv-again', _t('mv.other'), mvPick]]);
                     mvTake();
                 } else {
+                    // Alleen nog voor het pakket van v1.106.0; nieuwere pakketten openen verhuis.html
                     const q = new URLSearchParams(location.search), code = q.get('verhuis') || '', pkg = MV_PKG[q.get('naar') || ''];
                     if (/^[0-9a-f]{24}$/.test(code) && pkg) {
                         const stop = ['mv-close', _t('mv.close'), mvClose];

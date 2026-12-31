@@ -1,6 +1,6 @@
 // Offline-first service worker: alles wordt bij de eerste keer gecachet,
 // daarna start de app direct en ververst op de achtergrond (stale-while-revalidate).
-const CACHE = 'tafels-v108.1';
+const CACHE = 'tafels-v108.2';
 const ASSETS = [
   './',
   './index.html',
@@ -26,8 +26,9 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname.endsWith('/verhuis.html')) return;      // altijd vers van de server, zie die pagina
   const cacheP = caches.open(CACHE);
   // Achtergrondverversing altijd bij de server navragen (no-cache): anders kan de browsercache
   // (GitHub Pages: 10 minuten) een oude versie teruggeven en is er na een update twee keer herstarten nodig.
