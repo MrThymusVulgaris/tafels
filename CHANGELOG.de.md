@@ -11,6 +11,7 @@
   - Die vier Musikstücke der Runden spielt im Kartenstil eine kleine Band mit denselben Instrumenten. Wie bisher kommen Instrumente dazu, wenn deine Serie wächst. Die Musik im Menü, im Laden, bei den Päckchen, auf dem Abendmarkt und in der Bonusrunde ist unverändert.
   - Das Ende einer Runde läuft im Kartenstil auf einem festen Takt, sodass Bild und Musik zusammenfallen.
   - Auch die Bildschirme zum Mitnehmen des Fortschritts im Android-Paket und die Seite `verhuis.html` folgen dem Kartenstil.
+  - Fortschritt mitnehmen: Das Android-Paket speichert den einmaligen Code jetzt selbst, kurz bevor es den Browser öffnet. Schloss Android die App genau in diesem Moment, war der Code weg und die Antwort der alten App wurde ignoriert.
 - **v108**
   - Fortschritt in das Android-Paket mitnehmen: Jeder Browser hat eigenen Speicher, deshalb zeigt die App jetzt die Browser auf dem Handy und lässt dich wählen, wo sie sucht. Die alte App und die Meldung danach nennen die Profile und sagen, was zu tun ist, wenn eines fehlt.
   - Die Meldung bei einer Sicherung mit zu vielen Profilen nennt jetzt, wer dazukäme und wer schon da ist.

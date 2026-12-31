@@ -58,6 +58,16 @@ async function until(p, expression, tries = 25) {
     for (let i = 0; i < tries; i++, await sleep(400)) { try { if (await p.eval(expression)) return true; } catch (e) { /* pagina laadt */ } }
     return false;
 }
+// Chrome kan eerst vragen of de app geopend mag worden
+async function bevestig() {
+    if (front().includes(PKG)) return;
+    shot('2b-chrome-vraagt');
+    adb('shell', 'uiautomator dump /sdcard/ui.xml');
+    const ui = adb('shell', 'cat /sdcard/ui.xml');
+    const m = /text="(?:Continue|Open|Doorgaan|Openen)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(ui);
+    console.log('Chrome vraagt om bevestiging:', !!m);
+    if (m) { adb('shell', 'input', 'tap', String((+m[1] + +m[3]) / 2), String((+m[2] + +m[4]) / 2)); await sleep(4000); }
+}
 const front = () => adb('shell', 'dumpsys activity activities | grep -E "topResumedActivity|ResumedActivity"').split('\n')[0];
 
 try {
@@ -116,15 +126,7 @@ try {
     await c.eval("document.getElementById('mv-go').click()").catch(() => {});
     c.close();
     await sleep(4000);
-    if (!front().includes(PKG)) {
-        // Chrome kan eerst vragen of de app geopend mag worden
-        shot('2b-chrome-vraagt');
-        adb('shell', 'uiautomator dump /sdcard/ui.xml');
-        const ui = adb('shell', 'cat /sdcard/ui.xml');
-        const m = /text="(?:Continue|Open|Doorgaan|Openen)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(ui);
-        console.log('Chrome vraagt om bevestiging:', !!m);
-        if (m) { adb('shell', 'input', 'tap', String((+m[1] + +m[3]) / 2), String((+m[2] + +m[4]) / 2)); await sleep(4000); }
-    }
+    await bevestig();
     check('terug in de nieuwe app', front().includes(PKG), front());
     a = await app();
     check('profielen staan er', await until(a, "document.querySelectorAll('.pf-main').length === 3"));
@@ -187,6 +189,27 @@ try {
     await sleep(3000);
     shot('6-delen');
     check('deelvenster opent', !front().includes(PKG), front());
+    a.close();
+
+    // 7. Android sluit de app terwijl de browser open staat, voordat de WebView iets op schijf zette
+    adb('shell', `am force-stop ${PKG}`);
+    adb('shell', `am start -W -n ${PKG}/com.tafelsoefenen.app.MainActivity`);
+    a = await app();
+    await until(a, "document.querySelectorAll('.pf-main').length === 3");
+    await a.eval("document.getElementById('bk-move').click()");
+    if (browsers.length > 1) await a.eval(`document.getElementById('mv-b${browsers.findIndex((b) => b.p === 'com.android.chrome')}').click()`);
+    const code = await a.eval("(() => { const c = localStorage.getItem('mv_code'); localStorage.removeItem('mv_code'); return c; })()");
+    a.close();
+    c = await chrome((u) => u.includes('verhuis=' + code));
+    await until(c, "!document.getElementById('mv-go').hidden");
+    adb('shell', `am force-stop ${PKG}`);
+    await c.eval("document.getElementById('mv-go').click()").catch(() => {});
+    c.close();
+    await sleep(4000);
+    await bevestig();
+    a = await app();
+    check('meenemen lukt ook als Android de app sluit', await until(a, "!document.getElementById('bk-confirm').classList.contains('hidden')"));
+    shot('7-na-sluiten');
     a.close();
 } catch (e) {
     check('proef liep door', false, e.stack);

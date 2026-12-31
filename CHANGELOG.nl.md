@@ -11,6 +11,7 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
   - De vier nummers van de rondes worden in de kaartenstijl gespeeld door een bandje met dezelfde instrumenten. Net als eerst komen er instrumenten bij als je reeks groeit. De muziek van het menu, de winkel, de pakjes, de avondmarkt en de bonusronde is ongewijzigd.
   - Het einde van een ronde loopt in de kaartenstijl op een vaste tel, zodat beeld en muziek samenvallen.
   - De schermen voor het meenemen van voortgang in het Android-pakket en de pagina `verhuis.html` volgen ook de kaartenstijl.
+  - Voortgang meenemen: het Android-pakket bewaart de eenmalige code nu zelf, vlak voordat het de browser opent. Sloot Android de app precies op dat moment, dan was de code weg en werd het antwoord van de oude app genegeerd.
 - **v108**
   - Voortgang meenemen naar het Android-pakket: elke browser heeft eigen opslag, dus de app toont nu de browsers op de telefoon en laat je kiezen waar hij zoekt. De oude app en de melding na afloop noemen de profielen en zeggen wat je doet als er een mist.
   - De melding bij een back-up met te veel profielen noemt nu wie erbij zou komen en wie er al staat.

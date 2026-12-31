@@ -17883,7 +17883,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
-            const APP_VERSION = '109.0';
+            const APP_VERSION = '109.1';
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             // Visuele effecten (apparaatinstelling): rustige modus = alles uit
             const vfx = (() => {
@@ -26976,12 +26976,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     const mvTake = async () => {
                         const got = APP.takeMove();
                         if (!got) return;
-                        const cut = got.indexOf(':'), code = safeStorage.get(MV_KEY);
-                        if (!code || got.slice(0, cut) !== code) return;   // niet door deze app gevraagd
+                        // De schil bewaart de code ook: sluit Android de app zodra de browser opent, dan staat hij nog niet in localStorage
+                        const cut = got.indexOf(':');
+                        if (![safeStorage.get(MV_KEY), APP.moveCode()].includes(got.slice(0, cut))) return;   // niet door deze app gevraagd
                         let b = null;
                         try { b = bkParse(await mvUnpack(got.slice(cut + 1))); } catch (e) {}
                         if (!b || !b.many) { mvWait(_t('mv.fail')); return; }
                         try { localStorage.removeItem(MV_KEY); } catch (e) {}
+                        APP.moveDone();
                         if (profilesData.list.length) {
                             // Er is hier al gespeeld: eerst vragen, net als bij een back-up
                             mvClose();

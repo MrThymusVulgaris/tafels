@@ -11,6 +11,7 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
   - The four round tracks are played by a small band of the same instruments in the card style. As before, instruments join in as your streak grows. The music of the menu, shop, packs, evening market and bonus round is unchanged.
   - The end of a round runs on a fixed beat in the card style, so picture and music land together.
   - The screens for bringing progress along in the Android package, and the page `verhuis.html`, follow the card style too.
+  - Bringing progress along: the Android package now stores the one-time code itself, right before it opens the browser. If Android closed the app at that moment, the code was lost and the answer from the old app was ignored.
 - **v108**
   - Moving progress to the Android package: every browser has its own storage, so the app now lists the browsers on the phone and lets you choose where to look. The old app and the message afterwards name the profiles and say what to do if one is missing.
   - The message for a backup with too many profiles now names who would come in and who is already here.
