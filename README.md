@@ -55,10 +55,11 @@ De map `android/` bevat een kleine schil die `index.html` in een zelfstandig And
 
 Alles staat lokaal in de browser (`localStorage`): profielen, statistieken, XP, gekochte spullen en boosterkaarten. Wis je de browsergegevens of verwijder je de app, dan is de voortgang weg. Maak daarom af en toe een back-up in de instellingen (💾 Back-up): dat bewaart het profiel dat nu speelt, of alle profielen tegelijk, met hun voortgang in een bestand dat je op een andere telefoon of in de Play Store-versie weer terugzet (ook meteen vanaf het welkomstscherm). Andere profielen op dat toestel blijven staan. De taalkeuze blijft van het toestel zelf. Statistieken wissen kan ook in de app, in het overzicht met de heatmap.
 
-### Lettertypen en tekeningen van anderen
+### Lettertypen, tekeningen en klanken van anderen
 
 - **Londrina Solid** (Marcelo Magalhães) en **Andika** (SIL International), onder de [SIL Open Font License 1.1](https://openfontlicense.org). In de app zit van beide een deel van de tekens, onder de naam "Kaart Kop" en "Kaart Tekst".
 - **Twemoji** (Twitter en bijdragers), onder [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Een deel van de emoji in de kaartenstijl is daarvan afgeleid en opnieuw ingekleurd.
+- **MuseScore_General** (S. Christian Collins, Michael Cowgill, Frank Wen en anderen), onder de [MIT-licentie](https://opensource.org/license/mit). Korte opnames van marimba, ukelele, contrabas, kalimba, klokjes en handtrommels in de rondemuziek van de kaartenstijl komen uit deze klankbibliotheek. De licentietekst staat in `index.html` bij de opnames.
 
 ---
 
@@ -113,7 +114,8 @@ The `android/` folder holds a small shell that puts `index.html` into a standalo
 
 Everything is stored locally in the browser (`localStorage`): profiles, statistics, XP, purchased items and booster cards. If you clear the browser data or uninstall the app, that progress is gone. So make a backup in the settings now and then (💾 Backup): it saves the current profile, or all profiles at once, with their progress to a file that you can restore on another phone or in the Play Store version (also straight from the welcome screen). Other profiles on that device are left untouched. The language choice stays with the device itself. Statistics can also be cleared inside the app, in the overview with the heatmap.
 
-### Fonts and drawings by others
+### Fonts, drawings and sounds by others
 
 - **Londrina Solid** (Marcelo Magalhães) and **Andika** (SIL International), under the [SIL Open Font License 1.1](https://openfontlicense.org). The app contains part of the characters of both, under the names "Kaart Kop" and "Kaart Tekst".
 - **Twemoji** (Twitter and contributors), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Some of the emoji in the card style are derived from it and recoloured.
+- **MuseScore_General** (S. Christian Collins, Michael Cowgill, Frank Wen and others), under the [MIT licence](https://opensource.org/license/mit). Short recordings of marimba, ukulele, double bass, kalimba, chimes and hand drums in the round music of the card style come from this sound library. The licence text is next to the recordings in `index.html`.
