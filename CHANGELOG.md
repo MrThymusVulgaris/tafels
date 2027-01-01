@@ -2,6 +2,11 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2027-01-01
+
+- **v110**
+  - New Year: the greeting on the start screen now appears once per session instead of every time the screen opens, kept in `sessionStorage`. The countdown to midnight still always runs.
+
 ## 2026-12-31
 
 - **v108**

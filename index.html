@@ -16191,7 +16191,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
-            const APP_VERSION = '108.3';
+            const APP_VERSION = '110.0';
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             // Visuele effecten (apparaatinstelling): rustige modus = alles uit
             const vfx = (() => {
@@ -16854,7 +16854,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             // ================================================================
             // OUD EN NIEUW (verrassing): vuurwerk en een tekst op het startscherm op oudejaarsavond (vanaf 18 uur) en op nieuwjaarsdag.
             // Staat het startscherm open in de laatste tien seconden van het jaar, dan telt de app af en volgt een grote show.
-            // Elke keer dat het startscherm opent (hoogstens eens per 45 s); weg van het startscherm stopt alles.
+            // Elke boodschap komt hoogstens één keer per sessie (sessionStorage: tot de app sluit); weg van het startscherm stopt alles.
+            // Het aftellen hoort bij de klok en gaat altijd door; het telt daarna als de nieuwjaarsboodschap.
             // Bekijken zonder te wachten: ?nieuwjaar achter het adres zet de klok bij het laden op 31 december 23:59:30.
             // ================================================================
             const NY_SHIFT = (() => {
@@ -16866,7 +16867,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             })();
             const nyNow = () => new Date(Date.now() + NY_SHIFT);
             const nyPhase = (d) => ((d.getMonth() === 11 && d.getDate() === 31 && d.getHours() >= 18) ? 'eve' : (d.getMonth() === 0 && d.getDate() === 1) ? 'new' : null);
-            const ny = { last: 0, timers: [], el: null };
+            const ny = { seen: '', timers: [], el: null };
+            // Is boodschap k (bv. 'new2027') deze sessie al geweest? Zo niet, dan telt hij vanaf nu als getoond.
+            function nyOnce(k) {
+                try { ny.seen = sessionStorage.getItem('tafels_ny') || ny.seen; } catch (e) {}
+                if (ny.seen.split(' ').includes(k)) return false;
+                ny.seen = (ny.seen + ' ' + k).trim();
+                try { sessionStorage.setItem('tafels_ny', ny.seen); } catch (e) {}
+                return true;
+            }
             function nyLater(ms, fn) { ny.timers.push(setTimeout(fn, Math.max(0, ms))); }
             function nyClear() {
                 ny.timers.forEach(clearTimeout);
@@ -16895,6 +16904,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 }
             }
             function nyHappy(year, big) {
+                if (!nyOnce('new' + year) && !big) return;
                 nyBanner(_t('ny.new'), `🎆 ${year} 🎆`);
                 nyShow(big ? 16 : 8, big ? 380 : 650);
             }
@@ -16924,9 +16934,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     if (left <= 3600e3) nyLater(left - 10500, nyCountdown);
                     if (left < 16000) return;   // het aftellen komt eraan: geen gewone show ervoor
                 }
-                if (Date.now() - ny.last < 45000) return;
-                ny.last = Date.now();
                 if (ph === 'new') { nyHappy(d.getFullYear(), false); return; }
+                if (!nyOnce('eve' + y)) return;
                 const sub = left >= 3600e3 ? _t('ny.hours', { n: Math.round(left / 3600e3), y }) : _t('ny.mins', { n: Math.max(1, Math.ceil(left / 60e3)), y });
                 nyBanner(_t('ny.eve'), sub);
                 nyShow(6, 700);
