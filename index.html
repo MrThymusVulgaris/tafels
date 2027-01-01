@@ -5208,7 +5208,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         }
         html.krt:not(#_).xmas body { --tafel: #14573A; --op: #fff; --bleek: #1F6B49; --bleek2: #3F8A67; --diep: #0D3F2A; --mut: #D5EADD; --lijn: #fff; }
         html.krt:not(#_).xmas :is(#screen-heatmap, body[data-scr="summary"], .bx-sheet) { --tafel: var(--geel); --op: var(--inkt); --bleek: #FBD867; --bleek2: #FDE9A8; --diep: #C99A12; --mut: #6B4E00; --lijn: var(--inkt); }
-        html.krt:not(#_) body[data-scr="quiz"], html.krt:not(#_) .kt-helft { --tafel: var(--blauw); --op: #fff; --bleek: var(--blauw2); --bleek2: #3E6CB2; --diep: #12315F; --mut: #C9DCF3; --lijn: #fff; }
+        html.krt:not(#_) body[data-scr="quiz"] { --tafel: var(--blauw); --op: #fff; --bleek: var(--blauw2); --bleek2: #3E6CB2; --diep: #12315F; --mut: #C9DCF3; --lijn: #fff; }
         html.krt:not(#_) body[data-scr="boost"] { --tafel: var(--groen); --op: #fff; --bleek: #2B7E55; --bleek2: #4C9A73; --diep: var(--groen2); --mut: #D5EADD; --lijn: #fff; }
         html.krt:not(#_) body[data-scr="market"] { --tafel: var(--blauw); --op: #fff; --bleek: #3A68AE; --bleek2: #6C93CC; --diep: var(--blauw2); --mut: #D5E4F6; --lijn: #fff; }
         html.krt:not(#_) body[data-scr="evening"] { --tafel: var(--inkt); --op: #fff; --bleek: #34302E; --bleek2: #57524d; --diep: #0e0d0c; --mut: #d8d2ca; --lijn: #fff; }
@@ -5412,7 +5412,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         html.krt:not(#_) .question-card[data-diff="hard"] { --qk: var(--roze); --qt: var(--inkt); --qx: var(--rood); }
         html.krt:not(#_) .question-card[data-diff="hard"] .question-math, html.krt:not(#_) .question-card[data-diff="boss"] .question-math { color: var(--qt, #fff); }
         html.krt:not(#_) .question-card[data-diff="boss"] { --qr: var(--groen); --qx: var(--geel); }
-        html.krt:not(#_) body.kt-baas[data-scr="quiz"], html.krt:not(#_) .kt-helft.kt-baas { --tafel: var(--inkt); --bleek: #34302E; --bleek2: #8D8680; }
+        html.krt:not(#_) body.kt-baas[data-scr="quiz"] { --tafel: var(--inkt); --bleek: #34302E; --bleek2: #8D8680; }
         html.krt:not(#_) .question-card[data-diff] .qc-wm { inset: 0; }
         html.krt:not(#_) .qc-wm::before, html.krt:not(#_) .qc-wm::after { display: none !important; }
         html.krt:not(#_) .question-card[data-diff="hard"] .kt-peper { display: block; position: absolute; left: -54px; bottom: -16px; scale: -1 1; width: 78px; height: 78px; transform: rotate(-14deg); transform-origin: 80% 90%; }
@@ -5878,17 +5878,19 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         html.krt:not(#_) .mk-panel .mk-btnprev .mk-tile { width: 56px; height: 70px; font-size: 2rem; }
         /* === het einde van de ronde === */
         html.krt:not(#_) .vx-break .bk-dark { background: var(--roze); }
-        html.krt:not(#_) .vx-break:not(.calm) .bk-dark { opacity: 1; }
-        html.krt:not(#_) .vx-break.rel:not(.calm) .bk-dark, html.krt:not(#_) .vx-break :is(.bk-line, .bk-dot) { display: none; }
-        html.krt:not(#_) .kt-knip { position: absolute; inset: 0; }
-        html.krt:not(#_) .kt-helft { position: absolute; background: #fff; will-change: transform; }
-        html.krt:not(#_) .kt-helft .kt-vlak { position: absolute; inset: 0; background: var(--tafel); color: var(--op); display: flex; flex-direction: column; align-items: stretch; box-sizing: border-box; }
-        html.krt:not(#_) .kt-helft .screen { flex: 1; min-height: 0; }
-        html.krt:not(#_) .kt-helft *, html.krt:not(#_) .kt-helft *::before, html.krt:not(#_) .kt-helft *::after { animation: none !important; transition: none !important; }
+        html.krt:not(#_) .vx-break :is(.bk-line, .bk-dot) { display: none; }
+        html.krt:not(#_) .vx-break { z-index: 70; }
+        html.krt:not(#_) body[data-scr="victory"] { transition: none; }
+        html.krt:not(#_) .kt-dicht { position: absolute; inset: 0; overflow: hidden; }
+        html.krt:not(#_) .kt-dicht > i { position: absolute; top: -4%; height: 108%; width: calc(50% + 32px); background: var(--roze); will-change: transform; }
+        html.krt:not(#_) .kt-dicht > .wit { background: #fff; }
+        html.krt:not(#_) .kt-dicht > .h0 { left: 0; transform: translateX(-104%); }
+        html.krt:not(#_) .kt-dicht > .h1 { right: 0; transform: translateX(104%); }
+        html.krt:not(#_) .vx-break:is(.calm, .rel) .kt-dicht { display: none; }
         html.krt:not(#_) .vx-stage { background: var(--roze); border: 0; box-shadow: none; color: var(--inkt); border-radius: 0; --zon1: #F9C6D1; --zon2: var(--geel); --zon3: #FBD867; margin: calc(-1 * var(--pad, 0px)); overflow: visible; isolation: isolate; transition: none; }
         html.krt:not(#_) .vx-bg { inset: -60px; }
         html.krt:not(#_) .vx-bg > :not(.kt-zon) { display: none; }
-        html.krt:not(#_) .kt-zon { position: absolute; left: calc(var(--cx) + 60px); top: calc(var(--cy) + 60px); width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax; will-change: transform; overflow: visible; }
+        html.krt:not(#_) .kt-zon { position: absolute; left: calc(var(--cx) + 60px); top: calc(var(--cy) + 60px); width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax; will-change: transform; }
         html.krt:not(#_) .kt-geel { visibility: hidden; width: 176vmax; height: 176vmax; margin: -88vmax 0 0 -88vmax; }
         html.krt:not(#_) .vx-hit .kt-geel { visibility: visible; }
         html.krt:not(#_) .vx-hit.vx-rest .kt-roze { visibility: hidden; }
@@ -5977,7 +5979,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         html.krt:not(#_) .vx-head { z-index: 4; }
         html.krt:not(#_) .vx-btn > [aria-hidden] { display: none; }
         html.krt:not(#_) #screen-victory { overflow: visible; }
-        html.krt:not(#_) body[data-scr="victory"]:has(.vx-stage.vx-hit) { --tafel: var(--geel); }
+        html.krt:not(#_) body[data-scr="victory"]:has(.vx-stage.vx-hit) { background: var(--geel) !important; }
         /* === pakje openen === */
         html.krt:not(#_) .bxo { background: var(--groen); color: #fff; --op: #fff; }
         html.krt:not(#_) .bxo-rays { opacity: 1; }
@@ -6090,7 +6092,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         html.krt:not(#_) .bv-stage { background: none; border: 0; border-radius: 0; box-shadow: none; color: var(--inkt); overflow: visible; }
         html.krt:not(#_) .bv-rays { opacity: 1; background: repeating-conic-gradient(#F9C6D1 0 11.25deg, transparent 11.25deg 22.5deg); animation-duration: 60s; }
         html.krt:not(#_) .bv-rays.b { display: none; }
-        html.krt:not(#_) body[data-scr="bonusvictory"]:has(.bv-num.slam, .bv-xp.show) { --tafel: var(--geel); }
+        html.krt:not(#_) body[data-scr="bonusvictory"]:has(.bv-num.slam, .bv-xp.show) { background: var(--geel) !important; }
         html.krt:not(#_) .bv-stage:has(.bv-num.slam, .bv-xp.show) .bv-rays { background: repeating-conic-gradient(#FBD867 0 11.25deg, transparent 11.25deg 22.5deg); }
         html.krt:not(#_) .bv-kicker { font: 400 1.05rem/1.2 var(--txt); letter-spacing: 0; text-transform: none; color: var(--inkt); text-shadow: none; }
         html.krt:not(#_) .bv-head { font: 900 clamp(2rem, 10vw, 2.8rem)/1 var(--kop); color: var(--inkt); text-shadow: none; }
@@ -10614,6 +10616,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 let n = 0;
                 try { n = Number(localStorage.getItem(SLACK_KEY)) || 0; } catch (e) {}
                 if (!n && ((navigator.deviceMemory || 8) <= 3 || (navigator.hardwareConcurrency || 8) <= 4)) n = 1;
+                if (this.krt) n = Math.max(1, n);                                    // kaartenstijl: veel losse noten, dus altijd wat speling
                 return ['balanced', 0.045, 0.08][Math.min(2, this._slack = n)];
             }
             // Telt de browser gaten in het geluid (playbackStats, nieuwere Chrome)? Bij te veel gaten volgende keer een stap ruimer
@@ -10622,7 +10625,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!s || this._slackDone || this._slack >= 2 || c.currentTime < 20) return;
                 const n = s.underrunEvents || 0;
                 if (this._slackN === undefined) { this._slackN = n; return; }       // gaten tijdens het opstarten tellen niet mee
-                if (n - this._slackN < 12) return;
+                if (n - this._slackN < (this.krt ? 4 : 12)) return;
                 this._slackDone = true;
                 try { localStorage.setItem(SLACK_KEY, String(this._slack + 1)); } catch (e) {}
             }
@@ -10750,6 +10753,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             stopAllScheduled() {
+                if (this._stuk) this._stuk();
                 this.activeNodes.forEach((n) => {
                     try { n.stop(); } catch (e) {}
                 });
@@ -10930,11 +10934,26 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 if (!this.ready()) return null;
                 const c = this.ctx, bus = c.createGain(), T0 = t0 || c.currentTime + 0.05;
                 bus.connect(this.sfxBus);
-                try { KT_KLANK[naam](this.ktOrkest(this.ktGroep(bus), T0, KT_NIVEAU[naam][0]), ...a); } catch (e) {}
+                // Niet alle (honderden) noten in één keer: wat binnen een seconde klinkt nu, de rest steeds een stukje vooruit. Anders staat het beeld even stil,
+                // en elke noot die al klaarstaat, kost de geluidsthread rekentijd.
+                let noten = [], tik = 0;
+                const G = this.ktGroep(bus), klaar = () => { clearInterval(tik); noten = []; };
+                const vul = () => {
+                    const tot = c.currentTime - T0 + (document.hidden ? 3 : 1);
+                    while (noten.length && noten[0][3] < tot) { const [naar, soort, x, t, g, pan, r, duur] = noten.shift(); this.ktNoot(G[naar], this.calcBuf(soort, x), T0 + t, g, pan, r, duur); }
+                    if (!noten.length) clearInterval(tik);
+                };
+                try {
+                    KT_KLANK[naam](this.ktOrkest(null, 0, KT_NIVEAU[naam][0], (...n) => { noten.push(n); }), ...a);
+                    noten.sort((x, y) => x[3] - y[3]);
+                    if (!c.startRendering) { tik = setInterval(vul, 120); this._stuk = klaar; this.warm(noten.filter((n) => !this.calcHas(n[1], n[2])).map((n) => [n[1], n[2]])); }
+                    vul();
+                    if (c.startRendering) while (noten.length) { const [naar, soort, x, t, g, pan, r, duur] = noten.shift(); this.ktNoot(G[naar], this.calcBuf(soort, x), T0 + t, g, pan, r, duur); }
+                } catch (e) {}
                 return {
                     t0: T0,
-                    skip: () => { try { const t = c.currentTime; bus.gain.setValueAtTime(1, t); bus.gain.linearRampToValueAtTime(0, t + 0.05); setTimeout(() => this.stopAllScheduled(), 90); setTimeout(() => this.ktSpeel('slot', []), 110); } catch (e) {} },
-                    dispose: () => { try { bus.disconnect(); } catch (e) {} }
+                    skip: () => { klaar(); try { const t = c.currentTime; bus.gain.setValueAtTime(1, t); bus.gain.linearRampToValueAtTime(0, t + 0.05); setTimeout(() => this.stopAllScheduled(), 90); setTimeout(() => this.ktSpeel('slot', []), 110); } catch (e) {} },
+                    dispose: () => { klaar(); try { bus.disconnect(); } catch (e) {} }
                 };
             }
             // Alle klanken van de spelgeluiden alvast uitrekenen (op de rekenthread)
@@ -15178,6 +15197,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             level() { return LEVEL_GAIN[this.intensity] * (this.track.vol || 1); }
 
+            // het tempo loopt op met je reeks
+            tempo() { return this.track.bpm + Math.min(this.streak, 12) * 1.5; }
+
             pickTrack(theme) {
                 let key = theme;
                 if (!MUSIC_TRACKS[key]) {
@@ -15279,7 +15301,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     this.nextTime += sd;
                     this.step = (this.step + 1) % (this.track.steps || 128);
                     if (this.step % 16 === 0) {
-                        this.bpm = this.track.bpm + Math.min(this.streak, 12) * 1.5;
+                        this.bpm = this.tempo();
                         this.delays.forEach((d) => d.delayTime.setTargetAtTime(0.75 * 60 / this.bpm, this.ctx.currentTime, 0.1));
                     }
                 }
@@ -16153,10 +16175,55 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             pulse: 0.82
         };
         class KrtMusicEngine extends MusicEngine {
-            start(...a) { this.loopN = 0; super.start(...a); }
             level() { return super.level() * (KT_BAND[this.trackKey] || 1); }
             rehearse() {}                       // de noten worden al vooraf berekend (zie audio.ktBandWarm)
-            setIntensity(streak) { const p = this.intensity; super.setIntensity(streak); if (this.playing && this.intensity > p) this.opstap(); }
+            setIntensity(streak) { const p = this.intensity; super.setIntensity(streak); if (this.playing && this.intensity !== p) { this.vraag(this.vh); if (this.intensity > p) this.opstap(); } }
+            // ----- halve maten invriezen -----
+            // Het bandje bestaat uit tientallen noten tegelijk, en die moet de telefoon op het moment zelf bij elkaar optellen: haalt hij dat een keer niet,
+            // dan kraakt het geluid. Daarom wordt elke halve maat kort van tevoren op een eigen thread afgespeeld en opgenomen (audio.frozen), en klinkt er
+            // daarna nog maar één geluidje. Is de opname niet op tijd klaar, dan spelen de noten gewoon rechtstreeks, zoals in scheduleStep.
+            start(...a) { this.loopN = 0; this.tot = 0; this.vb = 0; this.vh = null; this.maten = []; super.start(...a); this.vraag(this.vh = { step: 0, loop: 1, bpm: this.bpm }); }
+            stop(cut = true) {
+                super.stop(cut);
+                const t = this.ctx.currentTime;
+                if (cut) (this.maten || []).forEach((g) => { g.gain.setValueAtTime(1, t + 0.15); g.gain.linearRampToValueAtTime(0, t + 0.5); });
+                this.maten = [];
+            }
+            // het tempo van de volgende maat ligt al vast zodra de opname ervan is aangevraagd
+            tempo() { const b = this.vb || super.tempo(); this.vb = 0; return b; }
+            sleutel(h, lvl) { return ['kt', this.trackKey, h.step, lvl, h.bpm, lvl >= 2 ? h.loop % 2 : 0].join('|'); }
+            opname(h, lvl) {
+                return this.ice(this.sleutel(h, lvl), 120 / h.bpm + 1.75, 2, (d, to, t) => {
+                    const sd = 15 / h.bpm, uit = d.ctx.createGain(), end = t + 120 / h.bpm + 1.75;
+                    uit.gain.setValueAtTime(1, end - 0.25); uit.gain.linearRampToValueAtTime(0, end - 0.01);
+                    uit.connect(to);
+                    Object.assign(d, { out: uit, bpm: h.bpm, intensity: lvl, loopN: h.loop, shopBus: null, roomIn: null, whWave: null });
+                    for (let i = 0; i < 8; i++) d.noten(h.step + i, t + 0.02 + i * sd + (i % 2 ? d.track.swing * sd : 0));
+                });
+            }
+            vraag(h) { if (h) try { this.opname(h, this.intensity); } catch (e) {} }
+            scheduleStep(step, t) {
+                if (step === 0) this.loopN++;
+                if (step % 8 === 0) {
+                    const c = this.ctx, h = { step, loop: this.loopN, bpm: this.bpm }, n = (step + 8) % 128;
+                    // op de sterkte van nu, of anders die van zonet (je reeks sprong net omhoog en de nieuwe opname is nog niet klaar)
+                    const buf = this.endAt && t + 120 / this.bpm > this.endAt + 0.05 ? null : this.opname(h, this.intensity) || (this.vl !== this.intensity && this.opname(h, this.vl));
+                    this.vl = this.intensity;
+                    this.tot = 0;
+                    if (buf) {
+                        const src = this.reg(c.createBufferSource()), g = c.createGain();
+                        src.buffer = buf;
+                        src.connect(g); g.connect(this.out);
+                        src.start(this.grid(Math.max(c.currentTime, t - 0.02)));
+                        this.maten.push(g); if (this.maten.length > 4) this.maten.shift();
+                        this.tot = step + 8;
+                    }
+                    if (n % 16 === 0) this.vb = super.tempo();
+                    this.vraag(this.vh = { step: n, loop: this.loopN + (n ? 0 : 1), bpm: n % 16 ? this.bpm : this.vb });
+                }
+                if (step >= this.tot) this.noten(step, t);
+                this.themeBells(step, t);
+            }
             impact() {}
             // een trede hoger: een ukeleleakkoord met een klokje
             opstap() {
@@ -16177,9 +16244,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 n.connect(this.shopIn(soort === 'kast' ? 'kist' : 'bel'));
                 src.start(Math.max(c.currentTime, t + (soort === 'kast' ? 0 : (Math.random() - 0.5) * 0.008)));
             }
-            scheduleStep(step, t) {
+            noten(step, t) {
                 const T = this.track, lvl = this.intensity, bar = Math.floor(step / 16) % 8, s = step % 16, h = T.prog[bar], sd = 15 / this.bpm, V = this.akkoord(h);
-                if (step === 0) this.loopN++;
                 const fluit = this.loopN % 2 === 0;         // om de ronde fluit iemand de melodie
                 if (T.kick[s]) this.hout('kast', 0, t, 0.62 * (s % 4 === 0 ? 1 : 0.8));
                 const bn = T.bass[s];
@@ -16210,7 +16276,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     else { this.hout('marimba', m, t, 0.34, 0.1); this.shopNote(t, { k: 'uke', m: m - 12, d: Math.min(0.9, d), g: 0.12, br: 0.55, ring: 1.1, kt: 1, pan: -0.2 }); }
                     if (lvl >= 3 && l >= 2) this.hout('klok', m + 12 > 98 ? m : m + 12, t, 0.035, 0.35);
                 });
-                this.themeBells(step, t);
             }
         }
 
@@ -16219,6 +16284,29 @@ body.no-motion .xp-hud.level-up::after { display: none; }
          * 3. VISUELE DEELTJES-, XP-MAGNEET-, VUUR- & VUURWERK-ENGINE (HTML5 Canvas)
          * ============================================================================
          */
+        // KAARTENSTIJL: munten, snippers, sterren en vonken staan kant-en-klaar op één klein vel. Steeds opnieuw een vorm uitknippen kost een telefoon
+        // veel, een plaatje neerzetten bijna niets (en van hetzelfde vel gaat alles in één keer naar de videochip).
+        function krtPlaat() {
+            const N = 64, K = ['#D93A25', '#1D4F9C', '#1C6B45', '#F4A3B4', '#F8C32B', '#9FD0E8', '#ffffff'], W = N * 8, H = N * 3;
+            const c = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(W, H) : Object.assign(document.createElement('canvas'), { width: W, height: H }), g = c.getContext('2d');
+            const vorm = (i, j, kleur, p) => { g.fillStyle = kleur; g.beginPath(); p.forEach(([x, y]) => g.lineTo(N * (i + 0.5) + x, N * (j + 0.5) + y)); g.fill(); };
+            const rond = (r, kleur) => { g.fillStyle = kleur; g.beginPath(); g.arc(N * 7.5, N * 0.5, r, 0, 6.2832); g.fill(); };
+            K.forEach((k, i) => {
+                vorm(i, 0, k, [[-20, -16], [17, -20], [20, 14.5], [-14.5, 20]]);
+                vorm(i, 1, k, Array.from({ length: 10 }, (_, n) => { const a = -Math.PI / 2 + n * Math.PI / 5, r = n % 2 ? 12.9 : 28; return [Math.cos(a) * r, Math.sin(a) * r]; }));
+                vorm(i, 2, k, [[-28, -7], [28, -7], [28, 7], [-28, 7]]);
+            });
+            rond(28, '#1C1A19'); rond(22.5, '#F8C32B');
+            krtPlaat.kol = Object.fromEntries(K.map((k, i) => [k, i]));
+            return krtPlaat.vel = c.transferToImageBitmap ? c.transferToImageBitmap() : c;
+        }
+        // kol = kleur (of 7 = munt), rij = 0 snipper, 1 ster, 2 vonk; r = straal, a = draaiing, fx en fy = uitrekking. Zet zelf de stand van het canvas.
+        function krtZet(g, dpr, kol, rij, x, y, r, a, fx, fy) {
+            const im = krtPlaat.vel || krtPlaat(), k = r / 28 * dpr, c = Math.cos(a) * k, s = Math.sin(a) * k;
+            g.setTransform(c * fx, s * fx, -s * fy, c * fy, x * dpr, y * dpr);
+            g.drawImage(im, (kol === 7 ? 7 : krtPlaat.kol[kol] || 0) * 64, rij * 64, 64, 64, -32, -32, 64, 64);
+        }
+
         class FXCore {
             // out.gem(): een edelsteen is aangekomen; out.empty(): er staat niets meer op het canvas
             constructor(canvas, out) {
@@ -16565,34 +16653,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 return m[hex] = h < 0 ? pal[6] : h < 18 || h > 338 ? (lum > 175 ? pal[3] : pal[0]) : h < 65 ? pal[4] : h < 170 ? pal[2] : h < 215 ? pal[5] : h < 265 ? pal[1] : pal[3];
             }
             krtDraw(p) {
-                const ctx = this.ctx, k = p.maxLife ? Math.min(1, p.life / p.maxLife * 4) : 1;
-                ctx.save();
-                ctx.translate(p.x, p.y);
-                if (p.kind === 'coin') {
-                    ctx.scale(k * Math.max(0.25, Math.abs(Math.cos(p.phase))), k);
-                    const s = p.size * 1.3;
-                    ctx.fillStyle = '#1C1A19'; ctx.beginPath(); ctx.arc(0, 0, s, 0, 6.3); ctx.fill();
-                    ctx.fillStyle = '#F8C32B'; ctx.beginPath(); ctx.arc(0, 0, s * 0.82, 0, 6.3); ctx.fill();
-                    ctx.fillStyle = '#1C1A19'; this.krtStar(s * 0.5);
-                } else if (p.kind === 'star' || p.kind === 'gem') {
-                    ctx.rotate(p.rot); ctx.scale(k, k);
-                    ctx.fillStyle = this.kc(p.color); this.krtStar(p.size * (p.kind === 'gem' ? 1.15 : 0.85));
-                } else if (p.kind === 'spark') {
-                    ctx.rotate(Math.atan2(p.vy, p.vx));
-                    ctx.fillStyle = this.kc(p.color); ctx.fillRect(-p.size * 2 * k, -p.size * 0.5, p.size * 4 * k, p.size);
-                } else {
-                    const s = (p.w || p.size * 1.6) * 1.25 * k, f = p.phase === undefined ? 1 : 0.35 + 0.65 * Math.abs(Math.cos(p.rot * 1.4 + p.phase));
-                    ctx.rotate(p.rot || 0); ctx.scale(1, f);
-                    ctx.fillStyle = this.kc(p.color);
-                    ctx.beginPath(); ctx.moveTo(-s * 0.5, -s * 0.4); ctx.lineTo(s * 0.42, -s * 0.5); ctx.lineTo(s * 0.5, s * 0.36); ctx.lineTo(-s * 0.36, s * 0.5); ctx.fill();
-                }
-                ctx.restore();
-            }
-            krtStar(r) {
-                const ctx = this.ctx;
-                ctx.beginPath();
-                for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.46 : r; ctx.lineTo(Math.cos(a) * q, Math.sin(a) * q); }
-                ctx.fill();
+                const k = p.maxLife ? Math.min(1, p.life / p.maxLife * 4) : 1, g = this.ctx, d = this.dpr;
+                if (p.kind === 'coin') krtZet(g, d, 7, 0, p.x, p.y, p.size * 1.3 * k, 0, Math.max(0.25, Math.abs(Math.cos(p.phase))), 1);
+                else if (p.kind === 'star' || p.kind === 'gem') krtZet(g, d, this.kc(p.color), 1, p.x, p.y, p.size * (p.kind === 'gem' ? 1.15 : 0.85) * k, p.rot, 1, 1);
+                else if (p.kind === 'spark') krtZet(g, d, this.kc(p.color), 2, p.x, p.y, p.size * 2, Math.atan2(p.vy, p.vx), k, 1);
+                else krtZet(g, d, this.kc(p.color), 0, p.x, p.y, (p.w || p.size * 1.6) * 0.875 * k, p.rot || 0, 1, p.phase === undefined ? 1 : 0.35 + 0.65 * Math.abs(Math.cos(p.rot * 1.4 + p.phase)));
+                g.setTransform(d, 0, 0, d, 0, 0);
             }
             // schokgolf = een krans van losse stroken die naar buiten springt
             krtWave(sw) {
@@ -17044,14 +17110,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     o.P.push({ kind: op.coin ? 2 : i % 5 === 4 ? 1 : 0, x, y, vx: (rnd() - 0.5) * 2 * sp * (op.coin ? 0.7 : 0.8), vy: -sp * (0.35 + rnd() * 0.85), rot: rnd() * 6.28, vr: (rnd() - 0.5) * 14, ph: rnd() * 6.28, size: op.coin ? 13 : Math.max(7, (op.size || 5) * 1.1) * (0.6 + rnd() * 0.6), life, max: life, d: op.coin ? i * 0.022 : rnd() * 0.08, color: KT[i % 6] });
                 }
             }
-            function ktStar(g, r) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.46 : r; g.lineTo(Math.cos(a) * q, Math.sin(a) * q); } g.fill(); }
-            function ktCoin(g, x, y, s, f) {
-                g.save(); g.translate(x, y); g.scale(Math.max(0.3, f), 1);
-                g.fillStyle = '#1C1A19'; g.beginPath(); g.arc(0, 0, s, 0, 6.3); g.fill();
-                g.fillStyle = '#F8C32B'; g.beginPath(); g.arc(0, 0, s * 0.8, 0, 6.3); g.fill();
-                g.fillStyle = '#1C1A19'; ktStar(g, s * 0.48); g.restore();
-            }
-            function ktStuk(g, s) { g.beginPath(); g.moveTo(-s * 0.5, -s * 0.4); g.lineTo(s * 0.42, -s * 0.5); g.lineTo(s * 0.5, s * 0.36); g.lineTo(-s * 0.36, s * 0.5); g.fill(); }
             function ktFrame(g, dt) {
                 const swap = (A, i) => { A[i] = A[A.length - 1]; A.pop(); };
                 for (let i = o.R.length - 1; i >= 0; i--) {
@@ -17079,7 +17137,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     s.t += dt;
                     const p = s.t / s.dur;
                     if (p >= 1) { swap(o.S, i); continue; }
-                    ktCoin(g, s.x0 + (s.x1 - s.x0) * p + 60 * Math.sin(p * 3.14), s.y0 + (s.y1 - s.y0) * p - 46 * Math.sin(p * 3.14), 13 - 3 * p, Math.abs(Math.cos(p * 5)));
+                    krtZet(g, o.dpr, 7, 0, s.x0 + (s.x1 - s.x0) * p + 60 * Math.sin(p * 3.14), s.y0 + (s.y1 - s.y0) * p - 46 * Math.sin(p * 3.14), 13 - 3 * p, 0, Math.max(0.3, Math.abs(Math.cos(p * 5))), 1);
                 }
                 for (let i = o.P.length - 1; i >= 0; i--) {
                     const p = o.P[i];
@@ -17089,19 +17147,19 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     p.vx *= Math.exp(-0.7 * dt); p.vy += 760 * dt;
                     p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; p.ph += dt * 9;
                     const k = Math.min(1, p.life / p.max * 5), f = Math.abs(Math.cos(p.ph));
-                    if (p.kind === 2) { ktCoin(g, p.x, p.y, p.size * k, f); continue; }
-                    g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.scale(k, p.kind ? k : k * (0.35 + 0.65 * f)); g.fillStyle = p.color;
-                    if (p.kind) ktStar(g, p.size * 0.75); else ktStuk(g, p.size * 1.15);
-                    g.restore();
+                    if (p.kind === 2) krtZet(g, o.dpr, 7, 0, p.x, p.y, p.size * k, 0, Math.max(0.3, f), 1);
+                    else if (p.kind) krtZet(g, o.dpr, p.color, 1, p.x, p.y, p.size * 0.75 * k, p.rot, 1, 1);
+                    else krtZet(g, o.dpr, p.color, 0, p.x, p.y, p.size * 0.8 * k, p.rot, 1, 0.35 + 0.65 * f);
                 }
                 if (o.drift) {
                     for (let i = 0; i < Math.min(14, o.D.length); i++) {
                         const d = o.D[i];
                         d.ph += dt * d.sp; d.y += (34 + d.s * 9) * dt; d.x += Math.sin(d.ph) * 16 * dt;
                         if (d.y > o.H + 20) { d.y = -20; d.x = rnd() * o.W; }
-                        g.save(); g.translate(d.x, d.y); g.rotate(d.ph * 1.4); g.scale(1, 0.4 + 0.6 * Math.abs(Math.cos(d.ph * 1.3))); g.fillStyle = ['#D93A25', '#1D4F9C', '#F4A3B4', '#1C6B45', '#ffffff'][i % 5]; ktStuk(g, 9 + d.s * 2); g.restore();
+                        krtZet(g, o.dpr, ['#D93A25', '#1D4F9C', '#F4A3B4', '#1C6B45', '#ffffff'][i % 5], 0, d.x, d.y, 6.3 + d.s * 1.4, d.ph * 1.4, 1, 0.4 + 0.6 * Math.abs(Math.cos(d.ph * 1.3)));
                     }
                 }
+                g.setTransform(o.dpr, 0, 0, o.dpr, 0, 0);
             }
             const busy = () => !!(o.P.length || o.R.length || o.S.length || o.M.length || o.drift);
             // een lijn die naar zijn kop toe helderder wordt (vier stukjes, zonder verlopen aan te maken)
@@ -17243,7 +17301,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         // De deeltjes op een eigen thread (v101.1): de hoofdthread stuurt alleen opdrachten ("confetti hier"), het rekenen en tekenen
         // gebeurt ernaast. Toetsen en sommen hoeven er dus niet op te wachten, en de deeltjes haperen niet als de app even druk is.
         // FXCore is dezelfde code als op de hoofdthread en mag daarom niets van de pagina gebruiken (geen document of window).
-        const fxWorkerSrc = () => `'use strict';\n${FXCore.toString()}
+        const fxWorkerSrc = () => `'use strict';\n${krtPlaat.toString()}\n${krtZet.toString()}\n${FXCore.toString()}
             ${vxCore.toString()}
             let core = null, seq = 0;
             const out = { gem: () => postMessage(['gem']), empty: () => postMessage(['empty', seq]) };
@@ -17883,7 +17941,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
-            const APP_VERSION = '109.1';
+            const APP_VERSION = '109.2';
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             // Visuele effecten (apparaatinstelling): rustige modus = alles uit
             const vfx = (() => {
@@ -18502,13 +18560,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 anRun(el, calm ? [{ transform: at(0), opacity: 1 }, { transform: at(0), opacity: 1, offset: 0.9 }, { transform: at(0), opacity: 0 }] : [{ transform: `${at(6)} scale(.4) rotate(-12deg)`, easing: 'cubic-bezier(.2, .8, .3, 1)' }, { transform: `${at(0)} scale(1.15) rotate(-4deg)`, offset: Math.min(0.3, 180 / ms) }, { transform: `${at(-8)} rotate(-4deg)`, offset: 0.7, easing: 'cubic-bezier(.6, 0, .9, .5)' }, { transform: `${at(-34)} scale(0) rotate(6deg)` }], { duration: ms });
             };
             // ----- het einde van de ronde (zelfde regie en tijden als altijd, zie startVictorySequence) -----
-            // De laatste som wordt als één vel doorgeknipt, de kist telt op met munten en de klap legt een geel vel neer.
+            // Twee roze vellen schuiven als een gebit dicht over de laatste som, de kist telt op met munten en de klap legt een geel vel neer.
             const vxPal = (L) => (krt.on ? ['krt'] : VX_PAL[L]);
             function krtEind() {
                 if (krt.eind) return krt.eind;
                 const S = KT_SHOP, C = S.C, st = els.victoryStage, one = (q, w, h) => { const e = typeof q === 'string' ? st.querySelector(q) : q; e.insertAdjacentHTML(w, h); };
-                const zon = (f, r, b) => S.rondom(r, () => `<path d="M50 50L${50 - b}-10H${50 + b}Z" fill="${f}"/>`);
-                one('.vx-bg', 'beforeend', `<svg class="kt-zon kt-roze" viewBox="0 0 100 100">${zon('var(--zon1)', 16, 4.8)}</svg><svg class="kt-zon kt-geel" viewBox="0 0 100 100"><g>${S.schulp(40, 49, 4, 'var(--zon2)')}</g>${zon('var(--zon3)', 16, 4.8)}</svg>`);
+                one('.vx-bg', 'beforeend', '<canvas class="kt-zon kt-roze"></canvas><canvas class="kt-zon kt-geel"></canvas>');
+                // de twee vellen: eerst het witte randje van allebei, dan pas het roze. Zo verdwijnt het randje zodra ze elkaar raken.
+                const zig = (k, o) => `polygon(${k ? '100%' : '0'} 0,${Array.from({ length: 17 }, (_, i) => { const x = (i % 2 ? 0 : 52) + o; return `${k ? `${52 - x}px` : `calc(100% - ${x}px)`} ${i * 6.25}%`; }).join(',')},${k ? '100%' : '0'} 100%)`;
+                els.vxBreak.insertAdjacentHTML('beforeend', `<div class="kt-dicht">${[6, 0].map((o) => [0, 1].map((k) => `<i class="h${k}${o ? ' wit' : ''}" style="clip-path:${zig(k, o ? 0 : 6)}"></i>`).join('')).join('')}</div>`);
                 one('.vx-disc', 'afterend', `<svg class="kt-tand" viewBox="0 0 100 100" aria-hidden="true">${S.punten(26, 44, 50, C.r)}</svg><svg class="kt-bord" viewBox="0 0 100 100" aria-hidden="true">${S.schijf(50, C.b)}${S.rondom(20, () => '<path class="t" d="M47.3 5H52.7V13H47.3Z"/>')}</svg>`);
                 one('#vx-chest', 'beforeend', `<svg class="kt-kist" viewBox="0 0 100 100"><g class="kt-repen">${[-52, -35, -18, 0, 18, 35, 52].map((a, i) => `<path transform="rotate(${a} 50 52)" d="M46 50L${i % 2 ? 38 : 40}-46H${i % 2 ? 62 : 60}L54 50Z" fill="${i % 2 ? '#fff' : C.y}"/>`).join('')}</g>`
                     + `<g class="kt-binnen"><path d="M10 46C10 6 90 6 90 46Z" fill="${C.y}"/><path d="M17 46C17 14 83 14 83 46Z" fill="#A82413"/></g><g class="kt-hoop">${[[22, 44], [38, 38], [54, 36], [70, 40], [80, 45], [30, 47], [48, 46], [64, 47]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="11" ry="8" fill="${C.y}" stroke="${C.i}" stroke-width="1.8"/>`).join('')}</g>`
@@ -18516,26 +18576,38 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     + `<g id="kt-dek"><path d="M10 46C10 14 90 14 90 46Z" fill="${C.r}"/><path d="M22 23V46M78 23V46" stroke="${C.y}" stroke-width="8"/></g></svg>`);
                 one('.vx-foot', 'afterbegin', ktSvg('PACK', 'kt-pak'));
                 const q = (x) => st.querySelector(x);
-                return krt.eind = { roze: q('.kt-roze'), geel: q('.kt-geel'), tand: q('.kt-tand'), bord: q('.kt-bord'), tk: [...st.querySelectorAll('.kt-bord .t')], dek: q('#kt-dek') };
+                return krt.eind = { roze: q('.kt-roze'), dicht: [...els.vxBreak.querySelectorAll('.kt-dicht > i')], geel: q('.kt-geel'), tand: q('.kt-tand'), bord: q('.kt-bord'), tk: [...st.querySelectorAll('.kt-bord .t')], dek: q('#kt-dek') };
             }
             // de streepjes op het blauwe bord lopen mee met de telling
             function krtTel(d, v) {
                 const n = d.total ? Math.round(vxClamp(v / d.total, 0, 1) * 20) : 0;
                 if (n !== d.ktN) { d.ktN = n; krtEind().tk.forEach((e, i) => e.classList.toggle('aan', i < n)); }
             }
-            // het vraagscherm als vel papier: twee kopieën met een zigzagrand die elk een kant op vallen
-            function krtKnip() {
-                const r = els.appShell.getBoundingClientRect(), br = els.vxBreak, w = r.width, h = r.height, N = 16;
-                br.querySelectorAll('.kt-knip').forEach((e) => e.remove());
-                const zig = (k, o) => `polygon(${k ? '100%' : '0'} 0,${Array.from({ length: N + 1 }, (_, i) => `${(w / 2 + (i % 2 ? 26 : -26) + (k ? -o : o)).toFixed(1)}px ${(i * h / N).toFixed(1)}px`).join(',')},${k ? '100%' : '0'} 100%)`;
-                const box = document.createElement('div');
-                box.className = 'kt-knip';
-                const bron = screens.quiz.classList.contains('hidden') ? '' : screens.quiz.outerHTML.replace(/ id="(fx|an)[^"]*"/g, '');
-                box.innerHTML = [1, 0].map((k) => `<div class="kt-helft${document.body.classList.contains('kt-baas') ? ' kt-baas' : ''}" style="left:${r.left}px;top:${r.top}px;width:${w}px;height:${h}px;clip-path:${zig(k, 4)};transform-origin:${k ? 100 : 0}% 100%"><div class="kt-vlak" style="clip-path:${zig(k, 0)};padding:${getComputedStyle(els.appShell).padding}">${bron}</div></div>`).join('');
-                br.appendChild(box);
-                const [a, b] = box.children, val = (e, s) => vxAnim(e, [{ transform: 'none' }, { transform: `translate(${5 * s}px, 0) rotate(${1.2 * s}deg)`, offset: 0.35 }, { transform: `translate(${w * 0.85 * s}px, ${h * 0.75}px) rotate(${34 * s}deg)` }], { duration: 640, easing: 'cubic-bezier(.5, 0, .9, .6)', fill: 'forwards' });
-                val(a, 1); val(b, -1);
-                setTimeout(() => box.remove(), 700);
+            // De stralen achter de kist draaien de hele tijd. Als tekening zo groot als dit worden het tientallen megabytes die de telefoon steeds
+            // moet bijwerken; als plaatje van één punt per schermpunt schuift de videochip ze zo rond. Opnieuw getekend als maat of kleur verandert.
+            function krtZon() {
+                const e = krtEind(), cs = getComputedStyle(els.victoryStage), kl = [1, 2, 3].map((n) => cs.getPropertyValue('--zon' + n).trim());
+                const maat = Math.min(1440, Math.ceil(Math.max(window.innerWidth, window.innerHeight) * 1.5)), id = maat + kl.join();
+                if (e.zonId === id) return;
+                e.zonId = id;
+                [[e.roze, kl[0]], [e.geel, kl[2], kl[1]]].forEach(([cv, straal, vel]) => {
+                    cv.width = cv.height = maat;
+                    const g = cv.getContext('2d'), m = maat / 2;
+                    g.translate(m, m);
+                    if (vel) {
+                        // een geel vel met een schulprand
+                        g.fillStyle = vel; g.beginPath(); g.arc(0, 0, m * 0.9, 0, 6.2832); g.fill();
+                        for (let i = 0; i < 40; i++) { const a = i * Math.PI / 20; g.beginPath(); g.arc(Math.cos(a) * m * 0.9, Math.sin(a) * m * 0.9, m * 0.08, 0, 6.2832); g.fill(); }
+                        g.globalCompositeOperation = 'source-atop';
+                    }
+                    g.fillStyle = straal;
+                    for (let i = 0; i < 16; i++) { g.rotate(Math.PI / 8); g.beginPath(); g.moveTo(0, 0); g.lineTo(-m * 0.115, -m * 1.2); g.lineTo(m * 0.115, -m * 1.2); g.fill(); }
+                });
+            }
+            // Twee vellen schuiven dicht over de som. Het zijn effen vlakken, dus ze bewegen vloeiend terwijl het eindscherm eronder wordt opgebouwd.
+            function krtDicht(d) {
+                const ms = Math.max(200, (d.plan.tSwitch - Math.max(0, d.eNow)) * 1000 - 60);
+                krtEind().dicht.forEach((e) => { const s = e.classList.contains('h0') ? -1 : 1; vxAnim(e, [{ transform: `translateX(${104 * s}%)` }, { transform: 'none' }], { duration: ms, easing: 'cubic-bezier(.45, 0, .85, .55)', fill: 'both' }); });
             }
             const KT_IN = 'cubic-bezier(.2, .8, .3, 1)';
             // iets landt vanuit een andere stand, met een klein doorschot
@@ -18547,6 +18619,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
             function krtAnker(d) {
                 const e = krtEind();
+                krtZon();
                 d.core.classList.add('on');
                 const draai = (x, ms, s) => vxAnim(x, [{ rotate: '0deg' }, { rotate: `${360 * s}deg` }], { duration: ms, iterations: Infinity });
                 d.spin = [draai(e.roze, 60000, 1), draai(e.tand, 26000, -1)].filter(Boolean);
@@ -20769,6 +20842,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
 
             /* ---------- de momenten ---------- */
             function vxBreakStart(d) {
+                if (krt.on && !vxCalm()) { els.vxBreak.classList.add('on'); krtDicht(d); return; }
                 // stilstand (hitstop): het speelscherm bevriest op het laatste beeld
                 fx.frozen = true;
                 document.body.classList.add('vx-hitstop');
@@ -20777,8 +20851,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     els.vxBreak.classList.add('calm');
                     void els.vxBreak.offsetWidth;
                     els.vxBreak.classList.add('dim');
-                } else if (krt.on) {
-                    krtKnip();
                 } else {
                     els.appShell.style.transformOrigin = '50% 38%';
                     els.appShell.style.transform = 'scale(1.018)';       // de klap duwt het beeld een tikje naar voren
@@ -20786,6 +20858,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             }
 
             function vxBreakRun(d) {
+                if (krt.on && !vxCalm()) return;                            // (de laatste munten vallen door tot de vellen dicht zijn, zie vxAnchor)
                 fx.frozen = false;
                 document.body.classList.remove('vx-hitstop');
                 fx.clear();
@@ -20908,6 +20981,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 const { stage, plan } = d;
                 const br = els.vxBreak;
                 vxUnpre();
+                if (krt.on) fx.clear();
                 showScreen('victory');
                 if (!d.measured) {                         // normaal al gedaan in de stilstand; dit is de vangnetroute
                     vxFit(d);
@@ -21261,7 +21335,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 d.arc.setAttribute('stroke-dasharray', '100 100');
                 d.arcG.setAttribute('stroke-dasharray', '100 100');
                 d.dot.style.opacity = '0';
-                if (krt.on) els.vxBreak.querySelectorAll('.kt-knip').forEach((x) => x.remove());
                 d.starEls.forEach((el, k) => el.classList.toggle('on', k < rs.stars));
                 d.heading.textContent = d.verdict;
                 if (d.recordText) d.kicker.classList.add('on');
@@ -21542,9 +21615,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 // ----- de momenten -----
                 const at = (t, fn) => d.events.push({ t, fn });
                 at(0, vxBreakStart);
-                at(0.02, vxPrefit);
+                at(krt.on ? 0.07 : 0.02, vxPrefit);
                 at(plan.hitstop, vxBreakRun);
-                at(0.16, vxPremeasure);
+                at(krt.on ? 0.2 : 0.16, vxPremeasure);
                 at(plan.tSwitch, vxAnchor);
                 at(plan.tSwitch + 0.42, vxBreakEnd);
                 at(plan.tSkip, vxSkipReady);
