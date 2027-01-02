@@ -20,6 +20,7 @@ Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van tech
   - Kaartenstijl, sommenscherm: boven de sommenkaart blijft ruimte vrij, zodat de papieren vlammen hoger komen naarmate de reeks groeit en de eindbaas met een grotere kop en bewegende ogen over de rand kijkt. De voortgang naar het cadeautje is een papieren strook met vijf blokjes. Munten hebben een bruine rand in plaats van een zwarte.
   - Startscherm: de knop voor het overzicht is nu in elke stijl een klein raster als symbool, omdat het woord niet altijd paste en werd afgekapt, en ernaast opent een tandwiel meteen de instellingen. De kop past op smalle schermen in alle drie de talen.
   - Startscherm: de knop voor volledig scherm is weg, en de knoppen voor boosters, overzicht en instellingen zijn even groot. Het aantal pakjes staat als label in de hoek van de knop.
+  - Kaartenstijl: terugknoppen, symbolen, tabbladen en andere bijknoppen zijn niet meer zwart op wit, maar zacht papier in een lichte tint van de achtergrond, met donkere tekst in dezelfde kleurfamilie. Het sterke contrast blijft voor de sommen, de cijfertoetsen en de hoofdknop.
 - **v108**
   - Voortgang meenemen naar het Android-pakket: elke browser heeft eigen opslag, dus de app toont nu de browsers op de telefoon en laat je kiezen waar hij zoekt. De oude app en de melding na afloop noemen de profielen en zeggen wat je doet als er een mist.
   - De melding bij een back-up met te veel profielen noemt nu wie erbij zou komen en wie er al staat.
