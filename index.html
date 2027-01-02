@@ -5238,17 +5238,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         /* terugknoppen en ronde knopjes: losse pijl op de tafel */
         html.krt:not(#_) :is(.btn-close-quiz) { background: none !important; border: 0 !important; color: var(--op); font-family: var(--kop); font-weight: 900; font-size: 1rem; }
         /* kleine knoppen (terug, instellingen, overslaan, later) staan op een eigen kaartje, zodat je ziet dat het knoppen zijn */
-        /* Bijknoppen krijgen geen zwart op wit, maar papier in een zachte tint van de tafel met donkere tekst in dezelfde kleur: --knop en --knop-t; gekozen = --aan en --aan-t.
-           Het sterke contrast blijft zo voor de sommen, de cijfertoetsen en de rode hoofdknop. */
+        /* Bijknoppen krijgen geen zwart op wit, maar overal hetzelfde lichtblauwe papier uit het palet (--knop); gekozen = blauw (--aan).
+           Het sterke contrast blijft zo voor de sommen, de cijfertoetsen en de rode hoofdknop. Op de lichtblauwe instellingen is de terugknop geel; op kerstgroen valt blauw weg, daar is gekozen geel. */
         html.krt:not(#_) { --munt: #A85B12; }
-        html.krt:not(#_) body { --knop: #FFE9AE; --knop-t: #4F3606; --aan: #6B430C; --aan-t: #FFF4D6; }
-        html.krt:not(#_) body[data-scr="boost"], html.krt:not(#_).xmas body { --knop: #CFE6D8; --knop-t: #123F2A; --aan: #0B3523; --aan-t: #D5EADD; }
-        html.krt:not(#_) body[data-scr="market"] { --knop: #CFE0F5; --knop-t: #14305F; --aan: var(--blauw2); --aan-t: #fff; }
-        html.krt:not(#_) body[data-scr="evening"] { --knop: #CFC6BA; --knop-t: #2B2522; --aan: #57524d; --aan-t: #fff; }
-        html.krt:not(#_) body[data-scr="settings"] { --knop: #E4F2FA; --knop-t: #17475E; --aan: #2C647F; --aan-t: #fff; }
-        html.krt:not(#_) body[data-scr="profile"], html.krt:not(#_) :is(.bx-sheet, .mk-panel, .bn-intro-card, .reset-confirm) { --knop: #E9E1D3; --knop-t: #463B2D; --aan: #6B5942; --aan-t: #fff; }
-        html.krt:not(#_) body:is([data-scr="victory"], [data-scr="bonusvictory"], [data-scr="champ"], [data-scr="summary"]), html.krt:not(#_) #screen-heatmap { --knop: #FFE9AE; --knop-t: #4F3606; --aan: #6B430C; --aan-t: #FFF4D6; }
-        html.krt:not(#_) .ev-msgsheet { --knop: #CFC6BA; --knop-t: #2B2522; }
+        html.krt:not(#_) body { --knop: var(--lucht); --knop-t: var(--inkt); --aan: var(--blauw); --aan-t: #fff; }
+        html.krt:not(#_).xmas #screen-start { --aan: var(--geel); --aan-t: var(--inkt); }
+        html.krt:not(#_) body[data-scr="settings"] #screen-settings .st-back { --knop: var(--geel); }
         html.krt:not(#_) :is(.st-back, .bx-back, .pf-gear, .mk-back, .ev-back, .bxo-skip, .pf-manage, .btn-sound-footer, .btn-reset-stats, .btn-reset-stats:hover, .bn-later) { background: var(--knop) !important; border: 0 !important; color: var(--knop-t) !important; font: 900 1.1rem/1 var(--kop); letter-spacing: 0; text-decoration: none; clip-path: polygon(0 4%, 99% 0, 100% 97%, 1.2% 100%); }
         html.krt:not(#_) .st-title { font-size: 1.5rem; color: var(--op); font-weight: 900; }
         /* balken: strook papier, geen glans */
@@ -5329,7 +5324,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         html.krt:not(#_) #screen-start .header-actions .btn-boost.btn-boost { font-size: 1.6rem; }
         html.krt:not(#_) .btn-boost.has-packs > span:first-child { left: -5px; }
         }
-        html.krt:not(#_) .hero-profile { background: var(--knop); border: 0; color: var(--inkt); height: 52px; padding: 0 8px 0 6px; gap: 9px; clip-path: var(--schuin1); }
+        html.krt:not(#_) .hero-profile { background: var(--roze); border: 0; color: var(--inkt); height: 52px; padding: 0 8px 0 6px; gap: 9px; clip-path: var(--schuin1); }
         html.krt:not(#_) .hp-avatar.av { width: 42px; height: 42px; background: var(--lucht); font-size: 1.75rem; }
         html.krt:not(#_) .hp-name { color: var(--inkt); font-size: 1.3rem; }
         html.krt:not(#_) .hp-xp { color: var(--inkt); font-family: var(--txt); font-weight: 400; font-size: .8rem; }
@@ -5346,6 +5341,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         html.krt:not(#_) .trk-seg button.on .op { color: var(--geel); }
         html.krt:not(#_) .trk-seg small { color: var(--knop-t); font-family: var(--kop); font-weight: 900; font-size: 1.05rem !important; }
         html.krt:not(#_) .trk-seg button.on small { color: var(--geel); }
+        html.krt:not(#_).xmas #screen-start .trk-seg button.on .op { color: var(--rood); }
+        html.krt:not(#_).xmas #screen-start .trk-seg button.on small { color: var(--inkt); }
+        html.krt:not(#_) .hero-profile .hp-bar { background: #fff; }
         html.krt:not(#_) .trk-seg em { background: var(--rood); color: #fff; font-family: var(--kop); font-size: .85rem; }
         html.krt:not(#_) #screen-start .tables-heading { color: var(--op); font-family: var(--kop); font-weight: 900; font-size: 1.15rem; }
         html.krt:not(#_) #screen-start .mastery-total { color: var(--mut); font-family: var(--txt); font-weight: 700; font-size: .85rem; }
@@ -5885,11 +5883,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         html.krt:not(#_) .pp-hero .kt-au { --avk: #fff; }
         html.krt:not(#_) .bxs-hint { color: var(--inkt); font: 400 1.05rem/1.2 var(--txt); font-palette: --ktinkt; }
         html.krt:not(#_) #pf-manage { font-palette: --ktinkt; }
-        /* tandwiel en schuifjes in de tekstkleur van de knop */
-        html.krt:not(#_) :is(#btn-open-settings, .pf-gear) { font-palette: --ktbruin; }
-        html.krt:not(#_).xmas :is(#btn-open-settings, .pf-gear) { font-palette: --ktgroen; }
-        @font-palette-values --ktbruin { font-family: 'Kaart Emoji'; override-colors: 1 #4F3606; }
-        @font-palette-values --ktgroen { font-family: 'Kaart Emoji'; override-colors: 1 #123F2A; }
         @font-palette-values --ktinkt { font-family: 'Kaart Emoji'; override-colors: 21 #1C1A19; }
         html.krt:not(#_) .heatmap-detail :is(.hd-need, .hd-count) { color: var(--rood); }
         html.krt:not(#_) .heatmap-detail .hd-time { color: var(--groen); }
@@ -18162,7 +18155,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
-            const APP_VERSION = '109.7';
+            const APP_VERSION = '109.8';
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             // Visuele effecten (apparaatinstelling): rustige modus = alles uit
             const vfx = (() => {
