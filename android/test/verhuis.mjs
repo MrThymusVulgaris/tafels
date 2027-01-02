@@ -68,6 +68,10 @@ async function bevestig() {
     console.log('Chrome vraagt om bevestiging:', !!m);
     if (m) { adb('shell', 'input', 'tap', String((+m[1] + +m[3]) / 2), String((+m[2] + +m[4]) / 2)); await sleep(4000); }
 }
+// Kort na de eerste start van de telefoon ververst Google Play-services zichzelf. Android sluit dan elke app mee af die
+// er op dat moment iets van gebruikt (hier: een lettertype). Dat ligt niet aan de app, dus alleen dan start de proef hem opnieuw.
+const pid = () => adb('shell', `pidof ${PKG} || true`);
+const meegesleept = (p, log) => log.split('\n').some((l) => l.includes(`Killing ${p}:${PKG}/`) && l.includes('in dying proc com.google.android.gms'));
 const front = () => adb('shell', 'dumpsys activity activities | grep -E "topResumedActivity|ResumedActivity"').split('\n')[0];
 
 try {
@@ -103,6 +107,7 @@ try {
 
     // 2. De nieuwe app: leeg, stelt de vraag
     adb('shell', `am start -W -n ${PKG}/com.tafelsoefenen.app.MainActivity`);
+    const eerste = pid();
     let a = await app();
     check('app start uit het pakket', await until(a, "!!document.getElementById('mv-yes')"), a.url);
     check('vraag in de taal van de telefoon', await a.eval("document.getElementById('mv-yes').textContent") === 'Yes, bring everything');
@@ -111,6 +116,14 @@ try {
     check('changelog leesbaar', await a.eval("fetch('./CHANGELOG.nl.md').then((r) => r.ok)"));
     check('geen internettoestemming', !adb('shell', 'dumpsys', 'package', PKG).includes('android.permission.INTERNET'));
     await sleep(6000);
+    if (pid() !== eerste && meegesleept(eerste, adb('logcat', '-d', '-s', 'ActivityManager:I'))) {
+        console.log('Google Play-services herstartte en Android sloot de app mee af: app opnieuw gestart');
+        a.close();
+        adb('shell', `am start -W -n ${PKG}/com.tafelsoefenen.app.MainActivity`);
+        a = await app();
+        check('app start opnieuw', await until(a, "!!document.getElementById('mv-yes')"));
+        await sleep(6000);
+    }
     shot('1-vraag');
 
     // 3. Verhuizen: app -> Chrome -> app
