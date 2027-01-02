@@ -5216,8 +5216,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         html.krt:not(#_) body[data-scr="boost"] { --tafel: var(--groen); --op: #fff; --bleek: #2B7E55; --bleek2: #4C9A73; --diep: var(--groen2); --mut: #D5EADD; --lijn: #fff; }
         html.krt:not(#_) body[data-scr="market"] { --tafel: var(--blauw); --op: #fff; --bleek: #3A68AE; --bleek2: #6C93CC; --diep: var(--blauw2); --mut: #D5E4F6; --lijn: #fff; }
         html.krt:not(#_) body[data-scr="evening"] { --tafel: var(--inkt); --op: #fff; --bleek: #34302E; --bleek2: #57524d; --diep: #0e0d0c; --mut: #d8d2ca; --lijn: #fff; }
-        html.krt:not(#_) body[data-scr="settings"], html.krt:not(#_) body[data-scr="profile"] { --tafel: var(--lucht); --op: var(--inkt); --bleek: #C5E3F2; --bleek2: #E1F1F9; --diep: #4F93B5; --mut: #1B4A60; }
-        html.krt:not(#_) body[data-scr="profile"] { --tafel: #fff; --bleek: #F1EDE6; --bleek2: #F8F5F0; --diep: #CFC8BD; --mut: #57524d; }
+        html.krt:not(#_) body[data-scr="settings"] { --tafel: var(--lucht); --op: var(--inkt); --bleek: #C5E3F2; --bleek2: #E1F1F9; --diep: #4F93B5; --mut: #1B4A60; }
+        html.krt:not(#_) body[data-scr="profile"] { --tafel: var(--roze); --op: var(--inkt); --bleek: #F8C3CE; --bleek2: #FBDDE3; --diep: #C96F84; --mut: #6B2032; }
         html.krt:not(#_) body[data-scr="victory"], html.krt:not(#_) body[data-scr="bonusvictory"] { --tafel: var(--roze); --op: var(--inkt); --bleek: #F9C6D0; --bleek2: #FCE0E6; --diep: #C96A80; --mut: #6E2436; }
         html.krt:not(#_) body[data-scr="bonus"] { --tafel: var(--inkt); --op: #fff; --bleek: #34302E; --bleek2: #57524d; --diep: #0e0d0c; --mut: #d8d2ca; --lijn: #fff; }
         html.krt:not(#_), html.krt:not(#_) body { background: var(--tafel) !important; }
@@ -5623,11 +5623,13 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         html.krt:not(#_) .pp-stat { background: none; border: 0; border-top: 2px solid var(--inkt); align-items: flex-start; padding: 6px 0 9px; text-align: left; }
         html.krt:not(#_) .pp-stat:nth-child(-n+3) { border-top: 0; }
         html.krt:not(#_) .pp-s-ico { display: none; }
-        html.krt:not(#_) .pp-s-val, html.krt:not(#_) .pp-stat.empty .pp-s-val { color: var(--rood); font-family: var(--kop); font-weight: 900; font-size: 1.6rem; line-height: 1.1; }
-        html.krt:not(#_) .pp-stat.empty .pp-s-val { color: #b9b2a8; }
+        html.krt:not(#_) .pp-s-val, html.krt:not(#_) .pp-stat.empty .pp-s-val { color: var(--blauw); font-family: var(--kop); font-weight: 900; font-size: 1.6rem; line-height: 1.1; }
+        html.krt:not(#_) .pp-stat.empty .pp-s-val { color: #A87C0C; }
         html.krt:not(#_) .pp-s-lab { color: var(--inkt); font-size: .82rem; font-weight: 400; text-align: left; }
-        html.krt:not(#_) body[data-scr="profile"] .st-card { padding-left: 4px; padding-right: 4px; background: none; clip-path: none; }
-        html.krt:not(#_) .pp-market { background: var(--geel); border: 0; color: var(--inkt); clip-path: var(--schuin1); padding: 14px 16px; }
+        /* roze tafel (zoals de spelerkaart op het startscherm) met een eigen kleur per deel; een link heeft de kleur van het scherm waar hij heen gaat */
+        html.krt:not(#_) body[data-scr="profile"] #pp-champ { padding: 4px 0 2px; background: none; clip-path: none; }
+        html.krt:not(#_) body[data-scr="profile"] #pp-champ + .st-card { background: var(--geel); clip-path: var(--schuin3); padding: 14px 16px 10px; }
+        html.krt:not(#_) .pp-market { background: var(--blauw); border: 0; color: #fff; clip-path: var(--schuin1); padding: 14px 16px; }
         html.krt:not(#_) .pp-m-txt b { font-family: var(--kop); font-weight: 900; font-size: 1.5rem; line-height: 1.1; }
         html.krt:not(#_) .pp-m-txt small, html.krt:not(#_) .pp-evening .pp-m-txt small { color: inherit; font-size: .9rem; font-weight: 400; }
         html.krt:not(#_) .pp-m-ico { filter: none !important; }
@@ -5638,15 +5640,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         html.krt:not(#_) .pp-ev-go { color: #fff; font-family: var(--kop); }
         html.krt:not(#_) .pp-evening.is-new::after { background: var(--rood); color: #fff; font-family: var(--kop); font-weight: 900; font-size: .9rem; }
         html.krt:not(#_) .pp-eve-list { background: #34302E; border: 0; }
-        html.krt:not(#_) .pp-menu { background: none; }
+        html.krt:not(#_) body[data-scr="profile"] .pp-menu { background: var(--lucht); clip-path: var(--schuin2); padding: 4px 16px; }
         html.krt:not(#_) .pp-link { color: var(--inkt); font-family: var(--kop); font-weight: 900; font-size: 1.25rem; }
         html.krt:not(#_) .pp-link + .pp-link { border-top: 2px solid var(--inkt); }
         html.krt:not(#_) .pp-l-go { color: var(--rood); font-family: var(--kop); }
         /* bekers */
-        html.krt:not(#_) .pp-cup { background: var(--inkt); border: 0; color: #fff; }
+        html.krt:not(#_) .pp-cup { background: var(--blauw); border: 0; color: #fff; }
         html.krt:not(#_) .pp-cup :is(b, .pp-ct b) { font-family: var(--kop); font-weight: 900; font-size: 1.1rem; }
         html.krt:not(#_) .pp-cup small, html.krt:not(#_) .pp-ct small { color: inherit; font-size: .82rem; }
-        html.krt:not(#_) .pp-cbar { background: #6E6761; height: 10px; }
+        html.krt:not(#_) .pp-cbar { background: #6C8CC0; height: 10px; }
         /* === overzicht === */
         html.krt:not(#_) :is(#screen-heatmap .modal-card, #screen-summary .card) { background: none; border: 0; padding: 0; }
         html.krt:not(#_) .modal-backdrop#screen-heatmap { background: var(--geel); }
@@ -5897,6 +5899,14 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         html.krt:not(#_) #screen-summary .mistake-chip .bad { color: var(--rood); }
         html.krt:not(#_) #screen-summary .mistake-chip .good { color: var(--groen); }
         html.krt:not(#_) .sh-msg-ico { filter: none; }
+        /* prestige op de profielpagina: starten = groen, stand = wit, terugdraaien = lichtblauw */
+        html.krt:not(#_) :is(.pr-start, .pr-info, .pr-undo) { border: 0; border-radius: 0; box-shadow: none; text-shadow: none; clip-path: var(--schuin3); animation: none; }
+        html.krt:not(#_) .pr-start { background: var(--groen); color: #fff; }
+        html.krt:not(#_) .pr-info { background: #fff; color: var(--inkt); }
+        html.krt:not(#_) .pr-undo { background: var(--knop); color: var(--knop-t); }
+        html.krt:not(#_) :is(.pr-start, .pr-info, .pr-undo) b { color: inherit; font: 900 1.3rem/1.15 var(--kop); }
+        html.krt:not(#_) :is(.pr-start, .pr-info, .pr-undo) small { color: inherit; font: 400 .9rem/1.3 var(--txt); }
+        html.krt:not(#_) :is(.pr-start, .pr-undo)::before, html.krt:not(#_) :is(.pr-start, .pr-undo)::after { display: none; }
         /* vlakkleur per boosterkaart en avonditem: de kleur die het meest afsteekt bij het icoon (gekozen met een script) */
         html.krt:not(#_) :is([data-id="xp10"], [data-id="sprint50"], [data-id="chest2"], [data-id="fasthard"], [data-id="star100"], [data-id="xp100"], [data-id="hot"], [data-id="time300"], [data-id="total40"], [data-id="ev_sleutel"]) { --kv: var(--inkt); }
         html.krt:not(#_) :is([data-id="speed50"], [data-id="last"], [data-id="speed100"], [data-id="speed200"], [data-id="chest3"], [data-id="perftime"], [data-id="chest5"], [data-id="ev_veer"], [data-id="ev_klokje"], [data-id="ev_oog"]) { --kv: var(--blauw); }
@@ -6707,9 +6717,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.bewegende_animaties": "Moving animations",
         "h.pulserende_knoppen_sterren_randen_na": "Pulsing buttons, stars, frames, names",
         "h.kerstsfeer": "🎄 Christmas",
-        "h.krt": "🎨 Classic style",
+        "h.krt": "🎨 Classic design",
         "h.krt_s": "The night sky from before instead of cut paper",
-        "h.krt_a": "Classic style",
+        "h.krt_a": "Classic design",
         "h.kerstthema": "Christmas",
         "h.eenhoorn": "🦄 Rainbow Unicorn",
         "h.eenhoornthema": "Rainbow Unicorn",
@@ -7597,9 +7607,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.bewegende_animaties": "Bewegte Animationen",
         "h.pulserende_knoppen_sterren_randen_na": "Pulsierende Knöpfe, Sterne, Rahmen, Namen",
         "h.kerstsfeer": "🎄 Weihnachten",
-        "h.krt": "🎨 Klassischer Stil",
+        "h.krt": "🎨 Klassisches Design",
         "h.krt_s": "Der Sternenhimmel von früher statt geschnittenem Papier",
-        "h.krt_a": "Klassischer Stil",
+        "h.krt_a": "Klassisches Design",
         "h.kerstthema": "Weihnachten",
         "h.eenhoorn": "🦄 Regenbogen-Einhorn",
         "h.eenhoornthema": "Regenbogen-Einhorn",
@@ -8484,9 +8494,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.bewegende_animaties": "Bewegende animaties",
         "h.pulserende_knoppen_sterren_randen_na": "Pulserende knoppen, sterren, randen, namen",
         "h.kerstsfeer": "🎄 Kerstsfeer",
-        "h.krt": "🎨 Klassieke stijl",
+        "h.krt": "🎨 Klassieke vormgeving",
         "h.krt_s": "De sterrenhemel van vroeger in plaats van geknipt papier",
-        "h.krt_a": "Klassieke stijl",
+        "h.krt_a": "Klassieke vormgeving",
         "h.kerstthema": "Kerstsfeer",
         "h.eenhoorn": "🦄 Regenboog-eenhoorn",
         "h.eenhoornthema": "Regenboog-eenhoorn",
@@ -8723,7 +8733,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             var on = (typeof v.xmas === 'boolean' && v.xmasY === y) ? v.xmas : ((m === 11 && day >= 20) || (m === 0 && day <= 6));
             if (on) document.documentElement.classList.add('xmas');
         } catch (e) {}
-        /* Stijl: wie de app voor het eerst opent, krijgt de kaartenstijl (krt). Wie er al mee speelde, houdt de klassieke stijl (indigo sterrenhemel).
+        /* Stijl: wie de app voor het eerst opent, krijgt de kaartenstijl (krt). Wie er al mee speelde, houdt de klassieke vormgeving (indigo sterrenhemel).
            Dat leggen we hier één keer vast, vóórdat de app zelf iets bewaart; daarna telt alleen de schakelaar in de instellingen. */
         var krt = true;
         try {
@@ -9128,17 +9138,15 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             <button type="button" id="st-vfx-motion" class="st-sw" role="switch" aria-checked="true" data-st="motion" aria-label="Bewegende animaties"><i></i></button>
                         </div>
                     </div>
-                    <div class="st-card krt-card">
-                        <div class="st-row">
-                            <span class="st-label">🎨 Klassieke stijl<small>De sterrenhemel van vroeger in plaats van geknipt papier</small></span>
-                            <button type="button" id="st-krt" class="st-sw" role="switch" aria-checked="false" data-st="krt" aria-label="Klassieke stijl"><i></i></button>
-                        </div>
-                    </div>
                     <div class="st-card xm-card">
                         <svg class="xm-cane xc-set" viewBox="0 0 44 104" aria-hidden="true"><use href="#xm-cane-s"/></svg>
                         <div class="st-row">
                             <span class="st-label xm-lbl">🎄 Kerstsfeer</span>
                             <button type="button" id="st-xmas" class="st-sw" role="switch" aria-checked="false" data-st="xmas" aria-label="Kerstsfeer"><i></i></button>
+                        </div>
+                        <div class="st-row">
+                            <span class="st-label">🎨 Klassieke vormgeving<small>De sterrenhemel van vroeger in plaats van geknipt papier</small></span>
+                            <button type="button" id="st-krt" class="st-sw" role="switch" aria-checked="false" data-st="krt" aria-label="Klassieke vormgeving"><i></i></button>
                         </div>
                     </div>
                     <div id="st-uni-card" class="st-card uni-card hidden">
@@ -18169,7 +18177,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
-            const APP_VERSION = '109.9';
+            const APP_VERSION = '109.10';
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             // Visuele effecten (apparaatinstelling): rustige modus = alles uit
             const vfx = (() => {
@@ -18713,7 +18721,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 fx.krt = on;
                 if (on) { krtTiles(); krtQuiz(); krtKnoppen(); krtEind(); krtPakje(); }
             }
-            const KT_TOP = { quiz: '#1D4F9C', boost: '#1C6B45', market: '#1D4F9C', evening: '#1C1A19', bonus: '#1C1A19', settings: '#9FD0E8', profile: '#9FD0E8', victory: '#F4A3B4', bonusvictory: '#F4A3B4' };
+            const KT_TOP = { quiz: '#1D4F9C', boost: '#1C6B45', market: '#1D4F9C', evening: '#1C1A19', bonus: '#1C1A19', settings: '#9FD0E8', profile: '#F4A3B4', victory: '#F4A3B4', bonusvictory: '#F4A3B4' };
             // ----- de som: stapel kaarten, voortgang in blokjes, monster, peper en vlammen -----
             const KT_VLAM = 'M4 40C2 26 10 22 12 8 20 14 22 20 21 26 26 20 28 12 27 2 38 12 44 26 40 40Z';
             function krtQuiz() {
@@ -26584,9 +26592,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                           en: '🎨 There is a new style: the app as cut paper, with a picture for every table and music on marimba and ukulele!',
                           de: '🎨 Es gibt einen neuen Stil: die App als geschnittenes Papier, mit einem eigenen Bild für jede Reihe und Musik auf Marimba und Ukulele!' },
                         { if: 'oud',
-                          nl: '⚙️ Uitproberen? Zet "Klassieke stijl" uit in de instellingen. Terug kan altijd.',
-                          en: '⚙️ Want to try it? Turn off "Classic style" in the settings. You can always switch back.',
-                          de: '⚙️ Ausprobieren? Schalte „Klassischer Stil“ in den Einstellungen aus. Zurück geht immer.' },
+                          nl: '⚙️ Uitproberen? Zet "Klassieke vormgeving" uit in de instellingen. Terug kan altijd.',
+                          en: '⚙️ Want to try it? Turn off "Classic design" in the settings. You can always switch back.',
+                          de: '⚙️ Ausprobieren? Schalte „Klassisches Design“ in den Einstellungen aus. Zurück geht immer.' },
                         { if: 'krt',
                           nl: '🎨 De app ziet er nu uit als geknipt papier! Elke tafel heeft een eigen plaatje.',
                           en: '🎨 The app now looks like cut paper! Every table has its own picture.',
@@ -26596,9 +26604,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                           en: '🎵 New sounds and music on marimba and ukulele. Try tapping all the tables!',
                           de: '🎵 Neue Klänge und Musik auf Marimba und Ukulele. Tippe mal alle Reihen an!' },
                         { if: 'krt',
-                          nl: '⚙️ Liever de sterrenhemel terug? Zet "Klassieke stijl" aan in de instellingen.',
-                          en: '⚙️ Want the night sky back? Turn on "Classic style" in the settings.',
-                          de: '⚙️ Lieber den Sternenhimmel zurück? Schalte „Klassischer Stil“ in den Einstellungen ein.' }
+                          nl: '⚙️ Liever de sterrenhemel terug? Zet "Klassieke vormgeving" aan in de instellingen.',
+                          en: '⚙️ Want the night sky back? Turn on "Classic design" in the settings.',
+                          de: '⚙️ Lieber den Sternenhimmel zurück? Schalte „Klassisches Design“ in den Einstellungen ein.' }
                     ] },
                     { v: 99, items: [
                         { if: 'dv',
@@ -26779,7 +26787,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 setSw('st-vfx-motion', vfx.motion);
                 setSw('st-eco', eco.mode === 'aan' || eco.mode === 'auto');
                 setSw('st-calm', !vfx.particles && !vfx.shake && !vfx.motion);
-                setSw('st-krt', !vfx.krt);   // klassieke stijl = kaartenstijl uit
+                setSw('st-krt', !vfx.krt);   // klassieke vormgeving = kaartenstijl uit
                 setSw('st-xmas', xm.on);
                 document.getElementById('st-uni-card').classList.toggle('hidden', state.settingsFrom === 'profiles' || !uniGot());
                 setSw('st-uni', uni.on);
