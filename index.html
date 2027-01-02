@@ -6707,9 +6707,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.bewegende_animaties": "Moving animations",
         "h.pulserende_knoppen_sterren_randen_na": "Pulsing buttons, stars, frames, names",
         "h.kerstsfeer": "🎄 Christmas",
-        "h.krt": "🎨 Card style",
-        "h.krt_s": "Cut paper instead of the night sky",
-        "h.krt_a": "Card style",
+        "h.krt": "🎨 Classic style",
+        "h.krt_s": "The night sky from before instead of cut paper",
+        "h.krt_a": "Classic style",
         "h.kerstthema": "Christmas",
         "h.eenhoorn": "🦄 Rainbow Unicorn",
         "h.eenhoornthema": "Rainbow Unicorn",
@@ -7597,9 +7597,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.bewegende_animaties": "Bewegte Animationen",
         "h.pulserende_knoppen_sterren_randen_na": "Pulsierende Knöpfe, Sterne, Rahmen, Namen",
         "h.kerstsfeer": "🎄 Weihnachten",
-        "h.krt": "🎨 Kartenstil",
-        "h.krt_s": "Geschnittenes Papier statt Sternenhimmel",
-        "h.krt_a": "Kartenstil",
+        "h.krt": "🎨 Klassischer Stil",
+        "h.krt_s": "Der Sternenhimmel von früher statt geschnittenem Papier",
+        "h.krt_a": "Klassischer Stil",
         "h.kerstthema": "Weihnachten",
         "h.eenhoorn": "🦄 Regenbogen-Einhorn",
         "h.eenhoornthema": "Regenbogen-Einhorn",
@@ -8484,9 +8484,9 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.bewegende_animaties": "Bewegende animaties",
         "h.pulserende_knoppen_sterren_randen_na": "Pulserende knoppen, sterren, randen, namen",
         "h.kerstsfeer": "🎄 Kerstsfeer",
-        "h.krt": "🎨 Kaartenstijl",
-        "h.krt_s": "Geknipt papier in plaats van de sterrenhemel",
-        "h.krt_a": "Kaartenstijl",
+        "h.krt": "🎨 Klassieke stijl",
+        "h.krt_s": "De sterrenhemel van vroeger in plaats van geknipt papier",
+        "h.krt_a": "Klassieke stijl",
         "h.kerstthema": "Kerstsfeer",
         "h.eenhoorn": "🦄 Regenboog-eenhoorn",
         "h.eenhoornthema": "Regenboog-eenhoorn",
@@ -8722,8 +8722,22 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             var y = m >= 6 ? d.getFullYear() : d.getFullYear() - 1;
             var on = (typeof v.xmas === 'boolean' && v.xmasY === y) ? v.xmas : ((m === 11 && day >= 20) || (m === 0 && day <= 6));
             if (on) document.documentElement.classList.add('xmas');
-            if (v.krt !== false) document.documentElement.classList.add('krt');   // kaartenstijl: aan, tenzij uitgezet
-        } catch (e) { document.documentElement.classList.add('krt'); }
+        } catch (e) {}
+        /* Stijl: wie de app voor het eerst opent, krijgt de kaartenstijl (krt). Wie er al mee speelde, houdt de klassieke stijl (indigo sterrenhemel).
+           Dat leggen we hier één keer vast, vóórdat de app zelf iets bewaart; daarna telt alleen de schakelaar in de instellingen. */
+        var krt = true;
+        try {
+            var w = null;
+            try { w = JSON.parse(localStorage.getItem('tafels_vfx_v1') || 'null'); } catch (e) {}
+            if (w && typeof w.krt === 'boolean') krt = w.krt;
+            else {
+                for (var i = 0; i < localStorage.length && krt; i++) if (/^tafels_/.test(localStorage.key(i) || '')) krt = false;
+                w = w || {};
+                w.krt = krt;
+                localStorage.setItem('tafels_vfx_v1', JSON.stringify(w));
+            }
+        } catch (e) {}
+        if (krt) document.documentElement.classList.add('krt');
     })();
     </script>
 </head>
@@ -9116,8 +9130,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     </div>
                     <div class="st-card krt-card">
                         <div class="st-row">
-                            <span class="st-label">🎨 Kaartenstijl<small>Geknipt papier in plaats van de sterrenhemel</small></span>
-                            <button type="button" id="st-krt" class="st-sw" role="switch" aria-checked="false" data-st="krt" aria-label="Kaartenstijl"><i></i></button>
+                            <span class="st-label">🎨 Klassieke stijl<small>De sterrenhemel van vroeger in plaats van geknipt papier</small></span>
+                            <button type="button" id="st-krt" class="st-sw" role="switch" aria-checked="false" data-st="krt" aria-label="Klassieke stijl"><i></i></button>
                         </div>
                     </div>
                     <div class="st-card xm-card">
@@ -18155,12 +18169,12 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
-            const APP_VERSION = '109.8';
+            const APP_VERSION = '109.9';
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             // Visuele effecten (apparaatinstelling): rustige modus = alles uit
             const vfx = (() => {
                 const d = store.loadJSON('tafels_vfx_v1', null) || {};
-                return { particles: d.particles !== false, shake: d.shake !== false, motion: d.motion !== false, xmas: typeof d.xmas === 'boolean' ? d.xmas : undefined, xmasY: d.xmasY, krt: d.krt !== false };
+                return { particles: d.particles !== false, shake: d.shake !== false, motion: d.motion !== false, xmas: typeof d.xmas === 'boolean' ? d.xmas : undefined, xmasY: d.xmasY, krt: typeof d.krt === 'boolean' ? d.krt : document.documentElement.classList.contains('krt') };
             })();
             function applyVfx() {
                 fx.particlesOn = vfx.particles;
@@ -26565,15 +26579,26 @@ body.no-motion .xp-hud.level-up::after { display: none; }
             {
                 const WHATS_NEW = [
                     { v: 109, items: [
-                        { nl: '🎨 De app ziet er nu uit als geknipt papier! Elke tafel heeft een eigen plaatje.',
+                        { if: 'oud',
+                          nl: '🎨 Er is een nieuwe stijl: de app als geknipt papier, met een eigen plaatje voor elke tafel en muziek op marimba en ukelele!',
+                          en: '🎨 There is a new style: the app as cut paper, with a picture for every table and music on marimba and ukulele!',
+                          de: '🎨 Es gibt einen neuen Stil: die App als geschnittenes Papier, mit einem eigenen Bild für jede Reihe und Musik auf Marimba und Ukulele!' },
+                        { if: 'oud',
+                          nl: '⚙️ Uitproberen? Zet "Klassieke stijl" uit in de instellingen. Terug kan altijd.',
+                          en: '⚙️ Want to try it? Turn off "Classic style" in the settings. You can always switch back.',
+                          de: '⚙️ Ausprobieren? Schalte „Klassischer Stil“ in den Einstellungen aus. Zurück geht immer.' },
+                        { if: 'krt',
+                          nl: '🎨 De app ziet er nu uit als geknipt papier! Elke tafel heeft een eigen plaatje.',
                           en: '🎨 The app now looks like cut paper! Every table has its own picture.',
                           de: '🎨 Die App sieht jetzt aus wie geschnittenes Papier! Jede Reihe hat ihr eigenes Bild.' },
-                        { nl: '🎵 Nieuwe geluidjes en muziek op marimba en ukelele. Tik maar eens alle tafels aan!',
+                        { if: 'krt',
+                          nl: '🎵 Nieuwe geluidjes en muziek op marimba en ukelele. Tik maar eens alle tafels aan!',
                           en: '🎵 New sounds and music on marimba and ukulele. Try tapping all the tables!',
                           de: '🎵 Neue Klänge und Musik auf Marimba und Ukulele. Tippe mal alle Reihen an!' },
-                        { nl: '⚙️ Liever de sterrenhemel terug? Zet "Kaartenstijl" uit in de instellingen.',
-                          en: '⚙️ Want the night sky back? Turn off "Card style" in the settings.',
-                          de: '⚙️ Lieber den Sternenhimmel zurück? Schalte „Kartenstil“ in den Einstellungen aus.' }
+                        { if: 'krt',
+                          nl: '⚙️ Liever de sterrenhemel terug? Zet "Klassieke stijl" aan in de instellingen.',
+                          en: '⚙️ Want the night sky back? Turn on "Classic style" in the settings.',
+                          de: '⚙️ Lieber den Sternenhimmel zurück? Schalte „Klassischer Stil“ in den Einstellungen ein.' }
                     ] },
                     { v: 99, items: [
                         { if: 'dv',
@@ -26657,7 +26682,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 ];
                 const wnEl = document.getElementById('wn-msg');
                 const wnSeen = () => { const n = parseInt(safeStorage.get(pk('seenv')) || '0', 10); return isNaN(n) ? 0 : n; };
-                const wnOk = (it) => !it.if || (it.if === 'dv' && dvAny()) || (it.if === 'eve' && evLvlOk()) || (it.if === 'multi' && profilesData.list.length > 1) || (it.if === 'bonus' && bnLoad('x').got.length > 0) || (it.if === 'boost' && Object.values(bxLoad().got).some((n) => n > 0));
+                const wnOk = (it) => !it.if || (it.if === 'krt' && vfx.krt) || (it.if === 'oud' && !vfx.krt) || (it.if === 'dv' && dvAny()) || (it.if === 'eve' && evLvlOk()) || (it.if === 'multi' && profilesData.list.length > 1) || (it.if === 'bonus' && bnLoad('x').got.length > 0) || (it.if === 'boost' && Object.values(bxLoad().got).some((n) => n > 0));
                 function wnItems() {
                     const seen = wnSeen(), lang = I18N.lang;
                     const out = [];
@@ -26754,7 +26779,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 setSw('st-vfx-motion', vfx.motion);
                 setSw('st-eco', eco.mode === 'aan' || eco.mode === 'auto');
                 setSw('st-calm', !vfx.particles && !vfx.shake && !vfx.motion);
-                setSw('st-krt', vfx.krt);
+                setSw('st-krt', !vfx.krt);   // klassieke stijl = kaartenstijl uit
                 setSw('st-xmas', xm.on);
                 document.getElementById('st-uni-card').classList.toggle('hidden', state.settingsFrom === 'profiles' || !uniGot());
                 setSw('st-uni', uni.on);
@@ -26961,7 +26986,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     const now = new Date();
                     const pad = (x) => String(x).padStart(2, '0');
                     const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-                    const text = JSON.stringify({ app: BK_APP, v: 3, ver: APP_VERSION, at: now.toISOString(), profiles, verslag: slim ? undefined : bkReport(), data });
+                    const text = JSON.stringify({ app: BK_APP, v: 3, ver: APP_VERSION, at: now.toISOString(), krt: vfx.krt, profiles, verslag: slim ? undefined : bkReport(), data });
                     return { text, name: `tafels-backup-${stamp}.txt` };
                 }
                 function bkBuild() {
@@ -26974,7 +26999,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     const now = new Date();
                     const pad = (x) => String(x).padStart(2, '0');
                     const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-                    const text = JSON.stringify({ app: BK_APP, v: 2, ver: APP_VERSION, at: now.toISOString(), profile: cur, verslag: bkReport(), data });
+                    const text = JSON.stringify({ app: BK_APP, v: 2, ver: APP_VERSION, at: now.toISOString(), krt: vfx.krt, profile: cur, verslag: bkReport(), data });
                     const fn = String(cur.name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase();
                     return { text, name: `tafels-backup-${fn ? fn + '-' : ''}${stamp}.txt` };
                 }
@@ -26994,7 +27019,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             if (typeof v !== 'string' || !ps.some((p) => k.indexOf(bkPrefix(p.id)) === 0)) return null;
                             data[k] = v;
                         }
-                        return { many: true, profiles: ps, data, names: ps.map((p) => p.name), at: isNaN(at) ? null : at };
+                        return { many: true, krt: o.krt === true, profiles: ps, data, names: ps.map((p) => p.name), at: isNaN(at) ? null : at };
                     }
                     if (o.v >= 2) {
                         // Eén profiel: alleen sleutels van dat profiel
@@ -27006,7 +27031,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                             if (k.indexOf(pre) !== 0 || typeof v !== 'string') return null;
                             data[k] = v;
                         }
-                        return { one: true, profile: p, profiles: [p], data, names: [p.name], at: isNaN(at) ? null : at };
+                        return { one: true, krt: o.krt === true, profile: p, profiles: [p], data, names: [p.name], at: isNaN(at) ? null : at };
                     }
                     for (const k of Object.keys(o.data)) {
                         const v = o.data[k];
@@ -27069,6 +27094,8 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         touched.forEach((k) => { if (k !== 'tafels_profiles_v1') localStorage.removeItem(k); });
                         Object.keys(b.data).forEach((k) => localStorage.setItem(k, b.data[k]));
                         localStorage.setItem('tafels_profiles_v1', JSON.stringify(prof));
+                        // Een lege app begint in de kaartenstijl. Komt hier een bestaande gebruiker binnen, dan houdt die zijn eigen stijl (oudere back-ups: klassiek)
+                        if (!profilesData.list.length && vfx.krt && !b.krt) { vfx.krt = false; saveVfx(); }
                     } catch (e) {
                         try {
                             Object.keys(b.data).forEach((k) => localStorage.removeItem(k));
