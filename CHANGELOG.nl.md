@@ -2,6 +2,11 @@
 
 Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van technische wijzigingen. De versie (`v1.N`) staat in de app, onderaan het profielscherm en in de instellingen. Dit is de Nederlandse vertaling van `CHANGELOG.md`.
 
+## 2027-01-01
+
+- **v110**
+  - Oud en nieuw: de boodschap op het startscherm verschijnt nu één keer per sessie in plaats van elke keer dat het scherm opent, onthouden in `sessionStorage`. Het aftellen naar middernacht gaat nog steeds altijd door.
+
 ## 2026-12-31
 
 - **v109**
