@@ -24,7 +24,18 @@ button { min-height: 48px; padding: 8px 14px; border-radius: 16px; font: inherit
 button.go { color: #422006; background: linear-gradient(180deg, #fde047, #f59e0b); border-color: #fff3b0; }
 button:focus-visible { outline: 3px solid #fde047; outline-offset: 2px; }
 [hidden] { display: none !important; }
+/* Kaartenstijl: zelfde kleuren als de app, met de letters van het toestel */
+.krt body { background: #F8C32B; color: #1C1A19; }
+.krt main { background: #fff; border: 0; border-radius: 0; clip-path: polygon(0 .6%, 99.6% 0, 100% 99.4%, .5% 100%); }
+.krt p { color: #1C1A19; }
+.krt li { background: #F1ECE4; border-radius: 0; }
+.krt button { background: #1C1A19; border: 0; border-radius: 0; clip-path: polygon(0 3%, 100% 0, 99.4% 100%, .5% 97%); }
+.krt button.go { background: #D93A25; color: #fff; }
 </style>
+<script>
+/* Zelfde keuze als de app: de kaartenstijl als die hier aan staat, of als er nog niets is */
+try { if (localStorage.getItem('tafels_profiles_v1') && (JSON.parse(localStorage.getItem('tafels_vfx_v1')) || {}).krt !== true) throw 0; document.documentElement.classList.add('krt'); document.querySelector('meta[name="theme-color"]').content = '#F8C32B'; } catch (e) {}
+</script>
 </head>
 <body>
 <main>
@@ -91,7 +102,8 @@ button:focus-visible { outline: 3px solid #fde047; outline-offset: 2px; }
         }
     } catch (e) {}
     const now = new Date(), pad = (x) => String(x).padStart(2, '0');
-    const text = JSON.stringify({ app: 'tafels-oefenen', v: 3, ver: 'verhuis', at: now.toISOString(), profiles, data });
+    const krt = (json(get('tafels_vfx_v1')) || {}).krt === true;   // de stijl gaat mee
+    const text = JSON.stringify({ app: 'tafels-oefenen', v: 3, ver: 'verhuis', at: now.toISOString(), krt, profiles, data });
     show('mv-file', t.file);
     $('mv-file').addEventListener('click', () => {
         const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' })), a = document.createElement('a');

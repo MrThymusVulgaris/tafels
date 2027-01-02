@@ -17,6 +17,7 @@ De app is één HTML-bestand (geen framework, geen build-stap) en een installeer
 - **Boosterkaarten:** tafelsterren leveren pakjes op met kaarten van verschillende zeldzaamheid. Zet kaarten in voor extra XP. Heb je alle sterren, dan blijf je pakjes verdienen door door te spelen en met snelle, goede rondes.
 - **Delen:** ken je een tafel goed genoeg, dan gaat de deeltafel met hetzelfde getal open, met eigen sterren en een eigen overzicht.
 - **Meer:** een bonusronde voor elke tafel met alle sterren, een geheim bonusscherm voor wie alles onder de knie heeft, prestige (opnieuw beginnen met een gouden rand om je level, je spullen houd je), een geheimzinnige avondmarkt op een hoog level (elk item geeft een voordeel én vraagt er iets voor terug) en meerdere profielen met eigen voortgang en een puntenwinkel voor cosmetische spullen.
+- **Kaartenstijl:** de app ziet eruit als geknipt papier op een gekleurde tafel, met geluidjes op marimba en ukelele. Dit is de stijl voor nieuwe gebruikers; wie de app al gebruikte, houdt de sterrenhemel. Wisselen kan met "Klassieke vormgeving" in de instellingen.
 - **Kerstsfeer:** rond de feestdagen gaat een kerstthema vanzelf aan: diepgroene kleuren, lichtjes, vallende sneeuw die zich ophoopt, zuurstokken en kerstbellen op de maat van de muziek. In de instellingen zet je het uit, of op elk moment aan.
 - **Talen:** Nederlands, Engels en Duits. De app volgt de taal van het apparaat (anders Engels); in de instellingen kies je zelf een taal.
 - **Als app:** werkt offline, start in volledig scherm, houdt het scherm aan tijdens een ronde, en de Android-terugknop gaat stap voor stap terug.
@@ -54,6 +55,12 @@ De map `android/` bevat een kleine schil die `index.html` in een zelfstandig And
 
 Alles staat lokaal in de browser (`localStorage`): profielen, statistieken, XP, gekochte spullen en boosterkaarten. Wis je de browsergegevens of verwijder je de app, dan is de voortgang weg. Maak daarom af en toe een back-up in de instellingen (💾 Back-up): dat bewaart het profiel dat nu speelt, of alle profielen tegelijk, met hun voortgang in een bestand dat je op een andere telefoon of in de Play Store-versie weer terugzet (ook meteen vanaf het welkomstscherm). Andere profielen op dat toestel blijven staan. De taalkeuze blijft van het toestel zelf. Statistieken wissen kan ook in de app, in het overzicht met de heatmap.
 
+### Lettertypen, tekeningen en klanken van anderen
+
+- **Londrina Solid** (Marcelo Magalhães) en **Andika** (SIL International), onder de [SIL Open Font License 1.1](https://openfontlicense.org). In de app zit van beide een deel van de tekens, onder de naam "Kaart Kop" en "Kaart Tekst".
+- **Twemoji** (Twitter en bijdragers), onder [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Een deel van de emoji in de kaartenstijl is daarvan afgeleid en opnieuw ingekleurd.
+- **MuseScore_General** (S. Christian Collins, Michael Cowgill, Frank Wen en anderen), onder de [MIT-licentie](https://opensource.org/license/mit). Korte opnames van marimba, ukelele, contrabas, kalimba, klokjes en handtrommels in de rondemuziek van de kaartenstijl komen uit deze klankbibliotheek. De licentietekst staat in `index.html` bij de opnames.
+
 ---
 
 ## English
@@ -69,6 +76,7 @@ The app is a single HTML file (no framework, no build step) and an installable w
 - **Booster cards:** table stars earn packs with cards of different rarity. Play cards for extra XP. Once you have all the stars, you keep earning packs by playing on and with fast, accurate rounds.
 - **Division:** once you know a times table well enough, the division table for the same number opens, with its own stars and overview.
 - **More:** a bonus round for every table with all stars, a secret bonus screen for anyone who has mastered everything, prestige (start again with a golden border around your level, keeping your items), a mysterious evening market at a high level (every item gives an advantage and asks something in return), and several profiles, each with its own progress and a points shop for cosmetic items.
+- **Card style:** the app looks like cut paper on a coloured table, with sounds on marimba and ukulele. This is the style for new users; anyone who already used the app keeps the night sky. Switch with "Classic design" in the settings.
 - **Christmas:** around the holidays a Christmas theme turns on by itself: deep green colours, fairy lights, falling snow that builds up, candy canes and sleigh bells on the beat of the music. You can switch it off in the settings, or switch it on at any time.
 - **Languages:** Dutch, English and German. The app follows the device language (English otherwise); you can pick a language yourself in the settings.
 - **As an app:** works offline, starts full screen, keeps the screen awake during a round, and the Android back button steps back through the app.
@@ -105,3 +113,9 @@ The `android/` folder holds a small shell that puts `index.html` into a standalo
 ### Storage and privacy
 
 Everything is stored locally in the browser (`localStorage`): profiles, statistics, XP, purchased items and booster cards. If you clear the browser data or uninstall the app, that progress is gone. So make a backup in the settings now and then (💾 Backup): it saves the current profile, or all profiles at once, with their progress to a file that you can restore on another phone or in the Play Store version (also straight from the welcome screen). Other profiles on that device are left untouched. The language choice stays with the device itself. Statistics can also be cleared inside the app, in the overview with the heatmap.
+
+### Fonts, drawings and sounds by others
+
+- **Londrina Solid** (Marcelo Magalhães) and **Andika** (SIL International), under the [SIL Open Font License 1.1](https://openfontlicense.org). The app contains part of the characters of both, under the names "Kaart Kop" and "Kaart Tekst".
+- **Twemoji** (Twitter and contributors), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Some of the emoji in the card style are derived from it and recoloured.
+- **MuseScore_General** (S. Christian Collins, Michael Cowgill, Frank Wen and others), under the [MIT licence](https://opensource.org/license/mit). Short recordings of marimba, ukulele, double bass, kalimba, chimes and hand drums in the round music of the card style come from this sound library. The licence text is next to the recordings in `index.html`.
