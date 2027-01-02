@@ -59,7 +59,8 @@ Alles staat lokaal in de browser (`localStorage`): profielen, statistieken, XP, 
 
 - **Londrina Solid** (Marcelo Magalhães) en **Andika** (SIL International), onder de [SIL Open Font License 1.1](https://openfontlicense.org). In de app zit van beide een deel van de tekens, onder de naam "Kaart Kop" en "Kaart Tekst".
 - **Twemoji** (Twitter en bijdragers), onder [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Een deel van de emoji in de kaartenstijl is daarvan afgeleid en opnieuw ingekleurd.
-- **MuseScore_General** (S. Christian Collins, Michael Cowgill, Frank Wen en anderen), onder de [MIT-licentie](https://opensource.org/license/mit). Korte opnames van marimba, ukelele, contrabas, kalimba, klokjes en handtrommels in de rondemuziek van de kaartenstijl komen uit deze klankbibliotheek. De licentietekst staat in `index.html` bij de opnames.
+- **MuseScore_General** (S. Christian Collins, Michael Cowgill, Frank Wen en anderen), onder de [MIT-licentie](https://opensource.org/license/mit). Korte opnames van marimba, contrabas, kalimba, klokjes en handtrommels in de rondemuziek van de kaartenstijl komen uit deze klankbibliotheek. De licentietekst staat in `index.html` bij de opnames.
+- **Ukelele**: opnames van [stomachache op Freesound](https://freesound.org/people/stomachache/sounds/136942/), onder [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Bijgesneden, gestemd en op gelijke sterkte gebracht.
 
 ---
 
@@ -118,4 +119,5 @@ Everything is stored locally in the browser (`localStorage`): profiles, statisti
 
 - **Londrina Solid** (Marcelo Magalhães) and **Andika** (SIL International), under the [SIL Open Font License 1.1](https://openfontlicense.org). The app contains part of the characters of both, under the names "Kaart Kop" and "Kaart Tekst".
 - **Twemoji** (Twitter and contributors), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Some of the emoji in the card style are derived from it and recoloured.
-- **MuseScore_General** (S. Christian Collins, Michael Cowgill, Frank Wen and others), under the [MIT licence](https://opensource.org/license/mit). Short recordings of marimba, ukulele, double bass, kalimba, chimes and hand drums in the round music of the card style come from this sound library. The licence text is next to the recordings in `index.html`.
+- **MuseScore_General** (S. Christian Collins, Michael Cowgill, Frank Wen and others), under the [MIT licence](https://opensource.org/license/mit). Short recordings of marimba, double bass, kalimba, chimes and hand drums in the round music of the card style come from this sound library. The licence text is next to the recordings in `index.html`.
+- **Ukulele**: recordings by [stomachache on Freesound](https://freesound.org/people/stomachache/sounds/136942/), under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Trimmed, tuned and levelled.

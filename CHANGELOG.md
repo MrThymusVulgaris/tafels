@@ -2,6 +2,15 @@
 
 Changes to Tafels Oefenen, newest first, with a list of technical changes per version. The version (`v1.N`) is shown in the app, at the bottom of the profile screen and in the settings.
 
+## 2027-01-02
+
+- **v111**
+  - Card style, ukulele: the instrument called "ukulele" in the sound library turned out to be a recording of a classical guitar, and the sound effects used a calculated guitar string. Both now use recordings of a real ukulele, within the range a real ukulele has. Two strings on the same note use two different recordings.
+  - Card style, end of a round: rewritten for the same band as the round music. It starts almost silent, grows over a held bass note while the points are counted, lands with every instrument at once, and the band plays on to a closing chord. It takes its own route to the output, like the classic style, so the compressor no longer flattens it. The stars now appear exactly on the beat. The bonus round has the same ending.
+  - Card style, mix: round music and sound effects share one band and one mixing desk, with more body in the bass and more brightness in the ukulele, marimba and hand drums. Every sound effect was measured and levelled again.
+  - Card style, performance: each sound effect is recorded once on a separate thread and then plays as a single clip instead of up to dozens of notes. The end of a round is recorded in short blocks just ahead of time: 22 clips instead of more than 400 notes. Recordings are kept at half the sample rate, which halves their memory. Music goes first in the recording queue.
+  - Without support for the built-in recordings, calculated tones play instead, as before.
+
 ## 2027-01-01
 
 - **v110**

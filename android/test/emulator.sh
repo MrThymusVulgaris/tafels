@@ -14,7 +14,13 @@ export ANDROID_AVD_HOME="$HOME/.android/avd"
 mkdir -p proef "$ANDROID_AVD_HOME"
 sudo chmod 666 /dev/kvm || true
 yes | sdkmanager --licenses >/dev/null || true
-sdkmanager --install "$img" emulator platform-tools >/dev/null
+# Het downloaden van het telefoonbeeld breekt soms halverwege af; probeer het dan opnieuw
+for poging in 1 2 3 4; do
+  if sdkmanager --install "$img" emulator platform-tools >/dev/null; then break; fi
+  if [ "$poging" = 4 ]; then echo "Het telefoonbeeld is niet te downloaden"; exit 1; fi
+  echo "Downloaden mislukt, poging $((poging + 1))"
+  sleep $((poging * 10))
+done
 echo no | avdmanager create avd -n proef -k "$img" -d pixel_6 --force >/dev/null
 # Zonder Vulkan en niet met swiftshader op Android 16: daar crasht de emulator zodra Chrome of de app tekent
 emulator -avd proef -no-window -no-audio -no-boot-anim -no-snapshot -gpu "$gpu" -feature -Vulkan -cores 4 -memory 6144 >proef/emulator.log 2>&1 &
