@@ -19,6 +19,7 @@ Changes to Tafels Oefenen, newest first, with a list of technical changes per ve
   - Card style, readability pass over every screen: small buttons (back, skip, settings, statistics, later) and unselected options are now white cards with dark text instead of loose or pale text; the multiplier on a spicy sum or boss sits in its own contrasting box, and the overview has larger numbers with a pepper or dragon below spicy sums and bosses.
   - Card style, sum screen: room is kept free above the sum card, so the paper flames rise higher as the streak grows and the boss peeks over the edge with a larger head and moving eyes. Progress towards the gift is a paper strip with five blocks. Coins have a brown edge instead of a black one.
   - Start screen: the overview button is now a small grid symbol in every style, because the word did not always fit and was cut off, and next to it a gear opens the settings directly. The header is laid out to fit narrow screens in all three languages.
+  - Start screen: the full screen button is gone, and the booster, overview and settings buttons are the same size. The number of packs sits as a label in the corner of its button.
 - **v108**
   - Moving progress to the Android package: every browser has its own storage, so the app now lists the browsers on the phone and lets you choose where to look. The old app and the message afterwards name the profiles and say what to do if one is missing.
   - The message for a backup with too many profiles now names who would come in and who is already here.

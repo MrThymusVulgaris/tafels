@@ -1535,8 +1535,6 @@
         .table-btn.selected .stars i { color: rgba(255, 255, 255, 0.38); }
         .table-btn.selected .stars i.on { color: #fde047; text-shadow: 0 0 6px rgba(253, 224, 71, 0.8); }
         .start-footer { flex-wrap: wrap; justify-content: flex-end; }
-        @media (display-mode: standalone) { #btn-fullscreen { display: none; } }
-        html.in-app #btn-fullscreen { display: none; }
         /* Verhuizing van de voortgang naar het Android-pakket: venster boven alles, ook boven de splash */
         .mv { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 18px; background: #1e1b4b; }
         .mv-card { width: 100%; max-width: 360px; max-height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 22px 18px 18px; border-radius: 24px; background: #312e81; border: 1.5px solid #6366f1; color: #fff; text-align: center; }
@@ -3472,14 +3470,11 @@ body.no-motion .bxo-rays { animation: none !important; }
         .ic-ov { width: 20px; height: 20px; flex-shrink: 0; }
         .ic-ov .g { fill: #34d399; } .ic-ov .y { fill: #fcd34d; } .ic-ov .r { fill: #fb7185; }
         #btn-open-settings { font-size: 1.15rem; }
-        @media (max-width: 440px) and (display-mode: browser), (max-width: 440px) and (display-mode: fullscreen) {
-            html:not(.in-app) #screen-start .header-actions { gap: 3px; }
-            html:not(.in-app) #screen-start .btn-icon-only:not(.btn-boost) { width: 31px; padding: 0; }
-            html:not(.in-app) #screen-start .brand { gap: 5px; }
-            html:not(.in-app) #screen-start .brand-icon { width: 26px; height: 26px; }
-            html:not(.in-app) #screen-start .brand-title { font-size: clamp(0.78rem, 3.95vw, 1.05rem); }
-        }
-        @media (max-width: 345px) and (display-mode: browser), (max-width: 345px) and (display-mode: fullscreen) { html:not(.in-app) #screen-start .brand-icon { display: none; } }
+        /* de drie knoppen in de kop zijn even groot; het aantal pakjes staat als label op de hoek */
+        #screen-start .header-actions .btn-header { width: 42px; padding: 0; }
+        .btn-boost { font-size: 1.15rem; }
+        .btn-boost .boost-badge { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; font-size: 0.7rem; }
+        .btn-boost .boost-badge.is-new { font-size: 0.5rem; padding: 0 4px; }
         @media (max-height: 680px) { .bxo:not(.done) .bxo-slots > * { height: 96px; } .bxo-slots .bx-art { min-height: 40px; } .bxo-top { padding-top: 28px; } }
 
 
@@ -5302,33 +5297,28 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         html.krt:not(#_) #screen-start .brand-title { font-size: clamp(1.2rem, 6.2vw, 1.75rem); letter-spacing: 0; }
         html.krt:not(#_) #screen-start .brand { gap: 7px; }
         html.krt:not(#_) #screen-start .brand-icon { width: 30px; height: 30px; }
-        html.krt:not(#_) .btn-header { background: #fff !important; border: 0 !important; color: var(--inkt) !important; padding: 0; width: 38px; min-width: 0; height: 38px; font-size: 1.45rem; clip-path: polygon(1.5% 0, 100% 4%, 98.5% 100%, 0 96%); }
-        html.krt:not(#_) .ic-ov { width: 22px; height: 22px; }
+        html.krt:not(#_) #screen-start .header-actions { gap: 5px; }
+        html.krt:not(#_) .btn-header, html.krt:not(#_) #screen-start .header-actions .btn-header { background: #fff !important; border: 0 !important; color: var(--inkt) !important; padding: 0; width: 47px; min-width: 0; height: 42px; font-size: 1.6rem; line-height: 1; clip-path: polygon(1.5% 0, 100% 4%, 98.5% 100%, 0 96%); }
+        html.krt:not(#_) #screen-start #btn-open-heatmap { clip-path: polygon(0 3%, 98.5% 0, 100% 97%, 1.5% 100%); }
+        html.krt:not(#_) .ic-ov { width: 25px; height: 25px; }
         html.krt:not(#_) .ic-ov .g { fill: var(--groen); }
         html.krt:not(#_) .ic-ov .y { fill: var(--geel); }
         html.krt:not(#_) .ic-ov .r { fill: var(--rood); }
-        /* het boosterpakje op een eigen wit kaartje, met het aantal ernaast */
-        html.krt:not(#_) .btn-boost, html.krt:not(#_) .btn-boost.has-packs { background: #fff !important; color: var(--inkt) !important; width: auto; height: 38px; padding: 0 5px; gap: 4px; margin-right: 3px; font-size: 1.75rem; line-height: 1; clip-path: polygon(0 5%, 98.5% 0, 100% 96%, 2% 100%); }
-        html.krt:not(#_) .btn-boost.has-packs { padding: 0 9px 0 5px; }
-        html.krt:not(#_) .boost-badge { background: none; border: 0; color: var(--inkt); font-family: var(--kop); font-weight: 900; min-width: 0; height: auto; font-size: 1.35rem; padding: 0; margin: 0; }
-        html.krt:not(#_) .boost-badge.is-new { font-size: .95rem; background: var(--rood); color: #fff; padding: 3px 5px; }
+        /* het boosterpakje, met het aantal als label in de hoek */
+        html.krt:not(#_) #screen-start .header-actions .btn-boost.btn-boost { font-size: 1.85rem; }
+        html.krt:not(#_) .btn-boost.has-packs > span:first-child { position: relative; left: -6px; top: -1px; }
+        html.krt:not(#_) .btn-boost .boost-badge { position: absolute; top: auto; right: 1px; bottom: 1px; min-width: 0; height: auto; background: var(--inkt); border: 0; color: #fff; font-family: var(--kop); font-weight: 900; font-size: 1.05rem; line-height: 1; padding: 2px 5px; margin: 0; animation: none; }
+        html.krt:not(#_) .btn-boost .boost-badge.is-new { left: 1px; background: var(--rood); font-size: .8rem; padding: 2px 0; text-align: center; }
+        html.krt:not(#_) .btn-boost.has-packs:has(.is-new) > span:first-child { left: 0; top: -5px; }
         html.krt:not(#_) .boost-badge::after { display: none; }
         @media (max-width: 385px) {
         html.krt:not(#_) #screen-start .brand-title { font-size: 5.5vw; }
         html.krt:not(#_) #screen-start .brand { gap: 5px; }
         html.krt:not(#_) #screen-start .brand-icon { width: 26px; height: 26px; }
-        html.krt:not(#_) #screen-start .header-actions { gap: 2px; }
-        html.krt:not(#_) #screen-start :is(#btn-open-heatmap, #btn-open-settings, #btn-fullscreen) { width: 32px; height: 34px; font-size: 1.25rem; }
-        html.krt:not(#_) .btn-boost, html.krt:not(#_) .btn-boost.has-packs { height: 34px; padding: 0 3px; gap: 3px; margin-right: 1px; font-size: 1.45rem; }
-        html.krt:not(#_) .btn-boost.has-packs { padding: 0 6px 0 3px; }
-        html.krt:not(#_) .boost-badge { font-size: 1.15rem; }
-        html.krt:not(#_) .boost-badge.is-new { font-size: .8rem; padding: 2px 4px; }
-        }
-        /* in de browser staat er ook een knop voor volledig scherm: dan alles een slag smaller */
-        @media (max-width: 440px) and (display-mode: browser), (max-width: 440px) and (display-mode: fullscreen) {
-        html.krt:not(#_):not(.in-app) #screen-start .header-actions { gap: 2px; }
-        html.krt:not(#_):not(.in-app) #screen-start .brand-title { font-size: 5.1vw; }
-        html.krt:not(#_):not(.in-app) #screen-start :is(#btn-open-heatmap, #btn-open-settings, #btn-fullscreen) { width: 32px; }
+        html.krt:not(#_) #screen-start .header-actions { gap: 4px; }
+        html.krt:not(#_) #screen-start .header-actions .btn-header { width: 43px; height: 40px; }
+        html.krt:not(#_) #screen-start .header-actions .btn-boost.btn-boost { font-size: 1.6rem; }
+        html.krt:not(#_) .btn-boost.has-packs > span:first-child { left: -5px; }
         }
         html.krt:not(#_) .hero-profile { background: #fff; border: 0; color: var(--inkt); height: 52px; padding: 0 8px 0 6px; gap: 9px; clip-path: var(--schuin1); }
         html.krt:not(#_) .hp-avatar.av { width: 42px; height: 42px; background: var(--lucht); font-size: 1.75rem; }
@@ -6751,7 +6741,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.naar_binnen": "Step inside",
         "h.boosterkaarten": "Booster cards",
         "h.overzicht_bekijken": "View overview",
-        "h.volledig_scherm": "Full screen",
         "h.mijn_profiel2": "My profile",
         "h.speler": "Player",
         "h.hoe_wil_je_antwoorden": "How do you want to answer?",
@@ -7642,7 +7631,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.naar_binnen": "Hinein",
         "h.boosterkaarten": "Boosterkarten",
         "h.overzicht_bekijken": "Übersicht ansehen",
-        "h.volledig_scherm": "Vollbild",
         "h.mijn_profiel2": "Mein Profil",
         "h.speler": "Spieler",
         "h.hoe_wil_je_antwoorden": "Wie willst du antworten?",
@@ -8532,7 +8520,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
         "h.naar_binnen": "Naar binnen",
         "h.boosterkaarten": "Boosterkaarten",
         "h.overzicht_bekijken": "Overzicht bekijken",
-        "h.volledig_scherm": "Volledig scherm",
         "h.mijn_profiel2": "Mijn profiel",
         "h.speler": "Speler",
         "h.hoe_wil_je_antwoorden": "Hoe wil je antwoorden?",
@@ -9339,14 +9326,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                         <svg class="ic-ov" viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M1 1h6.500v6.500H1ZM8.750 1h6.500v6.500H8.750ZM1 8.750h6.500v6.500H1ZM16.500 8.750H23v6.500h-6.500ZM8.750 16.500h6.500V23H8.750Z"/><path class="y" d="M16.500 1H23v6.500h-6.500ZM1 16.500h6.500V23H1Z"/><path class="r" d="M8.750 8.750h6.500v6.500H8.750ZM16.500 16.500H23V23h-6.500Z"/></svg>
                     </button>
                     <button type="button" id="btn-open-settings" class="btn-header btn-icon-only" aria-label="Instellingen" title="Instellingen"><span aria-hidden="true">⚙️</span></button>
-                    <button type="button" id="btn-fullscreen" class="btn-header btn-icon-only" aria-label="Volledig scherm" title="Volledig scherm">
-                        <svg id="icon-fs-enter" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/>
-                        </svg>
-                        <svg id="icon-fs-exit" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>
-                        </svg>
-                    </button>
                 </div>
             </header>
 
@@ -18088,9 +18067,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 chestText: document.getElementById('chest-text'),
 
                 btnOpenHeatmap: document.getElementById('btn-open-heatmap'),
-                btnFullscreen: document.getElementById('btn-fullscreen'),
-                iconFsEnter: document.getElementById('icon-fs-enter'),
-                iconFsExit: document.getElementById('icon-fs-exit'),
                 btnModeMc: document.getElementById('btn-mode-mc'),
                 btnModeNum: document.getElementById('btn-mode-num'),
                 btnSelectAll: document.getElementById('btn-select-all'),
@@ -18175,7 +18151,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             }
 
-            const APP_VERSION = '109.5';
+            const APP_VERSION = '109.6';
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             // Visuele effecten (apparaatinstelling): rustige modus = alles uit
             const vfx = (() => {
@@ -18345,7 +18321,7 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                 });
             };
             if (audio.ctx) audio.onCtx(audio.ctx);
-            // Hoe is de app geopend? Nu vastleggen: met de knop voor volledig scherm verandert het antwoord
+            // Hoe is de app geopend? Nu vastleggen: een ronde in de browser gaat naar volledig scherm, en dan verandert het antwoord
             const lagOpen = (() => {
                 const is = (m) => matchMedia(`(display-mode: ${m})`).matches;
                 if (/^android-app:/.test(document.referrer)) return 'app uit een Android-pakket';
@@ -19306,28 +19282,6 @@ body.no-motion .xp-hud.level-up::after { display: none; }
                     }
                 } catch (e) {}
             }
-
-            function toggleFullscreenSafe() {
-                try {
-                    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-                        requestFullscreenSafe();
-                    } else if (document.exitFullscreen) {
-                        document.exitFullscreen().catch(() => {});
-                    } else if (document.webkitExitFullscreen) {
-                        document.webkitExitFullscreen();
-                    }
-                } catch (e) {}
-            }
-
-            function syncFullscreenIcon() {
-                const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-                els.iconFsEnter.classList.toggle('hidden', isFs);
-                els.iconFsExit.classList.toggle('hidden', !isFs);
-            }
-
-            document.addEventListener('fullscreenchange', syncFullscreenIcon);
-            document.addEventListener('webkitfullscreenchange', syncFullscreenIcon);
-            bindFastTap(els.btnFullscreen, toggleFullscreenSafe);
 
             /**
              * Schermnavigatie & UI-synchronisatie
