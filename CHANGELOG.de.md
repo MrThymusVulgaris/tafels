@@ -2,6 +2,15 @@
 
 Änderungen an Einmaleins üben (Tafels Oefenen), neueste zuerst, mit einer Liste der technischen Änderungen pro Version. Die Version (`v1.N`) steht in der App, unten auf dem Profilbildschirm und in den Einstellungen. Dies ist die deutsche Übersetzung von `CHANGELOG.md`.
 
+## 2027-01-02
+
+- **v111**
+  - Kartenstil, Ukulele: Das Instrument, das in der Klangbibliothek „Ukulele“ heißt, war in Wirklichkeit eine Aufnahme einer klassischen Gitarre, und die Soundeffekte nutzten eine berechnete Gitarrensaite. Beide verwenden jetzt Aufnahmen einer echten Ukulele, im Tonumfang einer echten Ukulele. Zwei Saiten auf demselben Ton bekommen zwei verschiedene Aufnahmen.
+  - Kartenstil, Ende einer Runde: neu geschrieben für dieselbe Band wie die Rundenmusik. Es beginnt fast still, wächst über einem liegenden Basston, während die Punkte gezählt werden, landet mit allen Instrumenten zugleich, und die Band spielt weiter bis zu einem Schlussakkord. Es nimmt wie im klassischen Design einen eigenen Weg zum Ausgang, sodass der Kompressor es nicht mehr flach drückt. Die Sterne erscheinen jetzt genau im Takt. Die Bonusrunde hat denselben Schluss.
+  - Kartenstil, Mischung: Rundenmusik und Soundeffekte teilen sich eine Band und ein Mischpult, mit mehr Fülle im Bass und mehr Helligkeit bei Ukulele, Marimba und Handtrommeln. Jeder Soundeffekt wurde neu gemessen und im Pegel angepasst.
+  - Kartenstil, Leistung: Jeder Soundeffekt wird einmal in einem eigenen Thread aufgenommen und klingt danach als ein einziger Clip statt als bis zu Dutzende Noten. Das Ende einer Runde wird kurz vorher in Blöcken aufgenommen: 22 Clips statt über 400 Noten. Aufnahmen werden mit halber Abtastrate gespeichert, das halbiert ihren Speicher. Die Musik hat Vorrang in der Aufnahmeschlange.
+  - Kann ein Gerät die eingebauten Aufnahmen nicht abspielen, erklingen wie bisher berechnete Töne.
+
 ## 2027-01-01
 
 - **v110**

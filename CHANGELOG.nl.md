@@ -2,6 +2,15 @@
 
 Wijzigingen in Tafels Oefenen, nieuwste eerst, met per versie een lijst van technische wijzigingen. De versie (`v1.N`) staat in de app, onderaan het profielscherm en in de instellingen. Dit is de Nederlandse vertaling van `CHANGELOG.md`.
 
+## 2027-01-02
+
+- **v111**
+  - Kaartenstijl, ukelele: het instrument dat in de klankbibliotheek "ukelele" heet, bleek een opname van een klassieke gitaar, en de geluidseffecten gebruikten een berekende gitaarsnaar. Beide gebruiken nu opnames van een echte ukelele, binnen het bereik dat een echte ukelele heeft. Twee snaren op dezelfde toon krijgen twee verschillende opnames.
+  - Kaartenstijl, einde van een ronde: opnieuw geschreven voor hetzelfde bandje als de rondemuziek. Het begint bijna stil, groeit boven een liggende bastoon terwijl de punten worden geteld, landt met alle instrumenten tegelijk, en de band speelt door tot een slotakkoord. Het gaat langs een eigen weg naar buiten, net als in de klassieke vormgeving, zodat de compressor het niet meer plat drukt. De sterren verschijnen nu precies op de maat. De bonusronde heeft hetzelfde slot.
+  - Kaartenstijl, mix: rondemuziek en geluidseffecten delen één bandje en één mengtafel, met meer body in de bas en meer helderheid in ukelele, marimba en handtrommels. Elk geluidseffect is opnieuw gemeten en op sterkte gebracht.
+  - Kaartenstijl, prestaties: elk geluidseffect wordt één keer opgenomen op een aparte thread en klinkt daarna als één geluidje in plaats van tot tientallen noten. Het einde van een ronde wordt kort van tevoren in blokjes opgenomen: 22 geluidjes in plaats van ruim 400 noten. Opnames worden op halve samplesnelheid bewaard, dat halveert hun geheugen. De muziek gaat voor in de opnamerij.
+  - Kan een toestel de ingebouwde opnames niet afspelen, dan klinken net als eerst berekende tonen.
+
 ## 2027-01-01
 
 - **v110**
