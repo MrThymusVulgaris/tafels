@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
@@ -213,6 +214,10 @@ public class MainActivity extends ComponentActivity {
         super.onDestroy();
     }
 
+    private SharedPreferences verhuis() {
+        return getSharedPreferences("verhuis", MODE_PRIVATE);
+    }
+
     private boolean readMove(Intent intent) {
         Uri u = intent == null ? null : intent.getData();
         if (u == null || !"tafelsoefenen".equals(u.getScheme()) || !"verhuis".equals(u.getHost())) return false;
@@ -284,15 +289,30 @@ public class MainActivity extends ComponentActivity {
         }
 
         /** Opent de oude app in de browser, met de code waarmee die de voortgang mag teruggeven. */
+        @SuppressLint("ApplySharedPref")
         @JavascriptInterface
         public boolean openOld(String code, String browser) {
             if (code == null || !code.matches("[0-9a-f]{24}")) return false;
+            // Meteen op schijf: Android mag de app sluiten zodra de browser in beeld is, en de WebView bewaart pas na enkele seconden
+            verhuis().edit().putString("code", code).commit();
             Uri.Builder u = Uri.parse(BuildConfig.OUDE_URL).buildUpon().appendQueryParameter("verhuis", code);
             if (!BuildConfig.OUDE_NAAR.isEmpty()) u.appendQueryParameter("naar", BuildConfig.OUDE_NAAR);
             Intent i = new Intent(Intent.ACTION_VIEW, u.build());
             i.addCategory(Intent.CATEGORY_BROWSABLE);
             if (browser != null && !browser.isEmpty()) i.setPackage(browser);
             return start(i);
+        }
+
+        /** De code van de laatste vraag aan de oude app, of leeg. */
+        @JavascriptInterface
+        public String moveCode() {
+            return verhuis().getString("code", "");
+        }
+
+        /** De voortgang is binnen: de code geldt niet meer. */
+        @JavascriptInterface
+        public void moveDone() {
+            verhuis().edit().remove("code").apply();
         }
 
         /** Eén keer op te halen: "code:gegevens", of leeg. */
